@@ -14,6 +14,8 @@ Iemand van 14 tot en met 20 jaar scrolt langs en blijft hangen. De film heeft de
 
 De kaart is een plek waar iets gebeurt, en dat is altijd het nieuws zelf. Vier berichten in een minuut geven elk bericht ruimte voor één zichtbaar verhaal. Een aflevering waarin alleen de ondertitels bewegen is niet af.
 
+**Elk bericht krijgt een animatie op de kaart zodra dat relevant kan.** Er gebeurt dan iets herkenbaars op de plek van het nieuws, zoals politieauto's bij een grenscontrole. Een kaartvlucht, een oplichtend gebied of een zoom in een foto telt daar niet voor. De animatie laat zien wat de bronnen beschrijven. Past er echt niets, schrijf de reden dan in `redactie/<naam>.md`.
+
 ## Drie voorbeelden die de maat geven
 
 Neem het principe over en niet de vorm. Een nieuw onderwerp krijgt zijn eigen beeld.
