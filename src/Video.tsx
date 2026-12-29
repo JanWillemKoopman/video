@@ -2,6 +2,7 @@ import {Audio} from '@remotion/media';
 import {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, cancelRender, Easing, interpolate, staticFile, useCurrentFrame, useDelayRender} from 'remotion';
 import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn, type Venster} from './aflevering.ts';
+import {isActie} from './kaart/acties.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {Globe} from './kaart/Globe.tsx';
 import {klem, verloop} from './kaart/geo.ts';
@@ -89,6 +90,13 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
           if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na}] : [];
           const duur = {van: i === 0 && o.bij === 'begin' ? -30 : start(o), tot: o.tot ? op(o.tot) : eind};
           const na = (m?: string) => (m ? op(m) : NOOIT);
+          if (o.soort === 'controle' || o.soort === 'rit') {
+            if (g?.soort !== 'route') throw new Error(`Scène "${s.id}": ${o.soort} heeft een route nodig, ${o.data} is dat niet.`);
+            return [o.soort === 'rit' ? {...o, ...duur, geo: g} : {...o, ...duur, geo: g, stopVan: op(o.stopBij), buitVan: na(o.buitBij)}];
+          }
+          if (o.soort === 'val') return [{...o, ...duur, dichtVan: op(o.dichtBij)}];
+          if (o.soort === 'dartbord') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster, pijlen: o.pijlen.map((p) => ({...p, raakVan: op(p.raakBij), valtVan: na(p.valtBij)}))}];
+          if (isActie(o)) return [{...o, ...duur}];
           if (o.soort === 'rook') return [{...o, ...duur}];
           if (o.soort === 'route' && g?.soort === 'route') return [{...o, ...duur, geo: g, stilVan: na(o.stilBij), herstelVan: na(o.herstelBij)}];
           if (o.soort === 'gebouwen' && g?.soort === 'gebouwen') return [{...o, ...duur, geo: g, omgevingVan: op(o.omgevingBij)}];

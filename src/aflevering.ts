@@ -13,7 +13,7 @@ const moment = z.string();
 /** Waar een kaart of venster staat ten opzichte van de kaartmarkering. */
 const plek = z.enum(['boven', 'midden', 'onder', 'vol']).describe('vol: het beeld neemt het hele scherm over');
 const wanneer = {bij: moment, tot: moment.optional(), eerder: z.number().min(0).max(1.5).default(0).describe('begint zoveel seconden vóór het woord, zodat het op het woord zelf al leesbaar is')};
-const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false), telt: z.boolean().default(false).describe('telt op naar de waarde terwijl het netwerk in dezelfde scène dooft'),
+const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false), maat: z.number().positive().default(400).describe('lettergrootte bij groot, kleiner als er iets op de kaart onder staat'), oploopt: z.boolean().default(false).describe('telt in ruim een seconde op naar de waarde'), telt: z.boolean().default(false).describe('telt op naar de waarde terwijl het netwerk in dezelfde scène dooft'),
   overname: z.boolean().default(false).describe('het cijfer neemt de compositie over, voor een bedrag of gevolg dat de kern van het bericht is'),
   per: z.string().optional().describe('eenheid die bij het bedrag hoort en even leesbaar moet zijn, bijvoorbeeld "per dag"'),
   vanaf: z.string().optional().describe('ingangsdatum, bijvoorbeeld "Vanaf 18 januari"')});
@@ -75,7 +75,21 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('gebied'), data: geo, ...wanneer, namen: z.array(z.string()).optional(), label: z.string().optional(), stijl: z.enum(['vlak', 'lijn', 'stippellijn']).default('vlak').describe('lijn en stippellijn tekenen alleen de rand, bijvoorbeeld de nieuwe en de oude oever')}),
   z.object({soort: z.literal('rook'), plaats, ...wanneer, straal: z.number().positive().default(0.4).describe('kilometer')}),
   z.object({soort: z.literal('neerslag'), data: geo, ...wanneer, vorm: z.enum(['sneeuw', 'regen']), aard: z.enum(['Meting', 'Verwachting']), hoogte: z.number().positive().default(20).describe('kilometer waarover de vlokken vallen')}),
+  // Kaartacties, getekend in src/kaart/acties.ts. Maat is steeds in kilometers op de kaart en dus veel groter dan echt.
+  z.object({soort: z.literal('controle'), data: geo, ...wanneer, stopBij: moment.describe('de auto staat op dit woord stil bij de post'), buitBij: moment.optional().describe('de dozen komen uit de auto'),
+    post: z.number().positive().describe('plek van de controle, in kilometer vanaf het begin van de weg'), grens: z.number().positive().optional().describe('plek van de landsgrens op de weg, in kilometer'), maat: z.number().positive().default(1).describe('lengte van een auto'), snelheid: z.number().positive().default(2).describe('kilometer per seconde in de video')}).describe('verkeer op een echte weg, een motoragent haalt er een auto uit en politieauto\'s met zwaailicht staan klaar'),
+  z.object({soort: z.literal('politie'), plaats, ...wanneer, maat: z.number().positive(), richting: z.number().default(0).describe('graden vanaf het oosten, tegen de klok in')}),
+  z.object({soort: z.literal('dozen'), plaats, ...wanneer, aantal: z.number().int().min(1).max(6), maat: z.number().positive().describe('breedte van een doos'), duur: z.number().positive().default(1.2), naam: z.string().optional().describe('staat links van de stapel'), onderregel: z.string().optional()}).describe('stapel die uit de lucht valt, leg in een bijschrift uit wat één doos betekent'),
+  z.object({soort: z.literal('rit'), data: geo, ...wanneer, maat: z.number().positive(), duur: z.number().positive().default(1.8), bijschrift: z.string().describe('bijvoorbeeld "Schematische weergave", want de lijn is geen gereden route')}).describe('een politieauto rijdt van begin naar eind van een verbinding'),
+  z.object({soort: z.literal('val'), plaats, ...wanneer, dichtBij: moment.describe('op dit woord klapt de klem dicht'), maat: z.number().positive()}).describe('symbolische klem om een reiskoffer'),
+  z.object({soort: z.literal('munten'), plaats, ...wanneer, duur: z.number().positive().default(2), hoogte: z.number().min(0).default(0).describe('kilometer boven de grond waar ze vertrekken'), naar: punt.describe('waar op het scherm ze heen gaan')}),
+  z.object({soort: z.literal('inslag'), plaats, ...wanneer, maat: z.number().positive()}),
+  z.object({soort: z.literal('oordeel'), plaats, ...wanneer, naam: z.string().optional(), teken: z.enum(['kruis', 'vink']).describe('kruis is kritiek, vink is steun')}),
+  z.object({soort: z.literal('dartbord'), plaats, ...wanneer, maat: z.number().positive().describe('straal van het bord'), pijlen: z.array(z.object({naam: z.string(), onderregel: z.string().optional(), kleur: z.enum(['oranje', 'groen']), raakBij: moment, valtBij: moment.optional(), plek: z.tuple([z.number().min(-0.8).max(0.8), z.number().min(-0.8).max(0.8)]).describe('vanaf het midden, als deel van de straal')})).min(1).max(3)}),
+  z.object({soort: z.literal('sterretje'), plaats, ...wanneer}),
 ]);
+/** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
+const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord'];
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
   op: moment, passage: z.string(), kijker: z.string().describe('wat op dit woord al herkenbaar in beeld is'),
@@ -152,6 +166,7 @@ const basisSchema = z.object({
       zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).default({zoom: 0.007, draai: 0}).describe('langzame beweging na aankomst'),
       aankomst: z.boolean().default(false).describe('true: de camera komt op dit moment aan in plaats van te vertrekken'),
     })).default([]),
+    zonderKaartactie: z.string().optional().describe('reden waarom dit bericht geen animatie op de kaart heeft'),
     uitlichten: z.array(z.object({gebied: z.string(), bij: moment, tot: moment.optional().describe('vanaf hier licht het gebied niet meer op, anders blijft het tot het eind van het bericht')})).default([]),
     markeringen: z.array(z.object({
       naam: z.string(), plaats, bij: moment, klein: z.boolean().default(false),
@@ -190,6 +205,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   if (a.proefscene && !a.scenes.some((s) => s.id === a.proefscene!.scene)) fout(`De proefscène "${a.proefscene.scene}" bestaat niet.`);
   if (a.werkwijze === 2) {
     for (const s of a.scenes.filter((x) => x.kop && (!a.proefscene || x.id === a.proefscene.scene))) {
+      if (!s.zonderKaartactie && !s.objecten.some((o) => ACTIES.includes(o.soort) || (o.soort === 'luchtfoto' && o.onthulBij))) fout(`Scène "${s.id}" heeft geen animatie op de kaart. Kies er een die bij het nieuws past, of leg in "zonderKaartactie" uit waarom dat niet kan.`);
       if (!s.verhaal || !s.handeling || !s.overgang) fout(`Scène "${s.id}" mist verhaal, handeling of overgang.`);
       for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
       for (const o of s.objecten) if (o.soort === 'route' && o.herstelBij && !o.stilBij) fout(`De route in "${s.id}" herstelt zonder stilBij.`);
@@ -205,7 +221,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
         cijfer: s.kaartjes.filter((k) => k.soort === 'cijfer').map((k) => k.bij),
         grafiek: s.kaartjes.flatMap((k) => (k.soort === 'grafiek' ? [k.bij, ...k.punten.flatMap((p) => p.bij ?? [])] : k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
         titel: ['begin', s.kopBij],
-        object: s.objecten.flatMap((o) => (o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'netwerk' ? [o.dooftBij] : []), ...(o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])])).filter((m) => m !== undefined),
+        object: s.objecten.flatMap((o) => (o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : []), ...(o.soort === 'val' ? [o.dichtBij] : []), ...(o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : []), ...(o.soort === 'netwerk' ? [o.dooftBij] : []), ...(o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])])).filter((m) => m !== undefined),
       };
       if (!starts[r.vorm].includes(r.op)) fout(`Draaiboek van "${s.id}": bij "${r.op}" staat ${r.vorm}, maar daar begint niets van die soort.`);
     }

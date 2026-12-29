@@ -52,42 +52,56 @@
         "speelrichting": "Vlot en een beetje plagend bij de vraag, zakelijk bij het gewicht, luchtig bij de sterretjes"
       },
       "handeling": {
-        "eerst": "Een open kofferbak vol vuurwerk bij een nachtelijke politiecontrole",
-        "verandert": "Het beeld maakt plaats voor de grens, Groningen en Drenthe lichten op en het gewicht verschijnt",
-        "eind": "Het kaartje met wat er nog wel mag"
+        "eerst": "Auto's rijden over de A7 vanuit Duitsland naar de grens",
+        "verandert": "Een motoragent haalt er een auto uit en het vuurwerk gaat eruit, daarna stapelen de dozen zich op in Groningen en Drenthe",
+        "eind": "Een brandend sterretje boven de kaart, met wat er nog wel mag"
       },
       "overgang": {
         "soort": "beeld",
-        "waarom": "De film opent direct op de kofferbak, want dat is het moment zelf"
+        "waarom": "De film opent direct op de snelweg bij de grens, want daar gebeurt het"
       },
-      "idee": "De kofferbak bij de grens gaat open en wordt één groot gewicht op de kaart van de twee provincies.",
+      "idee": "Je rijdt mee over de A7 tot de motoragent je eruit haalt, en de dozen uit die ene nacht worden twee stapels op de kaart.",
       "draaiboek": [
         {
           "op": "begin",
-          "vorm": "video",
+          "vorm": "object",
           "passage": "Vuurwerk halen in Duitsland",
-          "kijker": "De open kofferbak vol vuurwerk",
+          "kijker": "Auto's op de A7 bij de grens en politieauto's met blauw zwaailicht",
+          "bron": "112 Nederland en RTV Noord"
+        },
+        {
+          "op": "kwijt",
+          "vorm": "object",
+          "passage": "Aan de grens kun je het zo weer kwijt zijn",
+          "kijker": "De auto staat stil bij de politie en de dozen vuurwerk komen eruit",
           "bron": "112 Nederland"
         },
         {
           "op": "In één",
           "vorm": "kaart",
           "passage": "In één nacht pakte de politie in Groningen en Drenthe",
-          "kijker": "De camera daalt af naar de grens in het noorden",
+          "kijker": "De camera stijgt op naar de twee provincies",
           "bron": "RTV NOF"
         },
         {
           "op": "bijna",
           "vorm": "cijfer",
           "passage": "bijna 1.200 kilo af",
-          "kijker": "Het gewicht staat groot in beeld naast de twee provincies",
-          "bron": "RTV NOF en RTV Noord"
+          "kijker": "Twee stapels dozen met het totaal erbij, één doos is ongeveer 100 kilo",
+          "bron": "RTV Noord en RTV Drenthe"
+        },
+        {
+          "op": "Het is",
+          "vorm": "video",
+          "passage": "de eerste jaarwisseling met een landelijk verbod",
+          "kijker": "De echte kofferbak vol vuurwerk bij de controle",
+          "bron": "112 Nederland"
         },
         {
           "op": "Sterretjes",
-          "vorm": "cijfer",
+          "vorm": "object",
           "passage": "Sterretjes mogen nog wel",
-          "kijker": "Het kaartje met wat nog mag",
+          "kijker": "Een brandend sterretje op de kaart",
           "bron": "Ondernemersplein"
         }
       ],
@@ -163,12 +177,12 @@
           "op": "begin",
           "naar": {
             "plaats": [
-              6.9,
-              53.0
+              7.2105,
+              53.1745
             ],
-            "breedte": 210,
-            "kanteling": 30,
-            "hoogte": 0.5,
+            "breedte": 7.0,
+            "kanteling": 38,
+            "hoogte": 0.54,
             "draaiing": 0
           },
           "duur": 2,
@@ -181,15 +195,15 @@
           "op": "In één",
           "naar": {
             "plaats": [
-              6.95,
-              52.98
+              6.85,
+              53.0
             ],
             "breedte": 150,
-            "kanteling": 30,
-            "hoogte": 0.7,
+            "kanteling": 34,
+            "hoogte": 0.54,
             "draaiing": 0
           },
-          "duur": 1.6,
+          "duur": 1.7,
           "zweef": {
             "zoom": 0.02,
             "draai": 0
@@ -210,16 +224,115 @@
           "bij": "Drenthe"
         }
       ],
+      "markeringen": [
+        {
+          "naam": "Nederland",
+          "plaats": [
+            7.196,
+            53.1655
+          ],
+          "bij": "begin",
+          "tot": "pakte",
+          "klein": true
+        },
+        {
+          "naam": "Duitsland",
+          "plaats": [
+            7.237,
+            53.1655
+          ],
+          "bij": "begin",
+          "tot": "pakte",
+          "klein": true
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "luchtfoto",
+          "data": "a7"
+        },
+        {
+          "soort": "controle",
+          "data": "a7-weg",
+          "bij": "begin",
+          "tot": "pakte",
+          "stopBij": "kwijt",
+          "buitBij": "kwijt",
+          "post": 5.6,
+          "grens": 4.46,
+          "maat": 1.15,
+          "snelheid": 1.35
+        },
+        {
+          "soort": "politie",
+          "plaats": [
+            7.42,
+            53.13
+          ],
+          "bij": "politie",
+          "tot": "Het is",
+          "maat": 17,
+          "richting": 160
+        },
+        {
+          "soort": "politie",
+          "plaats": [
+            7.3,
+            52.77
+          ],
+          "bij": "politie",
+          "tot": "Het is",
+          "maat": 17,
+          "richting": 160
+        },
+        {
+          "soort": "dozen",
+          "plaats": [
+            6.95,
+            53.2
+          ],
+          "bij": "Groningen",
+          "tot": "Het is",
+          "aantal": 6,
+          "maat": 11,
+          "duur": 1.0,
+          "naam": "Groningen",
+          "onderregel": "ruim 600 kilo"
+        },
+        {
+          "soort": "dozen",
+          "plaats": [
+            6.82,
+            52.82
+          ],
+          "bij": "Drenthe",
+          "tot": "Het is",
+          "aantal": 6,
+          "maat": 11,
+          "duur": 1.0,
+          "naam": "Drenthe",
+          "onderregel": "580 kilo"
+        },
+        {
+          "soort": "sterretje",
+          "plaats": [
+            7.0,
+            53.17
+          ],
+          "bij": "Sterretjes"
+        }
+      ],
       "kaartjes": [
         {
           "soort": "cijfer",
           "bij": "bijna",
           "eerder": 0.3,
-          "tot": "Sterretjes",
+          "tot": "Het is",
           "waarde": "1.180",
-          "onder": "kilo ongeveer, in één nacht",
+          "onder": "kilo ongeveer, 1 doos is 100 kilo",
           "bron": "politie via RTV NOF",
-          "groot": true
+          "groot": true,
+          "maat": 210
         },
         {
           "soort": "cijfer",
@@ -234,9 +347,10 @@
       "vensters": [
         {
           "beeld": "kofferbak",
-          "bij": "begin",
-          "tot": "In één",
-          "plek": "vol",
+          "bij": "Het is",
+          "eerder": 0.1,
+          "tot": "Sterretjes",
+          "plek": "midden",
           "titel": "Grenscontrole Bad Nieuweschans",
           "focus": [
             0.5,
@@ -244,13 +358,13 @@
           ],
           "zoom": 1,
           "naar": {
-            "bij": "grens",
+            "bij": "verbod",
             "focus": [
               0.6,
               0.5
             ],
             "zoom": 1.3,
-            "duur": 1.8
+            "duur": 1.2
           }
         }
       ],
@@ -291,14 +405,14 @@
       },
       "handeling": {
         "eerst": "Een zonnig dorp op een heuvel, als een vakantiekaart",
-        "verandert": "De camera kruipt naar het dorp en het beeld slaat om naar het bedrag",
-        "eind": "Rechercheurs op de rug gezien, bij de uitlevering"
+        "verandert": "Op dezelfde plek staat een klem om een reiskoffer die dichtklapt, waarna er munten uit stromen en het bedrag oploopt",
+        "eind": "Een politieauto rijdt over de kaart van Italië naar Duitsland"
       },
       "overgang": {
         "soort": "uitzoomen",
         "waarom": "Van Groningen naar Toscane is een grote sprong, dus de camera gaat eerst omhoog"
       },
-      "idee": "Een vakantiekaart uit Toscane waar je steeds dichter naar het dorp kruipt, tot het bedrag alles overneemt.",
+      "idee": "De vakantieplek op de kaart blijkt een val die dichtklapt, en daarna stroomt het geld eruit.",
       "draaiboek": [
         {
           "op": "begin",
@@ -315,25 +429,25 @@
           "bron": "Wikimedia Commons"
         },
         {
-          "op": "Voor een",
-          "vorm": "foto",
-          "passage": "Voor een man was dat volgens onderzoekers een val",
-          "kijker": "Het beeld kruipt naar het dorp zelf",
+          "op": "val",
+          "vorm": "object",
+          "passage": "volgens onderzoekers een val",
+          "kijker": "De klem klapt dicht om de reiskoffer, symbolisch",
           "bron": "ANSA"
         },
         {
           "op": "anderhalf",
           "vorm": "cijfer",
           "passage": "anderhalf miljoen euro aan crypto",
-          "kijker": "Het bedrag neemt het scherm over",
+          "kijker": "Munten stromen omhoog en het bedrag loopt op",
           "bron": "ANSA"
         },
         {
-          "op": "Zijn partner",
-          "vorm": "foto",
-          "passage": "Zijn partner is als verdachte uitgeleverd",
-          "kijker": "Twee rechercheurs op de rug gezien",
-          "bron": "Corriere delle Alpi"
+          "op": "verdachte",
+          "vorm": "object",
+          "passage": "als verdachte uitgeleverd aan Duitsland",
+          "kijker": "Een politieauto gaat van Italië naar Duitsland, schematisch",
+          "bron": "ANSA"
         }
       ],
       "bronnen": [
@@ -405,6 +519,52 @@
             "zoom": 0.02,
             "draai": 0
           }
+        },
+        {
+          "op": "Voor een",
+          "naar": {
+            "plaats": [
+              11.72,
+              43.42
+            ],
+            "breedte": 48,
+            "kanteling": 46,
+            "hoogte": 0.58,
+            "draaiing": 0
+          },
+          "duur": 1.3,
+          "zweef": {
+            "zoom": 0.03,
+            "draai": 0.8
+          }
+        },
+        {
+          "op": "Zijn partner",
+          "naar": {
+            "plaats": [
+              11.0,
+              47.0
+            ],
+            "breedte": 1320,
+            "kanteling": 20,
+            "hoogte": 0.45,
+            "draaiing": 0
+          },
+          "duur": 1.3,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Italië",
+          "bij": "Zijn partner"
+        },
+        {
+          "gebied": "Duitsland",
+          "bij": "uitgeleverd"
         }
       ],
       "markeringen": [
@@ -416,19 +576,38 @@
           ],
           "bij": "begin",
           "tot": "vakantie"
+        },
+        {
+          "naam": "Italië",
+          "plaats": [
+            8.3,
+            45.0
+          ],
+          "bij": "partner is",
+          "klein": true
+        },
+        {
+          "naam": "Duitsland",
+          "plaats": [
+            11.6,
+            51.2
+          ],
+          "bij": "uitgeleverd",
+          "klein": true
         }
       ],
       "kaartjes": [
         {
           "soort": "cijfer",
           "bij": "anderhalf",
-          "eerder": 0.3,
+          "eerder": 0.2,
           "tot": "Zijn partner",
           "waarde": "€ 1,5 mln",
-          "per": "aan crypto",
-          "onder": "zou hij hebben overgemaakt",
+          "onder": "zou zijn overgemaakt",
           "bron": "ANSA, 28 december",
-          "overname": true
+          "groot": true,
+          "maat": 230,
+          "oploopt": true
         }
       ],
       "vensters": [
@@ -436,7 +615,7 @@
           "beeld": "dorp",
           "bij": "vakantie",
           "eerder": 0.2,
-          "tot": "anderhalf",
+          "tot": "Voor een",
           "plek": "midden",
           "titel": "Civitella in Val di Chiana",
           "label": "Archiefbeeld",
@@ -449,28 +628,6 @@
             0.5,
             0.55
           ],
-          "zoom": 1,
-          "naar": {
-            "bij": "Voor een",
-            "focus": [
-              0.46,
-              0.4
-            ],
-            "zoom": 2.3,
-            "duur": 2.6
-          }
-        },
-        {
-          "beeld": "agenten",
-          "bij": "Zijn partner",
-          "eerder": 0.1,
-          "plek": "midden",
-          "titel": "Recherche in Italië",
-          "label": "Illustratief beeld",
-          "focus": [
-            0.4,
-            0.5
-          ],
           "zoom": 1.05
         }
       ],
@@ -482,12 +639,50 @@
         {
           "soort": "luchtfoto",
           "data": "civitella"
+        },
+        {
+          "soort": "val",
+          "plaats": [
+            11.72,
+            43.42
+          ],
+          "bij": "Voor een",
+          "dichtBij": "val",
+          "tot": "Zijn partner",
+          "maat": 11
+        },
+        {
+          "soort": "munten",
+          "plaats": [
+            11.72,
+            43.42
+          ],
+          "bij": "anderhalf",
+          "tot": "Zijn partner",
+          "duur": 2.4,
+          "hoogte": 6,
+          "naar": [
+            0.68,
+            0.36
+          ]
+        },
+        {
+          "soort": "rit",
+          "data": "uitlevering",
+          "bij": "verdachte",
+          "maat": 190,
+          "duur": 1.7,
+          "bijschrift": "Schematisch, de echte route is niet bekend"
         }
       ],
       "geluiden": [
         {
           "bij": "begin",
           "soort": "overgang"
+        },
+        {
+          "bij": "val",
+          "soort": "detail"
         },
         {
           "bij": "anderhalf",
@@ -520,36 +715,43 @@
         "speelrichting": "Scherp bij de vraag, beheerst bij het rijtje landen, kritisch bij de drones"
       },
       "handeling": {
-        "eerst": "De Amerikaanse ambassadeur met een kaart van Cuba in zijn hand",
-        "verandert": "Rusland, China en Frankrijk lichten één voor één op, daarna de drone uit het bewijs van Trump",
-        "eind": "Zuid-Amerika met de twee landen die de aanval wel steunen"
+        "eerst": "Een inslag op de haven van Havana, daarna rook",
+        "verandert": "Rusland, China en Frankrijk krijgen één voor één een rood kruis, daarna de drone uit het bewijs van Trump",
+        "eind": "Argentinië en Colombia krijgen een groen vinkje"
       },
       "overgang": {
-        "soort": "beeld",
-        "waarom": "De aandacht zit bij de zaal in New York, de kaart geeft daarna de verhoudingen"
+        "soort": "doorvliegen",
+        "waarom": "De camera gaat naar de haven waar het over gaat, daarna geeft de wereldbol de verhoudingen"
       },
-      "idee": "De landen lichten op de wereldbol op zodra ze stelling nemen, eerst tegen en daarna voor.",
+      "idee": "Elk land zet zijn stempel op de wereldbol zodra het wordt genoemd, eerst drie keer rood en dan twee keer groen.",
       "draaiboek": [
         {
-          "op": "begin",
-          "vorm": "foto",
-          "passage": "Wie steunt",
-          "kijker": "De ambassadeur met de kaart van Cuba",
-          "bron": "ABC News"
-        },
-        {
           "op": "aanval",
-          "vorm": "foto",
+          "vorm": "object",
           "passage": "de aanval op Cuba",
-          "kijker": "Het beeld gaat naar de kaart van Cuba in zijn hand",
-          "bron": "ABC News"
+          "kijker": "Een inslag op de haven van Havana, met rook",
+          "bron": "NOS"
         },
         {
           "op": "Rusland",
-          "vorm": "kaart",
+          "vorm": "object",
           "passage": "Rusland, China en ook bondgenoot Frankrijk",
-          "kijker": "De landen lichten op als ze worden genoemd",
+          "kijker": "Een rood kruis op Rusland, daarna op China",
           "bron": "NOS"
+        },
+        {
+          "op": "Frankrijk",
+          "vorm": "object",
+          "passage": "bondgenoot Frankrijk",
+          "kijker": "Ook Frankrijk krijgt een rood kruis",
+          "bron": "NOS"
+        },
+        {
+          "op": "internationaal",
+          "vorm": "foto",
+          "passage": "het internationaal recht",
+          "kijker": "De ambassadeur met de kaart van Cuba in de Veiligheidsraad",
+          "bron": "ABC News"
         },
         {
           "op": "drones",
@@ -560,9 +762,9 @@
         },
         {
           "op": "Argentinië",
-          "vorm": "kaart",
+          "vorm": "object",
           "passage": "Argentinië en Colombia",
-          "kijker": "De twee landen lichten op in Zuid-Amerika",
+          "kijker": "Een groen vinkje op de twee landen in Zuid-Amerika",
           "bron": "NOS"
         }
       ],
@@ -629,15 +831,15 @@
           "op": "begin",
           "naar": {
             "plaats": [
-              -79.5,
-              23.0
+              -81.0,
+              22.6
             ],
-            "breedte": 1500,
-            "kanteling": 25,
-            "hoogte": 0.6,
+            "breedte": 900,
+            "kanteling": 30,
+            "hoogte": 0.56,
             "draaiing": 0
           },
-          "duur": 1.4,
+          "duur": 1.0,
           "zweef": {
             "zoom": 0.02,
             "draai": 0
@@ -673,22 +875,40 @@
             "hoogte": 0.5,
             "draaiing": 0
           },
-          "duur": 2.2,
+          "duur": 1.8,
           "zweef": {
             "zoom": 0.04,
             "draai": 0.6
           }
         },
         {
+          "op": "Trump",
+          "naar": {
+            "plaats": [
+              -81.0,
+              22.6
+            ],
+            "breedte": 1000,
+            "kanteling": 34,
+            "hoogte": 0.36,
+            "draaiing": 0
+          },
+          "duur": 1.0,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        },
+        {
           "op": "Steun komt",
           "naar": {
             "plaats": [
-              -64,
-              -14
+              -62,
+              -16
             ],
-            "breedte": 7500,
+            "breedte": 8600,
             "kanteling": 10,
-            "hoogte": 0.5,
+            "hoogte": 0.44,
             "draaiing": 0
           },
           "duur": 1.6,
@@ -703,6 +923,11 @@
           "gebied": "Cuba",
           "bij": "begin",
           "tot": "Rusland"
+        },
+        {
+          "gebied": "Cuba",
+          "bij": "Trump",
+          "tot": "Steun komt"
         },
         {
           "gebied": "Rusland",
@@ -728,84 +953,111 @@
           "bij": "Colombia"
         }
       ],
-      "markeringen": [
+      "objecten": [
         {
-          "naam": "Rusland",
+          "soort": "inslag",
+          "plaats": [
+            -82.34,
+            23.14
+          ],
+          "bij": "aanval",
+          "tot": "Rusland",
+          "maat": 75
+        },
+        {
+          "soort": "rook",
+          "plaats": [
+            -82.34,
+            23.14
+          ],
+          "bij": "Cuba",
+          "tot": "Rusland",
+          "straal": 55
+        },
+        {
+          "soort": "rook",
+          "plaats": [
+            -82.34,
+            23.14
+          ],
+          "bij": "recht",
+          "tot": "Steun komt",
+          "straal": 55
+        },
+        {
+          "soort": "oordeel",
           "plaats": [
             90,
             62
           ],
           "bij": "Rusland",
           "tot": "Trump",
-          "klein": true
+          "teken": "kruis",
+          "naam": "Rusland"
         },
         {
-          "naam": "China",
+          "soort": "oordeel",
           "plaats": [
             103,
             35
           ],
           "bij": "China",
           "tot": "Trump",
-          "klein": true
+          "teken": "kruis",
+          "naam": "China"
         },
         {
-          "naam": "Frankrijk",
+          "soort": "oordeel",
           "plaats": [
             2.5,
             46.6
           ],
           "bij": "Frankrijk",
           "tot": "Trump",
-          "klein": true
+          "teken": "kruis",
+          "naam": "Frankrijk"
         },
         {
-          "naam": "Argentinië",
+          "soort": "oordeel",
           "plaats": [
             -65,
             -35
           ],
           "bij": "Argentinië",
-          "klein": true
+          "teken": "vink",
+          "naam": "Argentinië"
         },
         {
-          "naam": "Colombia",
+          "soort": "oordeel",
           "plaats": [
             -73,
             4
           ],
           "bij": "Colombia",
-          "klein": true
+          "teken": "vink",
+          "naam": "Colombia"
         }
       ],
       "vensters": [
         {
           "beeld": "waltz",
-          "bij": "begin",
-          "tot": "Rusland",
+          "bij": "internationaal",
+          "eerder": 0.1,
+          "tot": "Trump",
           "plek": "midden",
           "titel": "Mike Waltz, VN-ambassadeur VS",
           "focus": [
-            0.6,
-            0.45
+            0.72,
+            0.35
           ],
-          "zoom": 1,
-          "naar": {
-            "bij": "aanval",
-            "focus": [
-              0.8,
-              0.24
-            ],
-            "zoom": 2.3,
-            "duur": 1.0
-          }
+          "zoom": 1.3
         },
         {
           "beeld": "drone",
           "bij": "drones",
-          "eerder": 0.3,
+          "eerder": 0.1,
           "tot": "Steun komt",
-          "plek": "midden",
+          "plek": "onder",
           "titel": "Foto gedeeld door Trump",
           "label": "Foto",
           "uitleg": "niet geverifieerd",
@@ -818,7 +1070,7 @@
       ],
       "geluiden": [
         {
-          "bij": "Rusland",
+          "bij": "Cuba",
           "soort": "overgang"
         },
         {
@@ -849,14 +1101,14 @@
       },
       "handeling": {
         "eerst": "Greaves mikt met een dartpijl op het WK",
-        "verandert": "Terug naar 2016 met Van Gerwen, daarna haar ongeloof na de historische zege",
-        "eind": "Het teleurgestelde gezicht van Van Gerwen"
+        "verandert": "Op Londen verschijnt een groot dartbord en haar pijl komt naast die van Van Gerwen",
+        "eind": "De pijl van Van Gerwen valt eraf en die van Greaves blijft zitten"
       },
       "overgang": {
         "soort": "beeld",
-        "waarom": "Dit verhaal draait om twee gezichten en niet om een plek"
+        "waarom": "Dit verhaal begint bij haar gezicht, daarna komt het dartbord op de kaart"
       },
-      "idee": "Het meisje van toen en de kampioen van toen wisselen van plek, van 2016 naar zijn gezicht vanavond.",
+      "idee": "Twee pijlen in één dartbord op Londen, en die van de leermeester valt er als eerste uit.",
       "draaiboek": [
         {
           "op": "begin",
@@ -873,17 +1125,17 @@
           "bron": "BBC Sport"
         },
         {
-          "op": "Nu haalde",
-          "vorm": "foto",
-          "passage": "Nu haalde Beau Greaves als eerste vrouw",
-          "kijker": "Haar handen op haar hoofd",
+          "op": "eerste",
+          "vorm": "object",
+          "passage": "als eerste vrouw ooit",
+          "kijker": "Haar pijl slaat in het dartbord op Londen",
           "bron": "Sky Sports"
         },
         {
           "op": "laatste",
           "vorm": "foto",
           "passage": "laatste zestien",
-          "kijker": "Het beeld gaat naar haar gezicht",
+          "kijker": "Haar handen op haar hoofd",
           "bron": "Sky Sports"
         },
         {
@@ -894,10 +1146,10 @@
           "bron": "NOS"
         },
         {
-          "op": "Die lag",
-          "vorm": "foto",
+          "op": "eerder",
+          "vorm": "object",
           "passage": "Die lag er een ronde eerder uit",
-          "kijker": "Zijn teleurgestelde gezicht",
+          "kijker": "De pijl van Van Gerwen valt van het bord",
           "bron": "NOS"
         }
       ],
@@ -965,14 +1217,49 @@
             ],
             "breedte": 600,
             "kanteling": 25,
-            "hoogte": 0.5,
+            "hoogte": 0.59,
             "draaiing": 0
           },
           "duur": 1.6,
           "zweef": {
-            "zoom": 0.02,
-            "draai": 0
+            "zoom": 0.003,
+            "draai": 1.2
           }
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "dartbord",
+          "plaats": [
+            -0.13,
+            51.59
+          ],
+          "bij": "Nu haalde",
+          "eerder": 0.1,
+          "maat": 135,
+          "pijlen": [
+            {
+              "naam": "Van Gerwen",
+              "onderregel": "derde ronde",
+              "kleur": "groen",
+              "raakBij": "haalde",
+              "valtBij": "eerder",
+              "plek": [
+                -0.3,
+                -0.2
+              ]
+            },
+            {
+              "naam": "Greaves",
+              "onderregel": "laatste zestien",
+              "kleur": "oranje",
+              "raakBij": "eerste",
+              "plek": [
+                0.12,
+                0.02
+              ]
+            }
+          ]
         }
       ],
       "vensters": [
@@ -999,7 +1286,7 @@
         },
         {
           "beeld": "greaves-wint",
-          "bij": "Nu haalde",
+          "bij": "laatste",
           "eerder": 0.1,
           "tot": "Daar verloor",
           "plek": "midden",
@@ -1008,21 +1295,12 @@
             0.5,
             0.45
           ],
-          "zoom": 1.02,
-          "naar": {
-            "bij": "laatste",
-            "focus": [
-              0.5,
-              0.45
-            ],
-            "zoom": 1.7,
-            "duur": 1.6
-          }
+          "zoom": 1.1
         },
         {
           "beeld": "greaves-cross",
           "bij": "Daar verloor",
-          "tot": "Die lag",
+          "tot": "En Van",
           "plek": "midden",
           "titel": "Greaves en Rob Cross",
           "focus": [
@@ -1033,9 +1311,10 @@
         },
         {
           "beeld": "van-gerwen",
-          "bij": "Die lag",
+          "bij": "En Van",
           "eerder": 0.1,
-          "plek": "boven",
+          "tot": "Die lag",
+          "plek": "midden",
           "titel": "Michael van Gerwen",
           "focus": [
             0.52,
@@ -1054,7 +1333,7 @@
           "soort": "detail"
         },
         {
-          "bij": "Die lag",
+          "bij": "eerder",
           "soort": "onthulling"
         }
       ]

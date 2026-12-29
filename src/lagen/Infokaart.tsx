@@ -17,6 +17,13 @@ export const streepkleur = (v: number) => {
   return `rgb(${ka.map((c, k) => Math.round(c + (kb[k] - c) * p)).join(',')})`;
 };
 
+/** Het getal in een tekst als "€ 1,5 mln" op weg naar zijn waarde, met evenveel decimalen. */
+const oplopend = (waarde: string, p: number) =>
+  waarde.replace(/\d[\d.]*(,\d+)?/, (g, na: string | undefined) => {
+    const n = na ? na.length - 1 : 0;
+    return (Number(g.replaceAll('.', '').replace(',', '.')) * p).toLocaleString('nl-NL', {minimumFractionDigits: n, maximumFractionDigits: n});
+  });
+
 export type Jaarreeks = {jaar: number; graden: number}[];
 
 export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks?: Jaarreeks; geteld?: number}> = ({kaart, van, tot, reeks, geteld}) => {
@@ -24,6 +31,7 @@ export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks
   if (f < van || f >= tot) return null;
   const zicht = interpolate(f, [van, van + 8, tot - 7, tot], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const y = interpolate(f, [van, van + 14], [36, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const waarde = kaart.soort === 'cijfer' ? (kaart.oploopt ? oplopend(kaart.waarde, interpolate(f, [van, van + 34], [0, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)})) : kaart.waarde) : '';
   // Een bedrag dat de kern van het bericht is krijgt de hele breedte, met eenheid en ingangsdatum erbij.
   if (kaart.soort === 'cijfer' && kaart.overname) {
     const breed = BREED - veilig.links - veilig.rechts;
@@ -32,7 +40,7 @@ export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks
     return (
       <div style={{position: 'absolute', left: veilig.links, width: breed, top: 560, opacity: zicht, textShadow: schaduw, transform: `scale(${groei})`, transformOrigin: '0 40%'}}>
         {kaart.vanaf && <div style={{display: 'inline-block', fontFamily: letter.tekst, fontWeight: 700, fontSize: 52, color: kleur.inkt, background: kleur.creme, borderRadius: 12, padding: '4px 24px 10px', textShadow: 'none'}}>{kaart.vanaf}</div>}
-        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: maat, lineHeight: 0.95, color: kleur.oranje, whiteSpace: 'nowrap', marginTop: 20}}>{kaart.waarde}</div>
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: maat, lineHeight: 0.95, color: kleur.oranje, whiteSpace: 'nowrap', marginTop: 20}}>{waarde}</div>
         {kaart.per && <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 170, lineHeight: 0.95, color: kleur.creme}}>{kaart.per}</div>}
         <div style={{...labelstijl, fontWeight: 700, fontSize: 46, marginTop: 26}}>{kaart.onder}</div>
         <div style={{...bronstijl, color: kleur.creme, marginTop: 10}}>Bron: {kaart.bron}</div>
@@ -41,11 +49,12 @@ export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks
   }
   // Een groot getal staat los op de kaart, linksboven waar bij Nederland de zee ligt.
   if (kaart.soort === 'cijfer' && kaart.groot) {
+    const passend = Math.min(kaart.maat, fitText({text: kaart.waarde, withinWidth: BREED - veilig.links - veilig.rechts, fontFamily: letter.kop, fontWeight: 800}).fontSize);
     const maat = interpolate(f, [van, van + 12], [0.6, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
     return (
-      <div style={{position: 'absolute', left: veilig.links, top: 430, opacity: zicht, textShadow: schaduw}}>
+      <div style={{position: 'absolute', left: veilig.links, top: 430 + (400 - kaart.maat) * 0.2, opacity: zicht, textShadow: schaduw}}>
         <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.boven}</div>
-        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 400, lineHeight: 0.86, color: kleur.oranje, transform: `scale(${maat})`, transformOrigin: '0 60%', margin: '8px 0 16px -8px'}}>{geteld ?? kaart.waarde}</div>
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: passend, lineHeight: 0.86, whiteSpace: 'nowrap', fontVariantNumeric: kaart.oploopt ? 'tabular-nums' : undefined, color: kleur.oranje, transform: `scale(${maat})`, transformOrigin: '0 60%', margin: '8px 0 16px -8px'}}>{geteld ?? waarde}</div>
         <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.onder}</div>
         <div style={{...bronstijl, color: kleur.creme, marginTop: 8}}>Bron: {kaart.bron}</div>
       </div>

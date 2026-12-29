@@ -21,6 +21,7 @@ const bericht = (i: number) => ({
   bronnen: [{titel: 'Test', uitgever: 'Test', url: `https://example.org/${i}`, soort: 'primair', gepubliceerd: '2027-02-03'}],
   verhaal: {vraag: 'v', feit: 'f', gevolg: 'g', opening: 'vraag', moment: 'm', antwoordBij: 'drie', gevoel: 'spanning', speelrichting: 's'}, keuze: {door: 'claude'} as Record<string, unknown>, handeling: {eerst: 'a', verandert: 'b', eind: 'c'}, overgang: {soort: 'beeld', waarom: 'w'}, idee: 'i',
   zinnen: [{tekst: 'Een twee drie vier.'}],
+  objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}, {soort: 'oordeel', plaats: [7, 53], bij: 'twee', teken: 'kruis'}],
   vensters: [{beeld: 'foto', bij: 'begin', titel: 'Test', naar: {bij: 'twee', focus: [0.5, 0.5], zoom: 2}}],
   draaiboek: [['begin', 'foto'], ['twee', 'foto'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
 });
@@ -37,6 +38,14 @@ test('precies vier berichten', () => {
   const extra = maak(4);
   extra.scenes.push({...bericht(5), kop: undefined} as never);
   assert.match(fouten(extra), /precies 4 berichten/);
+});
+
+test('elk bericht heeft een animatie op de kaart of een reden waarom dat niet kan', () => {
+  const zonder = maak(4);
+  Object.assign(zonder.scenes[1], {objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}]});
+  assert.match(fouten(zonder), /"b2" heeft geen animatie op de kaart/);
+  Object.assign(zonder.scenes[1], {objecten: [], zonderKaartactie: 'Er is geen plek of beweging in de bronnen'});
+  assert.equal(fouten(zonder), '');
 });
 
 test('eerdere afleveringen blijven geldig en een nieuwe kan niet terug naar de oude werkwijze', () => {

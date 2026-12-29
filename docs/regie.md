@@ -76,6 +76,13 @@ Beschrijf wat de kijker eerst ziet, wat er verandert en hoe het eindigt. Toets h
 | Een landschap dat verandert | Twee luchtfoto's over elkaar, met de oude en nieuwe rand | `luchtfoto` met `onthulBij`, `gebied` met `stippellijn` en `lijn` |
 | Weer | Sneeuw of regen, vastgezet aan het gebied, met meting of verwachting erbij | `neerslag` |
 | Brand | Rook op de plek zelf | `rook` |
+| Een politiecontrole op een weg | Verkeer op de echte weg, een motoragent haalt er een auto uit, zwaailichten staan klaar | `controle` op een route, met `politie` |
+| Iets dat in beslag is genomen | Dozen stapelen zich per gebied op, met erbij wat één doos betekent | `dozen` |
+| Een uitlevering of vervoer zonder bekende route | Politieauto op een lijn, met het bijschrift dat het schematisch is | `rit` op een `verbinding` |
+| Een lokval of bedrog | Een klem om een voorwerp klapt dicht op het woord, zonder personen | `val`, zo nodig met `munten` en `cijfer` met `oploopt` |
+| Een aanval | Eén inslag met rook, zonder explosiegeluid en zonder slachtoffers | `inslag` met `rook` |
+| Landen die stelling nemen | Een stempel per land op het moment dat het wordt genoemd | `oordeel` |
+| Darts, wie er verder komt | Dartbord op de stad van het toernooi, pijlen blijven steken of vallen | `dartbord` |
 | Verschil tussen gebieden | Inkleuring die iets betekent | `gebied` |
 | Een detail aan een product of plek | Close-up die naar het detail toe beweegt | `vensters` met `naar` en `kring` |
 | Een prijs, aantal of ander verschil | Schermvullende staven die op het genoemde woord hun waarde tonen | `grafiek` |
