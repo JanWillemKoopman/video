@@ -306,5 +306,35 @@
       "bestand": "prive/greaves-cross-concept.jpg",
       "sha256": "9a7716898c2e0372edbd78189609c07f0862f79725f490ed263977490dcb0f29"
     }
+  },
+  "dorp": {
+    "soort": "foto",
+    "breedte": 5472,
+    "hoogte": 3648,
+    "titel": "Het dorp Civitella in Val di Chiana op zijn heuvel",
+    "toont": "Het dorp Civitella in Val di Chiana op zijn heuvel",
+    "bronpagina": "https://commons.wikimedia.org/wiki/File:Civitella_in_val_di_chiana,_veduta_01.jpg",
+    "bestandsUrl": "https://commons.wikimedia.org/wiki/File:Civitella_in_val_di_chiana,_veduta_01.jpg",
+    "artikel": {
+      "url": "https://commons.wikimedia.org/wiki/File:Civitella_in_val_di_chiana,_veduta_01.jpg",
+      "titel": "Civitella in val di chiana, veduta 01",
+      "uitgever": "Wikimedia Commons",
+      "gepubliceerd": "2019-08-06"
+    },
+    "onderschrift": "",
+    "maker": "Sailko",
+    "persbureau": "",
+    "credit": "Sailko",
+    "datumOpname": "2019-08-06, volgens Wikimedia Commons",
+    "archief": "Archiefbeeld 2019",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het dorp waar het volgens de onderzoekers gebeurde ziet er op dit beeld uit als een vakantiekaart",
+    "vastgelegd": "2026-12-29",
+    "toestemming": {
+      "status": "nog te vragen"
+    }
   }
 }
