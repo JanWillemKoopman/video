@@ -2,6 +2,12 @@
 
     python scripts/spraak.py afleveringen/<naam>.json
 
+    python scripts/spraak.py afleveringen/<naam>.json --vast      (legt stem en woordtijden vast in opname/<naam>/)
+    python scripts/spraak.py afleveringen/<naam>.json --opnieuw   (maakt een nieuwe stem, ook als er een vaste is)
+
+Een vaste stem wordt bij elke volgende keer gebruikt zolang de gesproken tekst gelijk is, ook op een andere machine
+en ook als de algemene stem of uitspraak later verandert.
+
 Schrijft public/werk/<naam>/voice-over.wav en tijdlijn.json. De woordtijden komen
 uit de duurvoorspelling van het stemmodel zelf (foneemuitlijning), dus uit de audio
 zoals die echt is gegenereerd.
@@ -25,6 +31,7 @@ BASIS = Path(__file__).resolve().parent.parent
 VOORDRACHT = {"vlot": 0.94, "rustig": 1.05, "gevolg": 1.07}
 # Zoveel harder klinkt een woord met nadruk, in decibel.
 NADRUK = 2.5
+MAXDUUR = 60
 MODELLEN = BASIS / ".cache" / "piper"
 
 
@@ -102,12 +109,67 @@ def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
     return [(int(grens[i]), int(grens[i + 1])) for i in range(len(woorden))], False
 
 
-def main(invoer: Path):
+def vingerafdruk(aflevering: dict) -> str:
+    """Alles in de aflevering zelf wat je hoort van de stem. Beeld, camera en geluidseffecten tellen niet mee."""
+    zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk") if k in z}
+    deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop") if k in aflevering},
+            "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), "zinnen": [zin(z) for z in s["zinnen"]]} for s in aflevering["scenes"]]}
+    return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def standaard(aflevering: dict) -> bool:
+    """Zelfde regel als isStandaard in src/aflevering.ts."""
+    return aflevering["soort"] == "nieuws" and aflevering.get("werkwijze") == 2 and "proefscene" not in aflevering
+
+
+def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur: float, vast: bool, hergebruikt: bool):
+    """Mengt de geluidseffecten, schrijft de tijdlijn en legt de stem vast als dat gevraagd is."""
+    naam = invoer.stem
+    werk = BASIS / "public" / "werk" / naam
+    wav, mix, opname = werk / "voice-over.wav", werk / "mix.wav", BASIS / "opname" / naam
+    mix.unlink(missing_ok=True)
+    effecten = montage.meng(aflevering, segmenten, wav, mix) if any(s.get("geluiden") for s in aflevering["scenes"]) else 0
+    (werk / "tijdlijn.json").write_text(json.dumps({
+        "aflevering": naam,
+        "stem": stemnaam,
+        "audio": f"werk/{naam}/voice-over.wav",
+        **({"mix": f"werk/{naam}/mix.wav"} if effecten else {}),
+        "duur": duur,
+        "scenes": segmenten,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    (werk / "aflevering.json").write_text(invoer.read_text(encoding="utf-8"), encoding="utf-8")
+    spraak = sum(z["eind"] - z["begin"] for s in segmenten for z in s["zinnen"])
+    print(f"{wav.relative_to(BASIS)}: {duur:.2f} s totaal, {spraak:.2f} s spraak{f', {effecten} geluidseffecten in mix.wav' if effecten else ''}{', vastgelegde stem gebruikt' if hergebruikt else ''}")
+    if not standaard(aflevering):
+        if vast:
+            raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
+        return
+    print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
+    if duur > MAXDUUR:
+        raise SystemExit(f"Te lang, hooguit {MAXDUUR} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
+    if vast and not hergebruikt:
+        opname.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "flac", "-compression_level", "8", "-map_metadata", "-1", opname / "voice-over.flac"], check=True)
+        (opname / "tijdlijn.json").write_text(json.dumps({"vingerafdruk": vingerafdruk(aflevering), "stem": stemnaam, "duur": duur, "scenes": segmenten}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Stem en woordtijden vastgelegd in {opname.relative_to(BASIS)}/. Zet die map in git.")
+
+
+def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
+    aflevering = lees(invoer)
+    opname = BASIS / "opname" / invoer.stem
+    if (opname / "tijdlijn.json").exists() and not opnieuw:
+        bewaard = lees(opname / "tijdlijn.json")
+        if bewaard["vingerafdruk"] == vingerafdruk(aflevering):
+            wav = BASIS / "public" / "werk" / invoer.stem / "voice-over.wav"
+            wav.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", opname / "voice-over.flac", "-c:a", "pcm_s16le", wav], check=True)
+            return rond_af(invoer, aflevering, bewaard["stem"], bewaard["scenes"], bewaard["duur"], vast, True)
+        print("LET OP, de gesproken tekst is veranderd sinds de stem is vastgelegd. Er komt een nieuwe stem. Leg die met --vast opnieuw vast.")
+
     import onnxruntime
     from piper_tts import PiperVoice
     from piper_tts.config import SynthesisConfig
 
-    aflevering = lees(invoer)
     instelling = {**lees(BASIS / "config" / "stem.json"), **aflevering.get("stem", {})}
     uitspraak = {**lees(BASIS / "config" / "uitspraak.json"), **aflevering.get("uitspraak", {})}
     werk = BASIS / "public" / "werk" / invoer.stem
@@ -200,22 +262,9 @@ def main(invoer: Path):
                     f"volume={winst:.2f}dB,alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "pcm_s16le", wav], check=True)
     ruw.unlink()
 
-    mix = werk / "mix.wav"
-    mix.unlink(missing_ok=True)
-    effecten = montage.meng(aflevering, segmenten, wav, mix) if any(s.get("geluiden") for s in aflevering["scenes"]) else 0
-    (werk / "tijdlijn.json").write_text(json.dumps({
-        "aflevering": invoer.stem,
-        "stem": instelling["stem"],
-        "audio": f"werk/{invoer.stem}/voice-over.wav",
-        **({"mix": f"werk/{invoer.stem}/mix.wav"} if effecten else {}),
-        "duur": round(len(geluid) / hz, 3),
-        "scenes": segmenten,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
-    (werk / "aflevering.json").write_text(invoer.read_text(encoding="utf-8"), encoding="utf-8")
-    spraak = sum(z["eind"] - z["begin"] for s in segmenten for z in s["zinnen"])
-    print(f"{wav.relative_to(BASIS)}: {len(geluid) / hz:.2f} s totaal, {spraak:.2f} s spraak{f', {effecten} geluidseffecten in mix.wav' if effecten else ''}")
     for zin in waarschuwing:
         print(f"Let op, woordtijden geschat in plaats van gemeten: {zin}")
+    rond_af(invoer, aflevering, instelling["stem"], segmenten, round(len(geluid) / hz, 3), vast, False)
 
 
 def meet_lufs(pad: Path) -> float:
@@ -224,4 +273,4 @@ def meet_lufs(pad: Path) -> float:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    main(Path(next(a for a in sys.argv[1:] if not a.startswith("--"))).resolve(), "--vast" in sys.argv, "--opnieuw" in sys.argv)

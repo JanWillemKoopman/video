@@ -29,7 +29,13 @@ const bronkaart = z.object({
   soort: z.literal('bronkaart'), afzender: z.string(), datum: z.string(), tekst: z.string(), regel: z.string().optional(),
   vanPlaats: plaats.optional().describe('de plek op de kaart waar de bronkaart uit voortkomt'),
 });
-const kaartje = z.discriminatedUnion('soort', [cijfer.extend(wanneer), streepjes.extend(wanneer), camerabril.extend(wanneer), bronkaart.extend(wanneer)]);
+/** Een vergelijking of ontwikkeling in staven vanaf nul, voor elk onderwerp met echte waarden. */
+const grafiek = z.object({
+  soort: z.literal('grafiek'), boven: z.string().describe('wat er gemeten is en over welke periode'), eenheid: z.string(), bron: z.string(),
+  decimalen: z.number().int().min(0).max(3).default(0),
+  punten: z.array(z.object({naam: z.string(), waarde: z.number().min(0), bij: moment.optional().describe('op dit woord staat de waarde leesbaar in beeld'), hoofd: z.boolean().default(false).describe('het punt waar het bericht om draait'), voorlopig: z.boolean().default(false)})).min(2).max(130),
+});
+const kaartje = z.discriminatedUnion('soort', [cijfer.extend(wanneer), streepjes.extend(wanneer), camerabril.extend(wanneer), bronkaart.extend(wanneer), grafiek.extend(wanneer)]);
 const punt = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).describe('[van links, van boven], als deel van het beeld');
 /** Venster met een foto of videofragment uit public/beeld/<editie>/beeld.json. */
 const venster = z.object({
@@ -45,7 +51,7 @@ const venster = z.object({
   gebruik: z.enum(['beeld', 'alternatief']).default('beeld').describe('alternatief: bewust gekozen in plaats van het beeld, met de reden in gebruikReden'),
   gebruikReden: z.string().optional(),
   uitsnedeVoor: z.string().optional().describe('de eerste acht tekens van de sha256 van het bestand waarvoor focus, zoom, naar, kring, label en timing zijn nagekeken. Na een vervanging klopt dit niet meer en vraagt de render om een nieuwe controle'),
-  alternatief: z.discriminatedUnion('soort', [cijfer, streepjes, camerabril, bronkaart]).describe('verschijnt als het beeld ontbreekt of niet te laden is'),
+  alternatief: z.discriminatedUnion('soort', [cijfer, streepjes, camerabril, bronkaart, grafiek]).optional().describe('werkwijze 1: verschijnt als het beeld ontbreekt of niet te laden is. Werkwijze 2: verschijnt alleen als gebruik op alternatief staat'),
 });
 const geo = z.string().describe('bestand uit public/geo/<editie>/, gemaakt met scripts/geodata.py');
 /** Alles wat op de kaart gebeurt. Deze onderdelen zitten vast aan de wereld en bewegen met de camera mee. */
@@ -72,7 +78,7 @@ const object = z.discriminatedUnion('soort', [
 ]);
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
-  op: moment, passage: z.string(), kijker: z.string().describe('wat de kijker hier wil zien of begrijpen'),
+  op: moment, passage: z.string(), kijker: z.string().describe('wat op dit woord al herkenbaar in beeld is'),
   vorm: z.enum(['kaart', 'video', 'foto', 'bronkaart', 'cijfer', 'grafiek', 'titel', 'object']), bron: z.string(),
 });
 const bron = z.object({
@@ -89,7 +95,7 @@ const geluid = z.object({bij: moment, soort: z.enum(['overgang', 'detail', 'onth
 /** Tempo van één zin. Een naam staat vast in scripts/spraak.py, een getal is een factor op het tempo van de stem en hoger is langzamer. */
 const voordracht = z.union([z.enum(['vlot', 'rustig', 'gevolg']), z.number().min(0.8).max(1.25)]);
 
-export const afleveringSchema = z.object({
+const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
   werkwijze: z.union([z.literal(1), z.literal(2)]).default(1).describe('2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
@@ -98,12 +104,18 @@ export const afleveringSchema = z.object({
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
   periode: z.object({van: z.iso.date(), tot: z.iso.date()}).optional(),
+  selectie: z.object({
+    soort: z.enum(['dag', 'week', 'periode']).describe('dag: de peildatum, eventueel met de dag ervoor. week: precies zeven dagen. periode: door de gebruiker opgegeven en dus leidend'),
+    peildatum: z.iso.date().describe('dag waarop de feiten voor het laatst zijn nagekeken'),
+    opdracht: z.string().describe('de vraag van de gebruiker, zodat later te zien is waarom deze periode geldt'),
+  }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
   stem: z.record(z.string(), z.unknown()).optional(),
   uitspraak: z.record(z.string(), z.string()).optional(),
   aanloop: z.number().optional(),
   uitloop: z.number().optional(),
-  opening: z.object({bovenregel: z.string(), kop: z.string(), onderregel: z.string().optional().describe('met onderregel staat de kop vrij boven de horizon, leesbaar vanaf het eerste frame'), tot: moment}),
+  /** Zonder opening begint de film op het beeld en de kop van het eerste bericht zelf. */
+  opening: z.object({bovenregel: z.string(), kop: z.string(), onderregel: z.string().optional().describe('met onderregel staat de kop vrij boven de horizon, leesbaar vanaf het eerste frame'), tot: moment}).optional(),
   slot: z.object({kop: z.string(), regel: z.string()}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
@@ -140,20 +152,27 @@ export const afleveringSchema = z.object({
     objecten: z.array(object).default([]),
     geluiden: z.array(geluid).default([]),
   })).min(1),
-}).superRefine((a, ctx) => {
+});
+
+export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
+  if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
+  for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   if (a.soort !== 'nieuws') return;
   if (!a.periode || !a.datum) return fout('Een nieuwsaflevering heeft een datum en een periode nodig.');
   const dagen = (Date.parse(a.periode.tot) - Date.parse(a.periode.van)) / 86400000;
-  if (dagen < 0 || dagen > 13 || a.periode.tot !== a.datum) fout('De periode eindigt op de afleveringsdatum en duurt hooguit twee weken.');
+  if (dagen < 0 || (dagen > 13 && a.selectie?.soort !== 'periode') || a.periode.tot !== a.datum) fout('De periode eindigt op de afleveringsdatum en duurt zonder uitdrukkelijke opdracht hooguit twee weken.');
   for (const s of a.scenes.filter((x) => x.kop)) {
     if (!s.kernclaim || !s.gebeurtenisdatum || !s.bronnen.length) fout(`Scène "${s.id}" mist een kernclaim, gebeurtenisdatum of bron.`);
     else if (s.gebeurtenisdatum < a.periode.van || s.gebeurtenisdatum > a.periode.tot) fout(`Scène "${s.id}" valt buiten de nieuwsperiode.`);
   }
+  // Alles van na de drie versies van 29 december volgt het vaste format, ook als iemand de werkwijze vergeet.
+  if (a.datum > '2026-12-29' && (a.werkwijze !== 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 2 nodig.');
+  if (isStandaard(a)) controleerFormat(a, dagen, fout);
   if (a.regie) {
     for (const s of a.scenes.filter((x) => x.kop)) {
-      const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes');
-      if (!s.idee || !s.vensters.length || !eigen || s.draaiboek.length < 3) fout(`Scène "${s.id}" mist een eigen visueel idee, een handeling op de kaart of in een grafiek, een echte foto of clip, of drie regels draaiboek.`);
+      const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes' || k.soort === 'grafiek') || (a.werkwijze === 2 && s.vensters.some((v) => v.naar));
+      if (!s.idee || !s.vensters.length || !eigen || s.draaiboek.length < 3) fout(`Scène "${s.id}" mist een eigen visueel idee, een handeling op de kaart, in een grafiek of naar een detail in het beeld, een echte foto of clip, of drie regels draaiboek.`);
     }
   }
   if (a.proefscene && !a.scenes.some((s) => s.id === a.proefscene!.scene)) fout(`De proefscène "${a.proefscene.scene}" bestaat niet.`);
@@ -172,7 +191,7 @@ export const afleveringSchema = z.object({
         video: s.vensters.map((v) => v.bij), foto: s.vensters.flatMap((v) => [v.bij, ...(v.naar ? [v.naar.bij] : [])]),
         bronkaart: s.kaartjes.filter((k) => k.soort === 'bronkaart').map((k) => k.bij),
         cijfer: s.kaartjes.filter((k) => k.soort === 'cijfer').map((k) => k.bij),
-        grafiek: s.kaartjes.flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
+        grafiek: s.kaartjes.flatMap((k) => (k.soort === 'grafiek' ? [k.bij, ...k.punten.flatMap((p) => p.bij ?? [])] : k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
         titel: ['begin', s.kopBij],
         object: s.objecten.flatMap((o) => (o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'netwerk' ? [o.dooftBij] : []), ...(o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])])).filter((m) => m !== undefined),
       };
@@ -181,11 +200,29 @@ export const afleveringSchema = z.object({
   }
 });
 export type Aflevering = z.infer<typeof afleveringSchema>;
+export const BERICHTEN = 4;
+export const MAXDUUR = 60;
+type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
+/** Een gewone nieuwe aflevering. Eerdere afleveringen en losse proefscènes houden hun eigen aantal berichten. */
+export const isStandaard = (a: Vorm) => a.soort === 'nieuws' && a.werkwijze === 2 && !a.proefscene;
+/** Het vaste format: vier berichten, een vastgelegde periode en geen los begin- of eindscherm. */
+function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
+  if (a.scenes.length !== BERICHTEN || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${BERICHTEN} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
+  if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
+  if (a.slot || !a.afsluiting) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');
+  if ((a.aanloop ?? 1) > 0.5) fout('Zet "aanloop" op hooguit 0.5, zodat de stem meteen met het eerste bericht begint.');
+  if (a.opening ? !a.opening.onderregel : a.scenes[0].kopBij !== 'begin') fout('De eerste kop is niet leesbaar vanaf het eerste frame. Geef "opening" een onderregel, of laat "opening" weg en zet kopBij op begin.');
+  const s = a.selectie;
+  if (!s) return fout('Leg in "selectie" vast of dit een dag, week of opgegeven periode is, met peildatum en opdracht.');
+  if (s.soort === 'dag' && dagen > 1) fout(`Een dagselectie beslaat de dag zelf en hooguit de dag ervoor, geen ${dagen + 1} dagen.`);
+  if (s.soort === 'week' && dagen !== 6) fout(`Een weekselectie beslaat precies zeven dagen, geen ${dagen + 1}.`);
+  for (const x of a.scenes) if ((x.gebeurtenisdatum ?? '') > s.peildatum || x.bronnen.some((b) => b.gepubliceerd > s.peildatum)) fout(`Scène "${x.id}" gebruikt iets van na de peildatum.`);
+}
 export type Standpunt = z.infer<typeof standpunt>;
 export type Kaartje = z.infer<typeof kaartje>;
 export type Venster = z.infer<typeof venster>;
 /** Een kaart zonder timing, zoals die ook als alternatief voor een beeld dient. */
-export type Inhoud = Venster['alternatief'];
+export type Inhoud = NonNullable<Venster['alternatief']>;
 /** Een beeld dat vlak voor de render is gecontroleerd en klaargezet. Video staat er als losse frames. */
 export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number;
   /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;

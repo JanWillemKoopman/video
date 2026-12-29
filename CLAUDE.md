@@ -2,43 +2,71 @@
 
 Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een Nederlandse Piper-stem.
 
+## Waar wat staat
+
+| Bestand | Bevat |
+| --- | --- |
+| `CLAUDE.md` | De vaste afspraken en de weg in de code |
+| `docs/regie.md` | Smaak en visuele keuzes. Lees dit vóór elke keuze over kop, stem, beeld, kaart, animatie, geluid of timing |
+| `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
+
+Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere bestanden naar.
+
+## Vaste afspraken
+
+### Format
+
+- Een nieuwe aflevering heeft precies vier Nederlandse nieuwsberichten en duurt hooguit 60 seconden. Het schema dwingt dit af bij `"werkwijze": 2`. Eerdere afleveringen houden hun eigen aantal.
+- `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
+- De film opent met het eerste bericht en sluit met de conclusie van het vierde, met de bronregel in datzelfde beeld.
+
+### Feiten
+
+- Verzin geen gebeurtenissen, cijfers of bronnen. Zonder toegankelijke bronnen krijgt een aflevering `"soort": "demo"`.
+- Nieuws en beeld verzamelen gebeurt vóór de render. Een render haalt nooit nieuws op en wijzigt nooit een afleveringsbestand.
+- Feiten, locaties, objecten, bronnen en timing staan in het afleveringsbestand. `src/` bevat alleen vormgeving.
+
+### Beeldrechten
+
+- Het beeld uit de oorspronkelijke publicatie is de voorkeur en blijft dat zolang de toestemming openstaat. Vervangen kan alleen bewust en met een reden.
+- Redactioneel gekozen, toestemming in behandeling en vrijgegeven zijn drie verschillende dingen. De gebruiker regelt de toestemming zelf, doe dat nooit namens hen.
+- Een testversie toont een proefvenster voor wat nog niet is vrijgegeven. Een publicatieversie (`--publicatie`) stopt daarop.
+- Zet een persfoto zonder toestemming nooit in deze openbare repository, ook niet als test.
+
+### Reproduceerbaarheid
+
+- Verander een gepubliceerde aflevering niet stilzwijgend. Vaste versies in `package-lock.json` en `requirements.txt` horen daarbij.
+- De stem van een nieuwe aflevering wordt vastgelegd in `opname/<naam>/`. Een latere render van dezelfde tekst gebruikt die stem en woordtijden, ook met een ander beeld.
+- Animatie komt altijd uit het framenummer, nooit uit CSS-animaties of de klok.
+
 ## Opbouw
 
-- `afleveringen/<naam>.json` bevat alle inhoud: tekst, locaties, camera, bronnen. Het schema staat in `src/aflevering.ts`.
+- `afleveringen/<naam>.json` bevat alle inhoud. Het schema met uitleg per veld staat in `src/aflevering.ts`.
+- `redactie/<naam>.md` bevat de kandidaten en de reden van de selectie.
 - `config/stem.json` kiest de stem. `config/uitspraak.json` bevat uitspraakregels voor alle afleveringen.
-- `scripts/spraak.py` maakt de voice-over en meet de woordtijden. `scripts/geluid.py` mengt korte montagegeluiden onder de stem. `scripts/render.ts` rendert. `scripts/controle.py` controleert.
-- `scripts/beeld.py` legt het beeld uit de publicatie vast als kandidaat, houdt de toestemming bij en haalt vrij beeld op. Alles staat in `public/beeld/<naam>/beeld.json`.
-- `scripts/voorbereiden.ts` controleert die beelden vlak voor de render. Wat nog niet is vrijgegeven wordt een proefvenster. Alleen afleveringen met werkwijze 1 vallen terug op het `alternatief`.
-- `scripts/geodata.py` legt luchtfoto's, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/Kaartobjecten.tsx` en `src/kaart/grond.ts` tekenen ze.
-- `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
-- `src/` bevat alleen vormgeving, nooit feiten of nieuwsteksten.
-- Voor een nieuwe weekaflevering of een nieuwsoverzicht van deze week geldt de skill `nieuwe-aflevering`.
-- `docs/regie.md` is de ontwerpfilosofie. Lees die vóór elke keuze over kop, stem, beeld, kaart, animatie, geluid of timing.
-
-## Regels
-
-- Nieuws verzamelen en renderen blijven gescheiden. Een render haalt nooit nieuws op en wijzigt nooit een afleveringsbestand.
-- De kop is feitelijk en klopt zonder geluid. De stem is pakkend en persoonlijk. Het beeld laat zien wat de stem niet uitlegt.
-- Het beeld uit de oorspronkelijke publicatie is de eerste keuze. Gekozen is niet vrijgegeven. De gebruiker vraagt zelf toestemming, doe dat nooit namens hen.
-- Een publicatieversie (`--publicatie`) bevat alleen beeld met een passende licentie of vastgelegde toestemming. Zet een persfoto zonder toestemming nooit in deze openbare repository, ook niet als test.
-- Vervang een voorkeursbeeld nooit ongemerkt. Kijk na een vervanging uitsnede, timing, label en ring opnieuw na.
-- Verzin geen gebeurtenissen, cijfers of bronnen. Zonder toegankelijke bronnen krijgt een aflevering `"soort": "demo"`.
-- Verander een gepubliceerde aflevering niet stilzwijgend. Vaste versies in `package-lock.json` en `requirements.txt` horen bij de reproduceerbaarheid.
-- Voer vóór een oplevering `npx tsc --noEmit` en de controle uit en bekijk zelf stilstaande beelden.
-- Elk bericht heeft een eigen visueel idee, een eigen handeling op de kaart of in een grafiek, en een echte foto of clip. Nieuwe afleveringen krijgen `"regie": true` en `"werkwijze": 2`. Locaties, objecten, bronnen en timing staan in het afleveringsbestand, nooit in `src/`.
-- Animatie komt altijd uit het framenummer, nooit uit CSS-animaties of de klok.
+- `scripts/overzicht.ts` zet de vier berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
+- `scripts/beeld.py` legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
+- `scripts/geodata.py` legt luchtfoto's, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
+- `scripts/spraak.py` maakt de stem en meet de woordtijden. `scripts/geluid.py` mengt montagegeluiden eronder.
+- `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
+- `tests/` bewaakt het format, de periodes en de omgang met toestemming.
 
 ## Opdrachten
 
 ```bash
 npm ci
 pip install -r requirements.txt
-python scripts/spraak.py afleveringen/2026-12-29-v3.json
-node scripts/render.ts 2026-12-29-v3 --beelden 1.2,14,26
-node scripts/render.ts 2026-12-29-v3
-python scripts/controle.py 2026-12-29-v3
+npm test
+npx tsc --noEmit
+node scripts/overzicht.ts <naam>
+python scripts/spraak.py afleveringen/<naam>.json
+node scripts/render.ts <naam> --beelden 1.2,14,26
+node scripts/render.ts <naam>
+python scripts/controle.py <naam>
 ```
 
-Met `--publicatie` achter de laatste twee opdrachten stopt alles bij beeld dat nog niet is vrijgegeven. `--van` en `--tot` renderen een fragment.
-
-In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.
+- `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
+- `--van` en `--tot` bij `render.ts` renderen een fragment.
+- `--publicatie` hoort achter `render.ts` én `controle.py`.
+- Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
+- In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.

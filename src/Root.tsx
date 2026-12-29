@@ -14,7 +14,7 @@ const haal = async (pad: string) => {
 const metadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
   const [ruw, tijdlijn] = await Promise.all([haal(`werk/${props.naam}/aflevering.json`), haal(`werk/${props.naam}/tijdlijn.json`) as Promise<Tijdlijn>]);
   const aflevering = afleveringSchema.parse(ruw);
-  const kaarten = aflevering.scenes.flatMap((s) => [...s.kaartjes, ...s.vensters.map((v) => v.alternatief)]);
+  const kaarten = aflevering.scenes.flatMap((s) => [...s.kaartjes, ...s.vensters.flatMap((v) => v.alternatief ?? [])]);
   const bestanden = kaarten.flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.data] : []));
   const reeksen = Object.fromEntries(await Promise.all(bestanden.map(async (b) => [b, ((await haal(`data/${b}`)) as {jaren: Jaarreeks}).jaren])));
   const ids = [...new Set(aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];

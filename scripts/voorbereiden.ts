@@ -11,6 +11,7 @@ export type Beeldregel = {
   datumOpname?: string;
   /** Alleen bij een beeld uit een publicatie, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
+  /** Het voorkeursbeeld dat bewust plaatsmaakte voor dit beeld. */ vervangt?: {titel?: string; bronpagina?: string; credit?: string; toestemming?: Toestemming};
   toont?: string; onderschrift?: string; persbureau?: string; archief?: string; toestemming?: Toestemming;
   /** Map waarin het bestand staat, gevuld bij het lezen. */
   map: string;
@@ -20,11 +21,25 @@ const VRIJ = /^(cc0|cc[ -]by([ -]sa)?([ -]\d(\.\d)?)?([ -][a-z]{2})?$|public dom
 
 /** Een selectie is geen vrijgave. Vrij is alleen een passende licentie of een vastgelegde toestemming. */
 export const isVrij = (b: Beeldregel) => (b.toestemming ? b.toestemming.status === 'verleend' : VRIJ.test(b.licentie ?? ''));
+const dag = (d?: string) => (d ? new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`)) : 'onbekende datum');
 export const statusTekst = (b: Beeldregel) => {
   if (!b.toestemming) return isVrij(b) ? `Vrij door licentie ${b.licentie}` : `Niet vrij, licentie ${b.licentie || 'onbekend'}`;
   const t = b.toestemming;
-  if (t.status === 'verleend') return `Toestemming verleend door ${t.door} op ${t.datum}`;
-  return {'nog te vragen': 'Toestemming nog te vragen', gevraagd: `Toestemming gevraagd op ${t.datum}`, geweigerd: `Toestemming geweigerd op ${t.datum}`}[t.status];
+  if (t.status === 'verleend') return `Toestemming verleend door ${t.door} op ${dag(t.datum)}`;
+  return {'nog te vragen': 'Toestemming nog te vragen', gevraagd: `Toestemming gevraagd op ${dag(t.datum)}`, geweigerd: `Toestemming geweigerd op ${dag(t.datum)}`}[t.status];
+};
+
+/** Voorkeursbeelden uit een publicatie die niet meer in beeld komen. Dat mag alleen bewust, dus elke versie meldt het. */
+export const verdrongen = (a: Aflevering, lijst: Record<string, Beeldregel>, naam: string): string[] => {
+  const vensters = inBeeld(a).flatMap((s) => s.vensters);
+  return Object.entries(lijst).flatMap(([id, b]) => {
+    const eigen = vensters.filter((v) => v.beeld === id);
+    if (b.vervangt && eigen.length) return [`${b.vervangt.titel ?? id} is vervangen door ${b.titel}. ${b.reden}`];
+    if (!b.toestemming) return [];
+    const bewust = eigen.find((v) => v.gebruik === 'alternatief');
+    if (bewust) return [`${b.titel} maakt plaats voor het alternatief. ${bewust.gebruikReden}`];
+    return !eigen.length && !a.proefscene && b.map.endsWith(`/${naam}`) ? [`${b.titel} is vastgelegd als "${id}", maar geen venster gebruikt het`] : [];
+  });
 };
 
 export const leesBeelden = (naam: string, basis?: string): Record<string, Beeldregel> => {
@@ -69,7 +84,7 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
       if (!isVrij(b)) throw new Error(statusTekst(b));
       if (!b.bestand || !b.sha256) throw new Error('Vrijgegeven, bestand ontbreekt nog');
       const bron = `${b.map}/${b.bestand}`;
-      if (!existsSync(bron)) throw new Error('Bestand ontbreekt');
+      if (!existsSync(bron)) throw new Error(b.bestand.startsWith('prive/') ? 'Vrijgegeven, bestand opnieuw aanleveren' : 'Bestand ontbreekt');
       if (createHash('sha256').update(readFileSync(bron)).digest('hex') !== b.sha256) throw new Error('de inhoud van het bestand is veranderd');
       mkdirSync(`${doel}/${id}`, {recursive: true});
       const deel = {soort: b.soort, breedte: b.breedte, hoogte: b.hoogte, credit: b.credit, ...(streng ? {versie: b.sha256.slice(0, 8)} : {})};
@@ -97,7 +112,7 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
       console.log(`PROEFVENSTER voor beeld "${id}": ${reden}. Het blijft de voorkeurskeuze.`);
       klaar[id] = {
         soort: 'proef', breedte: b?.breedte ?? 1600, hoogte: b?.hoogte ?? 1067, credit: b?.credit ?? 'nog onbekend', pad: '',
-        proef: {status: reden, toont: b?.toont ?? b?.titel ?? id, herkomst: b?.artikel ? `Bij ${b.artikel.uitgever}, ${b.artikel.gepubliceerd}. Venster ${eigen[0].plek}` : (b?.bronpagina ?? 'Herkomst nog niet vastgelegd')},
+        proef: {status: reden, toont: b?.toont ?? b?.titel ?? id, herkomst: b?.artikel ? `Bij ${b.artikel.uitgever}, ${dag(b.artikel.gepubliceerd)}` : (b?.bronpagina ?? 'Herkomst nog niet vastgelegd')},
       };
     }
   }

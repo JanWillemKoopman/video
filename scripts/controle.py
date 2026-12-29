@@ -21,6 +21,8 @@ uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / naam
 tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
 aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
 proef = aflevering["soort"] == "proefshot"
+# Zelfde regel als isStandaard in src/aflevering.ts: precies vier berichten in hooguit een minuut.
+standaard = aflevering["soort"] == "nieuws" and aflevering.get("werkwijze") == 2 and "proefscene" not in aflevering
 if fragment := aflevering.get("proefscene"):
     # Alleen deze scène staat in de film. Tijden tellen dan vanaf het begin van het fragment.
     scene = next(s for s in tijdlijn["scenes"] if s["id"] == fragment["scene"])
@@ -48,7 +50,11 @@ toets(beeld["codec_name"] == "h264", f"videocodec {beeld['codec_name']}")
 toets((beeld["width"], beeld["height"]) == (1080, 1920), f"beeld {beeld['width']} x {beeld['height']}")
 toets(beeld["avg_frame_rate"] == "30/1", f"framerate {beeld['avg_frame_rate']}")
 toets(abs(duur - tijdlijn["duur"]) < 0.1, f"duur {duur:.2f} s, voice-over {tijdlijn['duur']:.2f} s")
-if not proef and not fragment:
+if standaard:
+    toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
+    eerste = tijdlijn["scenes"][0]["zinnen"][0]["begin"]
+    toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
+elif not proef and not fragment:
     toets(50 <= duur <= 75, "duur ligt rond een minuut (50 tot 75 s)")
 toets(geluid and geluid["codec_name"] == "aac", f"audiostream {geluid['codec_name'] if geluid else 'ontbreekt'}")
 
@@ -81,7 +87,7 @@ else:
     toets(tekst == " ".join(z["tekst"] for z in zinnen), "ondertitels bevatten exact de uitgesproken tekst")
     bronnen = (uit / f"{naam}-bronnen.md").read_text(encoding="utf-8")
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3), "bronnenlijst met directe links aanwezig")
-    if "afsluiting" in aflevering and not fragment:
+    if "afsluiting" in aflevering and not fragment and not standaard:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
     gekozen = {v["beeld"] for s in aflevering["scenes"] for v in s.get("vensters", [])}
     if gekozen:
@@ -98,11 +104,12 @@ else:
         if publicatie:
             toets(not wacht, "alle beelden zijn vrijgegeven voor publicatie")
         for b in sorted(gekozen - set(klaar) - set(wacht)):
-            regels.append(f"LET OP beeld {b} was niet bruikbaar, de video toont het alternatief")
+            bewust = next((v.get("gebruikReden") for s in aflevering["scenes"] for v in s.get("vensters", []) if v["beeld"] == b and v.get("gebruik") == "alternatief"), None)
+            regels.append(f"LET OP beeld {b} is bewust vervangen door het alternatief. {bewust}" if bewust else f"LET OP beeld {b} was niet bruikbaar, de video toont het alternatief")
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
-            toets(4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+            toets(len(nieuws) == 4 if standaard else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film)

@@ -10,7 +10,7 @@ Het beeld uit de oorspronkelijke publicatie is de eerste keuze, ook als er nog t
     python scripts/beeld.py artikel https://...            (toont beelden, onderschriften en datum op de pagina)
     python scripts/beeld.py kandidaat 2026-12-29 brand --artikel https://... --uitgever "..." --titel "..." \\
         --gepubliceerd 2026-12-27 --url https://...jpg --toont "..." --onderschrift "..." --maker "..." \\
-        --persbureau "..." --credit "..." --breedte 1600 --hoogte 1067 --passage "..." --reden "..."
+        --persbureau "..." --credit "..." --breedte 1600 --hoogte 1067 --reden "..."
     python scripts/beeld.py toestemming 2026-12-29 brand gevraagd --datum 2026-12-29
     python scripts/beeld.py toestemming 2026-12-29 brand verleend --datum 2026-12-30 --door "..." --bewijs "..." --bestand foto.jpg
 
@@ -273,8 +273,10 @@ def kandidaat(a):
     if not re.fullmatch(r"[a-z0-9-]+", a.id):
         raise SystemExit("Gebruik voor de naam van het beeld alleen kleine letters, cijfers en streepjes.")
     lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
-    if lijst.get(a.id, {}).get("bestand") and not a.vervang:
-        raise SystemExit(f"'{a.id}' heeft al een vrijgegeven bestand. Gebruik --vervang als dat echt weg moet.")
+    vorige = lijst.get(a.id, {})
+    zelfde = vorige.get("bestandsUrl") == a.url
+    if vorige and not zelfde and not a.vervang:
+        raise SystemExit(f"'{a.id}' is al vastgelegd als een ander beeld ({vorige.get('credit')}). Vervangen kan alleen bewust, met --vervang en een --reden die dat uitlegt.")
     if a.opname == a.gepubliceerd and not a.opnamebron:
         raise SystemExit("De opnamedatum is gelijk aan de publicatiedatum. Noem met --opnamebron waar de opnamedatum staat, of laat --opname weg.")
     lijst[a.id] = {
@@ -286,8 +288,13 @@ def kandidaat(a):
         "licentie": "", "licentieUrl": "", "bewerking": "In de video bijgesneden tot het venster", "passage": a.passage, "reden": a.reden,
         "vastgelegd": date.today().isoformat(), "toestemming": {"status": "nog te vragen"},
     }
+    if zelfde:
+        # Alleen de beschrijving is bijgewerkt. Toestemming en een vrijgegeven bestand blijven staan.
+        lijst[a.id].update({k: vorige[k] for k in ("toestemming", "bestand", "sha256", "soort", "breedte", "hoogte", "duur", "vervangt") if k in vorige})
+    elif vorige:
+        lijst[a.id]["vervangt"] = {k: vorige.get(k) for k in ("titel", "bronpagina", "credit", "toestemming")}
     schrijf(pad, lijst)
-    print(f"Vastgelegd als voorkeursbeeld: {a.id}. Toestemming nog te vragen, het bestand is niet opgeslagen.")
+    print(f"Vastgelegd als voorkeursbeeld: {a.id}. Toestemming: {lijst[a.id]['toestemming']['status']}.")
 
 
 def toestemming(a):
@@ -366,9 +373,9 @@ r.set_defaults(doe=artikel)
 k = s.add_parser("kandidaat")
 k.add_argument("editie")
 k.add_argument("id")
-for naam in ("artikel", "uitgever", "titel", "gepubliceerd", "url", "toont", "credit", "passage", "reden"):
+for naam in ("artikel", "uitgever", "titel", "gepubliceerd", "url", "toont", "credit", "reden"):
     k.add_argument(f"--{naam}", required=True)
-for naam, uitleg in (("onderschrift", "letterlijk, zoals het bij de publicatie staat"), ("maker", ""), ("persbureau", ""), ("opname", "alleen als de datum van de opname echt bekend is"), ("opnamebron", "waar die opnamedatum staat"), ("archief", "bijvoorbeeld Archiefbeeld 2021 of Illustratief beeld")):
+for naam, uitleg in (("passage", "mag later, zonder passage noemt het beeldverslag de zin bij het venster"), ("onderschrift", "letterlijk, zoals het bij de publicatie staat"), ("maker", ""), ("persbureau", ""), ("opname", "alleen als de datum van de opname echt bekend is"), ("opnamebron", "waar die opnamedatum staat"), ("archief", "bijvoorbeeld Archiefbeeld 2021 of Illustratief beeld")):
     k.add_argument(f"--{naam}", default="", help=uitleg)
 k.add_argument("--soort", choices=["foto", "video"], default="foto")
 k.add_argument("--breedte", type=int, required=True)

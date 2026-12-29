@@ -9,7 +9,7 @@ Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlands
 3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v3`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
+Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-30-dag`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
 
 Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
 
@@ -27,17 +27,33 @@ Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut d
 
 GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw renderen.
 
-## 3. Een nieuwe weekaflevering maken
+## 3. Een nieuwe aflevering maken
 
-Open deze repository in Claude Code en vraag bijvoorbeeld
+Een nieuwe aflevering heeft vier berichten en duurt hooguit 60 seconden. Open deze repository in Claude Code en typ een van deze regels.
 
-> Maak het Nederlandse nieuwsoverzicht van deze week
+```text
+/nieuwe-aflevering vandaag
+```
 
-of met een periode
+```text
+/nieuwe-aflevering deze week
+```
 
-> /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
+```text
+/nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
+```
 
-Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering` en de regieregels in [docs/regie.md](docs/regie.md). Claude kiest vier of vijf verhalen, schrijft de tekst, bedenkt per verhaal een eigen handeling op de kaart of in een grafiek, legt per verhaal het beeld uit de oorspronkelijke publicatie vast en rendert een testversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Luchtfoto's, 3D-gebouwen en lijnen staan in `public/geo/<naam>/`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
+Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa zes kandidaten met hun beeld, kiest er vier, schrijft tekst en storyboard, maakt de stem en rendert een testversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
+
+| Map | Inhoud |
+| --- | --- |
+| `afleveringen/` | De tekst, locaties, datums, bronnen en montage |
+| `redactie/` | De kandidaten en waarom ze zijn gekozen of afgevallen |
+| `public/beeld/<naam>/` | De gekozen beelden, met maker, rechten en herkomst in `beeld.json` |
+| `public/geo/<naam>/` | Luchtfoto's, 3D-gebouwen en lijnen |
+| `opname/<naam>/` | De vastgelegde stem met woordtijden |
+
+Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen. Zet een nieuwe aflevering op de standaardbranch als je haar via Actions wilt renderen.
 
 ## 4. Iets wijzigen en opnieuw renderen
 
@@ -45,14 +61,15 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 
 | Wat | Waar |
 | --- | --- |
-| Kop van een verhaal | `kop` in `afleveringen/<datum>.json` |
+| Kop van een verhaal | `kop` in `afleveringen/<naam>.json` |
 | Grote titel aan het begin | `opening` in hetzelfde bestand |
-| Voice-over en ondertitels | `tekst` onder `zinnen`. De timing past zich vanzelf aan |
+| Voice-over en ondertitels | `tekst` onder `zinnen`. Er komt dan een nieuwe stem en de timing past zich vanzelf aan |
 | Uitspraak in één aflevering | `uitspraak` in het afleveringsbestand, bijvoorbeeld `"11,7": "elf komma zeven"` |
 | Uitspraak in alle afleveringen | `config/uitspraak.json` |
 | Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
 | Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
 | Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `vensters` in het afleveringsbestand |
+| Waarden in een grafiek | `punten` onder `kaartjes` in het afleveringsbestand |
 | Gebouw, route, rook, sneeuw of luchtfoto | `objecten` in het afleveringsbestand |
 | Tempo van één aflevering | `stem` met `tempo` in het afleveringsbestand |
 | Stem en tempo | `stem` en `tempo` in `config/stem.json`. Een hoger getal bij tempo is langzamer |
@@ -67,7 +84,7 @@ Claude vraagt nooit zelf toestemming. Zolang die openstaat, toont de testversie 
 
 > Voor het beeld `brand` heb ik op 30 december toestemming gekregen van ANP, per e-mail. Dit is de foto.
 
-Claude legt dat vast, controleert de uitsnede en maakt daarna de publicatieversie. Deze repository is openbaar. Geldt de toestemming alleen voor de video, dan komt de foto niet op GitHub en rendert Claude de publicatieversie in de sessie zelf.
+Claude legt dat vast, controleert de uitsnede en maakt daarna de publicatieversie. De berichten, de stem en de woordtijden blijven gelijk. Deze repository is openbaar. Geldt de toestemming alleen voor de video, dan komt de foto niet op GitHub en rendert Claude de publicatieversie in de sessie zelf.
 
 ## 6. Eén foto of video vervangen
 

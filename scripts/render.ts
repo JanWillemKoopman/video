@@ -13,10 +13,10 @@ import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
-import {afleveringSchema, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {afleveringSchema, isStandaard, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {maakSrt} from './srt.ts';
-import {bereidBeeldenVoor, inBeeld, leesBeelden} from './voorbereiden.ts';
+import {bereidBeeldenVoor, inBeeld, leesBeelden, verdrongen} from './voorbereiden.ts';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
@@ -31,9 +31,20 @@ const uit = values.uit ?? `uitvoer/${naam}`;
 mkdirSync(uit, {recursive: true});
 
 if (values.publicatie && (aflevering.proefscene || aflevering.soort === 'demo')) throw new Error('Een proefscène of demo kan geen publicatieversie worden.');
+if (isStandaard(aflevering) && tijdlijn.duur > MAXDUUR) throw new Error(`De voice-over duurt ${tijdlijn.duur.toFixed(1)} s en mag hooguit ${MAXDUUR} s duren. Schrap tekst en draai scripts/spraak.py opnieuw.`);
+const gesproken = (a: {scenes: {id: string; zinnen: {tekst: string}[]}[]}) => JSON.stringify(a.scenes.map((s) => [s.id, s.zinnen.map((z) => z.tekst)]));
+if (gesproken(aflevering) !== gesproken(tijdlijn)) throw new Error('De tekst is veranderd sinds de voice-over. Draai eerst scripts/spraak.py opnieuw.');
+// De film leest deze kopie, zodat een later gekozen beeld of uitsnede altijd meekomt.
+copyFileSync(`afleveringen/${naam}.json`, `public/werk/${naam}/aflevering.json`);
+if (values.publicatie && isStandaard(aflevering)) {
+  const opname = `opname/${naam}/tijdlijn.json`;
+  if (!existsSync(opname) || JSON.stringify((JSON.parse(readFileSync(opname, 'utf8')) as Tijdlijn).scenes) !== JSON.stringify(tijdlijn.scenes)) throw new Error('Leg eerst deze stem vast met scripts/spraak.py --vast, zodat de editie later gelijk blijft.');
+}
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
 const lijst = leesBeelden(naam, aflevering.basis);
-if (aflevering.werkwijze === 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie));
+const weg = aflevering.werkwijze === 2 ? verdrongen(aflevering, lijst, naam) : [];
+for (const w of weg) console.log(`LET OP, voorkeursbeeld niet in beeld. ${w}`);
+if (aflevering.werkwijze === 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));
 // Een proefscène toont het laatste stukje van het vorige bericht mee, zodat de overgang te beoordelen is.
 const proefnr = aflevering.scenes.findIndex((s) => s.id === aflevering.proefscene?.scene);
 const vanS = values.van ? Number(values.van) : proefnr >= 0 ? Math.max(0, tijdlijn.scenes[proefnr].begin - aflevering.proefscene!.aanloop) : 0;
@@ -100,7 +111,7 @@ if (values.beelden) {
   else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
   if (!proef) {
     writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn, vanS, totS));
-    if (aflevering.regie) writeFileSync(`${uit}/${naam}-storyboard.md`, maakStoryboard(aflevering, tijdlijn));
+    if (aflevering.regie) writeFileSync(`${uit}/${naam}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
     const ids = [...new Set(inBeeld(aflevering).flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
     writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen));

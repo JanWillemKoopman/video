@@ -12,7 +12,7 @@ on:
           - Nieuwsaflevering
         default: Proefshot Eindhoven
       aflevering:
-        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-29-v3. Leeg is de nieuwste."
+        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-30-dag. Leeg is de nieuwste."
         type: string
         required: false
         default: ""
@@ -48,7 +48,8 @@ jobs:
           elif [ -n "$KEUZE" ]; then
             naam="$KEUZE"
           else
-            naam=$(ls afleveringen | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}(-v[0-9]+)?\.json$' | sed 's/\.json$//' | LC_ALL=C sort | tail -1)
+            # De laatste datum telt. Op dezelfde datum gaat de nieuwste werkwijze voor. Proefscènes doen niet mee.
+            naam=$(jq -r 'select(.soort == "nieuws" and .proefscene == null) | [.datum, (.werkwijze // 1), (input_filename | split("/") | last | rtrimstr(".json"))] | @tsv' afleveringen/*.json | LC_ALL=C sort | tail -1 | cut -f3)
           fi
           if ! [[ "$naam" =~ ^[A-Za-z0-9_-]+$ ]] || [ ! -f "afleveringen/$naam.json" ]; then
             echo "::error::Deze aflevering bestaat niet. Beschikbaar: $(ls afleveringen | sed 's/\.json$//' | tr '\n' ' ')"
