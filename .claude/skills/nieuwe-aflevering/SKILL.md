@@ -12,7 +12,7 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
 | 2. Kandidaten met beeld | `redactie/<naam>.md` met circa zes kandidaten |
 | 3. Keuze van vier | Vier berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
-| 4. Script en storyboard samen | Tekst, handeling en beeld per bericht |
+| 4. Script en storyboard samen | Tekst, animatie op de kaart en beeld per bericht |
 | 5. Het geheel beoordelen | Eén overzicht met vier regels, volgorde vastgesteld |
 | 6. Stem | Gemeten woordtijden, hooguit 60 seconden |
 | 7. Montage | Alles op zijn woord |
@@ -28,8 +28,8 @@ De hoofdsessie kiest de vier berichten en is de enige die het afleveringsbestand
 | Nieuwsonderzoeker | Periode, peildatum en een deel van de kandidaten, met de wensen van de gebruiker | De nieuwsvelden van stap 2 per kandidaat, als tekst | Stap 2, hooguit drie tegelijk |
 | Beeldredacteur | Een kandidaat met gecontroleerde feiten | Het beste beeld en hooguit twee reserves, met link, credit, tijdcode en één zin motivatie. Rangschikt alleen op de vragen onder Het beeld kiezen in `docs/regie.md` en noemt geen licenties | Stap 2, naast de nieuwsonderzoeker |
 | Scriptredacteur | De vier gecontroleerde kandidaten | Kop, tekst en `verhaal` met speelrichting | Stap 4 |
-| Beeldregisseur | Dezelfde vier kandidaten en de tekst | `handeling`, `overgang`, `draaiboek` en `geluiden` | Stap 4, samen met de scriptredacteur |
-| Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md` en `docs/regie.md` | Antwoord op de zes controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
+| Beeldregisseur | Dezelfde vier kandidaten en de tekst | De animatie op de kaart per bericht, met `handeling`, `overgang`, `draaiboek` en `geluiden` | Stap 4, samen met de scriptredacteur |
+| Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md` en `docs/regie.md` | Antwoord op de controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
 
 Een feit dat niet in de gecontroleerde kandidaten staat, komt er bij script of beeld niet alsnog in. Ga dan terug naar de bron. Renderen gebeurt alleen met de bestaande scripts.
 
@@ -110,7 +110,7 @@ Schrijf alle kandidaten in `redactie/<naam>.md`, ook de afvallers.
 - Bevestigd: de feiten, met link en publicatiedatum
 - Voorbehoud: wat nog niet vaststaat
 - Beste beeld: wat er concreet op te zien is, met link, onderschrift, maker, datering, tijdcode en één zin motivatie
-- Zichtbaar te maken: de handeling of vergelijking die het verhaal kan dragen
+- Animatie op de kaart: wat er op de echte plek gebeurt, met begin, verandering en eind, en welke bron dat beschrijft
 - Eerder gebracht: nee, of in welke editie en wat er nu nieuw is
 - Besluit: gekozen of afgevallen, met de reden
 ```
@@ -140,10 +140,14 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 Werk per bericht tekst en beeld tegelijk uit, met `docs/regie.md` ernaast.
 
 1. Schrijf de kop en vul `verhaal` in met een kijkersvraag, een verrassend feit en een direct gevolg. Zet in `moment` wat de kijker wil zien, in `antwoordBij` het woord waarop het antwoord komt en in `gevoel` en `speelrichting` hoe het klinkt. Kies met welke van de drie of met welke situatie de stem opent.
-2. Leg in `handeling` vast wat de kijker eerst ziet, wat er verandert en hoe het eindigt. Leg in `overgang` vast hoe de kijker er komt.
-3. Schrijf `zinnen`. Reken op 110 tot 135 woorden voor de hele aflevering. Toets elke zin aan de bron, ook de vraag. Zet getallen en afkortingen in `uitspraak` zoals ze moeten klinken.
-4. Vul `idee` en `draaiboek` in. Elke regel hangt aan een gesproken woord (`op`) en zegt bij `kijker` wat op dat woord al herkenbaar in beeld is.
-5. Haal de geodata op die de handeling nodig heeft. Zoek bij een gebouw het adres in de BAG op en vergelijk het 3D-model met een foto van nu, want gebouwen worden soms gesloopt. Let bij luchtfoto's op waterstand en seizoen.
+2. Bedenk de animatie op de kaart, volgens De animatie op de kaart in `docs/regie.md`. Bekijk eerst `docs/kaartanimaties.jpg`. Dit is het hart van elk bericht en geen versiering achteraf.
+   - Past er een bestaande animatie, zet die dan in `objecten`. De voorraad staat in de tabel in `docs/regie.md`.
+   - Past er geen, bouw er dan een. Teken haar in `src/kaart/acties.ts` met de vormen uit `src/kaart/blok.ts`. Voeg de velden en gesproken momenten toe in `src/aflevering.ts`, ook in `ACTIES` en `objectMomenten`, en koppel ze in `src/Video.tsx`. Zet haar daarna in de tabel in `docs/regie.md`.
+   - Geef de animatie minstens één eigen regel met `"vorm": "object"` in `draaiboek`, op het woord waar het om draait. Het schema weigert een bericht zonder.
+3. Leg diezelfde animatie in `handeling` vast. Wat ziet de kijker eerst, wat verandert er en hoe eindigt het? Leg in `overgang` vast hoe de kijker er komt.
+4. Schrijf `zinnen`. Reken op 110 tot 135 woorden voor de hele aflevering. Toets elke zin aan de bron, ook de vraag. Zet getallen en afkortingen in `uitspraak` zoals ze moeten klinken.
+5. Vul `idee` en `draaiboek` in. Elke regel hangt aan een gesproken woord (`op`) en zegt bij `kijker` wat op dat woord al herkenbaar in beeld is.
+6. Haal de geodata op die de handeling nodig heeft. Zoek bij een gebouw het adres in de BAG op en vergelijk het 3D-model met een foto van nu, want gebouwen worden soms gesloopt. Let bij luchtfoto's op waterstand en seizoen.
 
    ```bash
    pip install -r requirements-kaart.txt
@@ -158,11 +162,12 @@ Zet de vier berichten naast elkaar voordat er een definitieve stem is.
 node scripts/overzicht.ts <naam>
 ```
 
-Neem drie beslissingen en verwerk ze in het bestand.
+Neem vier beslissingen en verwerk ze in het bestand.
 
 1. Welk bericht opent? Een volgorde van de gebruiker staat vast. De volgorde van `scenes` is de volgorde van de film.
 2. Waar lijken berichten onbedoeld op elkaar? Pas de minst passende opening aan.
 3. Waar mag de kijker zelf iets ontdekken, en is daar tijd voor?
+4. Speelt elke animatie op de kaart het nieuws na, en zijn de vier onderling echt anders? Het overzicht zet ze onder elkaar.
 
 Het overzicht noemt ook een laat of ontbrekend antwoord, vier keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de 60 seconden komt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
 
@@ -208,7 +213,7 @@ python scripts/spraak.py afleveringen/<naam>.json
 
 ## 8. Controle en conceptversie
 
-1. Render stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op alle momenten uit het draaiboek. Bekijk ze op telefoongrootte en corrigeer.
+1. Render stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op alle momenten uit het draaiboek, en van elke kaartanimatie het begin, de verandering en het eind. Leg ze naast `docs/kaartanimaties.jpg`, bekijk ze op telefoongrootte en corrigeer.
 2. Render de conceptversie en controleer haar.
 
    ```bash

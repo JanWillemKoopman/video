@@ -25,7 +25,7 @@ const bericht = (i: number) => ({
   zinnen: [{tekst: 'Een twee drie vier.'}],
   objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}, {soort: 'oordeel', plaats: [7, 53], bij: 'twee', teken: 'kruis'}],
   vensters: [{beeld: 'foto', bij: 'begin', titel: 'Test', naar: {bij: 'twee', focus: [0.5, 0.5], zoom: 2}}],
-  draaiboek: [['begin', 'foto'], ['twee', 'foto'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
+  draaiboek: [['begin', 'foto'], ['twee', 'object'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
 });
 type Invoer = Record<string, unknown> & {scenes: ReturnType<typeof bericht>[]};
 const maak = (aantal = 4, anders: Record<string, unknown> = {}): Invoer => ({
@@ -42,10 +42,13 @@ test('precies vier berichten', () => {
   assert.match(fouten(extra), /precies 4 berichten/);
 });
 
-test('elk bericht heeft een animatie op de kaart of een reden waarom dat niet kan', () => {
+test('elk bericht heeft een animatie op de kaart met een regel in het draaiboek, of een reden waarom dat niet kan', () => {
   const zonder = maak(4);
   Object.assign(zonder.scenes[1], {objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}]});
   assert.match(fouten(zonder), /"b2" heeft geen animatie op de kaart/);
+  Object.assign(zonder.scenes[1], {objecten: maak(4).scenes[1].objecten});
+  Object.assign(zonder.scenes[1], {draaiboek: zonder.scenes[1].draaiboek.map((r) => ({...r, op: 'begin', vorm: 'titel'}))});
+  assert.match(fouten(zonder), /"b2" heeft geen eigen regel/);
   Object.assign(zonder.scenes[1], {objecten: [], zonderKaartactie: 'Er is geen plek of beweging in de bronnen'});
   assert.equal(fouten(zonder), '');
 });
@@ -205,7 +208,6 @@ const metGeluid = (geluiden: unknown[], venster: Record<string, unknown> = {}) =
   Object.assign(a.scenes[0], {camera: [{op: 'begin', naar: 'nederland'}]});
   s.vensters = [{...s.vensters[0], bij: 'twee', eerder: 0.1, naar: {bij: 'drie', focus: [0.5, 0.5], zoom: 2, duur: 1, kring: 80}, ...venster}] as never;
   Object.assign(s.draaiboek[0], {op: 'twee'});
-  Object.assign(s.draaiboek[1], {op: 'drie'});
   return a;
 };
 

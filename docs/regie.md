@@ -14,7 +14,30 @@ Iemand van 14 tot en met 20 jaar scrolt langs en blijft hangen. De film heeft de
 
 De kaart is een plek waar iets gebeurt, en dat is altijd het nieuws zelf. Vier berichten in een minuut geven elk bericht ruimte voor één zichtbaar verhaal. Een aflevering waarin alleen de ondertitels bewegen is niet af.
 
-**Elk bericht krijgt een animatie op de kaart zodra dat relevant kan.** Er gebeurt dan iets herkenbaars op de plek van het nieuws, zoals politieauto's bij een grenscontrole. Een kaartvlucht, een oplichtend gebied of een zoom in een foto telt daar niet voor. De animatie laat zien wat de bronnen beschrijven. Past er echt niets, schrijf de reden dan in `redactie/<naam>.md`.
+## De animatie op de kaart
+
+**Elk bericht krijgt een animatie op de kaart.** Die speelt het nieuws na op de plek waar het gebeurde. De vier uit `2026-12-29-dag` zijn door de gebruiker goedgekeurd en geven de maat voor elke nieuwe aflevering. Bekijk ze voordat je iets bedenkt.
+
+![Acht momenten uit de goedgekeurde kaartanimaties](kaartanimaties.jpg)
+
+| Bericht | Eerst | Dan, op het gesproken woord | Eind |
+| --- | --- | --- | --- |
+| Vuurwerk aan de grens | Verkeer rijdt over de A7, politieauto's staan klaar met zwaailicht | Een motoragent haalt een auto van de weg en de dozen komen eruit | De dozen stapelen zich op in Groningen en Drenthe |
+| Ontvoering om crypto | Een klem staat open om een reiskoffer | De klem klapt dicht, munten stromen weg en het bedrag loopt op | Een politieauto rijdt van Italië naar Duitsland, met schematisch erbij |
+| Aanval op Cuba | Een inslag op de haven van Havana, daarna rook | Rusland, China en Frankrijk krijgen één voor één een kruis | Argentinië en Colombia krijgen een vinkje |
+| Darts | Op Londen verschijnt een groot dartbord | Twee pijlen blijven steken | De pijl van de verliezer valt van het bord |
+
+Zo pak je het aan.
+
+1. **Zoek het werkwoord.** Wat deed iemand of wat gebeurde er? Aanhouden, afpakken, ontsnappen, steunen, verliezen. Dat werkwoord wordt de animatie.
+2. **Kies weinig en grote voorwerpen** die iedereen meteen herkent, zoals een politieauto, een doos of een dartbord. Ze staan op de echte plek, op de echte weg of in het echte land.
+3. **Geef ze een begin, een verandering en een eind.** De verandering valt op het woord waar het om draait. Het eindbeeld vertelt de uitkomst, ook zonder kop en ondertitels.
+4. **Bestaat de animatie nog niet, bouw haar dan** in dezelfde stijl. Kies geen bestaande die maar half past en buig het nieuws nooit naar een animatie toe.
+5. **Maak er ruimte voor.** Foto's en clips komen korter of later in beeld en bedekken de animatie niet op haar belangrijkste moment.
+
+- **Eerlijk.** De animatie laat zien wat de bronnen beschrijven. Is de toedracht onbekend, kies dan een symbool, zoals de klem, of zet erbij dat het schematisch is. Beeld nooit herkenbare mensen, letsel of een zelfbedachte toedracht uit.
+- **Telt niet mee.** Een kaartvlucht, een oplichtend gebied, een zoom in een foto, een los cijfer of een pictogram waar niets mee gebeurt.
+- **Uitzondering.** Alleen als er echt geen plek of handeling is. Zet de reden in `zonderKaartactie`. Geen tijd of nog geen bestaande animatie is geen reden.
 
 ## Drie voorbeelden die de maat geven
 
@@ -60,12 +83,14 @@ Er kijken ook minderjarigen. Bij oorlog, geweld, verslaving en slachtoffers is d
 
 ## Eén hoofdhandeling per bericht
 
-Elk bericht is een kleine onthulling. Er gebeurt iets, de kijker ontdekt een detail en begrijpt het gevolg.
+De hoofdhandeling speelt zich af in de animatie op de kaart, met foto's, clips en cijfers als bewijs of gevolg. Elk bericht is een kleine onthulling. Er gebeurt iets, de kijker ontdekt een detail en begrijpt het gevolg.
 
 Beschrijf wat de kijker eerst ziet, wat er verandert en hoe het eindigt. Toets het idee op twee manieren.
 
 - Zet er een andere kop boven. Klopt de scène dan nog steeds, dan is het idee te algemeen.
 - Dek kop en ondertitels af. Zie je dan niet wat er gebeurde, dan werkt de handeling niet.
+
+De tabel is een voorraad en geen grens. Voeg een nieuwe animatie hier toe zodra je haar hebt gebouwd.
 
 | Het nieuws gaat over | Kies | In het afleveringsbestand |
 | --- | --- | --- |
@@ -164,13 +189,14 @@ Kies het moment waarop iets gebeurt. Zoek op het hele openbare internet, van nie
 
 ## Controlevragen
 
-De eindredacteur beantwoordt deze zes vragen aan de hand van de echte film.
+De eindredacteur beantwoordt deze zeven vragen aan de hand van de echte film.
 
 1. Welk concreet beeld of welke zin maakt de eerste twee seconden interessant?
 2. Krijgt de kijker het beloofde antwoord in beeld of in de eerstvolgende zinnen?
 3. Is de opvallendste actie echt zichtbaar, ook met afgedekte kop en ondertitels, en hoort ze aantoonbaar bij dit verhaal?
 4. Klinken de vier openingen verschillend en past de toon bij de gebeurtenis?
 5. Kloppen de kop, de bronbeelden, de voorbehouden en de beeldstatus?
-6. Welke passage zou een kijker overslaan omdat er niets nieuws bijkomt? Kort die in of verbeter de regie.
+6. Heeft elk bericht een animatie op de kaart die het nieuws naspeelt en even sterk is als de vier voorbeelden?
+7. Welke passage zou een kijker overslaan omdat er niets nieuws bijkomt? Kort die in of verbeter de regie.
 
 Kijk daarnaast of alles op de kaart op zijn plek blijft, of elke actie op haar woord herkenbaar is, of een grafiek of bedrag genoeg leestijd heeft en of labels vrij blijven van de knoppen van Reels en TikTok.

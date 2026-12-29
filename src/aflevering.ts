@@ -90,7 +90,7 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('sterretje'), plaats, ...wanneer}),
 ]);
 /** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
-const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord'];
+export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord'];
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
   op: moment, passage: z.string(), kijker: z.string().describe('wat op dit woord al herkenbaar in beeld is'),
@@ -218,7 +218,9 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   if (a.proefscene && !a.scenes.some((s) => s.id === a.proefscene!.scene)) fout(`De proefscène "${a.proefscene.scene}" bestaat niet.`);
   if (a.werkwijze === 2) {
     for (const s of a.scenes.filter((x) => x.kop && (!a.proefscene || x.id === a.proefscene.scene))) {
-      if (!s.zonderKaartactie && !s.objecten.some((o) => ACTIES.includes(o.soort) || (o.soort === 'luchtfoto' && o.onthulBij))) fout(`Scène "${s.id}" heeft geen animatie op de kaart. Kies er een die bij het nieuws past, of leg in "zonderKaartactie" uit waarom dat niet kan.`);
+      const acties = s.objecten.filter((o) => ACTIES.includes(o.soort) || (o.soort === 'luchtfoto' && o.onthulBij));
+      if (!s.zonderKaartactie && !acties.length) fout(`Scène "${s.id}" heeft geen animatie op de kaart. Kies of bouw er een die het nieuws naspeelt, zie De animatie op de kaart in docs/regie.md. Alleen als er geen plek of handeling is, leg je dat uit in "zonderKaartactie".`);
+      else if (!s.zonderKaartactie && !s.draaiboek.some((r) => r.vorm === 'object' && acties.flatMap(objectMomenten).includes(r.op))) fout(`De animatie op de kaart in "${s.id}" heeft geen eigen regel met vorm "object" in het draaiboek.`);
       if (!s.verhaal || !s.handeling || !s.overgang) fout(`Scène "${s.id}" mist verhaal, handeling of overgang.`);
       for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
       for (const o of s.objecten) if (o.soort === 'route' && o.herstelBij && !o.stilBij) fout(`De route in "${s.id}" herstelt zonder stilBij.`);
