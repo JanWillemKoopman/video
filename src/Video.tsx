@@ -2,6 +2,7 @@ import {Audio} from '@remotion/media';
 import {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, cancelRender, Easing, interpolate, staticFile, useCurrentFrame, useDelayRender} from 'remotion';
 import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn, type Venster} from './aflevering.ts';
+import {planGeluid} from './geluid.ts';
 import {isActie} from './kaart/acties.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {Globe} from './kaart/Globe.tsx';
@@ -17,6 +18,7 @@ import {Koptekst, Kopverloop} from './lagen/Koptekst.tsx';
 import {Markering} from './lagen/Markering.tsx';
 import {Mediavenster, Opening, Sluier} from './lagen/Mediavenster.tsx';
 import {Ondertiteling} from './lagen/Ondertiteling.tsx';
+import {Geluid} from './lagen/Geluid.tsx';
 import {Openingstitel} from './lagen/Openingstitel.tsx';
 import {Slot} from './lagen/Slot.tsx';
 import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
@@ -107,7 +109,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         }),
       };
     });
-    return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, ondertitels: maakOndertitels(tijdlijn), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
+    return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: maakOndertitels(tijdlijn), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
   }, [aflevering, tijdlijn, beelden, geo]);
   const lagen = useMemo(() => {
     const ids = aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])));
@@ -194,6 +196,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         <div style={{position: 'absolute', top: 150, right: 60, background: kleur.oranje, color: kleur.inkt, fontFamily: letter.kop, fontWeight: 800, fontSize: 44, padding: '4px 20px', borderRadius: 10}}>DEMO, geen nieuws</div>
       )}
       <Audio src={staticFile(tijdlijn.mix ?? tijdlijn.audio)} />
+      <Geluid {...plan.geluid} />
     </AbsoluteFill>
   );
 };

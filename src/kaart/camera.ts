@@ -39,16 +39,18 @@ const rust = (s: Stand, t: number, z: Zweef): Stand => {
   return {...s, breedte: s.breedte * Math.exp(-z.zoom * weg), draaiing: s.draaiing + z.draai * weg};
 };
 
-export type Camerapad = {stand: (t: number) => Stand; /** Moment waarop de camera na t weer vertrekt. */ vertrekNa: (t: number) => number};
+export type Camerapad = {stand: (t: number) => Stand; /** Moment waarop de camera na t weer vertrekt. */ vertrekNa: (t: number) => number;
+  /** Vertrek van elke beweging, per scène en woord. Het eerste standpunt is geen beweging. */ vertrek: {scene: number; op: string; van: number}[]};
 export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camerapad => {
   const stappen = aflevering.scenes.flatMap((scene, i) =>
     scene.camera.map((c) => {
       const op = zoekMoment(tijdlijn.scenes[i], c.op);
-      return {van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar), zweef: c.zweef};
+      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar), zweef: c.zweef};
     }),
   );
   if (!stappen.length) throw new Error('De aflevering heeft geen camerastandpunten.');
   const [eerste, ...rest] = stappen;
+  const vertrek: Camerapad['vertrek'] = [];
   const delen: {van: number; tot: number; volg: (p: number) => Stand; eind: Stand; zweef: Zweef}[] = [
     {van: 0, tot: 0, volg: () => eerste.naar, eind: eerste.naar, zweef: eerste.zweef},
   ];
@@ -56,9 +58,11 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
     const vorig = delen[delen.length - 1];
     const van = Math.max(stap.van, vorig.tot);
     if (stap.tot - van < 0.8) throw new Error(`Te weinig tijd voor de camerabeweging rond ${stap.tot.toFixed(1)} s. Kort de vorige beweging in.`);
+    vertrek.push({scene: stap.scene, op: stap.op, van});
     delen.push({van, tot: stap.tot, volg: beweging(rust(vorig.eind, van - vorig.tot, vorig.zweef), stap.naar), eind: stap.naar, zweef: stap.zweef});
   }
   return {
+    vertrek,
     stand: (t) => {
       const deel = delen.findLast((d) => t >= d.van) ?? delen[0];
       return t >= deel.tot ? rust(deel.eind, t - deel.tot, deel.zweef) : deel.volg(rustig((t - deel.van) / (deel.tot - deel.van)));

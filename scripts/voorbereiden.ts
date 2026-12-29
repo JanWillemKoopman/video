@@ -99,6 +99,12 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
       if (b.soort === 'video') {
         execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-y', '-i', bron, '-vf', 'fps=30', '-q:v', '3', `${doel}/${id}/%04d.jpg`], {stdio: ['ignore', 'ignore', 'pipe']});
         klaar[id] = {...deel, pad: `werk/${naam}/beeld/${id}`, frames: readdirSync(`${doel}/${id}`).length};
+        if (eigen.some((v) => v.bronGeluid)) {
+          const sporen = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', bron]).toString().trim();
+          if (sporen) execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', bron, '-vn', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', '-map_metadata', '-1', `${doel}/${id}.wav`]);
+          else console.log(`LET OP, clip "${id}" is zonder geluid opgeslagen, dus bronGeluid is niet te horen. Leg de clip opnieuw vast met --bestand.`);
+          if (sporen) klaar[id].geluid = `werk/${naam}/beeld/${id}.wav`;
+        }
       } else {
         execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-i', bron, '-f', 'null', '-'], {stdio: ['ignore', 'ignore', 'pipe']});
         copyFileSync(bron, `${doel}/${id}/foto.jpg`);

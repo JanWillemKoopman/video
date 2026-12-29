@@ -48,6 +48,7 @@ const venster = z.object({
   focus: punt.default([0.5, 0.5]),
   zoom: z.number().min(1).max(8).default(1),
   naar: z.object({bij: moment, focus: punt, zoom: z.number().min(1).max(8), duur: z.number().positive().default(0.9), kring: z.number().positive().optional().describe('straal van de kring om het focuspunt, in pixels')}).optional(),
+  bronGeluid: z.object({volume: z.number().min(0).max(1).default(0.8), onderStem: z.number().min(0).max(1).default(0.15).describe('volume zolang de stem praat')}).optional().describe('laat het originele geluid van een clip horen. Geef de stem daar een pauze en zet er geen accent in'),
   gebruik: z.enum(['beeld', 'alternatief']).default('beeld').describe('alternatief: bewust gekozen in plaats van het beeld, met de reden in gebruikReden'),
   gebruikReden: z.string().optional(),
   uitsnedeVoor: z.string().optional().describe('de eerste acht tekens van de sha256 van het bestand waarvoor focus, zoom, naar, kring, label en timing zijn nagekeken. Na een vervanging klopt dit niet meer en vraagt de render om een nieuwe controle'),
@@ -104,8 +105,16 @@ const bron = z.object({
   opmerking: z.string().optional(),
 });
 
-/** Een kort montagegeluid. Zelf gemaakt in scripts/geluid.py, altijd zachter dan de stem. */
-const geluid = z.object({bij: moment, soort: z.enum(['overgang', 'detail', 'onthulling', 'stilval', 'herstart']), sterkte: z.number().min(0.2).max(1.5).default(1), eerder: z.number().min(0).max(1.5).default(0)});
+/** Een kort geluidsaccent uit public/geluid/. Het plannen gebeurt in src/geluid.ts. */
+const accent = z.object({
+  soort: z.enum(['woosh', 'tik', 'puls']).describe('woosh: kaartvlucht. tik: bronvenster of detail. puls: belangrijk cijfer'),
+  bij: moment,
+  actie: z.enum(['camera', 'venster', 'detail', 'cijfer', 'object']).optional().describe('de beeldactie die op dit moment begint. Het accent valt dan op hetzelfde frame, ook als het beeld iets eerder dan het woord komt. Zonder actie valt het op het woord zelf'),
+  volume: z.number().min(0).max(1).optional().describe('0 tot 1. Zonder waarde geldt het standaardvolume van het effect in src/geluid.ts'),
+}).strict();
+/** De eerste vijf klanken, opgewekt in scripts/geluid.py. Alleen nog voor afleveringen die ze al gebruiken. */
+const oudGeluid = z.object({bij: moment, soort: z.enum(['overgang', 'detail', 'onthulling', 'stilval', 'herstart']), sterkte: z.number().min(0.2).max(1.5).default(1), eerder: z.number().min(0).max(1.5).default(0)});
+const geluid = z.discriminatedUnion('soort', [accent, oudGeluid]);
 /** Tempo van één zin. Een naam staat vast in scripts/spraak.py, een getal is een factor op het tempo van de stem en hoger is langzamer. */
 const voordracht = z.union([z.enum(['vlot', 'rustig', 'gevolg']), z.number().min(0.8).max(1.25)]);
 
@@ -185,6 +194,9 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
   if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
+  for (const s of a.scenes) {
+    for (const g of s.geluiden) if ('actie' in g && g.actie && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
+  }
   if (a.soort !== 'nieuws') return;
   if (!a.periode || !a.datum) return fout('Een nieuwsaflevering heeft een datum en een periode nodig.');
   const dagen = (Date.parse(a.periode.tot) - Date.parse(a.periode.van)) / 86400000;
@@ -195,6 +207,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   }
   // Alles van na de drie versies van 29 december volgt het vaste format, ook als iemand de werkwijze vergeet.
   if (a.datum > '2026-12-29' && (a.werkwijze !== 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 2 nodig.');
+  if (a.datum > '2026-12-29' && a.scenes.some((s) => s.geluiden.some((g) => 'sterkte' in g))) fout('Een nieuwe aflevering kiest uit de vaste geluiden woosh, tik en puls.');
   if (isStandaard(a)) controleerFormat(a, dagen, fout);
   if (a.regie) {
     for (const s of a.scenes.filter((x) => x.kop)) {
@@ -221,13 +234,33 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
         cijfer: s.kaartjes.filter((k) => k.soort === 'cijfer').map((k) => k.bij),
         grafiek: s.kaartjes.flatMap((k) => (k.soort === 'grafiek' ? [k.bij, ...k.punten.flatMap((p) => p.bij ?? [])] : k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
         titel: ['begin', s.kopBij],
-        object: s.objecten.flatMap((o) => (o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : []), ...(o.soort === 'val' ? [o.dichtBij] : []), ...(o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : []), ...(o.soort === 'netwerk' ? [o.dooftBij] : []), ...(o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])])).filter((m) => m !== undefined),
+        object: s.objecten.flatMap(objectMomenten),
       };
       if (!starts[r.vorm].includes(r.op)) fout(`Draaiboek van "${s.id}": bij "${r.op}" staat ${r.vorm}, maar daar begint niets van die soort.`);
     }
   }
 });
 export type Aflevering = z.infer<typeof afleveringSchema>;
+/** Alle woorden waarop er met een object iets gebeurt. */
+function objectMomenten(o: z.infer<typeof object>): string[] {
+  const rij = o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : o.soort === 'val' ? [o.dichtBij] : o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : o.soort === 'netwerk' ? [o.dooftBij] : o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])];
+  return rij.filter((m) => m !== undefined);
+}
+type Actie = NonNullable<z.infer<typeof accent>['actie']>;
+/** Zoekt de beeldactie waar een accent bij hoort. `eerder` en `later` zijn seconden ten opzichte van het woord. */
+export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], actie: Actie, bij: string): {eerder: number; later: number} | undefined {
+  const op = (o?: {eerder?: number}) => o && {eerder: o.eerder ?? 0, later: 0};
+  if (actie === 'camera') return op(s.camera.find((c) => c.op === bij) && {});
+  if (actie === 'venster') return op([...s.vensters, ...s.kaartjes.filter((k) => k.soort === 'bronkaart')].find((v) => v.bij === bij));
+  if (actie === 'detail') {
+    const naar = s.vensters.find((v) => v.naar?.bij === bij)?.naar;
+    // De kring verschijnt pas als het beeld er bijna is, en dat is het moment van de tik.
+    return naar && {eerder: 0, later: naar.kring ? 0.55 * naar.duur : 0};
+  }
+  if (actie === 'cijfer') return op(s.kaartjes.find((k) => k.soort !== 'bronkaart' && k.bij === bij) ?? (s.kaartjes.some((k) => k.soort === 'grafiek' && k.punten.some((p) => p.bij === bij)) ? {} : undefined));
+  const o = s.objecten.find((x) => objectMomenten(x).includes(bij));
+  return o && {eerder: 'bij' in o && o.bij === bij ? o.eerder : 0, later: 0};
+}
 export const BERICHTEN = 4;
 export const MAXDUUR = 60;
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
@@ -259,6 +292,7 @@ export type Venster = z.infer<typeof venster>;
 export type Inhoud = NonNullable<Venster['alternatief']>;
 /** Een beeld dat vlak voor de render is gecontroleerd en klaargezet. Video staat er als losse frames. */
 export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number;
+  /** Het originele geluid van een clip, alleen als een venster daarom vraagt. */ geluid?: string;
   /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;
   /** Het echte beeld in een conceptversie, terwijl de vrijgave nog openstaat. */ concept?: string;
   /** Alleen bij een proefvenster: het gekozen beeld mag of kan nog niet getoond worden. */

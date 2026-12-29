@@ -150,7 +150,17 @@ Kies het moment waarop iets gebeurt. Zoek op het hele openbare internet, van nie
 - De nieuwslezer is levendig door de tekst. Wissel lange en korte zinnen af en geef elk bericht een eigen ritme.
 - Een echte vraag met een vraagteken klinkt bij deze stem ook als een vraag. Geef een gevolg een langzamere zin, een woord extra kracht en een zichtbaar antwoord een korte pauze ervoor.
 - Klopt het tempo niet, verander dan eerst de formulering, daarna de uitspraak en dan de montage. Sneller praten is geen oplossing.
-- Een paar korte geluiden versterken een beweging, hooguit twee of drie per bericht. Ze zijn herkenbaar grafisch, dus nooit een nagemaakte knal, brand, trein, sirene of menigte. Het geluid van een clip staat uit, zodat niemand een montagegeluid voor een opname houdt. Er is geen muziek en de stem blijft altijd verstaanbaar.
+- **Een accent hoort bij iets wat je ziet.** De beeldregisseur kiest per bericht doorgaans één of twee geluidsaccenten, op de momenten die het verhaal dragen. Niet elke beweging krijgt geluid. Stilte mag ook.
+
+| Accent | Klinkt als | Hoort bij |
+| --- | --- | --- |
+| `woosh` | Zachte lucht die langskomt | Een kaartvlucht |
+| `tik` | Droog hout, meteen weer stil | Een bronvenster dat opent of een detail dat wordt aangewezen |
+| `puls` | Warme lage toon | Een belangrijk cijfer |
+
+- **De stem staat vooraan.** Een accent ligt duidelijk onder de stem en mag een zacht woord ernaast niet opslokken. Zet het liever iets zachter dan net hoorbaar te hard. Er is geen muziek.
+- **Een accent is vormgeving en geen bewijs.** Maak nooit een knal, brand, trein, sirene of menigte na. Bij geweld, rampen en slachtoffers blijft het moment zelf zonder accent. Een woosh voor de reis ernaartoe kan wel.
+- **Origineel geluid krijgt de ruimte.** Een clip staat normaal zonder geluid in de film. Vertelt het geluid zelf iets, zoals een uitspraak of een reactie uit de zaal, laat de stem dan even zwijgen en laat accenten daar weg. Zo houdt niemand een montagegeluid voor een opname.
 
 ## Controlevragen
 

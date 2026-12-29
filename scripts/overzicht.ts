@@ -11,7 +11,7 @@ import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
-  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]}[]};
+  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
@@ -72,6 +72,10 @@ for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.jso
   if (eerder.soort !== 'nieuws' || eerder.proefscene) continue;
   for (const s of scenes) if (s.bronnen?.some((b) => eerder.scenes?.some((e) => e.bronnen?.some((x) => x.url === b.url)))) letOp.push(`"${s.id}" gebruikt een bron die ook in ${bestand.replace('.json', '')} stond. Wat is er sindsdien nieuw?`);
 }
+scenes.forEach((s, i) => {
+  const n = s.geluiden?.length ?? 0;
+  if (n > 2) letOp.push(`Bericht ${i + 1} heeft ${n} geluidsaccenten. Eén of twee is meestal genoeg. Welke actie is echt belangrijk?`);
+});
 for (const l of letOp) console.log(`LET OP ${l}`);
 const uitslag = afleveringSchema.safeParse(a);
 if (!uitslag.success) console.log(`\nNog niet rond:\n${uitslag.error.issues.map((i) => `- ${i.path.join('.')}${i.path.length ? ': ' : ''}${i.message}`).join('\n')}`);

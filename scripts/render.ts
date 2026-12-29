@@ -15,6 +15,7 @@ import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, isStandaard, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
+import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
 import {bereidBeeldenVoor, inBeeld, leesBeelden, verdrongen} from './voorbereiden.ts';
 
@@ -41,6 +42,8 @@ if (values.publicatie && isStandaard(aflevering)) {
   if (!existsSync(opname) || JSON.stringify((JSON.parse(readFileSync(opname, 'utf8')) as Tijdlijn).scenes) !== JSON.stringify(tijdlijn.scenes)) throw new Error('Leg eerst deze stem vast met scripts/spraak.py --vast, zodat de editie later gelijk blijft.');
 }
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
+// Eén keer uitgerekend uit de woordtijden en frames van nu, zodat een verschoven beeld ook zijn geluid meeneemt.
+const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
 const lijst = leesBeelden(naam, aflevering.basis);
 const weg = aflevering.werkwijze === 2 ? verdrongen(aflevering, lijst, naam) : [];
 for (const w of weg) console.log(`LET OP, voorkeursbeeld niet in beeld. ${w}`);
@@ -102,7 +105,7 @@ if (values.beelden) {
   }));
   const ontbreekt = totaal - readdirSync(frames).length;
   if (ontbreekt) throw new Error(`Er ontbreken ${ontbreekt} frames.`);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', join(frames, `%0${cijfers}d.jpg`), ...(eerste ? ['-ss', String(eerste / composition.fps)] : []), '-i', `public/${tijdlijn.mix ?? tijdlijn.audio}`,
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', join(frames, `%0${cijfers}d.jpg`), ...(eerste ? ['-ss', String(eerste / composition.fps)] : []), '-i', `public/${spoor}`,
     '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000',
     '-t', String(totaal / composition.fps), '-movflags', '+faststart', `${uit}/${naam}.mp4`], {stdio: 'inherit'});

@@ -28,7 +28,7 @@ De hoofdsessie kiest de vier berichten en is de enige die het afleveringsbestand
 | Nieuwsonderzoeker | Periode, peildatum en een deel van de kandidaten, met de wensen van de gebruiker | De nieuwsvelden van stap 2 per kandidaat, als tekst | Stap 2, hooguit drie tegelijk |
 | Beeldredacteur | Een kandidaat met gecontroleerde feiten | Het beste beeld en hooguit twee reserves, met link, credit, tijdcode en één zin motivatie. Rangschikt alleen op de vragen onder Het beeld kiezen in `docs/regie.md` en noemt geen licenties | Stap 2, naast de nieuwsonderzoeker |
 | Scriptredacteur | De vier gecontroleerde kandidaten | Kop, tekst en `verhaal` met speelrichting | Stap 4 |
-| Beeldregisseur | Dezelfde vier kandidaten en de tekst | `handeling`, `overgang` en `draaiboek` | Stap 4, samen met de scriptredacteur |
+| Beeldregisseur | Dezelfde vier kandidaten en de tekst | `handeling`, `overgang`, `draaiboek` en `geluiden` | Stap 4, samen met de scriptredacteur |
 | Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md` en `docs/regie.md` | Antwoord op de zes controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
 
 Een feit dat niet in de gecontroleerde kandidaten staat, komt er bij script of beeld niet alsnog in. Ga dan terug naar de bron. Renderen gebeurt alleen met de bestaande scripts.
@@ -198,7 +198,13 @@ python scripts/spraak.py afleveringen/<naam>.json
 - **Grafiek.** `grafiek` met echte waarden in `punten`, de `eenheid` en in `boven` wat er gemeten is en over welke periode. Geef genoemde punten een `bij` en het belangrijkste `"hoofd": true`. Voor temperatuur door de jaren is er `klimaatstreepjes` met `"staven": true` en `overzichtBij`.
 - **Bronkaart.** Met afzender en datum, geschreven als samenvatting en niet als citaat.
 - **Op tijd leesbaar.** Zet `eerder` op 0.2 tot 0.4 bij een venster of cijfer. Een genoemd punt in een grafiek staat er vanzelf op zijn woord.
-- **Geluid.** `geluiden` met `overgang` bij een reis, `detail` bij een ring, `onthulling` bij een bedrag, `stilval` of `herstart` bij een voertuig.
+- **Geluid.** De beeldregisseur kiest per bericht doorgaans één of twee accenten in `geluiden`, volgens Stem en geluid in `docs/regie.md`. `bij` is het gesproken woord en `actie` de beeldactie die daar begint, dus `camera`, `venster`, `detail`, `cijfer` of `object`. Het accent valt dan op hetzelfde frame als het beeld en schuift mee met de woordtijden. Laat `volume` weg voor het standaardvolume.
+
+   ```json
+   "geluiden": [{"soort": "woosh", "bij": "begin", "actie": "camera"}, {"soort": "puls", "bij": "anderhalf", "actie": "cijfer", "volume": 0.12}]
+   ```
+
+- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, geef het venster dan `bronGeluid`, geef de zin ervoor een langere `pauze` en zet geen accent in dat venster. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
 
 ## 8. Controle en conceptversie
 
@@ -211,14 +217,27 @@ python scripts/spraak.py afleveringen/<naam>.json
    python scripts/kijkblad.py <naam>
    ```
 
-3. Laat de eindredacteur de echte film en het kijkblad beoordelen met de controlevragen uit `docs/regie.md` en zet de antwoorden met tijdcodes in `redactie/<naam>.md`. Eerst zonder geluid met afgedekte kop en ondertitels, daarna met de woordtijden ernaast. Verbeter wat klopt.
-4. Leg de stem vast zodra de tekst definitief is.
+3. Controleer het geluid. Zonder render hoor en meet je het al met de eerste twee opdrachten, `controle.py` herhaalt de meting.
+
+   ```bash
+   node scripts/geluid.ts <naam>
+   python scripts/geluid.py --controle <naam>
+   ```
+
+   - Klinkt elk accent op de beeldactie waar het bij hoort, en heeft een bericht er niet meer dan nodig?
+   - Blijft de stem bij elk woord ruim boven het accent? Let op de zachte woorden direct ervoor en erna, die staan in de meting apart genoemd. Is het te krap, zet dan het volume lager of kies een ander moment.
+   - Krijgt belangrijk origineel geluid een stuk zonder stem en zonder accent?
+   - Kan niemand een accent voor een geluid van de gebeurtenis zelf houden?
+
+   Kun je niet luisteren, zeg dat dan bij de oplevering en noem de tijdcodes van de accenten, zodat de gebruiker ze kan beoordelen.
+4. Laat de eindredacteur de echte film en het kijkblad beoordelen met de controlevragen uit `docs/regie.md` en zet de antwoorden met tijdcodes in `redactie/<naam>.md`. Eerst zonder geluid met afgedekte kop en ondertitels, daarna met de woordtijden ernaast. Verbeter wat klopt.
+5. Leg de stem vast zodra de tekst definitief is.
 
    ```bash
    python scripts/spraak.py afleveringen/<naam>.json --vast
    ```
 
-5. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
+6. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
 
 Lever de film, ondertitels, bronnenlijst en het beeldverslag op. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
 

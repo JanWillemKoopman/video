@@ -54,7 +54,7 @@ if standaard:
     toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
     eerste = tijdlijn["scenes"][0]["zinnen"][0]["begin"]
     toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
-elif not proef and not fragment:
+elif not proef and not fragment and aflevering["soort"] != "demo":
     toets(50 <= duur <= 75, "duur ligt rond een minuut (50 tot 75 s)")
 toets(geluid and geluid["codec_name"] == "aac", f"audiostream {geluid['codec_name'] if geluid else 'ontbreekt'}")
 
@@ -86,7 +86,7 @@ else:
     tekst = " ".join(" ".join(b.split("\n")[2:]) for b in blokken)
     toets(tekst == " ".join(z["tekst"] for z in zinnen), "ondertitels bevatten exact de uitgesproken tekst")
     bronnen = (uit / f"{naam}-bronnen.md").read_text(encoding="utf-8")
-    toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3), "bronnenlijst met directe links aanwezig")
+    toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
     gekozen = {v["beeld"] for s in aflevering["scenes"] for v in s.get("vensters", [])}
@@ -122,6 +122,12 @@ if tijdlijn.get("mix"):
     laag = mix[:n] - stem[:n]
     verschil = [niveau(stem[a:b]) - niveau(laag[a:b]) for s in heel for z in s["zinnen"] for w in z["woorden"] for a, b in [(int(w["begin"] * HZ), int(w["eind"] * HZ))] if b > a]
     toets(min(verschil) >= 6, f"stem blijft bij elk woord boven de effecten, kleinste afstand {min(verschil):.0f} dB")
+if (BASIS / "public" / "werk" / naam / "geluid.json").exists():
+    from geluid import MARGE, controle as geluidscontrole
+    klopt, per_accent = geluidscontrole(naam)
+    toets(klopt, f"stem blijft bij elk woord minstens {MARGE} dB boven de accenten" if klopt else f"een accent zit te dicht op een woord, de grens is {MARGE} dB")
+    regels += ["     " + r for r in per_accent]
+    regels.append("LET OP meten is geen luisteren. Laat iemand het karakter en de zachte woorden rond elk accent beoordelen")
 toets((uit / f"{naam}-voice-over.wav").exists(), "losse voice-over aanwezig")
 
 verslag = "\n".join([f"Controle van {film.name}", *regels, "", "Alles klopt." if goed else "Er zijn fouten gevonden."])

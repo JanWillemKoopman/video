@@ -53,7 +53,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
-- `scripts/spraak.py` maakt de stem en meet de woordtijden. `scripts/geluid.py` mengt montagegeluiden eronder.
+- `scripts/spraak.py` maakt de stem en meet de woordtijden.
+- `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.
 - `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
 - `tests/` bewaakt het format, de periodes en de omgang met toestemming.
@@ -67,6 +68,8 @@ npm test
 npx tsc --noEmit
 node scripts/overzicht.ts <naam>
 python scripts/spraak.py afleveringen/<naam>.json
+node scripts/geluid.ts <naam>
+python scripts/geluid.py --controle <naam>
 node scripts/render.ts <naam> --beelden 1.2,14,26
 node scripts/render.ts <naam>
 python scripts/controle.py <naam>
