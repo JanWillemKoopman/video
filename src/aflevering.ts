@@ -152,7 +152,7 @@ const basisSchema = z.object({
       zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).default({zoom: 0.007, draai: 0}).describe('langzame beweging na aankomst'),
       aankomst: z.boolean().default(false).describe('true: de camera komt op dit moment aan in plaats van te vertrekken'),
     })).default([]),
-    uitlichten: z.array(z.object({gebied: z.string(), bij: moment})).default([]),
+    uitlichten: z.array(z.object({gebied: z.string(), bij: moment, tot: moment.optional().describe('vanaf hier licht het gebied niet meer op, anders blijft het tot het eind van het bericht')})).default([]),
     markeringen: z.array(z.object({
       naam: z.string(), plaats, bij: moment, klein: z.boolean().default(false),
       reeks: z.boolean().default(false).describe('de plaatsen lichten één voor één op, de vorige worden rustiger'), tot: moment.optional(), boven: z.boolean().default(false).describe('naam boven de stip'),

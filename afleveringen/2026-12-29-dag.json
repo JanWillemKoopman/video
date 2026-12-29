@@ -1,0 +1,1045 @@
+{
+  "soort": "nieuws",
+  "regie": true,
+  "werkwijze": 2,
+  "titel": "Nederland in 60 seconden, 29 december 2026",
+  "datum": "2026-12-29",
+  "periode": {
+    "van": "2026-12-28",
+    "tot": "2026-12-29"
+  },
+  "selectie": {
+    "soort": "dag",
+    "peildatum": "2026-12-29",
+    "opdracht": "Vandaag, met twee eigen artikelen over de cryptozaak in Italië en de reacties op de aanval op Cuba"
+  },
+  "bronnenGeraadpleegd": "29 december 2026, tussen 22.30 en 23.00 uur Nederlandse tijd",
+  "stem": {
+    "tempo": 0.91,
+    "pauzeTussenZinnen": 0.18
+  },
+  "aanloop": 0.15,
+  "uitloop": 0.8,
+  "uitspraak": {
+    "1.200": "twaalfhonderd",
+    "Greaves": "Grievs",
+    "Beau": "Boo",
+    "Michael": "Maikel"
+  },
+  "afsluiting": {
+    "regel": "Bronnen: RTV Noord, ANSA, NOS, RTÉ, Sky Sports",
+    "bij": "Die lag"
+  },
+  "scenes": [
+    {
+      "id": "vuurwerk",
+      "kop": "Bijna 1.200 kilo aan\nvuurwerk afgepakt",
+      "kopBij": "begin",
+      "kernclaim": "De politie nam in de nacht van 28 op 29 december bij grenscontroles in Groningen en Drenthe samen ongeveer 1.180 kilo vuurwerk in beslag, vlak na de start van de verkoop in Duitsland. In Nederland geldt sinds 1 augustus 2026 een landelijk vuurwerkverbod voor consumenten. Licht F1-vuurwerk zoals sterretjes en knalerwten mag nog.",
+      "gebeurtenisdatum": "2026-12-29",
+      "toelichtingDatum": "Nacht van maandag 28 op dinsdag 29 december. In Groningen ongeveer 600 kilo, in Drenthe 580 kilo",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Kom je weg met vuurwerk uit Duitsland?",
+        "feit": "In één nacht werd bijna 1.200 kilo afgepakt in twee provincies",
+        "gevolg": "Het is de eerste jaarwisseling met een verbod, alleen licht vuurwerk mag nog",
+        "opening": "vraag",
+        "moment": "Een kofferbak vol vuurwerk gaat open bij de grenscontrole",
+        "antwoordBij": "grens",
+        "gevoel": "herkenning",
+        "speelrichting": "Vlot en een beetje plagend bij de vraag, zakelijk bij het gewicht, luchtig bij de sterretjes"
+      },
+      "handeling": {
+        "eerst": "Een open kofferbak vol vuurwerk bij een nachtelijke politiecontrole",
+        "verandert": "Het beeld maakt plaats voor de grens, Groningen en Drenthe lichten op en het gewicht verschijnt",
+        "eind": "Het kaartje met wat er nog wel mag"
+      },
+      "overgang": {
+        "soort": "beeld",
+        "waarom": "De film opent direct op de kofferbak, want dat is het moment zelf"
+      },
+      "idee": "De kofferbak bij de grens gaat open en wordt één groot gewicht op de kaart van de twee provincies.",
+      "draaiboek": [
+        {
+          "op": "begin",
+          "vorm": "video",
+          "passage": "Vuurwerk halen in Duitsland",
+          "kijker": "De open kofferbak vol vuurwerk",
+          "bron": "112 Nederland"
+        },
+        {
+          "op": "In één",
+          "vorm": "kaart",
+          "passage": "In één nacht pakte de politie in Groningen en Drenthe",
+          "kijker": "De camera daalt af naar de grens in het noorden",
+          "bron": "RTV NOF"
+        },
+        {
+          "op": "bijna",
+          "vorm": "cijfer",
+          "passage": "bijna 1.200 kilo af",
+          "kijker": "Het gewicht staat groot in beeld naast de twee provincies",
+          "bron": "RTV NOF en RTV Noord"
+        },
+        {
+          "op": "Sterretjes",
+          "vorm": "cijfer",
+          "passage": "Sterretjes mogen nog wel",
+          "kijker": "Het kaartje met wat nog mag",
+          "bron": "Ondernemersplein"
+        }
+      ],
+      "bronnen": [
+        {
+          "titel": "600 kilo vuurwerk bij Groninger grens in beslag genomen, drukte in Bunde neemt toe",
+          "uitgever": "RTV Noord",
+          "url": "https://www.rtvnoord.nl/economie/1462774/600-kilo-vuurwerk-bij-groninger-grens-in-beslag-genomen-drukte-in-bunde-neemt-toe",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        },
+        {
+          "titel": "Honderden kilo's vuurwerk in beslag genomen aan Drents-Duitse grens",
+          "uitgever": "RTV Drenthe",
+          "url": "https://www.rtvdrenthe.nl/nieuws/19069464/politie-nam-vannacht-580-kilo-vuurwerk-in-beslag-aan-drents-duitse-grens",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        },
+        {
+          "titel": "Bijna 1.200 kilo vuurwerk in beslag genomen bij grenscontroles",
+          "uitgever": "RTV NOF",
+          "url": "https://www.rtvnof.nl/bijna-1-200-kilo-vuurwerk-in-beslag-genomen-bij-grenscontroles/772366/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Bron voor het totaal van ongeveer 1.180 kilo"
+        },
+        {
+          "titel": "Ruim 1.100 kilo vuurwerk in beslag genomen bij grenscontroles",
+          "uitgever": "112 Nederland",
+          "url": "https://112nederland.nl/2026/12/29/video/ruim-1100-kilo-vuurwerk-in-beslag-genomen-bij-grenscontroles",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Noemt politiewoordvoerster Janet Oortwijn. Bron van de clip"
+        },
+        {
+          "titel": "Ondanks controles bij de grens kopen Nederlanders vuurwerk in Duitsland",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645759",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        },
+        {
+          "titel": "Verkoop consumentenvuurwerk stopt door vuurwerkverbod",
+          "uitgever": "Ondernemersplein, overheid",
+          "url": "https://ondernemersplein.overheid.nl/wetswijzigingen/verkoop-consumentenvuurwerk-stopt-door-vuurwerkverbod/",
+          "soort": "primair",
+          "gepubliceerd": "2026-08-01",
+          "opmerking": "De publicatiedatum staat niet op de pagina. Ingevuld is de ingangsdatum van de wet"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Vuurwerk halen in Duitsland?"
+        },
+        {
+          "tekst": "Aan de grens kun je het zo weer kwijt zijn."
+        },
+        {
+          "tekst": "In één nacht pakte de politie in Groningen en Drenthe bijna 1.200 kilo af.",
+          "nadruk": [
+            "1.200"
+          ]
+        },
+        {
+          "tekst": "Het is de eerste jaarwisseling met een landelijk verbod."
+        },
+        {
+          "tekst": "Sterretjes mogen nog wel."
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              6.9,
+              53.0
+            ],
+            "breedte": 210,
+            "kanteling": 30,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 2,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        },
+        {
+          "op": "In één",
+          "naar": {
+            "plaats": [
+              6.95,
+              52.98
+            ],
+            "breedte": 150,
+            "kanteling": 30,
+            "hoogte": 0.7,
+            "draaiing": 0
+          },
+          "duur": 1.6,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "nederland",
+          "bij": "begin"
+        },
+        {
+          "gebied": "Groningen",
+          "bij": "Groningen"
+        },
+        {
+          "gebied": "Drenthe",
+          "bij": "Drenthe"
+        }
+      ],
+      "kaartjes": [
+        {
+          "soort": "cijfer",
+          "bij": "bijna",
+          "eerder": 0.3,
+          "tot": "Sterretjes",
+          "waarde": "1.180",
+          "onder": "kilo ongeveer, in één nacht",
+          "bron": "politie via RTV NOF",
+          "groot": true
+        },
+        {
+          "soort": "cijfer",
+          "bij": "Sterretjes",
+          "eerder": 0.3,
+          "boven": "Mag nog wel",
+          "waarde": "F1",
+          "onder": "Licht vuurwerk, zoals sterretjes",
+          "bron": "Ondernemersplein, overheid"
+        }
+      ],
+      "vensters": [
+        {
+          "beeld": "kofferbak",
+          "bij": "begin",
+          "tot": "In één",
+          "plek": "vol",
+          "titel": "Grenscontrole Bad Nieuweschans",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "naar": {
+            "bij": "grens",
+            "focus": [
+              0.6,
+              0.5
+            ],
+            "zoom": 1.3,
+            "duur": 1.8
+          }
+        }
+      ],
+      "geluiden": [
+        {
+          "bij": "In één",
+          "soort": "overgang",
+          "sterkte": 0.8
+        },
+        {
+          "bij": "bijna",
+          "soort": "onthulling"
+        }
+      ]
+    },
+    {
+      "id": "toscane",
+      "kop": "Vrouw verdacht van\nontvoering om crypto",
+      "kopBij": "begin",
+      "kernclaim": "Een Duitse vrouw is door Italië uitgeleverd aan Duitsland. Ze wordt ervan verdacht dat ze haar partner in september meelokte naar Toscane en hem daar met een handlanger dagenlang vasthield en mishandelde, tot hij 1,5 miljoen euro aan crypto overmaakte. Hij ontsnapte op 30 september. Ze is niet veroordeeld en de handlanger wordt nog gezocht.",
+      "gebeurtenisdatum": "2026-12-28",
+      "toelichtingDatum": "De uitlevering is op 28 december door ANSA gemeld. De feiten waarvan ze wordt verdacht zijn van 19 tot 30 september 2026, de aanhouding was op 3 oktober",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "https://www.nu.nl/buitenland/6421293/vrouw-lokt-partner-naar-italie-martelt-hem-en-steelt-15-miljoen-euro-aan-crypto.html"
+        ]
+      },
+      "verhaal": {
+        "vraag": "Wat ging er mis op deze vakantie?",
+        "feit": "Hij zou zijn vastgehouden tot hij anderhalf miljoen euro aan crypto overmaakte",
+        "gevolg": "Zijn partner is uitgeleverd aan Duitsland en is verdachte",
+        "opening": "situatie",
+        "moment": "Het vakantiedorp op de heuvel waar het gebeurde",
+        "antwoordBij": "val",
+        "gevoel": "spanning",
+        "speelrichting": "Rustig en licht bij de vakantie, dan beheerst en ernstig, zonder sensatie"
+      },
+      "handeling": {
+        "eerst": "Een zonnig dorp op een heuvel, als een vakantiekaart",
+        "verandert": "De camera kruipt naar het dorp en het beeld slaat om naar het bedrag",
+        "eind": "Rechercheurs op de rug gezien, bij de uitlevering"
+      },
+      "overgang": {
+        "soort": "uitzoomen",
+        "waarom": "Van Groningen naar Toscane is een grote sprong, dus de camera gaat eerst omhoog"
+      },
+      "idee": "Een vakantiekaart uit Toscane waar je steeds dichter naar het dorp kruipt, tot het bedrag alles overneemt.",
+      "draaiboek": [
+        {
+          "op": "begin",
+          "vorm": "kaart",
+          "passage": "Stel, je gaat met je partner op vakantie",
+          "kijker": "De camera vliegt van Groningen naar Toscane",
+          "bron": "ANSA"
+        },
+        {
+          "op": "vakantie",
+          "vorm": "foto",
+          "passage": "vakantie naar Toscane",
+          "kijker": "Het zonnige dorp op de heuvel",
+          "bron": "Wikimedia Commons"
+        },
+        {
+          "op": "val",
+          "vorm": "foto",
+          "passage": "een val",
+          "kijker": "Het beeld kruipt naar het dorp zelf",
+          "bron": "ANSA"
+        },
+        {
+          "op": "anderhalf",
+          "vorm": "cijfer",
+          "passage": "anderhalf miljoen euro aan crypto",
+          "kijker": "Het bedrag neemt het scherm over",
+          "bron": "ANSA"
+        },
+        {
+          "op": "Zijn partner",
+          "vorm": "foto",
+          "passage": "Zijn partner is als verdachte uitgeleverd",
+          "kijker": "Twee rechercheurs op de rug gezien",
+          "bron": "Corriere delle Alpi"
+        }
+      ],
+      "bronnen": [
+        {
+          "titel": "Attirò il marito in Italia e lo torturò, arrestata ed estradata in Germania",
+          "uitgever": "ANSA via Corriere delle Alpi",
+          "url": "https://www.corrierealpi.it/italia/attiro-il-marito-in-italia-e-lo-torturo-arrestata-ed-estradata-in-germania-u1cfatbx",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Bron voor bedrag, data, aanhouding en uitlevering"
+        },
+        {
+          "titel": "Tortura il compagno per farsi consegnare 1,5 milioni in criptovalute: arrestata donna tedesca ad Arezzo",
+          "uitgever": "Adnkronos",
+          "url": "https://www.adnkronos.com/cronaca/arezzo-tortura-compagno-criptovalute-arrestata_26PFwBWLrv6tPKtjmF3CG6",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        },
+        {
+          "titel": "Sequestrato e torturato per 1,5 milioni in criptovalute: arrestata la compagna, una 50enne tedesca",
+          "uitgever": "L'Adige",
+          "url": "https://www.ladige.it/attualita/sequestrato-e-torturato-per-1-5-milioni-in-criptovalute-arrestata-la-compagna-una-50enne-tedesca-ybmmsv24",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Wijst op het vermoeden van onschuld"
+        },
+        {
+          "titel": "Vrouw lokt partner naar Italië, martelt hem en steelt 1,5 miljoen euro aan crypto",
+          "uitgever": "NU.nl",
+          "url": "https://www.nu.nl/buitenland/6421293/vrouw-lokt-partner-naar-italie-martelt-hem-en-steelt-15-miljoen-euro-aan-crypto.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Aangeleverd door de gebruiker. De pagina was niet te openen, de titel is afgeleid van de link en de datum is aangenomen. In de link staat 15 omdat de komma wegvalt"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Stel, je gaat met je partner op vakantie naar Toscane."
+        },
+        {
+          "tekst": "Voor een man was dat volgens onderzoekers een val.",
+          "nadruk": [
+            "val"
+          ]
+        },
+        {
+          "tekst": "Hij zou zijn vastgehouden tot hij anderhalf miljoen euro aan crypto overmaakte.",
+          "voordracht": "gevolg"
+        },
+        {
+          "tekst": "Zijn partner is als verdachte uitgeleverd aan Duitsland."
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              11.75,
+              43.42
+            ],
+            "breedte": 330,
+            "kanteling": 18,
+            "hoogte": 0.45,
+            "draaiing": 0
+          },
+          "duur": 2.2,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Toscane",
+          "plaats": [
+            11.72,
+            43.42
+          ],
+          "bij": "begin",
+          "tot": "vakantie"
+        }
+      ],
+      "kaartjes": [
+        {
+          "soort": "cijfer",
+          "bij": "anderhalf",
+          "eerder": 0.3,
+          "tot": "Zijn partner",
+          "waarde": "€ 1,5 mln",
+          "per": "aan crypto",
+          "onder": "zou hij hebben overgemaakt",
+          "bron": "ANSA, 28 december",
+          "overname": true
+        }
+      ],
+      "vensters": [
+        {
+          "beeld": "dorp",
+          "bij": "vakantie",
+          "eerder": 0.2,
+          "tot": "anderhalf",
+          "plek": "midden",
+          "titel": "Civitella in Val di Chiana",
+          "label": "Archiefbeeld",
+          "uitleg": "2019",
+          "vanPlaats": [
+            11.72,
+            43.42
+          ],
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "zoom": 1,
+          "naar": {
+            "bij": "val",
+            "focus": [
+              0.46,
+              0.4
+            ],
+            "zoom": 2.3,
+            "duur": 2.2
+          }
+        },
+        {
+          "beeld": "agenten",
+          "bij": "Zijn partner",
+          "eerder": 0.1,
+          "plek": "midden",
+          "titel": "Recherche in Italië",
+          "label": "Illustratief beeld",
+          "focus": [
+            0.4,
+            0.5
+          ],
+          "zoom": 1.05
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "luchtfoto",
+          "data": "toscane"
+        },
+        {
+          "soort": "luchtfoto",
+          "data": "civitella"
+        }
+      ],
+      "geluiden": [
+        {
+          "bij": "begin",
+          "soort": "overgang"
+        },
+        {
+          "bij": "anderhalf",
+          "soort": "onthulling"
+        }
+      ]
+    },
+    {
+      "id": "cuba",
+      "kop": "VS krijgt kritiek\nom aanval op Cuba",
+      "kopBij": "begin",
+      "kernclaim": "Na de Amerikaanse aanval op Cuba van 28 december noemen Rusland, China en Frankrijk die een schending van het internationaal recht. Tijdens een spoedzitting van de VN-Veiligheidsraad op 29 december gaven de VS geen nieuw bewijs voor de dreiging waar Trump van spreekt. De presidenten van Argentinië en Colombia reageerden wel positief.",
+      "gebeurtenisdatum": "2026-12-29",
+      "toelichtingDatum": "De aanval was op 28 december, de spoedzitting van de Veiligheidsraad op 29 december",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "https://www.telegraaf.nl/buitenland/vs-vrijwel-alleen-na-aanval-cuba-vriend-en-vijand-kraken-agressie-wet-van-de-jungle-mag-niet-zegevieren/166857285.html"
+        ],
+        "wens": "De invalshoek van het artikel, dus de reacties van vriend en vijand"
+      },
+      "verhaal": {
+        "vraag": "Wie staat er nog achter Amerika?",
+        "feit": "Ook bondgenoot Frankrijk spreekt van een schending van het internationaal recht",
+        "gevolg": "Alleen een paar landen steunen de aanval, zoals Argentinië en Colombia",
+        "opening": "vraag",
+        "moment": "De Amerikaanse ambassadeur houdt in de Veiligheidsraad zijn kaart van Cuba omhoog",
+        "antwoordBij": "Frankrijk",
+        "gevoel": "ernst",
+        "speelrichting": "Scherp bij de vraag, beheerst bij het rijtje landen, kritisch bij de drones"
+      },
+      "handeling": {
+        "eerst": "De Amerikaanse ambassadeur met een kaart van Cuba in zijn hand",
+        "verandert": "Rusland, China en Frankrijk lichten één voor één op, daarna de drone uit het bewijs van Trump",
+        "eind": "Zuid-Amerika met de twee landen die de aanval wel steunen"
+      },
+      "overgang": {
+        "soort": "beeld",
+        "waarom": "De aandacht zit bij de zaal in New York, de kaart geeft daarna de verhoudingen"
+      },
+      "idee": "De landen lichten op de wereldbol op zodra ze stelling nemen, eerst tegen en daarna voor.",
+      "draaiboek": [
+        {
+          "op": "begin",
+          "vorm": "foto",
+          "passage": "Wie steunt",
+          "kijker": "De ambassadeur met de kaart van Cuba",
+          "bron": "ABC News"
+        },
+        {
+          "op": "aanval",
+          "vorm": "foto",
+          "passage": "de aanval op Cuba",
+          "kijker": "Het beeld gaat naar de kaart van Cuba in zijn hand",
+          "bron": "ABC News"
+        },
+        {
+          "op": "Rusland",
+          "vorm": "kaart",
+          "passage": "Rusland, China en ook bondgenoot Frankrijk",
+          "kijker": "De landen lichten op als ze worden genoemd",
+          "bron": "NOS"
+        },
+        {
+          "op": "drones",
+          "vorm": "foto",
+          "passage": "gevaarlijke drones",
+          "kijker": "De oranje drone uit het bewijs van Trump",
+          "bron": "NOS"
+        },
+        {
+          "op": "Argentinië",
+          "vorm": "kaart",
+          "passage": "Argentinië en Colombia",
+          "kijker": "De twee landen lichten op in Zuid-Amerika",
+          "bron": "NOS"
+        }
+      ],
+      "bronnen": [
+        {
+          "titel": "Ook bij spoedvergadering VN-Veiligheidsraad kritiek op Amerikaanse aanval op Cuba",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645795",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Bron voor Rusland, China, Argentinië en Colombia"
+        },
+        {
+          "titel": "Europese landen, Rusland en China kritisch op aanval Cuba",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645627",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Bron voor Frankrijk, dat de aanval een schending van het internationaal recht noemt"
+        },
+        {
+          "titel": "US urged to halt attacks on Cuba at emergency UN meeting",
+          "uitgever": "RTÉ",
+          "url": "https://www.rte.ie/news/world/2026/1229/1604194-us-cuba-strike/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        },
+        {
+          "titel": "Trump spreekt van 'directe dreiging', maar Cubaanse drones zijn voor 190 euro te koop",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645672",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Bron voor de twijfel van deskundigen"
+        },
+        {
+          "titel": "VS vrijwel alleen na aanval Cuba, vriend en vijand kraken agressie",
+          "uitgever": "De Telegraaf",
+          "url": "https://www.telegraaf.nl/buitenland/vs-vrijwel-alleen-na-aanval-cuba-vriend-en-vijand-kraken-agressie-wet-van-de-jungle-mag-niet-zegevieren/166857285.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Aangeleverd door de gebruiker. De pagina was niet te openen, de titel is afgeleid van de link en de datum is aangenomen"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Wie steunt de aanval op Cuba?"
+        },
+        {
+          "tekst": "Rusland, China en ook bondgenoot Frankrijk zien een schending van het internationaal recht.",
+          "nadruk": [
+            "Frankrijk"
+          ]
+        },
+        {
+          "tekst": "Trump wijst op gevaarlijke drones, maar deskundigen betwijfelen dat."
+        },
+        {
+          "tekst": "Steun komt van Argentinië en Colombia."
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              -79.5,
+              23.0
+            ],
+            "breedte": 1500,
+            "kanteling": 25,
+            "hoogte": 0.6,
+            "draaiing": 0
+          },
+          "duur": 1.4,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        },
+        {
+          "op": "Cuba",
+          "naar": {
+            "plaats": [
+              62,
+              44
+            ],
+            "breedte": 11500,
+            "kanteling": 10,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 1.4,
+          "zweef": {
+            "zoom": 0.01,
+            "draai": 0
+          }
+        },
+        {
+          "op": "Steun komt",
+          "naar": {
+            "plaats": [
+              -64,
+              -14
+            ],
+            "breedte": 7500,
+            "kanteling": 10,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 1.6,
+          "zweef": {
+            "zoom": 0.01,
+            "draai": 0
+          }
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Cuba",
+          "bij": "begin",
+          "tot": "Rusland"
+        },
+        {
+          "gebied": "Rusland",
+          "bij": "Rusland",
+          "tot": "Steun"
+        },
+        {
+          "gebied": "Volksrepubliek China",
+          "bij": "China",
+          "tot": "Steun"
+        },
+        {
+          "gebied": "Frankrijk",
+          "bij": "Frankrijk",
+          "tot": "Steun"
+        },
+        {
+          "gebied": "Argentinië",
+          "bij": "Argentinië"
+        },
+        {
+          "gebied": "Colombia",
+          "bij": "Colombia"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Rusland",
+          "plaats": [
+            90,
+            62
+          ],
+          "bij": "Rusland",
+          "tot": "Trump",
+          "klein": true
+        },
+        {
+          "naam": "China",
+          "plaats": [
+            103,
+            35
+          ],
+          "bij": "China",
+          "tot": "Trump",
+          "klein": true
+        },
+        {
+          "naam": "Frankrijk",
+          "plaats": [
+            2.5,
+            46.6
+          ],
+          "bij": "Frankrijk",
+          "tot": "Trump",
+          "klein": true
+        },
+        {
+          "naam": "Argentinië",
+          "plaats": [
+            -65,
+            -35
+          ],
+          "bij": "Argentinië",
+          "klein": true
+        },
+        {
+          "naam": "Colombia",
+          "plaats": [
+            -73,
+            4
+          ],
+          "bij": "Colombia",
+          "klein": true
+        }
+      ],
+      "vensters": [
+        {
+          "beeld": "waltz",
+          "bij": "begin",
+          "tot": "Rusland",
+          "plek": "midden",
+          "titel": "Mike Waltz, VN-ambassadeur VS",
+          "focus": [
+            0.6,
+            0.45
+          ],
+          "zoom": 1,
+          "naar": {
+            "bij": "aanval",
+            "focus": [
+              0.8,
+              0.24
+            ],
+            "zoom": 2.3,
+            "duur": 1.0
+          }
+        },
+        {
+          "beeld": "drone",
+          "bij": "drones",
+          "eerder": 0.3,
+          "tot": "Steun komt",
+          "plek": "midden",
+          "titel": "Foto gedeeld door Trump",
+          "label": "Foto",
+          "uitleg": "niet geverifieerd",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.02
+        }
+      ],
+      "geluiden": [
+        {
+          "bij": "Rusland",
+          "soort": "overgang"
+        },
+        {
+          "bij": "drones",
+          "soort": "detail"
+        }
+      ]
+    },
+    {
+      "id": "greaves",
+      "kop": "Greaves kwam verder\ndan Van Gerwen",
+      "kopBij": "begin",
+      "kernclaim": "Beau Greaves (22) haalde als eerste vrouw ooit de laatste zestien van het WK darts. Daarin verloor ze op 29 december met 4-2 van Rob Cross. Michael van Gerwen, die haar in 2016 als twaalfjarige tips gaf, werd diezelfde avond een ronde eerder uitgeschakeld, in de derde ronde.",
+      "gebeurtenisdatum": "2026-12-29",
+      "toelichtingDatum": "Greaves bereikte de laatste zestien op 27 december en verloor op 29 december in die ronde van Rob Cross. Van Gerwen verloor op 29 december in de derde ronde van Ryan Joyce",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wat werd er van het meisje dat tips kreeg van Van Gerwen?",
+        "feit": "Ze haalde als eerste vrouw ooit de laatste zestien van het WK darts",
+        "gevolg": "Van Gerwen lag er zelf een ronde eerder uit",
+        "opening": "feit",
+        "moment": "Greaves met haar handen op haar hoofd na haar historische zege",
+        "antwoordBij": "eerste vrouw",
+        "gevoel": "plezier",
+        "speelrichting": "Vertellend bij de tips, trots bij de eerste vrouw, droog bij Van Gerwen"
+      },
+      "handeling": {
+        "eerst": "Greaves mikt met een dartpijl op het WK",
+        "verandert": "Terug naar 2016 met Van Gerwen, daarna haar ongeloof na de historische zege",
+        "eind": "Het teleurgestelde gezicht van Van Gerwen"
+      },
+      "overgang": {
+        "soort": "beeld",
+        "waarom": "Dit verhaal draait om twee gezichten en niet om een plek"
+      },
+      "idee": "Het meisje van toen en de kampioen van toen wisselen van plek, van 2016 naar zijn gezicht vanavond.",
+      "draaiboek": [
+        {
+          "op": "begin",
+          "vorm": "foto",
+          "passage": "Op haar twaalfde kreeg zij",
+          "kijker": "Greaves mikt met een pijl",
+          "bron": "NOS"
+        },
+        {
+          "op": "tips",
+          "vorm": "video",
+          "passage": "tips van Michael van Gerwen",
+          "kijker": "Het fragment uit 2016",
+          "bron": "BBC Sport"
+        },
+        {
+          "op": "Nu haalde",
+          "vorm": "foto",
+          "passage": "Nu haalde Beau Greaves als eerste vrouw",
+          "kijker": "Haar handen op haar hoofd",
+          "bron": "Sky Sports"
+        },
+        {
+          "op": "laatste",
+          "vorm": "foto",
+          "passage": "laatste zestien",
+          "kijker": "Het beeld gaat naar haar gezicht",
+          "bron": "Sky Sports"
+        },
+        {
+          "op": "Daar verloor",
+          "vorm": "foto",
+          "passage": "Daar verloor ze",
+          "kijker": "Greaves en haar tegenstander Rob Cross geven elkaar een hand",
+          "bron": "NOS"
+        },
+        {
+          "op": "Die lag",
+          "vorm": "foto",
+          "passage": "Die lag er een ronde eerder uit",
+          "kijker": "Zijn teleurgestelde gezicht",
+          "bron": "NOS"
+        }
+      ],
+      "bronnen": [
+        {
+          "titel": "Beau Greaves becomes first woman to reach fourth round at Alexandra Palace",
+          "uitgever": "Sky Sports",
+          "url": "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27"
+        },
+        {
+          "titel": "Zwakke Van Gerwen uitgeschakeld, ook WK-sensatie Greaves naar huis",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645798",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29",
+          "opmerking": "Bron voor beide uitslagen en voor de eerste vrouw ooit in de achtste finales. Het liveblog noemt de vierde ronde abusievelijk als volgende ronde voor Cross"
+        },
+        {
+          "titel": "Met jaloersmakende worp en boksersmentaliteit kan Greaves 'heel ver komen' op WK darts",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/artikel/2645468",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Bron voor de ontmoeting met Van Gerwen in 2016, toen ze twaalf was. De datum volgt uit de tekst over de partij van die zondagavond"
+        },
+        {
+          "titel": "Cross wint met sterk spel van Greaves, later Littler, Van Gerwen uitgeschakeld",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/liveblog/2645717",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-29"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Op haar twaalfde kreeg zij tips van Michael van Gerwen."
+        },
+        {
+          "tekst": "Nu haalde Beau Greaves als eerste vrouw ooit de laatste zestien van het WK darts.",
+          "nadruk": [
+            "eerste"
+          ]
+        },
+        {
+          "tekst": "Daar verloor ze."
+        },
+        {
+          "tekst": "En Van Gerwen?",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "Die lag er een ronde eerder uit.",
+          "voordracht": "gevolg"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              -0.13,
+              51.59
+            ],
+            "breedte": 600,
+            "kanteling": 25,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 1.6,
+          "zweef": {
+            "zoom": 0.02,
+            "draai": 0
+          }
+        }
+      ],
+      "vensters": [
+        {
+          "beeld": "greaves-gooit",
+          "bij": "begin",
+          "tot": "tips",
+          "plek": "midden",
+          "titel": "Beau Greaves, WK darts",
+          "focus": [
+            0.55,
+            0.35
+          ],
+          "zoom": 1.05
+        },
+        {
+          "beeld": "greaves-2016",
+          "bij": "tips",
+          "tot": "Nu haalde",
+          "plek": "midden",
+          "titel": "Van Gerwen en Greaves",
+          "label": "Archiefbeeld",
+          "uitleg": "2016"
+        },
+        {
+          "beeld": "greaves-wint",
+          "bij": "Nu haalde",
+          "eerder": 0.1,
+          "tot": "Daar verloor",
+          "plek": "midden",
+          "titel": "Beau Greaves (22)",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1.02,
+          "naar": {
+            "bij": "laatste",
+            "focus": [
+              0.5,
+              0.45
+            ],
+            "zoom": 1.7,
+            "duur": 1.6
+          }
+        },
+        {
+          "beeld": "greaves-cross",
+          "bij": "Daar verloor",
+          "tot": "Die lag",
+          "plek": "midden",
+          "titel": "Greaves en Rob Cross",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "zoom": 1
+        },
+        {
+          "beeld": "van-gerwen",
+          "bij": "Die lag",
+          "eerder": 0.1,
+          "plek": "boven",
+          "titel": "Michael van Gerwen",
+          "focus": [
+            0.52,
+            0.3
+          ],
+          "zoom": 1.1
+        }
+      ],
+      "geluiden": [
+        {
+          "bij": "begin",
+          "soort": "overgang"
+        },
+        {
+          "bij": "laatste",
+          "soort": "detail"
+        },
+        {
+          "bij": "Die lag",
+          "soort": "onthulling"
+        }
+      ]
+    }
+  ]
+}

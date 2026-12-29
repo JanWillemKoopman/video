@@ -59,6 +59,8 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
     const scenes = aflevering.scenes.map((s, i) => {
       const tijd = tijdlijn.scenes[i];
       const eind = frame(tijd.eind);
+      // Het laatste beeld blijft staan tot voorbij het laatste frame, net als de kaartjes.
+      const eindVenster = aflevering.werkwijze === 2 && i === aflevering.scenes.length - 1 && !aflevering.slot ? frame(tijdlijn.duur) + 15 : eind;
       const op = (m: string) => frame(zoekMoment(tijd, m));
       // Een onderdeel mag iets eerder beginnen, zodat het op het woord zelf al leesbaar is.
       const start = (o: {bij: string; eerder: number}) => op(o.bij) - frame(o.eerder);
@@ -67,7 +69,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies nederland, een provincie of de Nederlandse naam van een land, bijvoorbeeld ${gebieden.filter((g) => g.toLowerCase().includes(u.gebied.toLowerCase()) || g[0] === u.gebied[0]).slice(0, 14).join(', ')}.`);
       return {
         ...s, eind, kopVan: i === 0 && !aflevering.opening && s.kopBij === 'begin' ? -30 : op(s.kopBij),
-        uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij)})),
+        uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij), tot: u.tot ? op(u.tot) : undefined})),
         // Kleine plaatsnamen verdwijnen zodra de camera vertrekt, anders schuiven ze door de kop.
         markeringen: s.markeringen.map((m, nr) => {
           const van = op(m.bij);
@@ -80,7 +82,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
           ...s.kaartjes.map((k) => ({kaart: k as Inhoud, plek: 'onder' as Plek, van: opent(k, 8), tot: k.tot ? op(k.tot) : eind})),
           ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: vervanger(v), plek: v.plek === 'vol' ? ('onder' as Plek) : v.plek, van: start(v), tot: v.tot ? op(v.tot) : eind})),
         ].map((k) => ({...k, jaren: k.kaart.soort === 'klimaatstreepjes' ? k.kaart.jaren.map((j) => ({...j, van: op(j.bij)})) : [], overzichtVan: k.kaart.soort === 'klimaatstreepjes' && k.kaart.overzichtBij ? op(k.kaart.overzichtBij) : undefined, punten: k.kaart.soort === 'grafiek' ? k.kaart.punten.map((p) => ({...p, van: p.bij ? op(p.bij) : undefined})) : []})),
-        vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eind, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
+        vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eindVenster, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
         // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
         objecten: s.objecten.flatMap((o): Getimed[] => {
           const g = 'data' in o ? geo[o.data] : undefined;
@@ -126,7 +128,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
     interpolate(f, [tot - 10, tot], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const uitgelicht = [
     {gebied: 'nederland', sterkte: Number.isFinite(nlVan) ? op(nlVan) : 0},
-    ...plan.scenes.flatMap((s, i) => s.uitlichten.filter((u) => u.gebied !== 'nederland').map((u) => ({gebied: u.gebied, sterkte: op(u.van, i === laatste ? NOOIT : s.eind)}))),
+    ...plan.scenes.flatMap((s, i) => s.uitlichten.filter((u) => u.gebied !== 'nederland').map((u) => ({gebied: u.gebied, sterkte: op(u.van, u.tot ?? (i === laatste ? NOOIT : s.eind))}))),
   ];
   const slotVan = plan.scenes[laatste].eind;
   const sluiers = plan.scenes.flatMap((s, i) => [
