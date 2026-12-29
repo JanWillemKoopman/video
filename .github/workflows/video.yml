@@ -1,4 +1,5 @@
 name: Video maken
+run-name: ${{ inputs.soort }} ${{ inputs.aflevering }}
 
 on:
   workflow_dispatch:
