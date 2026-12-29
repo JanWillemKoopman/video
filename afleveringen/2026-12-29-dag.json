@@ -315,9 +315,9 @@
           "bron": "Wikimedia Commons"
         },
         {
-          "op": "val",
+          "op": "Voor een",
           "vorm": "foto",
-          "passage": "een val",
+          "passage": "Voor een man was dat volgens onderzoekers een val",
           "kijker": "Het beeld kruipt naar het dorp zelf",
           "bron": "ANSA"
         },
@@ -451,13 +451,13 @@
           ],
           "zoom": 1,
           "naar": {
-            "bij": "val",
+            "bij": "Voor een",
             "focus": [
               0.46,
               0.4
             ],
             "zoom": 2.3,
-            "duur": 2.2
+            "duur": 2.6
           }
         },
         {
@@ -659,6 +659,24 @@
           "zweef": {
             "zoom": 0.01,
             "draai": 0
+          }
+        },
+        {
+          "op": "bondgenoot",
+          "naar": {
+            "plaats": [
+              28,
+              47
+            ],
+            "breedte": 6800,
+            "kanteling": 12,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 2.2,
+          "zweef": {
+            "zoom": 0.04,
+            "draai": 0.6
           }
         },
         {
