@@ -19,8 +19,10 @@ const metadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
   const reeksen = Object.fromEntries(await Promise.all(bestanden.map(async (b) => [b, ((await haal(`data/${b}`)) as {jaren: Jaarreeks}).jaren])));
   const ids = [...new Set(aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
   const geo = Object.fromEntries(await Promise.all(ids.map(async (id) => {
-    const g = (await haal(`geo/${props.naam}/${id}.json`)) as Geo;
-    return [id, g.soort === 'luchtfoto' ? {...g, pad: `geo/${props.naam}/${g.bestand}`} : g];
+    const eigen = await haal(`geo/${props.naam}/${id}.json`).catch((e) => (aflevering.basis ? null : Promise.reject(e)));
+    const geomap = eigen ? props.naam : aflevering.basis;
+    const g = (eigen ?? (await haal(`geo/${geomap}/${id}.json`))) as Geo;
+    return [id, g.soort === 'luchtfoto' ? {...g, pad: `geo/${geomap}/${g.bestand}`} : g];
   })));
   // Zonder voorbereide beelden, bijvoorbeeld in Studio, verschijnen de alternatieven.
   const beelden = (await haal(`werk/${props.naam}/beeld.json`).catch(() => ({}))) as Record<string, Beeld>;

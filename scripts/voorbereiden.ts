@@ -3,32 +3,76 @@ import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import type {Aflevering, Beeld} from '../src/aflevering.ts';
 
+/** Waar een nog niet vrijgegeven beeld staat in de toestemming. Alleen de gebruiker vraagt en krijgt die. */
+export type Toestemming = {status: 'nog te vragen' | 'gevraagd' | 'verleend' | 'geweigerd'; datum?: string; door?: string; bewijs?: string; opmerking?: string};
 export type Beeldregel = {
-  bestand: string; soort: 'foto' | 'video'; breedte: number; hoogte: number; titel: string; bronpagina: string; bestandsUrl: string;
-  maker: string; licentie: string; licentieUrl: string; credit: string; bewerking: string; passage: string; reden: string; sha256: string;
+  bestand?: string; soort: 'foto' | 'video'; breedte: number; hoogte: number; titel: string; bronpagina: string; bestandsUrl: string;
+  maker: string; licentie: string; licentieUrl: string; credit: string; bewerking: string; passage: string; reden: string; sha256?: string;
+  datumOpname?: string;
+  /** Alleen bij een beeld uit een publicatie, vastgelegd met scripts/beeld.py kandidaat. */
+  artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
+  toont?: string; onderschrift?: string; persbureau?: string; archief?: string; toestemming?: Toestemming;
+  /** Map waarin het bestand staat, gevuld bij het lezen. */
+  map: string;
 };
-export const leesBeelden = (naam: string): Record<string, Beeldregel> => {
-  const pad = `public/beeld/${naam}/beeld.json`;
-  return existsSync(pad) ? JSON.parse(readFileSync(pad, 'utf8')) : {};
+/** Dezelfde grens als in scripts/beeld.py. NC, ND en onduidelijke licenties vallen af. */
+const VRIJ = /^(cc0|cc[ -]by([ -]sa)?([ -]\d(\.\d)?)?([ -][a-z]{2})?$|public domain|pd\b|no restrictions)/i;
+
+/** Een selectie is geen vrijgave. Vrij is alleen een passende licentie of een vastgelegde toestemming. */
+export const isVrij = (b: Beeldregel) => (b.toestemming ? b.toestemming.status === 'verleend' : VRIJ.test(b.licentie ?? ''));
+export const statusTekst = (b: Beeldregel) => {
+  if (!b.toestemming) return isVrij(b) ? `Vrij door licentie ${b.licentie}` : `Niet vrij, licentie ${b.licentie || 'onbekend'}`;
+  const t = b.toestemming;
+  if (t.status === 'verleend') return `Toestemming verleend door ${t.door} op ${t.datum}`;
+  return {'nog te vragen': 'Toestemming nog te vragen', gevraagd: `Toestemming gevraagd op ${t.datum}`, geweigerd: `Toestemming geweigerd op ${t.datum}`}[t.status];
 };
 
+export const leesBeelden = (naam: string, basis?: string): Record<string, Beeldregel> => {
+  const lees = (n: string): Record<string, Beeldregel> => {
+    const pad = `public/beeld/${n}/beeld.json`;
+    if (!existsSync(pad)) return {};
+    return Object.fromEntries(Object.entries(JSON.parse(readFileSync(pad, 'utf8')) as Record<string, Beeldregel>).map(([id, b]) => [id, {...b, map: `public/beeld/${n}`}]));
+  };
+  return {...(basis ? lees(basis) : {}), ...lees(naam)};
+};
+
+/** De scènes die echt in de render komen. */
+export const inBeeld = (a: Aflevering) => a.scenes.filter((s) => !a.proefscene || s.id === a.proefscene.scene);
+
 /**
- * Controleert elk gekozen beeld en zet het klaar voor de render. Een beeld dat ontbreekt, is
- * veranderd of niet te openen is, valt weg. De video toont dan het alternatief uit het afleveringsbestand.
+ * Controleert elk gekozen beeld en zet het klaar voor de render.
+ *
+ * Werkwijze 1, voor de eerdere afleveringen: een onbruikbaar beeld valt weg en de video toont het alternatief.
+ * Werkwijze 2: het gekozen beeld blijft de voorkeur. Mag of kan het nog niet getoond worden, dan komt er een
+ * proefvenster op dezelfde plek. Het alternatief verschijnt alleen als de aflevering daar zelf voor kiest.
+ * Een publicatierender stopt bij elk beeld dat niet vrij, niet aanwezig of na een vervanging niet nagekeken is.
  */
-export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering): Record<string, Beeld> => {
-  const lijst = leesBeelden(naam);
+export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicatie = false): Record<string, Beeld> => {
+  const lijst = leesBeelden(naam, aflevering.basis);
   const klaar: Record<string, Beeld> = {};
+  const bezwaren: string[] = [];
   const doel = `public/werk/${naam}/beeld`;
+  const streng = aflevering.werkwijze === 2;
   rmSync(doel, {recursive: true, force: true});
-  for (const id of new Set(aflevering.scenes.flatMap((s) => s.vensters.map((v) => v.beeld)))) {
+  const vensters = aflevering.scenes.flatMap((s) => s.vensters);
+  const zichtbaar = new Set(inBeeld(aflevering).flatMap((s) => s.vensters));
+  for (const id of new Set(vensters.map((v) => v.beeld))) {
+    const eigen = vensters.filter((v) => v.beeld === id);
+    const telt = eigen.some((v) => zichtbaar.has(v));
+    if (eigen.every((v) => v.gebruik === 'alternatief')) {
+      console.log(`Beeld "${id}": bewust vervangen door het alternatief. ${eigen[0].gebruikReden ?? ''}`);
+      continue;
+    }
+    const b = lijst[id];
     try {
-      const b = lijst[id];
       if (!b) throw new Error('staat niet in beeld.json');
-      const bron = `public/beeld/${naam}/${b.bestand}`;
+      if (!isVrij(b)) throw new Error(statusTekst(b));
+      if (!b.bestand || !b.sha256) throw new Error('Vrijgegeven, bestand ontbreekt nog');
+      const bron = `${b.map}/${b.bestand}`;
+      if (!existsSync(bron)) throw new Error('Bestand ontbreekt');
       if (createHash('sha256').update(readFileSync(bron)).digest('hex') !== b.sha256) throw new Error('de inhoud van het bestand is veranderd');
       mkdirSync(`${doel}/${id}`, {recursive: true});
-      const deel = {soort: b.soort, breedte: b.breedte, hoogte: b.hoogte, credit: b.credit};
+      const deel = {soort: b.soort, breedte: b.breedte, hoogte: b.hoogte, credit: b.credit, ...(streng ? {versie: b.sha256.slice(0, 8)} : {})};
       if (b.soort === 'video') {
         execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-y', '-i', bron, '-vf', 'fps=30', '-q:v', '3', `${doel}/${id}/%04d.jpg`], {stdio: ['ignore', 'ignore', 'pipe']});
         klaar[id] = {...deel, pad: `werk/${naam}/beeld/${id}`, frames: readdirSync(`${doel}/${id}`).length};
@@ -37,10 +81,27 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering): Record<
         copyFileSync(bron, `${doel}/${id}/foto.jpg`);
         klaar[id] = {...deel, pad: `werk/${naam}/beeld/${id}/foto.jpg`};
       }
+      // Uitsnede, timing, label en ring zijn voor één bestand gekozen. Na een vervanging moet iemand opnieuw kijken.
+      if (streng && telt && eigen.some((v) => v.uitsnedeVoor !== deel.versie)) {
+        console.log(`LET OP, beeld "${id}" is nieuw of vervangen. Kijk uitsnede, timing, label en ring na en zet dan "uitsnedeVoor": "${deel.versie}" bij het venster. Tot die tijd blijft de ring weg.`);
+        bezwaren.push(`${id}: uitsnede, timing, label en ring zijn niet nagekeken voor dit bestand`);
+      }
     } catch (e) {
-      console.log(`Let op, beeld "${id}" is niet bruikbaar (${e instanceof Error ? e.message.split('\n')[0] : e}). De video toont het alternatief.`);
+      const reden = e instanceof Error ? e.message.split('\n')[0] : String(e);
+      delete klaar[id];
+      if (telt) bezwaren.push(`${id}: ${reden}`);
+      if (!streng) {
+        console.log(`Let op, beeld "${id}" is niet bruikbaar (${reden}). De video toont het alternatief.`);
+        continue;
+      }
+      console.log(`PROEFVENSTER voor beeld "${id}": ${reden}. Het blijft de voorkeurskeuze.`);
+      klaar[id] = {
+        soort: 'proef', breedte: b?.breedte ?? 1600, hoogte: b?.hoogte ?? 1067, credit: b?.credit ?? 'nog onbekend', pad: '',
+        proef: {status: reden, toont: b?.toont ?? b?.titel ?? id, herkomst: b?.artikel ? `Bij ${b.artikel.uitgever}, ${b.artikel.gepubliceerd}. Venster ${eigen[0].plek}` : (b?.bronpagina ?? 'Herkomst nog niet vastgelegd')},
+      };
     }
   }
+  if (publicatie && bezwaren.length) throw new Error(`Geen publicatierender mogelijk.\n- ${bezwaren.join('\n- ')}`);
   writeFileSync(`public/werk/${naam}/beeld.json`, JSON.stringify(klaar, null, 1));
   return klaar;
 };

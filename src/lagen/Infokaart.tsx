@@ -1,6 +1,7 @@
+import {fitText} from '@remotion/layout-utils';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import type {Inhoud} from '../aflevering.ts';
-import {FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
+import {BREED, FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
 
 const bronstijl: React.CSSProperties = {fontFamily: letter.tekst, fontWeight: 600, fontSize: 28, color: kleur.staal};
 const labelstijl: React.CSSProperties = {fontFamily: letter.tekst, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: kleur.creme};
@@ -23,6 +24,21 @@ export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks
   if (f < van || f >= tot) return null;
   const zicht = interpolate(f, [van, van + 8, tot - 7, tot], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const y = interpolate(f, [van, van + 14], [36, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  // Een bedrag dat de kern van het bericht is krijgt de hele breedte, met eenheid en ingangsdatum erbij.
+  if (kaart.soort === 'cijfer' && kaart.overname) {
+    const breed = BREED - veilig.links - veilig.rechts;
+    const maat = Math.min(330, fitText({text: kaart.waarde, withinWidth: breed, fontFamily: letter.kop, fontWeight: 800}).fontSize);
+    const groei = interpolate(f, [van, van + 9], [0.86, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}) + 0.012 * ((f - van) / FPS);
+    return (
+      <div style={{position: 'absolute', left: veilig.links, width: breed, top: 560, opacity: zicht, textShadow: schaduw, transform: `scale(${groei})`, transformOrigin: '0 40%'}}>
+        {kaart.vanaf && <div style={{display: 'inline-block', fontFamily: letter.tekst, fontWeight: 700, fontSize: 52, color: kleur.inkt, background: kleur.creme, borderRadius: 12, padding: '4px 24px 10px', textShadow: 'none'}}>{kaart.vanaf}</div>}
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: maat, lineHeight: 0.95, color: kleur.oranje, whiteSpace: 'nowrap', marginTop: 20}}>{kaart.waarde}</div>
+        {kaart.per && <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 170, lineHeight: 0.95, color: kleur.creme}}>{kaart.per}</div>}
+        <div style={{...labelstijl, fontWeight: 700, fontSize: 46, marginTop: 26}}>{kaart.onder}</div>
+        <div style={{...bronstijl, color: kleur.creme, marginTop: 10}}>Bron: {kaart.bron}</div>
+      </div>
+    );
+  }
   // Een groot getal staat los op de kaart, linksboven waar bij Nederland de zee ligt.
   if (kaart.soort === 'cijfer' && kaart.groot) {
     const maat = interpolate(f, [van, van + 12], [0.6, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});

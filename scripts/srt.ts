@@ -8,7 +8,10 @@ const tijd = (s: number) => {
 };
 
 /** Dezelfde blokken en tijden als de ondertitels in beeld. */
-export const maakSrt = (tijdlijn: Tijdlijn) =>
+export const maakSrt = (tijdlijn: Tijdlijn, van = 0, tot = Infinity) =>
   maakOndertitels(tijdlijn)
+    // Bij een fragment alleen de regels die daar beginnen, geteld vanaf het begin van het fragment.
+    .filter((o) => o.begin >= van - 0.05 && o.begin < tot)
+    .map((o) => ({...o, begin: Math.max(0, o.begin - van), eind: Math.min(o.eind, tot) - van}))
     .map((o, i) => `${i + 1}\n${tijd(o.begin)} --> ${tijd(o.eind)}\n${o.regels.map((r) => r.map((w) => w.woord).join(' ')).join('\n')}\n`)
     .join('\n');

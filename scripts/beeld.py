@@ -5,6 +5,18 @@
     python scripts/beeld.py haal 2026-12-29 clip "File:Voorbeeld.webm" --start 4 --duur 5 --passage "..." --reden "..."
     python scripts/beeld.py controleer 2026-12-29
 
+Het beeld uit de oorspronkelijke publicatie is de eerste keuze, ook als er nog toestemming voor nodig is:
+
+    python scripts/beeld.py artikel https://...            (toont beelden, onderschriften en datum op de pagina)
+    python scripts/beeld.py kandidaat 2026-12-29 brand --artikel https://... --uitgever "..." --titel "..." \\
+        --gepubliceerd 2026-12-27 --url https://...jpg --toont "..." --onderschrift "..." --maker "..." \\
+        --persbureau "..." --credit "..." --breedte 1600 --hoogte 1067 --passage "..." --reden "..."
+    python scripts/beeld.py toestemming 2026-12-29 brand gevraagd --datum 2026-12-29
+    python scripts/beeld.py toestemming 2026-12-29 brand verleend --datum 2026-12-30 --door "..." --bewijs "..." --bestand foto.jpg
+
+Een kandidaat krijgt alleen een beschrijving en geen bestand. Dit script vraagt zelf nooit toestemming. Een vrijgegeven
+bestand komt in de map prive en niet in git, tenzij de toestemming ook deze openbare repository dekt (--repo-mag).
+
 Zoeken gaat via Wikimedia Commons, zonder sleutel. Films van Open Beelden staan daar ook, met hun nummer
 in de titel. Haal die op met openbeelden:<nummer>, dan komt het origineel met de licentie van de beheerder.
 Een bezette server vraagt geduld, een zoekopdracht kan dan minuten duren. Beeld van een andere site kan met --url, maar
@@ -168,6 +180,8 @@ def meet(pad: Path) -> dict:
 
 def haal(a):
     pad = lijstpad(a.editie)
+    if pad.exists() and json.loads(pad.read_text(encoding="utf-8")).get(a.id, {}).get("toestemming") and not a.vervang:
+        raise SystemExit(f"'{a.id}' is het voorkeursbeeld uit een publicatie. Vervangen kan alleen bewust, met --vervang en een --reden die dat uitlegt.")
     if not re.fullmatch(r"[a-z0-9-]+", a.id):
         raise SystemExit("Gebruik voor de naam van het beeld alleen kleine letters, cijfers en streepjes.")
     if a.url:
@@ -215,6 +229,7 @@ def haal(a):
     if a.uitsnede:
         bewerking += " en bijgesneden"
     lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+    vorige = lijst.get(a.id, {})
     credit = f"{a.maker or g['maker']}, {'publiek domein' if g['licentie'].lower().startswith('public') else g['licentie']}"
     lijst[a.id] = {
         "bestand": doel.name, "soort": "video" if video else "foto", **meet(doel), "titel": g["titel"], "bronpagina": g["bronpagina"],
@@ -225,6 +240,8 @@ def haal(a):
     }
     if not video:
         lijst[a.id].pop("duur")
+    if vorige.get("toestemming"):
+        lijst[a.id]["vervangt"] = {k: vorige.get(k) for k in ("titel", "bronpagina", "credit", "toestemming")}
     pad.write_text(json.dumps(lijst, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Opgeslagen: {doel.relative_to(BASIS)} ({lijst[a.id]['breedte']}x{lijst[a.id]['hoogte']}), credit: {lijst[a.id]['credit']}")
     if re.search(r"by[ -]sa", g["licentie"], re.I):
@@ -233,16 +250,93 @@ def haal(a):
         print(f"Let op, Commons noemt extra beperkingen: {g['beperkingen']}")
 
 
+def artikel(a):
+    """Toont welke beelden bij een publicatie staan. De keuze en de beschrijving blijven mensenwerk."""
+    t = open_url(a.url, 2).decode("utf-8", "replace")
+    meta = {m[1]: html.unescape(m[2]) for m in re.finditer(r'<meta[^>]+(?:property|name)="([^"]+)"[^>]+content="([^"]*)"', t)}
+    print(f"Titel: {meta.get('og:title', '')}\nGepubliceerd: {meta.get('article:published_time') or ', '.join(re.findall(r'\"datePublished\"\s*:\s*\"([^\"]+)', t)[:2]) or 'niet gevonden'}\nHoofdbeeld: {meta.get('og:image', 'niet gevonden')}\n")
+    for blok in re.findall(r"<figure.*?</figure>", t, re.S | re.I)[:12]:
+        plaatje = re.search(r'<(?:img|video|source)[^>]+?(?:data-src|src)="([^"]+)"', blok)
+        bij = re.search(r"<figcaption.*?>(.*?)</figcaption>", blok, re.S | re.I)
+        print(f"- {urllib.parse.urljoin(a.url, html.unescape(plaatje[1])) if plaatje else 'geen adres'}\n  Onderschrift: {plat(bij[1]) if bij else 'geen'}")
+    print("\nEen publicatiedatum is geen opnamedatum. Bekijk het beeld zelf voordat je het beschrijft.")
+
+
+def schrijf(pad: Path, lijst: dict):
+    pad.parent.mkdir(parents=True, exist_ok=True)
+    pad.write_text(json.dumps(lijst, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def kandidaat(a):
+    """Legt het beeld uit de oorspronkelijke publicatie vast als eerste keuze, zonder het bestand te bewaren."""
+    pad = lijstpad(a.editie)
+    if not re.fullmatch(r"[a-z0-9-]+", a.id):
+        raise SystemExit("Gebruik voor de naam van het beeld alleen kleine letters, cijfers en streepjes.")
+    lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+    if lijst.get(a.id, {}).get("bestand") and not a.vervang:
+        raise SystemExit(f"'{a.id}' heeft al een vrijgegeven bestand. Gebruik --vervang als dat echt weg moet.")
+    if a.opname == a.gepubliceerd and not a.opnamebron:
+        raise SystemExit("De opnamedatum is gelijk aan de publicatiedatum. Noem met --opnamebron waar de opnamedatum staat, of laat --opname weg.")
+    lijst[a.id] = {
+        "soort": a.soort, "breedte": a.breedte, "hoogte": a.hoogte, "titel": a.toont, "toont": a.toont,
+        "bronpagina": a.artikel, "bestandsUrl": a.url,
+        "artikel": {"url": a.artikel, "titel": a.titel, "uitgever": a.uitgever, "gepubliceerd": a.gepubliceerd},
+        "onderschrift": a.onderschrift, "maker": a.maker, "persbureau": a.persbureau, "credit": a.credit,
+        "datumOpname": f"{a.opname}{f', volgens {a.opnamebron}' if a.opnamebron else ''}" if a.opname else "", "archief": a.archief,
+        "licentie": "", "licentieUrl": "", "bewerking": "In de video bijgesneden tot het venster", "passage": a.passage, "reden": a.reden,
+        "vastgelegd": date.today().isoformat(), "toestemming": {"status": "nog te vragen"},
+    }
+    schrijf(pad, lijst)
+    print(f"Vastgelegd als voorkeursbeeld: {a.id}. Toestemming nog te vragen, het bestand is niet opgeslagen.")
+
+
+def toestemming(a):
+    """Noteert wat de gebruiker over de toestemming meldt. Vrijgave vraagt om naam, datum, bewijs en het bestand."""
+    pad = lijstpad(a.editie)
+    lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+    if "toestemming" not in lijst.get(a.id, {}):
+        raise SystemExit(f"'{a.id}' is geen kandidaat uit een publicatie.")
+    b = lijst[a.id]
+    b["toestemming"] = {k: v for k, v in {"status": a.status, "datum": a.datum, "door": a.door, "bewijs": a.bewijs, "opmerking": a.opmerking}.items() if v}
+    if a.status == "verleend":
+        if not (a.door and a.bewijs and a.bestand):
+            raise SystemExit("Bij verleend horen --door, --bewijs en --bestand.")
+        bron = Path(a.bestand)
+        video = bron.suffix.lower() in VIDEO
+        if not bron.is_file() or bron.suffix.lower() not in VIDEO | FOTO:
+            raise SystemExit(f"{bron} is geen bruikbare foto of video.")
+        naam = f"{'' if a.repo_mag else 'prive/'}{a.id}{'.mp4' if video else '.jpg'}"
+        doel = pad.parent / naam
+        doel.parent.mkdir(parents=True, exist_ok=True)
+        if video:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", a.start, "-t", a.duur, "-i", str(bron), "-an", "-vf", "scale='min(1600,iw)':-2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-g", "15", "-map_metadata", "-1", str(doel)], check=True)
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(bron), "-vf", "scale='min(2400,iw)':-2,format=yuvj420p", "-frames:v", "1", "-q:v", "2", "-map_metadata", "-1", str(doel)], check=True)
+        maat = meet(doel)
+        b.update({"bestand": naam, "soort": "video" if video else "foto", **(maat if video else {k: maat[k] for k in ("breedte", "hoogte")}), "sha256": hashlib.sha256(doel.read_bytes()).hexdigest()})
+        print(f"Vrijgegeven met toestemming van {a.door}. Kijk nu uitsnede, timing, label en ring na en zet \"uitsnedeVoor\": \"{b['sha256'][:8]}\" bij het venster.")
+        if not a.repo_mag:
+            print("Het bestand staat in prive en komt niet op GitHub. Render deze aflevering dus hier en niet via Actions.")
+    else:
+        print(f"{a.id}: {a.status}. Het blijft de voorkeurskeuze en staat in een testversie als proefvenster.")
+    schrijf(pad, lijst)
+
+
 def controleer(a):
     pad = lijstpad(a.editie)
     lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
     fout = 0
-    for naam, b in lijst.items():
+    wacht = {n: b for n, b in lijst.items() if b.get("toestemming", {"status": "verleend"})["status"] != "verleend"}
+    for naam, b in wacht.items():
+        print(f"WACHT {naam}: toestemming {b['toestemming']['status']}, {b['credit']}")
+    for naam, b in ((n, b) for n, b in lijst.items() if n not in wacht):
         doel = pad.parent / b["bestand"]
         klopt = doel.exists() and hashlib.sha256(doel.read_bytes()).hexdigest() == b["sha256"]
         fout += not klopt
-        print(f"{'OK  ' if klopt else 'FOUT'} {naam}: {b['licentie']}, {b['credit']}")
-    print(f"{len(lijst)} beelden, {fout} met een probleem. De render gebruikt voor een beeld met een probleem het alternatief.")
+        print(f"{'OK  ' if klopt else 'FOUT'} {naam}: {b['licentie'] or 'met toestemming'}, {b['credit']}")
+    print(f"{len(lijst)} beelden, {fout} met een probleem, {len(wacht)} wachten op toestemming.")
+    if fout or wacht:
+        print("Een testversie toont daarvoor een proefvenster en een publicatieversie stopt. Alleen afleveringen met werkwijze 1 vallen terug op het alternatief.")
 
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -264,7 +358,34 @@ h.add_argument("--duur", default="6")
 h.add_argument("--uitsnede", help="breedte:hoogte:x:y in pixels van het origineel")
 for naam in ("url", "bronpagina", "maker", "licentie", "licentieUrl", "credit"):
     h.add_argument(f"--{naam}")
+h.add_argument("--vervang", action="store_true", help="vervangt bewust een voorkeursbeeld uit een publicatie")
 h.set_defaults(doe=haal)
+r = s.add_parser("artikel")
+r.add_argument("url")
+r.set_defaults(doe=artikel)
+k = s.add_parser("kandidaat")
+k.add_argument("editie")
+k.add_argument("id")
+for naam in ("artikel", "uitgever", "titel", "gepubliceerd", "url", "toont", "credit", "passage", "reden"):
+    k.add_argument(f"--{naam}", required=True)
+for naam, uitleg in (("onderschrift", "letterlijk, zoals het bij de publicatie staat"), ("maker", ""), ("persbureau", ""), ("opname", "alleen als de datum van de opname echt bekend is"), ("opnamebron", "waar die opnamedatum staat"), ("archief", "bijvoorbeeld Archiefbeeld 2021 of Illustratief beeld")):
+    k.add_argument(f"--{naam}", default="", help=uitleg)
+k.add_argument("--soort", choices=["foto", "video"], default="foto")
+k.add_argument("--breedte", type=int, required=True)
+k.add_argument("--hoogte", type=int, required=True)
+k.add_argument("--vervang", action="store_true")
+k.set_defaults(doe=kandidaat)
+t = s.add_parser("toestemming")
+t.add_argument("editie")
+t.add_argument("id")
+t.add_argument("status", choices=["nog te vragen", "gevraagd", "verleend", "geweigerd"])
+t.add_argument("--datum", default=date.today().isoformat())
+for naam in ("door", "bewijs", "opmerking", "bestand"):
+    t.add_argument(f"--{naam}", default="")
+t.add_argument("--start", default="0")
+t.add_argument("--duur", default="6")
+t.add_argument("--repo-mag", action="store_true", help="de toestemming geldt ook voor plaatsing in deze openbare repository")
+t.set_defaults(doe=toestemming)
 c = s.add_parser("controleer")
 c.add_argument("editie")
 c.set_defaults(doe=controleer)

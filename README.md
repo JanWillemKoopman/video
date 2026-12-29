@@ -9,7 +9,7 @@ Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlands
 3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v3`, of laat het veld leeg voor de nieuwste.
+Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v3`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
 
 Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
 
@@ -23,7 +23,7 @@ Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut d
 | Soort | Inhoud van de zip |
 | --- | --- |
 | Proefshot | MP4 met geluid, WAV, drie controlebeelden, controleverslag |
-| Nieuwsaflevering | MP4 (1080 × 1920, 30 fps, H.264 en AAC), WAV, SRT, bronnenlijst, controleverslag |
+| Nieuwsaflevering | MP4 (1080 × 1920, 30 fps, H.264 en AAC), WAV, SRT, bronnenlijst, controleverslag, en bij nieuwe afleveringen een beeldverslag |
 
 GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw renderen.
 
@@ -37,7 +37,7 @@ of met een periode
 
 > /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 
-Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering` en de regieregels in [docs/regie.md](docs/regie.md). Claude kiest vier of vijf verhalen, schrijft de tekst, bedenkt per verhaal een eigen handeling op de kaart of in een grafiek, zoekt vrij te gebruiken foto's en video's en rendert de video. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Luchtfoto's, 3D-gebouwen en lijnen staan in `public/geo/<naam>/`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
+Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering` en de regieregels in [docs/regie.md](docs/regie.md). Claude kiest vier of vijf verhalen, schrijft de tekst, bedenkt per verhaal een eigen handeling op de kaart of in een grafiek, legt per verhaal het beeld uit de oorspronkelijke publicatie vast en rendert een testversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Luchtfoto's, 3D-gebouwen en lijnen staan in `public/geo/<naam>/`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
 
 ## 4. Iets wijzigen en opnieuw renderen
 
@@ -61,7 +61,15 @@ Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord ve
 
 Een andere Nederlandse stem is bijvoorbeeld `nl_NL-ronnie-medium`. De namen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL).
 
-## 5. Eén foto of video vervangen
+## 5. Toestemming voor een beeld
+
+Claude vraagt nooit zelf toestemming. Zolang die openstaat, toont de testversie op die plek een proefvenster met de geplande maat en een beschrijving. Heb je antwoord, zeg het dan in Claude Code en stuur het bestand mee, bijvoorbeeld
+
+> Voor het beeld `brand` heb ik op 30 december toestemming gekregen van ANP, per e-mail. Dit is de foto.
+
+Claude legt dat vast, controleert de uitsnede en maakt daarna de publicatieversie. Deze repository is openbaar. Geldt de toestemming alleen voor de video, dan komt de foto niet op GitHub en rendert Claude de publicatieversie in de sessie zelf.
+
+## 6. Eén foto of video vervangen
 
 Vraag het in Claude Code, bijvoorbeeld
 
@@ -77,10 +85,13 @@ python scripts/beeld.py zoek "Ray-Ban Meta" --soort foto --overzicht
 python scripts/beeld.py haal 2026-12-29-v2 bril "File:Naam van het bestand.jpg" --passage "de camera" --reden "toont de lens"
 ```
 
-Ontbreekt een beeld of is het beschadigd, dan toont de video vanzelf het `alternatief` uit het afleveringsbestand. Het controleverslag meldt dat.
+Een voorkeursbeeld uit een publicatie vervang je alleen met `--vervang` erbij. Kijk na elke vervanging de uitsnede na.
+
+Ontbreekt een beeld of is het beschadigd, dan toont een testversie een proefvenster en stopt een publicatieversie. De drie versies van 29 december houden hun eerdere gedrag en tonen dan het `alternatief`. Het controleverslag meldt dat.
 
 ## Goed om te weten
 
+- `proef-den-haag` is een proefscène van de vernieuwde regie, met de feiten en stem uit de derde versie.
 - De eerdere versies van 29 december staan in `archief/`, zodat je ze kunt vergelijken.
 - De bronnenlijst bevat een blok met beeldcredits dat je zo in de beschrijving kunt plakken.
 - Neem bij publicatie de bronregel voor de kaart over. Die staat onderaan elke bronnenlijst en in [docs/kaartbronnen.md](docs/kaartbronnen.md).

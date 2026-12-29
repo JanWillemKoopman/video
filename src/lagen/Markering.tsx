@@ -35,7 +35,7 @@ export const Markering: React.FC<Props> = ({lens, naam, plaats, van, tot, klein,
     return (
       <div style={basis}>
         <div style={{position: 'absolute', left: -r, top: -r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: kleur.oranje, border: `3px solid ${kleur.creme}`, boxSizing: 'border-box', transform: `scale(${in_})`}} />
-        <div style={{position: 'absolute', top: -26, [kant === 'rechts' ? 'left' : 'right']: 20, fontFamily: letter.tekst, fontWeight: 700, fontSize: 38, lineHeight: '52px', color: kleur.creme, textShadow: schaduw, whiteSpace: 'nowrap', opacity: Math.min(1, in_)}}>{naam}</div>
+        <div style={{position: 'absolute', ...(boven ? {bottom: 46, left: -14} : {top: -26, [kant === 'rechts' ? 'left' : 'right']: 20}), fontFamily: letter.tekst, fontWeight: 700, fontSize: 38, lineHeight: '52px', color: kleur.creme, textShadow: schaduw, whiteSpace: 'nowrap', opacity: Math.min(1, in_)}}>{naam}</div>
       </div>
     );
   }

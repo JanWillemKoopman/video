@@ -76,10 +76,23 @@ const Portret: React.FC<{van: number; tot: number; children: React.ReactNode; ma
   );
 };
 
+const PROEF = 'repeating-linear-gradient(135deg, #17293A 0 34px, #1F3447 34px 68px)';
+/** Plaats van een beeld dat nog niet is vrijgegeven. Zelfde maat en beweging, maar nooit het beeld zelf. */
+const Proefvlak: React.FC<{bron: Beeld; stijl: React.CSSProperties; vol: boolean}> = ({bron, stijl, vol}) => (
+  <>
+    <div style={{...stijl, background: PROEF}} />
+    <div style={{position: 'absolute', left: vol ? 72 : 28, right: vol ? 140 : 28, top: vol ? 620 : 0, bottom: vol ? 760 : 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14, fontFamily: letter.tekst, color: kleur.creme}}>
+      <div style={{alignSelf: 'flex-start', fontWeight: 700, fontSize: 34, color: kleur.inkt, background: kleur.oranje, borderRadius: 8, padding: '4px 18px 8px'}}>PROEFVENSTER. {bron.proef!.status}</div>
+      <div style={{fontWeight: 700, fontSize: 42, lineHeight: 1.16}}>{bron.proef!.toont}</div>
+      <div style={{fontWeight: 600, fontSize: 29, lineHeight: 1.2, opacity: 0.85}}>{bron.proef!.herkomst}</div>
+    </div>
+  </>
+);
+
 const BALK = 74;
 const VOET = 54;
 
-type Props = Omit<Venster, 'bij' | 'tot' | 'naar' | 'alternatief'> & {
+type Props = Omit<Venster, 'bij' | 'tot' | 'naar' | 'alternatief' | 'eerder' | 'gebruik'> & {
   lens: Lens; van: number; tot: number; bron: Beeld;
   naar?: Omit<NonNullable<Venster['naar']>, 'bij'> & {van: number};
 };
@@ -95,7 +108,7 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
   const p = naar ? interpolate(f, [naar.van, naar.van + naar.duur * FPS], [0, 1], {...vast, easing: Easing.bezier(0.45, 0, 0.2, 1)}) : 0;
   const mix = (a: number, b: number) => a + (b - a) * p;
   // Een foto schuift ook in rust zichtbaar door. Een video beweegt zelf al.
-  const adem = bron.soort === 'foto' ? 1 + (vol ? 0.09 : 0.06) * ((f - van) / Math.max(1, tot - van)) : 1;
+  const adem = bron.soort !== 'video' ? 1 + (vol ? 0.09 : 0.06) * ((f - van) / Math.max(1, tot - van)) : 1;
   const punt = [mix(focus[0], naar?.focus[0] ?? 0), mix(focus[1], naar?.focus[1] ?? 0)];
   const schaal = Math.max(breed / bron.breedte, hoog / bron.hoogte) * (naar ? zoom * Math.pow(naar.zoom / zoom, p) : zoom) * adem;
   const b = bron.breedte * schaal;
@@ -105,17 +118,19 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
   // Is het fragment korter dan het venster open is, dan blijft het laatste beeld staan.
   const pad = bron.soort === 'video' ? `${bron.pad}/${String(Math.min(bron.frames ?? 1, f - van + 1)).padStart(4, '0')}.jpg` : bron.pad;
   const kring = naar?.kring ? interpolate(f, [naar.van + 0.55 * naar.duur * FPS, naar.van + naar.duur * FPS + 6], [0, 1], {...vast, easing: Easing.out(Easing.cubic)}) : 0;
+  const stijl: React.CSSProperties = {position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'};
+  const inhoud = bron.proef ? <Proefvlak bron={bron} stijl={stijl} vol={vol} /> : <Img src={staticFile(pad)} style={stijl} />;
   if (rol) {
     return (
       <Portret van={van} tot={tot} maat={maat} plek={plek} naam={titel} rol={rol} regel={`${label ? `${label}${uitleg ? ` ${uitleg}` : ''}. ` : ''}${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
-        <Img src={staticFile(pad)} style={{position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'}} />
+        {inhoud}
       </Portret>
     );
   }
   if (vol) {
     return (
       <Schermvullend van={van} tot={tot} titel={titel} label={label ? `${label}${uitleg ? ` ${uitleg}` : ''}` : undefined} regel={`${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
-        <Img src={staticFile(pad)} style={{position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'}} />
+        {inhoud}
       </Schermvullend>
     );
   }
@@ -128,8 +143,8 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
           {label && <div style={{fontWeight: 700, fontSize: 30, color: kleur.inkt, background: kleur.creme, borderRadius: 8, padding: '2px 14px 5px'}}>{label}{uitleg ? ` ${uitleg}` : ''}</div>}
         </div>
         <div style={{position: 'relative', height: hoog, overflow: 'hidden', background: '#000'}}>
-          <Img src={staticFile(pad)} style={{position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'}} />
-          {naar?.kring && kring > 0 && (
+          {inhoud}
+          {naar?.kring && kring > 0 && !bron.proef && (
             <div style={{position: 'absolute', left: x + naar.focus[0] * b - naar.kring, top: y + naar.focus[1] * h - naar.kring, width: 2 * naar.kring, height: 2 * naar.kring, borderRadius: '50%', border: `10px solid ${kleur.oranje}`, boxSizing: 'border-box', boxShadow: '0 0 0 3px rgba(4,11,20,.55), 0 0 40px rgba(255,122,31,.7)', opacity: kring, transform: `scale(${1.6 - 0.6 * kring})`}} />
           )}
         </div>

@@ -1,5 +1,5 @@
 /** De bestanden die scripts/geodata.py maakt. */
-export type Gebied = {naam: string; midden: [number, number]; ringen: [number, number][][]};
+export type Gebied = {naam: string; midden: [number, number]; ringen: [number, number][][]; open?: boolean};
 export type Pand = {id: string; hoofd: boolean; punten: number[]; driehoeken: number[]};
 export type Geo =
   | {soort: 'luchtfoto'; bestand: string; pad: string; vak: [number, number, number, number]; bron: string}

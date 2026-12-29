@@ -2,5 +2,7 @@ node_modules/
 .cache/
 public/werk/
 uitvoer/
+# Beeld met toestemming voor de video, maar niet voor deze openbare repository
+public/beeld/*/prive/
 __pycache__/
 .venv/

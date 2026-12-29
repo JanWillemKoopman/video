@@ -1,6 +1,7 @@
 """Controleert het renderresultaat. Stopt met een foutcode als iets niet klopt.
 
     python scripts/controle.py <naam> [map]
+    python scripts/controle.py <naam> [map] --publicatie   (eist ook dat elk beeld is vrijgegeven)
 """
 import json
 import re
@@ -13,10 +14,21 @@ import numpy as np
 from beweging import stiltes
 
 BASIS = Path(__file__).resolve().parent.parent
-naam = sys.argv[1]
-uit = Path(sys.argv[2]) if len(sys.argv) > 2 else BASIS / "uitvoer" / naam
+publicatie = "--publicatie" in sys.argv
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+naam = args[0]
+uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / naam
 tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
-proef = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))["soort"] == "proefshot"
+aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
+proef = aflevering["soort"] == "proefshot"
+if fragment := aflevering.get("proefscene"):
+    # Alleen deze scène staat in de film. Tijden tellen dan vanaf het begin van het fragment.
+    scene = next(s for s in tijdlijn["scenes"] if s["id"] == fragment["scene"])
+    nul = max(0, scene["begin"] - fragment.get("aanloop", 2))
+    for z in scene["zinnen"]:
+        z["begin"], z["eind"] = z["begin"] - nul, z["eind"] - nul
+    tijdlijn = {**tijdlijn, "duur": scene["eind"] - nul, "scenes": [scene]}
+    aflevering["scenes"] = [s for s in aflevering["scenes"] if s["id"] == fragment["scene"]]
 film = uit / f"{naam}.mp4"
 regels, goed = [], True
 
@@ -36,7 +48,7 @@ toets(beeld["codec_name"] == "h264", f"videocodec {beeld['codec_name']}")
 toets((beeld["width"], beeld["height"]) == (1080, 1920), f"beeld {beeld['width']} x {beeld['height']}")
 toets(beeld["avg_frame_rate"] == "30/1", f"framerate {beeld['avg_frame_rate']}")
 toets(abs(duur - tijdlijn["duur"]) < 0.1, f"duur {duur:.2f} s, voice-over {tijdlijn['duur']:.2f} s")
-if not proef:
+if not proef and not fragment:
     toets(50 <= duur <= 75, "duur ligt rond een minuut (50 tot 75 s)")
 toets(geluid and geluid["codec_name"] == "aac", f"audiostream {geluid['codec_name'] if geluid else 'ontbreekt'}")
 
@@ -50,8 +62,9 @@ if geluid:
     toets(np.abs(golf).max() < 0.999, f"geen oversturing, piek {20 * np.log10(np.abs(golf).max()):.1f} dBFS")
     slot = zinnen[-1]
     toets(slot["eind"] + 0.25 <= duur, f"laatste zin eindigt op {slot['eind']:.2f} s, binnen de video")
-    staart = golf[int((slot["eind"] + 0.2) * hz):]
-    toets(np.abs(staart).max(initial=0) < 0.02, "na de laatste zin volgt stilte, er is niets afgekapt")
+    if not fragment:
+        staart = golf[int((slot["eind"] + 0.2) * hz):]
+        toets(np.abs(staart).max(initial=0) < 0.02, "na de laatste zin volgt stilte, er is niets afgekapt")
 
 if proef:
     toets(len(list(uit.glob("controle-*.png"))) == 3, "drie controlebeelden aanwezig")
@@ -62,27 +75,46 @@ else:
     toets(tijden[-1][1] <= duur, f"laatste ondertitel eindigt op {tijden[-1][1]:.2f} s, binnen de video")
     toets(all(len(b.split("\n")) <= 4 for b in blokken), f"{len(blokken)} ondertitels, nooit meer dan twee regels")
     toets(all(a[1] <= b[0] + 0.001 for a, b in zip(tijden, tijden[1:])), "ondertitels overlappen niet")
+    if fragment:
+        blokken = [b for b, t in zip(blokken, tijden) if t[0] >= zinnen[0]["begin"] - 0.06]
     tekst = " ".join(" ".join(b.split("\n")[2:]) for b in blokken)
     toets(tekst == " ".join(z["tekst"] for z in zinnen), "ondertitels bevatten exact de uitgesproken tekst")
     bronnen = (uit / f"{naam}-bronnen.md").read_text(encoding="utf-8")
-    toets(len(re.findall(r"\]\(https://", bronnen)) >= 3, "bronnenlijst met directe links aanwezig")
-    aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
-    if "afsluiting" in aflevering:
+    toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3), "bronnenlijst met directe links aanwezig")
+    if "afsluiting" in aflevering and not fragment:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
     gekozen = {v["beeld"] for s in aflevering["scenes"] for v in s.get("vensters", [])}
     if gekozen:
-        klaar = json.loads((BASIS / "public" / "werk" / naam / "beeld.json").read_text(encoding="utf-8"))
-        lijst = json.loads((BASIS / "public" / "beeld" / naam / "beeld.json").read_text(encoding="utf-8")) if klaar else {}
+        alles = json.loads((BASIS / "public" / "werk" / naam / "beeld.json").read_text(encoding="utf-8"))
+        wacht = sorted(b for b in gekozen if alles.get(b, {}).get("soort") == "proef")
+        klaar = {b: v for b, v in alles.items() if v["soort"] != "proef" and b in gekozen}
+        lijst = {}
+        for m in (aflevering.get("basis"), naam):
+            pad = BASIS / "public" / "beeld" / str(m) / "beeld.json"
+            lijst |= json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
         toets(all(lijst[b]["bronpagina"] in bronnen and lijst[b]["maker"] in bronnen for b in klaar), f"{len(klaar)} van {len(gekozen)} gekozen beelden gebruikt, elk met maker en herkomst in de bronnenlijst")
-        for b in sorted(gekozen - set(klaar)):
+        for b in wacht:
+            regels.append(f"WACHT beeld {b}: {alles[b]['proef']['status']}. In deze testversie staat een proefvenster")
+        if publicatie:
+            toets(not wacht, "alle beelden zijn vrijgegeven voor publicatie")
+        for b in sorted(gekozen - set(klaar) - set(wacht)):
             regels.append(f"LET OP beeld {b} was niet bruikbaar, de video toont het alternatief")
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
-        toets(4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
-        zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar for v in s["vensters"])]
-        toets(not zonder, "elk bericht heeft een echte foto of clip" if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
+        if not fragment:
+            toets(4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+        zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
+        toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film)
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))
+if tijdlijn.get("mix"):
+    from geluid import HZ, lees, moment, niveau
+    stem, mix = (lees(BASIS / "public" / tijdlijn[k]) for k in ("audio", "mix"))
+    heel = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))["scenes"]
+    n = min(len(stem), len(mix))
+    laag = mix[:n] - stem[:n]
+    verschil = [niveau(stem[a:b]) - niveau(laag[a:b]) for s in heel for z in s["zinnen"] for w in z["woorden"] for a, b in [(int(w["begin"] * HZ), int(w["eind"] * HZ))] if b > a]
+    toets(min(verschil) >= 6, f"stem blijft bij elk woord boven de effecten, kleinste afstand {min(verschil):.0f} dB")
 toets((uit / f"{naam}-voice-over.wav").exists(), "losse voice-over aanwezig")
 
 verslag = "\n".join([f"Controle van {film.name}", *regels, "", "Alles klopt." if goed else "Er zijn fouten gevonden."])

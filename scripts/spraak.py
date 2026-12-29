@@ -17,7 +17,14 @@ from pathlib import Path
 
 import numpy as np
 
+import geluid as montage
+
 BASIS = Path(__file__).resolve().parent.parent
+# Tempo van een zin, als factor op de stem. De toon volgt uit de tekst. Gemeten bij deze stem: met een vraagteken stijgt
+# het einde van de zin ongeveer vijf halve tonen, met een punt daalt het. Meer toeval in het model verandert de toon niet.
+VOORDRACHT = {"vlot": 0.94, "rustig": 1.05, "gevolg": 1.07}
+# Zoveel harder klinkt een woord met nadruk, in decibel.
+NADRUK = 2.5
 MODELLEN = BASIS / ".cache" / "piper"
 
 
@@ -130,7 +137,14 @@ def main(invoer: Path):
             woorden = tekst.split()
             lijst = {**uitspraak, **zin.get("uitspraak", {})}
             vormen = [spreekvorm(w, lijst) for w in woorden]
-            delen = list(stem.synthesize(" ".join(vormen), opties, include_alignments=True))
+            zegwijze = zin.get("voordracht")
+            eigen = opties if zegwijze is None else SynthesisConfig(
+                length_scale=instelling["tempo"] * (VOORDRACHT[zegwijze] if isinstance(zegwijze, str) else zegwijze),
+                noise_scale=instelling["variatie"],
+                noise_w_scale=instelling["ritmevariatie"],
+                normalize_audio=False,
+            )
+            delen = list(stem.synthesize(" ".join(vormen), eigen, include_alignments=True))
             uitlijning = [u for d in delen for u in d.phoneme_alignments]
             audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
             groepen, schuif = [], 0
@@ -140,6 +154,11 @@ def main(invoer: Path):
             tijden, exact = verdeel(woorden, groepen, stem, vormen)
             if not exact:
                 waarschuwing.append(tekst)
+            for w, (a, b) in zip(woorden, tijden):
+                if kaal(w) in zin.get("nadruk", []):
+                    zacht = int(0.03 * hz)
+                    bult = np.interp(np.arange(len(audio)), [a - zacht, a + zacht, b - zacht, b + zacht], [0, NADRUK, NADRUK, 0])
+                    audio = audio * (10 ** (bult / 20)).astype(np.float32)
             # Stilte die het model zelf voor en na de zin zet inkorten; wij bepalen de pauze.
             voor, na = max(0, tijden[0][0] - int(0.05 * hz)), min(len(audio), tijden[-1][1] + int(0.14 * hz))
             audio = audio[voor:na].copy()
@@ -181,16 +200,20 @@ def main(invoer: Path):
                     f"volume={winst:.2f}dB,alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "pcm_s16le", wav], check=True)
     ruw.unlink()
 
+    mix = werk / "mix.wav"
+    mix.unlink(missing_ok=True)
+    effecten = montage.meng(aflevering, segmenten, wav, mix) if any(s.get("geluiden") for s in aflevering["scenes"]) else 0
     (werk / "tijdlijn.json").write_text(json.dumps({
         "aflevering": invoer.stem,
         "stem": instelling["stem"],
         "audio": f"werk/{invoer.stem}/voice-over.wav",
+        **({"mix": f"werk/{invoer.stem}/mix.wav"} if effecten else {}),
         "duur": round(len(geluid) / hz, 3),
         "scenes": segmenten,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     (werk / "aflevering.json").write_text(invoer.read_text(encoding="utf-8"), encoding="utf-8")
     spraak = sum(z["eind"] - z["begin"] for s in segmenten for z in s["zinnen"])
-    print(f"{wav.relative_to(BASIS)}: {len(geluid) / hz:.2f} s totaal, {spraak:.2f} s spraak")
+    print(f"{wav.relative_to(BASIS)}: {len(geluid) / hz:.2f} s totaal, {spraak:.2f} s spraak{f', {effecten} geluidseffecten in mix.wav' if effecten else ''}")
     for zin in waarschuwing:
         print(f"Let op, woordtijden geschat in plaats van gemeten: {zin}")
 

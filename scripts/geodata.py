@@ -9,6 +9,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py provincies <aflevering> <id> --namen "Drenthe,Overijssel"
     python scripts/geodata.py verbinding <aflevering> <id> --van 4.764,52.309 --naar=-0.454,51.470
     python scripts/geodata.py spoor      <aflevering> <id> --via "Den Haag Centraal,Leiden Centraal"
+    python scripts/geodata.py lijn       <aflevering> <id> --foto <id van luchtfoto> --pixels "412,300 430,355 ..."
     python scripts/geodata.py zoek       "Koninginnegracht 2 Den Haag"
 
 Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, gebouwen uit 3DBAG, gemeentegrenzen van
@@ -256,11 +257,27 @@ def verbinding(a):
     bewaar(a, {"soort": "route", "punten": rond(punten, 5), "stations": {}, "bron": "Verbindingslijn: kortste lijn tussen beide plaatsen, geen werkelijke route"})
 
 
+def lijn(a):
+    """Volgt een oever of andere rand op een vastgelegde luchtfoto. De pixels lees je zelf af op die foto, dus de lijn ligt er in de video precies op."""
+    foto = json.loads((BASIS / "public" / "geo" / a.aflevering / f"{a.foto}.json").read_text(encoding="utf-8"))
+    breed, hoog = Image.open(BASIS / "public" / "geo" / a.aflevering / foto["bestand"]).size
+    w, z, o, n = foto["vak"]
+    p = np.array([[float(v) for v in deel.split(",")] for deel in a.pixels.split()])
+    for _ in range(3):
+        # Hoeken afronden volgens Chaikin, de eindpunten blijven staan.
+        q = np.empty((2 * (len(p) - 1), 2))
+        q[0::2], q[1::2] = 0.75 * p[:-1] + 0.25 * p[1:], 0.25 * p[:-1] + 0.75 * p[1:]
+        p = np.vstack([p[:1], q, p[-1:]])
+    punten = [[w + x / breed * (o - w), n - y / hoog * (n - z)] for x, y in p]
+    midden = punten[len(punten) // 2]
+    bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": rond([midden], 5)[0], "ringen": [rond(punten, 5)], "open": True}], "bron": f"Lijn afgelezen op: {foto['bron']}"})
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
     vak = lambda t: [float(x) for x in t.split(",")]
-    for naam, doe in (("luchtfoto", luchtfoto), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding)):
+    for naam, doe in (("luchtfoto", luchtfoto), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
         o = s.add_parser(naam)
         o.set_defaults(doe=doe)
         o.add_argument("aflevering")
@@ -276,6 +293,9 @@ def main():
             o.add_argument("--namen", required=True)
         if naam == "spoor":
             o.add_argument("--via", required=True)
+        if naam == "lijn":
+            o.add_argument("--foto", required=True)
+            o.add_argument("--pixels", required=True)
         if naam == "verbinding":
             o.add_argument("--van", type=vak, required=True)
             o.add_argument("--naar", type=vak, required=True)

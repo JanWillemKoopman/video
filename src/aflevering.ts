@@ -12,8 +12,11 @@ const standpunt = z.object({
 const moment = z.string();
 /** Waar een kaart of venster staat ten opzichte van de kaartmarkering. */
 const plek = z.enum(['boven', 'midden', 'onder', 'vol']).describe('vol: het beeld neemt het hele scherm over');
-const wanneer = {bij: moment, tot: moment.optional()};
-const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false), telt: z.boolean().default(false).describe('telt op naar de waarde terwijl het netwerk in dezelfde scène dooft')});
+const wanneer = {bij: moment, tot: moment.optional(), eerder: z.number().min(0).max(1.5).default(0).describe('begint zoveel seconden vóór het woord, zodat het op het woord zelf al leesbaar is')};
+const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false), telt: z.boolean().default(false).describe('telt op naar de waarde terwijl het netwerk in dezelfde scène dooft'),
+  overname: z.boolean().default(false).describe('het cijfer neemt de compositie over, voor een bedrag of gevolg dat de kern van het bericht is'),
+  per: z.string().optional().describe('eenheid die bij het bedrag hoort en even leesbaar moet zijn, bijvoorbeeld "per dag"'),
+  vanaf: z.string().optional().describe('ingangsdatum, bijvoorbeeld "Vanaf 18 januari"')});
 const streepjes = z.object({
   soort: z.literal('klimaatstreepjes'), boven: z.string(), data: z.string(), bron: z.string(),
   breed: z.boolean().default(false).describe('neemt het midden van het scherm over'),
@@ -32,13 +35,16 @@ const punt = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).descr
 const venster = z.object({
   beeld: z.string(), ...wanneer, plek: plek.default('midden'),
   titel: z.string(),
-  label: z.enum(['Archiefbeeld', 'Productfoto', 'Illustratie', 'Foto', 'Video']).optional(),
+  label: z.enum(['Archiefbeeld', 'Illustratief beeld', 'Productfoto', 'Illustratie', 'Foto', 'Video']).optional(),
   uitleg: z.string().optional().describe('aanvulling bij het label, bijvoorbeeld een jaartal'),
   vanPlaats: plaats.optional().describe('de plek op de kaart waar het venster uit voortkomt'),
   rol: z.string().optional().describe('maakt van het venster een rond portret met naam (titel) en rol, voor iemand die iets aankondigt of reageert. Gebruik plek onder of midden'),
   focus: punt.default([0.5, 0.5]),
   zoom: z.number().min(1).max(8).default(1),
   naar: z.object({bij: moment, focus: punt, zoom: z.number().min(1).max(8), duur: z.number().positive().default(0.9), kring: z.number().positive().optional().describe('straal van de kring om het focuspunt, in pixels')}).optional(),
+  gebruik: z.enum(['beeld', 'alternatief']).default('beeld').describe('alternatief: bewust gekozen in plaats van het beeld, met de reden in gebruikReden'),
+  gebruikReden: z.string().optional(),
+  uitsnedeVoor: z.string().optional().describe('de eerste acht tekens van de sha256 van het bestand waarvoor focus, zoom, naar, kring, label en timing zijn nagekeken. Na een vervanging klopt dit niet meer en vraagt de render om een nieuwe controle'),
   alternatief: z.discriminatedUnion('soort', [cijfer, streepjes, camerabril, bronkaart]).describe('verschijnt als het beeld ontbreekt of niet te laden is'),
 });
 const geo = z.string().describe('bestand uit public/geo/<editie>/, gemaakt met scripts/geodata.py');
@@ -50,8 +56,17 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('netwerk'), data: geo, van: plaats, ...wanneer, dooftBij: moment, dooftTot: moment}),
   z.object({soort: z.literal('route'), data: geo, ...wanneer, duur: z.number().positive().default(1), voertuig: z.enum(['trein', 'vliegtuig', 'schip']).optional(),
     aantal: z.number().int().min(0).default(0), snelheid: z.number().default(1).describe('kilometer per seconde in de video'),
-    stilBij: moment.optional().describe('de verbinding valt weg'), herstelBij: moment.optional(), herstelAantal: z.number().int().min(0).default(0)}),
-  z.object({soort: z.literal('gebied'), data: geo, ...wanneer, namen: z.array(z.string()).optional(), label: z.string().optional()}),
+    stilBij: moment.optional().describe('de verbinding valt weg'), herstelBij: moment.optional(), herstelAantal: z.number().int().min(0).default(0),
+    stijl: z.enum(['lijn', 'spoorbaan']).default('lijn').describe('spoorbaan: herkenbaar spoor met grote grafische voertuigen die elk hun eigen verloop hebben'),
+    voertuigen: z.array(z.object({
+      stopt: z.number().min(0).describe('waar de voorkant tot stilstand komt, in kilometer vanaf het begin van de route'),
+      richting: z.enum(['heen', 'terug']).default('heen'),
+      hervat: z.boolean().default(false).describe('rijdt weer vanaf herstelBij, de andere blijven zichtbaar stilstaan'),
+    })).default([]),
+    maat: z.number().positive().default(2.2).describe('lengte van een grafisch voertuig in kilometer op de kaart, dus groter dan echt'),
+    remtijd: z.number().positive().default(1.2).describe('seconden remmen, het voertuig staat precies op het woord van stilBij stil'),
+    bijschrift: z.string().optional().describe('bijvoorbeeld "Schematische weergave"')}),
+  z.object({soort: z.literal('gebied'), data: geo, ...wanneer, namen: z.array(z.string()).optional(), label: z.string().optional(), stijl: z.enum(['vlak', 'lijn', 'stippellijn']).default('vlak').describe('lijn en stippellijn tekenen alleen de rand, bijvoorbeeld de nieuwe en de oude oever')}),
   z.object({soort: z.literal('rook'), plaats, ...wanneer, straal: z.number().positive().default(0.4).describe('kilometer')}),
   z.object({soort: z.literal('neerslag'), data: geo, ...wanneer, vorm: z.enum(['sneeuw', 'regen']), aard: z.enum(['Meting', 'Verwachting']), hoogte: z.number().positive().default(20).describe('kilometer waarover de vlokken vallen')}),
 ]);
@@ -69,9 +84,17 @@ const bron = z.object({
   opmerking: z.string().optional(),
 });
 
+/** Een kort montagegeluid. Zelf gemaakt in scripts/geluid.py, altijd zachter dan de stem. */
+const geluid = z.object({bij: moment, soort: z.enum(['overgang', 'detail', 'onthulling', 'stilval', 'herstart']), sterkte: z.number().min(0.2).max(1.5).default(1), eerder: z.number().min(0).max(1.5).default(0)});
+/** Tempo van één zin. Een naam staat vast in scripts/spraak.py, een getal is een factor op het tempo van de stem en hoger is langzamer. */
+const voordracht = z.union([z.enum(['vlot', 'rustig', 'gevolg']), z.number().min(0.8).max(1.25)]);
+
 export const afleveringSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
+  werkwijze: z.union([z.literal(1), z.literal(2)]).default(1).describe('2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
+  basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
+  proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
   periode: z.object({van: z.iso.date(), tot: z.iso.date()}).optional(),
@@ -88,13 +111,16 @@ export const afleveringSchema = z.object({
     kop: z.string().optional(),
     kopBij: moment.default('begin'),
     kernclaim: z.string().optional(),
+    verhaal: z.object({vraag: z.string(), feit: z.string(), gevolg: z.string(), opening: z.enum(['vraag', 'situatie', 'feit', 'gevolg'])}).optional().describe('mogelijke kijkersvraag, verrassend feit en direct gevolg, en met welke van de vier de stem opent'),
+    handeling: z.object({eerst: z.string(), verandert: z.string(), eind: z.string()}).optional().describe('de ene zichtbare hoofdhandeling: beginbeeld, verandering en eindbeeld'),
+    overgang: z.object({soort: z.enum(['doorvliegen', 'uitzoomen', 'beeld']), waarom: z.string()}).optional().describe('hoe de kijker vanaf het vorige bericht op deze plek komt'),
     idee: z.string().optional().describe('het visuele idee dat alleen bij dit bericht past'),
     draaiboek: z.array(regel).default([]),
     gebeurtenisdatum: z.iso.date().optional(),
     toelichtingDatum: z.string().optional(),
     bronnen: z.array(bron).default([]),
     pauzeNa: z.number().optional(),
-    zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional()})).min(1),
+    zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen')})).min(1),
     camera: z.array(z.object({
       op: moment,
       naar: z.union([z.enum(['europa', 'nederland']), standpunt]),
@@ -112,6 +138,7 @@ export const afleveringSchema = z.object({
     kaartjes: z.array(kaartje).default([]),
     vensters: z.array(venster).default([]),
     objecten: z.array(object).default([]),
+    geluiden: z.array(geluid).default([]),
   })).min(1),
 }).superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
@@ -127,6 +154,14 @@ export const afleveringSchema = z.object({
     for (const s of a.scenes.filter((x) => x.kop)) {
       const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes');
       if (!s.idee || !s.vensters.length || !eigen || s.draaiboek.length < 3) fout(`Scène "${s.id}" mist een eigen visueel idee, een handeling op de kaart of in een grafiek, een echte foto of clip, of drie regels draaiboek.`);
+    }
+  }
+  if (a.proefscene && !a.scenes.some((s) => s.id === a.proefscene!.scene)) fout(`De proefscène "${a.proefscene.scene}" bestaat niet.`);
+  if (a.werkwijze === 2) {
+    for (const s of a.scenes.filter((x) => x.kop && (!a.proefscene || x.id === a.proefscene.scene))) {
+      if (!s.verhaal || !s.handeling || !s.overgang) fout(`Scène "${s.id}" mist verhaal, handeling of overgang.`);
+      for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
+      for (const o of s.objecten) if (o.soort === 'route' && o.herstelBij && !o.stilBij) fout(`De route in "${s.id}" herstelt zonder stilBij.`);
     }
   }
   // Het draaiboek stuurt de montage, dus elke regel moet terugkomen in een onderdeel op hetzelfde woord.
@@ -152,14 +187,17 @@ export type Venster = z.infer<typeof venster>;
 /** Een kaart zonder timing, zoals die ook als alternatief voor een beeld dient. */
 export type Inhoud = Venster['alternatief'];
 /** Een beeld dat vlak voor de render is gecontroleerd en klaargezet. Video staat er als losse frames. */
-export type Beeld = {soort: 'foto' | 'video'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number};
+export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number;
+  /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;
+  /** Alleen bij een proefvenster: het gekozen beeld mag of kan nog niet getoond worden. */
+  proef?: {status: string; toont: string; herkomst: string}};
 export type Kaartobject = z.infer<typeof object>;
 export type Scene = Aflevering['scenes'][number];
 
 export type Woord = {woord: string; begin: number; eind: number};
 export type Zin = {tekst: string; begin: number; eind: number; woorden: Woord[]};
 export type TijdlijnScene = {id: string; begin: number; eind: number; zinnen: Zin[]};
-export type Tijdlijn = {aflevering: string; stem: string; audio: string; duur: number; scenes: TijdlijnScene[]};
+export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; scenes: TijdlijnScene[]};
 
 const kaal = (s: string) => s.toLowerCase().replace(/^[^\p{L}\p{N}€]+|[^\p{L}\p{N}%]+$/gu, '');
 

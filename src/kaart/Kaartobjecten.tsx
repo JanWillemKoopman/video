@@ -1,16 +1,17 @@
 import {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BREED, FPS, HOOG, kleur, letter} from '../thema.ts';
+import {BREED, FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
 import {klem, toeval, verloop, type Gebied, type Geo, type GeoVan} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
+import {tekenSpoorbaan, type Voertuig} from './spoorbaan.ts';
 
 type Punt = [number, number];
 type Duur = {van: number; tot: number};
 /** De objecten uit het afleveringsbestand, met frames in plaats van gesproken woorden. */
 export type Getimed =
   | (Duur & {soort: 'netwerk'; geo: GeoVan<'gebieden'>; plaats: Punt; dooftVan: number; dooftTot: number})
-  | (Duur & {soort: 'route'; geo: GeoVan<'route'>; duur: number; voertuig?: 'trein' | 'vliegtuig' | 'schip'; aantal: number; snelheid: number; stilVan: number; herstelVan: number; herstelAantal: number})
-  | (Duur & {soort: 'gebied'; geo: GeoVan<'gebieden'>; namen?: string[]; label?: string})
+  | (Duur & {soort: 'route'; geo: GeoVan<'route'>; duur: number; voertuig?: 'trein' | 'vliegtuig' | 'schip'; aantal: number; snelheid: number; stilVan: number; herstelVan: number; herstelAantal: number; stijl: 'lijn' | 'spoorbaan'; voertuigen: Voertuig[]; maat: number; remtijd: number; bijschrift?: string})
+  | (Duur & {soort: 'gebied'; geo: GeoVan<'gebieden'>; namen?: string[]; label?: string; stijl: 'vlak' | 'lijn' | 'stippellijn'})
   | (Duur & {soort: 'rook'; plaats: Punt; straal: number})
   | (Duur & {soort: 'neerslag'; geo: GeoVan<'gebieden'>; vorm: 'sneeuw' | 'regen'; aard: string; hoogte: number})
   | (Duur & {soort: 'gebouwen'; geo: GeoVan<'gebouwen'>; label: string; onderregel?: string; omgevingVan: number})
@@ -42,7 +43,7 @@ const ringen = (x: Doek, lens: Lens, g: Gebied) => {
       const s = projecteer(lens, bol(...p));
       if (s) i ? x.lineTo(...s) : x.moveTo(...s);
     });
-    x.closePath();
+    if (!g.open) x.closePath();
   }
 };
 
@@ -212,6 +213,19 @@ const gebied = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'gebied'}>) => 
   const puls = Math.exp(-(((f - o.van) % 45) / 14));
   for (const g of o.geo.gebieden.filter((q) => !o.namen || o.namen.includes(q.naam))) {
     ringen(x, lens, g);
+    if (o.stijl !== 'vlak') {
+      // Alleen de rand, met een vaste donkere onderlijn. Oud is een lichte stippellijn, nieuw een oranje lijn.
+      const oud = o.stijl === 'stippellijn';
+      x.strokeStyle = `rgba(4,11,20,${0.6 * p})`;
+      x.lineWidth = 15;
+      x.stroke();
+      if (oud) x.setLineDash([16, 18]);
+      x.strokeStyle = `rgba(${oud ? CREME : ORANJE},${p})`;
+      x.lineWidth = 8;
+      x.stroke();
+      x.setLineDash([]);
+      continue;
+    }
     x.fillStyle = `rgba(${ORANJE},${(0.22 + 0.16 * puls) * p})`;
     x.fill();
     x.strokeStyle = `rgba(${ORANJE},${p})`;
@@ -364,7 +378,7 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
       x.save();
       const laag = {x, lens, f};
       if (o.soort === 'netwerk') netwerk(laag, o);
-      else if (o.soort === 'route') route(laag, o);
+      else if (o.soort === 'route') o.stijl === 'spoorbaan' ? tekenSpoorbaan(x, lens, f, {...o, punten: o.geo.punten}) : route(laag, o);
       else if (o.soort === 'gebied') gebied(laag, o);
       else if (o.soort === 'rook') rook(laag, o);
       else if (o.soort === 'neerslag') neerslag(laag, o);
@@ -384,6 +398,9 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
 /** Labels volgen een plek op de kaart, maar houden een vaste leesbare grootte. */
 const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f}) => {
   if (o.soort === 'onthulling') return <Voorna lens={lens} o={o} f={f} />;
+  if (o.soort === 'route' && o.bijschrift) {
+    return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: letter.tekst, fontWeight: 600, fontSize: 30, color: kleur.creme, textShadow: schaduw}}>{o.bijschrift}</div>;
+  }
   if (o.soort !== 'gebouwen' && o.soort !== 'neerslag' && o.soort !== 'gebied') return null;
   const tekst = o.soort === 'neerslag' ? o.aard : o.label;
   const in_ = verloop(f, o.van + 8, o.van + 20) * (1 - verloop(f, o.tot - 8, o.tot));

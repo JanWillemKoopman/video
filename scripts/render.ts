@@ -3,22 +3,24 @@
  *
  *   node scripts/render.ts proefshot-eindhoven
  *   node scripts/render.ts 2026-12-29 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
+ *   node scripts/render.ts 2026-12-29 --van 10 --tot 21       (alleen een fragment)
+ *   node scripts/render.ts 2026-12-29 --publicatie            (stopt als een beeld niet is vrijgegeven)
  */
 import {execFileSync} from 'node:child_process';
-import {copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {cpus, tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
-import {maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
+import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {maakSrt} from './srt.ts';
-import {bereidBeeldenVoor, leesBeelden} from './voorbereiden.ts';
+import {bereidBeeldenVoor, inBeeld, leesBeelden} from './voorbereiden.ts';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}},
+  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}},
 });
 const naam = positionals[0];
 if (!naam || !/^[\w-]+$/.test(naam)) throw new Error('Geef de naam van een aflevering, bijvoorbeeld proefshot-eindhoven.');
@@ -28,7 +30,14 @@ const proef = aflevering.soort === 'proefshot';
 const uit = values.uit ?? `uitvoer/${naam}`;
 mkdirSync(uit, {recursive: true});
 
-bereidBeeldenVoor(naam, aflevering);
+if (values.publicatie && (aflevering.proefscene || aflevering.soort === 'demo')) throw new Error('Een proefscène of demo kan geen publicatieversie worden.');
+const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
+const lijst = leesBeelden(naam, aflevering.basis);
+if (aflevering.werkwijze === 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie));
+// Een proefscène toont het laatste stukje van het vorige bericht mee, zodat de overgang te beoordelen is.
+const proefnr = aflevering.scenes.findIndex((s) => s.id === aflevering.proefscene?.scene);
+const vanS = values.van ? Number(values.van) : proefnr >= 0 ? Math.max(0, tijdlijn.scenes[proefnr].begin - aflevering.proefscene!.aanloop) : 0;
+const totS = values.tot ? Number(values.tot) : proefnr >= 0 ? tijdlijn.scenes[proefnr].eind : Infinity;
 const start = Date.now();
 const seconden = () => ((Date.now() - start) / 1000).toFixed(0);
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
@@ -59,18 +68,20 @@ if (values.beelden) {
   }
   // Alle tabbladen van één browser delen één grafisch proces. Meer browsers naast elkaar,
   // elk met een eigen stuk van de video, benut wel alle processorkernen.
-  const totaal = composition.durationInFrames;
+  const eerste = Math.max(0, Math.round(vanS * composition.fps));
+  const totaal = Math.min(composition.durationInFrames, Math.round(totS * composition.fps)) - eerste;
+  if (totaal < 1) throw new Error('Het fragment is leeg.');
   const aantal = Math.min(totaal, Number(values.browsers) || Math.max(1, Math.min(4, cpus().length)));
-  const beelden = mkdtempSync(join(tmpdir(), 'frames-'));
+  const frames = mkdtempSync(join(tmpdir(), 'frames-'));
   const cijfers = String(totaal - 1).length;
   let klaar = 0;
   await Promise.all(Array.from({length: aantal}, async (_, i) => {
     const eigen = i === 0 ? browser : await openBrowser('chrome', {chromiumOptions, browserExecutable});
     await renderFrames({
       serveUrl, composition, inputProps, puppeteerInstance: eigen, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000,
-      frameRange: [Math.floor((i * totaal) / aantal), Math.floor(((i + 1) * totaal) / aantal) - 1],
+      frameRange: [eerste + Math.floor((i * totaal) / aantal), eerste + Math.floor(((i + 1) * totaal) / aantal) - 1],
       concurrency: 2, imageFormat: 'jpeg', jpegQuality: 92, scale: Number(values.schaal), muted: true, outputDir: null,
-      onFrameBuffer: (buffer, frame) => writeFileSync(join(beelden, `${String(frame).padStart(cijfers, '0')}.jpg`), buffer),
+      onFrameBuffer: (buffer, frame) => writeFileSync(join(frames, `${String(frame - eerste).padStart(cijfers, '0')}.jpg`), buffer),
       onStart: () => undefined,
       onFrameUpdate: () => {
         if (++klaar % 150 === 0) console.log(`${klaar} van ${totaal} frames na ${seconden()} s`);
@@ -78,20 +89,21 @@ if (values.beelden) {
     });
     if (i > 0) await eigen.close({silent: true});
   }));
-  const ontbreekt = totaal - readdirSync(beelden).length;
+  const ontbreekt = totaal - readdirSync(frames).length;
   if (ontbreekt) throw new Error(`Er ontbreken ${ontbreekt} frames.`);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', join(beelden, `%0${cijfers}d.jpg`), '-i', `public/${tijdlijn.audio}`,
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', join(frames, `%0${cijfers}d.jpg`), ...(eerste ? ['-ss', String(eerste / composition.fps)] : []), '-i', `public/${tijdlijn.mix ?? tijdlijn.audio}`,
     '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000',
     '-t', String(totaal / composition.fps), '-movflags', '+faststart', `${uit}/${naam}.mp4`], {stdio: 'inherit'});
-  rmSync(beelden, {recursive: true});
-  copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
+  rmSync(frames, {recursive: true});
+  if (eerste || totS < Infinity) execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(eerste / composition.fps), '-t', String(totaal / composition.fps), '-i', `public/${tijdlijn.audio}`, '-c:a', 'pcm_s16le', `${uit}/${naam}-voice-over.wav`]);
+  else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
   if (!proef) {
-    writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn));
+    writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn, vanS, totS));
     if (aflevering.regie) writeFileSync(`${uit}/${naam}-storyboard.md`, maakStoryboard(aflevering, tijdlijn));
-    const ids = [...new Set(aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
-    const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync(`public/geo/${naam}/${id}.json`, 'utf8')).bron as string))];
-    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst(aflevering, leesBeelden(naam), JSON.parse(readFileSync(`public/werk/${naam}/beeld.json`, 'utf8')), geobronnen));
+    const ids = [...new Set(inBeeld(aflevering).flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
+    const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
+    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen));
   }
   console.log(`Klaar na ${seconden()} s: ${uit}/${naam}.mp4`);
 }

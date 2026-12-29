@@ -1,0 +1,17 @@
+/** Maten zonder opmaak, zodat ook de scripts ze kunnen lezen. */
+export const BREED = 1080;
+export const HOOG = 1920;
+export const FPS = 30;
+/**
+ * Veilige zone voor Reels en Shorts: bovenin en onderin staat de interface van de app,
+ * rechtsonder de knoppen. Ondertitels en plaatsnamen blijven hierbinnen.
+ */
+export const veilig = {links: 72, rechts: 140, boven: 210, onder: 430};
+export type Plek = 'boven' | 'midden' | 'onder' | 'vol';
+/** Ruimte voor vensters en kaarten: onder de kop, boven de ondertitels en links van de knoppen. */
+export const vak: Record<Plek, {left: number; top: number; width: number; height: number}> = {
+  boven: {left: 72, top: 500, width: 868, height: 480},
+  midden: {left: 72, top: 520, width: 868, height: 770},
+  vol: {left: 0, top: 0, width: BREED, height: HOOG},
+  onder: {left: 72, top: 790, width: 868, height: 500},
+};
