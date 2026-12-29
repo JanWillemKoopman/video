@@ -18,7 +18,7 @@ export const streepkleur = (v: number) => {
 
 export type Jaarreeks = {jaar: number; graden: number}[];
 
-export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks?: Jaarreeks}> = ({kaart, van, tot, reeks}) => {
+export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks?: Jaarreeks; geteld?: number}> = ({kaart, van, tot, reeks, geteld}) => {
   const f = useCurrentFrame();
   if (f < van || f >= tot) return null;
   const zicht = interpolate(f, [van, van + 8, tot - 7, tot], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -29,7 +29,7 @@ export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks
     return (
       <div style={{position: 'absolute', left: veilig.links, top: 430, opacity: zicht, textShadow: schaduw}}>
         <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.boven}</div>
-        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 400, lineHeight: 0.86, color: kleur.oranje, transform: `scale(${maat})`, transformOrigin: '0 60%', margin: '8px 0 16px -8px'}}>{kaart.waarde}</div>
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 400, lineHeight: 0.86, color: kleur.oranje, transform: `scale(${maat})`, transformOrigin: '0 60%', margin: '8px 0 16px -8px'}}>{geteld ?? kaart.waarde}</div>
         <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.onder}</div>
         <div style={{...bronstijl, color: kleur.creme, marginTop: 8}}>Bron: {kaart.bron}</div>
       </div>

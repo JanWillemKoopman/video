@@ -6,17 +6,19 @@ const standpunt = z.object({
   breedte: z.number().positive().describe('zichtbare breedte in kilometer'),
   kanteling: z.number().min(0).max(60).default(20),
   hoogte: z.number().min(0).max(1).default(0.44).describe('waar de plaats staat, van boven (0) naar onder (1)'),
+  draaiing: z.number().min(-180).max(180).default(0).describe('kijkrichting in graden, 0 is naar het noorden'),
 });
 /** Een moment is "begin", "eind" of een woord of woordgroep uit de zinnen van de scène. */
 const moment = z.string();
 /** Waar een kaart of venster staat ten opzichte van de kaartmarkering. */
-const plek = z.enum(['boven', 'midden', 'onder']);
+const plek = z.enum(['boven', 'midden', 'onder', 'vol']).describe('vol: het beeld neemt het hele scherm over');
 const wanneer = {bij: moment, tot: moment.optional()};
-const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false)});
+const cijfer = z.object({soort: z.literal('cijfer'), boven: z.string().optional(), waarde: z.string(), onder: z.string(), bron: z.string(), groot: z.boolean().default(false), telt: z.boolean().default(false).describe('telt op naar de waarde terwijl het netwerk in dezelfde scène dooft')});
 const streepjes = z.object({
   soort: z.literal('klimaatstreepjes'), boven: z.string(), data: z.string(), bron: z.string(),
   breed: z.boolean().default(false).describe('neemt het midden van het scherm over'),
   jaren: z.array(z.object({jaar: z.number().int(), bij: moment, voorlopig: z.boolean().default(false)})).default([]).describe('jaren die met hun waarde worden uitgelicht'),
+  staven: z.boolean().default(false).describe('schermvullende staven die in één beweging per jaar worden opgebouwd'),
   overzichtBij: moment.optional().describe('hier komt de hele reeks weer in beeld'),
 });
 const camerabril = z.object({soort: z.literal('camerabril'), boven: z.string(), bron: z.string()});
@@ -33,15 +35,30 @@ const venster = z.object({
   label: z.enum(['Archiefbeeld', 'Productfoto', 'Illustratie', 'Foto', 'Video']).optional(),
   uitleg: z.string().optional().describe('aanvulling bij het label, bijvoorbeeld een jaartal'),
   vanPlaats: plaats.optional().describe('de plek op de kaart waar het venster uit voortkomt'),
+  rol: z.string().optional().describe('maakt van het venster een rond portret met naam (titel) en rol, voor iemand die iets aankondigt of reageert. Gebruik plek onder of midden'),
   focus: punt.default([0.5, 0.5]),
   zoom: z.number().min(1).max(8).default(1),
   naar: z.object({bij: moment, focus: punt, zoom: z.number().min(1).max(8), duur: z.number().positive().default(0.9), kring: z.number().positive().optional().describe('straal van de kring om het focuspunt, in pixels')}).optional(),
   alternatief: z.discriminatedUnion('soort', [cijfer, streepjes, camerabril, bronkaart]).describe('verschijnt als het beeld ontbreekt of niet te laden is'),
 });
+const geo = z.string().describe('bestand uit public/geo/<editie>/, gemaakt met scripts/geodata.py');
+/** Alles wat op de kaart gebeurt. Deze onderdelen zitten vast aan de wereld en bewegen met de camera mee. */
+const object = z.discriminatedUnion('soort', [
+  z.object({soort: z.literal('luchtfoto'), data: geo, onthulBij: moment.optional().describe('schuift op dit moment van links naar rechts over de vorige luchtfoto'), tot: moment.optional(), duur: z.number().positive().default(2),
+    voor: z.string().optional().describe('naam van het oude beeld'), na: z.string().optional().describe('naam van het nieuwe beeld')}),
+  z.object({soort: z.literal('gebouwen'), data: geo, ...wanneer, omgevingBij: moment.default('begin'), label: z.string(), onderregel: z.string().optional()}),
+  z.object({soort: z.literal('netwerk'), data: geo, van: plaats, ...wanneer, dooftBij: moment, dooftTot: moment}),
+  z.object({soort: z.literal('route'), data: geo, ...wanneer, duur: z.number().positive().default(1), voertuig: z.enum(['trein', 'vliegtuig', 'schip']).optional(),
+    aantal: z.number().int().min(0).default(0), snelheid: z.number().default(1).describe('kilometer per seconde in de video'),
+    stilBij: moment.optional().describe('de verbinding valt weg'), herstelBij: moment.optional(), herstelAantal: z.number().int().min(0).default(0)}),
+  z.object({soort: z.literal('gebied'), data: geo, ...wanneer, namen: z.array(z.string()).optional(), label: z.string().optional()}),
+  z.object({soort: z.literal('rook'), plaats, ...wanneer, straal: z.number().positive().default(0.4).describe('kilometer')}),
+  z.object({soort: z.literal('neerslag'), data: geo, ...wanneer, vorm: z.enum(['sneeuw', 'regen']), aard: z.enum(['Meting', 'Verwachting']), hoogte: z.number().positive().default(20).describe('kilometer waarover de vlokken vallen')}),
+]);
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
   op: moment, passage: z.string(), kijker: z.string().describe('wat de kijker hier wil zien of begrijpen'),
-  vorm: z.enum(['kaart', 'video', 'foto', 'bronkaart', 'cijfer', 'grafiek', 'titel']), bron: z.string(),
+  vorm: z.enum(['kaart', 'video', 'foto', 'bronkaart', 'cijfer', 'grafiek', 'titel', 'object']), bron: z.string(),
 });
 const bron = z.object({
   titel: z.string(),
@@ -55,6 +72,7 @@ const bron = z.object({
 export const afleveringSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
+  regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
   periode: z.object({van: z.iso.date(), tot: z.iso.date()}).optional(),
   bronnenGeraadpleegd: z.string().optional(),
@@ -70,6 +88,7 @@ export const afleveringSchema = z.object({
     kop: z.string().optional(),
     kopBij: moment.default('begin'),
     kernclaim: z.string().optional(),
+    idee: z.string().optional().describe('het visuele idee dat alleen bij dit bericht past'),
     draaiboek: z.array(regel).default([]),
     gebeurtenisdatum: z.iso.date().optional(),
     toelichtingDatum: z.string().optional(),
@@ -80,6 +99,7 @@ export const afleveringSchema = z.object({
       op: moment,
       naar: z.union([z.enum(['europa', 'nederland']), standpunt]),
       duur: z.number().positive().default(3),
+      zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).default({zoom: 0.007, draai: 0}).describe('langzame beweging na aankomst'),
       aankomst: z.boolean().default(false).describe('true: de camera komt op dit moment aan in plaats van te vertrekken'),
     })).default([]),
     uitlichten: z.array(z.object({gebied: z.string(), bij: moment})).default([]),
@@ -91,6 +111,7 @@ export const afleveringSchema = z.object({
     })).default([]),
     kaartjes: z.array(kaartje).default([]),
     vensters: z.array(venster).default([]),
+    objecten: z.array(object).default([]),
   })).min(1),
 }).superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
@@ -102,6 +123,12 @@ export const afleveringSchema = z.object({
     if (!s.kernclaim || !s.gebeurtenisdatum || !s.bronnen.length) fout(`Scène "${s.id}" mist een kernclaim, gebeurtenisdatum of bron.`);
     else if (s.gebeurtenisdatum < a.periode.van || s.gebeurtenisdatum > a.periode.tot) fout(`Scène "${s.id}" valt buiten de nieuwsperiode.`);
   }
+  if (a.regie) {
+    for (const s of a.scenes.filter((x) => x.kop)) {
+      const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes');
+      if (!s.idee || !s.vensters.length || !eigen || s.draaiboek.length < 3) fout(`Scène "${s.id}" mist een eigen visueel idee, een handeling op de kaart of in een grafiek, een echte foto of clip, of drie regels draaiboek.`);
+    }
+  }
   // Het draaiboek stuurt de montage, dus elke regel moet terugkomen in een onderdeel op hetzelfde woord.
   for (const s of a.scenes) {
     for (const r of s.draaiboek) {
@@ -112,6 +139,7 @@ export const afleveringSchema = z.object({
         cijfer: s.kaartjes.filter((k) => k.soort === 'cijfer').map((k) => k.bij),
         grafiek: s.kaartjes.flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
         titel: ['begin', s.kopBij],
+        object: s.objecten.flatMap((o) => (o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'netwerk' ? [o.dooftBij] : []), ...(o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])])).filter((m) => m !== undefined),
       };
       if (!starts[r.vorm].includes(r.op)) fout(`Draaiboek van "${s.id}": bij "${r.op}" staat ${r.vorm}, maar daar begint niets van die soort.`);
     }
@@ -125,6 +153,7 @@ export type Venster = z.infer<typeof venster>;
 export type Inhoud = Venster['alternatief'];
 /** Een beeld dat vlak voor de render is gecontroleerd en klaargezet. Video staat er als losse frames. */
 export type Beeld = {soort: 'foto' | 'video'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number};
+export type Kaartobject = z.infer<typeof object>;
 export type Scene = Aflevering['scenes'][number];
 
 export type Woord = {woord: string; begin: number; eind: number};

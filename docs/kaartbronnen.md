@@ -16,6 +16,12 @@ Alle kaartbestanden staan in `public/kaart`. Tijdens het renderen is geen kaarts
 | `regio.jpg`, `nederland.jpg` | Sentinel-2 cloudless 2016, https://cloudless.eox.at, EOX IT Services GmbH | CC BY 4.0, naamsvermelding **verplicht** |
 | `grenzen.json`, provincies en kust | CBS en Kadaster, gebiedsindelingen 2025 via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
 | `grenzen.json`, andere landen | Natural Earth | Publiek domein |
+| `public/geo`, luchtfoto's | Beeldmateriaal Nederland via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+| `public/geo`, 3D-gebouwen | 3DBAG van TU Delft en 3DGI | CC BY 4.0, naamsvermelding **verplicht** |
+| `public/geo`, spoorlijnen | ProRail via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+| `public/geo`, gemeenten en provincies | CBS en Kadaster via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+
+De bestanden in `public/geo` horen bij één aflevering. Hun bronregel komt vanzelf in de bronnenlijst en in de tekst voor de beschrijving.
 
 Nieuwere jaargangen van Sentinel-2 cloudless hebben een licentie die commercieel gebruik uitsluit. Daarom staat het project vast op 2016.
 

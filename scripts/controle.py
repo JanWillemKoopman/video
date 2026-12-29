@@ -10,6 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
+from beweging import stiltes
+
 BASIS = Path(__file__).resolve().parent.parent
 naam = sys.argv[1]
 uit = Path(sys.argv[2]) if len(sys.argv) > 2 else BASIS / "uitvoer" / naam
@@ -74,6 +76,13 @@ else:
         toets(all(lijst[b]["bronpagina"] in bronnen and lijst[b]["maker"] in bronnen for b in klaar), f"{len(klaar)} van {len(gekozen)} gekozen beelden gebruikt, elk met maker en herkomst in de bronnenlijst")
         for b in sorted(gekozen - set(klaar)):
             regels.append(f"LET OP beeld {b} was niet bruikbaar, de video toont het alternatief")
+    if aflevering.get("regie"):
+        nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
+        toets(4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+        zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar for v in s["vensters"])]
+        toets(not zonder, "elk bericht heeft een echte foto of clip" if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
+        stil, _ = stiltes(film)
+        toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))
 toets((uit / f"{naam}-voice-over.wav").exists(), "losse voice-over aanwezig")
 
 verslag = "\n".join([f"Controle van {film.name}", *regels, "", "Alles klopt." if goed else "Er zijn fouten gevonden."])

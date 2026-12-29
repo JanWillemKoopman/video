@@ -1,0 +1,1048 @@
+{
+ "soort": "nieuws",
+ "regie": true,
+ "titel": "Nederland in 60 seconden, 29 december 2026, derde versie",
+ "datum": "2026-12-29",
+ "periode": {
+  "van": "2026-12-23",
+  "tot": "2026-12-29"
+ },
+ "bronnenGeraadpleegd": "29 december 2026, tussen 15.00 en 18.30 uur Nederlandse tijd",
+ "stem": {
+  "tempo": 0.91,
+  "pauzeTussenZinnen": 0.18
+ },
+ "aanloop": 0.15,
+ "uitloop": 0.8,
+ "uitspraak": {
+  "16": "zestien",
+  "18": "achttien",
+  "11,7": "elf komma zeven",
+  "1901": "negentienhonderd een",
+  "2023": "twintig drieëntwintig",
+  "2024": "twintig vierentwintig",
+  "100.000": "honderdduizend",
+  "4": "vier",
+  "10": "tien",
+  "2021": "twintig eenentwintig"
+ },
+ "opening": {
+  "bovenregel": "Storing bij BNG Bank",
+  "kop": "Uitkering\nmogelijk later",
+  "onderregel": "In zeker 16 gemeenten",
+  "tot": "zeker"
+ },
+ "scenes": [
+  {
+   "id": "bng",
+   "kop": "Uitkering mogelijk later",
+   "kopBij": "BNG Bank",
+   "kernclaim": "Inwoners van zeker zestien gemeenten krijgen hun uitkering mogelijk later door een beveiligingsincident bij BNG Bank. De bank zette systemen uit voorzorg uit. Oss meldt dat nog niet bekend is wanneer de verstoring voorbij is.",
+   "gebeurtenisdatum": "2026-12-28",
+   "toelichtingDatum": "De verstoring begon op maandag 28 december en duurde op dinsdag 29 december voort. Het aantal van zestien is een ondergrens. Hoeveel gemeenten precies zijn getroffen was op dat moment niet duidelijk",
+   "bronnen": [
+    {
+     "titel": "Uitbetaling vertraagd door verstoring bij BNG",
+     "uitgever": "Gemeente Oss",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-28",
+     "url": "https://www.oss.nl/inwoners/Actueel-2/nieuwsberichten/nieuws/Uitbetaling-vertraagd-door-verstoring-bij-BNG.htm",
+     "opmerking": "Bijgewerkt op 29 december 2026. Bron voor de bronkaart"
+    },
+    {
+     "titel": "Uitbetaling uitkering vertraagd door storing bij BNG Bank",
+     "uitgever": "Gemeente Almelo",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-29",
+     "url": "https://www.almelo.nl/nieuwsoverzicht/uitbetaling-uitkering-vertraagd-door-storing-bij-bng-bank",
+     "opmerking": "Almelo betaalt zo veel mogelijk met de hand en verwacht hooguit een dag vertraging"
+    },
+    {
+     "titel": "Uitbetalen uitkeringen niet mogelijk door beveiligingsincident bij BNG Bank",
+     "uitgever": "NOS",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28",
+     "url": "https://nos.nl/l/2645685",
+     "opmerking": "Bron voor het uitzetten van de systemen en voor Raalte"
+    },
+    {
+     "titel": "Gemeenten kunnen uitkeringen niet uitbetalen door cyberincident bij BNG Bank",
+     "uitgever": "NU.nl",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29",
+     "url": "https://www.nu.nl/economie/6421238/gemeenten-kunnen-uitkeringen-niet-uitbetalen-door-cyberincident-bij-bng-bank.html",
+     "opmerking": "Bron voor zeker zestien gemeenten en voor de formulering mogelijk later"
+    }
+   ],
+   "draaiboek": [
+    {
+     "op": "begin",
+     "vorm": "titel",
+     "passage": "Uitkeringen komen mogelijk later",
+     "kijker": "Direct lezen wat er speelt",
+     "bron": "NU.nl"
+    },
+    {
+     "op": "begin",
+     "vorm": "object",
+     "passage": "Uitkeringen komen mogelijk later in zeker 16 gemeenten",
+     "kijker": "De lijnen met betalingen doven, gemeente voor gemeente. Het getal telt mee tot zestien",
+     "bron": "NU.nl"
+    },
+    {
+     "op": "BNG Bank",
+     "vorm": "kaart",
+     "passage": "BNG Bank",
+     "kijker": "De camera duikt naar de plek waar alle lijnen vandaan komen",
+     "bron": "Adres in de BAG"
+    },
+    {
+     "op": "na een",
+     "vorm": "kaart",
+     "passage": "na een beveiligingsincident",
+     "kijker": "Van de bank naar een gemeente die geraakt is",
+     "bron": "NU.nl"
+    },
+    {
+     "op": "beveiligingsincident",
+     "vorm": "foto",
+     "passage": "beveiligingsincident. Een oplossing is er nog niet",
+     "kijker": "Het stadhuis van een van de zestien gemeenten",
+     "bron": "NU.nl"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Uitkeringen komen mogelijk later in zeker 16 gemeenten."
+    },
+    {
+     "tekst": "BNG Bank zette systemen uit na een beveiligingsincident."
+    },
+    {
+     "tekst": "Een oplossing is er nog niet."
+    }
+   ],
+   "pauzeNa": 0.3,
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       5.45,
+       52.12
+      ],
+      "breedte": 430,
+      "kanteling": 34,
+      "hoogte": 0.56
+     },
+     "zweef": {
+      "zoom": 0.05,
+      "draai": 0
+     }
+    },
+    {
+     "op": "BNG Bank",
+     "naar": {
+      "plaats": [
+       4.35,
+       52.075
+      ],
+      "breedte": 14,
+      "kanteling": 48,
+      "hoogte": 0.4,
+      "draaiing": 0
+     },
+     "duur": 1.7,
+     "zweef": {
+      "zoom": 0.07,
+      "draai": 2.5
+     }
+    },
+    {
+     "op": "na een",
+     "naar": {
+      "plaats": [
+       6.66,
+       52.357
+      ],
+      "breedte": 70,
+      "kanteling": 46,
+      "hoogte": 0.34,
+      "draaiing": 12
+     },
+     "duur": 1.7,
+     "zweef": {
+      "zoom": 0.05,
+      "draai": 2.5
+     }
+    }
+   ],
+   "uitlichten": [
+    {
+     "gebied": "nederland",
+     "bij": "begin"
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "BNG Bank",
+     "plaats": [
+      4.31488,
+      52.08592
+     ],
+     "bij": "BNG Bank",
+     "tot": "na een",
+     "klein": true
+    },
+    {
+     "naam": "Almelo",
+     "plaats": [
+      6.6625,
+      52.3567
+     ],
+     "bij": "beveiligingsincident",
+     "klein": true,
+     "tot": "eind"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "bij": "zeker",
+     "tot": "BNG Bank",
+     "waarde": "16",
+     "boven": "In zeker",
+     "onder": "gemeenten",
+     "bron": "NU.nl, 29 december",
+     "groot": true,
+     "telt": true
+    }
+   ],
+   "idee": "De betaallijnen van de bank naar zestien gemeenten vallen één voor één uit, en het getal telt mee.",
+   "objecten": [
+    {
+     "soort": "luchtfoto",
+     "data": "denhaag-ruim"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "denhaag"
+    },
+    {
+     "soort": "netwerk",
+     "data": "bng-gemeenten",
+     "van": [
+      4.31488,
+      52.08592
+     ],
+     "bij": "begin",
+     "tot": "eind",
+     "dooftBij": "begin",
+     "dooftTot": "gemeenten"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "almelo",
+     "bij": "beveiligingsincident",
+     "plek": "onder",
+     "titel": "Stadhuis Almelo",
+     "label": "Foto",
+     "uitleg": "2019",
+     "vanPlaats": [
+      6.6625,
+      52.3567
+     ],
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "zoom": 1,
+     "alternatief": {
+      "soort": "bronkaart",
+      "afzender": "Gemeente Oss",
+      "datum": "29 december 2026",
+      "tekst": "Nog niet bekend wanneer de verstoring is opgelost",
+      "vanPlaats": [
+       5.518,
+       51.765
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "treinen",
+   "kop": "Den Haag: tot 4 januari minder treinen",
+   "idee": "Treinen rijden over het echte spoor. Bij de brand valt alles stil, daarna keert maar een deel terug.",
+   "kernclaim": "Rond Den Haag rijden zeker tot 4 januari 2027 minder treinen. Op 25 december was er brand in een onderstation van ProRail dat stroom levert aan de bovenleiding. Met een tijdelijke installatie rijden er weer intercity's van en naar Den Haag Centraal, maar minder vaak dan normaal.",
+   "gebeurtenisdatum": "2026-12-27",
+   "toelichtingDatum": "De brand was op 25 december. Op 27 december maakte ProRail bekend dat het herstel langer duurt en dat 4 januari de prognose is. Eerder die dag meldde de NOS nog dat er geen intercity's naar Utrecht en Rotterdam reden. De video volgt de latere stand van ProRail",
+   "bronnen": [
+    {
+     "titel": "Geen treinverkeer rondom Den Haag door brand bij onderstation",
+     "uitgever": "ProRail",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-25",
+     "url": "https://www.prorail.nl/nieuws/geen-treinverkeer-rondom-den-haag-door-brand-bij-onderstation",
+     "opmerking": "Bijgewerkt op 28 december 2026. Bron voor de tijdelijke installatie en de prognose van 4 januari"
+    },
+    {
+     "titel": "ProRail: verstoring treinverkeer rond Den Haag duurt minstens tot 4 januari",
+     "uitgever": "Mobiliteit.nl",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-27",
+     "url": "https://www.mobiliteit.nl/ov/2026/12/27/prorail-verstoring-treinverkeer-rond-den-haag-duurt-tot-minstens-4-januari/"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Rond Den Haag rijden zeker tot 4 januari minder treinen."
+    },
+    {
+     "tekst": "Met kerst viel het verkeer stil, door brand bij een stroomstation."
+    },
+    {
+     "tekst": "Met noodstroom rijdt een deel weer."
+    }
+   ],
+   "pauzeNa": 0.3,
+   "draaiboek": [
+    {
+     "op": "begin",
+     "vorm": "foto",
+     "passage": "Rond Den Haag rijden minder treinen",
+     "kijker": "Schermvullend de echte trein, een andere opening dan het vorige bericht",
+     "bron": "ProRail"
+    },
+    {
+     "op": "tot",
+     "vorm": "foto",
+     "passage": "zeker tot 4 januari",
+     "kijker": "Het beeld schuift van de stilstaande trein naar de wachtende reiziger onder de klok",
+     "bron": "Het Utrechts Archief"
+    },
+    {
+     "op": "stil",
+     "vorm": "object",
+     "passage": "Met kerst viel het verkeer stil",
+     "kijker": "Treinen op het echte spoor, die stoppen",
+     "bron": "ProRail"
+    },
+    {
+     "op": "brand",
+     "vorm": "object",
+     "passage": "door brand bij een stroomstation",
+     "kijker": "Rook op de plek van het onderstation",
+     "bron": "ProRail"
+    },
+    {
+     "op": "rijdt een",
+     "vorm": "object",
+     "passage": "rijdt een deel weer",
+     "kijker": "Een deel van de treinen komt terug",
+     "bron": "ProRail"
+    }
+   ],
+   "camera": [
+    {
+     "op": "Met kerst",
+     "naar": {
+      "plaats": [
+       4.352,
+       52.074
+      ],
+      "breedte": 19,
+      "kanteling": 50,
+      "hoogte": 0.5,
+      "draaiing": -24
+     },
+     "duur": 1.0,
+     "aankomst": true,
+     "zweef": {
+      "zoom": 0.03,
+      "draai": 2
+     }
+    },
+    {
+     "op": "Met noodstroom",
+     "naar": {
+      "plaats": [
+       4.45,
+       52.045
+      ],
+      "breedte": 52,
+      "kanteling": 38,
+      "hoogte": 0.48,
+      "draaiing": 8
+     },
+     "duur": 1.9,
+     "zweef": {
+      "zoom": 0.02,
+      "draai": -1.2
+     }
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Den Haag",
+     "plaats": [
+      4.3245,
+      52.0812
+     ],
+     "bij": "Met noodstroom",
+     "klein": true,
+     "kant": "links",
+     "tot": "eind"
+    },
+    {
+     "naam": "Leiden",
+     "plaats": [
+      4.4817,
+      52.1663
+     ],
+     "bij": "Met noodstroom",
+     "klein": true,
+     "tot": "eind"
+    },
+    {
+     "naam": "Rotterdam",
+     "plaats": [
+      4.469,
+      51.9249
+     ],
+     "bij": "Met noodstroom",
+     "klein": true,
+     "tot": "eind"
+    }
+   ],
+   "kaartjes": [],
+   "objecten": [
+    {
+     "soort": "route",
+     "data": "spoor-leiden",
+     "bij": "begin",
+     "duur": 0.3,
+     "voertuig": "trein",
+     "aantal": 4,
+     "snelheid": 2.2,
+     "stilBij": "stil",
+     "herstelBij": "rijdt een",
+     "herstelAantal": 1
+    },
+    {
+     "soort": "route",
+     "data": "spoor-rotterdam",
+     "bij": "begin",
+     "duur": 0.3,
+     "voertuig": "trein",
+     "aantal": 5,
+     "snelheid": 2.2,
+     "stilBij": "stil",
+     "herstelBij": "rijdt een",
+     "herstelAantal": 2
+    },
+    {
+     "soort": "route",
+     "data": "spoor-utrecht",
+     "bij": "begin",
+     "duur": 0.3,
+     "voertuig": "trein",
+     "aantal": 9,
+     "snelheid": 2.2,
+     "stilBij": "stil",
+     "herstelBij": "rijdt een",
+     "herstelAantal": 3
+    },
+    {
+     "soort": "rook",
+     "plaats": [
+      4.33738,
+      52.07605
+     ],
+     "bij": "brand",
+     "tot": "Met noodstroom",
+     "straal": 2.2
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "trein",
+     "bij": "begin",
+     "tot": "Met kerst",
+     "plek": "vol",
+     "titel": "Den Haag Centraal",
+     "label": "Archiefbeeld",
+     "uitleg": "1977",
+     "focus": [
+      0.24,
+      0.5
+     ],
+     "zoom": 1.02,
+     "naar": {
+      "bij": "tot",
+      "focus": [
+       0.83,
+       0.55
+      ],
+      "zoom": 1.12,
+      "duur": 1.5
+     },
+     "alternatief": {
+      "soort": "bronkaart",
+      "afzender": "ProRail",
+      "datum": "28 december 2026",
+      "tekst": "Herstel duurt volgens de prognose tot 4 januari"
+     }
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "kop": "Verkoopverbod voor camerabril Meta",
+   "kernclaim": "De voorzieningenrechter in Amsterdam verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden. Houdt Meta zich daar niet aan, dan geldt vanaf 18 januari 2027 een dwangsom van 100.000 euro per dag, met een maximum van 10 miljoen euro. Het verbod geldt voor de verkoop. Wie de bril al heeft, mag hem blijven dragen. Meta gaat in beroep.",
+   "gebeurtenisdatum": "2026-12-24",
+   "toelichtingDatum": "Het verbod geldt per direct. 18 januari 2027 is alleen de ingangsdatum van de dwangsom. De zaak ging over verschillende varianten van de Meta-bril. Het is een voorlopige uitspraak in kort geding",
+   "bronnen": [
+    {
+     "titel": "Verkoop Meta-bril in Nederland verboden",
+     "uitgever": "Rechtbank Amsterdam",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-24",
+     "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden"
+    },
+    {
+     "titel": "Rechter verbiedt verkoop van Meta-camerabrillen in Nederland",
+     "uitgever": "NOS",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-24",
+     "url": "https://nos.nl/l/2645225",
+     "opmerking": "Bron voor het hoger beroep dat Meta aankondigt"
+    },
+    {
+     "titel": "Mag je nog op straat filmen met een Meta-bril? Zes vragen over het verbod",
+     "uitgever": "NOS",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-24",
+     "url": "https://nos.nl/l/2645268",
+     "opmerking": "Bron voor de reikwijdte van het verbod"
+    }
+   ],
+   "draaiboek": [
+    {
+     "op": "begin",
+     "vorm": "kaart",
+     "passage": "Meta mag zijn camerabril hier niet meer verkopen",
+     "kijker": "De camera is al onderweg naar de Zuidas",
+     "bron": "Rechtbank Amsterdam"
+    },
+    {
+     "op": "rechtbank",
+     "vorm": "object",
+     "passage": "de rechtbank in Amsterdam",
+     "kijker": "Contour op de grond, daarna komt het echte gebouw omhoog",
+     "bron": "3DBAG, adres in de BAG"
+    },
+    {
+     "op": "Volgens",
+     "vorm": "foto",
+     "passage": "Volgens de rechter kun je er ongemerkt",
+     "kijker": "Het echte gebouw, geopend vanaf dezelfde plek",
+     "bron": "Rechtbank Amsterdam"
+    },
+    {
+     "op": "mee filmen",
+     "vorm": "foto",
+     "passage": "mee filmen. Toch verkopen",
+     "kijker": "Hoe klein de lens is",
+     "bron": "Rechtbank Amsterdam"
+    },
+    {
+     "op": "100.000",
+     "vorm": "cijfer",
+     "passage": "100.000 euro per dag",
+     "kijker": "Het gevolg, groot in beeld",
+     "bron": "Rechtbank Amsterdam"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Meta mag zijn camerabril hier niet meer verkopen."
+    },
+    {
+     "tekst": "Dat besloot de rechtbank in Amsterdam."
+    },
+    {
+     "tekst": "Volgens de rechter kun je er ongemerkt mee filmen."
+    },
+    {
+     "tekst": "Toch verkopen kost vanaf 18 januari 100.000 euro per dag."
+    }
+   ],
+   "pauzeNa": 0.3,
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       4.8683,
+       52.3392
+      ],
+      "breedte": 0.5,
+      "kanteling": 50,
+      "hoogte": 0.42,
+      "draaiing": -6
+     },
+     "duur": 3.3,
+     "zweef": {
+      "zoom": 0.05,
+      "draai": 4
+     }
+    },
+    {
+     "op": "rechtbank",
+     "naar": {
+      "plaats": [
+       4.86772,
+       52.34
+      ],
+      "breedte": 0.27,
+      "kanteling": 56,
+      "hoogte": 0.38,
+      "draaiing": 24
+     },
+     "duur": 1.7,
+     "zweef": {
+      "zoom": 0.015,
+      "draai": 5
+     }
+    }
+   ],
+   "markeringen": [],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "bij": "100.000",
+     "waarde": "€ 100.000",
+     "onder": "per dag, met een maximum van 10 miljoen. Meta gaat in beroep.",
+     "bron": "rechtbank Amsterdam, NOS"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "rechtbank",
+     "bij": "Volgens",
+     "tot": "mee filmen",
+     "plek": "onder",
+     "titel": "Rechtbank Amsterdam",
+     "label": "Foto",
+     "uitleg": "2021",
+     "vanPlaats": [
+      4.867729,
+      52.339996
+     ],
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1,
+     "alternatief": {
+      "soort": "bronkaart",
+      "afzender": "Rechtbank Amsterdam",
+      "datum": "24 december 2026",
+      "tekst": "Verkoop Meta-bril in Nederland verboden",
+      "vanPlaats": [
+       4.867729,
+       52.339996
+      ]
+     }
+    },
+    {
+     "beeld": "bril",
+     "bij": "mee filmen",
+     "tot": "100.000",
+     "plek": "onder",
+     "titel": "Ray-Ban Meta",
+     "label": "Productfoto",
+     "vanPlaats": [
+      4.867729,
+      52.339996
+     ],
+     "focus": [
+      0.4,
+      0.52
+     ],
+     "zoom": 1.1,
+     "naar": {
+      "bij": "Toch",
+      "focus": [
+       0.126,
+       0.545
+      ],
+      "zoom": 2.6,
+      "duur": 0.7,
+      "kring": 80
+     },
+     "alternatief": {
+      "soort": "camerabril",
+      "boven": "Bril met ingebouwde camera",
+      "bron": "rechtbank Amsterdam. Illustratie"
+     }
+    }
+   ],
+   "idee": "Eén plek loopt door: van de stad naar het echte gerechtsgebouw in 3D, naar de foto van dat gebouw en naar het gevolg.",
+   "objecten": [
+    {
+     "soort": "luchtfoto",
+     "data": "zuidas-3"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "zuidas-2"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "zuidas-1"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "zuidas-0"
+    },
+    {
+     "soort": "gebouwen",
+     "data": "zuidas",
+     "bij": "rechtbank",
+     "omgevingBij": "begin",
+     "label": "Rechtbank",
+     "onderregel": "Amsterdam, Zuidas"
+    }
+   ]
+  },
+  {
+   "id": "maas",
+   "kop": "Grindwinning Maas stopt na 20 jaar",
+   "idee": "Twee echte luchtfoto's van dezelfde bocht. De nieuwe schuift over de oude en je ziet de rivier breder worden.",
+   "kernclaim": "Na twintig jaar stopt deze week officieel de zand- en grindwinning langs de Maas tussen Maastricht en Roosteren. Door de afgravingen kon de Maas bij Itteren en Borgharen in 2021 ruim een meter extra water opvangen en bleven huizen droog.",
+   "gebeurtenisdatum": "2026-12-29",
+   "toelichtingDatum": "De winning stopt in de laatste week van december. Rond de haven in Born wordt de komende maanden nog een kleine hoeveelheid gewonnen. De luchtfoto's tonen de bocht bij Koeweide en Grevenbicht in 2016 en 2025. Voor 2025 is gekozen omdat de foto uit 2026 bij hoog water is gemaakt en de verbreding zou overdrijven",
+   "bronnen": [
+    {
+     "titel": "Zand- en grindwinning langs Maas stopt na 20 jaar: 'Limburg stukje veiliger gemaakt'",
+     "uitgever": "NOS en L1",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29",
+     "url": "https://nos.nl/l/2645735"
+    },
+    {
+     "titel": "Afronding Grensmaas in zicht: Trierveld krijgt nieuwe inrichting",
+     "uitgever": "Provincie Limburg",
+     "soort": "primair",
+     "gepubliceerd": "2026-09-23",
+     "url": "https://www.limburg.nl/actueel/nieuws/nieuwsberichten-onderwerpen/water/afronding-grensmaas-zicht-trierveld/",
+     "opmerking": "Bron voor het einde van de grindverwerking op uiterlijk 31 december en voor het doel van het project"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Langs de Limburgse Maas stopt de grindwinning."
+    },
+    {
+     "tekst": "De rivier kreeg er veel meer ruimte."
+    },
+    {
+     "tekst": "In 2021 paste er een meter extra water in. Huizen bleven droog."
+    }
+   ],
+   "pauzeNa": 0.3,
+   "draaiboek": [
+    {
+     "op": "begin",
+     "vorm": "video",
+     "passage": "Langs de Limburgse Maas stopt de grindwinning",
+     "kijker": "Schermvullend waarom dit ertoe doet, een auto ploegt door het hoge Maaswater van 1924",
+     "bron": "Open Beelden"
+    },
+    {
+     "op": "De rivier",
+     "vorm": "object",
+     "passage": "De rivier kreeg er veel meer ruimte",
+     "kijker": "De luchtfoto van 2025 schuift over die van 2016 en de bocht wordt breder",
+     "bron": "Luchtfoto's via PDOK"
+    },
+    {
+     "op": "In 2021",
+     "vorm": "kaart",
+     "passage": "In 2021 paste er",
+     "kijker": "Stroomopwaarts naar Itteren en Borgharen, waar het water hoog stond",
+     "bron": "NOS en L1"
+    },
+    {
+     "op": "een meter",
+     "vorm": "cijfer",
+     "passage": "een meter extra water",
+     "kijker": "Wat het graven heeft opgeleverd",
+     "bron": "NOS en L1"
+    }
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       5.787,
+       51.06
+      ],
+      "breedte": 4.8,
+      "kanteling": 18,
+      "hoogte": 0.45,
+      "draaiing": 0
+     },
+     "duur": 2.6,
+     "zweef": {
+      "zoom": 0.045,
+      "draai": 1
+     }
+    },
+    {
+     "op": "In 2021",
+     "naar": {
+      "plaats": [
+       5.7,
+       50.893
+      ],
+      "breedte": 5.6,
+      "kanteling": 44,
+      "hoogte": 0.38,
+      "draaiing": 10
+     },
+     "duur": 1.9,
+     "zweef": {
+      "zoom": 0.04,
+      "draai": 2.5
+     }
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Itteren",
+     "plaats": [
+      5.7008,
+      50.9003
+     ],
+     "bij": "paste",
+     "klein": true,
+     "tot": "eind"
+    },
+    {
+     "naam": "Borgharen",
+     "plaats": [
+      5.6878,
+      50.879
+     ],
+     "bij": "paste",
+     "klein": true,
+     "tot": "eind"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "luchtfoto",
+     "data": "maas-2016"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "maas-2025",
+     "onthulBij": "De rivier",
+     "tot": "In 2021",
+     "duur": 1.7,
+     "voor": "2016",
+     "na": "2025"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "itteren"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "bij": "een meter",
+     "waarde": "+ 1 meter",
+     "onder": "extra ruimte voor water in 2021",
+     "bron": "NOS en L1"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "maas",
+     "bij": "begin",
+     "tot": "De rivier",
+     "plek": "vol",
+     "titel": "Watersnood in Limburg",
+     "label": "Archiefbeeld",
+     "uitleg": "1924",
+     "focus": [
+      0.56,
+      0.5
+     ],
+     "zoom": 1,
+     "alternatief": {
+      "soort": "bronkaart",
+      "afzender": "Provincie Limburg",
+      "datum": "23 september 2026",
+      "tekst": "Grindverwerking stopt uiterlijk 31 december"
+     }
+    }
+   ]
+  },
+  {
+   "id": "knmi",
+   "kop": "2026 bij de warmste jaren in De Bilt",
+   "kernclaim": "In De Bilt was 2026 met voorlopig 11,7 graden gemiddeld een van de warmste jaren sinds het begin van de reeks in 1901. Alleen 2023 en 2024 waren met 11,8 graden warmer. Volgens het KNMI sluit 2026 aan bij de langdurige trend van een opwarmend klimaat in Nederland.",
+   "gebeurtenisdatum": "2026-12-28",
+   "toelichtingDatum": "Op deze dag maakte het KNMI het voorlopige jaarcijfer bekend. De waarden gelden voor De Bilt en niet voor heel Nederland. 2014 en 2020 kwamen ook op 11,7 graden uit",
+   "bronnen": [
+    {
+     "titel": "Het klimaatstreepje kleurt opnieuw rood voor 2026",
+     "uitgever": "KNMI",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-28",
+     "url": "https://www.knmi.nl/over-het-knmi/nieuws/het-klimaatstreepje-kleurt-opnieuw-rood-voor-2026"
+    },
+    {
+     "titel": "Maand- en jaargemiddelde temperaturen, station De Bilt",
+     "uitgever": "KNMI",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-28",
+     "url": "https://cdn.knmi.nl/knmi/map/page/klimatologie/gegevens/maandgegevens/mndgeg_260_tg.txt",
+     "opmerking": "Doorlopend bijgewerkt meetbestand, gebruikt voor de streepjes tot en met 2025"
+    },
+    {
+     "titel": "Opnieuw een van de warmste jaren ooit gemeten in Nederland, meldt KNMI",
+     "uitgever": "NOS",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28",
+     "url": "https://nos.nl/l/2645571"
+    }
+   ],
+   "draaiboek": [
+    {
+     "op": "begin",
+     "vorm": "grafiek",
+     "passage": "De Bilt kwam dit jaar voorlopig uit op",
+     "kijker": "Alle jaren bouwen op, over het hele scherm",
+     "bron": "KNMI"
+    },
+    {
+     "op": "11,7",
+     "vorm": "grafiek",
+     "passage": "11,7 graden",
+     "kijker": "De reeks stopt bij 2026 en toont de waarde",
+     "bron": "KNMI"
+    },
+    {
+     "op": "2023",
+     "vorm": "grafiek",
+     "passage": "Alleen 2023 en 2024 waren warmer",
+     "kijker": "Een meetlijn vanaf 2026, met de twee jaren die erboven uitkomen",
+     "bron": "KNMI"
+    },
+    {
+     "op": "Het KNMI",
+     "vorm": "video",
+     "passage": "Het KNMI meet daar sinds 1901",
+     "kijker": "Hoe daar werd gemeten",
+     "bron": "KNMI, archieffilm"
+    },
+    {
+     "op": "de trend",
+     "vorm": "grafiek",
+     "passage": "en de trend gaat omhoog",
+     "kijker": "De hele reeks met een trendlijn, om de conclusie zelf te zien",
+     "bron": "KNMI"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "De Bilt kwam dit jaar voorlopig uit op 11,7 graden."
+    },
+    {
+     "tekst": "Alleen 2023 en 2024 waren warmer."
+    },
+    {
+     "tekst": "Het KNMI meet daar sinds 1901, en de trend gaat omhoog."
+    }
+   ],
+   "pauzeNa": 0.1,
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       5.18,
+       52.11
+      ],
+      "breedte": 60,
+      "kanteling": 35,
+      "hoogte": 0.45
+     },
+     "duur": 2.0,
+     "zweef": {
+      "zoom": 0.07,
+      "draai": 2.5
+     }
+    }
+   ],
+   "markeringen": [],
+   "kaartjes": [
+    {
+     "soort": "klimaatstreepjes",
+     "bij": "begin",
+     "boven": "Jaartemperatuur in De Bilt",
+     "data": "knmi-jaartemperatuur-de-bilt.json",
+     "bron": "KNMI",
+     "staven": true,
+     "overzichtBij": "de trend",
+     "jaren": [
+      {
+       "jaar": 2026,
+       "bij": "11,7",
+       "voorlopig": true
+      },
+      {
+       "jaar": 2023,
+       "bij": "2023"
+      },
+      {
+       "jaar": 2024,
+       "bij": "2024"
+      }
+     ]
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "knmi-archief",
+     "bij": "Het KNMI",
+     "tot": "de trend",
+     "plek": "midden",
+     "titel": "KNMI in De Bilt",
+     "label": "Archiefbeeld",
+     "uitleg": "1948",
+     "alternatief": {
+      "soort": "bronkaart",
+      "afzender": "KNMI",
+      "datum": "28 december 2026",
+      "tekst": "Sinds 1901 dagelijks de temperatuur in De Bilt"
+     }
+    }
+   ],
+   "idee": "Alle jaren sinds 1901 rollen in één beweging over het hele scherm. Bij het genoemde jaar stopt de reeks en verschijnt de waarde.",
+   "objecten": []
+  }
+ ],
+ "afsluiting": {
+  "regel": "Stand 29 december 2026. Alle bronnen in de beschrijving.",
+  "bij": "de trend"
+ }
+}

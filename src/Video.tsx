@@ -4,6 +4,9 @@ import {AbsoluteFill, cancelRender, Easing, interpolate, staticFile, useCurrentF
 import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn} from './aflevering.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {Globe} from './kaart/Globe.tsx';
+import {klem, verloop} from './kaart/geo.ts';
+import type {Grond, GrondLaag} from './kaart/grond.ts';
+import {gedoofd, Kaartobjecten, type GeoBestanden, type Getimed} from './kaart/Kaartobjecten.tsx';
 import {gebieden, Grenzen} from './kaart/Grenzen.tsx';
 import {bol, horizon, maakLens, projecteer} from './kaart/projectie.ts';
 import {Bronkaart, Infokaart, type Jaarreeks} from './lagen/Infokaart.tsx';
@@ -14,18 +17,19 @@ import {Mediavenster, Opening, Sluier} from './lagen/Mediavenster.tsx';
 import {Ondertiteling} from './lagen/Ondertiteling.tsx';
 import {Openingstitel} from './lagen/Openingstitel.tsx';
 import {Slot} from './lagen/Slot.tsx';
+import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
 import {Sterren} from './lagen/Sterren.tsx';
 import {maakOndertitels} from './ondertitels.ts';
 import {FPS, kleur, letter, schaduw, veilig, type Plek} from './thema.ts';
 
-export type VideoProps = {naam: string; aflevering: Aflevering | null; tijdlijn: Tijdlijn | null; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>};
+export type VideoProps = {naam: string; aflevering: Aflevering | null; tijdlijn: Tijdlijn | null; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden};
 
 /** Ruim voorbij het einde van elke aflevering. */
 const NOOIT = 1e6;
 const frame = (s: number) => Math.round(s * FPS);
 
 /** Eén compositie voor elke aflevering. Alles wat verschilt komt uit het invoerbestand. */
-export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden}) => {
+export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden, geo}) => {
   // De titel meet zijn eigen breedte, dus de letters moeten eerst geladen zijn.
   const {delayRender, continueRender} = useDelayRender();
   const [klaar, zetKlaar] = useState(false);
@@ -40,10 +44,10 @@ export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beel
   }, [wacht, continueRender]);
   if (!aflevering || !tijdlijn) throw new Error('Geen invoer. Draai eerst scripts/spraak.py voor deze aflevering.');
   if (!klaar) return null;
-  return <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} />;
+  return <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} geo={geo} />;
 };
 
-const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>}> = ({aflevering, tijdlijn, reeksen, beelden}) => {
+const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden}> = ({aflevering, tijdlijn, reeksen, beelden, geo}) => {
   const f = useCurrentFrame();
   const plan = useMemo(() => {
     const camera = maakCamerapad(aflevering, tijdlijn);
@@ -65,13 +69,44 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         // Een venster zonder bruikbaar beeld wordt hier vervangen door het alternatief.
         kaartjes: [
           ...s.kaartjes.map((k) => ({kaart: k as Inhoud, plek: 'onder' as Plek, van: op(k.bij), tot: k.tot ? op(k.tot) : eind})),
-          ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: v.alternatief, plek: v.plek, van: op(v.bij), tot: v.tot ? op(v.tot) : eind})),
+          ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: v.alternatief, plek: v.plek === 'vol' ? ('onder' as Plek) : v.plek, van: op(v.bij), tot: v.tot ? op(v.tot) : eind})),
         ].map((k) => ({...k, jaren: k.kaart.soort === 'klimaatstreepjes' ? k.kaart.jaren.map((j) => ({...j, van: op(j.bij)})) : [], overzichtVan: k.kaart.soort === 'klimaatstreepjes' && k.kaart.overzichtBij ? op(k.kaart.overzichtBij) : undefined})),
         vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: op(v.bij), tot: v.tot ? op(v.tot) : eind, naar: v.naar && {...v.naar, van: op(v.naar.bij)}})),
+        // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
+        objecten: s.objecten.flatMap((o): Getimed[] => {
+          const g = 'data' in o ? geo[o.data] : undefined;
+          if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na}] : [];
+          const duur = {van: i === 0 && o.bij === 'begin' ? -30 : op(o.bij), tot: o.tot ? op(o.tot) : eind};
+          const na = (m?: string) => (m ? op(m) : NOOIT);
+          if (o.soort === 'rook') return [{...o, ...duur}];
+          if (o.soort === 'route' && g?.soort === 'route') return [{...o, ...duur, geo: g, stilVan: na(o.stilBij), herstelVan: na(o.herstelBij)}];
+          if (o.soort === 'gebouwen' && g?.soort === 'gebouwen') return [{...o, ...duur, geo: g, omgevingVan: op(o.omgevingBij)}];
+          if (g?.soort !== 'gebieden') throw new Error(`Scène "${s.id}": ${o.soort} kan niet overweg met het geobestand ${'data' in o ? o.data : ''}.`);
+          if (o.soort === 'netwerk') return [{soort: 'netwerk', ...duur, geo: g, plaats: o.van, dooftVan: op(o.dooftBij), dooftTot: op(o.dooftTot)}];
+          if (o.soort === 'gebied' || o.soort === 'neerslag') return [{...o, ...duur, geo: g}];
+          return [];
+        }),
       };
     });
     return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, ondertitels: maakOndertitels(tijdlijn), openingTot: frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot))};
-  }, [aflevering, tijdlijn, beelden]);
+  }, [aflevering, tijdlijn, beelden, geo]);
+  const lagen = useMemo(() => {
+    const ids = aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])));
+    return [...new Set(ids)].map((id) => ({id, geo: geo[id]}) as GrondLaag);
+  }, [aflevering, geo]);
+  const objecten = useMemo(() => plan.scenes.flatMap((s) => s.objecten), [plan]);
+  const grond = useMemo((): Grond => {
+    const uit: Grond = {};
+    for (const l of lagen) for (const o of objecten) {
+      if (o.soort === 'onthulling' && o.geo === l.geo) uit[l.id] = {onthuld: verloop(f, o.van, o.van + o.duur * FPS)};
+      if (o.soort === 'gebouwen' && o.geo === l.geo) {
+        // Het gebouw komt snel op en veert heel licht na.
+        const t = (f - o.van) / FPS;
+        uit[l.id] = {hoofd: t <= 0 ? 0 : Math.min(1, 1 - Math.exp(-4.6 * t) * Math.cos(2.2 * t)), omgeving: klem((f - o.omgevingVan) / 24)};
+      }
+    }
+    return uit;
+  }, [f, lagen, objecten]);
   const lens = useMemo(() => maakLens(plan.camera.stand(f / FPS)), [plan, f]);
   const laatste = plan.scenes.length - 1;
 
@@ -86,8 +121,8 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
   ];
   const slotVan = plan.scenes[laatste].eind;
   const sluiers = plan.scenes.flatMap((s, i) => [
-    ...s.vensters.map((v) => ({van: v.van, tot: v.tot, sterkte: 0.5})),
-    ...s.kaartjes.flatMap((k) => (k.kaart.soort === 'klimaatstreepjes' && k.kaart.breed ? [{van: k.van, tot: i === laatste && !aflevering.slot && k.tot >= s.eind ? NOOIT : k.tot, sterkte: 0.8}] : k.kaart.soort === 'bronkaart' ? [{van: k.van, tot: k.tot, sterkte: 0.35}] : [])),
+    ...s.vensters.map((v) => ({van: v.van, tot: v.tot, sterkte: v.plek === 'vol' ? 0 : aflevering.regie ? 0.18 : 0.5})),
+    ...s.kaartjes.flatMap((k) => (k.kaart.soort === 'klimaatstreepjes' && (k.kaart.breed || k.kaart.staven) ? [{van: k.van, tot: i === laatste && !aflevering.slot && k.tot >= s.eind ? NOOIT : k.tot, sterkte: 0.8}] : k.kaart.soort === 'bronkaart' ? [{van: k.van, tot: k.tot, sterkte: aflevering.regie ? 0.18 : 0.35}] : [])),
   ]);
   const afsluitVan = aflevering.afsluiting ? frame(zoekMoment(tijdlijn.scenes[laatste], aflevering.afsluiting.bij)) : NOOIT;
   const titel = <Openingstitel bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} onderregel={aflevering.opening.onderregel} tot={plan.openingTot} horizon={plan.horizon} />;
@@ -97,12 +132,13 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
     <AbsoluteFill style={{backgroundColor: kleur.nacht}}>
       <Sterren />
       {!aflevering.opening.onderregel && titel}
-      <Globe lens={lens} />
+      <Globe lens={lens} lagen={lagen} grond={grond} />
       <Grenzen lens={lens} uitgelicht={uitgelicht} />
       {aflevering.opening.onderregel && titel}
       {metKop.map((s) => (
         <Kopverloop key={s.id} van={s.kopVan} tot={s === metKop[metKop.length - 1] && !aflevering.slot ? NOOIT : s.eind} />
       ))}
+      {objecten.length > 0 && <Kaartobjecten lens={lens} objecten={objecten} />}
       {plan.scenes.map((s) => (
         <AbsoluteFill key={s.id}>
           {s.markeringen.map((m) => (
@@ -111,6 +147,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         </AbsoluteFill>
       ))}
       <Sluier blokken={sluiers} />
+      {plan.scenes.flatMap((s) => s.vensters.filter((v) => v.plek === 'vol').map((v) => <Mediavenster key={`${s.id}${v.beeld}`} lens={lens} {...v} />))}
       {metKop.map((s, i) => (
         <Koptekst key={s.id} tekst={s.kop!} van={s.kopVan} tot={i === metKop.length - 1 && !aflevering.slot ? NOOIT : s.eind} nummer={i + 1} aantal={metKop.length} />
       ))}
@@ -119,13 +156,15 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         const einde = si === laatste && !aflevering.slot && tot >= s.eind ? NOOIT : tot;
         if (kaart.soort === 'bronkaart') return <Opening key={key} lens={lens} vanPlaats={kaart.vanPlaats} plek={plek} van={van} tot={einde}><Bronkaart kaart={kaart} /></Opening>;
         const reeks = kaart.soort === 'klimaatstreepjes' ? reeksen[kaart.data] : undefined;
+        if (kaart.soort === 'klimaatstreepjes' && kaart.staven && reeks) return <Staafgrafiek key={key} van={van} tot={einde} boven={kaart.boven} bron={kaart.bron} reeks={reeks} jaren={jaren} overzichtVan={overzichtVan} />;
         if (kaart.soort === 'klimaatstreepjes' && kaart.breed && reeks) {
           const m = s.markeringen[0];
           return <Klimaatgrafiek key={key} van={van} tot={einde} boven={kaart.boven} bron={kaart.bron} reeks={reeks} jaren={jaren} overzichtVan={overzichtVan} vanPunt={m ? projecteer(lens, bol(...m.plaats)) : null} />;
         }
-        return <Infokaart key={key} kaart={kaart} van={van} tot={einde} reeks={reeks} />;
+        const net = kaart.soort === 'cijfer' && kaart.telt ? s.objecten.find((o) => o.soort === 'netwerk') : undefined;
+        return <Infokaart key={key} kaart={kaart} van={van} tot={einde} reeks={reeks} geteld={net ? gedoofd(net, f) : undefined} />;
       }))}
-      {plan.scenes.flatMap((s) => s.vensters.map((v) => <Mediavenster key={`${s.id}${v.beeld}`} lens={lens} {...v} />))}
+      {plan.scenes.flatMap((s) => s.vensters.filter((v) => v.plek !== 'vol').map((v) => <Mediavenster key={`${s.id}${v.beeld}`} lens={lens} {...v} />))}
       {aflevering.afsluiting && f >= afsluitVan && (
         <div style={{position: 'absolute', left: veilig.links, right: veilig.rechts, top: 1248, whiteSpace: 'nowrap', opacity: op(afsluitVan), fontFamily: letter.tekst, fontWeight: 700, fontSize: 33, color: kleur.creme, textShadow: schaduw}}>{aflevering.afsluiting.regel}</div>
       )}

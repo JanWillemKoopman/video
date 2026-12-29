@@ -32,6 +32,50 @@ export const Sluier: React.FC<{blokken: {van: number; tot: number; sterkte: numb
   return s > 0 ? <div style={{position: 'absolute', inset: 0, background: `rgba(4,11,20,${s})`}} /> : null;
 };
 
+/** Schermvullend beeld. De kop, de ondertitels en de naamsvermelding liggen eroverheen. */
+const Schermvullend: React.FC<{van: number; tot: number; children: React.ReactNode; regel: string; titel: string; label?: string}> = ({van, tot, children, regel, titel, label}) => {
+  const f = useCurrentFrame();
+  const dicht = interpolate(f, [tot - 12, tot], [0, 1], {...vast, easing: Easing.in(Easing.quad)});
+  const op = van <= 0 ? 1 : interpolate(f, [van, van + 5], [0, 1], vast);
+  return (
+    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: op, clipPath: dicht > 0 ? `inset(0 0 ${100 * dicht}% 0)` : undefined}}>
+      {children}
+      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(rgba(4,11,20,.9) 8%, rgba(4,11,20,.6) 24%, transparent 38%, transparent 48%, rgba(4,11,20,.72) 61%, rgba(4,11,20,.8) 80%)'}} />
+      <div style={{position: 'absolute', left: 72, top: 1180, display: 'flex', alignItems: 'center', gap: 16, fontFamily: letter.tekst, color: kleur.creme, whiteSpace: 'nowrap'}}>
+        <div style={{width: 12, height: 74, background: kleur.oranje, borderRadius: 3}} />
+        <div>
+          <div style={{fontWeight: 700, fontSize: 40}}>{titel}{label ? <span style={{marginLeft: 16, fontSize: 28, color: kleur.inkt, background: kleur.creme, borderRadius: 8, padding: '2px 12px 5px'}}>{label}</span> : null}</div>
+          <div style={{fontWeight: 600, fontSize: 27}}>{regel}</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Rond portret met accentcirkel. Staat vast op het scherm, want de plek van de persoon is geen nieuws. */
+const Portret: React.FC<{van: number; tot: number; children: React.ReactNode; maat: number; plek: Plek; naam: string; rol: string; regel: string}> = ({van, tot, children, maat, plek, naam, rol, regel}) => {
+  const f = useCurrentFrame();
+  const open = interpolate(f, [van, van + 14], [0, 1], {...vast, easing: Easing.bezier(0.2, 0.9, 0.25, 1)});
+  const tekst = interpolate(f, [van + 7, van + 18], [0, 1], {...vast, easing: Easing.out(Easing.cubic)});
+  const zicht = Math.min(1, open * 2) * interpolate(f, [tot - 8, tot], [1, 0], vast);
+  const omtrek = Math.PI * (maat - 12);
+  return (
+    <div style={{position: 'absolute', left: vak[plek].left, top: vak[plek].top, width: vak[plek].width, height: vak[plek].height, display: 'flex', alignItems: 'center', opacity: zicht}}>
+      <div style={{position: 'relative', width: maat, height: maat, flexShrink: 0, transform: `scale(${0.82 + 0.18 * open})`}}>
+        <div style={{position: 'absolute', inset: 16, borderRadius: '50%', overflow: 'hidden', background: kleur.inkt, boxShadow: '0 24px 70px rgba(3,9,16,.75)'}}>{children}</div>
+        <svg width={maat} height={maat} style={{position: 'absolute', inset: 0}}>
+          <circle cx={maat / 2} cy={maat / 2} r={maat / 2 - 6} fill="none" stroke={kleur.oranje} strokeWidth={12} strokeDasharray={omtrek} strokeDashoffset={omtrek * (1 - open)} transform={`rotate(-90 ${maat / 2} ${maat / 2})`} />
+        </svg>
+      </div>
+      <div style={{marginLeft: -38, background: kleur.creme, color: kleur.inkt, borderRadius: 14, padding: '14px 28px 18px 34px', opacity: tekst, transform: `translateX(${-30 * (1 - tekst)}px)`, boxShadow: '0 10px 34px rgba(3,9,16,.5)'}}>
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 68, lineHeight: 1}}>{naam}</div>
+        <div style={{fontFamily: letter.tekst, fontWeight: 600, fontSize: 34, lineHeight: 1.2, marginTop: 6}}>{rol}</div>
+        <div style={{fontFamily: letter.tekst, fontWeight: 600, fontSize: 24, lineHeight: 1.2, marginTop: 10, opacity: 0.75}}>{regel}</div>
+      </div>
+    </div>
+  );
+};
+
 const BALK = 74;
 const VOET = 54;
 
@@ -41,15 +85,17 @@ type Props = Omit<Venster, 'bij' | 'tot' | 'naar' | 'alternatief'> & {
 };
 
 /** Foto of videofragment boven de kaart, met titel, label en naamsvermelding. */
-export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel, label, uitleg, vanPlaats, focus, zoom, naar}) => {
+export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel, label, uitleg, vanPlaats, focus, zoom, naar, rol}) => {
   const f = useCurrentFrame();
   if (f < van || f >= tot) return null;
-  const breed = vak[plek].width;
-  const hoog = vak[plek].height - BALK - VOET;
+  const vol = plek === 'vol';
+  const maat = Math.min(520, vak[plek].height);
+  const breed = rol ? maat - 32 : vak[plek].width;
+  const hoog = rol ? maat - 32 : vak[plek].height - (vol ? 0 : BALK + VOET);
   const p = naar ? interpolate(f, [naar.van, naar.van + naar.duur * FPS], [0, 1], {...vast, easing: Easing.bezier(0.45, 0, 0.2, 1)}) : 0;
   const mix = (a: number, b: number) => a + (b - a) * p;
-  // Een foto schuift ook in rust heel licht door. Een video beweegt zelf al.
-  const adem = bron.soort === 'foto' ? 1 + 0.035 * ((f - van) / Math.max(1, tot - van)) : 1;
+  // Een foto schuift ook in rust zichtbaar door. Een video beweegt zelf al.
+  const adem = bron.soort === 'foto' ? 1 + (vol ? 0.09 : 0.06) * ((f - van) / Math.max(1, tot - van)) : 1;
   const punt = [mix(focus[0], naar?.focus[0] ?? 0), mix(focus[1], naar?.focus[1] ?? 0)];
   const schaal = Math.max(breed / bron.breedte, hoog / bron.hoogte) * (naar ? zoom * Math.pow(naar.zoom / zoom, p) : zoom) * adem;
   const b = bron.breedte * schaal;
@@ -59,6 +105,20 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
   // Is het fragment korter dan het venster open is, dan blijft het laatste beeld staan.
   const pad = bron.soort === 'video' ? `${bron.pad}/${String(Math.min(bron.frames ?? 1, f - van + 1)).padStart(4, '0')}.jpg` : bron.pad;
   const kring = naar?.kring ? interpolate(f, [naar.van + 0.55 * naar.duur * FPS, naar.van + naar.duur * FPS + 6], [0, 1], {...vast, easing: Easing.out(Easing.cubic)}) : 0;
+  if (rol) {
+    return (
+      <Portret van={van} tot={tot} maat={maat} plek={plek} naam={titel} rol={rol} regel={`${label ? `${label}${uitleg ? ` ${uitleg}` : ''}. ` : ''}${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
+        <Img src={staticFile(pad)} style={{position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'}} />
+      </Portret>
+    );
+  }
+  if (vol) {
+    return (
+      <Schermvullend van={van} tot={tot} titel={titel} label={label ? `${label}${uitleg ? ` ${uitleg}` : ''}` : undefined} regel={`${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
+        <Img src={staticFile(pad)} style={{position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'}} />
+      </Schermvullend>
+    );
+  }
   return (
     <Opening lens={lens} vanPlaats={vanPlaats} plek={plek} van={van} tot={tot}>
       <div style={{position: 'absolute', inset: 0, borderRadius: 22, overflow: 'hidden', background: kleur.inkt, border: `4px solid ${kleur.creme}`, boxShadow: '0 24px 70px rgba(3,9,16,.75)', boxSizing: 'border-box'}}>

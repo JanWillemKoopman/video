@@ -34,7 +34,7 @@ FOTO = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 VRIJ = re.compile(r"^(cc0|cc[ -]by([ -]sa)?([ -]\d(\.\d)?)?([ -][a-z]{2})?$|public domain|pd\b|no restrictions)", re.I)
 
 
-def open_url(url: str, pogingen: int = 12) -> bytes:
+def open_url(url: str, pogingen: int = 6) -> bytes:
     """Haalt een adres op en wacht rustig als de server vraagt om minder verzoeken."""
     for i in range(pogingen):
         wacht = 10 + 10 * i
@@ -51,7 +51,10 @@ def open_url(url: str, pogingen: int = 12) -> bytes:
         except (urllib.error.URLError, TimeoutError) as e:
             print(f"  {urllib.parse.urlparse(url).netloc}: {e}", file=sys.stderr)
         if i < pogingen - 1:
-            time.sleep(min(wacht, 60))
+            if wacht > 60:
+                print(f"  {urllib.parse.urlparse(url).netloc} vraagt om {wacht} s rust", file=sys.stderr)
+            # Eerder opnieuw vragen verlengt de blokkade alleen maar.
+            time.sleep(min(wacht, 1200) + 2)
     raise SystemExit(f"{urllib.parse.urlparse(url).netloc} blijft te druk of is niet bereikbaar. Gebruik voor deze editie het alternatief.")
 
 
@@ -67,6 +70,16 @@ def api(**p):
     kopie.parent.mkdir(parents=True, exist_ok=True)
     kopie.write_text(json.dumps(d), encoding="utf-8")
     return d.get("query", {})
+
+
+def eerder_gevonden(titel: str) -> dict | None:
+    """Gegevens uit een zoekopdracht van de afgelopen dag. Dat scheelt een verzoek aan een drukke server."""
+    for kopie in (BASIS / ".cache" / "beeld").glob("api-*.json"):
+        if time.time() - kopie.stat().st_mtime < 86400:
+            for p in json.loads(kopie.read_text(encoding="utf-8")).get("query", {}).get("pages", []):
+                if p.get("title") == titel and p.get("imageinfo"):
+                    return p
+    return None
 
 
 def plat(s) -> str:
@@ -137,7 +150,7 @@ def openbeelden(nummer: str) -> dict:
         naam = f"CC {m[1].upper()} {m[2]}"
     return {
         "titel": vind(r"<title>(.*?)(?: - Open Beelden)?</title>"), "bronpagina": pagina, "maker": "Polygoon-Profilti, Beeld en Geluid" if "Polygoon" in t else "Beeld en Geluid",
-        "bestandsUrl": sorted(bestanden, key=lambda b: not re.search(r"\.mpe?g$", b))[0], "licentie": naam, "licentieUrl": adres,
+        "bestandsUrl": sorted(bestanden, key=lambda b: (not re.search(r"\.mpe?g$", b), len(re.match(r"[\d.]*", b.rsplit("/", 1)[1])[0]), not b.endswith(".mp4")))[0], "licentie": naam, "licentieUrl": adres,
         "omschrijving": "", "datumOpname": "", "beperkingen": "", "vrij": bool(VRIJ.match(naam)) and not re.search(r"\b(nc|nd)\b", naam, re.I),
     }
 
@@ -165,7 +178,7 @@ def haal(a):
         g = openbeelden(a.bestand.split(":")[1])
     else:
         titel = a.bestand if a.bestand.startswith("File:") else f"File:{a.bestand}"
-        p = api(titles=titel, **VELDEN).get("pages", [{}])[0]
+        p = eerder_gevonden(titel) or api(titles=titel, **VELDEN).get("pages", [{}])[0]
         if not p.get("imageinfo"):
             raise SystemExit(f"{titel} bestaat niet op Wikimedia Commons.")
         g = gegevens(p)

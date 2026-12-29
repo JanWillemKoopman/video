@@ -12,7 +12,7 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
-import {maakBronnenlijst} from './bronnenlijst.ts';
+import {maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {maakSrt} from './srt.ts';
 import {bereidBeeldenVoor, leesBeelden} from './voorbereiden.ts';
 
@@ -34,7 +34,7 @@ const seconden = () => ((Date.now() - start) / 1000).toFixed(0);
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const inputProps = {naam, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}};
+const inputProps = {naam, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
 const browser = await openBrowser('chrome', {chromiumOptions, browserExecutable});
 const composition = await selectComposition({serveUrl, id: proef ? 'ProefshotEindhoven' : 'Nieuwsaflevering', inputProps, puppeteerInstance: browser, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000});
 console.log(`Bundel klaar na ${seconden()} s, ${composition.durationInFrames} frames`);
@@ -88,7 +88,10 @@ if (values.beelden) {
   copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
   if (!proef) {
     writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn));
-    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst(aflevering, leesBeelden(naam), JSON.parse(readFileSync(`public/werk/${naam}/beeld.json`, 'utf8'))));
+    if (aflevering.regie) writeFileSync(`${uit}/${naam}-storyboard.md`, maakStoryboard(aflevering, tijdlijn));
+    const ids = [...new Set(aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
+    const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync(`public/geo/${naam}/${id}.json`, 'utf8')).bron as string))];
+    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst(aflevering, leesBeelden(naam), JSON.parse(readFileSync(`public/werk/${naam}/beeld.json`, 'utf8')), geobronnen));
   }
   console.log(`Klaar na ${seconden()} s: ${uit}/${naam}.mp4`);
 }

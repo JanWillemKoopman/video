@@ -38,7 +38,8 @@ export const Grenzen: React.FC<{lens: Lens; uitgelicht: {gebied: string; sterkte
       }
     };
     const breedte = lens.stand.breedte;
-    const nl = lijst.find((u) => u.gebied === 'nederland')?.sterkte ?? 0;
+    // De grens is vereenvoudigd. Vlak boven de grond klopt die niet meer op de meter en verdwijnt hij.
+    const nl = (lijst.find((u) => u.gebied === 'nederland')?.sterkte ?? 0) * tussen(breedte, 12, 24);
     if (nl > 0) {
       // Omliggend gebied iets terug, zodat Nederland naar voren komt.
       pad(nederland);

@@ -9,7 +9,7 @@ Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlands
 3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v2`, of laat het veld leeg voor de nieuwste.
+Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v3`, of laat het veld leeg voor de nieuwste.
 
 Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
 
@@ -31,9 +31,13 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 Open deze repository in Claude Code en vraag bijvoorbeeld
 
+> Maak het Nederlandse nieuwsoverzicht van deze week
+
+of met een periode
+
 > /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 
-Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering`. Claude kiest de verhalen, schrijft de tekst, maakt per verhaal een draaiboek, zoekt vrij te gebruiken foto's en video's en rendert de video. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
+Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering` en de regieregels in [docs/regie.md](docs/regie.md). Claude kiest vier of vijf verhalen, schrijft de tekst, bedenkt per verhaal een eigen handeling op de kaart of in een grafiek, zoekt vrij te gebruiken foto's en video's en rendert de video. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Luchtfoto's, 3D-gebouwen en lijnen staan in `public/geo/<naam>/`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
 
 ## 4. Iets wijzigen en opnieuw renderen
 
@@ -49,6 +53,8 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 | Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
 | Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
 | Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `vensters` in het afleveringsbestand |
+| Gebouw, route, rook, sneeuw of luchtfoto | `objecten` in het afleveringsbestand |
+| Tempo van één aflevering | `stem` met `tempo` in het afleveringsbestand |
 | Stem en tempo | `stem` en `tempo` in `config/stem.json`. Een hoger getal bij tempo is langzamer |
 
 Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord verschijnt het beeld. Haal je dat woord uit de tekst, dan stopt de render met een melding welk woord ontbreekt.
@@ -75,9 +81,8 @@ Ontbreekt een beeld of is het beschadigd, dan toont de video vanzelf het `altern
 
 ## Goed om te weten
 
-- De eerste versie van 29 december staat in `archief/2026-12-29-versie-1.mp4`, zodat je beide versies kunt vergelijken.
+- De eerdere versies van 29 december staan in `archief/`, zodat je ze kunt vergelijken.
 - De bronnenlijst bevat een blok met beeldcredits dat je zo in de beschrijving kunt plakken.
-
 - Neem bij publicatie de bronregel voor de kaart over. Die staat onderaan elke bronnenlijst en in [docs/kaartbronnen.md](docs/kaartbronnen.md).
 - Remotion is gratis voor individuen en organisaties tot en met drie personen. Grotere organisaties hebben een licentie nodig.
 - De officiële Remotion-skills staan in `.agents/skills` en zijn via `.claude/skills` beschikbaar voor Claude Code.

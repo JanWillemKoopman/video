@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef, useState} from 'react';
 import {cancelRender, staticFile, useDelayRender} from 'remotion';
 import {BREED, HOOG} from '../thema.ts';
+import {maakGrond, type Grond, type GrondLaag} from './grond.ts';
 import {FOCUS, type Lens} from './projectie.ts';
 
 const TEXTUREN = ['wereld', 'europa', 'regio', 'nederland'];
@@ -88,10 +89,10 @@ const laad = async (naam: string) => {
   return beeld;
 };
 
-type Tekenaar = (lens: Lens) => void;
-const maakTekenaar = async (doek: HTMLCanvasElement): Promise<Tekenaar> => {
+type Tekenaar = (lens: Lens, grond: Grond) => void;
+const maakTekenaar = async (doek: HTMLCanvasElement, lagen: GrondLaag[]): Promise<Tekenaar> => {
   const beelden = await Promise.all(TEXTUREN.map(laad));
-  const gl = doek.getContext('webgl2', {alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false});
+  const gl = doek.getContext('webgl2', {alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: lagen.some((l) => l.geo.soort === 'gebouwen'), stencil: lagen.length > 0, depth: lagen.length > 0});
   if (!gl) throw new Error('WebGL2 is niet beschikbaar. Render met --gl=swangle.');
   const programma = gl.createProgram()!;
   for (const [soort, bron] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
@@ -110,9 +111,11 @@ const maakTekenaar = async (doek: HTMLCanvasElement): Promise<Tekenaar> => {
   gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
   const u = (naam: string) => gl.getUniformLocation(programma, naam);
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  const textures: WebGLTexture[] = [];
   beelden.forEach((beeld, i) => {
     gl.activeTexture(gl.TEXTURE0 + i);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    textures.push(gl.createTexture()!);
+    gl.bindTexture(gl.TEXTURE_2D, textures[i]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, beeld);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -124,7 +127,18 @@ const maakTekenaar = async (doek: HTMLCanvasElement): Promise<Tekenaar> => {
   gl.uniform1f(u('focus'), FOCUS);
   gl.uniform3fv(u('zon'), [0.62, -0.38, 0.69]);
   const plek = Object.fromEntries(['oog', 'rechts', 'op', 'vooruit', 'c', 'middenY', 'ruimte'].map((n) => [n, u(n)]));
-  return (lens) => {
+  const drieHoek = gl.createVertexArray();
+  gl.bindVertexArray(drieHoek);
+  gl.enableVertexAttribArray(p);
+  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  const grondTekenaar = lagen.length ? await maakGrond(gl, lagen) : null;
+  return (lens, grond) => {
+    gl.useProgram(programma);
+    gl.bindVertexArray(drieHoek);
+    beelden.forEach((_, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, textures[i]);
+    });
     const [x, y, z] = lens.oog;
     gl.viewport(0, 0, BREED, HOOG);
     gl.uniform3fv(plek.oog, lens.oog);
@@ -137,22 +151,23 @@ const maakTekenaar = async (doek: HTMLCanvasElement): Promise<Tekenaar> => {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    grondTekenaar?.(lens, grond);
     gl.finish();
   };
 };
 
-export const Globe: React.FC<{lens: Lens}> = ({lens}) => {
+export const Globe: React.FC<{lens: Lens; lagen: GrondLaag[]; grond: Grond}> = ({lens, lagen, grond}) => {
   const doek = useRef<HTMLCanvasElement>(null);
   const [teken, zetTeken] = useState<{fn: Tekenaar} | null>(null);
   const {delayRender, continueRender} = useDelayRender();
   const [wacht] = useState(() => delayRender('Aardtexturen laden', {timeoutInMilliseconds: 90000}));
   useLayoutEffect(() => {
-    maakTekenaar(doek.current!).then((fn) => zetTeken({fn})).catch(cancelRender);
-  }, []);
+    maakTekenaar(doek.current!, lagen).then((fn) => zetTeken({fn})).catch(cancelRender);
+  }, [lagen]);
   useLayoutEffect(() => {
     if (!teken) return;
-    teken.fn(lens);
+    teken.fn(lens, grond);
     continueRender(wacht);
-  }, [teken, lens, wacht, continueRender]);
+  }, [teken, lens, grond, wacht, continueRender]);
   return <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0}} />;
 };

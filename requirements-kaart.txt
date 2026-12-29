@@ -2,3 +2,4 @@ numpy==2.6.0
 pillow==13.0.0
 pyshp==3.2.0
 shapely==2.2.0
+mapbox-earcut==2.1.0
