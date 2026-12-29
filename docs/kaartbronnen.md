@@ -1,0 +1,35 @@
+# Kaarttechniek en bronnen
+
+## Waarom een eigen globe
+
+De Remotion-skill voor kaarten (`.agents/skills/remotion-maps`) noemt MapLibre als gratis optie zonder sleutel. Dezelfde skill waarschuwt dat een live kaartcamera per frame kan trillen, en raadt bij een kantelende camera een 3D-techniek aan. CesiumJS kan dat, maar haalt tijdens het renderen tegels van een server.
+
+Daarom tekent `src/kaart/Globe.tsx` de aarde zelf in WebGL. Per pixel wordt berekend waar de kijklijn de bol raakt. Vier vaste texturen lopen in elkaar over: wereld, Europa, Noordwest-Europa en Nederland. Er is dus geen wissel tussen een globe en een platte kaart. Grenzen, stippen en plaatsnamen gebruiken dezelfde cameraberekening (`src/kaart/projectie.ts`) en kunnen daardoor niet verschuiven ten opzichte van het beeld.
+
+Alle kaartbestanden staan in `public/kaart`. Tijdens het renderen is geen kaartserver nodig. `scripts/kaartassets.py` maakt ze opnieuw als je de kaart wilt vernieuwen.
+
+## Bronnen en naamsvermelding
+
+| Bestand | Bron | Voorwaarden |
+| --- | --- | --- |
+| `wereld.jpg`, `europa.jpg` | NASA Blue Marble met reliëf en zeebodem, via NASA EOSDIS GIBS | Vrij te gebruiken, bronvermelding gewenst |
+| `regio.jpg`, `nederland.jpg` | Sentinel-2 cloudless 2016, https://cloudless.eox.at, EOX IT Services GmbH | CC BY 4.0, naamsvermelding **verplicht** |
+| `grenzen.json`, provincies en kust | CBS en Kadaster, gebiedsindelingen 2025 via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+| `grenzen.json`, andere landen | Natural Earth | Publiek domein |
+
+Nieuwere jaargangen van Sentinel-2 cloudless hebben een licentie die commercieel gebruik uitsluit. Daarom staat het project vast op 2016.
+
+De zee en de kleuren zijn bewerkt. Het Sentinel-beeld is qua kleur op Blue Marble afgestemd.
+
+Zet deze regel in de beschrijving van elke gepubliceerde video:
+
+> Kaart: NASA Blue Marble. Sentinel-2 cloudless 2016 door EOX IT Services GmbH (bevat bewerkte Copernicus Sentinel-gegevens 2016), CC BY 4.0. Grenzen: CBS, Kadaster en Natural Earth.
+
+De regel staat ook onder in de bronnenlijst van elke aflevering.
+
+## Overige onderdelen
+
+- Stem `nl_NL-pim-medium`: dataset CC0. Piper zelf valt onder GPL 3 en wordt alleen als gereedschap gebruikt.
+- Lettertypen Barlow en Barlow Condensed: SIL Open Font License.
+- KNMI-meetgegevens: vrij te gebruiken met bronvermelding.
+- Remotion is gratis voor individuen en organisaties tot en met drie personen. Daarboven is een licentie nodig, zie https://www.remotion.dev/docs/license.

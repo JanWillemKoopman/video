@@ -1,0 +1,33 @@
+{
+  "name": "nederland-in-60-seconden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "6.0.1",
+    "@fontsource/barlow-condensed": "6.0.1",
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/layout-utils": "4.0.552",
+    "@remotion/media": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "d3-interpolate": "3.0.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.552",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/d3-interpolate": "3.0.4",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "typescript": "5.9.3"
+  }
+}

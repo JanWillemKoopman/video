@@ -1,0 +1,71 @@
+import type {Tijdlijn, Woord} from './aflevering.ts';
+
+export type Ondertitel = {begin: number; eind: number; regels: Woord[][]};
+const PER_REGEL = 27;
+const ZWAK = /^(de|het|een|in|van|op|en|of|te|bij|om|door|voor|met|dat|die|naar|aan|per|dan|zoals|is|zijn)$/i;
+const lengte = (w: Woord[]) => w.map((x) => x.woord).join(' ').length;
+
+/** Beste verdeling over hooguit twee regels, of null als het niet past. */
+const inRegels = (woorden: Woord[]): Woord[][] | null => {
+  if (lengte(woorden) <= PER_REGEL) return [woorden];
+  let beste: Woord[][] | null = null;
+  let score = Infinity;
+  for (let i = 1; i < woorden.length; i++) {
+    const a = woorden.slice(0, i);
+    const b = woorden.slice(i);
+    const langste = Math.max(lengte(a), lengte(b));
+    // Houd een getal bij wat erop volgt en laat een regel niet op een lidwoord eindigen.
+    const straf = /\d$/.test(a[i - 1].woord) || ZWAK.test(a[i - 1].woord) ? 6 : 0;
+    if (langste <= PER_REGEL && langste + straf < score) {
+      score = langste + straf;
+      beste = [a, b];
+    }
+  }
+  return beste;
+};
+
+/** Knipt elke zin in blokken van maximaal twee regels, het liefst bij een leesteken. */
+export const maakOndertitels = (tijdlijn: Tijdlijn): Ondertitel[] => {
+  const uit: Ondertitel[] = [];
+  for (const zin of tijdlijn.scenes.flatMap((s) => s.zinnen)) {
+    const w = zin.woorden;
+    const n = w.length;
+    // Kortste pad over alle knippunten, met straf voor lelijke breuken en losse restjes.
+    const kosten = Array<number>(n + 1).fill(Infinity);
+    const vorige = Array<number>(n + 1).fill(0);
+    kosten[0] = 0;
+    for (let tot = 1; tot <= n; tot++) {
+      for (let van = 0; van < tot; van++) {
+        const blok = w.slice(van, tot);
+        if (kosten[van] === Infinity || !inRegels(blok)) continue;
+        const los = tot < n && !/[,.:;?!]$/.test(w[tot - 1].woord) ? 14 : 0;
+        const zwak = tot < n && ZWAK.test(w[tot - 1].woord) ? 25 : 0;
+        // Een nieuw zinsdeel hoort niet halverwege een blok te beginnen en dan af te breken.
+        const half = los && blok.slice(0, -1).some((x) => /[,;:]$/.test(x.woord)) ? 20 : 0;
+        const k = kosten[van] + 10 + los + zwak + half + (lengte(blok) < 14 ? 12 : 0);
+        if (k < kosten[tot]) {
+          kosten[tot] = k;
+          vorige[tot] = van;
+        }
+      }
+    }
+    if (kosten[n] === Infinity) throw new Error(`Een woord is te lang voor de ondertitel: "${zin.tekst}"`);
+    const knippen: number[] = [];
+    for (let i = n; i > 0; i = vorige[i]) knippen.unshift(i);
+    let van = 0;
+    for (const tot of knippen) {
+      const blok = w.slice(van, tot);
+      uit.push({
+        begin: blok[0].begin,
+        eind: tot < n ? w[tot].begin : zin.eind + 0.25,
+        regels: inRegels(blok)!,
+      });
+      van = tot;
+    }
+  }
+  // Nooit twee ondertitels tegelijk.
+  uit.forEach((o, i) => {
+    if (uit[i + 1]) o.eind = Math.min(o.eind, uit[i + 1].begin);
+  });
+  return uit;
+};

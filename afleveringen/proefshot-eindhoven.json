@@ -1,0 +1,22 @@
+{
+  "soort": "proefshot",
+  "titel": "Proefshot Eindhoven",
+  "aanloop": 1.7,
+  "uitloop": 3.4,
+  "opening": {"bovenregel": "Proefshot", "kop": "Nederland", "tot": "Nederland"},
+  "scenes": [
+    {
+      "id": "eindhoven",
+      "zinnen": [
+        {"tekst": "We beginnen in het zuiden van Nederland."},
+        {"tekst": "Hier ligt Eindhoven, in de provincie Noord-Brabant."}
+      ],
+      "camera": [
+        {"op": "begin", "naar": "europa"},
+        {"op": "Eindhoven", "naar": {"plaats": [5.4697, 51.4416], "breedte": 135, "kanteling": 24}, "duur": 4.6, "aankomst": true}
+      ],
+      "uitlichten": [{"gebied": "nederland", "bij": "Nederland"}, {"gebied": "Noord-Brabant", "bij": "Noord-Brabant"}],
+      "markeringen": [{"naam": "Eindhoven", "plaats": [5.4697, 51.4416], "bij": "Eindhoven", "onderregel": "Noord-Brabant", "onderregelBij": "Noord-Brabant"}]
+    }
+  ]
+}

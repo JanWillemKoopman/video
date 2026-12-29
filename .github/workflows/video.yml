@@ -1,0 +1,104 @@
+name: Video maken
+
+on:
+  workflow_dispatch:
+    inputs:
+      soort:
+        description: Wat wil je maken?
+        type: choice
+        options:
+          - Proefshot Eindhoven
+          - Nieuwsaflevering
+        default: Proefshot Eindhoven
+      aflevering:
+        description: "Alleen bij een nieuwsaflevering: de datum, bijvoorbeeld 2026-12-29. Leeg is de nieuwste."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: ${{ inputs.soort }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Aflevering kiezen
+        env:
+          SOORT: ${{ inputs.soort }}
+          KEUZE: ${{ inputs.aflevering }}
+        run: |
+          if [ "$SOORT" = "Proefshot Eindhoven" ]; then
+            naam=proefshot-eindhoven
+          elif [ -n "$KEUZE" ]; then
+            naam="$KEUZE"
+          else
+            naam=$(ls afleveringen | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$' | sort | tail -1 | sed 's/\.json$//')
+          fi
+          if ! [[ "$naam" =~ ^[A-Za-z0-9_-]+$ ]] || [ ! -f "afleveringen/$naam.json" ]; then
+            echo "::error::Deze aflevering bestaat niet. Beschikbaar: $(ls afleveringen | sed 's/\.json$//' | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "NAAM=$naam" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Stemmodel uit de cache
+        uses: actions/cache@v6
+        with:
+          path: .cache/piper
+          key: piper-${{ hashFiles('config/stem.json') }}
+
+      - name: Pakketten installeren
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /tmp/apt.log 2>&1 &
+          apt=$!
+          pip install -q -r requirements.txt &
+          pip=$!
+          npm ci --no-fund --no-audit
+          npx remotion browser ensure
+          wait $pip
+          wait $apt || { cat /tmp/apt.log; exit 1; }
+
+      - name: Voice-over maken
+        run: python scripts/spraak.py "afleveringen/$NAAM.json"
+
+      - name: Video renderen
+        run: node scripts/render.ts "$NAAM"
+
+      - name: Resultaat controleren
+        run: python scripts/controle.py "$NAAM"
+
+      - name: Verslag op de overzichtspagina
+        if: always()
+        run: |
+          if [ -f "uitvoer/$NAAM/controle.txt" ]; then
+            { echo "### $NAAM"; echo '```'; cat "uitvoer/$NAAM/controle.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Complete map bewaren
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.NAAM }}
+          path: uitvoer/${{ env.NAAM }}/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Losse voice-over bewaren
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.NAAM }}-voice-over
+          path: uitvoer/${{ env.NAAM }}/*.wav
+          retention-days: 30

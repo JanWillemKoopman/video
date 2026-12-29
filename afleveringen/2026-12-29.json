@@ -1,0 +1,112 @@
+{
+  "soort": "nieuws",
+  "titel": "Nederland in 60 seconden, 29 december 2026",
+  "datum": "2026-12-29",
+  "periode": {"van": "2026-12-23", "tot": "2026-12-29"},
+  "bronnenGeraadpleegd": "29 december 2026, tussen 15.00 en 15.30 uur Nederlandse tijd",
+  "aanloop": 0.5,
+  "uitloop": 2.6,
+  "uitspraak": {
+    "16": "zestien",
+    "18": "achttien",
+    "60": "zestig",
+    "11,7": "elf komma zeven",
+    "2023": "twintig drieëntwintig",
+    "2024": "twintig vierentwintig",
+    "100.000": "honderdduizend"
+  },
+  "opening": {"bovenregel": "Nederland in 60 seconden", "kop": "Uitkering\nte laat", "tot": "beveiligingsincident"},
+  "scenes": [
+    {
+      "id": "bng",
+      "kop": "Gemeenten kunnen niet uitbetalen",
+      "kopBij": "bij BNG",
+      "kernclaim": "Door een beveiligingsincident bij BNG Bank kunnen gemeenten uitkeringen en leefgeld niet uitbetalen. Zeker zestien gemeenten hebben er last van. Wanneer het is opgelost, is op 29 december niet bekend.",
+      "gebeurtenisdatum": "2026-12-28",
+      "toelichtingDatum": "De storing begon op maandag 28 december en duurde op dinsdag 29 december voort",
+      "bronnen": [
+        {"titel": "Uitbetaling vertraagd door verstoring bij BNG", "uitgever": "Gemeente Oss", "soort": "primair", "gepubliceerd": "2026-12-28", "url": "https://www.oss.nl/inwoners/Actueel-2/nieuwsberichten/nieuws/Uitbetaling-vertraagd-door-verstoring-bij-BNG.htm", "opmerking": "Bijgewerkt op 29 december 2026"},
+        {"titel": "Uitbetalen uitkeringen niet mogelijk door beveiligingsincident bij BNG Bank", "uitgever": "NOS", "soort": "nieuwsmedium", "gepubliceerd": "2026-12-28", "url": "https://nos.nl/l/2645685"},
+        {"titel": "Gemeenten kunnen uitkeringen niet uitbetalen door cyberincident bij BNG Bank", "uitgever": "NU.nl", "soort": "nieuwsmedium", "gepubliceerd": "2026-12-29", "url": "https://www.nu.nl/economie/6421238/gemeenten-kunnen-uitkeringen-niet-uitbetalen-door-cyberincident-bij-bng-bank.html", "opmerking": "Bron voor het aantal van zeker zestien gemeenten en voor de genoemde plaatsen"}
+      ],
+      "zinnen": [
+        {"tekst": "Gemeenten kunnen uitkeringen niet uitbetalen, door een beveiligingsincident bij BNG Bank."},
+        {"tekst": "Uit voorzorg zette de bank systemen uit."},
+        {"tekst": "Zeker 16 gemeenten zijn getroffen, zoals Oss, Raalte en Almelo."},
+        {"tekst": "Inwoners rekenen op dat geld voor boodschappen en rekeningen."},
+        {"tekst": "Wanneer het is opgelost, is nog niet bekend."}
+      ],
+      "pauzeNa": 0.75,
+      "camera": [
+        {"op": "begin", "naar": "europa"},
+        {"op": "bij BNG", "naar": "nederland", "duur": 3.7, "aankomst": true}
+      ],
+      "uitlichten": [{"gebied": "nederland", "bij": "beveiligingsincident"}],
+      "markeringen": [
+        {"naam": "Leeuwarden", "plaats": [5.797, 53.201], "bij": "gemeenten zijn", "klein": true, "kant": "links"},
+        {"naam": "Stadskanaal", "plaats": [6.95, 52.989], "bij": "gemeenten zijn", "klein": true, "kant": "links"},
+        {"naam": "Zwolle", "plaats": [6.094, 52.512], "bij": "gemeenten zijn", "klein": true, "kant": "links"},
+        {"naam": "Katwijk", "plaats": [4.398, 52.204], "bij": "gemeenten zijn", "klein": true},
+        {"naam": "Dordrecht", "plaats": [4.69, 51.813], "bij": "gemeenten zijn", "klein": true, "kant": "links"},
+        {"naam": "Helmond", "plaats": [5.661, 51.481], "bij": "gemeenten zijn", "klein": true, "kant": "links"},
+        {"naam": "Oss", "plaats": [5.518, 51.765], "bij": "Oss", "klein": true},
+        {"naam": "Raalte", "plaats": [6.275, 52.386], "bij": "Raalte", "klein": true, "kant": "links"},
+        {"naam": "Almelo", "plaats": [6.663, 52.357], "bij": "Almelo", "klein": true}
+      ]
+    },
+    {
+      "id": "meta",
+      "kop": "Rechter verbiedt camerabril van Meta",
+      "kernclaim": "De voorzieningenrechter in Amsterdam verbiedt Meta om de camerabril in Nederland te verkopen. Vanaf 18 januari 2027 geldt een dwangsom van 100.000 euro per dag, met een maximum van 10 miljoen euro. Meta gaat in beroep.",
+      "gebeurtenisdatum": "2026-12-24",
+      "bronnen": [
+        {"titel": "Verkoop Meta-bril in Nederland verboden", "uitgever": "Rechtbank Amsterdam", "soort": "primair", "gepubliceerd": "2026-12-24", "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden"},
+        {"titel": "Rechter verbiedt verkoop van Meta-camerabrillen in Nederland", "uitgever": "NOS", "soort": "nieuwsmedium", "gepubliceerd": "2026-12-24", "url": "https://nos.nl/l/2645225", "opmerking": "Bron voor het hoger beroep dat Meta aankondigt"}
+      ],
+      "zinnen": [
+        {"tekst": "In Amsterdam heeft de rechter de verkoop van de camerabril van Meta verboden."},
+        {"tekst": "Volgens de rechtbank kun je er mensen ongemerkt mee filmen."},
+        {"tekst": "Dat schaadt hun privacy."},
+        {"tekst": "Verkoopt Meta toch door, dan kost dat vanaf 18 januari 100.000 euro per dag."},
+        {"tekst": "Meta gaat in beroep."}
+      ],
+      "pauzeNa": 0.75,
+      "camera": [{"op": "Amsterdam", "naar": {"plaats": [4.895, 52.37], "breedte": 95, "kanteling": 30, "hoogte": 0.37}, "duur": 2.4, "aankomst": true}],
+      "markeringen": [{"naam": "Amsterdam", "plaats": [4.895, 52.37], "bij": "Amsterdam"}],
+      "kaartjes": [
+        {"soort": "camerabril", "bij": "camerabril", "tot": "Verkoopt Meta", "boven": "Bril met ingebouwde camera", "bron": "rechtbank Amsterdam. Illustratie"},
+        {"soort": "cijfer", "bij": "100.000", "waarde": "€ 100.000", "onder": "dwangsom per dag, vanaf 18 januari", "bron": "rechtbank Amsterdam"}
+      ]
+    },
+    {
+      "id": "knmi",
+      "kop": "2026 hoort bij de warmste jaren",
+      "kernclaim": "2026 was met voorlopig 11,7 graden gemiddeld een van de warmste jaren sinds het begin van de metingen in De Bilt in 1901. Alleen 2023 en 2024 waren met 11,8 graden warmer. De zomer was recordwarm en op 26 juni gaf het KNMI voor het eerst code rood voor hitte af.",
+      "gebeurtenisdatum": "2026-12-28",
+      "toelichtingDatum": "Op deze dag maakte het KNMI het voorlopige jaarcijfer bekend",
+      "bronnen": [
+        {"titel": "Het klimaatstreepje kleurt opnieuw rood voor 2026", "uitgever": "KNMI", "soort": "primair", "gepubliceerd": "2026-12-28", "url": "https://www.knmi.nl/over-het-knmi/nieuws/het-klimaatstreepje-kleurt-opnieuw-rood-voor-2026"},
+        {"titel": "Maand- en jaargemiddelde temperaturen, station De Bilt", "uitgever": "KNMI", "soort": "primair", "gepubliceerd": "2026-12-28", "url": "https://cdn.knmi.nl/knmi/map/page/klimatologie/gegevens/maandgegevens/mndgeg_260_tg.txt", "opmerking": "Doorlopend bijgewerkt meetbestand, gebruikt voor de streepjes tot en met 2025"},
+        {"titel": "Opnieuw een van de warmste jaren ooit gemeten in Nederland, meldt KNMI", "uitgever": "NOS", "soort": "nieuwsmedium", "gepubliceerd": "2026-12-28", "url": "https://nos.nl/l/2645571"}
+      ],
+      "zinnen": [
+        {"tekst": "En Nederland warmt verder op."},
+        {"tekst": "In De Bilt meldt het KNMI een voorlopig jaargemiddelde van 11,7 graden."},
+        {"tekst": "Alleen 2023 en 2024 waren warmer."},
+        {"tekst": "We kregen een recordwarme zomer, en de eerste code rood voor hitte."}
+      ],
+      "pauzeNa": 0.3,
+      "camera": [
+        {"op": "warmt verder", "naar": "nederland", "duur": 2.3, "aankomst": true},
+        {"op": "De Bilt", "naar": {"plaats": [5.18, 52.11], "breedte": 150, "kanteling": 26, "hoogte": 0.405}, "duur": 2.2, "aankomst": true},
+        {"op": "eind", "naar": {"plaats": [5.3, 52.15], "breedte": 365, "kanteling": 12, "hoogte": 0.57}, "duur": 2.2}
+      ],
+      "markeringen": [{"naam": "De Bilt", "plaats": [5.18, 52.11], "bij": "De Bilt", "onderregel": "KNMI", "onderregelBij": "De Bilt"}],
+      "kaartjes": [
+        {"soort": "cijfer", "bij": "11,7", "tot": "Alleen 2023", "waarde": "11,7 °C", "onder": "gemiddeld in 2026, voorlopig cijfer", "bron": "KNMI"},
+        {"soort": "klimaatstreepjes", "bij": "Alleen 2023", "boven": "Elk streepje is één jaar in De Bilt", "data": "knmi-jaartemperatuur-de-bilt.json", "bron": "KNMI"}
+      ]
+    }
+  ],
+  "slot": {"kop": "Nederland in 60 seconden", "regel": "Nieuws van 23 tot en met 29 december 2026. De bronnen staan bij de video."}
+}

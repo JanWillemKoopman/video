@@ -1,0 +1,59 @@
+# Nederland in 60 seconden
+
+Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlandse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
+
+## 1. Het proefshot starten
+
+1. Open deze repository op github.com en klik bovenin op **Actions**.
+2. Klik links op **Video maken**.
+3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
+4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
+
+Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de datum in, bijvoorbeeld `2026-12-29`, of laat het veld leeg voor de nieuwste.
+
+## 2. De video en de voice-over downloaden
+
+1. Klik in **Actions** op de run met het groene vinkje.
+2. Scrol naar **Artifacts** onderaan de pagina.
+3. Download `proefshot-eindhoven` of de datum van de aflevering. Dat is een zip met alles erin.
+4. Wil je alleen de stem beoordelen, download dan het bestand dat eindigt op `voice-over`.
+
+| Soort | Inhoud van de zip |
+| --- | --- |
+| Proefshot | MP4 met geluid, WAV, drie controlebeelden, controleverslag |
+| Nieuwsaflevering | MP4 (1080 × 1920, 30 fps, H.264 en AAC), WAV, SRT, bronnenlijst, controleverslag |
+
+GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw renderen.
+
+## 3. Een nieuwe weekaflevering maken
+
+Open deze repository in Claude Code en vraag bijvoorbeeld
+
+> Maak een nieuwe weekaflevering met het nieuws van de afgelopen zeven dagen.
+
+Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering`. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
+
+## 4. Iets wijzigen en opnieuw renderen
+
+Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **Commit changes**. Start daarna de workflow opnieuw.
+
+| Wat | Waar |
+| --- | --- |
+| Kop van een verhaal | `kop` in `afleveringen/<datum>.json` |
+| Grote titel aan het begin | `opening` in hetzelfde bestand |
+| Voice-over en ondertitels | `tekst` onder `zinnen`. De timing past zich vanzelf aan |
+| Uitspraak in één aflevering | `uitspraak` in het afleveringsbestand, bijvoorbeeld `"11,7": "elf komma zeven"` |
+| Uitspraak in alle afleveringen | `config/uitspraak.json` |
+| Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
+| Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
+| Stem en tempo | `stem` en `tempo` in `config/stem.json`. Een hoger getal bij tempo is langzamer |
+
+Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord verschijnt het beeld. Haal je dat woord uit de tekst, dan stopt de render met een melding welk woord ontbreekt.
+
+Een andere Nederlandse stem is bijvoorbeeld `nl_NL-ronnie-medium`. De namen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL).
+
+## Goed om te weten
+
+- Neem bij publicatie de bronregel voor de kaart over. Die staat onderaan elke bronnenlijst en in [docs/kaartbronnen.md](docs/kaartbronnen.md).
+- Remotion is gratis voor individuen en organisaties tot en met drie personen. Grotere organisaties hebben een licentie nodig.
+- De officiële Remotion-skills staan in `.agents/skills` en zijn via `.claude/skills` beschikbaar voor Claude Code.
