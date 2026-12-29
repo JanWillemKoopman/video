@@ -11,6 +11,8 @@ Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlands
 
 Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de datum in, bijvoorbeeld `2026-12-29`, of laat het veld leeg voor de nieuwste.
 
+Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
+
 ## 2. De video en de voice-over downloaden
 
 1. Klik in **Actions** op de run met het groene vinkje.
