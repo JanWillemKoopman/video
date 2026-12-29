@@ -1,12 +1,12 @@
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
-import type {Kaartje} from '../aflevering.ts';
-import {FPS, HOOG, kleur, letter, veilig} from '../thema.ts';
+import type {Inhoud} from '../aflevering.ts';
+import {FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
 
 const bronstijl: React.CSSProperties = {fontFamily: letter.tekst, fontWeight: 600, fontSize: 28, color: kleur.staal};
 const labelstijl: React.CSSProperties = {fontFamily: letter.tekst, fontWeight: 600, fontSize: 40, lineHeight: 1.2, color: kleur.creme};
 
 /** Blauw is koeler dan gemiddeld, rood is warmer. Zelfde leesrichting als bij het KNMI. */
-const streepkleur = (v: number) => {
+export const streepkleur = (v: number) => {
   const stops: [number, number[]][] = [[-1.7, [8, 48, 107]], [-0.8, [66, 146, 198]], [0, [222, 235, 247]], [0.5, [252, 187, 161]], [1.3, [239, 59, 44]], [2.4, [115, 0, 16]]];
   const i = Math.max(1, stops.findIndex(([x]) => v <= x));
   const j = v > 2.4 ? stops.length - 1 : i;
@@ -18,28 +18,55 @@ const streepkleur = (v: number) => {
 
 export type Jaarreeks = {jaar: number; graden: number}[];
 
-export const Infokaart: React.FC<{kaart: Kaartje; van: number; tot: number; reeks?: Jaarreeks}> = ({kaart, van, tot, reeks}) => {
+export const Infokaart: React.FC<{kaart: Inhoud; van: number; tot: number; reeks?: Jaarreeks}> = ({kaart, van, tot, reeks}) => {
   const f = useCurrentFrame();
   if (f < van || f >= tot) return null;
   const zicht = interpolate(f, [van, van + 8, tot - 7, tot], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const y = interpolate(f, [van, van + 14], [36, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  // Een groot getal staat los op de kaart, linksboven waar bij Nederland de zee ligt.
+  if (kaart.soort === 'cijfer' && kaart.groot) {
+    const maat = interpolate(f, [van, van + 12], [0.6, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6))});
+    return (
+      <div style={{position: 'absolute', left: veilig.links, top: 430, opacity: zicht, textShadow: schaduw}}>
+        <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.boven}</div>
+        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 400, lineHeight: 0.86, color: kleur.oranje, transform: `scale(${maat})`, transformOrigin: '0 60%', margin: '8px 0 16px -8px'}}>{kaart.waarde}</div>
+        <div style={{...labelstijl, fontWeight: 700, fontSize: 56}}>{kaart.onder}</div>
+        <div style={{...bronstijl, color: kleur.creme, marginTop: 8}}>Bron: {kaart.bron}</div>
+      </div>
+    );
+  }
   return (
     <div style={{position: 'absolute', left: veilig.links, right: veilig.rechts, bottom: HOOG - 1262, opacity: zicht, transform: `translateY(${y}px)`}}>
       <div style={{background: 'rgba(8,20,32,.9)', borderRadius: 20, borderLeft: `10px solid ${kleur.oranje}`, padding: '26px 34px 24px'}}>
-        {kaart.boven && <div style={labelstijl}>{kaart.boven}</div>}
+        {'boven' in kaart && kaart.boven && <div style={labelstijl}>{kaart.boven}</div>}
         {kaart.soort === 'cijfer' && (
           <>
-            <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 148, lineHeight: 1, color: kleur.oranje}}>{kaart.waarde}</div>
+            <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 170, lineHeight: 1, color: kleur.oranje}}>{kaart.waarde}</div>
             <div style={labelstijl}>{kaart.onder}</div>
           </>
         )}
         {kaart.soort === 'camerabril' && <Camerabril f={f - van} />}
         {kaart.soort === 'klimaatstreepjes' && reeks && <Streepjes reeks={reeks} f={f - van} />}
-        <div style={{...bronstijl, marginTop: 12}}>Bron: {kaart.bron}</div>
+        {'bron' in kaart && <div style={{...bronstijl, marginTop: 12}}>Bron: {kaart.bron}</div>}
       </div>
     </div>
   );
 };
+
+/** Korte samenvatting van een melding, met afzender en datum. Geen letterlijk citaat. */
+export const Bronkaart: React.FC<{kaart: Extract<Inhoud, {soort: 'bronkaart'}>}> = ({kaart}) => (
+  <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, background: kleur.creme, borderRadius: 22, overflow: 'hidden', boxShadow: '0 24px 70px rgba(3,9,16,.75)', fontFamily: letter.tekst, color: kleur.inkt}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 16, background: kleur.oranje, padding: '14px 30px 18px'}}>
+      <div style={{fontWeight: 700, fontSize: 46, flex: 1}}>{kaart.afzender}</div>
+      <div style={{fontWeight: 700, fontSize: 32}}>{kaart.datum}</div>
+    </div>
+    <div style={{padding: '24px 30px 26px'}}>
+      <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 76, lineHeight: 1.02, textWrap: 'balance'}}>{kaart.tekst}</div>
+      {kaart.regel && <div style={{fontWeight: 600, fontSize: 40, lineHeight: 1.25, marginTop: 18, textWrap: 'balance'}}>{kaart.regel}</div>}
+      <div style={{fontWeight: 600, fontSize: 28, marginTop: 16, color: '#4A5A66'}}>Samenvatting van de melding</div>
+    </div>
+  </div>
+);
 
 const Streepjes: React.FC<{reeks: Jaarreeks; f: number}> = ({reeks, f}) => {
   const norm = reeks.filter((r) => r.jaar >= 1961 && r.jaar <= 1990);

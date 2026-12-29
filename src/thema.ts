@@ -23,4 +23,11 @@ export const FPS = 30;
  * rechtsonder de knoppen. Ondertitels en plaatsnamen blijven hierbinnen.
  */
 export const veilig = {links: 72, rechts: 140, boven: 210, onder: 430};
+export type Plek = 'boven' | 'midden' | 'onder';
+/** Ruimte voor vensters en kaarten: onder de kop, boven de ondertitels en links van de knoppen. */
+export const vak: Record<Plek, {left: number; top: number; width: number; height: number}> = {
+  boven: {left: 72, top: 500, width: 868, height: 480},
+  midden: {left: 72, top: 520, width: 868, height: 770},
+  onder: {left: 72, top: 790, width: 868, height: 500},
+};
 export const schaduw = '0 2px 6px rgba(3,9,16,.75), 0 0 28px rgba(3,9,16,.55)';

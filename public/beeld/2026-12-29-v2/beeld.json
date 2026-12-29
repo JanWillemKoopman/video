@@ -1,0 +1,41 @@
+{
+  "knmi-archief": {
+    "bestand": "knmi-archief.mp4",
+    "soort": "video",
+    "breedte": 384,
+    "hoogte": 288,
+    "duur": 5.866667,
+    "titel": "Here is the weather forecast of the KNMI in De Bilt",
+    "bronpagina": "https://www.openbeelden.nl/media/30574",
+    "bestandsUrl": "https://www.openbeelden.nl/files/30/30573.WEEKNUMMER485-HRE0000DF12.mpg",
+    "maker": "Polygoon-Profilti, Beeld en Geluid",
+    "licentie": "Public domain",
+    "licentieUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "credit": "Polygoon-Profilti, Beeld en Geluid, publiek domein",
+    "bewerking": "Fragment van 18.15 tot 19.55 en van 39.36 tot 41.41 en van 41.56 tot 43.96 seconden, zonder geluid. In de video bijgesneden tot het venster",
+    "datumOpname": "",
+    "passage": "al sinds 1901 de temperatuur",
+    "reden": "Toont het KNMI in De Bilt en een waarnemer die de thermometerhut opent en de thermometer afleest. De beweging laat zien hoe er werd gemeten. Bioscoopjournaal van december 1948, in beeld als archiefbeeld gemarkeerd",
+    "opgehaald": "2026-12-29",
+    "sha256": "281938e3907dbaacd3d2192800c4727657afc4f06aca806c610c5eefe92f71ba"
+  },
+  "bril": {
+    "bestand": "bril.jpg",
+    "soort": "foto",
+    "breedte": 1502,
+    "hoogte": 1128,
+    "titel": "File:Ray-Ban Meta Gen 1 smart glasses with charging case.jpg",
+    "bronpagina": "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
+    "bestandsUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "maker": "CCadio",
+    "licentie": "CC BY 4.0",
+    "licentieUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "CCadio, CC BY 4.0",
+    "bewerking": "Verkleind. In de video bijgesneden tot het venster",
+    "datumOpname": "2026-05-24 23:02:38",
+    "passage": "met de camera ongemerkt mensen filmen",
+    "reden": "Toont een echte Ray-Ban Meta van voren, met de camera in de hoek van het montuur scherp genoeg voor een close-up. Er staan geen personen op. De rechtszaak ging over verschillende varianten van de Meta-bril, dit is de eerste generatie",
+    "opgehaald": "2026-12-29",
+    "sha256": "4bfe55049ae9e904144f7ed4985544904f9aa4e2833d8cea40ef73a569f52a59"
+  }
+}

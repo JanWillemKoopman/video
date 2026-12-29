@@ -2,9 +2,9 @@ import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
 import {FPS, kleur, letter, schaduw} from '../thema.ts';
 
-type Props = {lens: Lens; naam: string; plaats: [number, number]; van: number; tot: number; klein: boolean; kant: 'links' | 'rechts'; onderregel?: string; onderregelVan?: number};
+type Props = {lens: Lens; naam: string; plaats: [number, number]; van: number; tot: number; klein: boolean; kant: 'links' | 'rechts'; onderregel?: string; onderregelVan?: number; reeks?: boolean; rustVan?: number; boven?: boolean};
 
-export const Markering: React.FC<Props> = ({lens, naam, plaats, van, tot, klein, kant, onderregel, onderregelVan = van}) => {
+export const Markering: React.FC<Props> = ({lens, naam, plaats, van, tot, klein, kant, onderregel, onderregelVan = van, reeks, rustVan = 1e6, boven}) => {
   const f = useCurrentFrame();
   const punt = f >= van && f < tot ? projecteer(lens, bol(plaats[0], plaats[1])) : null;
   if (!punt) return null;
@@ -14,6 +14,23 @@ export const Markering: React.FC<Props> = ({lens, naam, plaats, van, tot, klein,
   const r = klein ? 9 : 15;
   const steel = klein ? 0 : 92;
   const basis: React.CSSProperties = {position: 'absolute', left: 0, top: 0, transform: `translate(${punt[0]}px, ${punt[1]}px)`, opacity: weg};
+  if (reeks) {
+    // Alleen de plaats die nu genoemd wordt is oranje. De vorige blijven als voorbeeld staan.
+    const rust = interpolate(f, [rustVan, rustVan + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const zij: React.CSSProperties = boven ? {bottom: 34, left: 0, transform: `translateX(-50%) scale(${in_})`, transformOrigin: '50% 100%'} : {top: -40, [kant === 'rechts' ? 'left' : 'right']: 34, transform: `scale(${in_})`, transformOrigin: kant === 'rechts' ? '0 50%' : '100% 50%'};
+    return (
+      <div style={basis}>
+        {rust < 1 && <div style={{position: 'absolute', left: -90, top: -90, width: 180, height: 180, borderRadius: '50%', border: `7px solid ${kleur.oranje}`, boxSizing: 'border-box', transform: `scale(${0.2 + golf * 0.8})`, opacity: (1 - golf) * (1 - rust)}} />}
+        <div style={{position: 'absolute', left: -18, top: -18, width: 36, height: 36, borderRadius: '50%', background: kleur.oranje, border: `5px solid ${kleur.creme}`, boxSizing: 'border-box', transform: `scale(${in_ * (1 - 0.25 * rust)})`}} />
+        <div style={{position: 'absolute', ...zij}}>
+          <div style={{position: 'relative', borderRadius: 12, padding: '4px 22px 10px', background: kleur.creme, boxShadow: '0 8px 26px rgba(3,9,16,.55)', fontFamily: letter.kop, fontWeight: 800, fontSize: 68, lineHeight: 1, color: kleur.inkt, whiteSpace: 'nowrap'}}>
+            <div style={{position: 'absolute', inset: 0, borderRadius: 12, background: kleur.oranje, opacity: 1 - rust}} />
+            <span style={{position: 'relative'}}>{naam}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (klein) {
     return (
       <div style={basis}>

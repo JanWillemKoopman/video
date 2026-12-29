@@ -9,7 +9,7 @@ Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlands
 3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de datum in, bijvoorbeeld `2026-12-29`, of laat het veld leeg voor de nieuwste.
+Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-29-v2`, of laat het veld leeg voor de nieuwste.
 
 Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
 
@@ -31,9 +31,9 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 Open deze repository in Claude Code en vraag bijvoorbeeld
 
-> Maak een nieuwe weekaflevering met het nieuws van de afgelopen zeven dagen.
+> /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 
-Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering`. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
+Claude volgt dan de vaste werkwijze in `.claude/skills/nieuwe-aflevering`. Claude kiest de verhalen, schrijft de tekst, maakt per verhaal een draaiboek, zoekt vrij te gebruiken foto's en video's en rendert de video. Er komt een nieuw bestand in `afleveringen/` met de tekst, locaties, datums en bronnen. De gekozen beelden staan in `public/beeld/<naam>/`, met maker, licentie en herkomst in `beeld.json`. Lees dat na, zet het op de standaardbranch en start daarna de workflow. Het renderen haalt zelf nooit nieuws op. Een oude aflevering houdt dus altijd dezelfde feiten en bronnen.
 
 ## 4. Iets wijzigen en opnieuw renderen
 
@@ -48,13 +48,35 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 | Uitspraak in alle afleveringen | `config/uitspraak.json` |
 | Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
 | Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
+| Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `vensters` in het afleveringsbestand |
 | Stem en tempo | `stem` en `tempo` in `config/stem.json`. Een hoger getal bij tempo is langzamer |
 
 Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord verschijnt het beeld. Haal je dat woord uit de tekst, dan stopt de render met een melding welk woord ontbreekt.
 
 Een andere Nederlandse stem is bijvoorbeeld `nl_NL-ronnie-medium`. De namen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL).
 
+## 5. Eén foto of video vervangen
+
+Vraag het in Claude Code, bijvoorbeeld
+
+> Vervang het beeld `bril` in 2026-12-29-v2 door een andere foto.
+
+Of doe het zelf met een bestand van Wikimedia Commons. De montage blijft staan, want die verwijst alleen naar de naam van het beeld.
+
+```bash
+python scripts/beeld.py zoek "Ray-Ban Meta" --soort foto --overzicht
+```
+
+```bash
+python scripts/beeld.py haal 2026-12-29-v2 bril "File:Naam van het bestand.jpg" --passage "de camera" --reden "toont de lens"
+```
+
+Ontbreekt een beeld of is het beschadigd, dan toont de video vanzelf het `alternatief` uit het afleveringsbestand. Het controleverslag meldt dat.
+
 ## Goed om te weten
+
+- De eerste versie van 29 december staat in `archief/2026-12-29-versie-1.mp4`, zodat je beide versies kunt vergelijken.
+- De bronnenlijst bevat een blok met beeldcredits dat je zo in de beschrijving kunt plakken.
 
 - Neem bij publicatie de bronregel voor de kaart over. Die staat onderaan elke bronnenlijst en in [docs/kaartbronnen.md](docs/kaartbronnen.md).
 - Remotion is gratis voor individuen en organisaties tot en met drie personen. Grotere organisaties hebben een licentie nodig.

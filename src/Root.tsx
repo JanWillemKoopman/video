@@ -1,5 +1,5 @@
 import {Composition, staticFile, type CalculateMetadataFunction} from 'remotion';
-import {afleveringSchema, type Tijdlijn} from './aflevering.ts';
+import {afleveringSchema, type Beeld, type Tijdlijn} from './aflevering.ts';
 import type {Jaarreeks} from './lagen/Infokaart.tsx';
 import {BREED, FPS, HOOG} from './thema.ts';
 import {Video, type VideoProps} from './Video.tsx';
@@ -13,13 +13,16 @@ const haal = async (pad: string) => {
 const metadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
   const [ruw, tijdlijn] = await Promise.all([haal(`werk/${props.naam}/aflevering.json`), haal(`werk/${props.naam}/tijdlijn.json`) as Promise<Tijdlijn>]);
   const aflevering = afleveringSchema.parse(ruw);
-  const bestanden = aflevering.scenes.flatMap((s) => s.kaartjes).flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.data] : []));
+  const kaarten = aflevering.scenes.flatMap((s) => [...s.kaartjes, ...s.vensters.map((v) => v.alternatief)]);
+  const bestanden = kaarten.flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.data] : []));
   const reeksen = Object.fromEntries(await Promise.all(bestanden.map(async (b) => [b, ((await haal(`data/${b}`)) as {jaren: Jaarreeks}).jaren])));
-  return {durationInFrames: Math.ceil(tijdlijn.duur * FPS), props: {...props, aflevering, tijdlijn, reeksen}};
+  // Zonder voorbereide beelden, bijvoorbeeld in Studio, verschijnen de alternatieven.
+  const beelden = (await haal(`werk/${props.naam}/beeld.json`).catch(() => ({}))) as Record<string, Beeld>;
+  return {durationInFrames: Math.ceil(tijdlijn.duur * FPS), props: {...props, aflevering, tijdlijn, reeksen, beelden}};
 };
 
 const vast = {component: Video, width: BREED, height: HOOG, fps: FPS, durationInFrames: 300, calculateMetadata: metadata};
-const invoer = (naam: string): VideoProps => ({naam, aflevering: null, tijdlijn: null, reeksen: {}});
+const invoer = (naam: string): VideoProps => ({naam, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}});
 
 export const Root: React.FC = () => (
   <>

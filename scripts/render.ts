@@ -14,6 +14,7 @@ import {openBrowser, renderFrames, renderStill, selectComposition} from '@remoti
 import {afleveringSchema, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBronnenlijst} from './bronnenlijst.ts';
 import {maakSrt} from './srt.ts';
+import {bereidBeeldenVoor, leesBeelden} from './voorbereiden.ts';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
@@ -27,12 +28,13 @@ const proef = aflevering.soort === 'proefshot';
 const uit = values.uit ?? `uitvoer/${naam}`;
 mkdirSync(uit, {recursive: true});
 
+bereidBeeldenVoor(naam, aflevering);
 const start = Date.now();
 const seconden = () => ((Date.now() - start) / 1000).toFixed(0);
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const inputProps = {naam, aflevering: null, tijdlijn: null, reeksen: {}};
+const inputProps = {naam, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}};
 const browser = await openBrowser('chrome', {chromiumOptions, browserExecutable});
 const composition = await selectComposition({serveUrl, id: proef ? 'ProefshotEindhoven' : 'Nieuwsaflevering', inputProps, puppeteerInstance: browser, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000});
 console.log(`Bundel klaar na ${seconden()} s, ${composition.durationInFrames} frames`);
@@ -86,7 +88,7 @@ if (values.beelden) {
   copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
   if (!proef) {
     writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn));
-    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst(aflevering));
+    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst(aflevering, leesBeelden(naam), JSON.parse(readFileSync(`public/werk/${naam}/beeld.json`, 'utf8'))));
   }
   console.log(`Klaar na ${seconden()} s: ${uit}/${naam}.mp4`);
 }
