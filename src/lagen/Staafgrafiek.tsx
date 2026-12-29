@@ -68,7 +68,7 @@ export const Staafgrafiek: React.FC<Props> = ({van, tot, boven, bron, reeks, jar
           const stil = zoom * (1 - Math.min(1, op)) * 0.62;
           return (
             <g key={r.jaar}>
-              <rect x={x + gat / 2} y={y} width={breed - gat} height={Math.max(2, h)} fill={streepkleur(v)} opacity={1 - stil} />
+              <rect x={x + gat / 2} y={y} width={breed - gat} height={Math.max(2, h)} fill={streepkleur(v)} opacity={(1 - stil) * (kop ? 1 - 0.62 * Math.min(1, Math.max(0, (kop[0] - x) / 60)) : 1)} />
               {op > 0 && zoom > 0.5 && <rect x={x + gat / 2 - 3} y={y - 3} width={breed - gat + 6} height={h + 6} fill="none" stroke={kleur.creme} strokeWidth={6} opacity={Math.min(1, op) * jaartal} />}
               {jaartal > 0 && <text x={x + breed / 2} y={nul + 46} textAnchor="middle" fontFamily={letter.tekst} fontWeight={700} fontSize={j && op > 0 ? 42 : 32} fill={j && op > 0 ? kleur.creme : kleur.staal} opacity={jaartal}>{r.jaar}</text>}
               {j && op > 0 && (

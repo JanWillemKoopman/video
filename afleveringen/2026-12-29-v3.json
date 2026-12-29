@@ -162,8 +162,8 @@
      "op": "na een",
      "naar": {
       "plaats": [
-       6.66,
-       52.357
+       5.8,
+       53.2
       ],
       "breedte": 70,
       "kanteling": 46,
@@ -195,10 +195,10 @@
      "klein": true
     },
     {
-     "naam": "Almelo",
+     "naam": "Leeuwarden",
      "plaats": [
-      6.6625,
-      52.3567
+      5.7958,
+      53.2021
      ],
      "bij": "beveiligingsincident",
      "klein": true,
@@ -243,21 +243,30 @@
    ],
    "vensters": [
     {
-     "beeld": "almelo",
+     "beeld": "leeuwarden",
      "bij": "beveiligingsincident",
      "plek": "onder",
-     "titel": "Stadhuis Almelo",
-     "label": "Foto",
-     "uitleg": "2019",
+     "titel": "Stadhuis Leeuwarden",
+     "label": "Archiefbeeld",
+     "uitleg": "1954",
      "vanPlaats": [
-      6.6625,
-      52.3567
+      5.7958,
+      53.2021
      ],
      "focus": [
       0.5,
-      0.45
+      0.27
      ],
      "zoom": 1,
+     "naar": {
+      "bij": "Een oplossing",
+      "focus": [
+       0.42,
+       0.56
+      ],
+      "zoom": 1.15,
+      "duur": 1.6
+     },
      "alternatief": {
       "soort": "bronkaart",
       "afzender": "Gemeente Oss",
@@ -545,9 +554,9 @@
     },
     {
      "op": "Volgens",
-     "vorm": "foto",
+     "vorm": "bronkaart",
      "passage": "Volgens de rechter kun je er ongemerkt",
-     "kijker": "Het echte gebouw, geopend vanaf dezelfde plek",
+     "kijker": "De uitspraak zelf, geopend vanaf het gebouw",
      "bron": "Rechtbank Amsterdam"
     },
     {
@@ -621,6 +630,18 @@
    "markeringen": [],
    "kaartjes": [
     {
+     "soort": "bronkaart",
+     "bij": "Volgens",
+     "tot": "mee filmen",
+     "afzender": "Rechtbank Amsterdam",
+     "datum": "24 december 2026",
+     "tekst": "Verkoop Meta-bril in Nederland verboden",
+     "vanPlaats": [
+      4.867729,
+      52.339996
+     ]
+    },
+    {
      "soort": "cijfer",
      "bij": "100.000",
      "waarde": "€ 100.000",
@@ -629,34 +650,6 @@
     }
    ],
    "vensters": [
-    {
-     "beeld": "rechtbank",
-     "bij": "Volgens",
-     "tot": "mee filmen",
-     "plek": "onder",
-     "titel": "Rechtbank Amsterdam",
-     "label": "Foto",
-     "uitleg": "2021",
-     "vanPlaats": [
-      4.867729,
-      52.339996
-     ],
-     "focus": [
-      0.5,
-      0.5
-     ],
-     "zoom": 1,
-     "alternatief": {
-      "soort": "bronkaart",
-      "afzender": "Rechtbank Amsterdam",
-      "datum": "24 december 2026",
-      "tekst": "Verkoop Meta-bril in Nederland verboden",
-      "vanPlaats": [
-       4.867729,
-       52.339996
-      ]
-     }
-    },
     {
      "beeld": "bril",
      "bij": "mee filmen",
@@ -690,7 +683,7 @@
      }
     }
    ],
-   "idee": "Eén plek loopt door: van de stad naar het echte gerechtsgebouw in 3D, naar de foto van dat gebouw en naar het gevolg.",
+   "idee": "Eén plek loopt door: van de stad naar het echte gerechtsgebouw in 3D, naar de bril en naar het gevolg.",
    "objecten": [
     {
      "soort": "luchtfoto",
@@ -829,7 +822,7 @@
       5.7008,
       50.9003
      ],
-     "bij": "paste",
+     "bij": "In 2021",
      "klein": true,
      "tot": "eind"
     },
@@ -839,9 +832,9 @@
       5.6878,
       50.879
      ],
-     "bij": "paste",
+     "bij": "In 2021",
      "klein": true,
-     "tot": "eind"
+     "tot": "een meter"
     }
    ],
    "objecten": [
