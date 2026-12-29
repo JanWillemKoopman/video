@@ -5,13 +5,13 @@
  *   node scripts/overzicht.ts 2026-12-30-dag
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
-import {afleveringSchema, BERICHTEN, MAXDUUR, type Tijdlijn} from '../src/aflevering.ts';
+import {afleveringSchema, BERICHTEN, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
-  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]}[]};
+  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
@@ -35,7 +35,16 @@ const gemeten = gemaakt && tekst(gemaakt.scenes) === tekst(scenes) ? gemaakt : n
 const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0));
 const totaal = gemeten?.duur ?? duren.reduce((t, d) => t + d, 0) + (a.aanloop ?? 0.6) + (a.uitloop ?? 1.5);
 
-console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren));
+/** Seconden tot de kijker het antwoord krijgt, gemeten of geschat naar de plek van het woord in de tekst. */
+const antwoorden = scenes.map((s, i) => {
+  const woord = s.verhaal?.antwoordBij;
+  if (!woord) return undefined;
+  const alles = (s.zinnen ?? []).map((z) => z.tekst).join(' ');
+  const plek = woord === 'begin' ? 0 : alles.toLowerCase().indexOf(woord.toLowerCase());
+  if (plek < 0) return undefined;
+  return gemeten ? zoekMoment(gemeten.scenes[i], woord) - gemeten.scenes[i].begin : (duren[i] * plek) / alles.length;
+});
+console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren, antwoorden));
 console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. De grens is ${MAXDUUR} s.\n`);
 
 const letOp: string[] = [];
@@ -46,6 +55,16 @@ const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undef
 });
 gelijk('openen met dezelfde soort zin', (s) => s.verhaal?.opening);
 gelijk('openen met dezelfde beeldvorm', (s) => s.draaiboek?.[0]?.vorm);
+if (scenes.length > 2 && scenes[0].verhaal?.gevoel && scenes.every((s) => s.verhaal?.gevoel === scenes[0].verhaal!.gevoel)) letOp.push(`Elk bericht mikt op ${scenes[0].verhaal.gevoel}.`);
+antwoorden.forEach((t, i) => {
+  if (t === undefined && scenes[i].verhaal?.antwoordBij) letOp.push(`Bericht ${i + 1}: "${scenes[i].verhaal!.antwoordBij}" komt niet voor in de tekst.`);
+  if ((t ?? 0) > 6) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
+});
+const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
+for (const s of scenes) for (const t of [s.kop, ...(s.zinnen ?? []).map((z) => z.tekst)]) if (t && CLICHE.test(t)) letOp.push(`"${t}" is een standaardkreet. Gebruik het feit dat verrast.`);
+scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {
+  if (s.bronnen?.some((b) => x.bronnen?.some((y) => y.url === b.url))) letOp.push(`Bericht ${i + 1} en ${i + j + 2} delen een bron. Gaat het om twee verschillende gebeurtenissen?`);
+}));
 if (scenes.length > 2 && scenes[1].overgang?.soort && scenes.slice(1).every((s) => s.overgang?.soort === scenes[1].overgang!.soort)) letOp.push(`Elke overgang is "${scenes[1].overgang.soort}".`);
 // Een bron die al eerder is gebruikt, wijst op terugkerend nieuws. Dan moet er een nieuwe ontwikkeling zijn.
 for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.json') && b !== `${naam}.json`)) {

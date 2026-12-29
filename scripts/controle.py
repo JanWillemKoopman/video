@@ -92,15 +92,15 @@ else:
     gekozen = {v["beeld"] for s in aflevering["scenes"] for v in s.get("vensters", [])}
     if gekozen:
         alles = json.loads((BASIS / "public" / "werk" / naam / "beeld.json").read_text(encoding="utf-8"))
-        wacht = sorted(b for b in gekozen if alles.get(b, {}).get("soort") == "proef")
-        klaar = {b: v for b, v in alles.items() if v["soort"] != "proef" and b in gekozen}
+        wacht = sorted(b for b in gekozen if alles.get(b, {}).get("soort") == "proef" or alles.get(b, {}).get("concept"))
+        klaar = {b: v for b, v in alles.items() if b not in wacht and b in gekozen}
         lijst = {}
         for m in (aflevering.get("basis"), naam):
             pad = BASIS / "public" / "beeld" / str(m) / "beeld.json"
             lijst |= json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
         toets(all(lijst[b]["bronpagina"] in bronnen and lijst[b]["maker"] in bronnen for b in klaar), f"{len(klaar)} van {len(gekozen)} gekozen beelden gebruikt, elk met maker en herkomst in de bronnenlijst")
         for b in wacht:
-            regels.append(f"WACHT beeld {b}: {alles[b]['proef']['status']}. In deze testversie staat een proefvenster")
+            regels.append(f"WACHT beeld {b}: {alles[b]['concept']}. Het beeld staat er gemerkt als concept in" if alles[b].get("concept") else f"WACHT beeld {b}: {alles[b]['proef']['status']}. In deze testversie staat een proefvenster")
         if publicatie:
             toets(not wacht, "alle beelden zijn vrijgegeven voor publicatie")
         for b in sorted(gekozen - set(klaar) - set(wacht)):

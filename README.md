@@ -1,6 +1,6 @@
 # Nederland in 60 seconden
 
-Verticale nieuwsvideo's over Nederland met een bewegende aardbol, een Nederlandse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
+Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegende aardbol, een Nederlandse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
 
 ## 1. Het proefshot starten
 
@@ -43,7 +43,23 @@ Een nieuwe aflevering heeft vier berichten en duurt hooguit 60 seconden. Open de
 /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 ```
 
-Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa zes kandidaten met hun beeld, kiest er vier, schrijft tekst en storyboard, maakt de stem en rendert een testversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
+Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa zes kandidaten met hun beeld, kiest er vier, schrijft tekst en storyboard, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
+
+### Met je eigen artikelen
+
+Zet links achter de opdracht, plak de tekst van een artikel of stuur een bijlage mee. Claude vult aan tot vier berichten.
+
+```text
+/nieuwe-aflevering vandaag
+https://nos.nl/...
+https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
+```
+
+- Wat je aanlevert, is gekozen. Schrijf er ter inspiratie of optioneel bij als Claude het mag laten vallen.
+- Zet er een invalshoek, foto, clip of tijdcode bij als je die wilt.
+- Schrijf erbij dat de volgorde vaststaat als dat zo is. Anders zet Claude het sterkste bericht vooraan.
+- Bij meer dan vier onderwerpen krijg je één korte vraag welke vier het worden.
+- In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
 
 | Map | Inhoud |
 | --- | --- |
@@ -80,7 +96,7 @@ Een andere Nederlandse stem is bijvoorbeeld `nl_NL-ronnie-medium`. De namen staa
 
 ## 5. Toestemming voor een beeld
 
-Claude vraagt nooit zelf toestemming. Zolang die openstaat, toont de testversie op die plek een proefvenster met de geplande maat en een beschrijving. Heb je antwoord, zeg het dan in Claude Code en stuur het bestand mee, bijvoorbeeld
+Claude kiest het beeld dat het verhaal het best vertelt, van welke openbare bron ook, en vraagt nooit zelf toestemming. In het beeldverslag staan de link, de maker en bij een clip de begin- en eindtijd. Zolang de toestemming openstaat, toont het concept op die plek een proefvenster of het beeld met het merk CONCEPT. Heb je antwoord, zeg het dan in Claude Code en stuur het bestand mee, bijvoorbeeld
 
 > Voor het beeld `brand` heb ik op 30 december toestemming gekregen van ANP, per e-mail. Dit is de foto.
 

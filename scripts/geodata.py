@@ -4,6 +4,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
 
     pip install -r requirements-kaart.txt
     python scripts/geodata.py luchtfoto  <aflevering> <id> --vak west,zuid,oost,noord [--laag 2016_ortho25] [--pixels 2048]
+    python scripts/geodata.py satelliet  <aflevering> <id> --vak west,zuid,oost,noord   (scherper beeld van een plek in het buitenland)
     python scripts/geodata.py gebouwen   <aflevering> <id> --vak west,zuid,oost,noord --adres "Parnassusweg 280, Amsterdam"
     python scripts/geodata.py gemeenten  <aflevering> <id> --namen "Oss,Raalte,Almelo"
     python scripts/geodata.py provincies <aflevering> <id> --namen "Drenthe,Overijssel"
@@ -12,7 +13,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py lijn       <aflevering> <id> --foto <id van luchtfoto> --pixels "412,300 430,355 ..."
     python scripts/geodata.py zoek       "Koninginnegracht 2 Den Haag"
 
-Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, gebouwen uit 3DBAG, gemeentegrenzen van
+Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, satellietbeeld uit 2016 van Sentinel-2 cloudless door EOX, gebouwen uit 3DBAG, gemeentegrenzen van
 CBS en Kadaster, spoorlijnen van ProRail. Alles is CC BY 4.0 of vrijer en vraagt geen sleutel.
 """
 import argparse
@@ -27,11 +28,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 BASIS = Path(__file__).resolve().parent.parent
 KOPPEN = {"User-Agent": "NederlandIn60Seconden/1.0 (geodata)"}
 LUCHTFOTO = "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0"
+SENTINEL = "https://tiles.maps.eox.at/wms"
 SPOOR = "https://service.pdok.nl/prorail/spoorwegen/wfs/v1_0"
 CBS = "https://service.pdok.nl/cbs/gebiedsindelingen/2025/wfs/v1_0"
 BAG3D = "https://api.3dbag.nl/collections/pand/items"
@@ -78,7 +80,12 @@ def bewaar(a, inhoud: dict):
     print(f"{pad.relative_to(BASIS)}: {pad.stat().st_size / 1e3:.0f} kB")
 
 
-def luchtfoto(a):
+def satelliet(a):
+    """Een jaargemiddelde uit 2016 en dus nooit bewijs van wat er nu op die plek te zien is."""
+    luchtfoto(a, SENTINEL, "s2cloudless", "Satellietbeeld buiten Nederland: Sentinel-2 cloudless 2016 door EOX, bevat bewerkte Copernicus-gegevens, CC BY 4.0, https://cloudless.eox.at")
+
+
+def luchtfoto(a, dienst=LUCHTFOTO, laag=None, bron=None):
     w, z, o, n = a.vak
     verhouding = (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2)))
     breed, hoog = (a.pixels, round(a.pixels * verhouding)) if verhouding <= 1 else (round(a.pixels / verhouding), a.pixels)
@@ -89,7 +96,7 @@ def luchtfoto(a):
         i, j = ij
         x0, x1, y0, y1 = breed * i // delen, breed * (i + 1) // delen, hoog * j // delen, hoog * (j + 1) // delen
         vak = (w + (o - w) * x0 / breed, n - (n - z) * y1 / hoog, w + (o - w) * x1 / breed, n - (n - z) * y0 / hoog)
-        ruw = haal(LUCHTFOTO, service="WMS", version="1.1.1", request="GetMap", layers=a.laag, styles="", srs="EPSG:4326", format="image/jpeg", width=x1 - x0, height=y1 - y0, bbox=",".join(map(str, vak)))
+        ruw = haal(dienst, service="WMS", version="1.1.1", request="GetMap", layers=laag or a.laag, styles="", srs="EPSG:4326", format="image/jpeg", width=x1 - x0, height=y1 - y0, bbox=",".join(map(str, vak)))
         return x0, y0, Image.open(io.BytesIO(ruw)).convert("RGB")
 
     with ThreadPoolExecutor(4) as pool:
@@ -102,11 +109,17 @@ def luchtfoto(a):
         if klein.getpixel(p) == 255:
             ImageDraw.floodfill(klein, p, 128)
     dekking = klein.point(lambda v: 0 if v == 128 else 255).resize(doek.size, Image.BILINEAR)
+    if bron:
+        # Diep water heeft hier een andere kleur dan de wereldkaart. Dat deel wordt doorzichtig, zodat er geen vlak in zee ligt.
+        k = np.asarray(doek, np.float32)
+        zee = (k[..., 2] > np.maximum(k[..., 0], k[..., 1]) + 6) & (k.mean(-1) < 62)
+        masker = Image.fromarray(np.where(zee, 0, 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.GaussianBlur(a.pixels / 340))
+        dekking = ImageChops.multiply(dekking, masker)
     doek.putalpha(dekking)
     pad = BASIS / "public" / "geo" / a.aflevering / f"{a.id}.webp"
     pad.parent.mkdir(parents=True, exist_ok=True)
     doek.save(pad, quality=84, method=4)
-    bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": f"Luchtfoto {re.sub('_.*', '', a.laag).replace('Actueel', 'meest recente opname')}: Beeldmateriaal Nederland via PDOK, CC BY 4.0, https://www.pdok.nl"})
+    bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": bron or f"Luchtfoto {re.sub('_.*', '', a.laag).replace('Actueel', 'meest recente opname')}: Beeldmateriaal Nederland via PDOK, CC BY 4.0, https://www.pdok.nl"})
 
 
 def zoek_adres(tekst: str) -> list[dict]:
@@ -277,15 +290,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
     vak = lambda t: [float(x) for x in t.split(",")]
-    for naam, doe in (("luchtfoto", luchtfoto), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
+    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
         o = s.add_parser(naam)
         o.set_defaults(doe=doe)
         o.add_argument("aflevering")
         o.add_argument("id")
-        if naam in ("luchtfoto", "gebouwen"):
+        if naam in ("luchtfoto", "satelliet", "gebouwen"):
             o.add_argument("--vak", type=vak, required=True)
         if naam == "luchtfoto":
             o.add_argument("--laag", default="Actueel_orthoHR")
+        if naam in ("luchtfoto", "satelliet"):
             o.add_argument("--pixels", type=int, default=2048)
         if naam == "gebouwen":
             o.add_argument("--adres", required=True)

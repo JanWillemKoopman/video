@@ -4,10 +4,12 @@ De video gebruikt daarna alleen die lokale bestanden. Draai dit script alleen
 opnieuw als je de kaart zelf wilt vernieuwen (zie docs/kaartbronnen.md).
 
     pip install -r requirements-kaart.txt
-    python scripts/kaartassets.py
+    python scripts/kaartassets.py            (alles)
+    python scripts/kaartassets.py wereld     (alleen de landen buiten Nederland, voor internationaal nieuws)
 """
 import io
 import json
+import sys
 import tempfile
 import urllib.parse
 import urllib.request
@@ -19,12 +21,13 @@ import numpy as np
 import shapefile
 from PIL import Image, ImageDraw, ImageFilter
 from shapely.geometry import box, mapping, shape
-from shapely.ops import unary_union
+from shapely.ops import linemerge, unary_union
+from shapely.strtree import STRtree
 
 UIT = Path(__file__).resolve().parent.parent / "public" / "kaart"
 GIBS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
 EOX = "https://tiles.maps.eox.at/wms"
-NE = "https://naciscdn.org/naturalearth/10m"
+NE = "https://naciscdn.org/naturalearth"
 CBS = (
     "https://service.pdok.nl/cbs/gebiedsindelingen/2025/wfs/v1_0?service=WFS&version=2.0.0"
     "&request=GetFeature&typeName=gebiedsindelingen:provincie_gegeneraliseerd"
@@ -145,6 +148,32 @@ def verfijn(s2: Image.Image, europa: Image.Image, landmasker: Image.Image, vak: 
     return Image.fromarray(np.clip(land * m + water * (1 - m), 0, 255).astype(np.uint8))
 
 
+def wereld():
+    """Landen met hun Nederlandse naam en de grenzen buiten het vak van Europa. Een apart bestand, dus grenzen.json blijft gelijk.
+
+    Natural Earth heeft per land een eigen kijk op betwiste grenzen. Dit is de Nederlandse, waarin de Krim bij Oekraïne hoort.
+    """
+    landen = [(v.buffer(0), eig["NAME_NL"]) for v, eig in natural_earth("10m/cultural/ne_10m_admin_0_countries_nld")]
+    europa_vak = box(-12, 36, 32, 66)
+    boom = STRtree([v for v, _ in landen])
+    lijnen = []
+    for i, (v, _) in enumerate(landen):
+        for j in boom.query(v, predicate="intersects"):
+            if j <= i:
+                continue
+            deel = v.boundary.intersection(landen[j][0].boundary)
+            stukken = [g for g in getattr(deel, "geoms", [deel]) if g.geom_type in ("LineString", "MultiLineString")]
+            if not stukken:
+                continue
+            deel = unary_union(stukken)
+            deel = (linemerge(deel) if deel.geom_type == "MultiLineString" else deel).difference(europa_vak).simplify(0.02)
+            lijnen += [rond(d.coords, 2) for d in getattr(deel, "geoms", [deel]) if d.geom_type == "LineString" and d.length > 0.05]
+    vlakken = {naam: ringen(v.simplify(0.015), klein=0.006) or ringen(v, klein=0) for v, naam in landen}
+    vlakken = {naam: [[[round(x, 2), round(y, 2)] for x, y in r] for r in rr] for naam, rr in sorted(vlakken.items())}
+    (UIT / "wereld.json").write_text(json.dumps({"grenzen": lijnen, "landen": vlakken}, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"wereld.json: {len(vlakken)} landen, {len(lijnen)} grenslijnen, {(UIT / 'wereld.json').stat().st_size / 1e3:.0f} kB")
+
+
 def main():
     UIT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(8) as pool:
@@ -152,9 +181,9 @@ def main():
         t_europa = pool.submit(wms, GIBS, "BlueMarble_ShadedRelief_Bathymetry", EUROPA)
         t_s2 = pool.submit(wms, EOX, "s2cloudless", NEDERLAND)
         t_regio = pool.submit(wms, EOX, "s2cloudless", REGIO)
-        t_land = pool.submit(natural_earth, "physical/ne_10m_land")
-        t_grens = pool.submit(natural_earth, "cultural/ne_10m_admin_0_boundary_lines_land")
-        t_landen = pool.submit(natural_earth, "cultural/ne_10m_admin_0_countries")
+        t_land = pool.submit(natural_earth, "10m/physical/ne_10m_land")
+        t_grens = pool.submit(natural_earth, "10m/cultural/ne_10m_admin_0_boundary_lines_land")
+        t_landen = pool.submit(natural_earth, "10m/cultural/ne_10m_admin_0_countries")
         t_cbs = pool.submit(haal, CBS)
         wereld, europa, s2 = t_wereld.result(), t_europa.result(), t_s2.result()
         land, landen, grens, cbs = t_land.result(), t_landen.result(), t_grens.result(), json.loads(t_cbs.result())
@@ -198,4 +227,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] != ["wereld"]:
+        main()
+    wereld()

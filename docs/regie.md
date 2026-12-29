@@ -2,6 +2,14 @@
 
 De smaak van Nederland in 60 seconden. Dit bestand helpt kiezen. Het format en de beeldrechten staan in `CLAUDE.md`, de volgorde van het werk in de skill `nieuwe-aflevering`.
 
+## Voor wie en hoe het voelt
+
+Iemand van 14 tot en met 20 jaar scrolt langs en blijft hangen. De film heeft de energie van entertainmentnieuws. Hij is nieuwsgierig, scherp, soms spectaculair en makkelijk om achter elkaar te kijken. Beantwoord daarom per bericht één vraag. Welk echt moment wil de kijker nu zien, en wanneer krijgt die kijker het antwoord?
+
+- **Zoek de ontwikkeling.** Een bekende naam of een heftig onderwerp is niet genoeg. Wat besloot iemand, wat veranderde er daarna en wie merkt dat?
+- **Twee seconden.** Een 16-jarige die het onderwerp niet volgt, wil dan al weten hoe het zit.
+- **Wissel het gevoel af.** Verbazing, spanning, herkenning, plezier en nieuwsgierigheid. Vier keer hetzelfde gevoel maakt vier berichten tot één.
+
 ## Het uitgangspunt
 
 De kaart is een plek waar iets gebeurt, en dat is altijd het nieuws zelf. Vier berichten in een minuut geven elk bericht ruimte voor één zichtbaar verhaal. Een aflevering waarin alleen de ondertitels bewegen is niet af.
@@ -19,7 +27,7 @@ Neem het principe over en niet de vorm. Een nieuw onderwerp krijgt zijn eigen be
 ## Kop, stem en beeld hebben elk een eigen taak
 
 - **De kop zegt wat het nieuws is.** Kort, feitelijk en waar zonder geluid. Voorbehouden als mogelijk, voorlopig en zeker zestien blijven staan. Twee regels is genoeg.
-- **De stem maakt nieuwsgierig.** Persoonlijk en spannend, met een scherpe vraag, een herkenbare situatie of een verrassend gevolg. Het antwoord volgt snel. Gebruik alleen spanning die de bronnen dragen.
+- **De stem maakt nieuwsgierig.** Persoonlijk en spannend, met een scherpe vraag, een herkenbare situatie of een verrassend gevolg. Spreek de kijker aan of val binnen op het opmerkelijkste moment. Het antwoord volgt snel. Gebruik alleen spanning die de bronnen dragen.
 - **Het beeld laat zien wat de stem niet uitlegt.** Zeggen alle drie hetzelfde, dan is er één te veel.
 
 | Laag | Voorbeeld Meta-bril |
@@ -28,6 +36,17 @@ Neem het principe over en niet de vorm. Een nieuw onderwerp krijgt zijn eigen be
 | Stem | Zie jij de camera in deze bril? |
 | Beeld | De productfoto opent, de kijker zoekt even zelf, dan pas komt de ring om de lens |
 | Gevolg | Het venster maakt plaats voor € 100.000 per dag, met vanaf 18 januari erbij |
+
+### Zo klinkt het
+
+- **Spreektaal.** Een 14-jarige begrijpt het meteen en voor een 20-jarige klinkt het gewoon. Doe geen jongerentaal na.
+- **Het echte feit verrast.** Kreten als dit gaat viral, je gelooft nooit wat er gebeurde of heel Nederland is in shock zeggen niets. Noem wat er zo bijzonder is.
+- **Maak ingewikkeld nieuws concreet.** Open bij wereldeconomie met de prijs die verandert of het bedrijf dat geraakt wordt en leg daarna uit hoe dat komt.
+- **Een gevolg voor de kijker** noem je alleen als de bronnen dat dragen.
+
+### Ernstig nieuws
+
+Er kijken ook minderjarigen. Bij oorlog, geweld, verslaving en slachtoffers is de verteller direct en menselijk. De ernst komt uit de feiten en de gevolgen. Kies informatief beeld zonder gruwelijke details, maak geweld en drugs nooit stoer en houd herkenbare privépersonen buiten beeld. Een gerucht over een relatie heet onbevestigd totdat een betrouwbare bron het bevestigt.
 
 ## De vier berichten als één aflevering
 
@@ -38,6 +57,8 @@ Neem het principe over en niet de vorm. Een nieuw onderwerp krijgt zijn eigen be
 - **Het slot** is de conclusie van het vierde bericht. De film heeft geen los eindscherm.
 
 ## Eén hoofdhandeling per bericht
+
+Elk bericht is een kleine onthulling. Er gebeurt iets, de kijker ontdekt een detail en begrijpt het gevolg.
 
 Beschrijf wat de kijker eerst ziet, wat er verandert en hoe het eindigt. Toets het idee op twee manieren.
 
@@ -62,11 +83,12 @@ Beschrijf wat de kijker eerst ziet, wat er verandert en hoe het eindigt. Toets h
 
 ## De reis over de kaart
 
-De stem vertelt tijdens de reis al nieuws. Kies per overgang wat de kijker helpt.
+In de eerste seconde is er al nieuws of handeling. De stem vertelt tijdens een reis gewoon door. Kies per overgang wat de kijker helpt.
 
 - **Doorreizen** als de volgende plek dichtbij ligt of logisch in dezelfde richting.
 - **Uitzoomen** bij een grote sprong of een plek die de kijker niet meteen herkent. De kustlijn komt kort in beeld en de camera daalt daarna af. Reken op ruim twee seconden.
-- **Direct op het beeld** als een foto of grafiek het bericht beter opent dan een plaats.
+- **Direct op het beeld** als de aandacht bij een gezicht, product, gebeurtenis of grafiek zit. De kaart geeft daarna de context.
+- **Naar het buitenland** licht het land zelf op met `gebied` en de Nederlandse naam. De kaart is daar grover. Blijf op 250 kilometer breedte of meer, of leg satellietbeeld vast dat ruim groter is dan wat je ziet. Dat beeld komt uit 2016 en bewijst nooit wat er nu op een plek te zien is.
 
 ## Grafische kaartobjecten
 
@@ -85,6 +107,7 @@ Beweging onthult iets, volgt iets, vergelijkt twee situaties of leidt de blik na
 
 - **Bij een vergelijking** beweegt de camera subtiel en bewegen beide beelden met hun lijnen exact samen.
 - **Bij iets dat stopt** blijft de camera bijna stil, anders zie je de vertraging niet.
+- **Harde wissels en schaalsprongen** mogen op een onthulling, niet als versiering.
 - Er is één hoofdrol per moment. Het einde van de ene beweging leidt naar de volgende.
 
 ## Wie krijgt de ruimte
@@ -98,23 +121,37 @@ Beweging onthult iets, volgt iets, vergelijkt twee situaties of leidt de blik na
 
 Elk moment hangt aan een gesproken woord. Op dat woord is de actie herkenbaar en niet pas begonnen. Op stil staat de trein stil, het remmen begint dus eerder. Bij honderdduizend euro per dag is het hele begrip leesbaar.
 
-## Bronbeeld
+## Het beeld kiezen
 
-Het beeld dat de redactie zelf koos is de eerste keuze, ook als het ouder of algemeen is. Neem dan de datering en context uit het onderschrift over en zet er Archiefbeeld 2021 of Illustratief beeld bij. Een publicatiedatum is nooit een opnamedatum.
+Kies het moment waarop iets gebeurt. Zoek op het hele openbare internet, van nieuwssites en persbureaus tot YouTube, sociale media en ooggetuigen, en rangschik op deze vragen.
+
+1. Toont dit de echte gebeurtenis en klopt de context?
+2. Is het actueel?
+3. Is het beslissende moment op een telefoon duidelijk te zien?
+
+- **Het origineel gaat voor.** Neem het beeld uit de berichtgeving of van de oorspronkelijke maker, geen kopie en geen algemeen stockbeeld.
+- **Schrijf de motivatie als één concrete zin.** Op dit moment wordt de uitslag zichtbaar en reageert de zaal. Bij een foto noem je de actie, de reactie of het beslissende detail.
+- **Bij een clip telt het fragment.** Leg de tijdcode vast van het stuk waarin het gebeurt.
+- **Actie is breed.** Een artiest stopt een optreden, een politicus reageert, een menigte draait om. Bij economie kan een gecontroleerde grafiek het spannendste beeld zijn.
+- **Koos de redactie een portret of archieffoto,** neem dan de datering en context uit het onderschrift over en zet er Archiefbeeld 2021 of Illustratief beeld bij. Laat kaart, grafiek of object daarna zien wat er veranderde. Een publicatiedatum is nooit een opnamedatum.
 
 ## Stem en geluid
 
+- Elk bericht krijgt een korte speelrichting, zoals nieuwsgierig bij de onthulling, verbaasd bij het verschil of urgent en beheerst bij de gevolgen. Bij muziek, cultuur en verrassingen mag er enthousiasme in.
 - De nieuwslezer is levendig door de tekst. Wissel lange en korte zinnen af en geef elk bericht een eigen ritme.
-- Een echte vraag met een vraagteken klinkt bij deze stem ook als een vraag. Geef een gevolg een langzamere zin, een woord extra kracht en een onthulling een korte pauze ervoor.
+- Een echte vraag met een vraagteken klinkt bij deze stem ook als een vraag. Geef een gevolg een langzamere zin, een woord extra kracht en een zichtbaar antwoord een korte pauze ervoor.
 - Klopt het tempo niet, verander dan eerst de formulering, daarna de uitspraak en dan de montage. Sneller praten is geen oplossing.
-- Een paar korte geluiden versterken een beweging, hooguit twee of drie per bericht. Ze zijn herkenbaar grafisch, dus nooit een nagemaakte brand, trein of sirene. Er is geen muziek en de stem blijft altijd verstaanbaar.
+- Een paar korte geluiden versterken een beweging, hooguit twee of drie per bericht. Ze zijn herkenbaar grafisch, dus nooit een nagemaakte knal, brand, trein, sirene of menigte. Het geluid van een clip staat uit, zodat niemand een montagegeluid voor een opname houdt. Er is geen muziek en de stem blijft altijd verstaanbaar.
 
 ## Controlevragen
 
-1. Vertellen het eerste beeld en de eerste zin samen meteen iets interessants?
-2. Klopt elke kop zonder geluid, met het voorbehoud erin?
-3. Zie je per bericht met afgedekte kop en ondertitels wat er verandert en hoe het eindigt?
-4. Voelen de vier berichten verschillend, omdat hun inhoud verschilt?
-5. Is er een moment waarop de kijker zelf iets mag ontdekken, en genoeg tijd om een grafiek of bedrag te lezen?
-6. Blijft alles op de kaart op zijn plek terwijl de camera beweegt, en heeft elke beweging een taak?
-7. Is elke actie herkenbaar op het woord zelf en blijven labels vrij van de knoppen van Reels en TikTok?
+De eindredacteur beantwoordt deze zes vragen aan de hand van de echte film.
+
+1. Welk concreet beeld of welke zin maakt de eerste twee seconden interessant?
+2. Krijgt de kijker het beloofde antwoord in beeld of in de eerstvolgende zinnen?
+3. Is de opvallendste actie echt zichtbaar, ook met afgedekte kop en ondertitels, en hoort ze aantoonbaar bij dit verhaal?
+4. Klinken de vier openingen verschillend en past de toon bij de gebeurtenis?
+5. Kloppen de kop, de bronbeelden, de voorbehouden en de beeldstatus?
+6. Welke passage zou een kijker overslaan omdat er niets nieuws bijkomt? Kort die in of verbeter de regie.
+
+Kijk daarnaast of alles op de kaart op zijn plek blijft, of elke actie op haar woord herkenbaar is, of een grafiek of bedrag genoeg leestijd heeft en of labels vrij blijven van de knoppen van Reels en TikTok.

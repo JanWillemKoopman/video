@@ -19,7 +19,7 @@ after(() => mappen.forEach((m) => rmSync(m, {recursive: true, force: true})));
 const bericht = (i: number) => ({
   id: `b${i}`, kop: `Testbericht ${i}`, kernclaim: `Verzonnen claim ${i}`, gebeurtenisdatum: '2027-02-03',
   bronnen: [{titel: 'Test', uitgever: 'Test', url: `https://example.org/${i}`, soort: 'primair', gepubliceerd: '2027-02-03'}],
-  verhaal: {vraag: 'v', feit: 'f', gevolg: 'g', opening: 'vraag'}, handeling: {eerst: 'a', verandert: 'b', eind: 'c'}, overgang: {soort: 'beeld', waarom: 'w'}, idee: 'i',
+  verhaal: {vraag: 'v', feit: 'f', gevolg: 'g', opening: 'vraag', moment: 'm', antwoordBij: 'drie', gevoel: 'spanning', speelrichting: 's'}, keuze: {door: 'claude'} as Record<string, unknown>, handeling: {eerst: 'a', verandert: 'b', eind: 'c'}, overgang: {soort: 'beeld', waarom: 'w'}, idee: 'i',
   zinnen: [{tekst: 'Een twee drie vier.'}],
   vensters: [{beeld: 'foto', bij: 'begin', titel: 'Test', naar: {bij: 'twee', focus: [0.5, 0.5], zoom: 2}}],
   draaiboek: [['begin', 'foto'], ['twee', 'foto'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
@@ -53,6 +53,38 @@ test('dag, week en opgegeven periode zijn verschillend', () => {
   assert.equal(fouten(maak(4, {periode: {van: '2027-01-04', tot: '2027-02-03'}, selectie: keuze('periode')})), '');
   assert.match(fouten(maak(4, {selectie: undefined})), /selectie/);
   assert.match(fouten(maak(4, {selectie: {...keuze('dag'), peildatum: '2027-02-02'}})), /na de peildatum/);
+});
+
+test('eigen artikelen, aanvulling en volgorde zijn vastgelegd', () => {
+  const zelf = (extra = {}) => ({door: 'gebruiker', aangeleverd: ['https://example.org/1'], ...extra});
+  const met = (keuzes: (Record<string, unknown> | undefined)[], anders = {}) => {
+    const a = maak(4, anders);
+    keuzes.forEach((k, i) => (a.scenes[i].keuze = k as never));
+    return a;
+  };
+  for (const n of [0, 1, 3, 4]) assert.equal(fouten(met(Array.from({length: n}, () => zelf()))), '', `${n} eigen onderwerpen`);
+  assert.match(fouten(met([undefined])), /mist "keuze"/);
+  assert.match(fouten(met([{door: 'gebruiker'}])), /wat er is aangeleverd/);
+  // Een volgorde van de gebruiker ligt vast.
+  assert.equal(fouten(met([zelf({plek: 1})])), '');
+  assert.match(fouten(met([zelf({plek: 3})])), /vroeg plek 3/);
+  // Buiten de periode alleen bij een eigen keuze en na overleg.
+  const oud = (keuze: Record<string, unknown>) => {
+    const a = met([keuze]);
+    a.scenes[0].gebeurtenisdatum = '2027-01-20';
+    return fouten(a);
+  };
+  assert.match(oud(zelf()), /buiten de nieuwsperiode/);
+  assert.equal(oud(zelf({buitenPeriode: 'Akkoord van de gebruiker op 3 februari'})), '');
+  assert.match(oud({door: 'claude', buitenPeriode: 'x'}), /buiten de nieuwsperiode/);
+});
+
+test('elk bericht belooft een antwoord en heeft een speelrichting', () => {
+  for (const veld of ['moment', 'antwoordBij', 'gevoel', 'speelrichting']) {
+    const a = maak(4);
+    delete (a.scenes[0].verhaal as Record<string, unknown>)[veld];
+    assert.match(fouten(a), /antwoordBij, gevoel of de speelrichting/, veld);
+  }
 });
 
 test('de film opent en sluit met nieuws', () => {
@@ -113,4 +145,36 @@ test('een later goedgekeurd beeld past in dezelfde editie', () => {
   const woorden = ['Een', 'twee', 'drie', 'vier.'].map((woord, i) => ({woord, begin: i, eind: i + 1}));
   const tijdlijn = {scenes: goed.scenes.map((s) => ({id: s.id, begin: 0, eind: 4, zinnen: [{tekst: 'Een twee drie vier.', begin: 0, eind: 4, woorden}]}))} as unknown as Tijdlijn;
   assert.match(maakBeeldverslag(goed, tijdlijn, leesBeelden(NAAM), klaar, true), /Niets, alle beelden zijn vrij/);
+});
+
+test('de beste clip zonder licentie wint van een oude vrije foto en gaat van concept naar vrijgave', () => {
+  zet({});
+  const beeld = (...a: string[]) => execFileSync('python3', ['scripts/beeld.py', ...a], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+  const clip = ['kandidaat', NAAM, 'foto', '--soort', 'video', '--artikel', 'https://example.org/artikel', '--uitgever', 'Omroep', '--titel', 'Artikel', '--gepubliceerd', '2027-02-03', '--url', 'https://example.org/clip.m3u8', '--toont', 'Het moment zelf', '--reden', 'Op dit moment gebeurt het.', '--fragment', '0:02-0:04'];
+  assert.throws(() => beeld(...clip), /vroegst verifieerbare bron/);
+  beeld(...clip, '--vroegste', 'https://example.org/eerste-post');
+  // Een vrije archieffoto kan de keuze niet overschrijven, en een alternatief bij het venster verdringt haar ook niet.
+  assert.throws(() => beeld('haal', NAAM, 'foto', 'File:Oud.jpg', '--passage', 'x', '--reden', 'vrije licentie'), /Vervangen kan alleen bewust/);
+  const a = afleveringSchema.parse(metAlternatief({}));
+  assert.equal(bereidBeeldenVoor(NAAM, a).foto.soort, 'proef');
+  const woorden = ['Een', 'twee', 'drie', 'vier.'].map((woord, i) => ({woord, begin: i, eind: i + 1}));
+  const tijdlijn = {scenes: a.scenes.map((s) => ({id: s.id, begin: 0, eind: 4, zinnen: [{tekst: 'Een twee drie vier.', begin: 0, eind: 4, woorden}]}))} as unknown as Tijdlijn;
+  const verslag = maakBeeldverslag(a, tijdlijn, leesBeelden(NAAM), bereidBeeldenVoor(NAAM, a), false);
+  for (const deel of [/Fragment: 0:02 tot 0:04/, /Maker: maker onbekend\. Vroegst gevonden bron: https:\/\/example\.org\/eerste-post/, /example\.org\/artikel/, /Getoond door: Omroep/]) assert.match(verslag, deel);
+  assert.equal(verslag.match(/Toestemming nog te vragen/g)?.length, 1);
+
+  // Een lokale kopie mag wel in het concept, gemerkt en buiten git, maar nooit in een publicatie.
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=30:duration=6', `${mappen[0]}/bron.mp4`]);
+  beeld(...clip, '--vroegste', 'https://example.org/eerste-post', '--bestand', `${mappen[0]}/bron.mp4`);
+  const concept = bereidBeeldenVoor(NAAM, a).foto;
+  assert.equal(concept.concept, 'Toestemming nog te vragen');
+  assert.equal(concept.frames, 60);
+  assert.match(execFileSync('git', ['check-ignore', `${mappen[0]}/prive/foto-concept.mp4`], {encoding: 'utf8'}), /prive/);
+  assert.throws(() => bereidBeeldenVoor(NAAM, a, true), /Toestemming nog te vragen/);
+
+  beeld('toestemming', NAAM, 'foto', 'verleend', '--door', 'Omroep', '--bewijs', 'e-mail');
+  const vrij = bereidBeeldenVoor(NAAM, a).foto;
+  assert.equal(vrij.concept, undefined);
+  assert.equal(vrij.frames, 60);
+  assert.throws(() => bereidBeeldenVoor(NAAM, a, true), /niet nagekeken/);
 });

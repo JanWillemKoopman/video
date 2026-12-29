@@ -120,10 +120,15 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
   const kring = naar?.kring ? interpolate(f, [naar.van + 0.55 * naar.duur * FPS, naar.van + naar.duur * FPS + 6], [0, 1], {...vast, easing: Easing.out(Easing.cubic)}) : 0;
   const stijl: React.CSSProperties = {position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'};
   const inhoud = bron.proef ? <Proefvlak bron={bron} stijl={stijl} vol={vol} /> : <Img src={staticFile(pad)} style={stijl} />;
+  // Een concept is altijd als concept te herkennen, ook als iemand er een schermafbeelding van maakt.
+  const merk = bron.concept && (
+    <div style={{position: 'absolute', left: vol ? 72 : 18, top: vol ? 560 : rol ? hoog / 2 - 24 : 16, fontFamily: letter.tekst, fontWeight: 700, fontSize: rol ? 26 : 30, color: kleur.inkt, background: kleur.oranje, borderRadius: 8, padding: '3px 14px 6px'}}>CONCEPT, niet vrijgegeven</div>
+  );
   if (rol) {
     return (
       <Portret van={van} tot={tot} maat={maat} plek={plek} naam={titel} rol={rol} regel={`${label ? `${label}${uitleg ? ` ${uitleg}` : ''}. ` : ''}${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
         {inhoud}
+        {merk}
       </Portret>
     );
   }
@@ -131,6 +136,7 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
     return (
       <Schermvullend van={van} tot={tot} titel={titel} label={label ? `${label}${uitleg ? ` ${uitleg}` : ''}` : undefined} regel={`${bron.soort === 'video' ? 'Video' : 'Foto'}: ${bron.credit}`}>
         {inhoud}
+        {merk}
       </Schermvullend>
     );
   }
@@ -144,6 +150,7 @@ export const Mediavenster: React.FC<Props> = ({lens, van, tot, bron, plek, titel
         </div>
         <div style={{position: 'relative', height: hoog, overflow: 'hidden', background: '#000'}}>
           {inhoud}
+          {merk}
           {naar?.kring && kring > 0 && !bron.proef && (
             <div style={{position: 'absolute', left: x + naar.focus[0] * b - naar.kring, top: y + naar.focus[1] * h - naar.kring, width: 2 * naar.kring, height: 2 * naar.kring, borderRadius: '50%', border: `10px solid ${kleur.oranje}`, boxSizing: 'border-box', boxShadow: '0 0 0 3px rgba(4,11,20,.55), 0 0 40px rgba(255,122,31,.7)', opacity: kring, transform: `scale(${1.6 - 0.6 * kring})`}} />
           )}

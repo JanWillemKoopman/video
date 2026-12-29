@@ -123,7 +123,19 @@ const basisSchema = z.object({
     kop: z.string().optional(),
     kopBij: moment.default('begin'),
     kernclaim: z.string().optional(),
-    verhaal: z.object({vraag: z.string(), feit: z.string(), gevolg: z.string(), opening: z.enum(['vraag', 'situatie', 'feit', 'gevolg'])}).optional().describe('mogelijke kijkersvraag, verrassend feit en direct gevolg, en met welke van de vier de stem opent'),
+    keuze: z.object({
+      door: z.enum(['gebruiker', 'claude']).describe('gebruiker: zelf aangeleverd als onderwerp. claude: aangevuld of gekozen uit de shortlist'),
+      aangeleverd: z.array(z.string()).default([]).describe('de links, of een korte omschrijving van geplakte tekst of een bijlage. Nooit de tekst van het artikel zelf'),
+      wens: z.string().optional().describe('door de gebruiker gevraagde invalshoek, foto, clip of tijdcode'),
+      plek: z.number().int().min(1).max(4).optional().describe('plaats in de aflevering, alleen als de gebruiker zelf een volgorde gaf'),
+      buitenPeriode: z.string().optional().describe('alleen bij een keuze van de gebruiker die buiten de periode valt: wanneer en hoe de gebruiker daarmee instemde'),
+    }).optional().describe('wie dit onderwerp koos. Dit zegt niets over toestemming voor beeld, die staat in beeld.json'),
+    verhaal: z.object({vraag: z.string(), feit: z.string(), gevolg: z.string(), opening: z.enum(['vraag', 'situatie', 'feit', 'gevolg']),
+      moment: z.string().optional().describe('het echte moment dat de kijker nu wil zien, in één zin'),
+      antwoordBij: moment.optional().describe('op dit woord krijgt de kijker het antwoord op de vraag, in beeld of van de stem'),
+      gevoel: z.enum(['verbazing', 'spanning', 'herkenning', 'plezier', 'nieuwsgierigheid', 'ernst']).optional(),
+      speelrichting: z.string().optional().describe('regie voor de nieuwslezer, bijvoorbeeld "nieuwsgierig bij de onthulling, beheerst bij het gevolg"'),
+    }).optional().describe('mogelijke kijkersvraag, verrassend feit en direct gevolg, en met welke van de vier de stem opent'),
     handeling: z.object({eerst: z.string(), verandert: z.string(), eind: z.string()}).optional().describe('de ene zichtbare hoofdhandeling: beginbeeld, verandering en eindbeeld'),
     overgang: z.object({soort: z.enum(['doorvliegen', 'uitzoomen', 'beeld']), waarom: z.string()}).optional().describe('hoe de kijker vanaf het vorige bericht op deze plek komt'),
     idee: z.string().optional().describe('het visuele idee dat alleen bij dit bericht past'),
@@ -164,7 +176,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   if (dagen < 0 || (dagen > 13 && a.selectie?.soort !== 'periode') || a.periode.tot !== a.datum) fout('De periode eindigt op de afleveringsdatum en duurt zonder uitdrukkelijke opdracht hooguit twee weken.');
   for (const s of a.scenes.filter((x) => x.kop)) {
     if (!s.kernclaim || !s.gebeurtenisdatum || !s.bronnen.length) fout(`Scène "${s.id}" mist een kernclaim, gebeurtenisdatum of bron.`);
-    else if (s.gebeurtenisdatum < a.periode.van || s.gebeurtenisdatum > a.periode.tot) fout(`Scène "${s.id}" valt buiten de nieuwsperiode.`);
+    else if ((s.gebeurtenisdatum < a.periode.van && !(s.keuze?.door === 'gebruiker' && s.keuze.buitenPeriode)) || s.gebeurtenisdatum > a.periode.tot) fout(`Scène "${s.id}" valt buiten de nieuwsperiode.`);
   }
   // Alles van na de drie versies van 29 december volgt het vaste format, ook als iemand de werkwijze vergeet.
   if (a.datum > '2026-12-29' && (a.werkwijze !== 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 2 nodig.');
@@ -212,6 +224,12 @@ function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (
   if (a.slot || !a.afsluiting) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');
   if ((a.aanloop ?? 1) > 0.5) fout('Zet "aanloop" op hooguit 0.5, zodat de stem meteen met het eerste bericht begint.');
   if (a.opening ? !a.opening.onderregel : a.scenes[0].kopBij !== 'begin') fout('De eerste kop is niet leesbaar vanaf het eerste frame. Geef "opening" een onderregel, of laat "opening" weg en zet kopBij op begin.');
+  a.scenes.forEach((x, i) => {
+    if (!x.keuze) fout(`Scène "${x.id}" mist "keuze": is dit onderwerp van de gebruiker of aangevuld door Claude?`);
+    else if (x.keuze.door === 'gebruiker' ? !x.keuze.aangeleverd.length : x.keuze.plek || x.keuze.buitenPeriode) fout(`Scène "${x.id}": bij een keuze van de gebruiker hoort wat er is aangeleverd, en alleen dan bestaan plek en buitenPeriode.`);
+    else if (x.keuze.plek && x.keuze.plek !== i + 1) fout(`Scène "${x.id}" staat op plek ${i + 1}, maar de gebruiker vroeg plek ${x.keuze.plek}.`);
+    if (x.verhaal && !(x.verhaal.moment && x.verhaal.antwoordBij && x.verhaal.gevoel && x.verhaal.speelrichting)) fout(`Scène "${x.id}" mist in "verhaal" het moment, antwoordBij, gevoel of de speelrichting.`);
+  });
   const s = a.selectie;
   if (!s) return fout('Leg in "selectie" vast of dit een dag, week of opgegeven periode is, met peildatum en opdracht.');
   if (s.soort === 'dag' && dagen > 1) fout(`Een dagselectie beslaat de dag zelf en hooguit de dag ervoor, geen ${dagen + 1} dagen.`);
@@ -226,6 +244,7 @@ export type Inhoud = NonNullable<Venster['alternatief']>;
 /** Een beeld dat vlak voor de render is gecontroleerd en klaargezet. Video staat er als losse frames. */
 export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte: number; credit: string; pad: string; frames?: number;
   /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;
+  /** Het echte beeld in een conceptversie, terwijl de vrijgave nog openstaat. */ concept?: string;
   /** Alleen bij een proefvenster: het gekozen beeld mag of kan nog niet getoond worden. */
   proef?: {status: string; toont: string; herkomst: string}};
 export type Kaartobject = z.infer<typeof object>;

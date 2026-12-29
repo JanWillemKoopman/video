@@ -64,7 +64,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       const start = (o: {bij: string; eerder: number}) => op(o.bij) - frame(o.eerder);
       // Opent de film met een beeld of grafiek, dan staat die er al op het eerste frame.
       const opent = (o: {bij: string; eerder: number}, vooraf: number) => (i === 0 && aflevering.werkwijze === 2 && o.bij === 'begin' ? -vooraf : start(o));
-      for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies uit: ${gebieden.join(', ')}`);
+      for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies nederland, een provincie of de Nederlandse naam van een land, bijvoorbeeld ${gebieden.filter((g) => g.toLowerCase().includes(u.gebied.toLowerCase()) || g[0] === u.gebied[0]).slice(0, 14).join(', ')}.`);
       return {
         ...s, eind, kopVan: i === 0 && !aflevering.opening && s.kopBij === 'begin' ? -30 : op(s.kopBij),
         uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij)})),
@@ -142,7 +142,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       <Sterren />
       {!aflevering.opening?.onderregel && titel}
       <Globe lens={lens} lagen={lagen} grond={grond} />
-      <Grenzen lens={lens} uitgelicht={uitgelicht} />
+      <Grenzen lens={lens} uitgelicht={uitgelicht} wereld={aflevering.werkwijze === 2} />
       {aflevering.opening?.onderregel && titel}
       {metKop.map((s) => (
         <Kopverloop key={s.id} van={s.kopVan} tot={s === metKop[metKop.length - 1] && !aflevering.slot ? NOOIT : s.eind} />

@@ -9,7 +9,10 @@ export type Beeldregel = {
   bestand?: string; soort: 'foto' | 'video'; breedte: number; hoogte: number; titel: string; bronpagina: string; bestandsUrl: string;
   maker: string; licentie: string; licentieUrl: string; credit: string; bewerking: string; passage: string; reden: string; sha256?: string;
   datumOpname?: string;
-  /** Alleen bij een beeld uit een publicatie, vastgelegd met scripts/beeld.py kandidaat. */
+  /** Begin en eind van het gekozen stuk van een clip, of "onbekend". */ fragment?: string;
+  /** Vroegst gevonden bron, als de maker onbekend is. */ vroegsteBron?: string;
+  /** Lokale kopie voor de conceptmontage. Staat in prive en dus nooit in git. */ concept?: {bestand: string; sha256: string};
+  /** Alleen bij een gekozen beeld van een openbare bron, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
   /** Het voorkeursbeeld dat bewust plaatsmaakte voor dit beeld. */ vervangt?: {titel?: string; bronpagina?: string; credit?: string; toestemming?: Toestemming};
   toont?: string; onderschrift?: string; persbureau?: string; archief?: string; toestemming?: Toestemming;
@@ -58,8 +61,8 @@ export const inBeeld = (a: Aflevering) => a.scenes.filter((s) => !a.proefscene |
  * Controleert elk gekozen beeld en zet het klaar voor de render.
  *
  * Werkwijze 1, voor de eerdere afleveringen: een onbruikbaar beeld valt weg en de video toont het alternatief.
- * Werkwijze 2: het gekozen beeld blijft de voorkeur. Mag of kan het nog niet getoond worden, dan komt er een
- * proefvenster op dezelfde plek. Het alternatief verschijnt alleen als de aflevering daar zelf voor kiest.
+ * Werkwijze 2: het gekozen beeld blijft de voorkeur, wat de licentie ook is. Is er een conceptkopie, dan staat die er met een
+ * merk in. Is er geen bestand, dan komt er een proefvenster op dezelfde plek. Het alternatief verschijnt alleen als de aflevering daar zelf voor kiest.
  * Een publicatierender stopt bij elk beeld dat niet vrij, niet aanwezig of na een vervanging niet nagekeken is.
  */
 export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicatie = false): Record<string, Beeld> => {
@@ -81,13 +84,18 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
     const b = lijst[id];
     try {
       if (!b) throw new Error('staat niet in beeld.json');
-      if (!isVrij(b)) throw new Error(statusTekst(b));
-      if (!b.bestand || !b.sha256) throw new Error('Vrijgegeven, bestand ontbreekt nog');
-      const bron = `${b.map}/${b.bestand}`;
-      if (!existsSync(bron)) throw new Error(b.bestand.startsWith('prive/') ? 'Vrijgegeven, bestand opnieuw aanleveren' : 'Bestand ontbreekt');
-      if (createHash('sha256').update(readFileSync(bron)).digest('hex') !== b.sha256) throw new Error('de inhoud van het bestand is veranderd');
+      // Een concept mag het gekozen beeld zelf tonen, met een merk erin. Een publicatie of een geweigerd beeld nooit.
+      const open = !isVrij(b);
+      const concept = open && streng && !publicatie && b.toestemming?.status !== 'geweigerd' && b.concept && existsSync(`${b.map}/${b.concept.bestand}`) ? b.concept : undefined;
+      if (open && !concept) throw new Error(statusTekst(b));
+      const {bestand, sha256} = concept ?? b;
+      if (!bestand || !sha256) throw new Error('Vrijgegeven, bestand ontbreekt nog');
+      const bron = `${b.map}/${bestand}`;
+      if (!existsSync(bron)) throw new Error(bestand.startsWith('prive/') ? 'Vrijgegeven, bestand opnieuw aanleveren' : 'Bestand ontbreekt');
+      if (createHash('sha256').update(readFileSync(bron)).digest('hex') !== sha256) throw new Error('de inhoud van het bestand is veranderd');
       mkdirSync(`${doel}/${id}`, {recursive: true});
-      const deel = {soort: b.soort, breedte: b.breedte, hoogte: b.hoogte, credit: b.credit, ...(streng ? {versie: b.sha256.slice(0, 8)} : {})};
+      const deel = {soort: b.soort, breedte: b.breedte, hoogte: b.hoogte, credit: b.credit, ...(streng ? {versie: sha256.slice(0, 8)} : {}), ...(concept ? {concept: statusTekst(b)} : {})};
+      if (concept) console.log(`CONCEPT met beeld "${id}": ${statusTekst(b)}. Niet geschikt voor publicatie.`);
       if (b.soort === 'video') {
         execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-y', '-i', bron, '-vf', 'fps=30', '-q:v', '3', `${doel}/${id}/%04d.jpg`], {stdio: ['ignore', 'ignore', 'pipe']});
         klaar[id] = {...deel, pad: `werk/${naam}/beeld/${id}`, frames: readdirSync(`${doel}/${id}`).length};
