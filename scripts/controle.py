@@ -113,7 +113,7 @@ else:
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
-            toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or (6 if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+            toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or ((5 if (aflevering.get("selectie") or {}).get("bereik") == "wereld" else 6) if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         # Twee gedateerde satellietbeelden van de plek zelf, met de maker in beeld, zijn ook echt beeld van het nieuws. Een gewone kaartondergrond telt niet.
         opname = lambda s: any(o["soort"] == "luchtfoto" and all(o.get(k) for k in ("onthulBij", "voor", "na", "credit")) for o in s.get("objecten", [])) or any(g["soort"] == "satelliet" and len({b["tijd"] for b in g["beelden"]}) >= 2 and g["herkomst"]["aard"] == "gemeten" and g["herkomst"].get("bron") for g in s.get("geo", []))
         zonder = [s["id"] for s in nieuws if not opname(s) and not any(b in klaar or b in wacht for b in gebruikt(s))]

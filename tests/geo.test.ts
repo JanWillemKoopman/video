@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {leesAtlas} from '../scripts/geocontrole.ts';
 import {VOORBEELDEN, vulAan} from '../scripts/geoeffecten-voorbeelden.ts';
@@ -171,10 +171,17 @@ test('de weekaflevering met geografische effecten houdt tekst, stem, tijden en b
   const [oud, nieuw] = ['2026-12-30-week-v2', '2026-12-30-week-v3'].map((n) => ({a: lees(`afleveringen/${n}.json`), t: lees(`opname/${n}/tijdlijn.json`)}));
   assert.deepEqual(nieuw.t.scenes, oud.t.scenes);
   assert.deepEqual(nieuw.a.scenes.map((s: {id: string; zinnen: unknown; visuals: unknown}) => [s.id, s.zinnen, s.visuals]), oud.a.scenes.map((s: {id: string; zinnen: unknown; visuals: unknown}) => [s.id, s.zinnen, s.visuals]));
-  const nummers = new Set(nieuw.a.scenes.flatMap((s: {geo?: unknown[]}) => (s.geo ?? []).flatMap((g) => nummersVan(geoSchema.parse(g)))));
-  // De documentatie noemt een effect alleen getest in een aflevering als dat ook zo is.
+});
+
+test('de documentatie noemt per geografisch effect precies de afleveringen waarin het zit', () => {
   const uitleg = readFileSync('docs/map-effects.md', 'utf8');
-  for (const g of GEOEFFECTEN) assert.equal(new RegExp(`### ${g.nr} [\\s\\S]*?\\*\\*Status\\.\\*\\* In een echte aflevering`).exec(uitleg)?.[0].split('###').length === 2, nummers.has(g.nr), g.nr);
+  const films = readdirSync('afleveringen').map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`afleveringen/${f}`, 'utf8'))]).filter(([, a]) => a.soort !== 'demo').map(([n, a]) => [n, new Set((a.scenes ?? []).flatMap((s: {geo?: unknown[]}) => (s.geo ?? []).flatMap((g) => nummersVan(geoSchema.parse(g)))))] as const);
+  for (const g of GEOEFFECTEN) {
+    const status = new RegExp(`### ${g.nr} [\\s\\S]*?\\*\\*Status\\.\\*\\* ([^\\n]*)`).exec(uitleg)?.[1] ?? '';
+    const genoemd = [...status.matchAll(/`([\w-]+)`/g)].map((m) => m[1]).sort();
+    assert.deepEqual(genoemd, films.filter(([, n]) => n.has(g.nr)).map(([n]) => n).sort(), g.nr);
+    assert.equal(/^In (een echte aflevering|echte afleveringen)/.test(status), genoemd.length > 0, g.nr);
+  }
 });
 
 test('een kerncijfer noemt de eenheid nooit twee keer', () => {

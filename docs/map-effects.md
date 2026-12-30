@@ -25,7 +25,7 @@ Veertien soorten dekken 29 effecten. Ze delen dezelfde meetkunde, labels, strook
 | G13 | Area expansion | `ontwikkeling` | vorm gebied, latere stap groter | een gebied dat groeit |
 | G14 | Area reduction | `ontwikkeling` | vorm gebied, latere stap kleiner | een gebied dat krimpt |
 | G15 | Moving boundary | `ontwikkeling` | vorm grens | een kust, front of gletsjerrand die verschuift |
-| G16 | Satellite timeline | `satelliet` | twee tot acht gedateerde beelden | een plek die van boven zichtbaar verandert |
+| G16 | Satellite timeline | `satelliet` | een tot acht gedateerde beelden | een plek die van boven zichtbaar verandert |
 | G17 | Geographic reconstruction | `reconstructie` | stappen met tijd en plek | wat er waar en in welke volgorde gebeurde |
 | G18 | Infrastructure reveal | `ontwikkeling` | vorm bouw | een weg, spoorlijn, dam of landingsbaan die ontstaat |
 | G19 | Disputed territory | `status` | aard betwist | een gebied dat meer partijen claimen |
@@ -130,7 +130,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** De oppervlakte klopt met het getal, niet de doorsnede. Zeg met `rest` dat er meer landen zijn.
 - **Techniek.** Een naam staat alleen in de cirkel als hij er helemaal in past, anders eronder.
 - **Voorbeeld.** `--soort G02` en het bericht over cacao.
-- **Status.** In een echte aflevering, `2026-12-30-week-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
 
 ### G03 Geographic numbers
 
@@ -222,7 +222,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In een echte aflevering, `2026-12-30-week-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
 
 ### G09 Ground route
 
@@ -237,7 +237,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `werkelijk` mag alleen met een vastgelegde weg.
 - **Techniek.** De controle weigert meer dan 60 kilometer over zee. Controleer de lengte van een spoorlijn, het net bevat soms omwegen.
 - **Voorbeeld.** `--soort G09`, spoor van Amsterdam naar Utrecht.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
 
 ### G10 Route diversion
 
@@ -282,7 +282,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** Alleen technisch gedemonstreerd, met een illustratie.
+- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
 
 ## Ontwikkelingen in de tijd
 
@@ -299,7 +299,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Tussen twee metingen teken je geen verloop, tenzij `schematisch` met label.
 - **Techniek.** De vorige rand blijft dun staan. De controle vergelijkt km² met de vorm.
 - **Voorbeeld.** `--soort G13`, Antelope Reef in vier metingen.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
 
 ### G14 Area reduction
 
@@ -337,14 +337,14 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Gebruik.** Bouw, brand, droogte of schade die op 10 meter per pixel te zien is.
 - **Mijd.** Bij gebouwen of mensen, daarvoor is het beeld te grof.
 - **Gegevens.** `geodata.py opname` met steeds hetzelfde vak.
-- **Instellingen.** Twee tot acht `beelden`, `overgang`, `duur`.
+- **Instellingen.** Een tot acht `beelden`, `overgang`, `duur`. Eén beeld is er voor een plek in het nieuws die van dichtbij getoond wordt. De datum staat er dan bij, want een kale `luchtfoto` lijkt bewijs van na de gebeurtenis. Zet in de titel of het beeld van ervoor is.
 - **Schaal.** Een vak van ongeveer 5 tot 50 kilometer.
 - **Composities.** `kaart`. Een venster bedekt juist de verandering.
 - **Samen met.** G13, G18.
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
-- **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering.
+- **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In een echte aflevering, `2026-12-30-week-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
 
 ### G17 Geographic reconstruction
 
@@ -490,7 +490,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Doel.** Laat zien hoe ver het water kwam.
 - **Gebruik.** Een overstroming met satellietbeeld.
 - **Mijd.** Onder wolken, dan meet je niets.
-- **Gegevens.** `geodata.py vlak --meet water` voor en na.
+- **Gegevens.** `geodata.py vlak --meet water` voor en na. Bruin water met veel slib valt daarmee weg, gebruik dan `--meet rivier`. Ligt de plek op de rand van twee opnamen van dezelfde dag, geef ze dan allebei aan `--scene` mee, met een komma. Dat werkt bij `opname` en bij `vlak`.
 - **Instellingen.** `textuur` water, `stappen`.
 - **Schaal.** Regio.
 - **Composities.** `kaart` en `laag`.
@@ -498,7 +498,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Water op beeld kan ook een rijstveld of meer zijn. Laat de gewone stand zien.
 - **Techniek.** Een beeld heeft een rand. Noem het een deel van de streek als de overstroming doorloopt.
 - **Voorbeeld.** `--soort G26`, een deel van Sindh.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
 
 ### G27 Earthquake
 

@@ -44,7 +44,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
   return (
     <AbsoluteFill style={{backgroundColor: proef?.grond === 'transparant' ? 'transparent' : kaal ? '#5D7080' : kleur.nacht}}>
       {!kaal && <><Sterren />
-      <Volgtitel van={plan.volgVan + 6} />
+      <Volgtitel van={plan.volgVan + 6} volgnaam={aflevering.volg?.naam} />
       <Globe lens={lens} lagen={lagen} grond={grond} />
       <Grenzen lens={lens} uitgelicht={uitgelicht} wereld />
       {metGeo && <GeoKaart scenes={plan.scenes} lens={lens} atlas={data as Atlas} geo={geo} stijl={visualstijl} penseel={STANDAARD} />}

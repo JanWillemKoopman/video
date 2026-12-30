@@ -163,7 +163,7 @@ const basisSchema = z.object({
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
   theme: z.string().optional().describe('ontwerpstijl: default of NOS, zie docs/themas.md. Leeg is default. --theme bij het renderen gaat voor'),
   taal: z.enum(['nl', 'en']).default('nl').describe('taal van stem en beeld. Werkwijze 3 is altijd en'),
-  volg: z.object({bij: moment}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er, met de naam uit config/merk.json'),
+  volg: z.object({bij: moment, naam: z.string().min(1).max(28).optional().describe('wat er na Follow staat, gelijk aan wat de stem zegt. Zonder waarde de naam uit config/merk.json')}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er'),
   vlaggen: z.boolean().optional().describe('alleen de wens van de gebruiker. true: vlaggen gevraagd, ze blijven dan ook staan als de camera inzoomt. false: geen vlaggen. Weglaten: de redactie kiest'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
@@ -172,6 +172,7 @@ const basisSchema = z.object({
     soort: z.enum(['dag', 'week', 'periode']).describe('dag: de peildatum, eventueel met de dag ervoor. week: precies zeven dagen. periode: door de gebruiker opgegeven en dus leidend'),
     peildatum: z.iso.date().describe('dag waarop de feiten voor het laatst zijn nagekeken'),
     opdracht: z.string().describe('de vraag van de gebruiker, zodat later te zien is waarom deze periode geldt'),
+    bereik: z.enum(['wereld']).optional().describe('wereld: de internationale weekaflevering met de vier of vijf belangrijkste gebeurtenissen ter wereld. Vraagt een ranglijst in redactie/<naam>-longlist.json, zie docs/editorial.md'),
     berichten: z.number().int().min(3).max(5).optional().describe('alleen als de gebruiker voor deze ene editie zelf om minder berichten vroeg, zet die vraag ook in opdracht. Zonder waarde geldt het vaste aantal'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
@@ -335,10 +336,10 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
   return o && {eerder: 'bij' in o && o.bij === bij ? o.eerder : 0, later: 0};
 }
 /** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/spraak.py en controle.py gebruiken dezelfde getallen. */
-export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}} as const;
-/** Het vaste format. Alleen een uitdrukkelijke vraag van de gebruiker in `selectie.berichten` maakt het aantal voor één editie kleiner. */
-export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number}}): {berichten: number; duur: number} => {
-  const vast = FORMAT[a.werkwijze === 3 ? 3 : 2];
+export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}, wereld: {berichten: 5, duur: 75}} as const;
+/** Het vaste format. Een internationale weekaflevering heeft er vijf, of vier als er geen vijf groot genoeg zijn. Verder maakt alleen een uitdrukkelijke vraag van de gebruiker in `selectie.berichten` maakt het aantal voor één editie kleiner. */
+export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number; bereik?: string}}): {berichten: number; duur: number} => {
+  const vast = FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
   return {...vast, berichten: a.selectie?.berichten ?? vast.berichten};
 };
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
@@ -378,6 +379,7 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
 /** Het vaste format: vier berichten, een vastgelegde periode en geen los begin- of eindscherm. */
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
   const {berichten} = formatVan(a);
+  if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || (a.selectie.berichten ?? 5) < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');
   if (a.scenes.length !== berichten || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${berichten} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
   if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
   if (a.werkwijze === 2 && (a.slot || !a.afsluiting)) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');

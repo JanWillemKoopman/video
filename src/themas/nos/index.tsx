@@ -47,7 +47,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}
       {proef?.ondertitel !== false && <Ondertitels blokken={ondertitels} accent={accent} van={plan.openingTot - 4} tot={plan.volgVan} />}
-      <Slot van={plan.volgVan} />
+      <Slot van={plan.volgVan} volgnaam={aflevering.volg?.naam} />
       {aflevering.soort === 'demo' && !proef && <div style={{position: 'absolute', top: 96, right: 40, background: kleuren.donker, color: kleuren.wit, fontFamily: letter.familie, fontWeight: letter.kop, fontSize: 30, padding: '4px 16px 7px'}}>STYLE TEST</div>}
       {zones && <Zones />}
       <Audio src={staticFile(tijdlijn.mix ?? tijdlijn.audio)} />

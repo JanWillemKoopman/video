@@ -24,7 +24,7 @@ import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
-import {bereidBeeldenVoor, inBeeld, leesBeelden, verdrongen} from './voorbereiden.ts';
+import {bereidBeeldenVoor, inBeeld, keuzefouten, leesBeelden, verdrongen} from './voorbereiden.ts';
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
@@ -44,6 +44,8 @@ mkdirSync(uit, {recursive: true});
 
 if (values.publicatie && (aflevering.proefscene || aflevering.soort === 'demo')) throw new Error('Een proefscène of demo kan geen publicatieversie worden.');
 if (isStandaard(aflevering) && tijdlijn.duur > formatVan(aflevering).duur) throw new Error(`De voice-over duurt ${tijdlijn.duur.toFixed(1)} s en mag hooguit ${formatVan(aflevering).duur} s duren. Schrap tekst en draai scripts/spraak.py opnieuw.`);
+const keuze = keuzefouten(naam, aflevering);
+if (keuze.length) throw new Error(`De nieuwskeuze is niet rond. ${keuze.join('. ')}.`);
 const gesproken = (a: {scenes: {id: string; zinnen: {tekst: string}[]}[]}) => JSON.stringify(a.scenes.map((s) => [s.id, s.zinnen.map((z) => z.tekst)]));
 if (gesproken(aflevering) !== gesproken(tijdlijn)) throw new Error('De tekst is veranderd sinds de voice-over. Draai eerst scripts/spraak.py opnieuw.');
 // De film leest deze kopie, zodat een later gekozen beeld of uitsnede altijd meekomt.

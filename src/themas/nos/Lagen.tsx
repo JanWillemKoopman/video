@@ -79,11 +79,11 @@ export const Teken: React.FC<Plan['tekens'][number]> = ({teken, verbod, tekst, v
 };
 
 /** Het volgscherm: de lichte bol, een zwarte kop en één rode knop die wordt ingedrukt. */
-export const Slot: React.FC<{van: number}> = ({van}) => {
+export const Slot: React.FC<{van: number; volgnaam?: string}> = ({van, volgnaam}) => {
   const f = useCurrentFrame();
   if (f < van) return null;
   const regel = (i: number) => interpolate(f, [van + 4 + i * 4, van + 13 + i * 4], [0, 1], {...vast, easing: beweging.in});
-  const naam = merk.naam || 'for more';
+  const naam = volgnaam || merk.naam || 'for more';
   const druk = van + 32;
   const gevolgd = f >= druk;
   const hand = interpolate(f, [van + 14, druk - 2], [1, 0], {...vast, easing: beweging.wissel});
@@ -91,7 +91,7 @@ export const Slot: React.FC<{van: number}> = ({van}) => {
   return (
     <>
       <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 20, fontWeight: letter.kop + 50, letterSpacing: '-0.035em', lineHeight: 0.98, whiteSpace: 'nowrap'}}>
-        {['Follow', naam].map((t, i) => <div key={i} style={{overflow: 'hidden', paddingBottom: 14, marginBottom: -8}}><div style={{fontSize: i ? passend(naam, 860, 160, 80) : 160, transform: `translateY(${110 * (1 - regel(i))}%)`}}>{t}{i === 1 && <span style={{color: kleuren.rood}}>.</span>}</div></div>)}
+        {['Follow', naam].map((t, i) => <div key={i} style={{overflow: 'hidden', paddingBottom: 14, marginBottom: -8}}><div style={{fontSize: i ? passend(naam, 860, 160, 60) : 160, transform: `translateY(${110 * (1 - regel(i))}%)`}}>{t}{i === 1 && <span style={{color: kleuren.rood}}>.</span>}</div></div>)}
       </div>
       <div style={{...basis, position: 'absolute', left: raster.links, top: 1420, minWidth: 420, textAlign: 'center', boxSizing: 'border-box', padding: '20px 48px 26px', borderRadius: vorm.radius, background: gevolgd ? kleuren.tekst : kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 60, lineHeight: 1.1, opacity: knop, transform: `translateY(${24 * (1 - knop)}px) scale(${1 - 0.05 * Math.exp(-(((f - druk) / 3) ** 2))})`}}>{gevolgd ? '✓ Following' : 'Follow'}</div>
       <svg viewBox="0 0 24 24" width={100} height={100} style={{position: 'absolute', left: 440 + 110 * hand, top: 1500 + 150 * hand, opacity: knop, filter: 'drop-shadow(0 3px 6px rgba(32,44,56,.35))'}}>

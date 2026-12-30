@@ -247,12 +247,12 @@ export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; to
   );
 };
 
-/** Het volgscherm achter en onder de draaiende aarde. Zonder naam in config/merk.json blijft het neutraal. */
-export const Volgtitel: React.FC<{van: number}> = ({van}) => {
+/** Het volgscherm achter en onder de draaiende aarde. Zonder naam in de aflevering of config/merk.json blijft het neutraal. */
+export const Volgtitel: React.FC<{van: number; volgnaam?: string}> = ({van, volgnaam}) => {
   const f = useCurrentFrame();
   if (f < van) return null;
   const p = interpolate(f, [van, van + 14], [0, 1], {...vast, easing: Easing.out(Easing.cubic)});
-  const naam = merk.naam || 'FOR MORE';
+  const naam = volgnaam || merk.naam || 'FOR MORE';
   return (
     <div style={{position: 'absolute', left: 40, right: 40, top: 170, textAlign: 'center', opacity: p, transform: `translateY(${70 * (1 - p)}px)`, color: '#fff'}}>
       <div style={{fontFamily: letter.tekst, fontWeight: 700, fontSize: 52, letterSpacing: 12}}>FOLLOW</div>

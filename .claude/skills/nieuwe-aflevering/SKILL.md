@@ -1,11 +1,13 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe aflevering van Nederland in 60 seconden met precies zes nieuwsberichten in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe aflevering van Nederland in 60 seconden (zes berichten) of de internationale weekaflevering The World in 60 Seconds (vier of vijf berichten met het grootste wereldnieuws), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
 
-De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. Lees ze alle vijf eerst. De velden staan met uitleg in `src/aflevering.ts`.
+De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. De nieuwskeuze van een internationale weekaflevering en de controle op gegevens staan in `docs/editorial.md`. Lees ze alle eerst.
+
+Waar hieronder zes staat, is dat bij een internationale weekaflevering vier of vijf. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
@@ -43,6 +45,7 @@ Kijk eerst hoe laat het is met `TZ=Europe/Amsterdam date`.
 | --- | --- | --- | --- |
 | Een datum of periode | `periode`, of `dag` bij één datum | Precies wat er gevraagd is, dit gaat voor alles | `<laatste dag>-periode` of `<datum>-dag` |
 | Vandaag, dagelijks, dageditie | `dag` | Vandaag en gisteren, voor het nieuws van de afgelopen 24 uur | `<datum>-dag` |
+| Een internationale weekaflevering, wereldnieuws of het nieuws van de week uit de wereld | `week`, met `"bereik": "wereld"` | Vandaag en de zes dagen ervoor | `<datum>-wereldweek` |
 | Deze week, weekoverzicht of niets bijzonders | `week` | Vandaag en de zes dagen ervoor | `<datum>-week` |
 
 - Zoek bij een dag nooit verder terug, ook niet als er weinig nieuws is. Vind je geen zes goede berichten, meld dat dan en vraag of de periode ruimer mag.
@@ -89,7 +92,9 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
 ## 2. Kandidaten met hun beeld
 
-Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
+**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
+
+**Elke andere aflevering.** Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
 
 Begin bij de NOS-feeds op `https://feeds.nos.nl/` (`nosnieuwsalgemeen`, `nosnieuwsbinnenland`, `nosnieuwsbuitenland`, `nosnieuwspolitiek`, `nosnieuwseconomie`, `nosnieuwscultuurenmedia`, `nosnieuwstech` en `nossportalgemeen`). Vul aan met een zoekopdracht per onderwerp en zoek per verhaal de primaire bron, zoals rechtspraak.nl, knmi.nl, cbs.nl, rijksoverheid.nl, een gemeente, een artiest of een club. Doe dit vóór er een script is.
 
@@ -128,6 +133,8 @@ Schrijf alle kandidaten in `redactie/<naam>.md`, ook de afvallers.
 ```
 
 ## 3. Keuze van zes
+
+Bij een internationale weekaflevering ligt de keuze al vast in de ranglijst. Ga dan door met het afleveringsbestand hieronder, met de `id` van elke scène gelijk aan die in de longlist en met `volg.naam`.
 
 De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere vijf. Vul in `redactie/<naam>.md` elk besluit in.
 
@@ -236,7 +243,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 
 ## 8. Controle en conceptversie
 
-1. Render stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op elk moment waarop iets verandert. Kijk op telefoongrootte of namen, stempels, voorwerpen en de headline elkaar niet bedekken en of niets onder de ondertitel verdwijnt.
+1. Controleer eerst of het nieuws nog klopt, volgens Vlak voor de definitieve render in `docs/editorial.md`. Render daarna stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op elk moment waarop iets verandert. Kijk op telefoongrootte of namen, stempels, voorwerpen en de headline elkaar niet bedekken en of niets onder de ondertitel verdwijnt.
 2. Render de conceptversie en controleer haar.
 
    ```bash

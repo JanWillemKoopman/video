@@ -17,10 +17,11 @@ import {controleerCompositie, herhaling, mogelijkheden, type Beelden} from '../s
 import {leesvenster, NA_WISSEL, RUST} from '../src/visuals/leesvenster.ts';
 import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
-import {leesBeelden} from './voorbereiden.ts';
+import {keuzefouten, leesBeelden} from './voorbereiden.ts';
+import {dagwoorden, satellietflits} from '../src/waakhond.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
-type Concept = {werkwijze?: number; selectie?: {berichten?: number}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
+type Concept = {werkwijze?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
   scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; geo?: {soort: string}[]; visuals?: Record<string, unknown>[]; alleenKaart?: {bij: string; tot?: string; waarom: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
@@ -126,6 +127,7 @@ scenes.forEach((s, i) => {
   const zelfde = scenes.findIndex((_, j) => j < i && acties[j].length > 0 && acties[j].join() === acties[i].join());
   if (zelfde >= 0) letOp.push(`Bericht ${zelfde + 1} en ${i + 1} hebben dezelfde animatie op de kaart. Past er bij een van de twee iets eigens?`);
 });
+for (const f of keuzefouten(naam, a)) letOp.push(`${f[0].toUpperCase()}${f.slice(1)}.`);
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
 if (totaal > MAXDUUR) letOp.push('Te lang. Schrap inhoud bij het bericht dat het minst verliest.');
 const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undefined) => scenes.slice(1).forEach((s, i) => {
@@ -146,6 +148,14 @@ scenes.forEach((s, i) => {
   const gezegd = ` ${(s.zinnen ?? []).flatMap((z) => z.tekst.split(/\s+/)).map(kaal).join(' ')} `;
   const {zinnen, periode, bronnen, ...rest} = s as Record<string, unknown>;
   for (const w of new Set(momenten(rest))) if (w !== 'begin' && w !== 'eind' && !gezegd.includes(` ${w.split(/\s+/).map(kaal).join(' ')} `)) letOp.push(`Bericht ${i + 1}: het moment "${w}" komt niet voor in de tekst. De render stopt daarop.`);
+});
+// Een kale luchtfoto zegt niet van wanneer hij is. Bij nieuws lijkt hij dan bewijs van de situatie na de gebeurtenis.
+scenes.forEach((s, i) => {
+  if (((s as {objecten?: {soort: string; voor?: string}[]}).objecten ?? []).some((o) => o.soort === 'luchtfoto' && !o.voor)) letOp.push(`Bericht ${i + 1} toont een luchtfoto zonder datum in beeld. Gebruik bij nieuws het geografische effect satelliet, dat zet de opnamedatum erbij.`);
+});
+scenes.forEach((s, i) => {
+  for (const w of satellietflits((s as {geo?: {soort: string; bij?: string; tot?: string}[]}).geo ?? [])) letOp.push(`Bericht ${i + 1} wisselt op "${w}" van satellietbeeld en toont daar even de gewone kaart. Laat het tweede beeld een paar woorden eerder beginnen.`);
+  for (const t of dagwoorden(s.zinnen ?? [])) letOp.push(`Bericht ${i + 1}: "${t}" klopt alleen op de dag van de opname. Gaat de film later online, pas de zin dan aan.`);
 });
 const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
 for (const s of scenes) for (const t of [s.kop, ...(s.zinnen ?? []).map((z) => z.tekst)]) if (t && CLICHE.test(t)) letOp.push(`"${t}" is een standaardkreet. Gebruik het feit dat verrast.`);

@@ -70,8 +70,8 @@ def spreekvorm(woord: str, lijst: dict) -> str:
 
 
 def foneemgroepen(uitlijning):
-    """Splitst de uitlijning van één zin in woorden: (begin, eind) in samples."""
-    groepen, plek, begin = [], 0, None
+    """Splitst de uitlijning van één zin in woorden: (begin, eind, klanken), met begin en eind in samples."""
+    groepen, plek, begin, klank = [], 0, None, ""
     eind = 0
     for deel in uitlijning:
         n = int(deel.num_samples)
@@ -79,23 +79,76 @@ def foneemgroepen(uitlijning):
             pass
         elif deel.phoneme == " ":
             if begin is not None:
-                groepen.append((begin, eind))
-            begin = None
+                groepen.append((begin, eind, klank))
+            begin, klank = None, ""
         else:
             begin = plek if begin is None else begin
             eind = plek + n
+            klank += deel.phoneme
         plek += n
     if begin is not None:
-        groepen.append((begin, eind))
+        groepen.append((begin, eind, klank))
     return groepen
+
+
+def klinkt(tekst: str) -> str:
+    """Alleen de klanken, zonder klemtoon, lengte en leestekens."""
+    return re.sub(r"[^\w]|[ˈˌːʲ]", "", tekst)
+
+
+def verschil(a: str, b: str) -> int:
+    """Hoeveel klanken er anders zijn."""
+    rij = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        vorige, rij[0] = rij[0], i
+        for j, y in enumerate(b, 1):
+            vorige, rij[j] = rij[j], min(rij[j] + 1, rij[j - 1] + 1, vorige + (x != y))
+    return rij[-1]
+
+
+def leg_naast(klanken: list[list[str]], groepen):
+    """Legt de woorden naast de gemeten groepen. `klanken` bevat per woord zijn gesproken delen.
+
+    Een woord krijgt één of meer groepen, of tot vier woorden delen er één omdat espeak ze aan elkaar plakt, zoals "of the".
+    Alleen binnen zo'n gedeelde groep wordt geschat. Geeft (tijden, zeker) terug, of None als de zin niet past.
+    """
+    W, G = len(klanken), len(groepen)
+    beste = {(0, 0): (0, None)}
+    for i in range(W + 1):
+        for j in range(G + 1):
+            if (i, j) not in beste or i == W:
+                continue
+            kosten = beste[i, j][0]
+            opties = [(1, n) for n in range(1, len(klanken[i]) + 1)] + [(k, 1) for k in range(2, 5)]
+            for k, n in opties:
+                if i + k > W or j + n > G:
+                    continue
+                nieuw = kosten + verschil("".join("".join(x) for x in klanken[i:i + k]), "".join(klinkt(g[2]) for g in groepen[j:j + n]))
+                if (i + k, j + n) not in beste or nieuw < beste[i + k, j + n][0]:
+                    beste[i + k, j + n] = (nieuw, (i, j))
+    totaal = sum(len(x) for w in klanken for x in w)
+    if (W, G) not in beste or beste[W, G][0] > totaal * 0.35:
+        return None
+    stappen, plek = [], (W, G)
+    while plek != (0, 0):
+        vorige = beste[plek][1]
+        stappen.append((vorige, plek))
+        plek = vorige
+    tijden = []
+    for (i, j), (i2, j2) in reversed(stappen):
+        begin, eind = groepen[j][0], groepen[j2 - 1][1]
+        maat = [max(1, sum(map(len, w))) for w in klanken[i:i2]]
+        grens = begin + np.cumsum([0] + maat) / sum(maat) * (eind - begin)
+        tijden += [(int(grens[q]), int(grens[q + 1])) for q in range(i2 - i)]
+    return tijden
 
 
 def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
     """Koppelt gesproken woorden aan schermwoorden.
 
     Een schermwoord kan uit meer gesproken woorden bestaan (BNG wordt 'bee en gee') en
-    espeak plakt soms korte woorden aan elkaar. Dan verdelen we binnen die groep naar
-    het aantal klanken.
+    espeak plakt soms korte woorden aan elkaar. Dan verdelen we alleen binnen die groep naar
+    het aantal klanken. Pas als dat ook niet past, wordt de hele zin geschat.
     """
     aantallen = [max(1, sum(1 for z in stem.phonemize(v) for f in "".join(z).split() if re.search(r"\w", f))) for v in vormen]
     if sum(aantallen) == len(groepen):
@@ -104,6 +157,9 @@ def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
             uit.append((groepen[i][0], groepen[i + n - 1][1]))
             i += n
         return uit, True
+    naast = leg_naast([[klinkt(f) for z in stem.phonemize(v) for f in "".join(z).split() if klinkt(f)] or ["ə"] for v in vormen], groepen)
+    if naast:
+        return naast, True
     klanken = [max(1, sum(len(z) for z in stem.phonemize(v))) for v in vormen]
     begin, eind = groepen[0][0], groepen[-1][1]
     grens = begin + np.cumsum([0] + klanken) / sum(klanken) * (eind - begin)
@@ -214,7 +270,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
             audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
             groepen, schuif = [], 0
             for d in delen:
-                groepen += [(a + schuif, b + schuif) for a, b in foneemgroepen(d.phoneme_alignments)]
+                groepen += [(a + schuif, b + schuif, k) for a, b, k in foneemgroepen(d.phoneme_alignments)]
                 schuif += len(d.audio_float_array)
             tijden, exact = verdeel(woorden, groepen, stem, vormen)
             if not exact:

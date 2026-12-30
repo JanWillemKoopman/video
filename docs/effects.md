@@ -209,7 +209,7 @@ Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met 
 
 | Effect | Demonstratie met | Aflevering |
 | --- | --- | --- |
-| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart |
+| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart. `2026-12-30-wereldweek`, werf in Havana op de kaart |
 | E02 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, in de clip van de Kīlauea, op het bord in Seoul en twee keer op Antelope Reef |
 | E03 | Archieffoto's en Kaliningrad op de kaart | Nog niet |
 | E04 | Archieffoto uit 1977 | Nog niet |
@@ -217,12 +217,12 @@ Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met 
 | E08 | Foto van de haven van Havana | Nog niet als effect, wel als `naar` |
 | E09 | Polygoonfilm van het hoogwater in Limburg | `2026-12-30-week`, lavafontein met de hoogte |
 | E11 | Luchtfoto's uit 2016 en 2025 van PDOK | Nog niet |
-| E13 | Kop van 30 december 2026 | `2026-12-30-dag-v2`, CNN en Nail Olpak. `2026-12-30-week`, bericht op X |
+| E13 | Kop van 30 december 2026 | `2026-12-30-dag-v2`, CNN en Nail Olpak. `2026-12-30-week`, bericht op X. `2026-12-30-wereldweek`, citaat van António Guterres |
 | E15 | Verklaring van de Europese Commissie | `2026-12-30-week`, citaat van Alexandr Wang |
 | E16 | Verklaring van de Europese Commissie | Nog niet |
 | E18 | Telegrambericht van Zelensky | Nog niet |
 | E19 | Cijfers van AP en de Europese Commissie | `2026-12-30-dag-v2`, als `onthul` |
-| E20 | Eurostat, tabel tec00114 | `2026-12-30-week`, 920 naar 1.600 kubieke meter |
+| E20 | Eurostat, tabel tec00114 | `2026-12-30-week`, 920 naar 1.600 kubieke meter. `2026-12-30-wereldweek`, waterstand in Asunción |
 | E21 | Eurostat, tabel tec00114 | `2026-12-30-dag-v2`, geldstromen en tijdlijn. `2026-12-30-week`, adopties per jaar |
 | E22 | Laatste betalingen uit het herstelfonds | `2026-12-30-dag-v2`, drie landen. `2026-12-30-week`, de nul van 2026 |
-| E23 | Dezelfde betalingen | `2026-12-30-week`, zwembad en aandeel cacao |
+| E23 | Dezelfde betalingen | `2026-12-30-week`, zwembad en aandeel cacao. `2026-12-30-wereldweek`, doden en besmettingen door ebola |

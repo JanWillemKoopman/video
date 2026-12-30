@@ -152,6 +152,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | Compositie | In een echte aflevering | In de demonstratie |
 | --- | --- | --- |
 | C01, C02, C03, C06, C07, C08, C11 | Ja, `2026-12-30-week-v2` in NOS | Ja |
-| C04, C05, C09, C10, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
+| C04 | `2026-12-30-wereldweek`, de roeiboot in Asunción en de vrijgelaten krijgsgevangene | Ja |
+| C05, C09, C10, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
 In Default zijn de composities met tests doorgerekend en in de demonstratie bekeken, maar nog niet in een aflevering gebruikt.

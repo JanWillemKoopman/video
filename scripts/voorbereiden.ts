@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {beeldgebruik, type Aflevering, type Beeld} from '../src/aflevering.ts';
+import {keurRanglijst, ranglijstSchema} from '../src/ranglijst.ts';
 import {leesWav} from './geluid.ts';
 
 /** Waar een nog niet vrijgegeven beeld staat in de toestemming. Alleen de gebruiker vraagt en krijgt die. */
@@ -32,6 +33,15 @@ export const statusTekst = (b: Beeldregel) => {
   const t = b.toestemming;
   if (t.status === 'verleend') return `Toestemming verleend door ${t.door} op ${dag(t.datum)}`;
   return {'nog te vragen': 'Toestemming nog te vragen', gevraagd: `Toestemming gevraagd op ${dag(t.datum)}`, geweigerd: `Toestemming geweigerd op ${dag(t.datum)}`}[t.status];
+};
+
+/** Een internationale weekaflevering staat of valt met de nieuwskeuze. Zonder ranglijst die klopt met de berichten is er geen film. */
+export const keuzefouten = (naam: string, a: {selectie?: {bereik?: string}; scenes?: {id?: string}[]}): string[] => {
+  if (a.selectie?.bereik !== 'wereld') return [];
+  const pad = `redactie/${naam}-longlist.json`;
+  if (!existsSync(pad)) return [`een internationale weekaflevering vraagt eerst een ranglijst in ${pad}, zie docs/editorial.md`];
+  const r = ranglijstSchema.safeParse(JSON.parse(readFileSync(pad, 'utf8')));
+  return r.success ? keurRanglijst(r.data, (a.scenes ?? []).map((s) => s.id ?? '')) : r.error.issues.map((i) => `${pad}: ${i.path.join('.')}: ${i.message}`);
 };
 
 /** Voorkeursbeelden uit een publicatie die niet meer in beeld komen. Dat mag alleen bewust, dus elke versie meldt het. */

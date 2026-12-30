@@ -13,7 +13,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py spoor      <aflevering> <id> --via "Den Haag Centraal,Leiden Centraal"
     python scripts/geodata.py lijn       <aflevering> <id> --foto <id van luchtfoto> --pixels "412,300 430,355 ..."
     python scripts/geodata.py zeeroute   <aflevering> <id> --via=-4.02,5.25;4.1,52.4 [--dicht suez]   (schematische vaarweg die alleen over water loopt)
-    python scripts/geodata.py vlak       <aflevering> <id> --vak west,zuid,oost,noord --scene S2C_... --meet water|land|brand [--raak lon,lat]   (gemeten omtrek uit een gedateerde opname, met oppervlakte)
+    python scripts/geodata.py vlak       <aflevering> <id> --vak west,zuid,oost,noord --scene S2C_... --meet water|rivier|land|brand [--raak lon,lat]   (gemeten omtrek uit een gedateerde opname, met oppervlakte)
     python scripts/geodata.py geojson    <aflevering> <id> --bestand /pad/kaart.geojson --bron "..." [--naamveld name] [--grof 0.001]   (vlakken, lijnen of punten van een officiële bron)
     python scripts/geodata.py betwist    <aflevering> <id> --namen "W. Sahara"   (omtrek van een betwist gebied uit Natural Earth, --namen ? toont de lijst)
     python scripts/geodata.py bevingen   <aflevering> <id> --van 2026-01-01 --tot 2026-12-30 --kracht 5 [--vak ...]   (plekken uit de catalogus van de USGS)
@@ -140,17 +140,23 @@ def opname(a):
     from rasterio.vrt import WarpedVRT
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
     w, z, o, n = a.vak
-    m = re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", a.scene)
-    if not m:
+    delen = [(scene, re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", scene)) for scene in a.scene.split(",")]
+    if not all(m for _, m in delen):
         raise SystemExit("Geef --scene als naam van een L2A-opname, bijvoorbeeld S2C_49QEU_20261224_0_L2A. Zoek met https://earth-search.aws.element84.com/v1.")
-    zone, band, vierkant, jaar, maand, dag = m.groups()
-    basis = f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{a.scene}"
+    if len({m.groups()[3:] for _, m in delen}) > 1:
+        raise SystemExit("Alle opnamen in --scene horen van dezelfde dag te zijn. Anders klopt de datum in beeld niet.")
+    jaar, maand, dag = delen[0][1].groups()[3:]
     hoog = round(a.pixels * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
     vorm = rasterio.transform.from_bounds(w, z, o, n, a.pixels, hoog)
 
     def kanaal(naam):
-        with rasterio.open(f"{basis}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=a.pixels, height=hoog, resampling=Resampling.cubic) as v:
-            return v.read(1).astype(np.float32)
+        # Ligt de plek op de rand van twee opnamen, dan vult de tweede alleen wat de eerste niet heeft.
+        uit = np.zeros((hoog, a.pixels), np.float32)
+        for scene, m in delen:
+            zone, band, vierkant = m.groups()[:3]
+            with rasterio.open(f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{scene}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=a.pixels, height=hoog, resampling=Resampling.cubic) as v:
+                uit = np.where(uit > 0, uit, v.read(1).astype(np.float32))
+        return uit
 
     with ThreadPoolExecutor(3) as pool:
         k = np.stack(list(pool.map(kanaal, ("B04", "B03", "B02"))), -1)
@@ -476,7 +482,8 @@ def vlak(a):
     w, z, o, n = a.vak
     hoog = round(a.pixels * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
     vorm = rasterio.transform.from_bounds(w, z, o, n, a.pixels, hoog)
-    banden = {"water": ("B03", "B08"), "land": ("B03", "B08"), "brand": ("B08", "B12")}[a.meet]
+    # Bruin water met veel slib kaatst nabij-infrarood terug en valt met B08 weg. Kortegolf-infrarood (B11) neemt ook dat water op.
+    banden = {"water": ("B03", "B08"), "rivier": ("B03", "B11"), "land": ("B03", "B08"), "brand": ("B08", "B12")}[a.meet]
     som = np.zeros((hoog, a.pixels), np.float32)
     gezien = np.zeros((hoog, a.pixels), bool)
     data = []
@@ -495,7 +502,7 @@ def vlak(a):
         som[nieuw] = ((p - q) / np.maximum(p + q, 1))[nieuw]
         gezien |= nieuw
     # NDWI boven de drempel is water. Bij brand is het de NBR: lage waarden zijn verbrand.
-    masker = {"water": som > a.drempel, "land": som <= a.drempel, "brand": som < a.drempel}[a.meet] & gezien
+    masker = {"water": som > a.drempel, "rivier": som > a.drempel, "land": som <= a.drempel, "brand": som < a.drempel}[a.meet] & gezien
     masker = ndimage.binary_opening(ndimage.median_filter(masker.astype(np.uint8), 5) > 0, iterations=1)
     if a.raak:
         delen, _ = ndimage.label(masker, np.ones((3, 3)))
@@ -526,10 +533,10 @@ def vlak(a):
         punten = rond([(w + (x + 0.5) / a.pixels * (o - w), n - (y + 0.5) / hoog * (n - z)) for x, y in paren], 5)
         bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": punten[len(punten) // 2], "ringen": [punten], "open": True}], "bron": f"Oever door ons gemeten op Sentinel-2 van {datum[2]}-{datum[1]}-{datum[0]}: bevat bewerkte Copernicus Sentinel-gegevens {datum[0]}, opname {a.scene}, https://dataspace.copernicus.eu"})
         return
-    print(f"{datum[2]}-{datum[1]}-{datum[0]}: {km2:.1f} km² {a.meet}, {len(ringen)} ringen, {sum(map(len, ringen))} punten")
+    print(f"{datum[2]}-{datum[1]}-{datum[0]}: {km2:.1f} km² {'water' if a.meet == 'rivier' else a.meet}, {len(ringen)} ringen, {sum(map(len, ringen))} punten")
     groot = vormen[0].representative_point()
     bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": [round(groot.x, 4), round(groot.y, 4)], "ringen": ringen, "km2": round(km2, 1)}],
-               "bron": f"{a.meet.capitalize()} door ons gemeten op Sentinel-2 van {datum[2]}-{datum[1]}-{datum[0]}: bevat bewerkte Copernicus Sentinel-gegevens {datum[0]}, opname {a.scene}, https://dataspace.copernicus.eu"})
+               "bron": f"{'Water' if a.meet == 'rivier' else a.meet.capitalize()} door ons gemeten op Sentinel-2 van {datum[2]}-{datum[1]}-{datum[0]}: bevat bewerkte Copernicus Sentinel-gegevens {datum[0]}, opname {a.scene}, https://dataspace.copernicus.eu"})
 
 
 def geojson(a):
@@ -606,7 +613,7 @@ def main():
         if naam in ("luchtfoto", "satelliet", "opname"):
             o.add_argument("--pixels", type=int, default=2048)
         if naam == "opname":
-            o.add_argument("--scene", required=True)
+            o.add_argument("--scene", required=True, help="een of meer opnamen van dezelfde dag, met komma's")
             o.add_argument("--licht", type=float, default=5960, help="helderheid die wit wordt, houd hem gelijk bij twee dagen die je vergelijkt")
             o.add_argument("--zonder-zee", action="store_true", help="open zee wordt doorzichtig, voor een eiland of rif")
         if naam == "gebouwen":
@@ -627,7 +634,7 @@ def main():
         if naam == "vlak":
             o.add_argument("--vak", type=vak, required=True)
             o.add_argument("--scene", required=True, help="een of meer opnamen van dezelfde dag, met komma's")
-            o.add_argument("--meet", choices=("water", "land", "brand"), required=True)
+            o.add_argument("--meet", choices=("water", "rivier", "land", "brand"), required=True)
             o.add_argument("--drempel", type=float, default=0.0)
             o.add_argument("--raak", type=vak, help="alleen het vlak dat bij deze plek hoort")
             o.add_argument("--pixels", type=int, default=1200)

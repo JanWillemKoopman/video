@@ -4,3 +4,4 @@ pyshp==3.2.0
 shapely==2.2.0
 mapbox-earcut==2.1.0
 rasterio==1.5.2
+scipy==1.18.1

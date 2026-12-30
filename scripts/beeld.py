@@ -182,6 +182,8 @@ def lijstpad(editie: str) -> Path:
 
 def meet(pad: Path) -> dict:
     s = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", str(pad)], capture_output=True, text=True, check=True).stdout)
+    if not s.get("streams"):
+        raise SystemExit(f"{pad.name} heeft geen beeld. Valt het fragment buiten de clip? Geef de hele clip mee, het knippen gebeurt hier.")
     return {"breedte": s["streams"][0]["width"], "hoogte": s["streams"][0]["height"], "duur": float(s["format"].get("duration", 0))}
 
 

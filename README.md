@@ -1,4 +1,4 @@
-# Nederland in 60 seconden
+# Nederland in 60 seconden en The World in 60 Seconds
 
 Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegende aardbol, een Engelse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
 
@@ -29,7 +29,11 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. De internationale weekaflevering The World in 60 Seconds heeft er vier of vijf en gaat over het grootste wereldnieuws. Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+
+```text
+/nieuwe-aflevering internationale weekaflevering in NOS-stijl
+```
 
 ```text
 /nieuwe-aflevering vandaag
@@ -43,7 +47,7 @@ Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 
 /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 ```
 
-Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa negen kandidaten met hun beeld, kiest er zes, schrijft tekst en kaartverhaal, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
+Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Bij de internationale weekaflevering beoordeelt Claude eerst 15 tot 20 gebeurtenissen op nieuwswaarde en zoekt daarna pas beeld. Anders verzamelt Claude circa negen kandidaten met hun beeld en kiest er zes. Daarna volgt dezelfde weg. Claude schrijft tekst en kaartverhaal, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
 
 ### Met je eigen artikelen
 
