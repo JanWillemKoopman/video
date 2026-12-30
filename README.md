@@ -1,6 +1,6 @@
 # Nederland in 60 seconden
 
-Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegende aardbol, een Nederlandse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
+Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegende aardbol, een Engelse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
 
 ## 1. Het proefshot starten
 
@@ -11,7 +11,7 @@ Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegen
 
 Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-30-dag`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
 
-Het proefshot is na ongeveer vijf minuten klaar. Een aflevering van een minuut duurt ongeveer een half uur.
+Het proefshot is na ongeveer vijf minuten klaar. Reken voor een aflevering op ongeveer een half uur.
 
 ## 2. De video en de voice-over downloaden
 
@@ -29,7 +29,7 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering heeft vier berichten en duurt hooguit 60 seconden. Open deze repository in Claude Code en typ een van deze regels.
+Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
 
 ```text
 /nieuwe-aflevering vandaag
@@ -43,11 +43,11 @@ Een nieuwe aflevering heeft vier berichten en duurt hooguit 60 seconden. Open de
 /nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
 ```
 
-Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa zes kandidaten met hun beeld, kiest er vier, schrijft tekst en storyboard, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
+Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Claude verzamelt circa negen kandidaten met hun beeld, kiest er zes, schrijft tekst en kaartverhaal, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
 
 ### Met je eigen artikelen
 
-Zet links achter de opdracht, plak de tekst van een artikel of stuur een bijlage mee. Claude vult aan tot vier berichten.
+Zet links achter de opdracht, plak de tekst van een artikel of stuur een bijlage mee. Claude vult aan tot zes berichten.
 
 ```text
 /nieuwe-aflevering vandaag
@@ -58,8 +58,17 @@ https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 - Wat je aanlevert, is gekozen. Schrijf er ter inspiratie of optioneel bij als Claude het mag laten vallen.
 - Zet er een invalshoek, foto, clip of tijdcode bij als je die wilt.
 - Schrijf erbij dat de volgorde vaststaat als dat zo is. Anders zet Claude het sterkste bericht vooraan.
-- Bij meer dan vier onderwerpen krijg je één korte vraag welke vier het worden.
+- Bij meer dan zes onderwerpen krijg je één korte vraag welke zes het worden.
 - In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
+
+### Vlaggen over landen
+
+Gaat het nieuws echt over landen, dan kan Claude over elk land de vlag laten uitrollen. Bij inzoomen op een plek in een land verdwijnt de vlag. Wil je het zelf bepalen, zet het dan achter de opdracht.
+
+```text
+/nieuwe-aflevering vandaag, met vlaggen
+/nieuwe-aflevering vandaag, zonder vlaggen
+```
 
 | Map | Inhoud |
 | --- | --- |
@@ -77,22 +86,23 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 
 | Wat | Waar |
 | --- | --- |
-| Kop van een verhaal | `kop` in `afleveringen/<naam>.json` |
+| De naam in beeld en in het slot | `naam` in `config/merk.json`. De stem leest de laatste zin van het afleveringsbestand voor |
+| Kop van een verhaal in de bronnenlijst | `kop` in `afleveringen/<naam>.json` |
 | Grote titel aan het begin | `opening` in hetzelfde bestand |
 | Voice-over en ondertitels | `tekst` onder `zinnen`. Er komt dan een nieuwe stem en de timing past zich vanzelf aan |
 | Uitspraak in één aflevering | `uitspraak` in het afleveringsbestand, bijvoorbeeld `"11,7": "elf komma zeven"` |
-| Uitspraak in alle afleveringen | `config/uitspraak.json` |
+| Uitspraak in alle afleveringen | `config/uitspraak-en.json` |
 | Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
 | Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
 | Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `vensters` in het afleveringsbestand |
 | Waarden in een grafiek | `punten` onder `kaartjes` in het afleveringsbestand |
 | Gebouw, route, rook, sneeuw of luchtfoto | `objecten` in het afleveringsbestand |
 | Tempo van één aflevering | `stem` met `tempo` in het afleveringsbestand |
-| Stem en tempo | `stem` en `tempo` in `config/stem.json`. Een hoger getal bij tempo is langzamer |
+| Stem en tempo | `stem` en `tempo` in `config/stem-en.json`. Een hoger getal bij tempo is langzamer |
 
 Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord verschijnt het beeld. Haal je dat woord uit de tekst, dan stopt de render met een melding welk woord ontbreekt.
 
-Een andere Nederlandse stem is bijvoorbeeld `nl_NL-ronnie-medium`. De namen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/nl/nl_NL).
+Andere Engelse stemmen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US). Kijk daar ook naar de licentie, want niet elke stem mag je vrij gebruiken.
 
 ## 5. Toestemming voor een beeld
 
@@ -124,6 +134,8 @@ Ontbreekt een beeld of is het beschadigd, dan toont een testversie een proefvens
 
 ## Goed om te weten
 
+- `proef-verhaal` is de proef van het Engelse verhaaltemplate, met echt nieuws van 28 en 29 december 2026.
+- Afleveringen van vóór 2027 kunnen nog Nederlands zijn en vier berichten hebben. Ze blijven zoals ze waren.
 - `proef-den-haag` is een proefscène van de vernieuwde regie, met de feiten en stem uit de derde versie.
 - De eerdere versies van 29 december staan in `archief/`, zodat je ze kunt vergelijken.
 - De bronnenlijst bevat een blok met beeldcredits dat je zo in de beschrijving kunt plakken.

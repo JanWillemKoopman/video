@@ -70,7 +70,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .cache/piper
-          key: piper-${{ hashFiles('config/stem.json') }}
+          key: piper-${{ hashFiles('config/stem.json', 'config/stem-en.json') }}
 
       - name: Pakketten installeren
         run: |

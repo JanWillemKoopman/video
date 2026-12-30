@@ -5,23 +5,25 @@
  *   node scripts/overzicht.ts 2026-12-30-dag
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
-import {ACTIES, afleveringSchema, BERICHTEN, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
-type Concept = {datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
+type Concept = {werkwijze?: number; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
   scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
 const a = lees<Concept>(`afleveringen/${naam}.json`);
 const scenes = a.scenes ?? [];
-const stem = {...lees<{tempo: number; pauzeTussenZinnen: number}>('config/stem.json'), ...a.stem};
-const uitspraak = {...lees<Record<string, string>>('config/uitspraak.json'), ...a.uitspraak};
+const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3});
+const staart = a.taal === 'en' ? '-en' : '';
+const stem = {...lees<{tempo: number; pauzeTussenZinnen: number}>(`config/stem${staart}.json`), ...a.stem};
+const uitspraak = {...lees<Record<string, string>>(`config/uitspraak${staart}.json`), ...a.uitspraak};
 
 /** Gemeten op de tweede en derde versie van 29 december: seconden spraak per uitgesproken letter bij tempo 1. */
-const PER_LETTER = 0.0685;
+const PER_LETTER = a.taal === 'en' ? 0.0585 : 0.0685;
 const FACTOR: Record<string, number> = {vlot: 0.94, rustig: 1.05, gevolg: 1.07};
 const schat = (z: Zin) => {
   const lijst = {...uitspraak, ...z.uitspraak};

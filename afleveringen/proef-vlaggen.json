@@ -1,0 +1,29 @@
+{
+  "soort": "demo",
+  "titel": "Vlaggenproef, geen nieuws",
+  "werkwijze": 2,
+  "aanloop": 0.5,
+  "uitloop": 1.6,
+  "stem": {"tempo": 0.91, "pauzeTussenZinnen": 0.18},
+  "scenes": [
+    {
+      "id": "proef",
+      "kop": "Proef met vlaggen",
+      "zinnen": [
+        {"tekst": "Dit is een proef met vlaggen op de kaart."},
+        {"tekst": "Over Oekraïne rolt de vlag uit, en daarna over Rusland."},
+        {"tekst": "Op de grens zie je vuur over en weer, als schematische animatie."}
+      ],
+      "camera": [
+        {"op": "begin", "naar": {"plaats": [20, 50], "breedte": 4200, "kanteling": 16, "hoogte": 0.5}},
+        {"op": "proef", "naar": {"plaats": [34.5, 49.6], "breedte": 1900, "kanteling": 22, "hoogte": 0.52}, "duur": 1.8},
+        {"op": "Op de grens", "naar": {"plaats": [36.5, 50.2], "breedte": 1050, "kanteling": 34, "hoogte": 0.54}, "duur": 1.8}
+      ],
+      "objecten": [
+        {"soort": "vlag", "land": "Oekraïne", "bij": "Oekraïne"},
+        {"soort": "vlag", "land": "Rusland", "bij": "daarna", "vak": [30, 44, 50, 59]},
+        {"soort": "front", "bij": "vuur", "eerder": 0.4, "tussen": ["Oekraïne", "Rusland"], "bijschrift": "Schematische weergave op de landgrens"}
+      ]
+    }
+  ]
+}

@@ -29,6 +29,12 @@ for s, t in zip(a["scenes"], tijdlijn["scenes"]):
     if not s.get("kop"):
         continue
     momenten = {round(moment(t, r["op"]) + 0.35, 2): r["kijker"] for r in s.get("draaiboek", [])}
+    if not s.get("draaiboek"):
+        # Het verhaaltemplate heeft geen los draaiboek. Elke handeling op de kaart is dan een moment.
+        for o in s.get("objecten", []) + s.get("kaartjes", []) + s.get("vensters", []):
+            tijd = round(moment(t, o.get("raakBij") or o["bij"]) + 0.6, 2)
+            if all(abs(tijd - m) > 0.7 for m in momenten):
+                momenten[tijd] = o.get("vorm") or o.get("beeld") or o["soort"]
     antwoord = s.get("verhaal", {}).get("antwoordBij")
     if antwoord:
         momenten[round(moment(t, antwoord) + 0.35, 2)] = f"ANTWOORD op: {s['verhaal']['vraag']}"

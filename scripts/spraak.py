@@ -31,7 +31,8 @@ BASIS = Path(__file__).resolve().parent.parent
 VOORDRACHT = {"vlot": 0.94, "rustig": 1.05, "gevolg": 1.07}
 # Zoveel harder klinkt een woord met nadruk, in decibel.
 NADRUK = 2.5
-MAXDUUR = 60
+# Per werkwijze, dezelfde getallen als FORMAT in src/aflevering.ts.
+MAXDUUR = {2: 60, 3: 75}
 MODELLEN = BASIS / ".cache" / "piper"
 
 
@@ -112,14 +113,14 @@ def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
 def vingerafdruk(aflevering: dict) -> str:
     """Alles in de aflevering zelf wat je hoort van de stem. Beeld, camera en geluidseffecten tellen niet mee."""
     zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk") if k in z}
-    deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop") if k in aflevering},
+    deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
             "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), "zinnen": [zin(z) for z in s["zinnen"]]} for s in aflevering["scenes"]]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def standaard(aflevering: dict) -> bool:
     """Zelfde regel als isStandaard in src/aflevering.ts."""
-    return aflevering["soort"] == "nieuws" and aflevering.get("werkwijze") == 2 and "proefscene" not in aflevering
+    return aflevering["soort"] == "nieuws" and aflevering.get("werkwijze", 1) >= 2 and "proefscene" not in aflevering
 
 
 def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur: float, vast: bool, hergebruikt: bool):
@@ -145,8 +146,9 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
             raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
         return
     print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
-    if duur > MAXDUUR:
-        raise SystemExit(f"Te lang, hooguit {MAXDUUR} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
+    grens = MAXDUUR[aflevering["werkwijze"]]
+    if duur > grens:
+        raise SystemExit(f"Te lang, hooguit {grens} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
     if vast and not hergebruikt:
         opname.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "flac", "-compression_level", "8", "-map_metadata", "-1", opname / "voice-over.flac"], check=True)
@@ -170,8 +172,9 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
     from piper_tts import PiperVoice
     from piper_tts.config import SynthesisConfig
 
-    instelling = {**lees(BASIS / "config" / "stem.json"), **aflevering.get("stem", {})}
-    uitspraak = {**lees(BASIS / "config" / "uitspraak.json"), **aflevering.get("uitspraak", {})}
+    staart = "-en" if aflevering.get("taal") == "en" else ""
+    instelling = {**lees(BASIS / "config" / f"stem{staart}.json"), **aflevering.get("stem", {})}
+    uitspraak = {**lees(BASIS / "config" / f"uitspraak{staart}.json"), **aflevering.get("uitspraak", {})}
     werk = BASIS / "public" / "werk" / invoer.stem
     werk.mkdir(parents=True, exist_ok=True)
 

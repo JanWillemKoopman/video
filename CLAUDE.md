@@ -1,15 +1,18 @@
 # Nederland in 60 seconden
 
-Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een Nederlandse Piper-stem.
+Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een Piper-stem.
 
-Voor Nederlandstalige jongeren van 14 tot en met 20 jaar op TikTok en Instagram Reels. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
+Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De documentatie, code en redactie blijven Nederlands. De naam voor in beeld is nog niet gekozen en komt in `config/merk.json`.
+
+Voor Nederlandse jongeren van 14 tot en met 20 jaar op TikTok en Instagram Reels. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
 ## Waar wat staat
 
 | Bestand | Bevat |
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
-| `docs/regie.md` | Smaak en visuele keuzes. Lees dit vóór elke keuze over kop, stem, beeld, kaart, animatie, geluid of timing |
+| `docs/verhaal.md` | De vorm van elke nieuwe aflevering: vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
+| `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
 
 Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere bestanden naar.
@@ -18,12 +21,13 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 ### Format
 
-- Een nieuwe aflevering heeft precies vier nieuwsberichten, in het Nederlands verteld, en duurt hooguit 60 seconden. Het schema dwingt dit af bij `"werkwijze": 2`. Eerdere afleveringen houden hun eigen aantal.
+- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
 - Internationaal nieuws past als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
-- Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot vier en vervangt zo'n keuze alleen in overleg.
+- Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
-- Elk bericht heeft een animatie op de kaart die het nieuws naspeelt op de echte plek. Bestaat er nog geen passende, dan wordt die gebouwd. De aanpak en de goedgekeurde voorbeelden staan in `docs/regie.md` onder De animatie op de kaart. Het schema dwingt dit af.
-- De film opent met het eerste bericht en sluit met de conclusie van het vierde, met de bronregel in datzelfde beeld.
+- De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. Er is bijna nooit stilstand en er staat altijd een tweede beeld bij, zoals een clip, foto, headline, getal of grafiek. `src/ritme.ts` controleert dat vóór de render.
+- Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
+- De film opent met het eerste bericht en sluit met het volgscherm. De bronnen staan in de bronnenlijst voor de beschrijving.
 
 ### Feiten
 
@@ -49,12 +53,15 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 - `afleveringen/<naam>.json` bevat alle inhoud. Het schema met uitleg per veld staat in `src/aflevering.ts`.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
-- `config/stem.json` kiest de stem. `config/uitspraak.json` bevat uitspraakregels voor alle afleveringen.
-- `scripts/overzicht.ts` zet de vier berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
+- `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
+- `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
-- `src/kaart/acties.ts` bevat de animaties op de kaart, zoals de grenscontrole, de dozen en het dartbord. `docs/kaartanimaties.jpg` laat zien hoe ze eruit horen te zien.
+- `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
+- `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
+- `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
+- `src/kaart/vlag.ts` tekent de uitrollende vlag en het front, `src/kaart/vlaggen.ts` bevat de vlaggen zelf. Wanneer een vlag past, staat in `docs/regie.md`.
 - `scripts/spraak.py` maakt de stem en meet de woordtijden.
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.

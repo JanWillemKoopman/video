@@ -11,19 +11,25 @@ import numpy as np
 
 BASIS = Path(__file__).resolve().parent.parent
 B, H, FPS = 108, 192, 10
-# Ondertitels staan tussen 1300 en 1500 van de 1920 beeldlijnen.
-ONDERTITEL = slice(int(1290 / 1920 * H), int(1510 / 1920 * H))
+# Ondertitels staan tussen 1300 en 1500 van de 1920 beeldlijnen, in het verhaaltemplate bovenaan tussen 250 en 370.
+def band(naam: str) -> slice:
+    a = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
+    van, tot = (250, 370) if a.get("werkwijze") == 3 else (1290, 1510)
+    return slice(int(van / 1920 * H), int(tot / 1920 * H))
+
+
 LANGST = 1.2
 
 
-def stiltes(film: Path) -> tuple[list[tuple[float, float]], np.ndarray]:
+
+def stiltes(film: Path, ondertitel: slice) -> tuple[list[tuple[float, float]], np.ndarray]:
     """Periodes waarin minder dan anderhalf procent van het beeld duidelijk verandert. Geijkt op 2026-12-29-v2, die te stil was."""
     ruw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(film), "-vf", f"fps={FPS},scale={B}:{H}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     f = np.frombuffer(ruw, np.uint8).reshape(-1, H, B).astype(np.int16)
     # Over een halve seconde vergelijken, zodat een rustige camerabeweging ook meetelt.
     stap = FPS // 2
     verschil = np.abs(f[stap:] - f[:-stap])
-    verschil[:, ONDERTITEL] = 0
+    verschil[:, ondertitel] = 0
     deel = (verschil > 8).mean(axis=(1, 2))
     uit, begin = [], None
     for i, stil in enumerate(np.append(deel < 0.015, False)):
@@ -38,7 +44,7 @@ def stiltes(film: Path) -> tuple[list[tuple[float, float]], np.ndarray]:
 if __name__ == "__main__":
     naam = sys.argv[1]
     uit = Path(sys.argv[2]) if len(sys.argv) > 2 else BASIS / "uitvoer" / naam
-    stil, deel = stiltes(uit / f"{naam}.mp4")
+    stil, deel = stiltes(uit / f"{naam}.mp4", band(naam))
     tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
     for s in tijdlijn["scenes"]:
         d = deel[int(s["begin"] * FPS):int(s["eind"] * FPS)]

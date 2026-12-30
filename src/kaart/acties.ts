@@ -2,6 +2,7 @@ import {BREED, FPS, HOOG, kleur, letter} from '../thema.ts';
 import {blok, gloed, kader, pad, rechthoek, tekenVlakken, type Doek, type Kader, type Plat, type Scherm, type Vlak} from './blok.ts';
 import {klem, toeval, verloop, type GeoVan} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
+import {front, vlag, type FrontObject, type VlagObject} from './vlag.ts';
 
 type Duur = {van: number; tot: number};
 type Pijl = {naam: string; onderregel?: string; kleur: 'oranje' | 'groen'; raakVan: number; valtVan: number; plek: Plat};
@@ -16,7 +17,9 @@ export type Actie =
   | (Duur & {soort: 'inslag'; plaats: Plat; maat: number})
   | (Duur & {soort: 'oordeel'; plaats: Plat; naam?: string; teken: 'kruis' | 'vink'})
   | (Duur & {soort: 'dartbord'; plaats: Plat; maat: number; pijlen: Pijl[]})
-  | (Duur & {soort: 'sterretje'; plaats: Plat});
+  | (Duur & {soort: 'sterretje'; plaats: Plat})
+  | VlagObject
+  | FrontObject;
 type Teken = {x: Doek; lens: Lens; f: number};
 
 const ROOD = '#E4342B';
@@ -657,7 +660,7 @@ const sterretje = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'sterretje'}>)
   x.restore();
 };
 
-export const isActie = (o: {soort: string}): o is Actie => ['controle', 'politie', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'sterretje'].includes(o.soort);
+export const isActie = (o: {soort: string}): o is Actie => ['controle', 'politie', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'sterretje', 'vlag', 'front'].includes(o.soort);
 export const tekenActie = (laag: Teken, o: Actie) => {
   // Alles verdwijnt vloeiend, behalve wat tot het einde van de film blijft staan.
   laag.x.globalAlpha = klem((o.tot - laag.f) / 6);
@@ -670,5 +673,7 @@ export const tekenActie = (laag: Teken, o: Actie) => {
   else if (o.soort === 'inslag') inslag(laag, o);
   else if (o.soort === 'oordeel') oordeel(laag, o);
   else if (o.soort === 'dartbord') dartbord(laag, o);
+  else if (o.soort === 'vlag') vlag(laag, o);
+  else if (o.soort === 'front') front(laag, o);
   else sterretje(laag, o);
 };

@@ -1,0 +1,13 @@
+{
+  "stem": "en_US-norman-medium",
+  "bron": "https://huggingface.co/rhasspy/piper-voices/resolve/b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+  "sha256": {
+    "en_US-norman-medium.onnx": "b9739443232a80a59c7d18810dd856899bf16a7964725f5ab81ea49b1351cb71"
+  },
+  "tempo": 1.02,
+  "variatie": 0.6,
+  "ritmevariatie": 0.6,
+  "toevalsgetal": 60,
+  "pauzeTussenZinnen": 0.26,
+  "doelLufs": -14
+}

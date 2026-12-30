@@ -1,35 +1,35 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe aflevering van Nederland in 60 seconden met precies vier nieuwsberichten, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe aflevering van Nederland in 60 seconden met precies zes nieuwsberichten in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
 
-De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md` en de smaak in `docs/regie.md`. Lees beide eerst. De velden staan met uitleg in `src/aflevering.ts`.
+De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. Lees ze alle drie eerst. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
 | 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
-| 2. Kandidaten met beeld | `redactie/<naam>.md` met circa zes kandidaten |
-| 3. Keuze van vier | Vier berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
-| 4. Script en storyboard samen | Tekst, animatie op de kaart en beeld per bericht |
-| 5. Het geheel beoordelen | Eén overzicht met vier regels, volgorde vastgesteld |
-| 6. Stem | Gemeten woordtijden, hooguit 60 seconden |
-| 7. Montage | Alles op zijn woord |
+| 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
+| 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
+| 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat |
+| 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
+| 6. Stem | Gemeten woordtijden, hooguit 75 seconden |
+| 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
 
 ## Wie doet wat
 
-De hoofdsessie kiest de vier berichten en is de enige die het afleveringsbestand, `redactie/` en `beeld.json` schrijft. De rollen hieronder kan zij zelf vervullen of aan subagents geven.
+De hoofdsessie kiest de zes berichten en is de enige die het afleveringsbestand, `redactie/` en `beeld.json` schrijft. De rollen hieronder kan zij zelf vervullen of aan subagents geven.
 
 | Rol | Krijgt | Levert | Wanneer |
 | --- | --- | --- | --- |
 | Nieuwsonderzoeker | Periode, peildatum en een deel van de kandidaten, met de wensen van de gebruiker | De nieuwsvelden van stap 2 per kandidaat, als tekst | Stap 2, hooguit drie tegelijk |
 | Beeldredacteur | Een kandidaat met gecontroleerde feiten | Het beste beeld en hooguit twee reserves, met link, credit, tijdcode en één zin motivatie. Rangschikt alleen op de vragen onder Het beeld kiezen in `docs/regie.md` en noemt geen licenties | Stap 2, naast de nieuwsonderzoeker |
-| Scriptredacteur | De vier gecontroleerde kandidaten | Kop, tekst en `verhaal` met speelrichting | Stap 4 |
-| Beeldregisseur | Dezelfde vier kandidaten en de tekst | De animatie op de kaart per bericht, met `handeling`, `overgang`, `draaiboek` en `geluiden` | Stap 4, samen met de scriptredacteur |
-| Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md` en `docs/regie.md` | Antwoord op de controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
+| Scriptredacteur | De zes gecontroleerde kandidaten | Engelse tekst en `verhaal` | Stap 4 |
+| Beeldregisseur | Dezelfde zes kandidaten en de tekst | Per zin de handeling op de kaart en het tweede beeld, met `handeling` | Stap 4, samen met de scriptredacteur |
+| Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md`, `docs/verhaal.md` en `docs/regie.md` | Antwoord op de controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
 
 Een feit dat niet in de gecontroleerde kandidaten staat, komt er bij script of beeld niet alsnog in. Ga dan terug naar de bron. Renderen gebeurt alleen met de bestaande scripts.
 
@@ -45,7 +45,7 @@ Kijk eerst hoe laat het is met `TZ=Europe/Amsterdam date`.
 | Vandaag, dagelijks, dageditie | `dag` | Vandaag en gisteren, voor het nieuws van de afgelopen 24 uur | `<datum>-dag` |
 | Deze week, weekoverzicht of niets bijzonders | `week` | Vandaag en de zes dagen ervoor | `<datum>-week` |
 
-- Zoek bij een dag nooit verder terug, ook niet als er weinig nieuws is. Vind je geen vier goede berichten, meld dat dan en vraag of de periode ruimer mag.
+- Zoek bij een dag nooit verder terug, ook niet als er weinig nieuws is. Vind je geen zes goede berichten, meld dat dan en vraag of de periode ruimer mag.
 - `datum` is de laatste dag van de periode. Loopt een gevraagde periode door in de toekomst, dan eindigt ze vandaag.
 - `peildatum` is de dag waarop je de feiten voor het laatst hebt nagekeken. Zet het tijdstip in `bronnenGeraadpleegd` en de vraag van de gebruiker in `opdracht`.
 - Bestaat de naam al, zet er dan `-v2` achter.
@@ -60,10 +60,10 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
    | Gekozen | Wat je doet |
    | --- | --- |
-   | Geen | Je kiest er zelf vier |
-   | Een, twee of drie | Die staan vast. Je vult zelf aan tot vier andere gebeurtenissen |
-   | Vier | De inhoud ligt vast. Zoek geen andere kandidaten |
-   | Meer dan vier | Leg één korte keuze voor welke vier het worden, met je aanbeveling. Wacht op het antwoord |
+   | Geen | Je kiest er zelf zes |
+   | Een tot en met vijf | Die staan vast. Je vult zelf aan tot zes andere gebeurtenissen |
+   | Zes | De inhoud ligt vast. Zoek geen andere kandidaten |
+   | Meer dan zes | Leg één korte keuze voor welke zes het worden, met je aanbeveling. Wacht op het antwoord |
 
 3. Gaf de gebruiker een volgorde, leg die dan vast met `plek`. Anders kies jij in stap 5.
 4. Schrijf een gevraagde invalshoek, foto, clip of tijdcode in `wens`. Neem die mee in de beeldresearch en het storyboard. Klopt een wens niet met wat het beeld laat zien, meld dat dan.
@@ -77,12 +77,12 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
 ## 2. Kandidaten met hun beeld
 
-Reken op circa zes kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
+Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
 
 Begin bij de NOS-feeds op `https://feeds.nos.nl/` (`nosnieuwsalgemeen`, `nosnieuwsbinnenland`, `nosnieuwsbuitenland`, `nosnieuwspolitiek`, `nosnieuwseconomie`, `nosnieuwscultuurenmedia`, `nosnieuwstech` en `nossportalgemeen`). Vul aan met een zoekopdracht per onderwerp en zoek per verhaal de primaire bron, zoals rechtspraak.nl, knmi.nl, cbs.nl, rijksoverheid.nl, een gemeente, een artiest of een club. Doe dit vóór er een script is.
 
 1. Lees de bronnen zelf. Controleer cijfers, namen, plaatsen en datums. Houd gebeurtenis en publicatie uit elkaar. Spreken bronnen elkaar tegen, kies dan de voorzichtige formulering.
-2. Zoek per serieuze kandidaat het beste beeld op het hele openbare internet. Begin bij de oorspronkelijke publicatie en kijk ook bij persbureaus, fotografen, regionale omroepen, officiële kanalen, YouTube, TikTok, X, Instagram en ooggetuigen. Zoek op de gebeurtenis met de plaats en de datum, in het Nederlands en in de taal van het land.
+2. Zoek per serieuze kandidaat het beste beeld op het hele openbare internet. Begin bij de oorspronkelijke publicatie en kijk ook bij persbureaus, fotografen, regionale omroepen, officiële kanalen, YouTube, TikTok, X, Instagram en ooggetuigen. Zoek op de gebeurtenis met de plaats en de datum, in het Nederlands, het Engels en de taal van het land.
 
    ```bash
    python scripts/beeld.py artikel https://... --tekst
@@ -110,16 +110,16 @@ Schrijf alle kandidaten in `redactie/<naam>.md`, ook de afvallers.
 - Bevestigd: de feiten, met link en publicatiedatum
 - Voorbehoud: wat nog niet vaststaat
 - Beste beeld: wat er concreet op te zien is, met link, onderschrift, maker, datering, tijdcode en één zin motivatie
-- Animatie op de kaart: wat er op de echte plek gebeurt, met begin, verandering en eind, en welke bron dat beschrijft
+- Op de kaart: de twee of drie stappen van het verhaal, elk met een werkwoord, een plek en de bron die dat beschrijft
 - Eerder gebracht: nee, of in welke editie en wat er nu nieuw is
 - Besluit: gekozen of afgevallen, met de reden
 ```
 
-## 3. Keuze van vier
+## 3. Keuze van zes
 
-De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere drie. Vul in `redactie/<naam>.md` elk besluit in.
+De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere vijf. Vul in `redactie/<naam>.md` elk besluit in.
 
-Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 2`, `selectie` en vier scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
+Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
 
 Leg per bericht het gekozen beeld vast, wat de licentie ook is.
 
@@ -133,21 +133,23 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 - Heb je het bestand openbaar kunnen ophalen, zonder inlog, betaalmuur of andere blokkade te omzeilen, dan zet `--bestand` een gemerkte kopie in het concept. Die blijft in `prive/`.
 - De status is vanzelf nog te vragen. Doe geen licentieonderzoek en vraag niets aan makers.
 - Staat het beste beeld toevallig op Wikimedia Commons of Open Beelden, gebruik dan `zoek` en `haal`. Het komt dan direct in de aflevering. Wikimedia vraagt soms minuten rust, het script wacht die af.
-- Klopt onderwerp, plaats of productversie niet aantoonbaar, kies dan een ander beeld. Een bronkaart telt niet als beeld. Bestaat er nergens passend beeld, kies dan een andere kandidaat. Bij een onderwerp van de gebruiker overleg je eerst.
+- Klopt onderwerp, plaats of productversie niet aantoonbaar, kies dan een ander beeld. Een headline of getal vervangt het echte beeld niet. Bestaat er nergens passend beeld, kies dan een andere kandidaat. Bij een onderwerp van de gebruiker overleg je eerst.
 
-## 4. Script en storyboard samen
+## 4. Script en kaart samen
 
-Werk per bericht tekst en beeld tegelijk uit, met `docs/regie.md` ernaast.
+Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin, volgens `docs/verhaal.md`.
 
-1. Schrijf de kop en vul `verhaal` in met een kijkersvraag, een verrassend feit en een direct gevolg. Zet in `moment` wat de kijker wil zien, in `antwoordBij` het woord waarop het antwoord komt en in `gevoel` en `speelrichting` hoe het klinkt. Kies met welke van de drie of met welke situatie de stem opent.
-2. Bedenk de animatie op de kaart, volgens De animatie op de kaart in `docs/regie.md`. Bekijk eerst `docs/kaartanimaties.jpg`. Dit is het hart van elk bericht en geen versiering achteraf.
-   - Past er een bestaande animatie, zet die dan in `objecten`. De voorraad staat in de tabel in `docs/regie.md`.
-   - Past er geen, bouw er dan een. Teken haar in `src/kaart/acties.ts` met de vormen uit `src/kaart/blok.ts`. Voeg de velden en gesproken momenten toe in `src/aflevering.ts`, ook in `ACTIES` en `objectMomenten`, en koppel ze in `src/Video.tsx`. Zet haar daarna in de tabel in `docs/regie.md`.
-   - Geef de animatie minstens één eigen regel met `"vorm": "object"` in `draaiboek`, op het woord waar het om draait. Het schema weigert een bericht zonder.
-3. Leg diezelfde animatie in `handeling` vast. Wat ziet de kijker eerst, wat verandert er en hoe eindigt het? Leg in `overgang` vast hoe de kijker er komt.
-4. Schrijf `zinnen`. Reken op 110 tot 135 woorden voor de hele aflevering. Toets elke zin aan de bron, ook de vraag. Zet getallen en afkortingen in `uitspraak` zoals ze moeten klinken.
-5. Vul `idee` en `draaiboek` in. Elke regel hangt aan een gesproken woord (`op`) en zegt bij `kijker` wat op dat woord al herkenbaar in beeld is.
-6. Haal de geodata op die de handeling nodig heeft. Zoek bij een gebouw het adres in de BAG op en vergelijk het 3D-model met een foto van nu, want gebouwen worden soms gesloopt. Let bij luchtfoto's op waterstand en seizoen.
+1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welk tweede beeld eronder staat. Zet die in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
+2. Kies per handeling iets uit de bibliotheek in `docs/verhaal.md`. Past er niets echt, bouw dan een nieuwe zoals daar staat. Kijk welke animaties de laatste twee afleveringen gebruikten en wissel af.
+
+   ```bash
+   jq -r 'select(.werkwijze == 3 and .soort == "nieuws") | .datum as $d | .scenes[] | [$d, .id, ([.objecten[] | .soort + ":" + (.vorm // "")] | unique | join(" "))] | @tsv' afleveringen/*.json | sort | tail -12
+   ```
+
+3. Laat het gevolg van elke stap staan en laat de volgende erop doorbouwen. Geef een voorwerp alleen een `tot` als het verhaal echt verder gaat.
+4. Schrijf `zinnen` in het Engels, 185 tot 205 woorden voor de hele film. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
+5. Vul `verhaal` en `handeling` in. `kernclaim`, `verhaal` en `handeling` zijn voor de redactie en blijven Nederlands. Alles wat in beeld komt is Engels.
+6. Zoek de coördinaten van elke plek op. Haal alleen geodata op als de handeling dichterbij komt dan het gewone kaartbeeld aankan.
 
    ```bash
    pip install -r requirements-kaart.txt
@@ -156,7 +158,7 @@ Werk per bericht tekst en beeld tegelijk uit, met `docs/regie.md` ernaast.
 
 ## 5. Het geheel beoordelen
 
-Zet de vier berichten naast elkaar voordat er een definitieve stem is.
+Zet de zes berichten naast elkaar voordat er een definitieve stem is.
 
 ```bash
 node scripts/overzicht.ts <naam>
@@ -167,9 +169,9 @@ Neem vier beslissingen en verwerk ze in het bestand.
 1. Welk bericht opent? Een volgorde van de gebruiker staat vast. De volgorde van `scenes` is de volgorde van de film.
 2. Waar lijken berichten onbedoeld op elkaar? Pas de minst passende opening aan.
 3. Waar mag de kijker zelf iets ontdekken, en is daar tijd voor?
-4. Speelt elke animatie op de kaart het nieuws na, en zijn de vier onderling echt anders? Het overzicht zet ze onder elkaar.
+4. Speelt elke animatie op de kaart het nieuws na, en zijn de zes onderling echt anders? Het overzicht zet ze onder elkaar.
 
-Het overzicht noemt ook een laat of ontbrekend antwoord, vier keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de 60 seconden komt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
+Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de 75 seconden komt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
 
 ## 6. Stem
 
@@ -177,49 +179,39 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, vier keer hetzelfde gev
 python scripts/spraak.py afleveringen/<naam>.json
 ```
 
-- Laat `stem` op `tempo` 0.91 en `pauzeTussenZinnen` 0.18 staan, met `aanloop` 0.15 en `uitloop` 0.8. Gebruik `voordracht` (`vlot`, `rustig` of `gevolg`), `nadruk` en `pauze` bij een paar zinnen.
-- Het script noemt de duur per bericht en stopt boven 60 seconden. Schrap dan inhoud.
+- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Gebruik `aanloop` 0.25 en `uitloop` 1.6.
+- Het script noemt de duur per bericht en stopt boven 75 seconden. Schrap dan inhoud.
+- Klinkt een Nederlandse naam verkeerd, schrijf hem dan in `uitspraak` zoals een Engelstalige hem zou lezen.
 - Meet daarna of de speelrichting terug te horen is, want je kunt zelf niet luisteren. Eindigt een vraag niet omhoog of hebben alle zinnen hetzelfde tempo, pas dan eerst de tekst aan.
 
    ```bash
    python scripts/voordracht.py <naam>
    ```
 
-- Leg `public/werk/<naam>/tijdlijn.json` naast het draaiboek en controleer of elke actie tijd heeft.
+- Open `public/werk/<naam>/tijdlijn.json` en leg elke handeling op haar woord.
 
 ## 7. Montage
 
-- **Opening.** Begint de film op de kaart, geef `opening` dan een `onderregel`, zodat de nieuwskop vrij boven de horizon staat. Begint hij met een foto of grafiek, laat `opening` dan weg, zet `kopBij` op `begin` en laat het venster of de grafiek ook op `begin` starten.
-- **Slot.** Gebruik `afsluiting` voor de bronregel in het laatste nieuwsbeeld.
-- **Buitenland.** `gebied` met de Nederlandse landnaam, zoals Oekraïne. Kom je dichterbij dan 250 kilometer breedte, leg dan eerst ruim satellietbeeld vast met `python scripts/geodata.py satelliet <naam> <id> --vak=west,zuid,oost,noord`.
-- **Treinen.** `"stijl": "spoorbaan"` met per voertuig `stopt`, `richting` en `hervat`. Kies `breedte` en `maat` zo dat twee voertuigen samen in beeld passen, bijvoorbeeld 8 kilometer breed met treinen van 2,35 kilometer. Houd `zweef` met een `zoom` van hooguit 0.02 als er iets remt.
-- **Route.** `spoor` volgt het echte spoor. `verbinding` is een rechte lijn die alleen laat zien welke plaatsen verbonden zijn. Teken alleen een route als de bron een echte verplaatsing beschrijft.
-- **Luchtfoto's vergelijken.** De oude rand als `stippellijn`, de nieuwe als `lijn`, met een `zweef` rond 0.05. Met `lijn` in `geodata.py` leg je een rand vast die je op de foto afleest.
-- **Gebouw.** Vlieg er zo naartoe dat het boven het venster zichtbaar blijft, met `hoogte` rond 0.38. Ligt de handeling onder het venster, kies dan `"plek": "boven"` en `hoogte` rond 0.56.
-- **Plaatsen.** Een opsomming krijgt `"reeks": true`, met hooguit vier namen. Zijn niet alle plaatsen bekend, noem ze dan voorbeelden.
-- **Detail in een foto.** Open de foto, wacht ruim een seconde en laat dan pas `naar` met `kring` komen.
-- **Venster.** Geef het een korte `titel` en zo nodig een `label` met `uitleg`. `"plek": "vol"` neemt het hele scherm. Een persoon krijgt een `rol`.
-- **Bedrag.** `cijfer` met `"overname": true`, `per` en `vanaf`. Laat het venster op dat woord sluiten. Een bevestigd aantal krijgt `"groot": true`.
-- **Grafiek.** `grafiek` met echte waarden in `punten`, de `eenheid` en in `boven` wat er gemeten is en over welke periode. Geef genoemde punten een `bij` en het belangrijkste `"hoofd": true`. Voor temperatuur door de jaren is er `klimaatstreepjes` met `"staven": true` en `overzichtBij`.
-- **Bronkaart.** Met afzender en datum, geschreven als samenvatting en niet als citaat.
-- **Op tijd leesbaar.** Zet `eerder` op 0.2 tot 0.4 bij een venster of cijfer. Een genoemd punt in een grafiek staat er vanzelf op zijn woord.
-- **Geluid.** De beeldregisseur kiest per bericht doorgaans één of twee accenten in `geluiden`, volgens Stem en geluid in `docs/regie.md`. `bij` is het gesproken woord en `actie` de beeldactie die daar begint, dus `camera`, `venster`, `detail`, `cijfer` of `object`. Het accent valt dan op hetzelfde frame als het beeld en schuift mee met de woordtijden. Laat `volume` weg voor het standaardvolume.
+De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier staat alleen wat je in het bestand moet weten.
 
-   ```json
-   "geluiden": [{"soort": "woosh", "bij": "begin", "actie": "camera"}, {"soort": "puls", "bij": "anderhalf", "actie": "cijfer", "volume": 0.12}]
-   ```
-
-- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, geef het venster dan `bronGeluid`, geef de zin ervoor een langere `pauze` en zet geen accent in dat venster. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
+- **Woorden.** `bij`, `op`, `tot` en `raakBij` verwijzen naar een gesproken woord in hetzelfde bericht. Komt het woord vaker voor, dan telt het eerste. Een inslag of klap valt precies op het woord.
+- **Camera.** Elk bericht heeft twee of drie standen in `camera`. `hoogte` en `zweef` kun je weglaten.
+- **Tweede beeld.** `vensters` en `kaartjes` wisselen elkaar af. Laat een getal starten op het woord waar het venster sluit. De headline mag samen met een venster of getal.
+- **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
+- **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.
+- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, geef het venster dan `bronGeluid` en de zin ervoor een langere `pauze`. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
+- **Ritme.** `render.ts` meldt per tijdcode waar iets stilvalt. Los dat op met een sterkere handeling of een kortere zin, niet met versiering.
 
 ## 8. Controle en conceptversie
 
-1. Render stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op alle momenten uit het draaiboek, en van elke kaartanimatie het begin, de verandering en het eind. Leg ze naast `docs/kaartanimaties.jpg`, bekijk ze op telefoongrootte en corrigeer.
+1. Render stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op elk moment waarop iets verandert. Kijk op telefoongrootte of namen, stempels, voorwerpen en de headline elkaar niet bedekken en of niets onder de ondertitel verdwijnt.
 2. Render de conceptversie en controleer haar.
 
    ```bash
    node scripts/render.ts <naam>
    python scripts/controle.py <naam>
    python scripts/kijkblad.py <naam>
+   python scripts/beweging.py <naam>
    ```
 
 3. Controleer het geluid. Zonder render hoor en meet je het al met de eerste twee opdrachten, `controle.py` herhaalt de meting.
