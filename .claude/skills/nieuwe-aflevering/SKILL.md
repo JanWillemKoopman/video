@@ -11,7 +11,7 @@ Waar hieronder zes staat, is dat bij een internationale weekaflevering vier of v
 
 | Stap | Resultaat |
 | --- | --- |
-| 1. Opdracht | De ontwerpstijl in `theme`, `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
+| 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
 | 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
 | 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat |
@@ -56,15 +56,7 @@ Kijk eerst hoe laat het is met `TZ=Europe/Amsterdam date`.
 
 ### Ontwerpstijl
 
-Vraag bij elke video in welke stijl hij komt, ook als het een oude aflevering in een nieuwe render is. Gebruik een pop-up met de keuzes hieronder, als enige vraag en vóór het zoeken. Sla de vraag alleen over als de gebruiker de stijl al in dezelfde opdracht noemt.
-
-| Keuze | `theme` | Uitleg bij de keuze |
-| --- | --- | --- |
-| Default | `default` | Satellietbeeld, donkere ruimte, oranje accenten en grote filmtitels |
-| NOS | `NOS` | Lichte kaart met duidelijke grenzen, zwarte koppen op wit en rode accenten |
-| Allebei | `default` | Twee films van dezelfde aflevering. Render de tweede met `--theme NOS` |
-
-Leg de keuze vast in `theme`. Zet bij elke opdracht in stap 8 en 9 dezelfde stijl neer, of laat `--theme` weg als het veld klopt. Een nieuw thema in `src/themas/namen.ts` komt ook in deze lijst. Hoe een stijl werkt, staat in `docs/themas.md`.
+Elke video is in de stijl `NOS`. Vraag er niet naar, laat `theme` weg en gebruik nergens `--theme`. Maak ook geen tweede render of vergelijking in een andere stijl. Vraagt de gebruiker om een oude aflevering in een nieuwe render, dan volgt die vanzelf het bestand.
 
 ### Eigen artikelen
 
@@ -138,7 +130,7 @@ Bij een internationale weekaflevering ligt de keuze al vast in de ranglijst. Ga 
 
 De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere vijf. Vul in `redactie/<naam>.md` elk besluit in.
 
-Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `theme`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
+Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `intro`, `outro`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
 
 Leg per bericht het gekozen beeld vast, wat de licentie ook is.
 
@@ -200,7 +192,9 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevo
 python scripts/spraak.py afleveringen/<naam>.json
 ```
 
-- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Gebruik `aanloop` 0.25 en `uitloop` 1.6.
+- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Gebruik `aanloop` 2 en `uitloop` 1.3. De aanloop is de duur van de intro.
+- Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste zin van het laatste bericht `pauze` op ongeveer 1.5 en `volg.eerder` op ongeveer 0.9, zodat de gedachte af is voordat de outro komt.
+- Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
 - Het script noemt de duur per bericht en stopt boven 75 seconden. Schrap dan inhoud.
 - Klinkt een Nederlandse naam verkeerd, schrijf hem dan in `uitspraak` zoals een Engelstalige hem zou lezen.
 - Meet daarna of de speelrichting terug te horen is, want je kunt zelf niet luisteren. Eindigt een vraag niet omhoog of hebben alle zinnen hetzelfde tempo, pas dan eerst de tekst aan.

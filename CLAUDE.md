@@ -31,7 +31,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
-| `docs/verhaal.md` | De vorm van elke nieuwe aflevering: vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
+| `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
@@ -40,7 +40,8 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/roadmap.md` | Het einddoel, de fasen 1 tot en met 6 met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/praktijktest-2026-12-30.md` | De praktijktest na fase 2A.5, met het advies voor fase 2B |
 | `docs/praktijktest-2b-2026-12-30.md` | De praktijktest na fase 2B met een internationale weekaflevering, met het advies voor fase 2C |
-| `docs/themas.md` | De ontwerpstijlen `default` en `NOS`: kiezen, renderen, aanpassen en een nieuwe toevoegen |
+| `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
+| `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
 
@@ -59,8 +60,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 ### Format
 
-- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) heeft er vijf, of vier, en duurt 55 tot 70 seconden. Verder geldt: alleen als de gebruiker voor één editie zelf om minder berichten vraagt, staat dat aantal in `selectie.berichten`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
-- Vraag de gebruiker bij elke video die gemaakt wordt in welke stijl hij komt, `default` of `NOS`, en leg dat vast in `theme`. Het thema verandert nooit inhoud, stem of timing.
+- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) heeft er vijf, of vier, en duurt 55 tot 70 seconden. Vraagt de gebruiker voor één editie om een langere film, dan staat die grens in `selectie.duur`. Verder geldt: alleen als de gebruiker voor één editie zelf om minder berichten vraagt, staat dat aantal in `selectie.berichten`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
+- Elke video is in de stijl `NOS`. Dat gaat vanzelf, dus vraag er niet naar en render, vergelijk of beoordeel nooit in `default`. Die eerste stijl blijft alleen in de code zodat historische afleveringen te renderen zijn.
 - Vraagt de gebruiker om een internationale weekaflevering, dan kiest Claude het belangrijkste wereldnieuws met een ranglijst volgens `docs/editorial.md`, vóór het zoeken naar beeld. Beeld en kaart tellen niet mee in die keuze. Eigen onderwerpen, een land, regio of thema van de gebruiker gaan voor.
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
@@ -69,7 +70,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
 - Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
-- De film opent met het eerste bericht en sluit met het volgscherm. De bronnen staan in de bronnenlijst voor de beschrijving.
+- Elke film opent met de serietitel (`intro`), heeft vóór elk bericht dezelfde herkenbare vlucht met kop (`wissel`) en sluit met de serietitel en de volgknop (`outro`). De stem begint nooit aan een nieuw onderwerp terwijl het vorige beeld er nog staat. De bronnen staan in de bronnenlijst voor de beschrijving.
 
 ### Feiten
 
@@ -99,12 +100,13 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `redactie/<naam>-longlist.json` en `-ranglijst.md` bevatten de gewogen nieuwskeuze van een internationale weekaflevering. `src/ranglijst.ts` rekent en controleert, `scripts/ranglijst.ts` maakt de tabel.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
 - `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
-- `src/themas/` bevat de ontwerpstijlen en `src/plan.ts` het tijdplan dat ze delen. `default` moet pixel voor pixel gelijk blijven als er aan een ander thema wordt gewerkt.
+- `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
+- `src/wissel.ts` bevat de kop bij de wissel en de delen van de film op de klok. De stilte zit in de stem, zie `WISSEL` in `scripts/spraak.py`.
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
 - `src/geo/` bevat de geografische effecten die beide thema's delen: het schema en register in `soorten.ts`, de cijfers in `gegevens.ts`, het rekenwerk in `rekenen.ts`, het tekenen in `teken.ts` en de controle in `controle.ts`. `scripts/geoeffecten.ts` toont ze.
 - `src/visuals/` bevat de 36 visuals en de effecten die beide thema's delen. `scripts/visuals.ts` toont de visuals los in de proefbank en `scripts/effecten.ts` de effecten met echt materiaal. `scripts/composities.ts` toont de composities. `src/visuals/composities.ts` bevat alle plekken en maten en `src/visuals/kaartruimte.ts` controleert of de kaart zichtbaar blijft. `src/visuals/leesvenster.ts` rekent de leestijd en de wissel tussen berichten uit.
@@ -141,7 +143,6 @@ python scripts/kijkblad.py <naam>
 
 - `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
 - `--van` en `--tot` bij `render.ts` renderen een fragment.
-- `--theme NOS` kiest een andere stijl en hoort achter `render.ts`, `controle.py`, `kijkblad.py` en `beweging.py`. Het gaat vóór het veld `theme` in de aflevering.
 - `--publicatie` hoort achter `render.ts` én `controle.py`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
 - In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.

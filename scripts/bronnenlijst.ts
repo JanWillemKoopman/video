@@ -1,5 +1,5 @@
 import {beeldgebruik, isStandaard, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
-import type {Themanaam} from '../src/themas/namen.ts';
+import {kiesThema, type Themanaam} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, type Visual} from '../src/visuals/soorten.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
@@ -20,7 +20,7 @@ const KAART: Record<Themanaam, {regel: string; lijst: string[]}> = {
   },
 };
 
-export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = 'default') => {
+export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = kiesThema(undefined, a)) => {
   const kaart = KAART[thema];
   const r = [`# Bronnen bij ${a.titel}`, ''];
   if (a.soort === 'demo') r.push('**Dit is een demo en geen nieuws.**', '');

@@ -38,7 +38,8 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 - Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
 - De camera duwt en draait na aankomst vanzelf door. Geef alleen een `zweef` als het rustiger moet.
-- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie. Een aflevering die zakt, wordt niet gerenderd.
+- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie, behalve in een gekozen rustpunt.
+- **Een rustpunt** geeft een sterk beeld of een belangrijke uitspraak even de tijd om te landen. Zet het in `rustpunten` met `bij`, `tot` en de reden. Er moet een visual staan, het duurt hooguit drie seconden en een bericht heeft er hooguit twee. Een aflevering die zakt, wordt niet gerenderd.
 
 ## Het tweede beeld
 
@@ -53,32 +54,37 @@ Afleveringen tot en met 30 december 2026 gebruiken nog `vensters` en `kaartjes`.
 
 ## Vaste indeling
 
-Dit is de indeling van `default`. Het thema `NOS` heeft een eigen indeling, zie `docs/themas.md`. De inhoud van het afleveringsbestand is voor beide gelijk.
-
 | Hoogte | Wat |
 | --- | --- |
-| Bovenaan | Ondertitel, hooguit drie woorden tegelijk. Het volgende woord is grijs, woorden uit `accent` zijn oranje |
+| Bovenaan | De kop tijdens een wissel, en daarna de strook met datum en bron van een geografisch effect. Nooit allebei |
 | Midden | De handeling op de kaart. De camera zet de plek vanzelf op 36 procent van de hoogte |
-| Onder het midden | De visual, los boven de kaart |
+| Onder het midden | De visual, los boven de kaart, met de ondertitel eronder. Woorden uit `accent` zijn rood |
 | Onderaan | Leeg, daar staan de knoppen en tekst van de app |
 
-Er staat geen kop boven een bericht. `kop` blijft wel verplicht voor de bronnenlijst en het overzicht. Namen van landen en plaatsen staan in `markeringen`, een stad met `"klein": true`.
+`kop` bij een bericht staat in de bronnenlijst en het overzicht. In beeld staat `wissel.kop`, die korter is. Namen van landen en plaatsen staan in `markeringen`, een stad met `"klein": true`.
 
-## Begin en eind
+## Begin, wissel en eind
 
-- **Begin.** `opening` met een korte regel en één of twee grote woorden, zoals Attack on HAVANA. De handeling loopt dan al en de stem begint meteen. Met `"klok": true` loopt er een klok 24 uur terug.
-- **Tussen berichten** vliegt de camera in ruim een seconde door, dwars over de aarde als dat zo uitkomt. De volgorde ligt vast en gaat vanzelf goed in elke aflevering met `visuals`.
-  1. De laatste visual en alle effecten verdwijnen.
-  2. De camera vertrekt en alle gekleurde landen, namen, pijlen en voorwerpen van het oude bericht doven. Op het laatste frame van dat bericht is de kaart leeg.
-  3. Het land van het nieuwe bericht krijgt kleur en een naam.
-  4. Een derde seconde na de start van het nieuwe bericht mag de eerste visual komen, nooit eerder.
+Een kijker moet voelen dat dit een aflevering van de serie is, dat een verhaal af is en dat er een nieuw begint. Daarom zijn deze drie altijd hetzelfde. Ze horen bij elkaar en het schema weigert er één zonder de andere twee.
 
-  Er komt geen zwart of wit scherm tussen. Zo staat er nooit een foto bij een land waar ze niet bij hoort.
-- **Eind.** De laatste zin is `Follow … for more`, met `volg` op `Follow`. De naam staat in `config/merk.json`. Zolang die leeg is, blijft het scherm neutraal.
+| Deel | Wat je ziet en hoort | Duur | In het bestand |
+| --- | --- | --- | --- |
+| Intro | De serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | 2 seconden (`aanloop`), daarna de eerste vlucht | `intro` |
+| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera over de hele bol naar de nieuwe plek. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | 0,6 seconde rust en 1,5 tot 2,2 seconden vlucht | `wissel` bij elk bericht |
+| Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Ongeveer 5 seconden | `outro` en `volg` |
+
+- **Verdeel de duur naar het verhaal.** `vlucht` is langer als de omschakeling groter is, zoals van de Stille Oceaan naar een man in Oekraïne, en `rust` langer na een zwaar beeld. Onder 1,5 seconde is de kop niet te lezen.
+- **`wissel.kop`** heeft twee tot vijf woorden en vertelt het nieuws. Hij blijft ruim een seconde staan nadat de stem begint. Kijk of hij niet midden in een woordgroep afbreekt.
+- **De eerste woorden** wijzen iets aan wat al in beeld staat. Zegt de stem This man, dan staat zijn foto er op dat moment.
+- **De laatste zin** is `That's the world this week. Follow for the next one.` of iets met dezelfde twee stappen, eerst afsluiten en dan vragen. Alleen Follow is geen einde.
+- De volgorde van doven en opkomen gaat vanzelf goed. Er komt geen zwart of wit scherm tussen en er staat nooit een foto bij een land waar ze niet bij hoort.
+
+Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere wissel van ruim een seconde en het losse volgscherm. Die blijven werken. De intro en outro bouwen voort op de eerste aflevering van 29 december, waar de titel ook achter de horizon stond. Het verslag staat in `docs/praktijktest-montage-2026-12-30.md`.
 
 ## De tekst
 
-- Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf getallen uit zoals ze klinken.
+- Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Zo breekt de ondertitel een getal nooit in tweeën.
+- Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
 - 185 tot 205 woorden voor de hele film. Het grootste bericht staat eerst en is het langst, tot 45 woorden. De andere krijgen er 25 tot 40.
 - Eén tot drie korte zinnen per bericht. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
 - Verbind berichten waar dat klopt, met And of The same group. Verzin geen verband.

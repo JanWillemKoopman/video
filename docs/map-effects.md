@@ -222,7 +222,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ### G09 Ground route
 
@@ -237,7 +237,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `werkelijk` mag alleen met een vastgelegde weg.
 - **Techniek.** De controle weigert meer dan 60 kilometer over zee. Controleer de lengte van een spoorlijn, het net bevat soms omwegen.
 - **Voorbeeld.** `--soort G09`, spoor van Amsterdam naar Utrecht.
-- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ### G10 Route diversion
 
@@ -282,7 +282,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ## Ontwikkelingen in de tijd
 
@@ -299,7 +299,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Tussen twee metingen teken je geen verloop, tenzij `schematisch` met label.
 - **Techniek.** De vorige rand blijft dun staan. De controle vergelijkt km² met de vorm.
 - **Voorbeeld.** `--soort G13`, Antelope Reef in vier metingen.
-- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ### G14 Area reduction
 
@@ -344,7 +344,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
 - **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ### G17 Geographic reconstruction
 
@@ -498,7 +498,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Water op beeld kan ook een rijstveld of meer zijn. Laat de gewone stand zien.
 - **Techniek.** Een beeld heeft een rand. Noem het een deel van de streek als de overstroming doorloopt.
 - **Voorbeeld.** `--soort G26`, een deel van Sindh.
-- **Status.** In een echte aflevering, `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek` en `2026-12-30-wereldweek-v2`.
 
 ### G27 Earthquake
 

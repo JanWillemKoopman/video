@@ -1,38 +1,32 @@
-# Ontwerpstijlen
+# De ontwerpstijl NOS
 
-Dezelfde aflevering kan in meer dan één stijl. Tekst, stem, timing, camera, geluid, beeld en handelingen op de kaart zijn altijd gelijk. Een thema bepaalt alleen hoe het eruitziet.
-
-| Thema | Uiterlijk |
-| --- | --- |
-| `default` | Satellietbeeld, donkere ruimte, oranje accenten en grote filmtitels |
-| `NOS` | Lichte vectorkaart met duidelijke grenzen, zwarte koppen op wit en rood als enige accent |
+`NOS` is de enige actieve stijl, sinds 30 december 2026 op verzoek van de gebruiker. Een lichte vectorkaart met duidelijke grenzen, zwarte koppen op wit en rood als enige accent. Een thema bepaalt alleen hoe het eruitziet en nooit de tekst, stem, timing of feiten.
 
 `NOS` is een interne werknaam. De stijl is geïnspireerd op publieke voorbeelden en gebruikt geen logo, watermerk, lettertype of geluid van de NOS. Zet ook nooit iets in beeld waardoor het lijkt of de NOS de film maakte. De kleuren zijn een eigen keuze en geen officiële huisstijlwaarden.
 
-## Kiezen en renderen
+## Renderen
 
-Vraag de gebruiker bij elke nieuwe aflevering welke stijl het wordt en zet de keuze in het afleveringsbestand als `"theme": "NOS"` of `"theme": "default"`. Zonder dat veld is het `default`.
+Er valt niets te kiezen. Laat `theme` weg in een nieuwe aflevering en gebruik geen `--theme`.
 
 ```bash
-node scripts/render.ts <naam> --theme NOS
-npm run render -- --episode <naam> --theme NOS
-python scripts/controle.py <naam> --theme NOS
-python scripts/kijkblad.py <naam> --theme NOS
-python scripts/beweging.py <naam> --theme NOS
+node scripts/render.ts <naam>
+python scripts/controle.py <naam>
+python scripts/kijkblad.py <naam>
+python scripts/beweging.py <naam>
 ```
 
-- `--theme` gaat vóór het veld in de aflevering. Een onbekende naam stopt met een foutmelding.
-- `default` schrijft naar `uitvoer/<naam>/<naam>.mp4`, zoals altijd. `NOS` schrijft naar `uitvoer/<naam>-NOS/<naam>-NOS.mp4`. Ze overschrijven elkaar nooit.
-- Een andere stijl vraagt geen nieuwe stem, beelden of geodata. Alles onder `opname/`, `public/beeld/` en `public/geo/` wordt gedeeld. Ook de conceptmerken en `--publicatie` werken hetzelfde.
-- `NOS` werkt voor afleveringen met werkwijze 3. Oudere afleveringen blijven in `default`.
-- Op GitHub staat dezelfde keuze bij **Run workflow**, onder thema.
+De film komt in `uitvoer/<naam>-NOS/<naam>-NOS.mp4`.
+
+### De eerste stijl, default
+
+`default` had satellietbeeld, een donkere ruimte en oranje accenten. Hij is gestopt. De code blijft staan voor de tien bestanden die ermee gemaakt zijn, met werkwijze 1 of 2 of met `"theme": "default"` erin. `tests/themas.test.ts` bevat die lijst en hij groeit nooit. Voor elke andere aflevering geeft `--theme default` een foutmelding. Maak geen nieuwe beelden, vergelijkingen of rapportages in deze stijl.
 
 ### Vooraf bekijken
 
 ```bash
-node scripts/render.ts <naam> --theme NOS --beelden 0,5,20
-node scripts/render.ts <naam> --theme NOS --beelden 5 --zones
-npm run studio -- --props='{"naam":"<naam>","theme":"NOS"}'
+node scripts/render.ts <naam> --beelden 0,5,20
+node scripts/render.ts <naam> --beelden 5 --zones
+npm run studio -- --props='{"naam":"<naam>"}'
 ```
 
 `--zones` kleurt de randen waar TikTok, Reels en Shorts hun knoppen zetten. Dat werkt alleen met `--beelden`, dus het komt nooit in een film.
@@ -44,10 +38,10 @@ npm run studio -- --props='{"naam":"<naam>","theme":"NOS"}'
 | `src/themas/namen.ts` | De namen, de keuze en de bestandsnamen |
 | `src/themas/types.ts` | Wat een thema moet leveren |
 | `src/themas/register.ts` | De lijst met thema's |
-| `src/plan.ts` | De aflevering omgerekend naar frames. Elk thema krijgt hetzelfde plan |
+| `src/plan.ts` | De aflevering omgerekend naar frames |
 | `src/kaart/penseel.ts` | Kleuren en materialen voor alles wat op de kaart beweegt, met de waarden van `default` |
-| `src/geo/` | De geografische effecten. Eén tekenlaag, met de kleuren en letters van elk thema |
-| `src/themas/default/` | De compositie van `default`. De lagen staan in `src/lagen/`, de kleuren in `src/thema.ts` |
+| `src/geo/` | De geografische effecten. Eén tekenlaag, met de kleuren en letters van het thema |
+| `src/themas/default/` | Alleen voor historische afleveringen, met `src/lagen/` en `src/thema.ts` |
 | `src/themas/nos/` | Alles van `NOS` |
 
 Schrijf nooit `theme === 'NOS'` in gedeelde code. Is er een verschil nodig, geef het dan een veld in `penseel.ts` of in `Thema`.
@@ -64,9 +58,9 @@ Schrijf nooit `theme === 'NOS'` in gedeelde code. Is er een verschil nodig, geef
 | Wanneer een land kleur krijgt | `nadruk.ts` |
 | Welke namen op de kaart staan en waar | `labels.ts` |
 | Plaats, letter, kleur en schaduw van de visuals | `visualstijl` in `tokens.ts` |
-| De 36 visuals zelf | `src/visuals/`, gedeeld met `default`, zie `docs/visuals.md` |
+| De 36 visuals zelf | `src/visuals/`, zie `docs/visuals.md` |
 | Tekening van lijnen, zones, gebouwen, stempels en materialen | `objecten.ts` |
-| Ondertitel, begin, tekens en slot | `Lagen.tsx` |
+| Ondertitel, kop bij de wissel, serietitel, outro en volgknop | `Lagen.tsx` |
 | De vectorkaart zelf | `Kaart.tsx` en `scripts/atlas.py` |
 
 ### Vaste keuzes van NOS
@@ -87,15 +81,6 @@ Schrijf nooit `theme === 'NOS'` in gedeelde code. Is er een verschil nodig, geef
 pip install -r requirements-kaart.txt
 python scripts/atlas.py
 ```
-
-## Een nieuw thema toevoegen
-
-1. Zet de naam in `THEMANAMEN` in `src/themas/namen.ts`. De scripts lezen hem daar.
-2. Maak `src/themas/<naam>/index.tsx` met een `Thema`. Begin met een kopie van `default/index.tsx` en vervang per keer één laag.
-3. Geef een eigen `penseel` mee voor de voorwerpen op de kaart. Een heel andere tekening van één soort object komt in `eigen`.
-4. Zet het thema in `src/themas/register.ts`, in `KAART` in `scripts/bronnenlijst.ts` en in de keuzelijst van `.github/workflows/video.yml`.
-5. Staan de ondertitels ergens anders, pas dan `band` in `scripts/beweging.py` aan.
-6. Render `proef-verhaal` en een echte aflevering in de nieuwe stijl. Render ook `default` vóór en na de wijziging en vergelijk de beelden, die moeten pixel voor pixel gelijk zijn.
 
 ## Onderzoek achter NOS
 

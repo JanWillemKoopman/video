@@ -25,7 +25,7 @@ aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(enco
 proef = aflevering["soort"] == "proefshot"
 # Zelfde regel als isStandaard in src/aflevering.ts: een vast aantal berichten met een grootste duur per werkwijze.
 standaard = aflevering["soort"] == "nieuws" and aflevering.get("werkwijze", 1) >= 2 and "proefscene" not in aflevering
-grens = 75 if aflevering.get("werkwijze") == 3 else 60
+grens = (aflevering.get("selectie") or {}).get("duur") or (75 if aflevering.get("werkwijze") == 3 else 60)
 if fragment := aflevering.get("proefscene"):
     # Alleen deze scène staat in de film. Tijden tellen dan vanaf het begin van het fragment.
     scene = next(s for s in tijdlijn["scenes"] if s["id"] == fragment["scene"])
@@ -56,7 +56,14 @@ toets(abs(duur - tijdlijn["duur"]) < 0.1, f"duur {duur:.2f} s, voice-over {tijdl
 if standaard:
     toets(duur <= grens, f"hooguit {grens} seconden, namelijk {duur:.2f} s")
     eerste = tijdlijn["scenes"][0]["zinnen"][0]["begin"]
-    toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
+    if "intro" in aflevering:
+        # Een korte serietitel, dan de vlucht. Het nieuws zelf moet er voor de vijfde seconde zijn.
+        gesproken = tijdlijn["intro"]["zinnen"]
+        toets(gesproken and gesproken[0]["begin"] <= 0.6 and eerste <= 4.5, f"de stem noemt de serie na {gesproken[0]['begin'] if gesproken else 0:.2f} s en begint na {eerste:.2f} s met het nieuws")
+        krap = [f"{b['id']} {b['zinnen'][0]['begin'] - a['zinnen'][-1]['eind']:.2f} s" for a, b in zip(tijdlijn["scenes"], tijdlijn["scenes"][1:]) if b["zinnen"][0]["begin"] - a["zinnen"][-1]["eind"] < 1.4]
+        toets(not krap, "tussen twee berichten zit steeds rust en een vlucht zonder stem" if not krap else f"te weinig ruimte voor de wissel naar {', '.join(krap)}")
+    else:
+        toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
 elif not proef and not fragment and aflevering["soort"] != "demo":
     toets(50 <= duur <= 75, "duur ligt rond een minuut (50 tot 75 s)")
 toets(geluid and geluid["codec_name"] == "aac", f"audiostream {geluid['codec_name'] if geluid else 'ontbreekt'}")
@@ -87,7 +94,8 @@ else:
     if fragment:
         blokken = [b for b, t in zip(blokken, tijden) if t[0] >= zinnen[0]["begin"] - 0.06]
     tekst = " ".join(" ".join(b.split("\n")[2:]) for b in blokken)
-    toets(tekst == " ".join(z["tekst"] for z in zinnen), "ondertitels bevatten exact de uitgesproken tekst")
+    gesproken = ([] if fragment else tijdlijn.get("intro", {}).get("zinnen", [])) + zinnen
+    toets(tekst == " ".join(z["tekst"] for z in gesproken), "ondertitels bevatten exact de uitgesproken tekst")
     bronnen = (uit / f"{bestand}-bronnen.md").read_text(encoding="utf-8")
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:

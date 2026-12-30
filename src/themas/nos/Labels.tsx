@@ -34,7 +34,7 @@ export const Labels: React.FC<{labels: Label[]; lens: Lens}> = ({labels, lens}) 
         )}
         <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${mx}px, ${my + (1 - p) * 14}px) translate(-50%, -50%)`}}>
           {l.soort === 'land' ? (
-            <div style={{display: 'flex', alignItems: 'center', gap: 14, background: kleuren.wit, padding: '0 20px', height: l.hoog, boxShadow: '0 2px 10px rgba(32,44,56,.18)', clipPath: p < 1 ? `inset(-20px ${100 * (1 - p)}% -20px -20px)` : undefined}}>
+            <div style={{display: 'flex', width: 'fit-content', margin: l.dx > 8 ? 0 : l.dx < -8 ? '0 0 0 auto' : '0 auto', alignItems: 'center', gap: 14, background: kleuren.wit, padding: '0 20px', height: l.hoog, boxShadow: '0 2px 10px rgba(32,44,56,.18)', clipPath: p < 1 ? `inset(-20px ${100 * (1 - p)}% -20px -20px)` : undefined}}>
               {l.vlag && <Img src={staticFile(l.vlag)} style={{width: 46, height: 34, objectFit: 'cover', outline: '1px solid rgba(32,33,36,.18)'}} />}
               <div style={{fontWeight: letter.kop, fontSize: maten.land, lineHeight: 1, letterSpacing: letter.spatie, color: kleuren.tekst}}>{l.naam}</div>
             </div>

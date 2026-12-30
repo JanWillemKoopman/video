@@ -59,7 +59,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       }))}
       {plan.scenes.flatMap((s) => s.vensters.map((v, i) => <Venster key={`${s.id}${i}`} {...v} />))}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
-      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={data as Atlas} geo={geo} stijl={visualstijl} vrijVan={plan.openingTot} />}
+      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={data as Atlas} geo={geo} stijl={visualstijl} vrijVan={() => plan.openingTot} />}
       {visuals.length > 0 && <><OpKaart rij={visuals} lens={lens} stijl={visualstijl} /><Visuals rij={visuals} stijl={visualstijl} /></>}
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {proef?.ondertitel !== false && <Woorden groepen={plan.woorden.filter((g) => g.tot > plan.openingTot)} tot={plan.volgVan} />}

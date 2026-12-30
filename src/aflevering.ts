@@ -8,6 +8,8 @@ import {kaartEffectSchema} from './visuals/effecten.ts';
 import {keurSamen} from './visuals/composities.ts';
 import {beeldenVan, keur, linksVan, visualSchema, type Beeldgebruik} from './visuals/soorten.ts';
 
+/** Zelfde waarden als WISSEL in scripts/spraak.py. */
+export const WISSEL = {rust: 0.6, vlucht: 1.5} as const;
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 const standpunt = z.object({
   plaats,
@@ -161,9 +163,9 @@ const basisSchema = z.object({
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
-  theme: z.string().optional().describe('ontwerpstijl: default of NOS, zie docs/themas.md. Leeg is default. --theme bij het renderen gaat voor'),
+  theme: z.string().optional().describe('ontwerpstijl, zie docs/themas.md. Een nieuwe aflevering is altijd NOS en hoeft hier niets te zetten. default staat alleen nog bij historische afleveringen'),
   taal: z.enum(['nl', 'en']).default('nl').describe('taal van stem en beeld. Werkwijze 3 is altijd en'),
-  volg: z.object({bij: moment, naam: z.string().min(1).max(28).optional().describe('wat er na Follow staat, gelijk aan wat de stem zegt. Zonder waarde de naam uit config/merk.json')}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er'),
+  volg: z.object({bij: moment, naam: z.string().min(1).max(28).optional().describe('wat er na Follow staat, gelijk aan wat de stem zegt. Zonder waarde de naam uit config/merk.json'), eerder: z.number().min(0).max(2).default(0).describe('zoveel seconden vóór dat woord vertrekt de camera al. Laat eerst een pauze in de vorige zin, zodat het laatste bericht zijn gedachte afmaakt')}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er'),
   vlaggen: z.boolean().optional().describe('alleen de wens van de gebruiker. true: vlaggen gevraagd, ze blijven dan ook staan als de camera inzoomt. false: geen vlaggen. Weglaten: de redactie kiest'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
@@ -174,6 +176,7 @@ const basisSchema = z.object({
     opdracht: z.string().describe('de vraag van de gebruiker, zodat later te zien is waarom deze periode geldt'),
     bereik: z.enum(['wereld']).optional().describe('wereld: de internationale weekaflevering met de vier of vijf belangrijkste gebeurtenissen ter wereld. Vraagt een ranglijst in redactie/<naam>-longlist.json, zie docs/editorial.md'),
     berichten: z.number().int().min(3).max(5).optional().describe('alleen als de gebruiker voor deze ene editie zelf om minder berichten vroeg, zet die vraag ook in opdracht. Zonder waarde geldt het vaste aantal'),
+    duur: z.number().min(30).max(90).optional().describe('grootste duur in seconden, alleen als de gebruiker voor deze ene editie zelf om een langere film vroeg, zet die vraag ook in opdracht'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
   stem: z.record(z.string(), z.unknown()).optional(),
@@ -183,6 +186,10 @@ const basisSchema = z.object({
   /** Zonder opening begint de film op het beeld en de kop van het eerste bericht zelf. */
   opening: z.object({bovenregel: z.string(), kop: z.string(), onderregel: z.string().optional().describe('met onderregel staat de kop vrij boven de horizon, leesbaar vanaf het eerste frame'), klok: z.boolean().default(false).describe('werkwijze 3: digitale klok die 24 uur terugloopt'), tot: moment}).optional(),
   slot: z.object({kop: z.string(), regel: z.string()}).optional(),
+  /** De vaste opening en afsluiting van de serie, zie docs/verhaal.md. De intro duurt `aanloop` seconden, daarna vliegt de camera naar het eerste bericht. */
+  intro: z.object({naam: z.string().max(40).describe('serienaam in beeld, met \n tussen de twee regels. De outro toont dezelfde naam'), regel: z.string().max(36).describe('periode van de editie, bijvoorbeeld 24\u201330 December 2026'),
+    zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat')}).optional(),
+  outro: z.object({regel: z.string().max(60).describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
     id: z.string(),
@@ -210,6 +217,11 @@ const basisSchema = z.object({
     toelichtingDatum: z.string().optional(),
     bronnen: z.array(bron).default([]),
     pauzeNa: z.number().optional(),
+    wissel: z.object({
+      plek: z.string().max(24).describe('waar het is, in het rode vlak'), kop: z.string().max(34).describe('het nieuws in twee tot vijf woorden'),
+      rust: z.number().min(0.3).max(2).default(WISSEL.rust).describe('zoveel seconden blijft het vorige beeld staan na de laatste zin'), vlucht: z.number().min(1).max(3).default(WISSEL.vlucht).describe('zoveel seconden vliegt de camera voordat de stem begint. Langer bij een grotere omschakeling'),
+      tot: moment.optional().describe('de kop blijft staan tot dit woord. Zonder waarde ruim een seconde na het begin van de stem'),
+    }).optional().describe('de vaste wissel naar dit bericht: rust, vlucht met kop, dan de stem. Hoort bij een aflevering met intro'),
     zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen')})).min(1),
     camera: z.array(z.object({
       op: moment,
@@ -229,6 +241,7 @@ const basisSchema = z.object({
     kaartjes: z.array(kaartje).default([]),
     vensters: z.array(venster).default([]),
     visuals: z.array(visualSchema).default([]).describe('werkwijze 3: de beelden boven de kaart, gekozen volgens docs/visuals.md. Vervangt vensters en kaartjes'),
+    rustpunten: z.array(z.object({bij: moment, tot: moment, waarom: z.string().min(20)})).max(2).default([]).describe('hier staat een sterk beeld of een belangrijke uitspraak bewust even alleen, zonder nieuwe animatie. Hooguit drie seconden'),
     alleenKaart: z.array(z.object({bij: moment, tot: moment.optional(), waarom: z.string().min(20)})).default([]).describe('stukken waarin de kaart het hele verhaal vertelt en er bewust niets boven staat'),
     effecten: z.array(kaartEffectSchema).max(3).default([]).describe('werkwijze 3: een kring, pijl of spot op een plek op de kaart, zie docs/effects.md. Het effect volgt de plek terwijl de camera beweegt'),
     objecten: z.array(object).default([]),
@@ -240,6 +253,13 @@ const basisSchema = z.object({
   })).min(1),
 });
 
+const leesThemaVeilig = (naam: string) => {
+  try {
+    return leesThema(naam);
+  } catch {
+    return undefined;
+  }
+};
 const gekeurd = basisSchema.superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
   if (a.theme) try {
@@ -247,6 +267,7 @@ const gekeurd = basisSchema.superRefine((a, ctx) => {
   } catch (e) {
     fout((e as Error).message);
   }
+  if (a.werkwijze === 3 && a.soort === 'nieuws' && (a.datum ?? '') > '2026-12-30' && a.theme && leesThemaVeilig(a.theme) !== 'NOS') fout('Een nieuwe aflevering is altijd in de stijl NOS. Laat "theme" weg.');
   if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   for (const s of a.scenes) {
@@ -338,9 +359,9 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
 /** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/spraak.py en controle.py gebruiken dezelfde getallen. */
 export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}, wereld: {berichten: 5, duur: 75}} as const;
 /** Het vaste format. Een internationale weekaflevering heeft er vijf, of vier als er geen vijf groot genoeg zijn. Verder maakt alleen een uitdrukkelijke vraag van de gebruiker in `selectie.berichten` maakt het aantal voor één editie kleiner. */
-export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number; bereik?: string}}): {berichten: number; duur: number} => {
+export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number; bereik?: string; duur?: number}}): {berichten: number; duur: number} => {
   const vast = FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
-  return {...vast, berichten: a.selectie?.berichten ?? vast.berichten};
+  return {berichten: a.selectie?.berichten ?? vast.berichten, duur: a.selectie?.duur ?? vast.duur};
 };
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
 /** Een gewone nieuwe aflevering. Eerdere afleveringen en losse proefscènes houden hun eigen aantal berichten. */
@@ -350,6 +371,9 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
   if (a.taal !== 'en') fout('Het verhaaltemplate is Engels. Zet "taal" op "en".');
   if (a.slot || a.afsluiting) fout('Het verhaaltemplate eindigt met "volg", zonder "slot" of "afsluiting".');
   if (!a.volg) fout('Leg in "volg" vast op welk woord het volgscherm begint.');
+  if (!!a.intro !== !!a.outro || (a.intro ? !a.scenes.every((s) => s.wissel) : a.scenes.some((s) => s.wissel))) fout('Intro, outro en een wissel bij elk bericht horen bij elkaar. Vul ze alle drie in.');
+  if (a.intro && a.opening) fout('Met een intro opent de film met de serietitel. De kop van het eerste bericht staat in zijn "wissel", dus laat "opening" weg.');
+  if (a.intro && a.theme && leesThemaVeilig(a.theme) !== 'NOS') fout('De intro, de wissel en de outro bestaan alleen in de stijl NOS.');
   if (a.scenes.flatMap((s) => s.visuals).filter((v) => 'groot' in v && v.groot).length > 1) fout('Hooguit één foto of clip per film mag groot.');
   for (const s of a.scenes) {
     if (a.soort === 'nieuws' && (!s.verhaal || !s.handeling)) fout(`Bericht "${s.id}" mist verhaal of handeling. Schrijf op wat er eerst te zien is, wat er verandert en hoe het eindigt.`);
@@ -383,8 +407,9 @@ function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (
   if (a.scenes.length !== berichten || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${berichten} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
   if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
   if (a.werkwijze === 2 && (a.slot || !a.afsluiting)) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');
-  if ((a.aanloop ?? 1) > 0.5) fout('Zet "aanloop" op hooguit 0.5, zodat de stem meteen met het eerste bericht begint.');
-  if (a.werkwijze === 3 && !a.opening) fout('Het verhaaltemplate opent met een grote titel. Vul "opening" in met een korte regel en één of twee woorden.');
+  if (a.intro ? (a.aanloop ?? 0) < 1.5 || a.aanloop! > 2.5 : (a.aanloop ?? 1) > 0.5) fout(a.intro ? 'Met een intro is "aanloop" de duur van de serietitel, 1.5 tot 2.5 seconden.' : 'Zet "aanloop" op hooguit 0.5, zodat de stem meteen met het eerste bericht begint.');
+  if (a.werkwijze === 3 && a.datum! > '2026-12-30' && !a.intro) fout('Een nieuwe aflevering opent met "intro", heeft bij elk bericht een "wissel" en sluit met "outro", zie docs/verhaal.md.');
+  if (a.werkwijze === 3 && !a.opening && !a.intro) fout('Het verhaaltemplate opent met een grote titel. Vul "opening" in met een korte regel en één of twee woorden.');
   if (a.werkwijze === 2 && (a.opening ? !a.opening.onderregel : a.scenes[0].kopBij !== 'begin')) fout('De eerste kop is niet leesbaar vanaf het eerste frame. Geef "opening" een onderregel, of laat "opening" weg en zet kopBij op begin.');
   a.scenes.forEach((x, i) => {
     if (!x.keuze) fout(`Scène "${x.id}" mist "keuze": is dit onderwerp van de gebruiker of aangevuld door Claude?`);
@@ -420,7 +445,7 @@ export type Scene = Aflevering['scenes'][number];
 export type Woord = {woord: string; begin: number; eind: number};
 export type Zin = {tekst: string; begin: number; eind: number; woorden: Woord[]};
 export type TijdlijnScene = {id: string; begin: number; eind: number; zinnen: Zin[]};
-export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; scenes: TijdlijnScene[]};
+export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; /** De serietitel voor het eerste bericht, met de gesproken serienaam. */ intro?: {begin: number; eind: number; zinnen: Zin[]}; scenes: TijdlijnScene[]};
 
 const kaal = (s: string) => s.toLowerCase().replace(/^[^\p{L}\p{N}€]+|[^\p{L}\p{N}%]+$/gu, '');
 
@@ -434,3 +459,6 @@ export const zoekMoment = (scene: TijdlijnScene, wat: string): number => {
   if (plek < 0) throw new Error(`Scène "${scene.id}": het moment "${wat}" komt niet voor in de uitgesproken tekst.`);
   return woorden[plek].begin;
 };
+
+/** Het begin van het volgscherm of de outro, in seconden. */
+export const volgMoment = (a: Pick<Aflevering, 'volg'>, t: Pick<Tijdlijn, 'scenes'>): number => zoekMoment(t.scenes.at(-1)!, a.volg!.bij) - (a.volg!.eerder ?? 0);

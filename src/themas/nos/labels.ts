@@ -6,6 +6,7 @@ import {vlagVan} from './vlag.ts';
 import type {Getoond} from '../../visuals/plan.ts';
 import {FPS} from '../../maten.ts';
 import type {Plan} from '../../plan.ts';
+import {bezetTot} from '../../wissel.ts';
 import {VAKKEN} from '../vakken.ts';
 import {alleLabels, strookDoos, strookVan} from '../../geo/labels.ts';
 import {maakKlaar, type Bestanden} from '../../geo/plan.ts';
@@ -105,11 +106,12 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const lens = maakLens(plan.camera.stand(f / FPS));
     const vast: Doos[] = [];
     const dicht: Doos[] = [];
-    if (aflevering.opening && f < plan.openingTot) vast.push([0, 0, 1000, OPENING]);
+    const vrijVan = bezetTot(plan.koppen, plan.openingTot, f);
+    if (f < vrijVan) vast.push([0, 0, 1000, OPENING]);
     if (plan.tekens.some((t) => f >= t.van && f < t.tot)) vast.push([40, 140, 250, 350]);
     // Getallen en de strook van een geo-effect gaan voor. Een naam wijkt daarvoor.
-    for (const l of alleLabels(effecten, f, lens, atlas, geo, VAKKEN.NOS.strook, plan.openingTot)) vast.push(l.doos);
-    const strook = strookVan(effecten, f, plan.openingTot);
+    for (const l of alleLabels(effecten, f, lens, atlas, geo, VAKKEN.NOS.strook, vrijVan)) vast.push(l.doos);
+    const strook = strookVan(effecten, f, vrijVan);
     if (strook) vast.push(strookDoos(strook, VAKKEN.NOS.strook));
     for (const h of visuals) if (f >= h.van - 6 && f < h.tot) {
       // De lijn van een visual naar zijn plek op de kaart.

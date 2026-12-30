@@ -3,6 +3,7 @@
  "titel": "Proef van het Engelse verhaaltemplate",
  "regie": true,
  "werkwijze": 3,
+ "theme": "default",
  "taal": "en",
  "datum": "2026-12-30",
  "aanloop": 0.25,

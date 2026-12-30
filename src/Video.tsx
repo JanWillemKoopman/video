@@ -22,6 +22,7 @@ import {Slot} from './lagen/Slot.tsx';
 import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
 import {Sterren} from './lagen/Sterren.tsx';
 import {frame, maakPlan, NOOIT} from './plan.ts';
+import {fotozicht} from './geo/rekenen.ts';
 import {kiesThema} from './themas/namen.ts';
 import {THEMAS} from './themas/register.ts';
 import type {Proefgrond, Thema} from './themas/types.ts';
@@ -29,7 +30,7 @@ import './letters.ts';
 import {FPS, kleur, letter, schaduw, veilig} from './thema.ts';
 
 export type VideoProps = {naam: string; aflevering: Aflevering | null; tijdlijn: Tijdlijn | null; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden;
-  /** Naam van het thema. Leeg volgt de aflevering, en die volgt anders default. */ theme?: string;
+  /** Naam van het thema. Leeg volgt de aflevering, en die is NOS tenzij hij historisch is. */ theme?: string;
   /** Alleen tijdens het ontwerpen: laat zien waar de knoppen en tekst van de apps komen. */ zones?: boolean;
   /** Alleen in de proefbank, scripts/visuals.ts: de ondergrond en of de ondertitel meedoet. */ proef?: Proefgrond};
 
@@ -75,11 +76,15 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       }
     }
     // Meer satellietbeelden van dezelfde plek liggen in volgorde op elkaar. Elk beeld komt op zijn eigen woord.
-    for (const s of plan.scenes) for (const t of s.geo) if (t.g.soort === 'satelliet') for (const [i, b] of t.g.beelden.entries()) {
+    for (const s of plan.scenes) {
+     const inBericht: Record<string, number> = {};
+     for (const t of s.geo) if (t.g.soort === 'satelliet') for (const [i, b] of t.g.beelden.entries()) {
       // Komt hetzelfde beeld in twee berichten voor, dan telt het bericht dat nu te zien is.
       if (uit[b.data] && (f < t.van || f >= t.tot + 30)) continue;
       const p = verloop(f, i ? t.op[b.bij] : t.van, (i ? t.op[b.bij] : t.van) + t.g.duur * FPS);
-      uit[b.data] = t.g.overgang === 'schuif' && i ? {onthuld: p} : {zicht: p};
+      if (t.g.overgang === 'schuif' && i) uit[b.data] = {onthuld: p};
+      else uit[b.data] = {zicht: (inBericht[b.data] = fotozicht(inBericht[b.data], p))};
+     }
     }
     return uit;
   }, [f, lagen, objecten, plan]);

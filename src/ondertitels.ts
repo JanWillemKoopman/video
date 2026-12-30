@@ -4,7 +4,7 @@ export type Ondertitel = {begin: number; eind: number; regels: Woord[][]};
 const PER_REGEL = 27;
 type Knip = {perRegel: number; regels: 1 | 2; zwak: RegExp};
 const ZWAK = /^(de|het|een|in|van|op|en|of|te|bij|om|door|voor|met|dat|die|naar|aan|per|dan|zoals|is|zijn)$/i;
-const ENGELS = /^(the|a|an|in|on|of|and|or|at|by|to|for|with|that|as|from|its|their|his|her|is|are|was|were|has|have|than|but|over|into|one|more)$/i;
+const ENGELS = /^(the|a|an|in|on|of|and|or|at|by|to|for|with|that|as|from|its|their|his|her|is|are|was|were|has|have|than|but|over|into|one|more|this|these|those)$/i;
 const GEWOON: Knip = {perRegel: PER_REGEL, regels: 2, zwak: ZWAK};
 /** Eén rustige regel, voor Engelse en Nederlandse tekst. */
 export const ENKEL: Knip = {perRegel: PER_REGEL, regels: 1, zwak: new RegExp(`${ZWAK.source}|${ENGELS.source}`, 'i')};

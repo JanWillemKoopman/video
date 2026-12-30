@@ -10,10 +10,10 @@ Wie de afgelopen zeven dagen geen nieuws zag, weet na één minuut wat er in de 
 | --- | --- |
 | Periode | Vandaag en de zes dagen ervoor, in de tijd van Amsterdam |
 | Berichten | Vijf. Vier als het vijfde duidelijk kleiner nieuws is |
-| Duur | 55 tot 70 seconden, ongeveer 185 tot 200 woorden |
+| Duur | 55 tot 70 seconden. Vraagt de gebruiker om een langere film, zet de grens dan in `selectie.duur`, hooguit 90 |
 | Naam | `<datum>-wereldweek` |
 | In het bestand | `selectie.soort` is `week` en `selectie.bereik` is `wereld` |
-| Volgscherm | `volg.naam` is `The World in 60 Seconds` |
+| Intro en outro | `intro.naam` is `The World\nin 60 seconds`, `intro.zegt` is de serienaam en `intro.regel` de periode |
 
 **Wat de gebruiker zelf opgeeft, gaat voor.** Bij eigen artikelen staan die onderwerpen vast en vult deze ranglijst de rest aan. Vraagt de gebruiker om een land, regio, thema of ander soort overzicht, dan geldt dat bereik en laat je `bereik` weg.
 

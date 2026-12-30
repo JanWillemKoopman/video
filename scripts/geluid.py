@@ -179,7 +179,8 @@ def controle(naam: str) -> tuple[bool, list[str]]:
     stem, spoor = lees(BASIS / "public" / lijn["audio"]), lees(BASIS / "public" / plan["montage"])
     laag = spoor - stem
     helder = _helder(stem), _helder(laag)
-    woorden = [w for s in lijn["scenes"] for z in s["zinnen"] for w in z["woorden"]]
+    # De gesproken serienaam in de intro hoort er ook bij.
+    woorden = [w for s in [lijn.get("intro", {"zinnen": []}), *lijn["scenes"]] for z in s["zinnen"] for w in z["woorden"]]
     norm = np.median([niveau(stem[int(w["begin"] * HZ):int(w["eind"] * HZ)]) for w in woorden])
     goed, regels = True, []
 

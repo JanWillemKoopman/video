@@ -25,7 +25,7 @@ const provincie = (naam: string): Lijnstuk[] => provincies[naam].map((r) => {
  */
 export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, visuals: Getoond[] = []): Nadruk[] => {
   const uit: Nadruk[] = [];
-  let begin = -30;
+  let begin = plan.introTot || -30;
   plan.scenes.forEach((s, i) => {
     const eind = Math.min(s.geoTot, plan.volgVan);
     const tekst = aflevering.scenes[i].zinnen.map((z) => z.tekst).join(' ');
@@ -78,7 +78,7 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
     }
     uit.push(...rij.filter((n) => n.tot > n.van));
     // Wat bij het eerste woord van de film hoort, staat er al op het eerste frame.
-    if (i === 0) for (const n of rij) if (n.van <= 15) n.van = -30;
+    if (i === 0 && !plan.introTot) for (const n of rij) if (n.van <= 15) n.van = -30;
     begin = eind;
   });
   // Eerst de Unie, dan de landen waar het om gaat, zodat die er bovenop liggen.

@@ -16,11 +16,25 @@ import {maakBronnenlijst} from '../scripts/bronnenlijst.ts';
 const lees = (naam: string) => JSON.parse(readFileSync(`afleveringen/${naam}.json`, 'utf8'));
 const DAG = '2026-12-30-dag';
 
-test('zonder keuze is het thema default, en de keuze bij het renderen gaat voor', () => {
-  assert.equal(kiesThema(undefined, {}), 'default');
-  assert.equal(kiesThema(undefined, {theme: 'NOS'}), 'NOS');
-  assert.equal(kiesThema('default', {theme: 'NOS'}), 'default');
-  assert.equal(kiesThema('nos', {}), 'NOS');
+test('NOS is vanzelf de stijl en default is alleen nog voor historische afleveringen', () => {
+  for (const a of [undefined, null, {werkwijze: 3}, {theme: 'NOS', werkwijze: 3}]) assert.equal(kiesThema(undefined, a), 'NOS');
+  assert.equal(kiesThema(undefined, {werkwijze: 2}), 'default');
+  assert.equal(kiesThema('nos', {theme: 'default', werkwijze: 3}), 'NOS');
+  assert.throws(() => kiesThema('default', {werkwijze: 3}), /gestopt/);
+  // Deze lijst groeit nooit. Een nieuwe aflevering die hier opduikt, is in de verkeerde stijl gemaakt.
+  const oud = readdirSync('afleveringen').map((f) => f.replace('.json', '')).filter((n) => kiesThema(undefined, lees(n)) === 'default');
+  assert.deepEqual(oud.sort(), ['2026-12-29', '2026-12-29-dag', '2026-12-29-v2', '2026-12-29-v3', '2026-12-30-dag', 'proef-den-haag', 'proef-geluid', 'proef-verhaal', 'proef-vlaggen', 'proefshot-eindhoven'].sort());
+  assert.match(afleveringSchema.safeParse({...lees('2026-12-30-wereldweek-v2'), theme: 'default', datum: '2027-01-06'}).error!.issues.map((i) => i.message).join(' '), /altijd in de stijl NOS/);
+});
+
+test('geen script of werkstroom biedt de stijl nog als keuze aan', () => {
+  assert.doesNotMatch(readFileSync('.github/workflows/video.yml', 'utf8'), /--theme|thema:/);
+  for (const s of ['visuals', 'composities', 'effecten', 'geoeffecten']) assert.doesNotMatch(readFileSync(`scripts/${s}.ts`, 'utf8'), /--theme|values\.theme/);
+  // De Python-kant kiest hetzelfde als de render.
+  for (const n of ['2026-12-30-wereldweek-v2', '2026-12-30-dag', '2026-12-29-dag']) {
+    const py = spawnSync('python3', ['-c', `import sys; sys.path.insert(0, "scripts"); from thema import lees; print(lees(["${n}"])[1])`], {encoding: 'utf8'});
+    assert.equal(py.stdout.trim(), kiesThema(undefined, lees(n)));
+  }
 });
 
 test('een onbekend thema stopt met een duidelijke fout, in de code, het schema en op de opdrachtregel', () => {
@@ -38,10 +52,9 @@ test('NOS hoort bij het verhaaltemplate en wordt bij een oudere werkwijze geweig
   assert.match(afleveringSchema.safeParse({...oud, theme: 'NOS'}).error!.issues.map((i) => i.message).join(' '), /werkwijze 3/);
 });
 
-test('alle bestaande afleveringen blijven geldig en vallen terug op default', () => {
+test('alle bestaande afleveringen blijven geldig', () => {
   for (const f of readdirSync('afleveringen').filter((x) => x.endsWith('.json'))) {
-    const a = afleveringSchema.parse(lees(f.replace('.json', '')));
-    if (!a.theme) assert.equal(kiesThema(undefined, a), 'default');
+    afleveringSchema.parse(lees(f.replace('.json', '')));
   }
 });
 

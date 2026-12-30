@@ -4,7 +4,6 @@
  *   node scripts/composities.ts                     (alle composities op een blad, met nummer en naam)
  *   node scripts/composities.ts --soort C08,D1      (alleen deze, met het begin, het midden en het eind naast elkaar)
  *   node scripts/composities.ts --film              (alles achter elkaar)
- *   node scripts/composities.ts --theme default     (zonder waarde NOS)
  *   node scripts/composities.ts --lijst             (tabel uit het register)
  *
  * Beeld zonder toestemming krijgt hier hetzelfde merk CONCEPT als in een aflevering. De uitvoer blijft dus lokaal.
@@ -13,7 +12,6 @@ import {cpSync, existsSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {afleveringSchema, type Beeld} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
-import {leesThema} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
 import {LIJST, passend} from '../src/visuals/composities.ts';
 import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
@@ -21,13 +19,13 @@ import {SOORTEN} from '../src/visuals/soorten.ts';
 import {VOORBEELDEN} from './composities-voorbeelden.ts';
 import {blad, ff, maakKlok, openProefbank, opschrift, zetKlaar} from './proefbank.ts';
 
-const {values} = parseArgs({options: {soort: {type: 'string'}, theme: {type: 'string', default: 'NOS'}, uit: {type: 'string', default: 'uitvoer/composities'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}}});
+const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/composities'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}}});
 if (values.lijst) {
   const wie = (vorm: string, rol: 'hoofd' | 'tweede') => vorm === 'kaart' ? '' : SOORTEN.filter((s) => (passend(s, rol) as string[]).includes(vorm)).join(', ');
   console.log(['| Nr | Compositie | In het bestand | Past bij | Hoofdvisual | Tweede visual |', '| --- | --- | --- | --- | --- | --- |', ...LIJST.map((c) => `| ${c.nr} | ${c.naam} | \`${c.vorm}\` | ${c.gebruik} | ${wie(c.vorm, 'hoofd')} | ${wie(c.vorm, 'tweede')} |`)].join('\n'));
   process.exit(0);
 }
-const theme = leesThema(values.theme);
+const theme = 'NOS';
 const wens = values.soort?.split(',');
 const rij = VOORBEELDEN.filter((d) => !wens || wens.includes(d.nr));
 if (!rij.length) throw new Error(`Geen voorbeeld gevonden. Kies uit ${VOORBEELDEN.map((d) => d.nr).join(', ')}.`);

@@ -173,3 +173,6 @@ export const zeshoeken = (punten: Plek[], km: number): {plaats: Plek; aantal: nu
   }
   return [...vak.values()];
 };
+
+/** Dekking van een satellietbeeld dat in twee effecten van één bericht zit. Ligt het er al, dan blijft het liggen en flitst de kaart er niet doorheen. */
+export const fotozicht = (oud: number | undefined, nieuw: number) => Math.max(oud ?? 0, nieuw);

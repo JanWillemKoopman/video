@@ -28,12 +28,12 @@ export const GeoKaart: React.FC<Props & {penseel: Penseel}> = ({scenes, lens, at
 };
 
 /** De getallen en namen bij een effect, en de strook met titel, tijd, zekerheid en bron. */
-export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: number}> = ({scenes, lens, atlas, geo, stijl, vrijVan}) => {
+export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: (f: number) => number}> = ({scenes, lens, atlas, geo, stijl, vrijVan}) => {
   const f = useCurrentFrame();
   const {letter, kleur} = stijl;
   const rij = useMemo(() => scenes.flatMap((s) => s.geo), [scenes]);
-  const labels = alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan).reverse();
-  const s = strookVan(rij, f, vrijVan);
+  const labels = alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan(f)).reverse();
+  const s = strookVan(rij, f, vrijVan(f));
   const tint = s?.klassen && kleurschaal(stijl, s.klassen.schaal, s.klassen.grenzen.length + 1);
   const tekst = {fontFamily: letter.familie, letterSpacing: `${letter.spatie * 0.7}em`};
   return (

@@ -8,11 +8,11 @@ on:
         description: Wat wil je maken?
         type: choice
         options:
-          - Proefshot Eindhoven
           - Nieuwsaflevering
-        default: Proefshot Eindhoven
+          - Proefshot Eindhoven
+        default: Nieuwsaflevering
       aflevering:
-        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-30-dag. Leeg is de nieuwste."
+        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-30-wereldweek-v2. Leeg is de nieuwste."
         type: string
         required: false
         default: ""
@@ -25,15 +25,6 @@ on:
           - Publicatieversie
         default: Testversie
 
-      thema:
-        description: "Ontwerpstijl. Zoals in de aflevering volgt het veld theme, en anders default."
-        type: choice
-        options:
-          - Zoals in de aflevering
-          - default
-          - NOS
-        default: Zoals in de aflevering
-
 permissions:
   contents: read
 
@@ -44,7 +35,6 @@ jobs:
     timeout-minutes: 90
     env:
       VERSIE: ${{ inputs.versie == 'Publicatieversie' && '--publicatie' || '' }}
-      THEMA: ${{ inputs.thema != 'Zoals in de aflevering' && format('--theme {0}', inputs.thema) || '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -66,7 +56,7 @@ jobs:
             exit 1
           fi
           echo "NAAM=$naam" >> "$GITHUB_ENV"
-          echo "UIT=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from thema import lees; print(lees(sys.argv[1:])[2])' "$naam" $THEMA)" >> "$GITHUB_ENV"
+          echo "UIT=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from thema import lees; print(lees(sys.argv[1:])[2])' "$naam")" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v7
         with:
@@ -98,10 +88,10 @@ jobs:
         run: python scripts/spraak.py "afleveringen/$NAAM.json"
 
       - name: Video renderen
-        run: node scripts/render.ts "$NAAM" $VERSIE $THEMA
+        run: node scripts/render.ts "$NAAM" $VERSIE
 
       - name: Resultaat controleren
-        run: python scripts/controle.py "$NAAM" $VERSIE $THEMA
+        run: python scripts/controle.py "$NAAM" $VERSIE
 
       - name: Verslag op de overzichtspagina
         if: always()

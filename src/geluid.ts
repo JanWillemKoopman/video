@@ -1,4 +1,4 @@
-import {zoekActie, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from './aflevering.ts';
+import {volgMoment, zoekActie, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from './aflevering.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {FPS} from './maten.ts';
 import {eersteStart} from './visuals/leesvenster.ts';
@@ -65,6 +65,9 @@ const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Br
     for (const v of s.visuals) if (frame(zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder) >= eersteStart(tijdlijn, i)) zet(s.id, IS_GETAL(v.soort) ? 'puls' : 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
     for (const v of s.vensters) zet(s.id, 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
   });
+  // De serietitel klinkt aan het begin en aan het eind hetzelfde. Dat zachte accent gaat voor het geluid van de vlucht.
+  if (a.intro) zet(a.scenes[0].id, 'puls', 'intro', 0);
+  if (a.outro) zet(a.scenes.at(-1)!.id, 'puls', 'outro', volgMoment(a, tijdlijn) + 0.5);
   // Nooit twee accenten binnen een halve seconde en nooit door het geluid van een clip heen.
   const vast = [...gekozen];
   return rij.toSorted((x, y) => x.frame - y.frame).filter((g) => {

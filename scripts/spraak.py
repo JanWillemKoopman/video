@@ -34,6 +34,8 @@ NADRUK = 2.5
 # Per werkwijze, dezelfde getallen als FORMAT in src/aflevering.ts.
 MAXDUUR = {2: 60, 3: 75}
 MODELLEN = BASIS / ".cache" / "piper"
+# Rust na de laatste zin van het vorige bericht en de vlucht naar het nieuwe, in seconden. Zelfde waarden als in src/aflevering.ts.
+WISSEL = {"rust": 0.6, "vlucht": 1.5}
 
 
 def lees(pad: Path):
@@ -169,8 +171,11 @@ def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
 def vingerafdruk(aflevering: dict) -> str:
     """Alles in de aflevering zelf wat je hoort van de stem. Beeld, camera en geluidseffecten tellen niet mee."""
     zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk") if k in z}
+    # De tijd van een wissel zit in de stem zelf. Afleveringen zonder intro en wissels houden hun oude vingerafdruk.
+    wissel = lambda s: {"wissel": [s["wissel"].get(k, v) for k, v in WISSEL.items()]} if "wissel" in s else {}
     deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
-            "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), "zinnen": [zin(z) for z in s["zinnen"]]} for s in aflevering["scenes"]]}
+            **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}),
+            "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **wissel(s), "zinnen": [zin(z) for z in s["zinnen"]]} for s in aflevering["scenes"]]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -179,7 +184,7 @@ def standaard(aflevering: dict) -> bool:
     return aflevering["soort"] == "nieuws" and aflevering.get("werkwijze", 1) >= 2 and "proefscene" not in aflevering
 
 
-def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur: float, vast: bool, hergebruikt: bool):
+def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur: float, vast: bool, hergebruikt: bool, intro: dict | None = None):
     """Mengt de geluidseffecten, schrijft de tijdlijn en legt de stem vast als dat gevraagd is."""
     naam = invoer.stem
     werk = BASIS / "public" / "werk" / naam
@@ -192,6 +197,7 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
         "audio": f"werk/{naam}/voice-over.wav",
         **({"mix": f"werk/{naam}/mix.wav"} if effecten else {}),
         "duur": duur,
+        **({"intro": intro} if intro else {}),
         "scenes": segmenten,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     (werk / "aflevering.json").write_text(invoer.read_text(encoding="utf-8"), encoding="utf-8")
@@ -202,13 +208,13 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
             raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
         return
     print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
-    grens = MAXDUUR[aflevering["werkwijze"]]
+    grens = aflevering.get("selectie", {}).get("duur") or MAXDUUR[aflevering["werkwijze"]]
     if duur > grens:
         raise SystemExit(f"Te lang, hooguit {grens} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
     if vast and not hergebruikt:
         opname.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "flac", "-compression_level", "8", "-map_metadata", "-1", opname / "voice-over.flac"], check=True)
-        (opname / "tijdlijn.json").write_text(json.dumps({"vingerafdruk": vingerafdruk(aflevering), "stem": stemnaam, "duur": duur, "scenes": segmenten}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (opname / "tijdlijn.json").write_text(json.dumps({"vingerafdruk": vingerafdruk(aflevering), "stem": stemnaam, "duur": duur, **({"intro": intro} if intro else {}), "scenes": segmenten}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"Stem en woordtijden vastgelegd in {opname.relative_to(BASIS)}/. Zet die map in git.")
 
 
@@ -221,7 +227,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
             wav = BASIS / "public" / "werk" / invoer.stem / "voice-over.wav"
             wav.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", opname / "voice-over.flac", "-c:a", "pcm_s16le", wav], check=True)
-            return rond_af(invoer, aflevering, bewaard["stem"], bewaard["scenes"], bewaard["duur"], vast, True)
+            return rond_af(invoer, aflevering, bewaard["stem"], bewaard["scenes"], bewaard["duur"], vast, True, bewaard.get("intro"))
         print("LET OP, de gesproken tekst is veranderd sinds de stem is vastgelegd. Er komt een nieuwe stem. Leg die met --vast opnieuw vast.")
 
     import onnxruntime
@@ -247,60 +253,79 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
     hz = stem.config.sample_rate
     stil = lambda s: np.zeros(int(s * hz), np.float32)
 
-    stukken, plek = [stil(aflevering.get("aanloop", 0.6))], 0
-    plek = len(stukken[0])
     segmenten, waarschuwing = [], []
-    for scene in aflevering["scenes"]:
+
+    def spreek(zin: dict) -> tuple[np.ndarray, list]:
+        """Spreekt één zin in. Geeft het geluid en per woord het begin en eind in samples."""
+        tekst = zin["tekst"]
+        woorden = tekst.split()
+        lijst = {**uitspraak, **zin.get("uitspraak", {})}
+        vormen = [spreekvorm(w, lijst) for w in woorden]
+        zegwijze = zin.get("voordracht")
+        eigen = opties if zegwijze is None else SynthesisConfig(
+            length_scale=instelling["tempo"] * (VOORDRACHT[zegwijze] if isinstance(zegwijze, str) else zegwijze),
+            noise_scale=instelling["variatie"],
+            noise_w_scale=instelling["ritmevariatie"],
+            normalize_audio=False,
+        )
+        delen = list(stem.synthesize(" ".join(vormen), eigen, include_alignments=True))
+        uitlijning = [u for d in delen for u in d.phoneme_alignments]
+        audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
+        groepen, schuif = [], 0
+        for d in delen:
+            groepen += [(a + schuif, b + schuif, k) for a, b, k in foneemgroepen(d.phoneme_alignments)]
+            schuif += len(d.audio_float_array)
+        tijden, exact = verdeel(woorden, groepen, stem, vormen)
+        if not exact:
+            waarschuwing.append(tekst)
+        for w, (a, b) in zip(woorden, tijden):
+            if kaal(w) in zin.get("nadruk", []):
+                zacht = int(0.03 * hz)
+                bult = np.interp(np.arange(len(audio)), [a - zacht, a + zacht, b - zacht, b + zacht], [0, NADRUK, NADRUK, 0])
+                audio = audio * (10 ** (bult / 20)).astype(np.float32)
+        # Stilte die het model zelf voor en na de zin zet inkorten; wij bepalen de pauze.
+        voor, na = max(0, tijden[0][0] - int(0.05 * hz)), min(len(audio), tijden[-1][1] + int(0.14 * hz))
+        audio = audio[voor:na].copy()
+        rand = int(0.012 * hz)
+        audio[:rand] *= np.linspace(0, 1, rand)
+        audio[-rand:] *= np.linspace(1, 0, rand)
+        return audio, [(w, a - voor, b - voor) for w, (a, b) in zip(woorden, tijden)]
+
+    def op_klok(tekst: str, audio: np.ndarray, woorden: list, plek: int) -> dict:
+        return {
+            "tekst": tekst,
+            "begin": round(plek / hz, 3),
+            "eind": round(plek / hz + len(audio) / hz, 3),
+            "woorden": [{"woord": w, "begin": round((plek + a) / hz, 3), "eind": round((plek + b) / hz, 3)} for w, a, b in woorden],
+        }
+
+    stukken, intro = [stil(aflevering.get("aanloop", 0.6))], None
+    if "intro" in aflevering:
+        # De intro duurt zo lang als "aanloop" en nooit korter dan de gesproken serienaam.
+        intro = {"begin": 0, "eind": 0, "zinnen": []}
+        if zegt := aflevering["intro"].get("zegt"):
+            voor = stil(0.15)
+            audio, woorden = spreek({"tekst": zegt})
+            stukken = [voor, audio, stil(max(0.25, aflevering.get("aanloop", 0.6) - (len(voor) + len(audio)) / hz))]
+            intro["zinnen"].append(op_klok(zegt, audio, woorden, len(voor)))
+        intro["eind"] = round(sum(map(len, stukken)) / hz, 3)
+    plek = sum(map(len, stukken))
+    for nummer, scene in enumerate(aflevering["scenes"]):
         scene_begin = plek / hz
         zinnen = []
+        if "wissel" in scene:
+            # De camera vliegt en de kop komt op. Pas daarna begint de stem aan het nieuwe bericht.
+            stukken.append(stil(scene["wissel"].get("vlucht", WISSEL["vlucht"])))
+            plek += len(stukken[-1])
+        volgende = aflevering["scenes"][nummer + 1] if nummer + 1 < len(aflevering["scenes"]) else {}
         for nr, zin in enumerate(scene["zinnen"]):
-            tekst = zin["tekst"]
-            woorden = tekst.split()
-            lijst = {**uitspraak, **zin.get("uitspraak", {})}
-            vormen = [spreekvorm(w, lijst) for w in woorden]
-            zegwijze = zin.get("voordracht")
-            eigen = opties if zegwijze is None else SynthesisConfig(
-                length_scale=instelling["tempo"] * (VOORDRACHT[zegwijze] if isinstance(zegwijze, str) else zegwijze),
-                noise_scale=instelling["variatie"],
-                noise_w_scale=instelling["ritmevariatie"],
-                normalize_audio=False,
-            )
-            delen = list(stem.synthesize(" ".join(vormen), eigen, include_alignments=True))
-            uitlijning = [u for d in delen for u in d.phoneme_alignments]
-            audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
-            groepen, schuif = [], 0
-            for d in delen:
-                groepen += [(a + schuif, b + schuif, k) for a, b, k in foneemgroepen(d.phoneme_alignments)]
-                schuif += len(d.audio_float_array)
-            tijden, exact = verdeel(woorden, groepen, stem, vormen)
-            if not exact:
-                waarschuwing.append(tekst)
-            for w, (a, b) in zip(woorden, tijden):
-                if kaal(w) in zin.get("nadruk", []):
-                    zacht = int(0.03 * hz)
-                    bult = np.interp(np.arange(len(audio)), [a - zacht, a + zacht, b - zacht, b + zacht], [0, NADRUK, NADRUK, 0])
-                    audio = audio * (10 ** (bult / 20)).astype(np.float32)
-            # Stilte die het model zelf voor en na de zin zet inkorten; wij bepalen de pauze.
-            voor, na = max(0, tijden[0][0] - int(0.05 * hz)), min(len(audio), tijden[-1][1] + int(0.14 * hz))
-            audio = audio[voor:na].copy()
-            rand = int(0.012 * hz)
-            audio[:rand] *= np.linspace(0, 1, rand)
-            audio[-rand:] *= np.linspace(1, 0, rand)
-            begin = plek / hz
+            audio, woorden = spreek(zin)
             stukken.append(audio)
-            zinnen.append({
-                "tekst": tekst,
-                "begin": round(begin, 3),
-                "eind": round(begin + len(audio) / hz, 3),
-                "woorden": [
-                    {"woord": w, "begin": round((plek + a - voor) / hz, 3), "eind": round((plek + b - voor) / hz, 3)}
-                    for w, (a, b) in zip(woorden, tijden)
-                ],
-            })
+            zinnen.append(op_klok(zin["tekst"], audio, woorden, plek))
             plek += len(audio)
             pauze = zin.get("pauze", instelling["pauzeTussenZinnen"])
             if nr == len(scene["zinnen"]) - 1:
-                pauze = scene.get("pauzeNa", pauze)
+                pauze = volgende["wissel"].get("rust", WISSEL["rust"]) if "wissel" in volgende else scene.get("pauzeNa", pauze)
             stukken.append(stil(pauze))
             plek += len(stukken[-1])
         segmenten.append({"id": scene["id"], "begin": round(scene_begin, 3), "eind": round(plek / hz, 3), "zinnen": zinnen})
@@ -323,7 +348,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
 
     for zin in waarschuwing:
         print(f"Let op, woordtijden geschat in plaats van gemeten: {zin}")
-    rond_af(invoer, aflevering, instelling["stem"], segmenten, round(len(geluid) / hz, 3), vast, False)
+    rond_af(invoer, aflevering, instelling["stem"], segmenten, round(len(geluid) / hz, 3), vast, False, intro)
 
 
 def meet_lufs(pad: Path) -> float:

@@ -34,7 +34,7 @@ const invoer = (naam: string): VideoProps => ({naam, aflevering: null, tijdlijn:
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="Nieuwsaflevering" {...vast} defaultProps={invoer('2026-12-30-wereldweek-v2')} />
     <Composition id="ProefshotEindhoven" {...vast} defaultProps={invoer('proefshot-eindhoven')} />
-    <Composition id="Nieuwsaflevering" {...vast} defaultProps={invoer('2026-12-29')} />
   </>
 );

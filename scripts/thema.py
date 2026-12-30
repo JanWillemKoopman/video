@@ -17,7 +17,9 @@ def lees(argumenten: list[str]) -> tuple[list[str], str, str]:
             rest.append(a)
     naam = next(a for a in rest if not a.startswith("--"))
     if keuze is None:
-        keuze = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8")).get("theme", "default")
+        a = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
+        # Zelfde regel als kiesThema: alles is NOS, behalve de afleveringen van vóór het verhaaltemplate.
+        keuze = a.get("theme") or ("NOS" if a.get("werkwijze", 1) == 3 else "default")
     thema = next((t for t in NAMEN if t.lower() == keuze.strip().lower()), None)
     if not thema:
         raise SystemExit(f'Onbekend thema "{keuze}". Kies uit {" of ".join(NAMEN)}.')

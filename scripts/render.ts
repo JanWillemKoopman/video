@@ -1,12 +1,11 @@
 /**
  * Rendert een aflevering waarvan de voice-over al is gemaakt.
  *
- *   node scripts/render.ts proefshot-eindhoven
- *   node scripts/render.ts 2026-12-29 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
- *   node scripts/render.ts 2026-12-29 --van 10 --tot 21       (alleen een fragment)
- *   node scripts/render.ts 2026-12-29 --publicatie            (stopt als een beeld niet is vrijgegeven)
- *   node scripts/render.ts 2026-12-30-dag --theme NOS         (een andere ontwerpstijl, zie docs/themas.md)
- *   node scripts/render.ts 2026-12-30-dag --beelden 5 --zones (toont waar de knoppen van de apps komen)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v2           (altijd in de stijl NOS)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v2 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v2 --van 10 --tot 21       (alleen een fragment)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v2 --publicatie            (stopt als een beeld niet is vrijgegeven)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v2 --beelden 5 --zones (toont waar de knoppen van de apps komen)
  */
 import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';

@@ -212,11 +212,10 @@ node scripts/visuals.ts --soort quote,versus
 node scripts/visuals.ts --grond neutraal --ondertitel uit
 node scripts/visuals.ts --rand
 node scripts/visuals.ts --film
-node scripts/visuals.ts --theme default
 node scripts/overzicht.ts <aflevering>
 ```
 
-De eerste zes tonen de vormen met verzonnen voorbeelden in `uitvoer/visuals/`. `--rand` toont lange namen, lege velden, nullen, gelijke standen en andere beeldmaten. `--grond transparant` geeft beelden met een doorzichtige achtergrond. Het overzicht toont de keuzes van een aflevering met hun reden, de leestijd en de terugval als er iets mist.
+De eerste vijf tonen de vormen met verzonnen voorbeelden in `uitvoer/visuals/`. `--rand` toont lange namen, lege velden, nullen, gelijke standen en andere beeldmaten. `--grond transparant` geeft beelden met een doorzichtige achtergrond. Het overzicht toont de keuzes van een aflevering met hun reden, de leestijd en de terugval als er iets mist.
 
 ## Aanpassen
 

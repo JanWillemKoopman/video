@@ -4,7 +4,6 @@
  *   node scripts/geoeffecten.ts                     (alle effecten op een blad, met G-nummer en naam)
  *   node scripts/geoeffecten.ts --soort G08,G10     (alleen deze, met het begin, het midden en het eind naast elkaar)
  *   node scripts/geoeffecten.ts --film [--soort X1] (alles achter elkaar, of alleen deze)
- *   node scripts/geoeffecten.ts --theme default     (zonder waarde NOS)
  *   node scripts/geoeffecten.ts --keur              (alleen de controle, zonder beeld)
  *   node scripts/geoeffecten.ts --lijst             (tabel uit het register, voor docs/map-effects.md)
  */
@@ -14,18 +13,17 @@ import {afleveringSchema} from '../src/aflevering.ts';
 import {GEOEFFECTEN} from '../src/geo/soorten.ts';
 import {maakCamerapad} from '../src/kaart/camera.ts';
 import {FPS} from '../src/maten.ts';
-import {leesThema} from '../src/themas/namen.ts';
 import {NAMEN, VOORBEELDEN, vulAan} from './geoeffecten-voorbeelden.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
 import {keurKaart} from './geocontrole.ts';
 import {blad, ff, maakKlok, openProefbank, opschrift, zetKlaar} from './proefbank.ts';
 
-const {values} = parseArgs({options: {soort: {type: 'string'}, theme: {type: 'string', default: 'NOS'}, uit: {type: 'string', default: 'uitvoer/geoeffecten'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}, keur: {type: 'boolean', default: false}, naam: {type: 'string', default: 'geoeffecten'}}});
+const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/geoeffecten'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}, keur: {type: 'boolean', default: false}, naam: {type: 'string', default: 'geoeffecten'}}});
 if (values.lijst) {
   console.log(['| Nr | Naam | In het bestand | Hoe | Gebruik het voor |', '| --- | --- | --- | --- | --- |', ...GEOEFFECTEN.map((g) => `| ${g.nr} | ${g.naam} | \`${g.soort}\` | ${g.hoe} | ${g.gebruik} |`)].join('\n'));
   process.exit(0);
 }
-const theme = leesThema(values.theme);
+const theme = 'NOS';
 const wens = values.soort?.split(',');
 vulAan((n) => JSON.parse(readFileSync(`public/geo/proef-geo/lijst-${n}.json`, 'utf8')) as never);
 const rij = VOORBEELDEN.filter((d) => !wens || wens.includes(d.nr));

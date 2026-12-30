@@ -198,7 +198,6 @@ Kring en pijl meten na elke opmaak waar het doel echt staat, zodat ze niet uit e
 node scripts/effecten.ts
 node scripts/effecten.ts --soort E09,E16
 node scripts/effecten.ts --film
-node scripts/effecten.ts --theme default
 ```
 
 Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met een echte bron en een kopje hierboven. `npm test` controleert dat.

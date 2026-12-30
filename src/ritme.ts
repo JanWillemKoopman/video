@@ -1,13 +1,14 @@
 import {FPS} from './maten.ts';
+import {KOP_NA} from './wissel.ts';
 import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from './visuals/effecten.ts';
 import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
 import {aardVan, COMPOSITIES, VERPLAATS, WACHT, zetOpRij} from './visuals/composities.ts';
 import {momentenVan} from './visuals/soorten.ts';
 import {woordenVan} from './geo/soorten.ts';
-import {ACTIES, objectMomenten, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
+import {ACTIES, objectMomenten, volgMoment, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 
 /** Grenzen van het verhaaltemplate in seconden, afgeleid van de geanalyseerde voorbeelden. Zie docs/verhaal.md. */
-export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling: 1.2};
+export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling: 1.2, rustpunt: 3};
 
 /**
  * Hoe lang elke visual van een bericht echt te lezen is, op de klok van de film. Een visual stopt als de volgende begint
@@ -16,7 +17,7 @@ export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling
 export const leesduur = (a: Aflevering, t: Tijdlijn, i: number) => {
   const tijd = t.scenes[i];
   const op = (m: string) => zoekMoment(tijd, m);
-  const einde = a.volg && i === a.scenes.length - 1 ? op(a.volg.bij) : tijd.eind;
+  const einde = a.volg && i === a.scenes.length - 1 ? volgMoment(a, t) : tijd.eind;
   const rij = a.scenes[i].visuals.map((v) => ({v, van: Math.max(eersteStart(t, i) / FPS, op(v.bij) - v.eerder), tot: v.tot ? op(v.tot) : einde})).sort((x, y) => x.van - y.van);
   const klaar = zetOpRij(rij, (x) => x.v.samen, RUST / FPS);
   return klaar.map(({v, van: begin, tot, gast}) => {
@@ -43,8 +44,8 @@ export const aandacht = (a: Aflevering, t: Tijdlijn, i: number): Aandacht[] => {
  */
 export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
   const uit: string[] = [];
-  const einde = a.volg ? zoekMoment(t.scenes.at(-1)!, a.volg.bij) : t.duur;
-  const begin = a.opening ? zoekMoment(t.scenes[0], a.opening.tot) : 0;
+  const einde = a.volg ? volgMoment(a, t) : t.duur;
+  const begin = a.opening ? zoekMoment(t.scenes[0], a.opening.tot) : a.intro ? t.scenes[0].begin : 0;
   const tweede: [number, number][] = [];
   const handeling: [number, number][] = [];
   const nieuw: number[] = [begin, einde];
@@ -52,8 +53,18 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     const tijd = t.scenes[i];
     const op = (m: string) => zoekMoment(tijd, m);
     const duur = (o: {bij: string; eerder: number; tot?: string}): [number, number] => [op(o.bij) - o.eerder, o.tot ? op(o.tot) : tijd.eind];
+    // Tijdens een wissel vliegt de camera en staat de kop er. Dat is bewust het enige wat er gebeurt.
+    if (s.wissel) for (const rij of [tweede, handeling]) rij.push([tijd.begin, tijd.zinnen[0].begin + KOP_NA]);
+    if (s.wissel) nieuw.push(tijd.begin, tijd.zinnen[0].begin);
     for (const o of [...s.vensters, ...s.kaartjes, ...s.visuals]) tweede.push(duur(o));
     for (const o of s.alleenKaart) tweede.push([op(o.bij), o.tot ? op(o.tot) : tijd.eind]);
+    // Een rustpunt is gekozen stilte: het beeld zelf is dan de handeling. Langer dan RITME.rustpunt valt het alsnog stil.
+    for (const o of s.rustpunten) {
+      const [van, tot] = [op(o.bij), op(o.tot)];
+      if (tot - van > RITME.rustpunt) uit.push(`${s.id}: het rustpunt vanaf "${o.bij}" duurt ${(tot - van).toFixed(1)} s, hooguit ${RITME.rustpunt}.`);
+      if (!s.visuals.some((v) => op(v.bij) - v.eerder <= van + 0.1 && (v.tot ? op(v.tot) : tijd.eind) >= tot - 0.1)) uit.push(`${s.id}: bij het rustpunt vanaf "${o.bij}" staat geen beeld dat de tijd vult.`);
+      handeling.push([van, Math.min(tot, van + RITME.rustpunt)]);
+    }
     for (const {soort, tekort} of leesduur(a, t, i)) for (const m of tekort) uit.push(`${s.id}: visual "${soort}" ${m}.`);
     for (const [x, y] of botsingen(aandacht(a, t, i))) uit.push(`${s.id}: ${x.naam} en ${y.naam} vragen rond ${Math.max(x.van, y.van).toFixed(1)} s tegelijk de aandacht voor iets anders. Laat het ene eindigen waar het andere begint.`);
     for (const o of s.objecten) if ('bij' in o && (ACTIES.includes(o.soort) || o.soort === 'vlag')) handeling.push(duur(o));

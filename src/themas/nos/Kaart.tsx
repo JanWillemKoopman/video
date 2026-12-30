@@ -15,7 +15,7 @@ const zoom = (breedte: number, ver: number, dicht: number) => Math.min(1, Math.m
  * De vectorkaart van het thema NOS. Elk frame opnieuw getekend uit polygonen en lijnen, dus de kust en de grenzen
  * blijven scherp op elke hoogte en houden een vaste dikte op het scherm.
  */
-export const Kaart: React.FC<{lens: Lens; atlas: Atlas; nadruk: Nadruk[]; /** Vanaf dit frame lopen er rustige ringen weg van de bol, voor het slot. */ ringenVan: number}> = ({lens, atlas, nadruk, ringenVan}) => {
+export const Kaart: React.FC<{lens: Lens; atlas: Atlas; nadruk: Nadruk[]; /** Vanaf dit frame lopen er rustige ringen weg van de bol, voor het slot. */ ringenVan: number; /** Naast de bol doorzichtig, zodat de serietitel erachter te zien is. */ open?: boolean}> = ({lens, atlas, nadruk, ringenVan, open = false}) => {
   const f = useCurrentFrame();
   const doek = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
@@ -26,7 +26,8 @@ export const Kaart: React.FC<{lens: Lens; atlas: Atlas; nadruk: Nadruk[]; /** Va
     const ruimte = Math.min(1, Math.max(0, Math.log2(b / 6000)));
     x.globalAlpha = 1;
     x.fillStyle = kleuren.achtergrond;
-    x.fillRect(0, 0, BREED, HOOG);
+    if (open) x.clearRect(0, 0, BREED, HOOG);
+    else x.fillRect(0, 0, BREED, HOOG);
     x.lineJoin = 'round';
     x.lineCap = 'round';
     const lijn = (p: Path2D, tint: string, dik: number, dekking = 1) => {
@@ -116,7 +117,7 @@ export const Kaart: React.FC<{lens: Lens; atlas: Atlas; nadruk: Nadruk[]; /** Va
       x.globalAlpha = 1;
     }
     lijn(aarde, kaart.aardrand, 4, 0.9);
-  }, [f, lens, atlas, nadruk, ringenVan]);
+  }, [f, lens, atlas, nadruk, ringenVan, open]);
   return <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0}} />;
 };
 

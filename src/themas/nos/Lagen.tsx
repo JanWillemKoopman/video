@@ -40,9 +40,12 @@ export const Ondertitels: React.FC<{blokken: Ondertitel[]; accent: Set<number>; 
 const AFKORTING = /^(EU|US|USA|UK|UN|NATO|NAVO|VN|VS|AI|WHO|FBI|CIA|ICC|G7|G20|TV|KNMI|NS)$/;
 /** Een kop in alleen hoofdletters leest rustiger in gewone schrijfwijze. De woorden zelf veranderen niet. */
 export const gewoon = (s: string) => (s === s.toUpperCase() && /\p{L}{5}/u.test(s) ? s.split(' ').map((w) => (AFKORTING.test(w) ? w : w[0] + w.slice(1).toLowerCase())).join(' ') : s);
-export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; tot: number}> = ({bovenregel, kop, klok, tot}) => {
+type Voortgang = {nummer: number; aantal: number};
+/** De kop van een bericht: rood vlak met de plek, wit vlak met het nieuws. Bij een wissel vegen de vlakken vanaf links open en staat erboven welk bericht dit is. */
+export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; van?: number; tot: number; voortgang?: Voortgang}> = ({bovenregel, kop, klok, van = -100, tot, voortgang}) => {
   const f = useCurrentFrame();
-  if (f >= tot) return null;
+  if (f < van || f >= tot) return null;
+  const open = (i: number) => (voortgang ? {clipPath: `inset(-40px ${100 - 104 * interpolate(f, [van + i * 3, van + i * 3 + 9], [0, 1], {...vast, easing: beweging.in})}% -40px -40px)`} : {});
   const weg = interpolate(f, [tot - 7, tot], [0, 1], {...vast, easing: beweging.wissel});
   const tekst = gewoon(kop);
   // Een kop die ook op de kleinste maat niet op één regel past, krijgt twee regels van ongeveer dezelfde lengte.
@@ -54,9 +57,14 @@ export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; to
   const min = Math.round(24 * 60 * (1 - Math.min(1, f / Math.max(1, tot - 8))));
   return (
     <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 16, whiteSpace: 'nowrap', opacity: 1 - weg, transform: `translateX(${-30 * weg}px)`}}>
-      <div style={{display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 50, lineHeight: 1, padding: '11px 24px 15px'}}>{bovenregel}</div>
+      {voortgang && <div style={{display: 'flex', gap: 8, marginBottom: 14}}>
+        {Array.from({length: voortgang.aantal}, (_, i) => <div key={i} style={{width: 84, height: 12, background: kleuren.lijn, boxShadow: '0 1px 5px rgba(32,44,56,.3)'}}>
+          <div style={{height: 12, background: kleuren.rood, width: `${100 * (i < voortgang.nummer - 1 ? 1 : i > voortgang.nummer - 1 ? 0 : interpolate(f, [van + 4, van + 18], [0, 1], {...vast, easing: beweging.wissel}))}%`}} />
+        </div>)}
+      </div>}
+      <div style={{display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 50, lineHeight: 1, padding: '11px 24px 15px', ...open(0)}}>{bovenregel}</div>
       <div />
-      {regels.map((regel, i) => <div key={i} style={{display: 'table', background: kleuren.wit, fontWeight: letter.kop + 50, fontSize: maat, lineHeight: 1, letterSpacing: '-0.03em', padding: '6px 26px 20px 20px', boxShadow: vorm.schaduw}}>{regel}</div>)}
+      {regels.map((regel, i) => <div key={i} style={{display: 'table', background: kleuren.wit, fontWeight: letter.kop + 50, fontSize: maat, lineHeight: 1, letterSpacing: '-0.03em', padding: '6px 26px 20px 20px', boxShadow: vorm.schaduw, ...open(i + 1)}}>{regel}</div>)}
       {klok && <><div /><div style={{display: 'inline-block', background: kleuren.donker, color: kleuren.wit, fontWeight: letter.kop, fontSize: 76, lineHeight: 1, padding: '10px 24px 14px', fontVariantNumeric: 'tabular-nums'}}>{`${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`}</div></>}
     </div>
   );
@@ -78,25 +86,68 @@ export const Teken: React.FC<Plan['tekens'][number]> = ({teken, verbod, tekst, v
   );
 };
 
+/**
+ * De serietitel van de intro en de outro. Hij staat achter de aardbol, net als in de eerste aflevering van de serie: bij de duik
+ * schuift de horizon ervoor en aan het eind komt hij er weer achter vandaan. Deze laag hoort daarom onder de kaart.
+ */
+export const Serietitel: React.FC<{naam: string; regel: string; van: number; tot: number}> = ({naam, regel, van, tot}) => {
+  const f = useCurrentFrame();
+  if (f < van || f >= tot) return null;
+  // In de intro al op het eerste frame leesbaar. In de outro komt hij achter de bol vandaan omhoog.
+  const y = interpolate(f, [van, van + (van ? 22 : 16)], [van ? 190 : 34, 0], {...vast, easing: beweging.in});
+  const op = van ? interpolate(f, [van, van + 8], [0, 1], vast) : 1;
+  const regels = naam.split('\n');
+  const maat = Math.min(...regels.map((t) => passend(t, 952, 230, 90)));
+  return (
+    <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 16, transform: `translateY(${y}px)`, opacity: op, whiteSpace: 'nowrap'}}>
+      <div style={{display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 50, lineHeight: 1, padding: '11px 24px 15px'}}>{regel}</div>
+      <div style={{fontWeight: letter.kop + 50, fontSize: maat, letterSpacing: '-0.045em', lineHeight: 0.94, marginTop: 20, marginLeft: -6}}>
+        {regels.map((t, i) => <div key={i}>{t}{i === regels.length - 1 && <span style={{color: kleuren.rood}}>.</span>}</div>)}
+      </div>
+    </div>
+  );
+};
+
+const Volgknop: React.FC<{van: number; druk: number}> = ({van, druk}) => {
+  const f = useCurrentFrame();
+  const gevolgd = f >= druk;
+  const hand = interpolate(f, [van + 6, druk - 2], [1, 0], {...vast, easing: beweging.wissel});
+  const knop = interpolate(f, [van, van + 10], [0, 1], {...vast, easing: beweging.in});
+  return (
+    <>
+      <div style={{...basis, position: 'absolute', left: raster.links, top: 1420, minWidth: 420, textAlign: 'center', boxSizing: 'border-box', padding: '20px 48px 26px', borderRadius: vorm.radius, background: gevolgd ? kleuren.tekst : kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 60, lineHeight: 1.1, opacity: knop, transform: `translateY(${24 * (1 - knop)}px) scale(${1 - 0.05 * Math.exp(-(((f - druk) / 3) ** 2))})`}}>{gevolgd ? '✓ Following' : 'Follow'}</div>
+      <svg viewBox="0 0 24 24" width={100} height={100} style={{position: 'absolute', left: 440 + 110 * hand, top: 1500 + 150 * hand, opacity: knop, filter: 'drop-shadow(0 3px 6px rgba(32,44,56,.35))'}}>
+        <path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.6 1.1c1.4.3 2.4 1.5 2.4 2.9 0 3.6-1.6 8-5.5 8H12c-1.6 0-2.8-.7-3.7-2L4.6 14.7c-.9-1.3.8-2.9 2.1-1.9L9 14.6z" fill="#fff" stroke={kleuren.tekst} strokeWidth="1.2" />
+      </svg>
+    </>
+  );
+};
+
+/** De outro onder de serietitel: waar de bronnen staan en de volgknop, die er pas komt als de stem erom vraagt. */
+export const Outro: React.FC<{van: number; knopVan: number; regel: string}> = ({van, knopVan, regel}) => {
+  const f = useCurrentFrame();
+  if (f < van) return null;
+  const op = interpolate(f, [van + 26, van + 38], [0, 1], {...vast, easing: beweging.in});
+  return (
+    <>
+      <div style={{...basis, position: 'absolute', left: raster.links, top: 1330, background: kleuren.wit, padding: '8px 20px 12px', fontWeight: letter.sterk, fontSize: 42, lineHeight: 1.1, whiteSpace: 'nowrap', boxShadow: '0 2px 12px rgba(32,44,56,.16)', opacity: op, transform: `translateY(${18 * (1 - op)}px)`}}>{regel}</div>
+      {f >= knopVan && <Volgknop van={knopVan} druk={knopVan + 26} />}
+    </>
+  );
+};
+
 /** Het volgscherm: de lichte bol, een zwarte kop en één rode knop die wordt ingedrukt. */
 export const Slot: React.FC<{van: number; volgnaam?: string}> = ({van, volgnaam}) => {
   const f = useCurrentFrame();
   if (f < van) return null;
   const regel = (i: number) => interpolate(f, [van + 4 + i * 4, van + 13 + i * 4], [0, 1], {...vast, easing: beweging.in});
   const naam = volgnaam || merk.naam || 'for more';
-  const druk = van + 32;
-  const gevolgd = f >= druk;
-  const hand = interpolate(f, [van + 14, druk - 2], [1, 0], {...vast, easing: beweging.wissel});
-  const knop = interpolate(f, [van + 8, van + 18], [0, 1], {...vast, easing: beweging.in});
   return (
     <>
       <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 20, fontWeight: letter.kop + 50, letterSpacing: '-0.035em', lineHeight: 0.98, whiteSpace: 'nowrap'}}>
         {['Follow', naam].map((t, i) => <div key={i} style={{overflow: 'hidden', paddingBottom: 14, marginBottom: -8}}><div style={{fontSize: i ? passend(naam, 860, 160, 60) : 160, transform: `translateY(${110 * (1 - regel(i))}%)`}}>{t}{i === 1 && <span style={{color: kleuren.rood}}>.</span>}</div></div>)}
       </div>
-      <div style={{...basis, position: 'absolute', left: raster.links, top: 1420, minWidth: 420, textAlign: 'center', boxSizing: 'border-box', padding: '20px 48px 26px', borderRadius: vorm.radius, background: gevolgd ? kleuren.tekst : kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 60, lineHeight: 1.1, opacity: knop, transform: `translateY(${24 * (1 - knop)}px) scale(${1 - 0.05 * Math.exp(-(((f - druk) / 3) ** 2))})`}}>{gevolgd ? '✓ Following' : 'Follow'}</div>
-      <svg viewBox="0 0 24 24" width={100} height={100} style={{position: 'absolute', left: 440 + 110 * hand, top: 1500 + 150 * hand, opacity: knop, filter: 'drop-shadow(0 3px 6px rgba(32,44,56,.35))'}}>
-        <path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.6 1.1c1.4.3 2.4 1.5 2.4 2.9 0 3.6-1.6 8-5.5 8H12c-1.6 0-2.8-.7-3.7-2L4.6 14.7c-.9-1.3.8-2.9 2.1-1.9L9 14.6z" fill="#fff" stroke={kleuren.tekst} strokeWidth="1.2" />
-      </svg>
+      <Volgknop van={van + 8} druk={van + 32} />
     </>
   );
 };

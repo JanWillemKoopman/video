@@ -19,6 +19,7 @@ import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '..
 import {maakOverzicht} from './bronnenlijst.ts';
 import {keuzefouten, leesBeelden} from './voorbereiden.ts';
 import {dagwoorden, satellietflits} from '../src/waakhond.ts';
+import {filmdelen} from '../src/wissel.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {werkwijze?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
@@ -154,7 +155,7 @@ scenes.forEach((s, i) => {
   if (((s as {objecten?: {soort: string; voor?: string}[]}).objecten ?? []).some((o) => o.soort === 'luchtfoto' && !o.voor)) letOp.push(`Bericht ${i + 1} toont een luchtfoto zonder datum in beeld. Gebruik bij nieuws het geografische effect satelliet, dat zet de opnamedatum erbij.`);
 });
 scenes.forEach((s, i) => {
-  for (const w of satellietflits((s as {geo?: {soort: string; bij?: string; tot?: string}[]}).geo ?? [])) letOp.push(`Bericht ${i + 1} wisselt op "${w}" van satellietbeeld en toont daar even de gewone kaart. Laat het tweede beeld een paar woorden eerder beginnen.`);
+  for (const w of satellietflits((s as {geo?: {soort: string; bij?: string; tot?: string}[]}).geo ?? [])) letOp.push(`Bericht ${i + 1} wisselt op "${w}" van satellietbeeld en toont daar even de gewone kaart. Zet beide beelden in één satellieteffect of laat het tweede een paar woorden eerder beginnen.`);
   for (const t of dagwoorden(s.zinnen ?? [])) letOp.push(`Bericht ${i + 1}: "${t}" klopt alleen op de dag van de opname. Gaat de film later online, pas de zin dan aan.`);
 });
 const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
@@ -181,6 +182,10 @@ if (uitslag.success && gemeten && uitslag.data.werkwijze === 3 && uitslag.data.s
     const {breedte = 1600, hoogte = 900, vrijstaand} = b as {breedte?: number; hoogte?: number; vrijstaand?: {bestand: string; vak?: [number, number, number, number]}};
     return [id, {breedte, hoogte, vrij: vrijstaand && {pad: vrijstaand.bestand, vak: vrijstaand.vak}}];
   }));
+  if (uitslag.data.intro) {
+    const klok = (x: number) => `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`;
+    console.log(['\nDe montage op de klok.', '| Deel | Van | Tot | Duur |', '| --- | --- | --- | --- |', ...filmdelen(uitslag.data, gemeten).map((d) => `| ${d.soort[0].toUpperCase()}${d.soort.slice(1)}, ${d.naam} | ${klok(d.van)} | ${klok(d.tot)} | ${(d.tot - d.van).toFixed(1)} s |`)].join('\n'));
+  }
   console.log('\nWaar elke visual kan staan. Tussen haakjes wat hij op de kaart te lang zou bedekken.');
   uitslag.data.scenes.forEach((_, i) => mogelijkheden(uitslag.data, gemeten, i, vak, beelden).forEach(({v, vormen}) => console.log(`${i + 1}. ${v.soort} op "${v.bij}": ${vormen.map((x) => `${x.vorm}${x.bedekt.length ? ` (${[...new Set(x.bedekt)].join(', ')})` : ''}`).join(', ')}`)));
   for (const m of controleerCompositie(uitslag.data, gemeten, vak, beelden)) console.log(`LET OP ${m}`);

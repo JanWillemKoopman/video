@@ -22,8 +22,8 @@ export const NA_WISSEL = 10;
 /** Frames voor het nieuwe bericht waarop alle kaartinformatie van het vorige weg is. De camera vertrekt tien frames eerder. */
 export const VOOR_WISSEL = 2;
 
-/** Eerste frame waarop een visual van dit bericht mag staan. */
-export const eersteStart = (t: Pick<Tijdlijn, 'scenes'>, i: number) => (i ? Math.round(t.scenes[i].begin * FPS) + NA_WISSEL : 0);
+/** Eerste frame waarop een visual van dit bericht mag staan. Bij de vaste wissel met een kop is dat pas als de stem begint, zie src/wissel.ts. */
+export const eersteStart = (t: Pick<Tijdlijn, 'scenes' | 'intro'>, i: number) => (t.intro ? Math.round(t.scenes[i].zinnen[0].begin * FPS) - 6 : i ? Math.round(t.scenes[i].begin * FPS) + NA_WISSEL : 0);
 
 /** Volgorde waarin onderdelen vanzelf opkomen, in stappen van vijf frames. De visuals gebruiken dezelfde getallen. */
 export const VOLGORDE = {bronnen: 1.4, tijdlijn: 1.6, versus: 2, ranglijst: 1, netwerk: 1.4, geldstromen: 1.5, waterval: 1.6, scenario: 2, object: 1} as const;

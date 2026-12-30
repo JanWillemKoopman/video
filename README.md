@@ -6,10 +6,10 @@ Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegen
 
 1. Open deze repository op github.com en klik bovenin op **Actions**.
 2. Klik links op **Video maken**.
-3. Klik rechts op **Run workflow**. De keuze staat al op Proefshot Eindhoven.
+3. Klik rechts op **Run workflow** en kies bij soort **Proefshot Eindhoven**.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering kies je bij stap 3 **Nieuwsaflevering**. Vul de naam in, bijvoorbeeld `2026-12-30-dag`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
+Voor een nieuwsaflevering laat je bij stap 3 **Nieuwsaflevering** staan. Vul de naam in, bijvoorbeeld `2026-12-30-wereldweek-v2`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
 
 Het proefshot is na ongeveer vijf minuten klaar. Reken voor een aflevering op ongeveer een half uur.
 
@@ -29,10 +29,10 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. De internationale weekaflevering The World in 60 Seconds heeft er vier of vijf en gaat over het grootste wereldnieuws. Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World in 60 Seconds heeft er vier of vijf en gaat over het grootste wereldnieuws. Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
 
 ```text
-/nieuwe-aflevering internationale weekaflevering in NOS-stijl
+/nieuwe-aflevering internationale weekaflevering
 ```
 
 ```text
@@ -65,9 +65,9 @@ https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 - Bij meer dan zes onderwerpen krijg je één korte vraag welke zes het worden.
 - In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
 
-### In welke stijl
+### De stijl
 
-Claude vraagt bij elke video in welke stijl je hem wilt. **Default** heeft satellietbeeld en grote filmtitels. **NOS** heeft een lichte kaart met duidelijke grenzen, zwarte koppen en rode accenten. Je kunt een bestaande aflevering ook achteraf in de andere stijl laten maken, met dezelfde stem en beelden. Op GitHub kies je de stijl bij **thema**. Meer staat in [docs/themas.md](docs/themas.md).
+Elke aflevering is in de stijl **NOS**, een lichte kaart met duidelijke grenzen, zwarte koppen en rode accenten. Je hoeft niets te kiezen. Afleveringen van vóór 31 december 2026 kunnen nog de eerste stijl hebben en blijven zo. Meer staat in [docs/themas.md](docs/themas.md).
 
 ### Vlaggen over landen
 
@@ -96,7 +96,8 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 | --- | --- |
 | De naam in beeld en in het slot | `naam` in `config/merk.json`. De stem leest de laatste zin van het afleveringsbestand voor |
 | Kop van een verhaal in de bronnenlijst | `kop` in `afleveringen/<naam>.json` |
-| Grote titel aan het begin | `opening` in hetzelfde bestand |
+| Serietitel aan het begin en eind | `intro` en `outro` in hetzelfde bestand, bij oudere afleveringen `opening` |
+| Kop en duur van de overgang naar een bericht | `wissel` bij dat bericht |
 | Voice-over en ondertitels | `tekst` onder `zinnen`. Er komt dan een nieuwe stem en de timing past zich vanzelf aan |
 | Uitspraak in één aflevering | `uitspraak` in het afleveringsbestand, bijvoorbeeld `"11,7": "elf komma zeven"` |
 | Uitspraak in alle afleveringen | `config/uitspraak-en.json` |

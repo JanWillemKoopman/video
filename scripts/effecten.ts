@@ -4,24 +4,22 @@
  *   node scripts/effecten.ts                     (alle effecten op een blad)
  *   node scripts/effecten.ts --soort E09,E16     (alleen deze, met het begin, het midden en het eind naast elkaar)
  *   node scripts/effecten.ts --film              (alles achter elkaar)
- *   node scripts/effecten.ts --theme default     (zonder waarde NOS)
  *   node scripts/effecten.ts --lijst             (tabel uit het register)
  */
 import {cpSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {afleveringSchema, type Beeld, type Tijdlijn, type Woord} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
-import {leesThema} from '../src/themas/namen.ts';
 import {EFFECTEN} from '../src/visuals/effecten.ts';
 import {DEMOS} from './effecten-voorbeelden.ts';
 import {blad, ff, openProefbank, zetKlaar} from './proefbank.ts';
 
-const {values} = parseArgs({options: {soort: {type: 'string'}, theme: {type: 'string', default: 'NOS'}, uit: {type: 'string', default: 'uitvoer/effecten'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}}});
+const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/effecten'}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}}});
 if (values.lijst) {
   console.log(['| Nr | Effect | In het bestand | Voor |', '| --- | --- | --- | --- |', ...Object.entries(EFFECTEN).map(([soort, e]) => `| ${e.nr} | ${e.naam} | \`${soort}\` | ${e.gebruik} |`)].join('\n'));
   process.exit(0);
 }
-const theme = leesThema(values.theme);
+const theme = 'NOS';
 const wens = values.soort?.split(',');
 const rij = DEMOS.filter((d) => !wens || wens.some((w) => d.nr.includes(w)));
 if (!rij.length) throw new Error(`Geen voorbeeld gevonden. Kies uit ${[...new Set(DEMOS.map((d) => d.nr))].join(', ')}.`);

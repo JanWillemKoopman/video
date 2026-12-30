@@ -87,8 +87,17 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Geleerd.** Geen moment liep vast op een ontbrekend effect. De meeste tijd ging naar het met de hand kiezen van 21 camerastanden.
 - **Advies voor 2C.** Eerst een camera die zelf een uitsnede voorstelt, dan beeld dat aan een plek vastzit, dan een camera die volgt. Nieuwe losse effecten zijn nu niet nodig. De gebruiker beslist.
 
+## Montageproef vóór fase 2C
+
+`2026-12-30-wereldweek-v2`, op 30 december 2026. De gebruiker veranderde de volgorde van 2C. Eerst de montage, daarna pas de automatische camera en nieuwe kaarteffecten. Verslag in `docs/praktijktest-montage-2026-12-30.md`.
+
+- **Gedaan.** Een vaste intro, een vaste wissel tussen berichten, een outro met de volgknop erin, en rustpunten. Vier berichten in 89 seconden. `NOS` is de enige actieve stijl.
+- **Status.** Gebouwd en bekeken in de volledige film. Het geluid is gemeten en niet beluisterd. Wacht op het oordeel van de gebruiker.
+- **Open.** Of 80 tot 90 seconden met vier berichten de vaste lengte wordt. Zolang de gebruiker dat niet zegt, blijft de gewone grens staan en is `selectie.duur` een uitzondering.
+
 ## Fase 2C. Geavanceerde visuele effecten
 
+- **Volgorde.** Wacht op het oordeel over de montageproef. Begin niet uit jezelf met de automatische camera of nieuwe kaarteffecten.
 - **Doel.** Beeld, illustratie, 3D en kaart in elkaar laten overlopen.
 - **Mogelijkheden.** Een foto die op haar echte plek op de kaart landt. Een staaf die uit een land omhoogkomt. Een uitgeknipte persoon of voorwerp groot voor de kaart, met diepte. Een visual die overgaat in de volgende als ze over hetzelfde gaan. Een kring die een bewegend voorwerp in een clip volgt.
 - **Hangt af van.** Fase 2A en 2B. De kaart blijft ook dan het hele scherm vullen.

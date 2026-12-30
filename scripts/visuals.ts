@@ -8,20 +8,18 @@
  *   node scripts/visuals.ts --rand                       (lange teksten, lege velden, nullen en andere beeldmaten)
  *   node scripts/visuals.ts --film                       (alle animaties achter elkaar)
  *   node scripts/visuals.ts --lijst                      (waar elke visual voor is, wat hij nodig heeft en de terugval)
- *   node scripts/visuals.ts --theme default              (zonder waarde NOS)
  */
 import {copyFileSync, mkdirSync, rmSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {afleveringSchema, type Beeld, type Tijdlijn, type Woord} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
-import {leesThema} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, SOORTEN, type Soort} from '../src/visuals/soorten.ts';
 import {blad, ff, openProefbank, zetKlaar} from './proefbank.ts';
 import {RANDGEVALLEN, VOORBEELDEN} from './visuals-voorbeelden.ts';
 import {golfVan} from './voorbereiden.ts';
 
 const {values} = parseArgs({options: {
-  soort: {type: 'string'}, grond: {type: 'string', default: 'kaart'}, ondertitel: {type: 'string', default: 'aan'}, theme: {type: 'string', default: 'NOS'}, uit: {type: 'string', default: 'uitvoer/visuals'},
+  soort: {type: 'string'}, grond: {type: 'string', default: 'kaart'}, ondertitel: {type: 'string', default: 'aan'}, uit: {type: 'string', default: 'uitvoer/visuals'},
   rand: {type: 'boolean', default: false}, film: {type: 'boolean', default: false}, lijst: {type: 'boolean', default: false}, zones: {type: 'boolean', default: false},
 }});
 if (values.lijst) {
@@ -29,7 +27,7 @@ if (values.lijst) {
   process.exit(0);
 }
 if (!['kaart', 'neutraal', 'transparant'].includes(values.grond)) throw new Error('Kies --grond kaart, neutraal of transparant.');
-const theme = leesThema(values.theme);
+const theme = 'NOS';
 const wens = values.soort?.split(',') as Soort[] | undefined;
 for (const s of wens ?? []) if (!REGISTER[s]) throw new Error(`Onbekende visual "${s}". Kies uit ${SOORTEN.join(', ')}.`);
 const rij = (values.rand ? RANDGEVALLEN : VOORBEELDEN).filter((v) => !wens || wens.includes(v.soort));

@@ -1,5 +1,5 @@
 import type {Aflevering, Beeld, Tijdlijn} from '../aflevering.ts';
-import {zoekMoment} from '../aflevering.ts';
+import {volgMoment, zoekMoment} from '../aflevering.ts';
 import {maakCamerapad} from '../kaart/camera.ts';
 import {bol, maakLens, projecteer} from '../kaart/projectie.ts';
 import {tussenpunt} from '../kaart/verhaal.ts';
@@ -27,7 +27,7 @@ const punten = (a: Aflevering, t: Tijdlijn, i: number, camera: ReturnType<typeof
   const s = a.scenes[i];
   const tijd = t.scenes[i];
   const op = (m: string) => zoekMoment(tijd, m) * FPS;
-  const einde = (a.volg && i === a.scenes.length - 1 ? zoekMoment(tijd, a.volg.bij) : tijd.eind) * FPS;
+  const einde = (a.volg && i === a.scenes.length - 1 ? volgMoment(a, t) : tijd.eind) * FPS;
   const uit: Punt[] = s.markeringen.map((m) => ({naam: m.naam, plaats: m.plaats, van: op(m.bij), tot: m.tot ? op(m.tot) : m.klein ? Math.min(einde, Math.round(camera.vertrekNa(zoekMoment(tijd, m.bij)) * FPS)) : einde}));
   for (const e of s.effecten) uit.push({naam: 'tekst' in e && e.tekst ? e.tekst : e.soort, plaats: e.doel.plaats, van: op(e.bij), tot: e.tot ? op(e.tot) : einde});
   for (const o of s.objecten) {
@@ -46,7 +46,7 @@ type Rij = {v: Visual; van: number; tot: number; gast?: number; baan?: Baan; bee
 const opKlok = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, anders?: Map<Visual, Vorm>): Rij[] => {
   const tijd = t.scenes[i];
   const op = (m: string) => Math.round(zoekMoment(tijd, m) * FPS);
-  const einde = a.volg && i === a.scenes.length - 1 ? op(a.volg.bij) : Math.round(tijd.eind * FPS);
+  const einde = a.volg && i === a.scenes.length - 1 ? Math.round(volgMoment(a, t) * FPS) : Math.round(tijd.eind * FPS);
   const rij = zetOpRij(a.scenes[i].visuals.map((v): Rij => ({v, van: Math.max(eersteStart(t, i), op(v.bij) - Math.round(v.eerder * FPS)), tot: v.tot ? op(v.tot) : einde, beelden})).sort((x, y) => x.van - y.van), (x) => x.v.samen, RUST);
   // De proefplek vervangt de eigen compositie, alleen voor het lijstje met mogelijkheden.
   return maakBanen(rij.map((r) => (anders?.has(r.v) ? {...r, v: {...r.v, compositie: {vorm: anders.get(r.v)!, spiegel: false, waarom: '', dan: [], magBedekken: []}}} : r)), (_, m) => op(m));

@@ -1,4 +1,5 @@
 import {zoekMoment, type Aflevering, type Tijdlijn} from '../aflevering.ts';
+import {bezetTot, kopkaarten} from '../wissel.ts';
 import type {Atlas} from '../kaart/atlas.ts';
 import {codeVan} from '../kaart/atlas.ts';
 import {maakCamerapad} from '../kaart/camera.ts';
@@ -124,7 +125,8 @@ export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bes
   const uit: Uitslag = {fouten: [], vragen: []};
   const rijen = a.scenes.map((_, i) => geoOpKlok(a, t, i));
   const alle = rijen.flat();
-  const openingTot = a.opening ? Math.round(zoekMoment(t.scenes[0], a.opening.tot) * FPS) : 0;
+  const koppen = kopkaarten(a, t);
+  const openingTot = (f: number) => bezetTot(koppen, a.opening ? Math.round(zoekMoment(t.scenes[0], a.opening.tot) * FPS) : 0, f);
   const camera = maakCamerapad(a, t);
   const opLand = alle.length ? landzoeker(atlas) : () => false;
   a.scenes.forEach((s, i) => {
@@ -177,14 +179,14 @@ export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bes
     for (let f = van; f < tot; f += STAP) {
       const lens = maakLens(camera.stand(f / FPS));
       const voor = bezet(f);
-      const strook = strookVan(rij, f, openingTot);
+      const strook = strookVan(rij, f, openingTot(f));
       if (strook) for (const b of voor) if (raakt(strookDoos(strook, vak.strook), b.doos) && !b.mag.includes('strook')) {
         const q = tijd.get('strook') ?? {tekst: 'de strook met bron en titel', aan: 0, vrij: 0, door: new Set()};
         q.aan += STAP / FPS;
         q.door.add(b.door);
         tijd.set('strook', q);
       }
-      for (const l of alleLabels(rij, f, lens, atlas, geo, vak.strook, openingTot)) {
+      for (const l of alleLabels(rij, f, lens, atlas, geo, vak.strook, openingTot(f))) {
         if (l.dekking < 0.5) continue;
         const q = tijd.get(l.id) ?? {tekst: l.boven ? `${l.boven} ${l.tekst}` : l.tekst, aan: 0, vrij: 0, door: new Set<string>()};
         const b = voor.find((v) => raakt(l.doos, v.doos) && !v.mag.includes(l.boven ?? l.tekst));
@@ -196,7 +198,7 @@ export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bes
     }
     for (const q of tijd.values()) if (q.door.size && q.vrij < Math.min(ZICHT.label, q.aan / 2)) uit.fouten.push(`${s.id}: "${q.tekst}" is ${q.aan.toFixed(1)} s te zien en ${q.vrij.toFixed(1)} s vrij. ${[...q.door].join(' en ')} staat ervoor.`);
     for (const q of rij) for (const n of q.focus) if (Array.from({length: Math.ceil((n.tot - n.van) / STAP)}, (_, j) => n.van + j * STAP).every((f) => {
-      const l = alleLabels(rij, f, maakLens(camera.stand(f / FPS)), atlas, geo, vak.strook, openingTot).find((x) => x.boven === n.deel);
+      const l = alleLabels(rij, f, maakLens(camera.stand(f / FPS)), atlas, geo, vak.strook, openingTot(f)).find((x) => x.boven === n.deel);
       return !l || bezet(f).some((v) => raakt(l.doos, v.doos));
     }) && inFocus(q, n.deel, n.van)) uit.vragen.push(`${s.id}: "${n.deel}" krijgt de aandacht, maar zijn getal is dan niet op de kaart te zien.`);
     if (s.visuals.some((v) => !v.compositie && !v.samen)) uit.fouten.push(`${s.id}: geef elke visual een compositie. Zonder vaste plek is niet na te gaan of het geo-effect vrij blijft.`);

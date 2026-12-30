@@ -1,6 +1,6 @@
 """Zet stilstaande beelden uit de echte film op één blad, zodat de eindredacteur de export zelf beoordeelt.
 
-    python scripts/kijkblad.py <naam> [map] [--theme NOS]
+    python scripts/kijkblad.py <naam> [map]
 
 Eerste rij: de eerste twee seconden. Daarna per bericht elk moment uit het draaiboek, vlak nadat het woord klinkt, het
 antwoord aan de kijker en het slotbeeld. De tijden en gesproken woorden staan in de uitvoer, in dezelfde volgorde.
