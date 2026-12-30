@@ -89,7 +89,7 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('oordeel'), plaats, ...wanneer, naam: z.string().optional(), teken: z.enum(['kruis', 'vink']).describe('kruis is kritiek, vink is steun')}),
   z.object({soort: z.literal('dartbord'), plaats, ...wanneer, maat: z.number().positive().describe('straal van het bord'), pijlen: z.array(z.object({naam: z.string(), onderregel: z.string().optional(), kleur: z.enum(['oranje', 'groen']), raakBij: moment, valtBij: moment.optional(), plek: z.tuple([z.number().min(-0.8).max(0.8), z.number().min(-0.8).max(0.8)]).describe('vanaf het midden, als deel van de straal')})).min(1).max(3)}),
   z.object({soort: z.literal('sterretje'), plaats, ...wanneer}),
-  // Alleen met "vlaggen": true, dus als de gebruiker erom vraagt.
+  // Wanneer een vlag past, staat in docs/regie.md onder Vlaggen over landen.
   z.object({soort: z.literal('vlag'), land: z.string().describe('Nederlandse landnaam, met een vlag in src/kaart/vlaggen.ts'), ...wanneer, duur: z.number().positive().default(1.6).describe('seconden uitrollen'),
     vak: z.tuple([z.number(), z.number(), z.number(), z.number()]).refine(([w, zuid, o, n]) => w < o && zuid < n, 'Een vak is [west, zuid, oost, noord].').optional().describe('[west, zuid, oost, noord] waarin de hele vlag past, voor een groot land dat maar deels in beeld is. Daarbuiten lopen de kleuren door'),
     rol: z.enum(['oost', 'west']).default('oost').describe('kant waar de vlag naartoe rolt')}).describe('de vlag rolt uit over het hele land'),
@@ -132,7 +132,7 @@ const basisSchema = z.object({
   werkwijze: z.union([z.literal(1), z.literal(2)]).default(1).describe('2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
-  vlaggen: z.boolean().default(false).describe('true: de gebruiker vroeg om vlaggen over landen. Zonder deze keuze weigert het schema een vlag'),
+  vlaggen: z.boolean().optional().describe('alleen de wens van de gebruiker. true: vlaggen gevraagd, ze blijven dan ook staan als de camera inzoomt. false: geen vlaggen. Weglaten: de redactie kiest'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
   periode: z.object({van: z.iso.date(), tot: z.iso.date()}).optional(),
@@ -205,7 +205,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   for (const s of a.scenes) {
     for (const o of s.objecten) {
-      if (o.soort === 'vlag' && !a.vlaggen) fout(`Vlag "${o.land}" in "${s.id}": vlaggen staan standaard uit. Zet "vlaggen" alleen op true als de gebruiker erom vroeg.`);
+      if (o.soort === 'vlag' && a.vlaggen === false) fout(`Vlag "${o.land}" in "${s.id}": de gebruiker wil in deze aflevering geen vlaggen.`);
       if (o.soort === 'vlag' && !metVlag.includes(o.land)) fout(`Van "${o.land}" is nog geen vlag getekend. Voeg haar toe in src/kaart/vlaggen.ts. Er zijn er van ${metVlag.join(', ')}.`);
       if (o.soort === 'front' && !o.tussen === !o.punten) fout(`Front in "${s.id}": geef "tussen" voor de landgrens of "punten" voor de echte frontlijn, niet allebei.`);
       if (o.soort === 'front' && o.punten && !o.bron) fout(`Front in "${s.id}": bij "punten" hoort een "bron" met datum.`);

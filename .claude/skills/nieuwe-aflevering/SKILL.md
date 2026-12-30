@@ -199,7 +199,7 @@ python scripts/spraak.py afleveringen/<naam>.json
 - **Plaatsen.** Een opsomming krijgt `"reeks": true`, met hooguit vier namen. Zijn niet alle plaatsen bekend, noem ze dan voorbeelden.
 - **Detail in een foto.** Open de foto, wacht ruim een seconde en laat dan pas `naar` met `kring` komen.
 - **Venster.** Geef het een korte `titel` en zo nodig een `label` met `uitleg`. `"plek": "vol"` neemt het hele scherm. Een persoon krijgt een `rol`.
-- **Vlaggen.** Alleen als de gebruiker erom vraagt, bijvoorbeeld met `met vlaggen` achter de opdracht. Zet dan `"vlaggen": true` en volg Vlaggen over landen in `docs/regie.md`. Vraagt de gebruiker er niet om, stel het dan ook niet zelf in.
+- **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker, wel of geen vlaggen, leg je vast in `vlaggen`.
 - **Bedrag.** `cijfer` met `"overname": true`, `per` en `vanaf`. Laat het venster op dat woord sluiten. Een bevestigd aantal krijgt `"groot": true`.
 - **Grafiek.** `grafiek` met echte waarden in `punten`, de `eenheid` en in `boven` wat er gemeten is en over welke periode. Geef genoemde punten een `bij` en het belangrijkste `"hoofd": true`. Voor temperatuur door de jaren is er `klimaatstreepjes` met `"staven": true` en `overzichtBij`.
 - **Bronkaart.** Met afzender en datum, geschreven als samenvatting en niet als citaat.

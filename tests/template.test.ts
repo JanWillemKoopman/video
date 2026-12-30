@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {after, test} from 'node:test';
-import {gedeeldeGrens, metVlag} from '../src/kaart/vlaggen.ts';
+import {gedeeldeGrens, metVlag, vlagZicht} from '../src/kaart/vlaggen.ts';
 import {afleveringSchema, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBeeldverslag} from '../scripts/bronnenlijst.ts';
 import {leesWav, mengGeluid, schrijfWav} from '../scripts/geluid.ts';
@@ -253,14 +253,15 @@ test('origineel clipgeluid krijgt ruimte, zakt onder de stem en verdraagt geen a
   assert.throws(() => planGeluid(afleveringSchema.parse(metGeluid([{soort: 'puls', bij: 'vier'}], venster)), lijn(), beelden), /originele geluid/);
 });
 
-test('vlaggen staan uit totdat de gebruiker erom vraagt', () => {
+test('de redactie mag een vlag kiezen, maar een nee van de gebruiker gaat voor', () => {
   const met = (objecten: unknown[], extra: Record<string, unknown> = {}) => {
     const a = maak(4, extra);
     (a.scenes[0] as {objecten?: unknown[]}).objecten = [...((a.scenes[0] as {objecten?: unknown[]}).objecten ?? []), ...objecten];
     return fouten(a);
   };
   const vlag = {soort: 'vlag', land: 'Oekraïne', bij: 'twee'};
-  assert.match(met([vlag]), /vlaggen staan standaard uit/);
+  assert.equal(met([vlag]), '');
+  assert.match(met([vlag], {vlaggen: false}), /geen vlaggen/);
   assert.equal(met([vlag], {vlaggen: true}), '');
   assert.match(met([{...vlag, land: 'Atlantis'}], {vlaggen: true}), /nog geen vlag getekend/);
   const front = {soort: 'front', bij: 'twee', bijschrift: 'Schematisch'};
@@ -276,4 +277,11 @@ test('elke vlag hoort bij een land op de kaart en de landgrens komt uit de kaart
   assert.ok(grens.length > 50);
   for (const [lon, lat] of grens) assert.ok(lon > 30 && lon < 41 && lat > 46 && lat < 53, `${lon}, ${lat}`);
   assert.deepEqual(gedeeldeGrens(landen['Nederland'], landen['Rusland']), []);
+});
+
+test('een vlag dooft als de camera echt inzoomt, bij een klein land later dan bij een groot', () => {
+  assert.equal(vlagZicht(1300, 1050), 1);
+  assert.equal(vlagZicht(1300, 150), 0);
+  assert.equal(vlagZicht(260, 350), 1);
+  assert.equal(vlagZicht(260, 60), 0);
 });

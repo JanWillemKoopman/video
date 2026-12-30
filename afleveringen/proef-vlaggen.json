@@ -2,7 +2,6 @@
   "soort": "demo",
   "titel": "Vlaggenproef, geen nieuws",
   "werkwijze": 2,
-  "vlaggen": true,
   "aanloop": 0.5,
   "uitloop": 1.6,
   "stem": {"tempo": 0.91, "pauzeTussenZinnen": 0.18},

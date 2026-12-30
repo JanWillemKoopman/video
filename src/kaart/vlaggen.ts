@@ -90,3 +90,9 @@ export const gedeeldeGrens = (a: number[][][], b: number[][][]): Punt[] => {
   }
   return best;
 };
+
+/** Van 1 (vlag zichtbaar) naar 0 (weg) als de camera inzoomt. De maten zijn kilometers. Een klein land mag van dichterbij dan een groot land. */
+export const vlagZicht = (landbreedte: number, beeldbreedte: number) => {
+  const grens = Math.min(700, 0.7 * landbreedte);
+  return Math.min(1, Math.max(0, (beeldbreedte / grens - 0.7) / 0.3));
+};

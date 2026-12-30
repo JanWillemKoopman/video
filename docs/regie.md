@@ -107,7 +107,7 @@ De tabel is een voorraad en geen grens. Voeg een nieuwe animatie hier toe zodra 
 | Een lokval of bedrog | Een klem om een voorwerp klapt dicht op het woord, zonder personen | `val`, zo nodig met `munten` en `cijfer` met `oploopt` |
 | Een aanval | Eén inslag met rook, zonder explosiegeluid en zonder slachtoffers | `inslag` met `rook` |
 | Landen die stelling nemen | Een stempel per land op het moment dat het wordt genoemd | `oordeel` |
-| Een conflict tussen landen, als de gebruiker om vlaggen vraagt | De vlag rolt uit over elk land | `vlag`, alleen met `"vlaggen": true` |
+| Landen als hoofdrolspelers, zoals een conflict, verdrag of ruzie | De vlag rolt uit over elk land | `vlag`, zie Vlaggen over landen |
 | Gevechten langs een front | Vuur over en weer langs de lijn, zonder mensen en zonder geluid van geweld | `front` met `punten` uit een gedateerde bron, of `tussen` als er echt aan de landgrens wordt gevochten |
 | Darts, wie er verder komt | Dartbord op de stad van het toernooi, pijlen blijven steken of vallen | `dartbord` |
 | Verschil tussen gebieden | Inkleuring die iets betekent | `gebied` |
@@ -139,7 +139,11 @@ Gebouwen, treinen, vliegtuigen en lokale effecten zijn gestileerd en groter dan 
 
 ### Vlaggen over landen
 
-Vlaggen staan standaard uit. Ze komen er alleen als de gebruiker erom vraagt, met `"vlaggen": true` in het afleveringsbestand. De proef staat in `proef-vlaggen`.
+Kies een vlag als ze echt iets toevoegt. De proef in `proef-vlaggen` is door de gebruiker goedgekeurd.
+
+- **Wel** als het nieuws over landen zelf gaat. Denk aan oorlog, een verdrag, sancties of een ruzie tussen regeringen. De vlag laat dan meteen zien wie de partijen zijn.
+- **Niet** als een land alleen de plek is waar iets gebeurt, of als de camera echt inzoomt op een stad, weg of gebouw. Een vlag die nog in beeld is, dooft dan vanzelf.
+- **De gebruiker gaat voor.** Vraagt die om vlaggen, zet dan `"vlaggen": true`. Ze blijven dan ook bij inzoomen staan. Wil die er geen, zet dan `"vlaggen": false`. Zegt de gebruiker niets, laat het veld dan weg en kies zelf.
 
 - Een vlag is decor en telt niet als de animatie op de kaart. Het front of een andere handeling vertelt het nieuws.
 - Geef een groot land een `vak` rond het deel dat in beeld is, anders zie je maar één kleur van de vlag.

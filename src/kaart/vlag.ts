@@ -3,14 +3,15 @@ import {BREED, FPS, HOOG, kleur} from '../thema.ts';
 import {gloed, type Doek, type Plat, type Scherm} from './blok.ts';
 import {klem, toeval, verloop} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
-import {gedeeldeGrens, tekenVlag} from './vlaggen.ts';
+import {gedeeldeGrens, tekenVlag, vlagZicht} from './vlaggen.ts';
 
 type Vak = [number, number, number, number];
 type Teken = {x: Doek; lens: Lens; f: number};
-export type VlagObject = {soort: 'vlag'; van: number; tot: number; land: string; duur: number; vak?: Vak; rol: 'oost' | 'west'};
+export type VlagObject = {soort: 'vlag'; van: number; tot: number; land: string; duur: number; vak?: Vak; rol: 'oost' | 'west'; /** Ook zichtbaar als de camera ver is ingezoomd, op verzoek van de gebruiker. */ altijd: boolean};
 export type FrontObject = {soort: 'front'; van: number; tot: number; tussen?: [string, string]; punten?: Plat[]; duur: number; maat: number; bijschrift: string};
 
 const landen = wereldkaart.landen as unknown as Record<string, Plat[][]>;
+const KM = 111.2;
 const BREEDTE = 4096;
 
 type Doekje = {ringen: Plat[][]; gebied: Vak; vak: Vak; beeld: HTMLCanvasElement};
@@ -78,7 +79,9 @@ let hulp: HTMLCanvasElement | undefined;
 export const vlag = ({x, lens, f}: Teken, o: VlagObject) => {
   const {ringen, gebied: [w, z, oost, n], vak, beeld} = maakDoek(o.land, o.vak);
   const p = verloop(f, o.van, o.van + o.duur * FPS);
-  if (p <= 0) return;
+  // Zoomt de camera echt in op een plek in het land, dan maakt de vlag plaats voor het satellietbeeld.
+  const ver = o.altijd ? 1 : vlagZicht((vak[2] - vak[0]) * KM * Math.cos((((vak[1] + vak[3]) / 2) * Math.PI) / 180), lens.stand.breedte);
+  if (p <= 0 || ver <= 0) return;
   const naarOost = o.rol === 'oost';
   const rand = naarOost ? vak[0] + (vak[2] - vak[0]) * p : vak[2] - (vak[2] - vak[0]) * p;
   const [van, tot] = p >= 1 ? [w, oost] : naarOost ? [w, Math.min(oost, rand)] : [Math.max(w, rand), oost];
@@ -158,7 +161,7 @@ export const vlag = ({x, lens, f}: Teken, o: VlagObject) => {
       if (open) x.closePath();
     }
   };
-  const vol = x.globalAlpha;
+  const vol = x.globalAlpha * ver;
   x.save();
   omtrek();
   x.clip('evenodd');
@@ -177,7 +180,6 @@ export const vlag = ({x, lens, f}: Teken, o: VlagObject) => {
   x.globalAlpha = vol;
 };
 
-const KM = 111.2;
 const lijnen = new Map<string, {plaats: Plat; dwars: Plat}[]>();
 /** Punten op gelijke afstand langs het front, met per punt de richting dwars op de lijn. */
 const frontlijn = (o: FrontObject) => {
