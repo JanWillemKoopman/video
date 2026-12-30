@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from beweging import stiltes
+from beweging import band, stiltes
 
 BASIS = Path(__file__).resolve().parent.parent
 publicatie = "--publicatie" in sys.argv
@@ -110,10 +110,10 @@ else:
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
-            toets(len(nieuws) == 4 if standaard else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+            toets(len(nieuws) == (6 if aflevering.get("werkwijze") == 3 else 4) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
-        stil, _ = stiltes(film)
+        stil, _ = stiltes(film, band(naam))
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))
 if tijdlijn.get("mix"):
     from geluid import HZ, lees, moment, niveau

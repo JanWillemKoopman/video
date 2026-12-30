@@ -10,9 +10,9 @@ De gebruiker koos vier reels van DeSanta News als voorbeeld voor tempo en vertel
 | --- | --- | --- |
 | Duur en berichten | 98 tot 129 seconden, 8 tot 13 berichten | 6 berichten in hooguit 75 seconden |
 | Spreektempo met pauzes | 161 tot 170 woorden per minuut | Rond de 165 |
-| Kaart staat stil | 3 tot 8 procent van de tijd, nooit langer dan 1,6 seconde | Zelfde streven |
+| Kaart staat stil | 3 tot 8 procent van de tijd, nooit langer dan 1,6 seconde | In de proef onder 1 procent, nooit langer dan 0,8 seconde |
 | Wisseling van het tweede beeld | Om de 2 tot 4 seconden | Om de 2 tot 4 seconden |
-| Geluidsniveau | −14 LUFS, geen doorlopende muziek | −14 LUFS, geen muziek |
+| Geluidsniveau | −14 LUFS, geen doorlopende muziek | Rond de −15,5 LUFS in de proef, geen muziek |
 
 ## Zo vertel je met de kaart
 

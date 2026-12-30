@@ -95,7 +95,7 @@
      "naar": {
       "plaats": [
        -80,
-       27.5
+       24.6
       ],
       "breedte": 2100,
       "kanteling": 42,
@@ -137,7 +137,7 @@
      "naar": {
       "plaats": [
        -62,
-       2
+       -12
       ],
       "breedte": 15500,
       "kanteling": 0,
@@ -422,7 +422,8 @@
      "beeld": "vn",
      "bij": "emergency",
      "titel": "UN Security Council",
-     "label": "File"
+     "label": "File",
+     "uitleg": "2024"
     }
    ],
    "kaartjes": [
@@ -684,8 +685,7 @@
      "boven": "youngest suspects",
      "onder": "years old",
      "bron": "Source: Antwerp prosecutors via NOS",
-     "bij": "boys",
-     "tot": "recruited"
+     "bij": "boys"
     },
     {
      "soort": "headline",
@@ -922,6 +922,7 @@
      "bij": "begin",
      "titel": "Tuscany, Italy",
      "label": "File",
+     "uitleg": "2017",
      "tot": "paid"
     },
     {
@@ -1161,8 +1162,13 @@
     {
      "beeld": "grens",
      "bij": "begin",
-     "titel": "Border fireworks check",
-     "label": "File",
+     "focus": [
+      0.8,
+      0.38
+     ],
+     "zoom": 1.5,
+     "titel": "Fireworks",
+     "label": "Illustrative image",
      "tot": "seized"
     },
     {
@@ -1334,13 +1340,15 @@
      "bij": "begin",
      "titel": "Michael van Gerwen",
      "label": "File",
+     "uitleg": "2019",
      "tot": "Beau"
     },
     {
      "beeld": "palace",
      "bij": "ever",
      "titel": "Alexandra Palace, London",
-     "label": "File"
+     "label": "File",
+     "uitleg": "2025"
     }
    ],
    "kaartjes": [
@@ -1442,8 +1450,8 @@
     {
      "naam": "Netherlands",
      "plaats": [
-      6.2,
-      51.2
+      5.6,
+      50.7
      ],
      "bij": "begin",
      "tot": "Follow"
@@ -1498,7 +1506,7 @@
      "beeld": "meteoor",
      "bij": "begin",
      "titel": "Meteor shower",
-     "label": "File",
+     "label": "Illustrative image",
      "tot": "hundred"
     }
    ],

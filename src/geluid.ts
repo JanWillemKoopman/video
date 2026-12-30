@@ -55,7 +55,7 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
 const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[]): Accent[] => {
   const frame = (s: number) => Math.round(s * FPS);
   const rij: Accent[] = [];
-  const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * 0.8, pad: EFFECTEN[soort].pad});
+  const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * (soort === 'woosh' ? 0.55 : 0.8), pad: EFFECTEN[soort].pad});
   for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) zet(a.scenes[v.scene].id, 'woosh', v.op, v.van);
   a.scenes.forEach((s, i) => {
     for (const k of s.kaartjes) zet(s.id, k.soort === 'headline' ? 'tik' : 'puls', k.bij, zoekMoment(tijdlijn.scenes[i], k.bij) - k.eerder);
