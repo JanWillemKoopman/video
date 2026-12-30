@@ -21,8 +21,9 @@ uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / naam
 tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
 aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
 proef = aflevering["soort"] == "proefshot"
-# Zelfde regel als isStandaard in src/aflevering.ts: precies vier berichten in hooguit een minuut.
-standaard = aflevering["soort"] == "nieuws" and aflevering.get("werkwijze") == 2 and "proefscene" not in aflevering
+# Zelfde regel als isStandaard in src/aflevering.ts: een vast aantal berichten met een grootste duur per werkwijze.
+standaard = aflevering["soort"] == "nieuws" and aflevering.get("werkwijze", 1) >= 2 and "proefscene" not in aflevering
+grens = 75 if aflevering.get("werkwijze") == 3 else 60
 if fragment := aflevering.get("proefscene"):
     # Alleen deze scène staat in de film. Tijden tellen dan vanaf het begin van het fragment.
     scene = next(s for s in tijdlijn["scenes"] if s["id"] == fragment["scene"])
@@ -51,7 +52,7 @@ toets((beeld["width"], beeld["height"]) == (1080, 1920), f"beeld {beeld['width']
 toets(beeld["avg_frame_rate"] == "30/1", f"framerate {beeld['avg_frame_rate']}")
 toets(abs(duur - tijdlijn["duur"]) < 0.1, f"duur {duur:.2f} s, voice-over {tijdlijn['duur']:.2f} s")
 if standaard:
-    toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
+    toets(duur <= grens, f"hooguit {grens} seconden, namelijk {duur:.2f} s")
     eerste = tijdlijn["scenes"][0]["zinnen"][0]["begin"]
     toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
 elif not proef and not fragment and aflevering["soort"] != "demo":

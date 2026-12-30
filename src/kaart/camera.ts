@@ -8,14 +8,16 @@ const VAST: Record<'europa' | 'nederland', Stand> = {
   europa: {lon: 8, lat: 50.5, breedte: 3500, kanteling: 43, hoogte: 0.6, draaiing: 0},
   nederland: {lon: 5.3, lat: 52.15, breedte: 350, kanteling: 12, hoogte: 0.485, draaiing: 0},
 };
-const naarStand = (n: 'europa' | 'nederland' | Standpunt): Stand =>
-  typeof n === 'string' ? VAST[n] : {lon: n.plaats[0], lat: n.plaats[1], breedte: n.breedte, kanteling: n.kanteling, hoogte: n.hoogte, draaiing: n.draaiing};
+const naarStand = (n: 'europa' | 'nederland' | Standpunt, hoogte: number): Stand =>
+  typeof n === 'string' ? VAST[n] : {lon: n.plaats[0], lat: n.plaats[1], breedte: n.breedte, kanteling: n.kanteling, hoogte: n.hoogte ?? hoogte, draaiing: n.draaiing};
 
 const KM = 111.2;
 const rustig = Easing.bezier(0.44, 0, 0.36, 1);
 
 /** Eén vloeiende beweging. Verplaatsen en zoomen gaan samen volgens Van Wijk en Nuij. */
-const beweging = (a: Stand, b: Stand) => {
+const beweging = (a: Stand, doel: Stand) => {
+  // Altijd de kortste kant op, dus ook over de datumgrens in de Stille Oceaan.
+  const b = {...doel, lon: a.lon + ((((doel.lon - a.lon + 180) % 360) + 360) % 360) - 180};
   const c = Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
   const pad = interpolateZoom([a.lon * c * KM, a.lat * KM, a.breedte], [b.lon * c * KM, b.lat * KM, b.breedte]);
   return (p: number): Stand => {
@@ -30,6 +32,9 @@ const beweging = (a: Stand, b: Stand) => {
 };
 
 type Zweef = {zoom: number; draai: number};
+const RUSTIG: Zweef = {zoom: 0.007, draai: 0};
+/** Het verhaaltemplate staat nooit stil: na aankomst duwt en draait de camera zichtbaar door. */
+const LEVENDIG: Zweef = {zoom: 0.024, draai: 0.9};
 /**
  * In rust blijft de camera heel licht bewegen, zodat het beeld niet bevriest.
  * `zoom` is het deel van de breedte per seconde, `draai` het aantal graden per seconde.
@@ -42,10 +47,12 @@ const rust = (s: Stand, t: number, z: Zweef): Stand => {
 export type Camerapad = {stand: (t: number) => Stand; /** Moment waarop de camera na t weer vertrekt. */ vertrekNa: (t: number) => number;
   /** Vertrek van elke beweging, per scène en woord. Het eerste standpunt is geen beweging. */ vertrek: {scene: number; op: string; van: number}[]};
 export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camerapad => {
+  const verhaal = aflevering.werkwijze === 3;
   const stappen = aflevering.scenes.flatMap((scene, i) =>
     scene.camera.map((c) => {
-      const op = zoekMoment(tijdlijn.scenes[i], c.op);
-      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar), zweef: c.zweef};
+      // In het verhaaltemplate vertrekt de vlucht naar het volgende bericht al in de laatste lettergreep van het vorige.
+      const op = zoekMoment(tijdlijn.scenes[i], c.op) - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst ? 0.4 : 0);
+      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG)};
     }),
   );
   if (!stappen.length) throw new Error('De aflevering heeft geen camerastandpunten.');

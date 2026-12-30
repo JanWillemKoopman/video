@@ -70,7 +70,7 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
   const klaar: Record<string, Beeld> = {};
   const bezwaren: string[] = [];
   const doel = `public/werk/${naam}/beeld`;
-  const streng = aflevering.werkwijze === 2;
+  const streng = aflevering.werkwijze >= 2;
   rmSync(doel, {recursive: true, force: true});
   const vensters = aflevering.scenes.flatMap((s) => s.vensters);
   const zichtbaar = new Set(inBeeld(aflevering).flatMap((s) => s.vensters));

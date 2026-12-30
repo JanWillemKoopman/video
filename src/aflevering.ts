@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
@@ -6,7 +7,7 @@ const standpunt = z.object({
   plaats,
   breedte: z.number().positive().describe('zichtbare breedte in kilometer'),
   kanteling: z.number().min(0).max(60).default(20),
-  hoogte: z.number().min(0).max(1).default(0.44).describe('waar de plaats staat, van boven (0) naar onder (1)'),
+  hoogte: z.number().min(0).max(1).optional().describe('waar de plaats staat, van boven (0) naar onder (1). Zonder waarde 0.44, en 0.36 in werkwijze 3 zodat de handeling boven het venster valt'),
   draaiing: z.number().min(-180).max(180).default(0).describe('kijkrichting in graden, 0 is naar het noorden'),
 });
 /** Een moment is "begin", "eind" of een woord of woordgroep uit de zinnen van de scène. */
@@ -36,13 +37,18 @@ const grafiek = z.object({
   decimalen: z.number().int().min(0).max(3).default(0),
   punten: z.array(z.object({naam: z.string(), waarde: z.number().min(0), bij: moment.optional().describe('op dit woord staat de waarde leesbaar in beeld'), hoofd: z.boolean().default(false).describe('het punt waar het bericht om draait'), voorlopig: z.boolean().default(false)})).min(2).max(130),
 });
-const kaartje = z.discriminatedUnion('soort', [cijfer.extend(wanneer), streepjes.extend(wanneer), camerabril.extend(wanneer), bronkaart.extend(wanneer), grafiek.extend(wanneer)]);
+/** Werkwijze 3: de kop van een nieuwsartikel zoals gepubliceerd, met een markeerstift die meeloopt. Alleen de kop, nooit de tekst. */
+const headline = z.object({
+  soort: z.literal('headline'), uitgever: z.string(), datum: z.iso.date(), kop: z.string().max(130).describe('letterlijk de kop van het artikel'), url: z.url().describe('dezelfde link als in bronnen'),
+  markeer: z.string().describe('het deel van de kop dat de stift aanwijst'),
+});
+const kaartje = z.discriminatedUnion('soort', [headline.extend(wanneer), cijfer.extend(wanneer), streepjes.extend(wanneer), camerabril.extend(wanneer), bronkaart.extend(wanneer), grafiek.extend(wanneer)]);
 const punt = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).describe('[van links, van boven], als deel van het beeld');
 /** Venster met een foto of videofragment uit public/beeld/<editie>/beeld.json. */
 const venster = z.object({
   beeld: z.string(), ...wanneer, plek: plek.default('midden'),
   titel: z.string(),
-  label: z.enum(['Archiefbeeld', 'Illustratief beeld', 'Productfoto', 'Illustratie', 'Foto', 'Video']).optional(),
+  label: z.enum(['Archiefbeeld', 'Illustratief beeld', 'Productfoto', 'Illustratie', 'Foto', 'Video', 'File', 'Illustrative image']).optional(),
   uitleg: z.string().optional().describe('aanvulling bij het label, bijvoorbeeld een jaartal'),
   vanPlaats: plaats.optional().describe('de plek op de kaart waar het venster uit voortkomt'),
   rol: z.string().optional().describe('maakt van het venster een rond portret met naam (titel) en rol, voor iemand die iets aankondigt of reageert. Gebruik plek onder of midden'),
@@ -96,9 +102,24 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('front'), ...wanneer, tussen: z.tuple([z.string(), z.string()]).optional().describe('twee landen, de lijn is dan hun landgrens'),
     punten: z.array(plaats).min(2).optional().describe('de echte frontlijn volgens een gedateerde bron, als die niet op de landgrens ligt'), bron: z.string().optional().describe('kaart en datum waar de punten vandaan komen'),
     duur: z.number().positive().default(1.2), maat: z.number().positive().default(110).describe('hoe ver het vuur aan elke kant reikt'), bijschrift: z.string().describe('bijvoorbeeld "Schematische weergave", want de inslagen zijn geen echte plekken')}).describe('vuur over en weer langs een grens of frontlijn, zonder mensen'),
+  // Het verhaaltemplate, getekend in src/kaart/verhaal.ts en vormen.ts. Hier is maat een deel van de beeldbreedte: 0.1 is een tiende.
+  z.object({soort: z.literal('eenheden'), vorm: z.enum(VORMEN), aantal: z.number().int().min(1).max(60), ...wanneer, plaats, vanaf: plaats.optional().describe('beginpunt bij aankomst en stroom'),
+    beweging: z.enum(['aankomst', 'stroom', 'cirkel', 'opstelling', 'menigte']).describe('aankomst: een formatie komt van vanaf naar plaats en beweegt door. stroom: doorlopend verkeer van vanaf naar plaats. cirkel: rondjes om plaats. opstelling: rijen die één voor één verschijnen. menigte: toestromende groep'),
+    duur: z.number().positive().default(1.6).describe('seconden van de aankomst, van één rit bij stroom of tot de opstelling compleet is'), spreiding: z.number().positive().default(1).describe('ruimte tussen de voorwerpen. Bij cirkel en menigte de straal, in voorwerpen'),
+    maat: z.number().min(0.02).max(0.5).default(0.1), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), hoogte: z.number().min(0).default(0.7).describe('vlieghoogte, in voorwerpen'), richting: z.number().optional().describe('graden vanaf het oosten, tegen de klok in'),
+    stilBij: moment.optional().describe('vanaf hier staat alles stil, alleen als stilvallen het nieuws is')}).describe('groep bewegende voorwerpen: vliegtuigen, schepen, soldaten, vrachtwagens, mensen'),
+  z.object({soort: z.literal('aanval'), vorm: z.enum(['raket', 'drone', 'jet']), ...wanneer, vanaf: plaats, plaats, raakBij: moment.describe('op dit woord slaat de eerste in'), aantal: z.number().int().min(1).max(30).default(1),
+    onderschept: z.number().int().min(0).default(0).describe('hoeveel er onderweg worden neergehaald'), spreiding: z.number().min(0).default(2), maat: z.number().min(0.02).max(0.4).default(0.09), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()}).refine((o) => o.onderschept <= o.aantal, 'Er kunnen er niet meer onderschept zijn dan er vliegen.'),
+  z.object({soort: z.literal('knal'), ...wanneer, plaats, maat: z.number().min(0.02).max(0.5).default(0.1), rook: z.boolean().default(true)}).describe('ontploffing met schokgolf en rook die doorloopt'),
+  z.object({soort: z.literal('boog'), ...wanneer, vanaf: plaats, plaats, duur: z.number().positive().default(1), tint: z.enum(['licht', 'rood', 'groen']).default('licht'), breekBij: moment.optional().describe('de verbinding breekt met een kruis')}).describe('lichtboog tussen twee plekken: een telefoontje, besluit, handel of ruzie'),
+  z.object({soort: z.literal('zone'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, volgens de bron'), tint: z.enum(['rood', 'licht', 'blauw', 'oranje']).default('rood'), vulling: z.enum(['puls', 'radar', 'sneeuw', 'regen']).default('puls')}),
+  z.object({soort: z.literal('storm'), ...wanneer, plaats, naar: plaats.optional(), duur: z.number().positive().default(6), straal: z.number().positive().describe('kilometer')}),
+  z.object({soort: z.literal('bouwsel'), vorm: z.enum(GEBOUWEN), ...wanneer, plaats, maat: z.number().min(0.04).max(0.6).default(0.2), richting: z.number().default(-90), brandBij: moment.optional(), donkerBij: moment.optional().describe('de stroom valt uit')}).describe('herkenbaar gebouw, geen kopie van het echte'),
+  z.object({soort: z.literal('meteoren'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer'), aantal: z.number().int().min(1).max(60).default(16)}),
+  z.object({soort: z.literal('stempel'), ...wanneer, plaats, tekst: z.string().max(24), tint: z.enum(['rood', 'groen']).default('rood'), dy: z.number().default(0).describe('pixels omlaag vanaf de plek')}),
 ]);
 /** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
-export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'front'];
+export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'front', ...VERHAAL];
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
   op: moment, passage: z.string(), kijker: z.string().describe('wat op dit woord al herkenbaar in beeld is'),
@@ -126,12 +147,15 @@ const geluid = z.discriminatedUnion('soort', [accent, oudGeluid]);
 /** Tempo van één zin. Een naam staat vast in scripts/spraak.py, een getal is een factor op het tempo van de stem en hoger is langzamer. */
 const voordracht = z.union([z.enum(['vlot', 'rustig', 'gevolg']), z.number().min(0.8).max(1.25)]);
 
+export const TEKENS = ['vraag', 'klok', 'hamer', 'stem', 'vliegtuig', 'huis', 'slot', 'vink', 'kalender', 'telefoon', 'geld', 'ambassade'] as const;
 const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
-  werkwijze: z.union([z.literal(1), z.literal(2)]).default(1).describe('2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
+  werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
+  taal: z.enum(['nl', 'en']).default('nl').describe('taal van stem en beeld. Werkwijze 3 is altijd en'),
+  volg: z.object({bij: moment}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er, met de naam uit config/merk.json'),
   vlaggen: z.boolean().optional().describe('alleen de wens van de gebruiker. true: vlaggen gevraagd, ze blijven dan ook staan als de camera inzoomt. false: geen vlaggen. Weglaten: de redactie kiest'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
@@ -147,7 +171,7 @@ const basisSchema = z.object({
   aanloop: z.number().optional(),
   uitloop: z.number().optional(),
   /** Zonder opening begint de film op het beeld en de kop van het eerste bericht zelf. */
-  opening: z.object({bovenregel: z.string(), kop: z.string(), onderregel: z.string().optional().describe('met onderregel staat de kop vrij boven de horizon, leesbaar vanaf het eerste frame'), tot: moment}).optional(),
+  opening: z.object({bovenregel: z.string(), kop: z.string(), onderregel: z.string().optional().describe('met onderregel staat de kop vrij boven de horizon, leesbaar vanaf het eerste frame'), klok: z.boolean().default(false).describe('werkwijze 3: digitale klok die 24 uur terugloopt'), tot: moment}).optional(),
   slot: z.object({kop: z.string(), regel: z.string()}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
@@ -159,7 +183,7 @@ const basisSchema = z.object({
       door: z.enum(['gebruiker', 'claude']).describe('gebruiker: zelf aangeleverd als onderwerp. claude: aangevuld of gekozen uit de shortlist'),
       aangeleverd: z.array(z.string()).default([]).describe('de links, of een korte omschrijving van geplakte tekst of een bijlage. Nooit de tekst van het artikel zelf'),
       wens: z.string().optional().describe('door de gebruiker gevraagde invalshoek, foto, clip of tijdcode'),
-      plek: z.number().int().min(1).max(4).optional().describe('plaats in de aflevering, alleen als de gebruiker zelf een volgorde gaf'),
+      plek: z.number().int().min(1).max(6).optional().describe('plaats in de aflevering, alleen als de gebruiker zelf een volgorde gaf'),
       buitenPeriode: z.string().optional().describe('alleen bij een keuze van de gebruiker die buiten de periode valt: wanneer en hoe de gebruiker daarmee instemde'),
     }).optional().describe('wie dit onderwerp koos. Dit zegt niets over toestemming voor beeld, die staat in beeld.json'),
     verhaal: z.object({vraag: z.string(), feit: z.string(), gevolg: z.string(), opening: z.enum(['vraag', 'situatie', 'feit', 'gevolg']),
@@ -181,7 +205,7 @@ const basisSchema = z.object({
       op: moment,
       naar: z.union([z.enum(['europa', 'nederland']), standpunt]),
       duur: z.number().positive().default(3),
-      zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).default({zoom: 0.007, draai: 0}).describe('langzame beweging na aankomst'),
+      zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).optional().describe('beweging na aankomst. Zonder waarde rustig, en in werkwijze 3 duidelijk zichtbaar'),
       aankomst: z.boolean().default(false).describe('true: de camera komt op dit moment aan in plaats van te vertrekken'),
     })).default([]),
     zonderKaartactie: z.string().optional().describe('reden waarom dit bericht geen animatie op de kaart heeft'),
@@ -196,6 +220,8 @@ const basisSchema = z.object({
     vensters: z.array(venster).default([]),
     objecten: z.array(object).default([]),
     geluiden: z.array(geluid).default([]),
+    accent: z.array(z.string()).default([]).describe('werkwijze 3: woorden die in de ondertitel een kleur krijgen, hooguit een paar per bericht'),
+    tekens: z.array(z.object({teken: z.enum(TEKENS), verbod: z.boolean().default(false), tekst: z.string().max(4).optional().describe('alleen bij kalender, bijvoorbeeld JAN'), ...wanneer})).default([]).describe('werkwijze 3: rond pictogram bij een besluit, twijfel of termijn'),
   })).min(1),
 });
 
@@ -212,6 +238,8 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
     }
     for (const g of s.geluiden) if ('actie' in g && g.actie && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
   }
+  if (a.werkwijze === 3) controleerVerhaal(a, fout);
+  else if (a.scenes.some((s) => s.accent.length || s.tekens.length || s.kaartjes.some((k) => k.soort === 'headline') || s.objecten.some((o) => (VERHAAL as readonly string[]).includes(o.soort)))) fout('Accentwoorden, tekens, headlines en de objecten uit het verhaaltemplate horen bij "werkwijze": 3.');
   if (a.soort !== 'nieuws') return;
   if (!a.periode || !a.datum) return fout('Een nieuwsaflevering heeft een datum en een periode nodig.');
   const dagen = (Date.parse(a.periode.tot) - Date.parse(a.periode.van)) / 86400000;
@@ -221,12 +249,14 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
     else if ((s.gebeurtenisdatum < a.periode.van && !(s.keuze?.door === 'gebruiker' && s.keuze.buitenPeriode)) || s.gebeurtenisdatum > a.periode.tot) fout(`Scène "${s.id}" valt buiten de nieuwsperiode.`);
   }
   // Alles van na de drie versies van 29 december volgt het vaste format, ook als iemand de werkwijze vergeet.
-  if (a.datum > '2026-12-29' && (a.werkwijze !== 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 2 nodig.');
+  if (a.datum > '2026-12-29' && (a.werkwijze < 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 3 nodig.');
+  // Vanaf 2027 is alles Engels en volgt het verhaaltemplate.
+  if (a.datum > '2026-12-31' && a.werkwijze !== 3) fout('Een nieuwe aflevering volgt het Engelse verhaaltemplate met "werkwijze": 3.');
   if (a.datum > '2026-12-29' && a.scenes.some((s) => s.geluiden.some((g) => 'sterkte' in g))) fout('Een nieuwe aflevering kiest uit de vaste geluiden woosh, tik en puls.');
   if (isStandaard(a)) controleerFormat(a, dagen, fout);
-  if (a.regie) {
+  if (a.regie && a.werkwijze < 3) {
     for (const s of a.scenes.filter((x) => x.kop)) {
-      const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes' || k.soort === 'grafiek') || (a.werkwijze === 2 && s.vensters.some((v) => v.naar));
+      const eigen = s.objecten.some((o) => o.soort !== 'luchtfoto' || o.onthulBij) || s.kaartjes.some((k) => k.soort === 'klimaatstreepjes' || k.soort === 'grafiek') || (a.werkwijze >= 2 && s.vensters.some((v) => v.naar));
       if (!s.idee || !s.vensters.length || !eigen || s.draaiboek.length < 3) fout(`Scène "${s.id}" mist een eigen visueel idee, een handeling op de kaart, in een grafiek of naar een detail in het beeld, een echte foto of clip, of drie regels draaiboek.`);
     }
   }
@@ -247,7 +277,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
       const starts: Record<typeof r.vorm, string[]> = {
         kaart: [...s.camera.map((c) => c.op), ...s.markeringen.map((m) => m.bij), ...s.uitlichten.map((u) => u.bij)],
         video: s.vensters.map((v) => v.bij), foto: s.vensters.flatMap((v) => [v.bij, ...(v.naar ? [v.naar.bij] : [])]),
-        bronkaart: s.kaartjes.filter((k) => k.soort === 'bronkaart').map((k) => k.bij),
+        bronkaart: s.kaartjes.filter((k) => k.soort === 'bronkaart' || k.soort === 'headline').map((k) => k.bij),
         cijfer: s.kaartjes.filter((k) => k.soort === 'cijfer').map((k) => k.bij),
         grafiek: s.kaartjes.flatMap((k) => (k.soort === 'grafiek' ? [k.bij, ...k.punten.flatMap((p) => p.bij ?? [])] : k.soort === 'klimaatstreepjes' ? [k.bij, ...k.jaren.map((j) => j.bij), ...(k.overzichtBij ? [k.overzichtBij] : [])] : [])),
         titel: ['begin', s.kopBij],
@@ -259,8 +289,8 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
 });
 export type Aflevering = z.infer<typeof afleveringSchema>;
 /** Alle woorden waarop er met een object iets gebeurt. */
-function objectMomenten(o: z.infer<typeof object>): string[] {
-  const rij = o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : o.soort === 'val' ? [o.dichtBij] : o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : o.soort === 'netwerk' ? [o.dooftBij] : o.soort === 'route' ? [o.stilBij, o.herstelBij] : [])];
+export function objectMomenten(o: z.infer<typeof object>): string[] {
+  const rij = o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : o.soort === 'val' ? [o.dichtBij] : o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : o.soort === 'netwerk' ? [o.dooftBij] : o.soort === 'route' ? [o.stilBij, o.herstelBij] : o.soort === 'aanval' ? [o.raakBij] : o.soort === 'eenheden' ? [o.stilBij] : o.soort === 'boog' ? [o.breekBij] : o.soort === 'bouwsel' ? [o.brandBij, o.donkerBij] : [])];
   return rij.filter((m) => m !== undefined);
 }
 type Actie = NonNullable<z.infer<typeof accent>['actie']>;
@@ -278,18 +308,42 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
   const o = s.objecten.find((x) => objectMomenten(x).includes(bij));
   return o && {eerder: 'bij' in o && o.bij === bij ? o.eerder : 0, later: 0};
 }
-export const BERICHTEN = 4;
-export const MAXDUUR = 60;
+/** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/spraak.py en controle.py gebruiken dezelfde getallen. */
+export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}} as const;
+export const formatVan = (a: {werkwijze: number}) => FORMAT[a.werkwijze === 3 ? 3 : 2];
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
 /** Een gewone nieuwe aflevering. Eerdere afleveringen en losse proefscènes houden hun eigen aantal berichten. */
-export const isStandaard = (a: Vorm) => a.soort === 'nieuws' && a.werkwijze === 2 && !a.proefscene;
+export const isStandaard = (a: Vorm) => a.soort === 'nieuws' && a.werkwijze >= 2 && !a.proefscene;
+/** Wat het Engelse verhaaltemplate vraagt, ook van een proef. Het ritme zelf hangt van de stem af en staat in src/ritme.ts. */
+function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => void) {
+  if (a.taal !== 'en') fout('Het verhaaltemplate is Engels. Zet "taal" op "en".');
+  if (a.slot || a.afsluiting) fout('Het verhaaltemplate eindigt met "volg", zonder "slot" of "afsluiting".');
+  if (!a.volg) fout('Leg in "volg" vast op welk woord het volgscherm begint.');
+  for (const s of a.scenes) {
+    if (a.soort === 'nieuws' && (!s.verhaal || !s.handeling)) fout(`Bericht "${s.id}" mist verhaal of handeling. Schrijf op wat er eerst te zien is, wat er verandert en hoe het eindigt.`);
+    for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
+    const acties = s.objecten.filter((o) => ACTIES.includes(o.soort));
+    if (acties.length < 2) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
+    if (!s.vensters.length && !s.kaartjes.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Zet er een foto, clip, headline, getal of grafiek naast.`);
+    for (const k of s.kaartjes) {
+      if (!['headline', 'cijfer', 'grafiek'].includes(k.soort)) fout(`Kaart "${k.soort}" in "${s.id}" bestaat niet in het verhaaltemplate. Kies headline, cijfer of grafiek.`);
+      if (k.soort === 'headline' && !k.kop.includes(k.markeer)) fout(`Headline in "${s.id}": "${k.markeer}" staat niet letterlijk in de kop.`);
+      if (k.soort === 'headline' && a.soort === 'nieuws' && !s.bronnen.some((b) => b.url === k.url)) fout(`Headline in "${s.id}": de link staat niet bij de bronnen van dit bericht.`);
+      if (k.soort === 'grafiek' && k.punten.length > 6) fout(`De grafiek in "${s.id}" heeft ruimte voor hooguit zes balken.`);
+    }
+    for (const v of s.vensters) if (v.plek === 'vol' || v.rol) fout(`Venster "${v.beeld}" in "${s.id}": in het verhaaltemplate staat elk beeld in het vaste venster onder de kaart, zonder plek vol of rol.`);
+    for (const o of s.objecten) if (o.soort === 'eenheden' && ['aankomst', 'stroom'].includes(o.beweging) && !o.vanaf) fout(`Eenheden in "${s.id}": bij ${o.beweging} hoort "vanaf".`);
+  }
+}
 /** Het vaste format: vier berichten, een vastgelegde periode en geen los begin- of eindscherm. */
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
-  if (a.scenes.length !== BERICHTEN || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${BERICHTEN} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
+  const {berichten} = formatVan(a);
+  if (a.scenes.length !== berichten || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${berichten} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
   if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
-  if (a.slot || !a.afsluiting) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');
+  if (a.werkwijze === 2 && (a.slot || !a.afsluiting)) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');
   if ((a.aanloop ?? 1) > 0.5) fout('Zet "aanloop" op hooguit 0.5, zodat de stem meteen met het eerste bericht begint.');
-  if (a.opening ? !a.opening.onderregel : a.scenes[0].kopBij !== 'begin') fout('De eerste kop is niet leesbaar vanaf het eerste frame. Geef "opening" een onderregel, of laat "opening" weg en zet kopBij op begin.');
+  if (a.werkwijze === 3 && !a.opening) fout('Het verhaaltemplate opent met een grote titel. Vul "opening" in met een korte regel en één of twee woorden.');
+  if (a.werkwijze === 2 && (a.opening ? !a.opening.onderregel : a.scenes[0].kopBij !== 'begin')) fout('De eerste kop is niet leesbaar vanaf het eerste frame. Geef "opening" een onderregel, of laat "opening" weg en zet kopBij op begin.');
   a.scenes.forEach((x, i) => {
     if (!x.keuze) fout(`Scène "${x.id}" mist "keuze": is dit onderwerp van de gebruiker of aangevuld door Claude?`);
     else if (x.keuze.door === 'gebruiker' ? !x.keuze.aangeleverd.length : x.keuze.plek || x.keuze.buitenPeriode) fout(`Scène "${x.id}": bij een keuze van de gebruiker hoort wat er is aangeleverd, en alleen dan bestaan plek en buitenPeriode.`);

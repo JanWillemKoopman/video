@@ -47,7 +47,27 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
     if (clip) throw new Error(`Geluid "${g.soort}" in "${s.id}" valt in het originele geluid van "${clip.beeld}". Laat dat accent weg.`);
     return {scene: s.id, soort: g.soort, bij: g.bij, actie: g.actie, frame: begin, volume: g.volume ?? EFFECTEN[g.soort].volume, pad: EFFECTEN[g.soort].pad};
   }));
+  if (a.werkwijze === 3) accenten.push(...vanzelf(a, tijdlijn, accenten, bronnen));
   return {accenten, bronnen};
+};
+
+/** In het verhaaltemplate horen vluchten, nieuwe beelden en getallen vanzelf een zacht accent. Zelf gekozen accenten gaan voor. */
+const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[]): Accent[] => {
+  const frame = (s: number) => Math.round(s * FPS);
+  const rij: Accent[] = [];
+  const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * 0.8, pad: EFFECTEN[soort].pad});
+  for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) zet(a.scenes[v.scene].id, 'woosh', v.op, v.van);
+  a.scenes.forEach((s, i) => {
+    for (const k of s.kaartjes) zet(s.id, k.soort === 'headline' ? 'tik' : 'puls', k.bij, zoekMoment(tijdlijn.scenes[i], k.bij) - k.eerder);
+    for (const v of s.vensters) zet(s.id, 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
+  });
+  // Nooit twee accenten binnen een halve seconde en nooit door het geluid van een clip heen.
+  const vast = [...gekozen];
+  return rij.toSorted((x, y) => x.frame - y.frame).filter((g) => {
+    const vrij = !vast.some((v) => Math.abs(v.frame - g.frame) < 15) && !clips.some((b) => g.frame >= b.frame - 6 && g.frame < b.tot);
+    if (vrij) vast.push(g);
+    return vrij;
+  });
 };
 
 /** Volume van een clip op een frame. Tijdens de stem zakt hij weg, met een vloeiende overgang van acht frames. */

@@ -1,0 +1,1528 @@
+{
+ "soort": "demo",
+ "titel": "Proef van het Engelse verhaaltemplate",
+ "regie": true,
+ "werkwijze": 3,
+ "taal": "en",
+ "datum": "2026-12-30",
+ "aanloop": 0.25,
+ "uitloop": 1.6,
+ "opening": {
+  "bovenregel": "Attack on",
+  "kop": "HAVANA",
+  "tot": "Washington"
+ },
+ "volg": {
+  "bij": "Follow"
+ },
+ "scenes": [
+  {
+   "id": "cuba",
+   "kop": "US strikes Havana",
+   "kernclaim": "De VS bombardeerde op 28 december de haven van Havana. In de VN-Veiligheidsraad van 29 december gaf het geen nieuw bewijs voor de dreiging. Rusland, China en Frankrijk noemen de aanval in strijd met het internationaal recht, Argentinië en Colombia reageerden positief.",
+   "gebeurtenisdatum": "2026-12-29",
+   "bronnen": [
+    {
+     "titel": "Cubanen meer bezig met overleven dan met Amerikaanse aanval",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645670",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    },
+    {
+     "titel": "Ook bij spoedvergadering VN-Veiligheidsraad kritiek op Amerikaanse aanval op Cuba",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645795",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Europese landen, Rusland en China kritisch op aanval Cuba",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645627",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    },
+    {
+     "titel": "US urged to halt attacks on Cuba at emergency UN meeting",
+     "uitgever": "RTÉ",
+     "url": "https://www.rte.ie/news/world/2026/1229/1604194-us-cuba-strike/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "The United States has bombed the port of Havana."
+    },
+    {
+     "tekst": "Washington says Cuba was building up drones that threaten America."
+    },
+    {
+     "tekst": "But at an emergency UN meeting, it showed no new proof."
+    },
+    {
+     "tekst": "Russia, China and France say the strike breaks international law."
+    },
+    {
+     "tekst": "Argentina and Colombia back it."
+    }
+   ],
+   "accent": [
+    "bombed",
+    "drones",
+    "no",
+    "breaks",
+    "back"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       -81.8,
+       23.6
+      ],
+      "breedte": 900,
+      "kanteling": 45,
+      "draaiing": 8
+     },
+     "duur": 1.1,
+     "aankomst": false
+    },
+    {
+     "op": "Washington",
+     "naar": {
+      "plaats": [
+       -80,
+       27.5
+      ],
+      "breedte": 2100,
+      "kanteling": 42,
+      "draaiing": 0
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "emergency",
+     "naar": {
+      "plaats": [
+       -76,
+       36
+      ],
+      "breedte": 2900,
+      "kanteling": 38,
+      "draaiing": -4
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "Russia",
+     "naar": {
+      "plaats": [
+       20,
+       42
+      ],
+      "breedte": 14500,
+      "kanteling": 0,
+      "draaiing": 0
+     },
+     "duur": 1.5,
+     "aankomst": false
+    },
+    {
+     "op": "Argentina",
+     "naar": {
+      "plaats": [
+       -62,
+       2
+      ],
+      "breedte": 15500,
+      "kanteling": 0,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Havana",
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "begin",
+     "klein": true
+    },
+    {
+     "naam": "United Nations",
+     "plaats": [
+      -73.97,
+      40.75
+     ],
+     "bij": "emergency",
+     "klein": true,
+     "tot": "Russia"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "eenheden",
+     "vorm": "jet",
+     "aantal": 3,
+     "beweging": "aankomst",
+     "vanaf": [
+      -79.6,
+      26.4
+     ],
+     "plaats": [
+      -82.9,
+      22.5
+     ],
+     "bij": "begin",
+     "duur": 2.4,
+     "maat": 0.13,
+     "tot": "Washington"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "schip",
+     "aantal": 3,
+     "beweging": "opstelling",
+     "vanaf": [
+      -80,
+      24.3
+     ],
+     "plaats": [
+      -80.6,
+      24.2
+     ],
+     "bij": "begin",
+     "duur": 0.4,
+     "maat": 0.1,
+     "spreiding": 1.4,
+     "tot": "emergency"
+    },
+    {
+     "soort": "aanval",
+     "vorm": "raket",
+     "vanaf": [
+      -79.6,
+      25.6
+     ],
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "begin",
+     "raakBij": "bombed",
+     "aantal": 4,
+     "spreiding": 1.6,
+     "maat": 0.09,
+     "tot": "emergency"
+    },
+    {
+     "soort": "vlag",
+     "land": "Cuba",
+     "bij": "Cuba",
+     "tot": "Russia"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "drone",
+     "aantal": 6,
+     "beweging": "cirkel",
+     "plaats": [
+      -79.5,
+      22.2
+     ],
+     "bij": "drones",
+     "spreiding": 2.2,
+     "maat": 0.085,
+     "tot": "emergency"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "parlement",
+     "plaats": [
+      -73.97,
+      40.75
+     ],
+     "bij": "emergency",
+     "maat": 0.2,
+     "tot": "Russia"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -77.04,
+      38.9
+     ],
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "But",
+     "tint": "rood",
+     "tot": "Russia"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "emergency",
+     "maat": 0.05,
+     "tot": "Argentina"
+    },
+    {
+     "soort": "oordeel",
+     "plaats": [
+      78,
+      62
+     ],
+     "bij": "Russia",
+     "teken": "kruis",
+     "naam": "Russia",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "oordeel",
+     "plaats": [
+      104,
+      35
+     ],
+     "bij": "China",
+     "teken": "kruis",
+     "naam": "China",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "oordeel",
+     "plaats": [
+      2.5,
+      46.7
+     ],
+     "bij": "France",
+     "teken": "kruis",
+     "naam": "France",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      37.6,
+      55.75
+     ],
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "Russia",
+     "tint": "rood",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      116.4,
+      39.9
+     ],
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "China",
+     "tint": "rood",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      2.3,
+      48.9
+     ],
+     "plaats": [
+      -82.35,
+      23.14
+     ],
+     "bij": "France",
+     "tint": "rood",
+     "tot": "Argentina"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -58.4,
+      -34.6
+     ],
+     "plaats": [
+      -77.04,
+      38.9
+     ],
+     "bij": "Argentina",
+     "tint": "groen"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -74.1,
+      4.7
+     ],
+     "plaats": [
+      -77.04,
+      38.9
+     ],
+     "bij": "Colombia",
+     "tint": "groen",
+     "duur": 0.7
+    },
+    {
+     "soort": "oordeel",
+     "plaats": [
+      -65,
+      -35
+     ],
+     "bij": "Argentina",
+     "teken": "vink",
+     "naam": "Argentina"
+    },
+    {
+     "soort": "oordeel",
+     "plaats": [
+      -73,
+      4
+     ],
+     "bij": "Colombia",
+     "teken": "vink",
+     "naam": "Colombia"
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "vraag",
+     "bij": "proof",
+     "tot": "Russia"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "havana",
+     "bij": "begin",
+     "titel": "Port of Havana",
+     "label": "File",
+     "uitleg": "2016",
+     "tot": "emergency"
+    },
+    {
+     "beeld": "vn",
+     "bij": "emergency",
+     "titel": "UN Security Council",
+     "label": "File"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "headline",
+     "uitgever": "RTÉ",
+     "datum": "2026-12-29",
+     "kop": "US urged to halt attacks on Cuba at emergency UN meeting",
+     "markeer": "halt attacks on Cuba",
+     "url": "https://www.rte.ie/news/world/2026/1229/1604194-us-cuba-strike/",
+     "bij": "strike",
+     "tot": "Argentina"
+    }
+   ]
+  },
+  {
+   "id": "antwerp",
+   "kop": "Dutch suspects in Antwerp blasts",
+   "kernclaim": "Zes Nederlanders zijn aangehouden voor vier explosies in Antwerpen, onder wie jongens van 14. Volgens het Openbaar Ministerie zijn ze via sociale media geronseld.",
+   "gebeurtenisdatum": "2026-12-28",
+   "bronnen": [
+    {
+     "titel": "Zes Nederlanders opgepakt voor reeks aanslagen in Antwerpen, onder wie 14-jarige jongens",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645681",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Four explosions in Antwerp, and the suspects are Dutch."
+    },
+    {
+     "tekst": "Police arrested six people, including boys aged fourteen."
+    },
+    {
+     "tekst": "Prosecutors say they were recruited on social media."
+    }
+   ],
+   "accent": [
+    "explosions",
+    "Dutch",
+    "fourteen",
+    "recruited"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       4.4,
+       51.22
+      ],
+      "breedte": 60,
+      "kanteling": 48,
+      "draaiing": 10
+     },
+     "duur": 1.5,
+     "aankomst": false
+    },
+    {
+     "op": "Police",
+     "naar": {
+      "plaats": [
+       4.55,
+       51.5
+      ],
+      "breedte": 230,
+      "kanteling": 45,
+      "draaiing": 0
+     },
+     "duur": 1.1,
+     "aankomst": false
+    },
+    {
+     "op": "recruited",
+     "naar": {
+      "plaats": [
+       4.8,
+       51.8
+      ],
+      "breedte": 330,
+      "kanteling": 40,
+      "draaiing": -6
+     },
+     "duur": 1.0,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Antwerp",
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "bij": "begin",
+     "klein": true
+    },
+    {
+     "naam": "Netherlands",
+     "plaats": [
+      5.6,
+      52.35
+     ],
+     "bij": "Dutch"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "huizen",
+     "plaats": [
+      4.33,
+      51.27
+     ],
+     "bij": "begin",
+     "maat": 0.2,
+     "tot": "Police"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      4.5,
+      51.2
+     ],
+     "bij": "begin",
+     "maat": 0.26,
+     "tot": "Police"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      4.33,
+      51.27
+     ],
+     "bij": "Four",
+     "maat": 0.1,
+     "tot": "Police"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      4.52,
+      51.28
+     ],
+     "bij": "explosions",
+     "maat": 0.09,
+     "tot": "Police"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      4.38,
+      51.15
+     ],
+     "bij": "Antwerp",
+     "maat": 0.09,
+     "tot": "Police"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      4.52,
+      51.17
+     ],
+     "bij": "suspects",
+     "maat": 0.1,
+     "tot": "Police"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "politieauto",
+     "aantal": 5,
+     "beweging": "cirkel",
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "bij": "suspects",
+     "spreiding": 1.7,
+     "maat": 0.085
+    },
+    {
+     "soort": "stempel",
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "tekst": "6 ARRESTED",
+     "bij": "six",
+     "dy": 130,
+     "tot": "recruited"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      4.9,
+      52.37
+     ],
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "bij": "recruited",
+     "tint": "rood",
+     "duur": 0.7
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      4.48,
+      51.92
+     ],
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "bij": "social",
+     "tint": "rood",
+     "duur": 0.5
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      5.47,
+      51.44
+     ],
+     "plaats": [
+      4.4,
+      51.22
+     ],
+     "bij": "media",
+     "tint": "rood",
+     "duur": 0.5
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "telefoon",
+     "bij": "recruited"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "antwerpen",
+     "bij": "begin",
+     "titel": "Antwerp",
+     "label": "File",
+     "tot": "boys"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "waarde": "14",
+     "boven": "youngest suspects",
+     "onder": "years old",
+     "bron": "Source: Antwerp prosecutors via NOS",
+     "bij": "boys",
+     "tot": "recruited"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "NOS",
+     "datum": "2026-12-28",
+     "kop": "Zes Nederlanders opgepakt voor reeks aanslagen in Antwerpen, onder wie 14-jarige jongens",
+     "markeer": "onder wie 14-jarige jongens",
+     "url": "https://nos.nl/l/2645681",
+     "bij": "Prosecutors"
+    }
+   ]
+  },
+  {
+   "id": "tuscany",
+   "kop": "Crypto trap in Tuscany",
+   "kernclaim": "Een Duitse vrouw is door Italië uitgeleverd aan Duitsland. Ze wordt ervan verdacht dat ze haar partner naar Toscane lokte, waar hij werd vastgehouden tot hij 1,5 miljoen euro aan crypto overmaakte. Ze is niet veroordeeld.",
+   "gebeurtenisdatum": "2026-12-28",
+   "bronnen": [
+    {
+     "titel": "Attirò il marito in Italia e lo torturò, arrestata ed estradata in Germania",
+     "uitgever": "ANSA via Corriere delle Alpi",
+     "url": "https://www.corrierealpi.it/italia/attiro-il-marito-in-italia-e-lo-torturo-arrestata-ed-estradata-in-germania-u1cfatbx",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    },
+    {
+     "titel": "Sequestrato e torturato per 1,5 milioni in criptovalute: arrestata la compagna, una 50enne tedesca",
+     "uitgever": "L'Adige",
+     "url": "https://www.ladige.it/attualita/sequestrato-e-torturato-per-1-5-milioni-in-criptovalute-arrestata-la-compagna-una-50enne-tedesca-ybmmsv24",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "In Tuscany, a holiday may have been a trap."
+    },
+    {
+     "tekst": "Investigators say a German woman lured her partner there, and he was held until he paid one and a half million euros in crypto."
+    },
+    {
+     "tekst": "Italy has now sent her back to Germany as a suspect."
+    }
+   ],
+   "accent": [
+    "trap",
+    "million",
+    "crypto",
+    "suspect"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       11.72,
+       43.42
+      ],
+      "breedte": 170,
+      "kanteling": 50,
+      "draaiing": 8
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "paid",
+     "naar": {
+      "plaats": [
+       11.72,
+       43.42
+      ],
+      "breedte": 125,
+      "kanteling": 48,
+      "draaiing": -10
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "Italy",
+     "naar": {
+      "plaats": [
+       11.2,
+       47.2
+      ],
+      "breedte": 1250,
+      "kanteling": 40,
+      "draaiing": 0
+     },
+     "duur": 1.2,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Tuscany",
+     "plaats": [
+      11.72,
+      43.42
+     ],
+     "bij": "begin",
+     "klein": true,
+     "tot": "holiday"
+    },
+    {
+     "naam": "Germany",
+     "plaats": [
+      10.3,
+      51.4
+     ],
+     "bij": "Italy"
+    },
+    {
+     "naam": "Italy",
+     "plaats": [
+      12.8,
+      42.6
+     ],
+     "bij": "Italy"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "huizen",
+     "plaats": [
+      11.12,
+      43.62
+     ],
+     "bij": "begin",
+     "maat": 0.24,
+     "tot": "Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 2,
+     "beweging": "stroom",
+     "vanaf": [
+      12.55,
+      43.95
+     ],
+     "plaats": [
+      11.5,
+      43.46
+     ],
+     "bij": "begin",
+     "duur": 2.6,
+     "maat": 0.12,
+     "tot": "held"
+    },
+    {
+     "soort": "val",
+     "plaats": [
+      11.72,
+      43.42
+     ],
+     "bij": "holiday",
+     "dichtBij": "trap",
+     "maat": 30,
+     "tot": "paid"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      11.72,
+      43.42
+     ],
+     "straal": 40,
+     "bij": "lured",
+     "tint": "rood",
+     "vulling": "puls",
+     "tot": "Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 9,
+     "beweging": "stroom",
+     "vanaf": [
+      11.72,
+      43.42
+     ],
+     "plaats": [
+      12.6,
+      44.0
+     ],
+     "bij": "until",
+     "duur": 1.6,
+     "maat": 0.075,
+     "tot": "Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "vliegtuig",
+     "aantal": 1,
+     "beweging": "aankomst",
+     "vanaf": [
+      11.9,
+      43.6
+     ],
+     "plaats": [
+      10.9,
+      48.7
+     ],
+     "bij": "Italy",
+     "duur": 2.6,
+     "maat": 0.17
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      11.72,
+      43.42
+     ],
+     "plaats": [
+      10.8,
+      49.0
+     ],
+     "bij": "Italy",
+     "duur": 1.6
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "hamer",
+     "bij": "suspect"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "toscane",
+     "bij": "begin",
+     "titel": "Tuscany, Italy",
+     "label": "File",
+     "tot": "paid"
+    },
+    {
+     "beeld": "bitcoin",
+     "bij": "crypto",
+     "titel": "Cryptocurrency",
+     "label": "Illustrative image"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "waarde": "€1.5M",
+     "boven": "allegedly paid",
+     "onder": "in crypto",
+     "bron": "Source: ANSA",
+     "bij": "paid",
+     "tot": "crypto"
+    }
+   ]
+  },
+  {
+   "id": "fireworks",
+   "kop": "Fireworks seized at the border",
+   "kernclaim": "De politie nam in de nacht van 28 op 29 december in Groningen en Drenthe samen ongeveer 1.180 kilo vuurwerk in beslag. Het is de eerste jaarwisseling met een landelijk verbod, F1-vuurwerk zoals sterretjes mag nog.",
+   "gebeurtenisdatum": "2026-12-29",
+   "bronnen": [
+    {
+     "titel": "Bijna 1.200 kilo vuurwerk in beslag genomen bij grenscontroles",
+     "uitgever": "RTV NOF",
+     "url": "https://www.rtvnof.nl/bijna-1-200-kilo-vuurwerk-in-beslag-genomen-bij-grenscontroles/772366/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Honderden kilo's vuurwerk in beslag genomen aan Drents-Duitse grens",
+     "uitgever": "RTV Drenthe",
+     "url": "https://www.rtvdrenthe.nl/nieuws/19069464/politie-nam-vannacht-580-kilo-vuurwerk-in-beslag-aan-drents-duitse-grens",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Verkoop consumentenvuurwerk stopt door vuurwerkverbod",
+     "uitgever": "Ondernemersplein, overheid",
+     "url": "https://ondernemersplein.overheid.nl/wetswijzigingen/verkoop-consumentenvuurwerk-stopt-door-vuurwerkverbod/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-08-01"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Driving to Germany for fireworks?"
+    },
+    {
+     "tekst": "In one night, Dutch police seized almost twelve hundred kilos at the border."
+    },
+    {
+     "tekst": "This is the first New Year's Eve under a national ban. Sparklers are still allowed."
+    }
+   ],
+   "accent": [
+    "fireworks",
+    "seized",
+    "ban",
+    "allowed"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       7.2,
+       53.1
+      ],
+      "breedte": 70,
+      "kanteling": 50,
+      "draaiing": 6
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "seized",
+     "naar": {
+      "plaats": [
+       7.2,
+       53.1
+      ],
+      "breedte": 55,
+      "kanteling": 52,
+      "draaiing": -8
+     },
+     "duur": 1.0,
+     "aankomst": false
+    },
+    {
+     "op": "first",
+     "naar": {
+      "plaats": [
+       5.6,
+       52.4
+      ],
+      "breedte": 520,
+      "kanteling": 40,
+      "draaiing": 0
+     },
+     "duur": 1.2,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Germany",
+     "plaats": [
+      7.55,
+      53.0
+     ],
+     "bij": "begin",
+     "tot": "seized"
+    },
+    {
+     "naam": "Netherlands",
+     "plaats": [
+      5.6,
+      51.25
+     ],
+     "bij": "first"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 5,
+     "beweging": "stroom",
+     "vanaf": [
+      7.75,
+      53.14
+     ],
+     "plaats": [
+      6.65,
+      53.08
+     ],
+     "bij": "begin",
+     "duur": 3.6,
+     "maat": 0.13,
+     "tot": "New"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "politieauto",
+     "aantal": 3,
+     "beweging": "opstelling",
+     "plaats": [
+      7.1,
+      53.2
+     ],
+     "bij": "night",
+     "duur": 0.6,
+     "richting": -90,
+     "maat": 0.13,
+     "tot": "New"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "doos",
+     "aantal": 12,
+     "beweging": "opstelling",
+     "plaats": [
+      7.05,
+      52.95
+     ],
+     "bij": "seized",
+     "duur": 1.4,
+     "richting": 90,
+     "maat": 0.085,
+     "tot": "New"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      5.5,
+      52.3
+     ],
+     "straal": 150,
+     "bij": "first",
+     "tint": "rood",
+     "vulling": "puls"
+    },
+    {
+     "soort": "stempel",
+     "plaats": [
+      5.5,
+      52.55
+     ],
+     "tekst": "NATIONAL BAN",
+     "bij": "national",
+     "tot": "allowed"
+    },
+    {
+     "soort": "sterretje",
+     "plaats": [
+      4.4,
+      51.6
+     ],
+     "bij": "Sparklers"
+    },
+    {
+     "soort": "sterretje",
+     "plaats": [
+      6.9,
+      51.6
+     ],
+     "bij": "still"
+    },
+    {
+     "soort": "stempel",
+     "plaats": [
+      5.5,
+      52.55
+     ],
+     "tekst": "SPARKLERS OK",
+     "tint": "groen",
+     "bij": "allowed"
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "kalender",
+     "tekst": "NYE",
+     "verbod": false,
+     "bij": "New",
+     "tot": "still"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "grens",
+     "bij": "begin",
+     "titel": "Border fireworks check",
+     "label": "File",
+     "tot": "seized"
+    },
+    {
+     "beeld": "sterretje",
+     "bij": "Sparklers",
+     "titel": "Sparklers",
+     "label": "Illustrative image"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "waarde": "1,180",
+     "boven": "seized in one night",
+     "onder": "kilos of fireworks",
+     "bron": "Source: Dutch police via RTV NOF",
+     "bij": "seized",
+     "tot": "first"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "RTV NOF",
+     "datum": "2026-12-29",
+     "kop": "Bijna 1.200 kilo vuurwerk in beslag genomen bij grenscontroles",
+     "markeer": "1.200 kilo vuurwerk",
+     "url": "https://www.rtvnof.nl/bijna-1-200-kilo-vuurwerk-in-beslag-genomen-bij-grenscontroles/772366/",
+     "bij": "first",
+     "tot": "Sparklers"
+    }
+   ]
+  },
+  {
+   "id": "darts",
+   "kop": "Van Gerwen out, Greaves makes history",
+   "kernclaim": "Michael van Gerwen verloor in de derde ronde van het WK darts. Beau Greaves haalde als eerste vrouw ooit de laatste zestien en verloor daar van Rob Cross.",
+   "gebeurtenisdatum": "2026-12-29",
+   "bronnen": [
+    {
+     "titel": "Zwakke Van Gerwen uitgeschakeld, ook WK-sensatie Greaves naar huis",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645798",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Beau Greaves becomes first woman to reach fourth round at Alexandra Palace",
+     "uitgever": "Sky Sports",
+     "url": "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-27"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "At the World Darts Championship in London, Michael van Gerwen is out in round three."
+    },
+    {
+     "tekst": "Beau Greaves went further, as the first woman ever to reach the last sixteen."
+    }
+   ],
+   "accent": [
+    "out",
+    "first",
+    "woman"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       -0.13,
+       51.5
+      ],
+      "breedte": 190,
+      "kanteling": 46,
+      "draaiing": -8
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "Greaves",
+     "naar": {
+      "plaats": [
+       -0.13,
+       51.5
+      ],
+      "breedte": 165,
+      "kanteling": 48,
+      "draaiing": 6
+     },
+     "duur": 1.1,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "London",
+     "plaats": [
+      -0.13,
+      51.505
+     ],
+     "bij": "begin",
+     "klein": true,
+     "tot": "Darts"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "stadion",
+     "plaats": [
+      -0.95,
+      51.42
+     ],
+     "bij": "begin",
+     "maat": 0.22
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "mens",
+     "aantal": 26,
+     "beweging": "menigte",
+     "plaats": [
+      -0.95,
+      51.2
+     ],
+     "bij": "begin",
+     "spreiding": 3.2,
+     "duur": 1.6,
+     "maat": 0.055
+    },
+    {
+     "soort": "dartbord",
+     "plaats": [
+      -0.1,
+      51.2
+     ],
+     "bij": "Darts",
+     "maat": 28,
+     "pijlen": [
+      {
+       "naam": "Van Gerwen",
+       "onderregel": "Round 3",
+       "kleur": "oranje",
+       "raakBij": "Michael",
+       "valtBij": "out",
+       "plek": [
+        -0.35,
+        0.3
+       ]
+      },
+      {
+       "naam": "Greaves",
+       "onderregel": "Last 16",
+       "kleur": "groen",
+       "raakBij": "Greaves",
+       "plek": [
+        0.3,
+        -0.1
+       ]
+      }
+     ]
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "mvg",
+     "bij": "begin",
+     "titel": "Michael van Gerwen",
+     "label": "File",
+     "tot": "Beau"
+    },
+    {
+     "beeld": "palace",
+     "bij": "ever",
+     "titel": "Alexandra Palace, London",
+     "label": "File"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "waarde": "1st",
+     "boven": "Beau Greaves",
+     "onder": "woman in the last 16",
+     "bron": "Source: Sky Sports",
+     "bij": "Beau",
+     "tot": "ever"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "Sky Sports",
+     "datum": "2026-12-27",
+     "kop": "Beau Greaves becomes first woman to reach fourth round at Alexandra Palace",
+     "markeer": "first woman",
+     "url": "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace",
+     "bij": "woman"
+    }
+   ]
+  },
+  {
+   "id": "meteors",
+   "kop": "Shooting stars on Monday",
+   "kernclaim": "Maandagochtend 4 januari piekt de meteorenzwerm Boötiden, met volgens Weeronline met een beetje geluk honderd vallende sterren per uur tussen 04.00 en 07.00 uur.",
+   "gebeurtenisdatum": "2026-12-28",
+   "bronnen": [
+    {
+     "titel": "100 vallende sterren per uur te zien aan het begin van het nieuwe jaar",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645691",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "And on Monday morning, look up before sunrise."
+    },
+    {
+     "tekst": "With clear skies, you could see up to a hundred shooting stars an hour."
+    },
+    {
+     "tekst": "Follow for more."
+    }
+   ],
+   "accent": [
+    "look",
+    "hundred",
+    "stars"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       5.4,
+       52.2
+      ],
+      "breedte": 700,
+      "kanteling": 58,
+      "draaiing": 10
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "clear",
+     "naar": {
+      "plaats": [
+       5.4,
+       52.2
+      ],
+      "breedte": 520,
+      "kanteling": 58,
+      "draaiing": -6
+     },
+     "duur": 1.6,
+     "aankomst": false
+    },
+    {
+     "op": "Follow",
+     "naar": {
+      "plaats": [
+       15,
+       30
+      ],
+      "breedte": 15500,
+      "kanteling": 0,
+      "hoogte": 0.5
+     },
+     "duur": 1.0,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Netherlands",
+     "plaats": [
+      6.2,
+      51.2
+     ],
+     "bij": "begin",
+     "tot": "Follow"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "meteoren",
+     "plaats": [
+      6,
+      53
+     ],
+     "straal": 330,
+     "aantal": 22,
+     "bij": "begin",
+     "eerder": 0.3
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "huizen",
+     "plaats": [
+      4.6,
+      52.5
+     ],
+     "bij": "begin",
+     "maat": 0.2
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "mens",
+     "aantal": 9,
+     "beweging": "menigte",
+     "plaats": [
+      7.3,
+      52.3
+     ],
+     "bij": "begin",
+     "spreiding": 3,
+     "duur": 0.8,
+     "maat": 0.075
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "klok",
+     "bij": "sunrise",
+     "tot": "Follow"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "meteoor",
+     "bij": "begin",
+     "titel": "Meteor shower",
+     "label": "File",
+     "tot": "hundred"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "waarde": "100",
+     "boven": "up to",
+     "onder": "shooting stars an hour",
+     "bron": "Source: Weeronline via NOS",
+     "bij": "hundred",
+     "tot": "Follow"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "NOS",
+     "datum": "2026-12-28",
+     "kop": "100 vallende sterren per uur te zien aan het begin van het nieuwe jaar",
+     "markeer": "100 vallende sterren per uur",
+     "url": "https://nos.nl/l/2645691",
+     "bij": "look",
+     "tot": "hundred"
+    }
+   ]
+  }
+ ]
+}

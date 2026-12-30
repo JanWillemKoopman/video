@@ -13,7 +13,8 @@ import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
-import {afleveringSchema, isStandaard, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {afleveringSchema, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {controleerRitme} from '../src/ritme.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
@@ -32,7 +33,7 @@ const uit = values.uit ?? `uitvoer/${naam}`;
 mkdirSync(uit, {recursive: true});
 
 if (values.publicatie && (aflevering.proefscene || aflevering.soort === 'demo')) throw new Error('Een proefscène of demo kan geen publicatieversie worden.');
-if (isStandaard(aflevering) && tijdlijn.duur > MAXDUUR) throw new Error(`De voice-over duurt ${tijdlijn.duur.toFixed(1)} s en mag hooguit ${MAXDUUR} s duren. Schrap tekst en draai scripts/spraak.py opnieuw.`);
+if (isStandaard(aflevering) && tijdlijn.duur > formatVan(aflevering).duur) throw new Error(`De voice-over duurt ${tijdlijn.duur.toFixed(1)} s en mag hooguit ${formatVan(aflevering).duur} s duren. Schrap tekst en draai scripts/spraak.py opnieuw.`);
 const gesproken = (a: {scenes: {id: string; zinnen: {tekst: string}[]}[]}) => JSON.stringify(a.scenes.map((s) => [s.id, s.zinnen.map((z) => z.tekst)]));
 if (gesproken(aflevering) !== gesproken(tijdlijn)) throw new Error('De tekst is veranderd sinds de voice-over. Draai eerst scripts/spraak.py opnieuw.');
 // De film leest deze kopie, zodat een later gekozen beeld of uitsnede altijd meekomt.
@@ -41,13 +42,18 @@ if (values.publicatie && isStandaard(aflevering)) {
   const opname = `opname/${naam}/tijdlijn.json`;
   if (!existsSync(opname) || JSON.stringify((JSON.parse(readFileSync(opname, 'utf8')) as Tijdlijn).scenes) !== JSON.stringify(tijdlijn.scenes)) throw new Error('Leg eerst deze stem vast met scripts/spraak.py --vast, zodat de editie later gelijk blijft.');
 }
+if (aflevering.werkwijze === 3) {
+  const gaten = controleerRitme(aflevering, tijdlijn);
+  for (const g of gaten) console.log(`RITME ${g}`);
+  if (gaten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Het beeld valt ergens stil. Los eerst de regels met RITME op.');
+}
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
 // Eén keer uitgerekend uit de woordtijden en frames van nu, zodat een verschoven beeld ook zijn geluid meeneemt.
 const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
 const lijst = leesBeelden(naam, aflevering.basis);
-const weg = aflevering.werkwijze === 2 ? verdrongen(aflevering, lijst, naam) : [];
+const weg = aflevering.werkwijze >= 2 ? verdrongen(aflevering, lijst, naam) : [];
 for (const w of weg) console.log(`LET OP, voorkeursbeeld niet in beeld. ${w}`);
-if (aflevering.werkwijze === 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));
+if (aflevering.werkwijze >= 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));
 // Een proefscène toont het laatste stukje van het vorige bericht mee, zodat de overgang te beoordelen is.
 const proefnr = aflevering.scenes.findIndex((s) => s.id === aflevering.proefscene?.scene);
 const vanS = values.van ? Number(values.van) : proefnr >= 0 ? Math.max(0, tijdlijn.scenes[proefnr].begin - aflevering.proefscene!.aanloop) : 0;

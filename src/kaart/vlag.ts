@@ -7,8 +7,8 @@ import {gedeeldeGrens, tekenVlag, vlagZicht} from './vlaggen.ts';
 
 type Vak = [number, number, number, number];
 type Teken = {x: Doek; lens: Lens; f: number};
-export type VlagObject = {soort: 'vlag'; van: number; tot: number; land: string; duur: number; vak?: Vak; rol: 'oost' | 'west'; /** Ook zichtbaar als de camera ver is ingezoomd, op verzoek van de gebruiker. */ altijd: boolean};
-export type FrontObject = {soort: 'front'; van: number; tot: number; tussen?: [string, string]; punten?: Plat[]; duur: number; maat: number; bijschrift: string};
+export type VlagObject = {soort: 'vlag'; van: number; tot: number; land: string; duur: number; vak?: Vak; rol: 'oost' | 'west'; /** Ook zichtbaar als de camera ver is ingezoomd, op verzoek van de gebruiker. */ altijd: boolean; /** Vervaagt aan het eind in plaats van in één keer te verdwijnen. */ dooft?: boolean};
+export type FrontObject = {soort: 'front'; van: number; tot: number; tussen?: [string, string]; punten?: Plat[]; duur: number; maat: number; bijschrift: string; dooft?: boolean};
 
 const landen = wereldkaart.landen as unknown as Record<string, Plat[][]>;
 const KM = 111.2;

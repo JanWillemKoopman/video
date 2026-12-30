@@ -1,3 +1,5 @@
+import codes from '../../public/vlag/landen.json' with {type: 'json'};
+
 /** Vlaggen als eenvoudige tekening, met de landnamen uit public/kaart/wereld.json. Voeg een land hier toe zodra het nodig is. */
 type Doek = CanvasRenderingContext2D;
 type Vlag = (x: Doek, w: number, h: number) => void;
@@ -62,8 +64,24 @@ const VLAGGEN: Record<string, Vlag> = {
     x.fill();
   },
 };
-export const metVlag = Object.keys(VLAGGEN);
-export const tekenVlag = (land: string, x: Doek, w: number, h: number) => VLAGGEN[land](x, w, h);
+/** Alle andere landen komen uit public/vlag/ (flag-icons, MIT). Die plaatjes moeten vooraf geladen zijn. */
+const bestand = codes as Record<string, string>;
+const plaatjes = new Map<string, HTMLImageElement>();
+export const metVlag = [...new Set([...Object.keys(VLAGGEN), ...Object.keys(bestand)])];
+export const laadVlaggen = async (landen: string[], adres: (pad: string) => string) => {
+  await Promise.all([...new Set(landen)].filter((l) => !VLAGGEN[l] && !plaatjes.has(l)).map(async (land) => {
+    const beeld = new Image(1280, 960);
+    beeld.src = adres(`vlag/${bestand[land]}.svg`);
+    await beeld.decode();
+    plaatjes.set(land, beeld);
+  }));
+};
+export const tekenVlag = (land: string, x: Doek, w: number, h: number) => {
+  if (VLAGGEN[land]) return VLAGGEN[land](x, w, h);
+  const beeld = plaatjes.get(land);
+  if (!beeld) throw new Error(`De vlag van "${land}" is niet geladen.`);
+  x.drawImage(beeld, 0, 0, w, h);
+};
 
 type Punt = [number, number];
 /** Het langste stuk grens dat twee landen delen. Beide contouren komen uit hetzelfde bestand. */

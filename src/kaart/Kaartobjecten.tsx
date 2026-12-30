@@ -2,6 +2,7 @@ import {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {BREED, FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
 import {isActie, tekenActie, type Actie} from './acties.ts';
+import {isVerhaal, tekenVerhaal, type Verhaal} from './verhaal.ts';
 import {klem, toeval, verloop, type Gebied, type Geo, type GeoVan} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
 import {tekenSpoorbaan, type Voertuig} from './spoorbaan.ts';
@@ -11,6 +12,7 @@ type Duur = {van: number; tot: number};
 /** De objecten uit het afleveringsbestand, met frames in plaats van gesproken woorden. */
 export type Getimed =
   | Actie
+  | Verhaal
   | (Duur & {soort: 'netwerk'; geo: GeoVan<'gebieden'>; plaats: Punt; dooftVan: number; dooftTot: number})
   | (Duur & {soort: 'route'; geo: GeoVan<'route'>; duur: number; voertuig?: 'trein' | 'vliegtuig' | 'schip'; aantal: number; snelheid: number; stilVan: number; herstelVan: number; herstelAantal: number; stijl: 'lijn' | 'spoorbaan'; voertuigen: Voertuig[]; maat: number; remtijd: number; bijschrift?: string})
   | (Duur & {soort: 'gebied'; geo: GeoVan<'gebieden'>; namen?: string[]; label?: string; stijl: 'vlak' | 'lijn' | 'stippellijn'})
@@ -379,7 +381,9 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
       if (f < begin || f >= o.tot) continue;
       x.save();
       const laag = {x, lens, f};
-      if (isActie(o)) tekenActie(laag, o);
+      if ('dooft' in o && o.dooft) x.globalAlpha = 1 - klem((f - o.tot + 10) / 10);
+      if (isVerhaal(o)) tekenVerhaal(laag, o);
+      else if (isActie(o)) tekenActie(laag, o);
       else if (o.soort === 'netwerk') netwerk(laag, o);
       else if (o.soort === 'route') o.stijl === 'spoorbaan' ? tekenSpoorbaan(x, lens, f, {...o, punten: o.geo.punten}) : route(laag, o);
       else if (o.soort === 'gebied') gebied(laag, o);
