@@ -1,0 +1,97 @@
+import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn, type Venster} from './aflevering.ts';
+import {planGeluid} from './geluid.ts';
+import {isActie} from './kaart/acties.ts';
+import {maakCamerapad} from './kaart/camera.ts';
+import type {GeoBestanden, Getimed} from './kaart/Kaartobjecten.tsx';
+import {gebieden} from './kaart/Grenzen.tsx';
+import {horizon, maakLens} from './kaart/projectie.ts';
+import {isVerhaal} from './kaart/verhaal.ts';
+import {maakWoordgroepen} from './lagen/Verhaal.tsx';
+import {FPS, type Plek} from './maten.ts';
+import {maakOndertitels} from './ondertitels.ts';
+
+/** Ruim voorbij het einde van elke aflevering. */
+export const NOOIT = 1e6;
+export const frame = (s: number) => Math.round(s * FPS);
+
+/**
+ * Zet de aflevering om in frames: wanneer elk object, venster, kaartje en label begint en eindigt.
+ * Elk thema krijgt precies hetzelfde plan, dus timing, camera en inhoud kunnen per ontwerpstijl niet verschillen.
+ */
+export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeldbestand>, geo: GeoBestanden) => {
+  const verhaal = aflevering.werkwijze === 3;
+  const vervanger = (v: Venster): Inhoud => {
+    if (aflevering.werkwijze >= 2 && v.gebruik !== 'alternatief') throw new Error(`Beeld "${v.beeld}" is niet voorbereid. Een alternatief komt er nooit vanzelf voor in de plaats. Start met scripts/render.ts.`);
+    return v.alternatief!;
+  };
+  const camera = maakCamerapad(aflevering, tijdlijn);
+  const scenes = aflevering.scenes.map((s, i) => {
+    const tijd = tijdlijn.scenes[i];
+    const eind = frame(tijd.eind);
+    // Het laatste beeld blijft staan tot voorbij het laatste frame, net als de kaartjes.
+    const eindVenster = verhaal && aflevering.volg && i === aflevering.scenes.length - 1 ? frame(zoekMoment(tijd, aflevering.volg.bij)) : aflevering.werkwijze === 2 && i === aflevering.scenes.length - 1 && !aflevering.slot ? frame(tijdlijn.duur) + 15 : eind;
+    const op = (m: string) => frame(zoekMoment(tijd, m));
+    // Een onderdeel mag iets eerder beginnen, zodat het op het woord zelf al leesbaar is.
+    const start = (o: {bij: string; eerder: number}) => op(o.bij) - frame(o.eerder);
+    // Opent de film met een beeld of grafiek, dan staat die er al op het eerste frame.
+    const opent = (o: {bij: string; eerder: number}, vooraf: number) => (i === 0 && aflevering.werkwijze >= 2 && o.bij === 'begin' ? -vooraf : start(o));
+    for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies nederland, een provincie of de Nederlandse naam van een land, bijvoorbeeld ${gebieden.filter((g) => g.toLowerCase().includes(u.gebied.toLowerCase()) || g[0] === u.gebied[0]).slice(0, 14).join(', ')}.`);
+    return {
+      ...s, eind, kopVan: i === 0 && !aflevering.opening && s.kopBij === 'begin' ? -30 : op(s.kopBij),
+      uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij), tot: u.tot ? op(u.tot) : undefined})),
+      // Kleine plaatsnamen verdwijnen zodra de camera vertrekt, anders schuiven ze door de kop.
+      markeringen: s.markeringen.map((m, nr) => {
+        const van = op(m.bij);
+        const einde = i === aflevering.scenes.length - 1 && !aflevering.slot ? NOOIT : eind;
+        const volgende = s.markeringen.slice(nr + 1).find((x) => x.reeks);
+        return {...m, van, rustVan: m.reeks && volgende ? op(volgende.bij) : undefined, tot: m.tot ? op(m.tot) : m.klein ? Math.min(einde, frame(camera.vertrekNa(van / FPS)) + 10) : einde, onderregelVan: op(m.onderregelBij ?? m.bij)};
+      }),
+      // Werkwijze 1: een venster zonder bruikbaar beeld wordt hier vervangen door het alternatief. Werkwijze 2: alleen als de aflevering daar zelf voor kiest.
+      kaartjes: [
+        ...s.kaartjes.map((k): {kaart: Inhoud | (typeof s.kaartjes)[number]; plek: Plek; van: number; tot: number} => ({kaart: k, plek: 'onder' as Plek, van: opent(k, 8), tot: k.tot ? op(k.tot) : eind})),
+        ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: vervanger(v), plek: v.plek === 'vol' ? ('onder' as Plek) : v.plek, van: start(v), tot: v.tot ? op(v.tot) : eind})),
+      ].map((k) => ({...k, jaren: k.kaart.soort === 'klimaatstreepjes' ? k.kaart.jaren.map((j) => ({...j, van: op(j.bij)})) : [], overzichtVan: k.kaart.soort === 'klimaatstreepjes' && k.kaart.overzichtBij ? op(k.kaart.overzichtBij) : undefined, punten: k.kaart.soort === 'grafiek' ? k.kaart.punten.map((p) => ({...p, van: p.bij ? op(p.bij) : undefined})) : []})),
+      vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eindVenster, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
+      // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
+      objecten: s.objecten.flatMap((o): Getimed[] => {
+        const g = 'data' in o ? geo[o.data] : undefined;
+        if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na}] : [];
+        // In het verhaaltemplate blijft de handeling doorlopen tot de camera echt vertrokken is.
+        if (verhaal) {
+          const van = i === 0 && o.bij === 'begin' ? -30 : start(o);
+          const deel = {van, tot: o.tot ? op(o.tot) : eindVenster + 16, dooft: true};
+          if (o.soort === 'eenheden') return [{...o, ...deel, stopVan: o.stilBij ? op(o.stilBij) : NOOIT}];
+          if (o.soort === 'aanval') return [{...o, ...deel, raakVan: op(o.raakBij)}];
+          if (o.soort === 'boog') return [{...o, ...deel, breekVan: o.breekBij ? op(o.breekBij) : NOOIT}];
+          if (o.soort === 'bouwsel') return [{...o, ...deel, brandVan: o.brandBij ? op(o.brandBij) : NOOIT, donkerVan: o.donkerBij ? op(o.donkerBij) : NOOIT}];
+          if (o.soort === 'knal' || o.soort === 'zone' || o.soort === 'storm' || o.soort === 'meteoren' || o.soort === 'sterren' || o.soort === 'stempel') return [{...o, ...deel}];
+          if (o.soort === 'vlag') return [{...o, ...deel, altijd: aflevering.vlaggen === true}];
+          if (o.soort === 'front') return [{...o, ...deel}];
+        }
+        const duur = {van: i === 0 && o.bij === 'begin' ? -30 : start(o), tot: o.tot ? op(o.tot) : eind};
+        const na = (m?: string) => (m ? op(m) : NOOIT);
+        if (o.soort === 'controle' || o.soort === 'rit') {
+          if (g?.soort !== 'route') throw new Error(`Scène "${s.id}": ${o.soort} heeft een route nodig, ${o.data} is dat niet.`);
+          return [o.soort === 'rit' ? {...o, ...duur, geo: g} : {...o, ...duur, geo: g, stopVan: op(o.stopBij), buitVan: na(o.buitBij)}];
+        }
+        if (o.soort === 'val') return [{...o, ...duur, dichtVan: op(o.dichtBij)}];
+        if (o.soort === 'dartbord') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster, pijlen: o.pijlen.map((p) => ({...p, raakVan: op(p.raakBij), valtVan: na(p.valtBij)}))}];
+        // Vlag en front horen bij de conclusie en blijven in het laatste bericht staan tot het eind van de film.
+        if (o.soort === 'vlag') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster, altijd: aflevering.vlaggen === true}];
+        if (o.soort === 'front') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster}];
+        if (isVerhaal(o)) throw new Error(`Scène "${s.id}": ${o.soort} hoort bij werkwijze 3.`);
+        if (isActie(o)) return [{...o, ...duur}];
+        if (o.soort === 'rook') return [{...o, ...duur}];
+        if (o.soort === 'route' && g?.soort === 'route') return [{...o, ...duur, geo: g, stilVan: na(o.stilBij), herstelVan: na(o.herstelBij)}];
+        if (o.soort === 'gebouwen' && g?.soort === 'gebouwen') return [{...o, ...duur, geo: g, omgevingVan: op(o.omgevingBij)}];
+        if (g?.soort !== 'gebieden') throw new Error(`Scène "${s.id}": ${o.soort} kan niet overweg met het geobestand ${'data' in o ? o.data : ''}.`);
+        if (o.soort === 'netwerk') return [{soort: 'netwerk', ...duur, geo: g, plaats: o.van, dooftVan: op(o.dooftBij), dooftTot: op(o.dooftTot)}];
+        if (o.soort === 'gebied' || o.soort === 'neerslag') return [{...o, ...duur, geo: g}];
+        return [];
+      }),
+    };
+  });
+  return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: verhaal ? [] : maakOndertitels(tijdlijn), woorden: verhaal ? maakWoordgroepen(aflevering.scenes, tijdlijn) : [], volgVan: aflevering.volg ? frame(zoekMoment(tijdlijn.scenes.at(-1)!, aflevering.volg.bij)) : NOOIT,
+    tekens: aflevering.scenes.flatMap((s, i) => s.tekens.map((t) => ({...t, van: frame(zoekMoment(tijdlijn.scenes[i], t.bij) - t.eerder), tot: frame(t.tot ? zoekMoment(tijdlijn.scenes[i], t.tot) : tijdlijn.scenes[i].eind)}))), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
+};
+export type Plan = ReturnType<typeof maakPlan>;

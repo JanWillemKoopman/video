@@ -25,6 +25,15 @@ on:
           - Publicatieversie
         default: Testversie
 
+      thema:
+        description: "Ontwerpstijl. Zoals in de aflevering volgt het veld theme, en anders default."
+        type: choice
+        options:
+          - Zoals in de aflevering
+          - default
+          - NOS
+        default: Zoals in de aflevering
+
 permissions:
   contents: read
 
@@ -35,6 +44,7 @@ jobs:
     timeout-minutes: 90
     env:
       VERSIE: ${{ inputs.versie == 'Publicatieversie' && '--publicatie' || '' }}
+      THEMA: ${{ inputs.thema != 'Zoals in de aflevering' && format('--theme {0}', inputs.thema) || '' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -56,6 +66,7 @@ jobs:
             exit 1
           fi
           echo "NAAM=$naam" >> "$GITHUB_ENV"
+          echo "UIT=$(python3 -c 'import sys; sys.path.insert(0, "scripts"); from thema import lees; print(lees(sys.argv[1:])[2])' "$naam" $THEMA)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v7
         with:
@@ -87,30 +98,30 @@ jobs:
         run: python scripts/spraak.py "afleveringen/$NAAM.json"
 
       - name: Video renderen
-        run: node scripts/render.ts "$NAAM" $VERSIE
+        run: node scripts/render.ts "$NAAM" $VERSIE $THEMA
 
       - name: Resultaat controleren
-        run: python scripts/controle.py "$NAAM" $VERSIE
+        run: python scripts/controle.py "$NAAM" $VERSIE $THEMA
 
       - name: Verslag op de overzichtspagina
         if: always()
         run: |
-          if [ -f "uitvoer/$NAAM/controle.txt" ]; then
-            { echo "### $NAAM"; echo '```'; cat "uitvoer/$NAAM/controle.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "uitvoer/$UIT/controle.txt" ]; then
+            { echo "### $NAAM"; echo '```'; cat "uitvoer/$UIT/controle.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Complete map bewaren
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.NAAM }}
-          path: uitvoer/${{ env.NAAM }}/
+          name: ${{ env.UIT }}
+          path: uitvoer/${{ env.UIT }}/
           if-no-files-found: error
           retention-days: 30
 
       - name: Losse voice-over bewaren
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ env.NAAM }}-voice-over
-          path: uitvoer/${{ env.NAAM }}/*.wav
+          name: ${{ env.UIT }}-voice-over
+          path: uitvoer/${{ env.UIT }}/*.wav
           retention-days: 30

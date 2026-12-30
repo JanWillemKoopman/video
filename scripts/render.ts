@@ -5,6 +5,8 @@
  *   node scripts/render.ts 2026-12-29 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
  *   node scripts/render.ts 2026-12-29 --van 10 --tot 21       (alleen een fragment)
  *   node scripts/render.ts 2026-12-29 --publicatie            (stopt als een beeld niet is vrijgegeven)
+ *   node scripts/render.ts 2026-12-30-dag --theme NOS         (een andere ontwerpstijl, zie docs/themas.md)
+ *   node scripts/render.ts 2026-12-30-dag --beelden 5 --zones (toont waar de knoppen van de apps komen)
  */
 import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -15,6 +17,7 @@ import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerRitme} from '../src/ritme.ts';
+import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
@@ -22,14 +25,18 @@ import {bereidBeeldenVoor, inBeeld, leesBeelden, verdrongen} from './voorbereide
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}},
+  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}, theme: {type: 'string'}, episode: {type: 'string'}, zones: {type: 'boolean', default: false}},
 });
-const naam = positionals[0];
+const naam = positionals[0] ?? values.episode;
 if (!naam || !/^[\w-]+$/.test(naam)) throw new Error('Geef de naam van een aflevering, bijvoorbeeld proefshot-eindhoven.');
 const aflevering = afleveringSchema.parse(JSON.parse(readFileSync(`afleveringen/${naam}.json`, 'utf8')));
 const tijdlijn = JSON.parse(readFileSync(`public/werk/${naam}/tijdlijn.json`, 'utf8')) as Tijdlijn;
 const proef = aflevering.soort === 'proefshot';
-const uit = values.uit ?? `uitvoer/${naam}`;
+const thema = kiesThema(values.theme, aflevering);
+if (thema !== 'default' && aflevering.werkwijze !== 3) throw new Error(`Thema ${thema} hoort bij het verhaaltemplate. ${naam} heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
+if (values.zones && !values.beelden) throw new Error('--zones is een hulpmiddel bij het ontwerpen en werkt alleen samen met --beelden.');
+const bestand = uitvoernaam(naam, thema);
+const uit = values.uit ?? `uitvoer/${bestand}`;
 mkdirSync(uit, {recursive: true});
 
 if (values.publicatie && (aflevering.proefscene || aflevering.soort === 'demo')) throw new Error('Een proefscène of demo kan geen publicatieversie worden.');
@@ -53,7 +60,7 @@ const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
 const lijst = leesBeelden(naam, aflevering.basis);
 const weg = aflevering.werkwijze >= 2 ? verdrongen(aflevering, lijst, naam) : [];
 for (const w of weg) console.log(`LET OP, voorkeursbeeld niet in beeld. ${w}`);
-if (aflevering.werkwijze >= 2) writeFileSync(`${uit}/${naam}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));
+if (aflevering.werkwijze >= 2) writeFileSync(`${uit}/${bestand}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));
 // Een proefscène toont het laatste stukje van het vorige bericht mee, zodat de overgang te beoordelen is.
 const proefnr = aflevering.scenes.findIndex((s) => s.id === aflevering.proefscene?.scene);
 const vanS = values.van ? Number(values.van) : proefnr >= 0 ? Math.max(0, tijdlijn.scenes[proefnr].begin - aflevering.proefscene!.aanloop) : 0;
@@ -63,15 +70,15 @@ const seconden = () => ((Date.now() - start) / 1000).toFixed(0);
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const inputProps = {naam, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+const inputProps = {naam, theme: thema, zones: values.zones, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
 const browser = await openBrowser('chrome', {chromiumOptions, browserExecutable});
 const composition = await selectComposition({serveUrl, id: proef ? 'ProefshotEindhoven' : 'Nieuwsaflevering', inputProps, puppeteerInstance: browser, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000});
-console.log(`Bundel klaar na ${seconden()} s, ${composition.durationInFrames} frames`);
+console.log(`Bundel klaar na ${seconden()} s, thema ${thema}, ${composition.durationInFrames} frames`);
 
-const beeld = async (t: number, bestand: string) => {
+const beeld = async (t: number, beeldnaam: string) => {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps));
-  await renderStill({serveUrl, composition, inputProps, frame, output: `${uit}/${bestand}.png`, puppeteerInstance: browser, chromiumOptions, browserExecutable, scale: Number(values.schaal), timeoutInMilliseconds: 90000});
-  console.log(`${bestand}.png (${t.toFixed(2)} s) na ${seconden()} s`);
+  await renderStill({serveUrl, composition, inputProps, frame, output: `${uit}/${beeldnaam}.png`, puppeteerInstance: browser, chromiumOptions, browserExecutable, scale: Number(values.schaal), timeoutInMilliseconds: 90000});
+  console.log(`${beeldnaam}.png (${t.toFixed(2)} s) na ${seconden()} s`);
 };
 
 if (values.beelden) {
@@ -114,17 +121,17 @@ if (values.beelden) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(composition.fps), '-i', join(frames, `%0${cijfers}d.jpg`), ...(eerste ? ['-ss', String(eerste / composition.fps)] : []), '-i', `public/${spoor}`,
     '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000',
-    '-t', String(totaal / composition.fps), '-movflags', '+faststart', `${uit}/${naam}.mp4`], {stdio: 'inherit'});
+    '-t', String(totaal / composition.fps), '-movflags', '+faststart', `${uit}/${bestand}.mp4`], {stdio: 'inherit'});
   rmSync(frames, {recursive: true});
-  if (eerste || totS < Infinity) execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(eerste / composition.fps), '-t', String(totaal / composition.fps), '-i', `public/${tijdlijn.audio}`, '-c:a', 'pcm_s16le', `${uit}/${naam}-voice-over.wav`]);
-  else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${naam}-voice-over.wav`);
+  if (eerste || totS < Infinity) execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(eerste / composition.fps), '-t', String(totaal / composition.fps), '-i', `public/${tijdlijn.audio}`, '-c:a', 'pcm_s16le', `${uit}/${bestand}-voice-over.wav`]);
+  else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${bestand}-voice-over.wav`);
   if (!proef) {
-    writeFileSync(`${uit}/${naam}.srt`, maakSrt(tijdlijn, vanS, totS));
-    if (aflevering.regie) writeFileSync(`${uit}/${naam}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
+    writeFileSync(`${uit}/${bestand}.srt`, maakSrt(tijdlijn, vanS, totS));
+    if (aflevering.regie) writeFileSync(`${uit}/${bestand}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
     const ids = [...new Set(inBeeld(aflevering).flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
-    writeFileSync(`${uit}/${naam}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen));
+    writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema));
   }
-  console.log(`Klaar na ${seconden()} s: ${uit}/${naam}.mp4`);
+  console.log(`Klaar na ${seconden()} s: ${uit}/${bestand}.mp4`);
 }
 await browser.close({silent: true});

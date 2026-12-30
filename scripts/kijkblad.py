@@ -1,6 +1,6 @@
 """Zet stilstaande beelden uit de echte film op één blad, zodat de eindredacteur de export zelf beoordeelt.
 
-    python scripts/kijkblad.py <naam> [map]
+    python scripts/kijkblad.py <naam> [map] [--theme NOS]
 
 Eerste rij: de eerste twee seconden. Daarna per bericht elk moment uit het draaiboek, vlak nadat het woord klinkt, het
 antwoord aan de kijker en het slotbeeld. De tijden en gesproken woorden staan in de uitvoer, in dezelfde volgorde.
@@ -12,14 +12,16 @@ import sys
 from pathlib import Path
 
 from geluid import moment
+from thema import lees
 
 BASIS = Path(__file__).resolve().parent.parent
 RIJ = 8
 # Zoveel seconden zonder nieuw beeldmoment is een passage die de kijker kan overslaan.
 LANG = 4.0
 
-naam = sys.argv[1]
-uit = Path(sys.argv[2]) if len(sys.argv) > 2 else BASIS / "uitvoer" / naam
+args, _, bestand = lees(sys.argv[1:])
+naam = args[0]
+uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / bestand
 a = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
 if "proefscene" in a:
     raise SystemExit("Een losse proefscène heeft geen kijkblad.")
@@ -62,8 +64,8 @@ for kop, m in rijen:
     for tijd, label in m:
         nr += 1
         print(f"  {nr:2}. {tijd:5.2f} s  {label}".rstrip())
-doel = uit / f"{naam}-kijkblad.jpg"
-invoer = [x for tijd, _, _ in vakken for x in ("-ss", f"{min(tijd, tijdlijn['duur'] - 0.1):.3f}", "-i", str(uit / f"{naam}.mp4"))]
+doel = uit / f"{bestand}-kijkblad.jpg"
+invoer = [x for tijd, _, _ in vakken for x in ("-ss", f"{min(tijd, tijdlijn['duur'] - 0.1):.3f}", "-i", str(uit / f"{bestand}.mp4"))]
 n = len(vakken)
 # Elk bericht begint op een nieuwe rij.
 plekken, y, vorige, i = [], -1, None, 0

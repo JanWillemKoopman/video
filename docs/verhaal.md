@@ -57,6 +57,8 @@ Onder de kaart staat altijd iets extra's. Wissel de vormen af en verander op het
 
 ## Vaste indeling
 
+Dit is de indeling van `default`. Het thema `NOS` heeft een eigen indeling, zie `docs/themas.md`. De inhoud van het afleveringsbestand is voor beide gelijk.
+
 | Hoogte | Wat |
 | --- | --- |
 | Bovenaan | Ondertitel, hooguit drie woorden tegelijk. Het volgende woord is grijs, woorden uit `accent` zijn oranje |

@@ -1,4 +1,5 @@
 import {blok, kader, pad, rechthoek, type Doek, type Kader, type Plat, type Scherm, type Vlak} from './blok.ts';
+import {penseel} from './penseel.ts';
 import type {Lens} from './projectie.ts';
 import type {Bouwsel, Vorm} from './verhaalsoorten.ts';
 
@@ -168,7 +169,7 @@ export const schaduwvlek = (x: Doek, lens: Lens, plaats: Plat, richting: number,
   const p = omtrek.map(([a, c]) => k(a, c, 0));
   if (p.some((q) => !q)) return;
   pad(x, p as Scherm[]);
-  x.fillStyle = 'rgba(3,9,16,.34)';
+  x.fillStyle = `rgba(${penseel.rgb.schaduw},${penseel.schaduw})`;
   x.fill();
 };
 
@@ -181,14 +182,17 @@ export const teken3d = (x: Doek, rij: Vlak[], px: number) => {
     v.punten.forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q)));
     x.closePath();
   }
-  x.strokeStyle = 'rgba(6,14,22,.88)';
-  x.lineWidth = rand * 2;
-  x.stroke();
+  for (const [breed, tint] of penseel.rand) {
+    x.strokeStyle = tint;
+    x.lineWidth = rand * breed;
+    x.stroke();
+  }
   for (const v of rij) {
     pad(x, v.punten);
-    x.fillStyle = v.kleur;
+    const vlakkleur = penseel.materiaal(v.kleur);
+    x.fillStyle = vlakkleur;
     x.fill();
-    x.strokeStyle = v.kleur;
+    x.strokeStyle = vlakkleur;
     x.lineWidth = 0.8;
     x.stroke();
   }

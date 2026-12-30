@@ -1,4 +1,5 @@
-import {BREED, FPS, HOOG, kleur, letter} from '../thema.ts';
+import {BREED, FPS, HOOG} from '../thema.ts';
+import {penseel} from './penseel.ts';
 import {blok, gloed, kader, pad, rechthoek, tekenVlakken, type Doek, type Kader, type Plat, type Scherm, type Vlak} from './blok.ts';
 import {klem, toeval, verloop, type GeoVan} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
@@ -46,25 +47,25 @@ const bordje = (x: Doek, naam: string, onderregel: string | undefined, [a, b]: S
   x.globalAlpha = klem(op);
   x.translate(a, b);
   x.scale(0.7 + 0.3 * op, 0.7 + 0.3 * op);
-  x.font = `800 60px ${letter.kop}`;
+  x.font = `800 60px ${penseel.letter.kop}`;
   const w1 = x.measureText(naam).width;
-  x.font = `700 32px ${letter.tekst}`;
+  x.font = `700 32px ${penseel.letter.tekst}`;
   const w = Math.max(w1, onderregel ? x.measureText(onderregel).width : 0) + 44;
   const h = onderregel ? 116 : 76;
   x.shadowColor = 'rgba(3,9,16,.55)';
   x.shadowBlur = 24;
-  x.fillStyle = vol ? kleur.oranje : kleur.creme;
+  x.fillStyle = vol ? penseel.kleur.oranje : penseel.kleur.creme;
   x.beginPath();
   x.roundRect(-w / 2, 0, w, h, 12);
   x.fill();
   x.shadowBlur = 0;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
-  x.fillStyle = kleur.inkt;
-  x.font = `800 60px ${letter.kop}`;
+  x.fillStyle = vol ? penseel.kleur.opAccent : penseel.kleur.inkt;
+  x.font = `800 60px ${penseel.letter.kop}`;
   x.fillText(naam, 0, 38);
   if (onderregel) {
-    x.font = `700 32px ${letter.tekst}`;
+    x.font = `700 32px ${penseel.letter.tekst}`;
     x.fillText(onderregel, 0, 88);
   }
   x.restore();
@@ -162,7 +163,7 @@ const doos = (x: Doek, k: Kader, v: number, r: number, z: number, i: number, dik
   const band = [k(v - 0.09, r - 0.44, z + 0.74), k(v + 0.09, r - 0.44, z + 0.74), k(v + 0.09, r + 0.44, z + 0.74), k(v - 0.09, r + 0.44, z + 0.74)];
   if (band.every(Boolean)) {
     pad(x, band as Scherm[]);
-    x.fillStyle = kleur.creme;
+    x.fillStyle = penseel.kleur.creme;
     x.fill();
   }
 };
@@ -199,7 +200,7 @@ const controle = (laag: Teken, o: Extract<Actie, {soort: 'controle'}>) => {
     const s = projecteer(lens, bol(...vind(d).plaats));
     if (s) as.push(s);
   }
-  for (const [breed, tint, streep] of [[0.62, 'rgba(255,243,223,.95)', 0], [0.54, '#2B343D', 0], [0.035, 'rgba(255,255,255,.9)', 0.22]] as const) {
+  for (const [breed, tint, streep] of [[0.62, `rgba(${penseel.rgb.licht},.95)`, 0], [0.54, '#2B343D', 0], [0.035, 'rgba(255,255,255,.9)', 0.22]] as const) {
     x.beginPath();
     as.forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p)));
     x.strokeStyle = tint;
@@ -218,7 +219,7 @@ const controle = (laag: Teken, o: Extract<Actie, {soort: 'controle'}>) => {
   if (o.grens) {
     // De streep staat dwars op de weg, op de plek waar de weg de grens over gaat.
     const [a, b] = [-1.5, 1.5].map((z) => projecteer(lens, bol(...naast(o.grens!, z * o.maat).plek)));
-    if (a && b) for (const [breed, tint] of [[16, 'rgba(4,11,20,.7)'], [9, kleur.oranje]] as const) {
+    if (a && b) for (const [breed, tint] of [[16, 'rgba(4,11,20,.7)'], [9, penseel.kleur.oranje]] as const) {
       x.beginPath();
       x.moveTo(...a);
       x.lineTo(...b);
@@ -291,13 +292,13 @@ const rit = (laag: Teken, o: Extract<Actie, {soort: 'rit'}>) => {
     x.setLineDash([]);
   };
   lijn(1, 'rgba(4,11,20,.6)', 16, []);
-  lijn(1, 'rgba(255,243,223,.75)', 7, [4, 20]);
-  lijn(p, kleur.oranje, 10, []);
+  lijn(1, `rgba(${penseel.rgb.licht},.75)`, 7, [4, 20]);
+  lijn(p, penseel.kleur.oranje, 10, []);
   for (const [i, q] of [[0, punten[0]], [1, punten[60]]] as const) {
     x.beginPath();
     x.arc(...(q as Scherm), i && p >= 1 ? 22 : 16, 0, 7);
-    x.fillStyle = i && p < 1 ? kleur.creme : kleur.oranje;
-    x.strokeStyle = kleur.inkt;
+    x.fillStyle = i && p < 1 ? penseel.kleur.creme : penseel.kleur.oranje;
+    x.strokeStyle = penseel.kleur.inkt;
     x.lineWidth = 6;
     x.stroke();
     x.fill();
@@ -329,7 +330,7 @@ const val = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'val'}>) => {
     const ring = Array.from({length: 40}, (_, i) => k(Math.sin((i * Math.PI) / 20) * (1.1 + t * 0.06), Math.cos((i * Math.PI) / 20) * (1.1 + t * 0.06), 0));
     if (ring.every(Boolean)) {
       pad(x, ring as Scherm[]);
-      x.strokeStyle = `rgba(255,243,223,${0.9 * (1 - t / 22)})`;
+      x.strokeStyle = `rgba(${penseel.rgb.licht},${0.9 * (1 - t / 22)})`;
       x.lineWidth = 14 * (1 - t / 22) + 2;
       x.stroke();
     }
@@ -354,15 +355,15 @@ const val = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'val'}>) => {
     };
     for (const tand of tanden) {
       pad(x, tand);
-      x.strokeStyle = kleur.creme;
+      x.strokeStyle = penseel.kleur.creme;
       x.lineWidth = 12;
       x.stroke();
     }
-    omtrek(px * 0.17 + 14, kleur.creme);
-    omtrek(px * 0.17 + 5, kleur.inkt);
+    omtrek(px * 0.17 + 14, penseel.kleur.creme);
+    omtrek(px * 0.17 + 5, penseel.kleur.inkt);
     for (const tand of tanden) {
       pad(x, tand);
-      x.strokeStyle = kleur.inkt;
+      x.strokeStyle = penseel.kleur.inkt;
       x.lineWidth = 5;
       x.stroke();
       x.fillStyle = '#C6D0D9';
@@ -383,7 +384,7 @@ const val = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'val'}>) => {
     }
   });
   const greep = [k(0, -0.16, 0.62), k(0, -0.16, 0.76), k(0, 0.16, 0.76), k(0, 0.16, 0.62)];
-  if (greep.every(Boolean)) for (const [dik, tint] of [[px * 0.05 + 12, kleur.creme], [px * 0.05 + 5, kleur.inkt], [px * 0.05, '#8A4E0C']] as const) {
+  if (greep.every(Boolean)) for (const [dik, tint] of [[px * 0.05 + 12, penseel.kleur.creme], [px * 0.05 + 5, penseel.kleur.inkt], [px * 0.05, '#8A4E0C']] as const) {
     x.beginPath();
     (greep as Scherm[]).forEach((p, i) => (i ? x.lineTo(...p) : x.moveTo(...p)));
     x.strokeStyle = tint;
@@ -416,7 +417,7 @@ const munten = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'munten'}>) => {
     x.translate(px, py);
     x.rotate((toeval(i + 9) - 0.5) * 0.7);
     x.scale(plat, 1);
-    for (const [straal, tint] of [[r + 7, kleur.creme], [r + 3, kleur.inkt], [r, '#F7B52C'], [r * 0.76, '#D98F12'], [r * 0.66, '#FFCE57']] as const) {
+    for (const [straal, tint] of [[r + 7, penseel.kleur.creme], [r + 3, penseel.kleur.inkt], [r, '#F7B52C'], [r * 0.76, '#D98F12'], [r * 0.66, '#FFCE57']] as const) {
       x.beginPath();
       x.arc(0, 0, straal, 0, 7);
       x.fillStyle = tint;
@@ -441,8 +442,8 @@ const inslag = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'inslag'}>) => {
     const kop: Scherm = [p[0] + 250 * (1 - s), p[1] - 560 * (1 - s)];
     const staart: Scherm = [kop[0] + 85, kop[1] - 190];
     const g = x.createLinearGradient(...kop, ...staart);
-    g.addColorStop(0, 'rgba(255,243,223,1)');
-    g.addColorStop(1, 'rgba(255,243,223,0)');
+    g.addColorStop(0, `rgba(${penseel.rgb.licht},1)`);
+    g.addColorStop(1, `rgba(${penseel.rgb.licht},0)`);
     x.strokeStyle = g;
     x.lineWidth = 13;
     x.beginPath();
@@ -460,7 +461,7 @@ const inslag = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'inslag'}>) => {
     const ring = Array.from({length: 48}, (_, i) => kader(lens, o.plaats, 0, o.maat * 1.9 * q + 1)(Math.cos((i * Math.PI) / 24), Math.sin((i * Math.PI) / 24)));
     if (!ring.every(Boolean)) continue;
     pad(x, ring as Scherm[]);
-    x.strokeStyle = `rgba(255,122,31,${1 - q})`;
+    x.strokeStyle = `rgba(${penseel.rgb.accent},${1 - q})`;
     x.lineWidth = 16 * (1 - q) + 3;
     x.stroke();
   }
@@ -477,14 +478,14 @@ const oordeel = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'oordeel'}>) => 
   if (t >= 7 && t < 24) {
     x.beginPath();
     x.arc(p[0], p[1], 62 + (t - 7) * 5, 0, 7);
-    x.strokeStyle = `rgba(255,243,223,${1 - (t - 7) / 17})`;
+    x.strokeStyle = `rgba(${penseel.rgb.licht},${1 - (t - 7) / 17})`;
     x.lineWidth = 8;
     x.stroke();
   }
   x.translate(...p);
   x.scale(s, s);
   x.rotate(-0.14);
-  for (const [r, tint] of [[62, kleur.creme], [54, o.teken === 'kruis' ? ROOD : '#26A257']] as const) {
+  for (const [r, tint] of [[62, penseel.kleur.creme], [54, o.teken === 'kruis' ? ROOD : '#26A257']] as const) {
     x.beginPath();
     x.arc(0, 0, r, 0, 7);
     x.fillStyle = tint;
@@ -527,7 +528,7 @@ const pijltje = (x: Doek, [a, b]: Scherm, r: number, hoek: number, tint: string,
     [[[L * 0.72, 0], [L * 0.82, -r * 0.17], [L * 1.06, -r * 0.17], [L, 0]], tint],
     [[[L * 0.72, 0], [L * 0.82, r * 0.17], [L * 1.06, r * 0.17], [L, 0]], tint],
   ];
-  for (const [breed, lijn] of [[14, kleur.creme], [7, kleur.inkt]] as const) for (const [v] of vormen) {
+  for (const [breed, lijn] of [[14, penseel.kleur.creme], [7, penseel.kleur.inkt]] as const) for (const [v] of vormen) {
     pad(x, v);
     x.strokeStyle = lijn;
     x.lineWidth = breed;
@@ -549,7 +550,7 @@ const dartbord = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'dartbord'}>) =
   const treffers = o.pijlen.map((p) => f - p.raakVan).filter((t) => t >= 0);
   const tril = Math.min(...treffers, 99);
   const [mx, my]: Scherm = [voet[0] + Math.exp(-tril / 4) * Math.sin(tril * 2.2) * 9, voet[1] - r * 1.45];
-  for (const [dik, tint] of [[30, kleur.creme], [18, kleur.inkt]] as const) {
+  for (const [dik, tint] of [[30, penseel.kleur.creme], [18, penseel.kleur.inkt]] as const) {
     x.strokeStyle = tint;
     x.lineWidth = dik;
     x.beginPath();
@@ -564,7 +565,7 @@ const dartbord = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'dartbord'}>) =
     x.fillStyle = tint;
     x.fill();
   };
-  cirkel(r * 1.06, kleur.creme);
+  cirkel(r * 1.06, penseel.kleur.creme);
   cirkel(r * 1.03, '#11161C');
   const vakje = (i: number, van: number, tot: number, tint: string) => {
     const [a, b] = [((i - 0.5) * Math.PI) / 10 - Math.PI / 2, ((i + 0.5) * Math.PI) / 10 - Math.PI / 2];
@@ -586,7 +587,7 @@ const dartbord = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'dartbord'}>) =
   const cijfers = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
   if (r > 60) cijfers.forEach((c, i) => {
     const h = (i * Math.PI) / 10 - Math.PI / 2;
-    x.font = `800 ${r * 0.12}px ${letter.kop}`;
+    x.font = `800 ${r * 0.12}px ${penseel.letter.kop}`;
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     x.fillStyle = '#F4F1E8';
@@ -598,7 +599,7 @@ const dartbord = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'dartbord'}>) =
     const raak: Scherm = [mx + p.plek[0] * r, my + p.plek[1] * r];
     const kant = p.plek[0] < 0 ? -1 : 1;
     const rust = kant > 0 ? -0.5 : Math.PI + 0.5;
-    const tint = p.kleur === 'oranje' ? kleur.oranje : '#46C36B';
+    const tint = p.kleur === 'oranje' ? penseel.kleur.oranje : '#46C36B';
     const v = f - p.valtVan;
     if (t < 0) {
       // De pijl komt van dichtbij de kaart in.
@@ -633,7 +634,7 @@ const sterretje = ({x, lens, f}: Teken, o: Extract<Actie, {soort: 'sterretje'}>)
   x.translate(...p);
   x.rotate(zwaai);
   const brand = 0.86 - 0.004 * t;
-  for (const [dik, tint] of [[20, kleur.creme], [11, kleur.inkt], [6, '#AEB8C1']] as const) {
+  for (const [dik, tint] of [[20, penseel.kleur.creme], [11, penseel.kleur.inkt], [6, '#AEB8C1']] as const) {
     x.beginPath();
     x.moveTo(0, 0);
     x.lineTo(0, -L * brand);

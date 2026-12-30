@@ -1,6 +1,7 @@
-import {BREED, FPS, letter} from '../thema.ts';
+import {BREED, FPS} from '../maten.ts';
 import {gloed, kader, type Doek, type Plat, type Scherm} from './blok.ts';
 import {klem, toeval, verloop} from './geo.ts';
+import {penseel, type Laag} from './penseel.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
 import {VERHAAL} from './verhaalsoorten.ts';
 import {gebouwVlakken, schaduwvlek, teken3d, VAART, vlakken, VLIEGT, type Bouwsel, type Vorm} from './vormen.ts';
@@ -22,15 +23,14 @@ export type Meteoren = Duur & {soort: 'meteoren'; plaats: Plat; straal: number; 
 export type Sterren = Duur & {soort: 'sterren'; plaats: Plat; straal: number; vanStraal?: number; duur: number};
 export type Verhaal = Sterren | Meteoren | Eenheden | Aanval | Knal | Boog | Zone | Storm | Bouw | Stempel;
 export const isVerhaal = (o: {soort: string}): o is Verhaal => (VERHAAL as readonly string[]).includes(o.soort);
-type Teken = {x: Doek; lens: Lens; f: number};
+type Teken = Laag;
 
 const KM = 111.2;
-const TINT = {rood: '255,64,52', licht: '236,246,255', groen: '92,224,138', blauw: '92,168,255', oranje: '255,122,31'};
-const cos = (lat: number) => Math.max(0.05, Math.cos((lat * Math.PI) / 180));
+export const cos = (lat: number) => Math.max(0.05, Math.cos((lat * Math.PI) / 180));
 /** Verschuift een plek, in kilometers naar het oosten en noorden. */
-const schuif = ([lon, lat]: Plat, oost: number, noord: number): Plat => [lon + oost / KM / cos(lat), lat + noord / KM];
-const km = (a: Plat, b: Plat) => Math.hypot((b[0] - a[0]) * KM * cos((a[1] + b[1]) / 2), (b[1] - a[1]) * KM);
-const koers = (a: Plat, b: Plat) => Math.atan2((b[1] - a[1]) * 1, (b[0] - a[0]) * cos((a[1] + b[1]) / 2));
+export const schuif = ([lon, lat]: Plat, oost: number, noord: number): Plat => [lon + oost / KM / cos(lat), lat + noord / KM];
+export const km = (a: Plat, b: Plat) => Math.hypot((b[0] - a[0]) * KM * cos((a[1] + b[1]) / 2), (b[1] - a[1]) * KM);
+export const koers = (a: Plat, b: Plat) => Math.atan2((b[1] - a[1]) * 1, (b[0] - a[0]) * cos((a[1] + b[1]) / 2));
 /** Punt op de kortste weg over de bol, dus ook goed over de datumgrens. */
 export const tussenpunt = (a: Plat, b: Plat, p: number): Plat => {
   const [u, v] = [bol(...a), bol(...b)];
@@ -41,9 +41,9 @@ export const tussenpunt = (a: Plat, b: Plat, p: number): Plat => {
   return [(Math.atan2(q[1], q[0]) * 180) / Math.PI, (Math.asin(Math.min(1, Math.max(-1, q[2]))) * 180) / Math.PI];
 };
 /** Een maat van bijvoorbeeld 0.1 is een tiende van de beeldbreedte, dus altijd even goed leesbaar op een telefoon. */
-const inKm = (lens: Lens, maat: number) => maat * lens.stand.breedte;
-const pxPerKm = (lens: Lens) => BREED / lens.stand.breedte;
-const kring = (x: Doek, lens: Lens, plaats: Plat, straal: number) => {
+export const inKm = (lens: Lens, maat: number) => maat * lens.stand.breedte;
+export const pxPerKm = (lens: Lens) => BREED / lens.stand.breedte;
+export const kring = (x: Doek, lens: Lens, plaats: Plat, straal: number) => {
   x.beginPath();
   let open = false;
   for (let i = 0; i <= 56; i++) {
@@ -54,7 +54,7 @@ const kring = (x: Doek, lens: Lens, plaats: Plat, straal: number) => {
     open = true;
   }
 };
-const wolk = (x: Doek, [a, b]: Scherm, r: number, rgb: string, sterkte: number) => {
+export const wolk = (x: Doek, [a, b]: Scherm, r: number, rgb: string, sterkte: number) => {
   if (sterkte <= 0 || r <= 0) return;
   const g = x.createRadialGradient(a, b, 0, a, b, r);
   g.addColorStop(0, `rgba(${rgb},${sterkte})`);
@@ -66,7 +66,7 @@ const wolk = (x: Doek, [a, b]: Scherm, r: number, rgb: string, sterkte: number) 
   x.fill();
 };
 /** Rookpluim die blijft stijgen. Bolle wolken met een lichte bovenkant, zodat hij op zee en op zand te zien is. */
-const pluim = (x: Doek, [a, b]: Scherm, r: number, t: number, aan: number, zaad = 0) => {
+export const pluim = (x: Doek, [a, b]: Scherm, r: number, t: number, aan: number, zaad = 0) => {
   const N = 13;
   const LEVEN = 78;
   const rij = Array.from({length: N}, (_, i) => ({i, oud: (t + (i * LEVEN) / N) % LEVEN})).filter(({oud}) => oud <= t).sort((p, q) => q.oud - p.oud);
@@ -75,19 +75,19 @@ const pluim = (x: Doek, [a, b]: Scherm, r: number, t: number, aan: number, zaad 
     const [dx, dy] = [(0.5 * p + (toeval(i + zaad) - 0.5) * 0.5 * (0.3 + p)) * r, -1.7 * p * r];
     const straal = r * (0.2 + 0.36 * p);
     const zicht = aan * Math.min(1, p * 9) * (1 - p) ** 0.8;
-    wolk(x, [a + dx, b + dy], straal, '58,62,68', 0.85 * zicht);
-    wolk(x, [a + dx - straal * 0.2, b + dy - straal * 0.26], straal * 0.62, '176,182,188', 0.6 * zicht);
+    wolk(x, [a + dx, b + dy], straal, penseel.rook[0][0], penseel.rook[0][1] * zicht);
+    wolk(x, [a + dx - straal * 0.2, b + dy - straal * 0.26], straal * 0.62, penseel.rook[1][0], penseel.rook[1][1] * zicht);
   }
 };
 /** Flits, vuurbal en schokgolf. Schematisch, dus zonder slachtoffers of brokstukken. */
-const vuurbal = (x: Doek, lens: Lens, plaats: Plat, t: number, straal: number, zaad = 0) => {
+export const vuurbal = (x: Doek, lens: Lens, plaats: Plat, t: number, straal: number, zaad = 0) => {
   const s = projecteer(lens, bol(...plaats));
   if (!s || t < 0) return;
   const r = straal * pxPerKm(lens);
   if (t < 26) {
     const p = t / 26;
     kring(x, lens, plaats, straal * (0.3 + 2 * Math.sqrt(p)));
-    x.strokeStyle = `rgba(255,255,255,${0.85 * (1 - p)})`;
+    x.strokeStyle = `rgba(${penseel.rgb.schokgolf},${0.85 * (1 - p)})`;
     x.lineWidth = 9 * (1 - p) + 1;
     x.stroke();
   }
@@ -100,7 +100,7 @@ const vuurbal = (x: Doek, lens: Lens, plaats: Plat, t: number, straal: number, z
   gloed(x, s, r * 1.6, '255,214,140', 1.1 * Math.exp(-t / 5));
 };
 
-const spoor = (x: Doek, punten: (Scherm | null)[], dik: number, rgb: string, sterkte: number) => {
+export const spoor = (x: Doek, punten: (Scherm | null)[], dik: number, rgb: string, sterkte: number) => {
   const n = punten.length - 1;
   x.lineCap = 'butt';
   for (let i = 0; i < n; i++) {
@@ -188,7 +188,7 @@ const eenheden = ({x, lens, f}: Teken, o: Eenheden) => {
   rij.sort((a, b) => b.plaats[1] - a.plaats[1]);
   for (const e of rij) {
     x.globalAlpha = e.zicht;
-    if (loop >= t || !vaart) spoor(x, e.spoor, vaart ? px * 0.13 : Math.max(3, px * 0.05), '240,248,255', vaart ? 0.45 : 0.75);
+    if (loop >= t || !vaart) spoor(x, e.spoor, vaart ? px * 0.13 : Math.max(3, px * 0.05), vaart ? penseel.spoor.water : penseel.spoor.lucht, vaart ? 0.45 : 0.75);
     schaduwvlek(x, lens, e.plaats, e.r, maat, o.vorm, e.h);
   }
   for (const e of rij) {
@@ -242,8 +242,8 @@ const aanval = ({x, lens, f}: Teken, o: Aanval) => {
       return projecteer(lens, bolHoog(...q, h));
     });
     const dooft = klem(1 - (f - b.raak) / 10);
-    spoor(x, punten, 11, '255,122,60', 0.55 * dooft);
-    spoor(x, punten, 5, '255,244,222', 0.95 * dooft);
+    spoor(x, punten, 11, penseel.spoor.baan, 0.55 * dooft);
+    spoor(x, punten, 5, penseel.spoor.kern, 0.95 * dooft);
     if (f >= b.raak) continue;
     const {q, h} = bij(b, nu);
     const [u, v] = [bij(b, Math.max(0, nu - 0.02)).q, bij(b, Math.min(1, nu + 0.02)).q];
@@ -266,7 +266,7 @@ const boog = ({x, lens, f}: Teken, o: Boog) => {
   const afstand = km(o.vanaf, o.plaats);
   const p = verloop(f, o.van, o.van + o.duur * FPS);
   const uit = 1 - klem((f - o.tot + 10) / 10);
-  const rgb = TINT[o.tint];
+  const rgb = penseel.tint[o.tint];
   const punt = (q: number) => projecteer(lens, bolHoog(...tussenpunt(o.vanaf, o.plaats, q), o.recht ? 0 : Math.sin(q * Math.PI) * Math.min(1100, afstand * 0.17)));
   const N = 70;
   const stuk = f >= o.breekVan;
@@ -298,7 +298,7 @@ const boog = ({x, lens, f}: Teken, o: Boog) => {
     if (m) {
       const r = 34 * verloop(f, o.breekVan, o.breekVan + 9);
       x.strokeStyle = `rgba(255,255,255,${uit})`;
-      for (const [dik, tint] of [[22, `rgba(255,255,255,${uit})`], [13, `rgba(${TINT.rood},${uit})`]] as const) for (const z of [1, -1]) {
+      for (const [dik, tint] of [[22, `rgba(255,255,255,${uit})`], [13, `rgba(${penseel.tint.rood},${uit})`]] as const) for (const z of [1, -1]) {
         x.beginPath();
         x.moveTo(m[0] - r, m[1] - r * z);
         x.lineTo(m[0] + r, m[1] + r * z);
@@ -313,7 +313,7 @@ const boog = ({x, lens, f}: Teken, o: Boog) => {
 const zone = ({x, lens, f}: Teken, o: Zone) => {
   const t = f - o.van;
   const p = verloop(t, 0, 16) * (1 - klem((f - o.tot + 8) / 8));
-  const rgb = TINT[o.tint];
+  const rgb = penseel.tint[o.tint];
   kring(x, lens, o.plaats, o.straal * (0.4 + 0.6 * verloop(t, 0, 16)));
   x.fillStyle = `rgba(${rgb},${(0.26 + 0.07 * Math.sin(f / 9)) * p})`;
   x.fill();
@@ -414,7 +414,7 @@ const stempel = ({x, lens, f}: Teken, o: Stempel) => {
   x.rotate(-0.07 + 0.008 * Math.sin(f / 22));
   const schaal = 1.9 - 0.9 * (1 - (1 - p) ** 3);
   x.scale(schaal, schaal);
-  x.font = `800 58px ${letter.kop}`;
+  x.font = `800 58px ${penseel.letter.kop}`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   const w = x.measureText(o.tekst).width + 48;
@@ -447,8 +447,8 @@ const meteoren = ({x, lens, f}: Teken, o: Meteoren) => {
     const zicht = aan * klem((1.25 - p) * 4);
     const punten = Array.from({length: 14}, (_, n) => punt(Math.max(0, kop - n * 0.035)));
     const dik = 5 + 6 * toeval(i + 60);
-    spoor(x, punten, dik * 2.2, '130,200,255', 0.4 * zicht);
-    spoor(x, punten, dik, '255,255,255', zicht);
+    spoor(x, punten, dik * 2.2, penseel.spoor.meteoor[0], 0.4 * zicht);
+    spoor(x, punten, dik, penseel.spoor.meteoor[1], zicht);
     if (p < 1) gloed(x, punten[0], 34, '225,242,255', zicht);
   }
 };

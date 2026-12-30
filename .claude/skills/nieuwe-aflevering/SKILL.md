@@ -9,7 +9,7 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 
 | Stap | Resultaat |
 | --- | --- |
-| 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
+| 1. Opdracht | De ontwerpstijl in `theme`, `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
 | 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
 | 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat |
@@ -50,6 +50,18 @@ Kijk eerst hoe laat het is met `TZ=Europe/Amsterdam date`.
 - `peildatum` is de dag waarop je de feiten voor het laatst hebt nagekeken. Zet het tijdstip in `bronnenGeraadpleegd` en de vraag van de gebruiker in `opdracht`.
 - Bestaat de naam al, zet er dan `-v2` achter.
 - Noem de gekozen periode en de onderwerpen van de gebruiker in één zin voordat je begint met zoeken.
+
+### Ontwerpstijl
+
+Vraag bij elke video in welke stijl hij komt, ook als het een oude aflevering in een nieuwe render is. Gebruik een pop-up met de keuzes hieronder, als enige vraag en vóór het zoeken. Sla de vraag alleen over als de gebruiker de stijl al in dezelfde opdracht noemt.
+
+| Keuze | `theme` | Uitleg bij de keuze |
+| --- | --- | --- |
+| Default | `default` | Satellietbeeld, donkere ruimte, oranje accenten en grote filmtitels |
+| NOS | `NOS` | Lichte kaart met duidelijke grenzen, zwarte koppen op wit en rode accenten |
+| Allebei | `default` | Twee films van dezelfde aflevering. Render de tweede met `--theme NOS` |
+
+Leg de keuze vast in `theme`. Zet bij elke opdracht in stap 8 en 9 dezelfde stijl neer, of laat `--theme` weg als het veld klopt. Een nieuw thema in `src/themas/namen.ts` komt ook in deze lijst. Hoe een stijl werkt, staat in `docs/themas.md`.
 
 ### Eigen artikelen
 
@@ -119,7 +131,7 @@ Schrijf alle kandidaten in `redactie/<naam>.md`, ook de afvallers.
 
 De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere vijf. Vul in `redactie/<naam>.md` elk besluit in.
 
-Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
+Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `theme`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
 
 Leg per bericht het gekozen beeld vast, wat de licentie ook is.
 

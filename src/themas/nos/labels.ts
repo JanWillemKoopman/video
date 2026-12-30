@@ -1,0 +1,226 @@
+import type {Aflevering} from '../../aflevering.ts';
+import {bol, maakLens, projecteer, type Lens} from '../../kaart/projectie.ts';
+import {tussenpunt} from '../../kaart/verhaal.ts';
+import {stempelHoogte, sterplekken} from './objecten.ts';
+import {vlagVan} from './vlag.ts';
+import type {Regie} from './regie.ts';
+import {FPS} from '../../maten.ts';
+import type {Plan} from '../../plan.ts';
+import {codeVan, type Atlas} from './atlas.ts';
+import type {Nadruk} from './nadruk.ts';
+import {letter, maten, zone} from './tokens.ts';
+
+/**
+ * Plaatst alle namen op de kaart, één keer vooraf voor de hele film. Een naam krijgt één vaste kant en vaste momenten
+ * waarop hij te zien is, dus hij springt en knippert nooit. Het onderwerp gaat voor, daarna de buurlanden, dan steden.
+ */
+type Punt = [number, number];
+type Doos = [number, number, number, number];
+export type Label = {
+  id: string; soort: 'land' | 'stad' | 'context' | 'contextstad'; naam: string; plaats: Punt; vlag?: string; hoofdstad?: boolean;
+  /** Een land dat kleiner is dan zijn naam. */ klein?: boolean;
+  onderregel?: string; onderregelVan?: number; breed: number; hoog: number;
+  /** Midden van de naam, gerekend vanaf de plek op de kaart. */ dx: number; dy: number; beurten: [number, number][];
+};
+const STAP = 3;
+const ONDER = 930;
+/** Onderkant van de openingskop. */
+export const OPENING = 420;
+const raakt = (a: Doos, b: Doos, lucht = 8) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
+const overlap = (a: Doos, b: Doos) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
+/** Waar een naam op dit moment staat. Landnamen schuiven aan de rand een stukje mee, zodat ze leesbaar blijven. */
+export const plekVan = (l: Pick<Label, 'plaats' | 'dx' | 'dy' | 'breed' | 'hoog' | 'soort'>, lens: Lens): {punt: Punt; midden: Punt} | null => {
+  const p = projecteer(lens, bol(...l.plaats));
+  if (!p) return null;
+  const vrij: Punt = [p[0] + l.dx, p[1] + l.dy];
+  if (l.soort !== 'land') return {punt: p, midden: vrij};
+  const [w, h] = [l.breed / 2, l.hoog / 2];
+  return {punt: p, midden: [Math.min(1080 - 48 - w, Math.max(48 + w, vrij[0])), Math.min(ONDER - h, Math.max(zone.boven + h, vrij[1]))]};
+};
+const doosVan = (l: Label, lens: Lens): Doos | null => {
+  const q = plekVan(l, lens);
+  if (!q) return null;
+  const [w, h] = [l.breed / 2, l.hoog / 2];
+  const [x, y] = q.midden;
+  // Een stip achter het beeld onderin of buiten beeld heeft geen naam nodig. Een land mag iets buiten beeld liggen.
+  const ruim = l.soort === 'land' ? 130 : 0;
+  if (q.punt[0] < 24 - ruim || q.punt[0] > 1056 + ruim || q.punt[1] < zone.boven - 20 - ruim || q.punt[1] > ONDER + ruim) return null;
+  if (l.soort !== 'land' && (x - w < 24 || x + w > 1056 || y - h < zone.boven - 20 || y + h > ONDER)) return null;
+  return [x - w, y - h, x + w, y + h];
+};
+
+/** Plaats van de voorwerpen op de kaart, zodat een naam er niet onder of overheen komt. */
+const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.flatMap((s) => s.objecten).flatMap((o): Doos[] => {
+  if (f < o.van || f > o.tot || o.soort === 'vlag' || !('plaats' in o)) return [];
+  const rond = (plaats: Punt, r: number): Doos[] => {
+    const s = projecteer(lens, bol(...plaats));
+    return s ? [[s[0] - r, s[1] - r, s[0] + r, s[1] + r]] : [];
+  };
+  if (o.soort === 'sterren') return sterplekken(o, f).flatMap((s) => rond(s, 26));
+  // Langs een stroom, een baan of een boog blijft de hele weg vrij.
+  if (o.soort === 'eenheden' && o.beweging === 'stroom') return Array.from({length: 13}, (_, i) => rond(tussenpunt(o.vanaf!, o.plaats, i / 12), o.maat * 560)).flat();
+  if (o.soort === 'boog') return Array.from({length: 13}, (_, i) => rond(tussenpunt(o.vanaf, o.plaats, i / 12), 12)).flat();
+  if (o.soort === 'eenheden' && o.beweging === 'cirkel') return rond(o.plaats, o.maat * 1080 * (o.spreiding + 0.6));
+  const p = projecteer(lens, bol(...(o.plaats as Punt)));
+  if (!p) return [];
+  if (o.soort === 'stempel') {
+    const y = stempelHoogte(p[1] + o.dy);
+    return [[p[0] - o.tekst.length * 18, y - 42, p[0] + o.tekst.length * 18, y + 42]];
+  }
+  const r = 'maat' in o && typeof o.maat === 'number' && o.maat < 1 ? o.maat * 1080 * 0.62 : 60;
+  return [[p[0] - r, p[1] - r, p[0] + r, p[1] + r * 0.6]];
+});
+
+const VLAG_BREED = 62;
+/** Kanten waar een naam mag staan, met de voorkeur vooraan. */
+const kanten = (soort: Label['soort'], b: number, h: number): Punt[] => soort === 'land'
+  ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
+  : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
+
+export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], regie: Regie): Label[] => {
+  const x = document.createElement('canvas').getContext('2d')!;
+  const meet = (tekst: string, maat: number, dikte: number, spatie = 0) => {
+    x.font = `${dikte} ${maat}px ${letter.familie}`;
+    return x.measureText(tekst).width + spatie * maat * tekst.length;
+  };
+  const taal = aflevering.taal;
+  const eind = plan.volgVan;
+  const beeld = Array.from({length: Math.ceil(eind / STAP)}, (_, i) => {
+    const f = i * STAP;
+    const lens = maakLens(plan.camera.stand(f / FPS));
+    const vast: Doos[] = [];
+    if (aflevering.opening && f < plan.openingTot) vast.push([0, 0, 1000, OPENING]);
+    if (plan.tekens.some((t) => f >= t.van && f < t.tot)) vast.push([40, 140, 250, 350]);
+    // De lijn van een venster naar zijn plek op de kaart.
+    for (const h of regie.hoofd) if (h.soort === 'venster' && h.opzet === 'plek' && h.plek && f >= h.van && f < h.tot) {
+      const p = projecteer(lens, bol(...h.plek));
+      if (p) vast.push([p[0] - 5, p[1] + 14, p[0] + 5, 1000]);
+    }
+    return {f, lens, vast, zacht: voorwerpen(plan, f, lens)};
+  });
+  const klaar: {label: Label; dozen: (Doos | null)[]}[] = [];
+
+  /** Kiest de kant met de minste overlap over de hele tijd dat de naam er staat. */
+  const onderwerp = (l: Omit<Label, 'dx' | 'dy' | 'beurten'>, van: number, tot: number) => {
+    let beste: {label: Label; dozen: (Doos | null)[]} | null = null;
+    let score = Infinity;
+    kanten(l.soort, l.breed, l.hoog).forEach(([dx, dy], nr) => {
+      const label: Label = {...l, dx, dy, beurten: []};
+      let som = nr * 0.02;
+      let telt = 0;
+      const dozen = beeld.map((b, i) => {
+        if (b.f < van || b.f >= tot) return null;
+        const d = doosVan(label, b.lens);
+        telt++;
+        if (!d) {
+          som += 0.8;
+          return null;
+        }
+        const vlak = (d[2] - d[0]) * (d[3] - d[1]);
+        // Een klein land mag niet achter zijn eigen naam verdwijnen.
+        if (l.klein && Math.abs(dx) < d[2] - d[0] && Math.abs(dy) < 60) som += 0.7;
+        for (const v of b.vast) som += (4 * overlap(d, v)) / vlak;
+        for (const v of b.zacht) som += (1.1 * overlap(d, v)) / vlak;
+        for (const k of klaar) {
+          const e = k.dozen[i];
+          if (e && raakt(d, e)) som += 1 + (3 * overlap(d, e)) / vlak;
+          // Ook de stip van een andere stad moet vrij blijven.
+          const q = e && k.label.soort === 'stad' && plekVan(k.label, b.lens)?.punt;
+          if (q && raakt(d, [q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], 4)) som += 2;
+        }
+        return d;
+      });
+      som /= Math.max(1, telt);
+      if (som < score) {
+        score = som;
+        label.beurten = beurten(dozen.map(Boolean), 5, van, tot);
+        beste = {label, dozen};
+      }
+    });
+    if (beste) klaar.push(beste);
+  };
+
+  for (const s of plan.scenes) {
+    const grens = Math.min(s.eind + 6, eind);
+    for (const m of s.markeringen.filter((q) => !codeVan(atlas, q.naam) && q.klein)) onderwerp({
+      id: `${s.id}-${m.naam}-${m.van}`, soort: 'stad', naam: m.naam, plaats: m.plaats, onderregel: m.onderregel, onderregelVan: m.onderregelVan,
+      hoofdstad: atlas.plaatsen.some((p) => p.hoofdstad && (p.en === m.naam || p.nl === m.naam)),
+      breed: Math.max(meet(m.naam, maten.stad, letter.kop), m.onderregel ? meet(m.onderregel, maten.context, letter.gewoon) : 0) + 26, hoog: m.onderregel ? 82 : 48,
+    }, m.van, Math.min(m.tot, grens));
+    for (const m of s.markeringen.filter((q) => codeVan(atlas, q.naam) || !q.klein)) {
+      const code = codeVan(atlas, m.naam);
+      onderwerp({
+        id: `${s.id}-${m.naam}-${m.van}`, soort: 'land', naam: m.naam, plaats: m.plaats, klein: !!code && atlas.landen[code].maat < 6, vlag: code && vlagVan(atlas, code), onderregel: m.onderregel, onderregelVan: m.onderregelVan,
+        breed: meet(m.naam, maten.land, letter.kop) + 40 + (code && vlagVan(atlas, code) ? VLAG_BREED : 0), hoog: 62,
+      }, m.van, Math.min(m.tot, grens));
+    }
+  }
+  // Dezelfde schrijfwijze als de aflevering zelf gebruikt, bijvoorbeeld Türkiye.
+  const namen = new Map(plan.scenes.flatMap((s) => s.markeringen.flatMap((m): [string, string][] => {
+    const code = codeVan(atlas, m.naam);
+    return code ? [[code, m.naam]] : [];
+  })));
+  // Een land dat kleur krijgt zonder dat de aflevering er een naam bij zet, krijgt die vanzelf voor de tijd dat hij ontbreekt.
+  for (const n of nadruk) {
+    if (n.rol === 'eu') continue;
+    const land = atlas.landen[n.code];
+    if (!land) continue;
+    const al = plan.scenes.flatMap((s) => s.markeringen.filter((m) => codeVan(atlas, m.naam) === n.code).map((m): [number, number] => [m.van, Math.min(m.tot, s.eind + 6)]));
+    const tot = Math.min(n.tot, eind);
+    let van = Math.max(0, n.van);
+    for (const [a, b] of [...al.sort((p, q) => p[0] - q[0]), [tot, tot] as [number, number]]) {
+      if (n.naam && Math.min(a, tot) - van > 40) onderwerp({
+        id: `auto-${n.code}-${van}`, soort: 'land', naam: namen.get(n.code) ?? land[taal], plaats: land.plek, klein: land.maat < 6, vlag: vlagVan(atlas, n.code),
+        breed: meet(namen.get(n.code) ?? land[taal], maten.land, letter.kop) + 40 + VLAG_BREED, hoog: 62,
+      }, van, Math.min(a, tot));
+      van = Math.max(van, b);
+    }
+  }
+
+  /** Een naam uit de omgeving komt alleen op als hij lang genoeg vrij staat, en gaat weg voordat hij iets raakt. */
+  const omgeving = (label: Label, mag: (b: (typeof beeld)[number]) => boolean) => {
+    const dozen = beeld.map((b, i) => {
+      if (!mag(b)) return null;
+      const d = doosVan(label, b.lens);
+      if (!d || b.vast.some((v) => raakt(d, v)) || b.zacht.some((v) => raakt(d, v, 0)) || klaar.some((k) => k.dozen[i] && raakt(d, k.dozen[i]!, 14))) return null;
+      return d;
+    });
+    const rij = beurten(dozen.map(Boolean), 13, 0, eind);
+    if (!rij.length) return;
+    label.beurten = rij;
+    klaar.push({label, dozen: dozen.map((d, i) => (rij.some(([a, b]) => i * STAP >= a && i * STAP < b) ? d : null))});
+  };
+  for (const [code, l] of Object.entries(atlas.landen).sort(([, a], [, b]) => b.maat - a.maat)) {
+    const naam = l[taal];
+    const breed = meet(naam, maten.context, letter.gewoon, 0.16);
+    omgeving({id: `context-${code}`, soort: 'context', naam, plaats: l.plek, breed, hoog: 34, dx: 0, dy: 0, beurten: []},
+      (b) => b.lens.stand.breedte < 9000 && l.maat * 111 * (1080 / b.lens.stand.breedte) > Math.min(190, breed * 0.95) && !nadruk.some((n) => n.rol !== 'eu' && n.code === code && b.f >= n.van - 10 && b.f < n.tot));
+  }
+  const steden = atlas.plaatsen.filter((p) => (p.hoofdstad || p.vanaf < 6.7) && (atlas.landen[p.land]?.maat ?? 0) > 1.4);
+  const bekend = new Set(plan.scenes.flatMap((s) => s.markeringen.map((m) => m.naam)));
+  for (const p of steden) {
+    if (bekend.has(p.en) || bekend.has(p.nl)) continue;
+    if (!beeld.some((b) => b.lens.stand.breedte < 2600 && Math.abs(b.lens.stand.lat - p.plek[1]) * 111 < b.lens.stand.breedte && Math.abs(b.lens.stand.lon - p.plek[0]) * 80 < b.lens.stand.breedte)) continue;
+    const naam = p[taal];
+    const breed = meet(naam, maten.context, letter.gewoon) + 8;
+    omgeving({id: `stad-${p.en}-${p.plek[0]}`, soort: 'contextstad', naam, plaats: p.plek, hoofdstad: p.hoofdstad, breed, hoog: 36, dx: breed / 2 + 14, dy: 0, beurten: []},
+      (b) => b.lens.stand.breedte < (p.hoofdstad ? 2400 : p.vanaf < 4 ? 1300 : p.vanaf < 5.7 ? 800 : 420));
+  }
+  return klaar.map((k) => k.label).filter((l) => l.beurten.length);
+};
+/** Aaneengesloten stukken van minstens `min` stappen, in frames. */
+const beurten = (zicht: boolean[], min: number, van: number, tot: number): [number, number][] => {
+  const uit: [number, number][] = [];
+  let begin = -1;
+  for (let i = 0; i <= zicht.length; i++) {
+    if (zicht[i] && begin < 0) begin = i;
+    else if (!zicht[i] && begin >= 0) {
+      // Een heel kort gat is geen reden om een naam te laten knipperen.
+      if (i < zicht.length - 3 && (zicht[i + 1] || zicht[i + 2])) continue;
+      if (i - begin >= min) uit.push([Math.max(van, begin * STAP), Math.min(tot, i * STAP)]);
+      begin = -1;
+    }
+  }
+  return uit;
+};

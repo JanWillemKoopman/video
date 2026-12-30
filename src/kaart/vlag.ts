@@ -1,5 +1,6 @@
 import wereldkaart from '../../public/kaart/wereld.json';
-import {BREED, FPS, HOOG, kleur} from '../thema.ts';
+import {BREED, FPS, HOOG} from '../thema.ts';
+import {penseel} from './penseel.ts';
 import {gloed, type Doek, type Plat, type Scherm} from './blok.ts';
 import {klem, toeval, verloop} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
@@ -174,7 +175,7 @@ export const vlag = ({x, lens, f}: Teken, o: VlagObject) => {
   x.strokeStyle = 'rgba(4,11,20,.7)';
   x.lineWidth = 9;
   x.stroke();
-  x.strokeStyle = kleur.creme;
+  x.strokeStyle = penseel.kleur.creme;
   x.lineWidth = 3.5;
   x.stroke();
   x.globalAlpha = vol;
@@ -233,7 +234,7 @@ export const front = ({x, lens, f}: Teken, o: FrontObject) => {
   };
   const puls = 0.5 + 0.5 * Math.sin(f / 7);
   baan();
-  for (const [dik, tint] of [[30 + 10 * puls, 'rgba(255,122,31,.28)'], [15, kleur.inkt], [8, kleur.oranje]] as const) {
+  for (const [dik, tint] of [[30 + 10 * puls, `rgba(${penseel.rgb.accent},.28)`], [15, penseel.kleur.inkt], [8, penseel.kleur.oranje]] as const) {
     x.strokeStyle = tint;
     x.lineWidth = dik;
     x.stroke();

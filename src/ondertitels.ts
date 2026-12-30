@@ -2,12 +2,18 @@ import type {Tijdlijn, Woord} from './aflevering.ts';
 
 export type Ondertitel = {begin: number; eind: number; regels: Woord[][]};
 const PER_REGEL = 27;
+type Knip = {perRegel: number; regels: 1 | 2; zwak: RegExp};
 const ZWAK = /^(de|het|een|in|van|op|en|of|te|bij|om|door|voor|met|dat|die|naar|aan|per|dan|zoals|is|zijn)$/i;
+const ENGELS = /^(the|a|an|in|on|of|and|or|at|by|to|for|with|that|as|from|its|their|his|her|is|are|was|were|has|have|than|but|over|into|one|more)$/i;
+const GEWOON: Knip = {perRegel: PER_REGEL, regels: 2, zwak: ZWAK};
+/** Eén rustige regel, voor Engelse en Nederlandse tekst. */
+export const ENKEL: Knip = {perRegel: PER_REGEL, regels: 1, zwak: new RegExp(`${ZWAK.source}|${ENGELS.source}`, 'i')};
 const lengte = (w: Woord[]) => w.map((x) => x.woord).join(' ').length;
 
 /** Beste verdeling over hooguit twee regels, of null als het niet past. */
-const inRegels = (woorden: Woord[]): Woord[][] | null => {
-  if (lengte(woorden) <= PER_REGEL) return [woorden];
+const inRegels = (woorden: Woord[], {perRegel, regels, zwak}: Knip): Woord[][] | null => {
+  if (lengte(woorden) <= perRegel) return [woorden];
+  if (regels === 1) return null;
   let beste: Woord[][] | null = null;
   let score = Infinity;
   for (let i = 1; i < woorden.length; i++) {
@@ -15,8 +21,8 @@ const inRegels = (woorden: Woord[]): Woord[][] | null => {
     const b = woorden.slice(i);
     const langste = Math.max(lengte(a), lengte(b));
     // Houd een getal bij wat erop volgt en laat een regel niet op een lidwoord eindigen.
-    const straf = /\d$/.test(a[i - 1].woord) || ZWAK.test(a[i - 1].woord) ? 6 : 0;
-    if (langste <= PER_REGEL && langste + straf < score) {
+    const straf = /\d$/.test(a[i - 1].woord) || zwak.test(a[i - 1].woord) ? 6 : 0;
+    if (langste <= perRegel && langste + straf < score) {
       score = langste + straf;
       beste = [a, b];
     }
@@ -25,7 +31,7 @@ const inRegels = (woorden: Woord[]): Woord[][] | null => {
 };
 
 /** Knipt elke zin in blokken van maximaal twee regels, het liefst bij een leesteken. */
-export const maakOndertitels = (tijdlijn: Tijdlijn): Ondertitel[] => {
+export const maakOndertitels = (tijdlijn: Tijdlijn, knip: Knip = GEWOON): Ondertitel[] => {
   const uit: Ondertitel[] = [];
   for (const zin of tijdlijn.scenes.flatMap((s) => s.zinnen)) {
     const w = zin.woorden;
@@ -37,9 +43,9 @@ export const maakOndertitels = (tijdlijn: Tijdlijn): Ondertitel[] => {
     for (let tot = 1; tot <= n; tot++) {
       for (let van = 0; van < tot; van++) {
         const blok = w.slice(van, tot);
-        if (kosten[van] === Infinity || !inRegels(blok)) continue;
+        if (kosten[van] === Infinity || !inRegels(blok, knip)) continue;
         const los = tot < n && !/[,.:;?!]$/.test(w[tot - 1].woord) ? 14 : 0;
-        const zwak = tot < n && ZWAK.test(w[tot - 1].woord) ? 25 : 0;
+        const zwak = tot < n && knip.zwak.test(w[tot - 1].woord) ? 25 : 0;
         // Een nieuw zinsdeel hoort niet halverwege een blok te beginnen en dan af te breken.
         const half = los && blok.slice(0, -1).some((x) => /[,;:]$/.test(x.woord)) ? 20 : 0;
         const k = kosten[van] + 10 + los + zwak + half + (lengte(blok) < 14 ? 12 : 0);
@@ -58,7 +64,7 @@ export const maakOndertitels = (tijdlijn: Tijdlijn): Ondertitel[] => {
       uit.push({
         begin: blok[0].begin,
         eind: tot < n ? w[tot].begin : zin.eind + 0.25,
-        regels: inRegels(blok)!,
+        regels: inRegels(blok, knip)!,
       });
       van = tot;
     }

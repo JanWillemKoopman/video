@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
-import {BREED, FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
+import {BREED, FPS, HOOG, schaduw, veilig} from '../thema.ts';
+import {pakPenseel, penseel, STANDAARD, type Penseel} from './penseel.ts';
 import {isActie, tekenActie, type Actie} from './acties.ts';
 import {isVerhaal, tekenVerhaal, type Verhaal} from './verhaal.ts';
 import {klem, toeval, verloop, type Gebied, type Geo, type GeoVan} from './geo.ts';
@@ -21,9 +22,6 @@ export type Getimed =
   | (Duur & {soort: 'gebouwen'; geo: GeoVan<'gebouwen'>; label: string; onderregel?: string; omgevingVan: number})
   | (Duur & {soort: 'onthulling'; geo: GeoVan<'luchtfoto'>; duur: number; voor?: string; na?: string});
 
-const ORANJE = '255,122,31';
-const CREME = '255,243,223';
-const DOF = '92,108,122';
 type Doek = CanvasRenderingContext2D;
 type Teken = {x: Doek; lens: Lens; f: number};
 
@@ -67,9 +65,9 @@ const netwerk = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'netwerk'}>) =
     const uit = klem((f - val[i]) / 9);
     const flits = f >= val[i] ? Math.exp(-(f - val[i]) / 9) : 0;
     ringen(x, lens, g);
-    x.fillStyle = uit > 0 ? `rgba(${ORANJE},${0.42 * uit + 0.45 * flits})` : `rgba(${CREME},.3)`;
+    x.fillStyle = uit > 0 ? `rgba(${penseel.rgb.accent},${0.42 * uit + 0.45 * flits})` : `rgba(${penseel.rgb.licht},.3)`;
     x.fill();
-    x.strokeStyle = uit > 0 ? kleur.oranje : `rgba(${CREME},.9)`;
+    x.strokeStyle = uit > 0 ? penseel.kleur.oranje : `rgba(${penseel.rgb.licht},.9)`;
     x.lineWidth = 2.5 + 4 * flits;
     x.stroke();
     const afstand = km(o.plaats, g.midden);
@@ -78,16 +76,16 @@ const netwerk = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'netwerk'}>) =
     const N = 28;
     // De lijn dooft vanaf de bank. Het deel dat al donker is blijft als gestippeld spoor staan.
     lijn(x, Array.from({length: N + 1}, (_, k) => (k / N >= uit ? boog(k / N) : null)));
-    x.strokeStyle = `rgba(${CREME},.92)`;
+    x.strokeStyle = `rgba(${penseel.rgb.licht},.92)`;
     x.lineWidth = 5;
-    x.shadowColor = `rgba(${CREME},.8)`;
+    x.shadowColor = `rgba(${penseel.rgb.licht},.8)`;
     x.shadowBlur = 14;
     x.stroke();
     x.shadowBlur = 0;
     if (uit > 0) {
       lijn(x, Array.from({length: N + 1}, (_, k) => (k / N <= uit ? boog(k / N) : null)));
       x.setLineDash([5, 13]);
-      x.strokeStyle = `rgba(${DOF},.95)`;
+      x.strokeStyle = `rgba(${penseel.rgb.dof},.95)`;
       x.lineWidth = 4;
       x.stroke();
       x.setLineDash([]);
@@ -97,7 +95,7 @@ const netwerk = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'netwerk'}>) =
       const p = (f / 30 + toeval(i) + k / 2) % 1;
       const s = p > uit ? boog(p) : null;
       if (!s) continue;
-      x.fillStyle = kleur.oranje;
+      x.fillStyle = penseel.kleur.oranje;
       x.beginPath();
       x.arc(...s, 8, 0, 7);
       x.fill();
@@ -108,14 +106,14 @@ const netwerk = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'netwerk'}>) =
     const aan = f < o.dooftVan;
     const golf = ((f - o.dooftVan) / 22) % 1;
     if (!aan) {
-      x.strokeStyle = `rgba(${ORANJE},${1 - golf})`;
+      x.strokeStyle = `rgba(${penseel.rgb.accent},${1 - golf})`;
       x.lineWidth = 7;
       x.beginPath();
       x.arc(...bank, 18 + 70 * golf, 0, 7);
       x.stroke();
     }
-    x.fillStyle = aan ? kleur.creme : kleur.oranje;
-    x.strokeStyle = kleur.inkt;
+    x.fillStyle = aan ? penseel.kleur.creme : penseel.kleur.oranje;
+    x.strokeStyle = penseel.kleur.inkt;
     x.lineWidth = 5;
     x.beginPath();
     x.arc(...bank, 19, 0, 7);
@@ -149,14 +147,14 @@ const route = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'route'}>) => {
   x.strokeStyle = 'rgba(4,11,20,.75)';
   x.lineWidth = 17;
   x.stroke();
-  x.strokeStyle = stil > 0.5 ? `rgb(${ORANJE})` : `rgb(${CREME})`;
+  x.strokeStyle = stil > 0.5 ? `rgb(${penseel.rgb.accent})` : `rgb(${penseel.rgb.licht})`;
   x.lineWidth = 8;
   if (stil > 0.5) x.setLineDash([3, 15]);
   x.stroke();
   x.setLineDash([]);
   if (terug > 0) {
     lijn(x, stuk(0, totaal * terug));
-    x.strokeStyle = `rgb(${CREME})`;
+    x.strokeStyle = `rgb(${penseel.rgb.licht})`;
     x.lineWidth = 8;
     x.stroke();
   }
@@ -176,7 +174,7 @@ const route = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'route'}>) => {
     if (o.voertuig === 'trein') {
       const [a, b] = heen ? [kop - lengte, kop] : [kop, kop + lengte];
       const bak = stuk(Math.max(0, a), Math.min(totaal, b));
-      for (const [dik, tint] of [[34, kleur.inkt], [25, '#FFC83A'], [9, '#1C3F94']] as const) {
+      for (const [dik, tint] of [[34, penseel.kleur.inkt], [25, '#FFC83A'], [9, '#1C3F94']] as const) {
         lijn(x, bak);
         x.strokeStyle = tint;
         x.lineWidth = dik;
@@ -197,8 +195,8 @@ const route = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'route'}>) => {
         x.save();
         x.translate(...p);
         x.rotate(Math.atan2(q[1] - p[1], q[0] - p[0]));
-        x.fillStyle = kleur.creme;
-        x.strokeStyle = kleur.inkt;
+        x.fillStyle = penseel.kleur.creme;
+        x.strokeStyle = penseel.kleur.inkt;
         x.lineWidth = 5;
         const vorm = new Path2D(o.voertuig === 'vliegtuig'
           ? 'M44 0 Q36 -7 20 -7 L6 -7 L-14 -42 L-24 -42 L-13 -7 L-32 -6 L-42 -19 L-49 -19 L-43 0 L-49 19 L-42 19 L-32 6 L-13 7 L-24 42 L-14 42 L6 7 L20 7 Q36 7 44 0Z'
@@ -224,15 +222,15 @@ const gebied = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'gebied'}>) => 
       x.lineWidth = 15;
       x.stroke();
       if (oud) x.setLineDash([16, 18]);
-      x.strokeStyle = `rgba(${oud ? CREME : ORANJE},${p})`;
+      x.strokeStyle = `rgba(${oud ? penseel.rgb.licht : penseel.rgb.accent},${p})`;
       x.lineWidth = 8;
       x.stroke();
       x.setLineDash([]);
       continue;
     }
-    x.fillStyle = `rgba(${ORANJE},${(0.22 + 0.16 * puls) * p})`;
+    x.fillStyle = `rgba(${penseel.rgb.accent},${(0.22 + 0.16 * puls) * p})`;
     x.fill();
-    x.strokeStyle = `rgba(${ORANJE},${p})`;
+    x.strokeStyle = `rgba(${penseel.rgb.accent},${p})`;
     x.lineWidth = 5;
     x.stroke();
   }
@@ -248,8 +246,8 @@ const rook = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'rook'}>) => {
   const r0 = Math.max(26, o.straal * kmPx * 0.55);
   const vuur = x.createRadialGradient(...basis, 0, ...basis, r0 * 1.5);
   vuur.addColorStop(0, `rgba(255,214,120,${gloed})`);
-  vuur.addColorStop(0.35, `rgba(${ORANJE},${0.8 * gloed})`);
-  vuur.addColorStop(1, `rgba(${ORANJE},0)`);
+  vuur.addColorStop(0.35, `rgba(${penseel.rgb.accent},${0.8 * gloed})`);
+  vuur.addColorStop(1, `rgba(${penseel.rgb.accent},0)`);
   x.fillStyle = vuur;
   x.beginPath();
   x.arc(...basis, r0 * 1.5, 0, 7);
@@ -332,9 +330,9 @@ const gebouw = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'gebouwen'}>) =
   const teken = verloop(f, o.van - 16, o.van);
   const weg = 1 - verloop(f, o.van + 8, o.van + 22);
   if (teken * weg <= 0) return;
-  x.strokeStyle = `rgba(${ORANJE},${weg})`;
+  x.strokeStyle = `rgba(${penseel.rgb.accent},${weg})`;
   x.lineWidth = 9;
-  x.shadowColor = kleur.oranje;
+  x.shadowColor = penseel.kleur.oranje;
   x.shadowBlur = 24;
   const randen = contour(o.geo);
   x.beginPath();
@@ -356,7 +354,7 @@ const onthulling = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'onthulling
   const [w, z, oost, n] = o.geo.vak;
   const lon = w + (oost - w) * p;
   lijn(x, Array.from({length: 21}, (_, i) => projecteer(lens, bol(lon, z + ((n - z) * i) / 20))));
-  x.strokeStyle = kleur.creme;
+  x.strokeStyle = penseel.kleur.creme;
   x.lineWidth = 9;
   x.shadowColor = 'rgba(4,11,20,.9)';
   x.shadowBlur = 24;
@@ -368,10 +366,11 @@ const onthulling = ({x, lens, f}: Teken, o: Extract<Getimed, {soort: 'onthulling
  * Alles wat aan de wereld vastzit. Elk punt gaat door dezelfde projectie als het satellietbeeld,
  * dus bij pannen, zoomen, kantelen en draaien blijft het op zijn plek.
  */
-export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens, objecten}) => {
+export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]; stijl?: Penseel}> = ({lens, objecten, stijl = STANDAARD}) => {
   const f = useCurrentFrame();
   const doek = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
+    pakPenseel(stijl);
     const x = doek.current!.getContext('2d')!;
     x.clearRect(0, 0, BREED, HOOG);
     x.lineJoin = 'round';
@@ -382,7 +381,9 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
       x.save();
       const laag = {x, lens, f};
       if ('dooft' in o && o.dooft) x.globalAlpha = 1 - klem((f - o.tot + 10) / 10);
-      if (isVerhaal(o)) tekenVerhaal(laag, o);
+      const eigen = stijl.eigen[o.soort];
+      if (eigen) eigen(laag, o as never);
+      else if (isVerhaal(o)) tekenVerhaal(laag, o);
       else if (isActie(o)) tekenActie(laag, o);
       else if (o.soort === 'netwerk') netwerk(laag, o);
       else if (o.soort === 'route') o.stijl === 'spoorbaan' ? tekenSpoorbaan(x, lens, f, {...o, punten: o.geo.punten}) : route(laag, o);
@@ -393,20 +394,21 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
       else onthulling(laag, o);
       x.restore();
     }
-  }, [f, lens, objecten]);
+  }, [f, lens, objecten, stijl]);
   return (
     <>
       <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0}} />
-      {objecten.map((o, i) => <Kaartlabel key={i} lens={lens} o={o} f={f} />)}
+      {objecten.map((o, i) => <Kaartlabel key={i} lens={lens} o={o} f={f} stijl={stijl} />)}
     </>
   );
 };
 
 /** Labels volgen een plek op de kaart, maar houden een vaste leesbare grootte. */
-const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f}) => {
+const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number; stijl: Penseel}> = ({lens, o, f, stijl}) => {
+  pakPenseel(stijl);
   if (o.soort === 'onthulling') return <Voorna lens={lens} o={o} f={f} />;
   if ((o.soort === 'route' || o.soort === 'rit' || o.soort === 'front') && o.bijschrift) {
-    return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: letter.tekst, fontWeight: 600, fontSize: 30, color: kleur.creme, textShadow: schaduw, ...(o.soort === 'front' && {background: 'rgba(10,23,36,.85)', padding: '6px 18px 9px', borderRadius: 10})}}>{o.bijschrift}</div>;
+    return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: penseel.letter.tekst, fontWeight: 600, fontSize: 30, color: penseel.kleur.creme, textShadow: schaduw, ...(o.soort === 'front' && {background: 'rgba(10,23,36,.85)', padding: '6px 18px 9px', borderRadius: 10})}}>{o.bijschrift}</div>;
   }
   if (o.soort !== 'gebouwen' && o.soort !== 'neerslag' && o.soort !== 'gebied') return null;
   const tekst = o.soort === 'neerslag' ? o.aard : o.label;
@@ -424,11 +426,11 @@ const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f})
   if (o.soort === 'gebouwen') {
     return (
       <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${anker[0]}px, ${anker[1]}px)`, opacity: in_}}>
-        <div style={{position: 'absolute', left: 0, top: 27, width: 215 * in_, height: 6, background: kleur.creme, boxShadow: '0 2px 10px rgba(3,9,16,.8)'}} />
-        <div style={{position: 'absolute', left: -9, top: 21, width: 18, height: 18, borderRadius: '50%', background: kleur.oranje, border: `3px solid ${kleur.creme}`, boxSizing: 'border-box'}} />
-        <div style={{position: 'absolute', left: 215, top: -30, background: kleur.creme, borderRadius: 14, padding: '8px 26px 14px', whiteSpace: 'nowrap', boxShadow: '0 10px 34px rgba(3,9,16,.5)'}}>
-          <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 76, lineHeight: 1, color: kleur.inkt}}>{tekst}</div>
-          {o.onderregel && <div style={{fontFamily: letter.tekst, fontWeight: 600, fontSize: 38, lineHeight: 1.15, color: '#A34300'}}>{o.onderregel}</div>}
+        <div style={{position: 'absolute', left: 0, top: 27, width: 215 * in_, height: 6, background: penseel.kleur.creme, boxShadow: '0 2px 10px rgba(3,9,16,.8)'}} />
+        <div style={{position: 'absolute', left: -9, top: 21, width: 18, height: 18, borderRadius: '50%', background: penseel.kleur.oranje, border: `3px solid ${penseel.kleur.creme}`, boxSizing: 'border-box'}} />
+        <div style={{position: 'absolute', left: 215, top: -30, background: penseel.kleur.creme, borderRadius: 14, padding: '8px 26px 14px', whiteSpace: 'nowrap', boxShadow: '0 10px 34px rgba(3,9,16,.5)'}}>
+          <div style={{fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 76, lineHeight: 1, color: penseel.kleur.inkt}}>{tekst}</div>
+          {o.onderregel && <div style={{fontFamily: penseel.letter.tekst, fontWeight: 600, fontSize: 38, lineHeight: 1.15, color: '#A34300'}}>{o.onderregel}</div>}
         </div>
       </div>
     );
@@ -436,9 +438,9 @@ const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f})
   const steel = 20;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${anker[0]}px, ${anker[1]}px)`, opacity: in_}}>
-      <div style={{position: 'absolute', left: -3, top: -steel, width: 6, height: steel, background: kleur.creme}} />
-      <div style={{position: 'absolute', bottom: steel - 2, left: 0, transform: `translateX(-50%) scale(${0.7 + 0.3 * in_})`, transformOrigin: '50% 100%', background: kleur.creme, borderRadius: 14, padding: '6px 26px 12px', whiteSpace: 'nowrap', textAlign: 'center', boxShadow: '0 10px 34px rgba(3,9,16,.5)'}}>
-        <div style={{fontFamily: letter.kop, fontWeight: 800, fontSize: 74, lineHeight: 1, color: kleur.inkt}}>{tekst}</div>
+      <div style={{position: 'absolute', left: -3, top: -steel, width: 6, height: steel, background: penseel.kleur.creme}} />
+      <div style={{position: 'absolute', bottom: steel - 2, left: 0, transform: `translateX(-50%) scale(${0.7 + 0.3 * in_})`, transformOrigin: '50% 100%', background: penseel.kleur.creme, borderRadius: 14, padding: '6px 26px 12px', whiteSpace: 'nowrap', textAlign: 'center', boxShadow: '0 10px 34px rgba(3,9,16,.5)'}}>
+        <div style={{fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 74, lineHeight: 1, color: penseel.kleur.inkt}}>{tekst}</div>
       </div>
     </div>
   );
@@ -452,7 +454,7 @@ const Voorna: React.FC<{lens: Lens; o: Extract<Getimed, {soort: 'onthulling'}>; 
   const op = verloop(f, o.van - 24, o.van - 14) * (1 - verloop(f, o.tot - 8, o.tot));
   if (op <= 0) return null;
   const chip = (tekst: string | undefined, stijl: React.CSSProperties, fel: boolean) => tekst ? (
-    <div style={{position: 'absolute', top: 1130, opacity: op, fontFamily: letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: kleur.inkt, background: fel ? kleur.oranje : kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
+    <div style={{position: 'absolute', top: 1130, opacity: op, fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: penseel.kleur.inkt, background: fel ? penseel.kleur.oranje : penseel.kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
   ) : null;
   return (
     <>

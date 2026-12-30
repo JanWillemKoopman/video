@@ -1,8 +1,4 @@
 export {BREED, FPS, HOOG, vak, veilig, type Plek} from './maten.ts';
-import '@fontsource/barlow/600.css';
-import '@fontsource/barlow/700.css';
-import '@fontsource/barlow-condensed/600.css';
-import '@fontsource/barlow-condensed/800.css';
 
 /** Alle vormgeving op één plek. Tekst en feiten staan in afleveringen/. */
 export const kleur = {

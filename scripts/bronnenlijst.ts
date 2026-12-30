@@ -1,4 +1,5 @@
 import {isStandaard, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
+import type {Themanaam} from '../src/themas/namen.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
 const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
@@ -6,7 +7,20 @@ const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long'
 const wie = (k: {door?: string; aangeleverd?: string[]; wens?: string; buitenPeriode?: string}) =>
   k.door === 'gebruiker' ? [`jou, via ${(k.aangeleverd ?? []).join(' en ')}`, ...(k.wens ? [`Wens: ${k.wens}`] : []), ...(k.buitenPeriode ? [`Valt buiten de periode: ${k.buitenPeriode}`] : [])].join('. ') : 'Claude, als aanvulling';
 
-export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = []) => {
+/** Welke kaart er in beeld is, hangt af van het thema. */
+const KAART: Record<Themanaam, {regel: string; lijst: string[]}> = {
+  default: {
+    regel: 'Kaart: NASA Blue Marble. Sentinel-2 cloudless 2016 door EOX, bevat bewerkte Copernicus-gegevens, CC BY 4.0. https://cloudless.eox.at Grenzen: CBS, Kadaster, Natural Earth.',
+    lijst: ['- NASA Blue Marble via NASA EOSDIS GIBS', '- Sentinel-2 cloudless 2016 door EOX IT Services GmbH, bevat bewerkte Copernicus Sentinel-gegevens uit 2016, CC BY 4.0, https://cloudless.eox.at', '- Provinciegrenzen: CBS en Kadaster via PDOK, CC BY 4.0', '- Landsgrenzen: Natural Earth'],
+  },
+  NOS: {
+    regel: 'Kaart: Natural Earth. Nederlandse provinciegrenzen: CBS, Kadaster, CC BY 4.0.',
+    lijst: ['- Land, water, grenzen, rivieren, wegen en plaatsen: Natural Earth, publiek domein, bewerkt met scripts/atlas.py', '- Provinciegrenzen: CBS en Kadaster via PDOK, CC BY 4.0'],
+  },
+};
+
+export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = 'default') => {
+  const kaart = KAART[thema];
   const r = [`# Bronnen bij ${a.titel}`, ''];
   if (a.soort === 'demo') r.push('**Dit is een demo en geen nieuws.**', '');
   if (a.periode) r.push(`Nieuwsperiode: ${datum(a.periode.van)} tot en met ${datum(a.periode.tot)}`, '');
@@ -32,8 +46,8 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   if (wacht.length) r.push('## Nog niet vrijgegeven beeld', '', `Deze versie is alleen om te beoordelen. Nog niet vrijgegeven zijn ${wacht.map((id) => lijst[id]?.titel ?? id).join(' en ')}. Zie het beeldverslag.`, '');
   r.push('## Vermelding voor de beschrijving', '', 'Neem deze regels over in de beschrijving van de video.', '', '```text',
     ...gebruikt.map(({id}) => `Beeld: ${lijst[id].titel.replace(/^File:|\.\w+$/g, '')}, ${lijst[id].credit}, bewerkt. ${lijst[id].licentieUrl} ${lijst[id].bronpagina}`),
-    'Kaart: NASA Blue Marble. Sentinel-2 cloudless 2016 door EOX, bevat bewerkte Copernicus-gegevens, CC BY 4.0. https://cloudless.eox.at Grenzen: CBS, Kadaster, Natural Earth.', ...(geobronnen.length ? [`Detailkaart: ${geobronnen.join('. ')}.`] : []), 'Voice-over met computerstem.', '```', '');
-  r.push('## Kaart en stem', '', '- NASA Blue Marble via NASA EOSDIS GIBS', '- Sentinel-2 cloudless 2016 door EOX IT Services GmbH, bevat bewerkte Copernicus Sentinel-gegevens uit 2016, CC BY 4.0, https://cloudless.eox.at', '- Provinciegrenzen: CBS en Kadaster via PDOK, CC BY 4.0', '- Landsgrenzen: Natural Earth', ...geobronnen.map((g) => `- ${g}`), '- Stem: Piper, computerstem', '');
+    kaart.regel, ...(geobronnen.length ? [`Detailkaart: ${geobronnen.join('. ')}.`] : []), 'Voice-over met computerstem.', '```', '');
+  r.push('## Kaart en stem', '', ...kaart.lijst, ...geobronnen.map((g) => `- ${g}`), '- Stem: Piper, computerstem', '');
   return r.join('\n');
 };
 

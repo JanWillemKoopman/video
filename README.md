@@ -61,6 +61,10 @@ https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 - Bij meer dan zes onderwerpen krijg je één korte vraag welke zes het worden.
 - In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
 
+### In welke stijl
+
+Claude vraagt bij elke video in welke stijl je hem wilt. **Default** heeft satellietbeeld en grote filmtitels. **NOS** heeft een lichte kaart met duidelijke grenzen, zwarte koppen en rode accenten. Je kunt een bestaande aflevering ook achteraf in de andere stijl laten maken, met dezelfde stem en beelden. Op GitHub kies je de stijl bij **thema**. Meer staat in [docs/themas.md](docs/themas.md).
+
 ### Vlaggen over landen
 
 Gaat het nieuws echt over landen, dan kan Claude over elk land de vlag laten uitrollen. Bij inzoomen op een plek in een land verdwijnt de vlag. Wil je het zelf bepalen, zet het dan achter de opdracht.

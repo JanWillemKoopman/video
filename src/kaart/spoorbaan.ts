@@ -1,4 +1,5 @@
-import {FPS, kleur} from '../thema.ts';
+import {FPS} from '../thema.ts';
+import {penseel} from './penseel.ts';
 import {klem, verloop} from './geo.ts';
 import {bolHoog, projecteer, type Lens} from './projectie.ts';
 
@@ -97,7 +98,7 @@ export const tekenSpoorbaan = (x: CanvasRenderingContext2D, lens: Lens, f: numbe
   x.globalAlpha = op;
   // Ballastbed, dwarsliggers op vaste afstand in de wereld en per richting één lichte rail.
   const links = rij(0, bereik, -baan * 1.9);
-  vlak([...links, ...rij(0, bereik, baan * 1.9).reverse()], 'rgba(7,17,28,.86)', [5, 'rgba(255,243,223,.5)']);
+  vlak([...links, ...rij(0, bereik, baan * 1.9).reverse()], 'rgba(7,17,28,.86)', [5, `rgba(${penseel.rgb.licht},.5)`]);
   const px = 1080 / lens.stand.breedte;
   const afstand = b.maat * 0.11;
   if (afstand * px > 7) for (let d = 0; d < Math.min(bereik, lens.stand.breedte * 2); d += afstand) lijn([naast(d, -baan * 1.6), naast(d, baan * 1.6)], Math.max(2, 0.028 * b.maat * px), 'rgba(159,182,198,.34)');
@@ -111,12 +112,12 @@ export const tekenSpoorbaan = (x: CanvasRenderingContext2D, lens: Lens, f: numbe
     const gang = klem(vaart(b, v.hervat, f));
     // In Nederland rijden treinen rechts.
     const zij = s * baan;
-    if (v.hervat && f > b.herstelVan) lijn(rij(Math.min(v.stopt - s * b.maat, kop), Math.max(v.stopt - s * b.maat, kop), zij), Math.max(6, 0.05 * b.maat * px), kleur.creme);
+    if (v.hervat && f > b.herstelVan) lijn(rij(Math.min(v.stopt - s * b.maat, kop), Math.max(v.stopt - s * b.maat, kop), zij), Math.max(6, 0.05 * b.maat * px), penseel.kleur.creme);
     // Snelheidsstrepen achter een rijdend voertuig. Ze verdwijnen terwijl het remt.
     for (const [k, o] of [[-0.32, 0.9], [0, 1.25], [0.32, 0.75]] as const) {
       const achter = kop - s * b.maat * 1.04;
       const eind = achter - s * b.maat * 0.55 * o * gang;
-      if (gang > 0.05) lijn([naast(achter, zij + k * breed), naast(eind, zij + k * breed)], Math.max(3, 0.03 * b.maat * px), `rgba(255,243,223,${0.75 * gang})`);
+      if (gang > 0.05) lijn([naast(achter, zij + k * breed), naast(eind, zij + k * breed)], Math.max(3, 0.03 * b.maat * px), `rgba(${penseel.rgb.licht},${0.75 * gang})`);
     }
     const L = b.maat / 3;
     for (let k = 0; k < 3; k++) {
@@ -177,8 +178,8 @@ export const tekenSpoorbaan = (x: CanvasRenderingContext2D, lens: Lens, f: numbe
           };
           if (k === 0) kopvlak(1, neus, true);
           if (k === 2) kopvlak(0, staart, false);
-          for (const o of omtrek) vlak(o, undefined, [13, kleur.creme]);
-          for (const o of omtrek) vlak(o, kleur.inkt, [6, kleur.inkt]);
+          for (const o of omtrek) vlak(o, undefined, [13, penseel.kleur.creme]);
+          for (const o of omtrek) vlak(o, penseel.kleur.inkt, [6, penseel.kleur.inkt]);
           kanten.forEach((t) => t());
           vlak(dak, tint(licht, 1.06));
           vlak([punt(staart + 0.05, 0.55, 1), punt(neus - 0.05, 0.55, 1), punt(neus - 0.05, -0.55, 1), punt(staart + 0.05, -0.55, 1)], licht > 0.5 ? '#D9DEE2' : '#A9B2BA');

@@ -1,0 +1,71 @@
+import grenzen from '../../../public/kaart/grenzen.json' with {type: 'json'};
+import type {Aflevering} from '../../aflevering.ts';
+import {klem} from '../../kaart/geo.ts';
+import type {Plan} from '../../plan.ts';
+import {codeVan, landVan, stuk, type Atlas, type Lijnstuk} from './atlas.ts';
+import {beweging, type Rol} from './tokens.ts';
+
+/** Een land dat kleur krijgt zolang het onderwerp is. */
+export type Nadruk = {code: string; rol: Rol; van: number; tot: number; eigen?: Lijnstuk[]; /** Zet er vanzelf een naam bij als de aflevering dat niet doet. */ naam: boolean; vlag: boolean};
+export const EU = ['AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE'];
+export const sterkte = (n: Pick<Nadruk, 'van' | 'tot'>, f: number) => klem((f - n.van) / beweging.land) * klem((n.tot - f) / 10);
+
+const provincies = grenzen.provincies as Record<string, number[][][]>;
+const provincie = (naam: string): Lijnstuk[] => provincies[naam].map((r) => {
+  const p = r.map(([a, b]) => [Math.round(a * 1000), Math.round(b * 1000)]);
+  return stuk(p.flatMap((q, i) => (i ? [q[0] - p[i - 1][0], q[1] - p[i - 1][1]] : q)), 1000);
+});
+
+/**
+ * Bepaalt uit de bestaande aflevering welke landen kleur krijgen. Daar is geen extra veld voor nodig:
+ * - een land met een naam, vlag of `uitlichten` is onderwerp. Het eerste is rood, een tweede partij blauw;
+ * - komen de Europese sterren in beeld, dan krijgt de Europese Unie een ingetogen blauw en zijn de genoemde landen gelijk;
+ * - noemt het bericht geen land, dan telt het land van de eerste genoemde stad. Brussel in een bericht over Europa staat voor de Unie.
+ */
+export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas): Nadruk[] => {
+  const uit: Nadruk[] = [];
+  let begin = -30;
+  plan.scenes.forEach((s, i) => {
+    const eind = Math.min(s.eind + 6, plan.volgVan);
+    const tekst = aflevering.scenes[i].zinnen.map((z) => z.tekst).join(' ');
+    const rij: Nadruk[] = [];
+    const voeg = (code: string | undefined, van: number, tot: number, extra: Partial<Nadruk> = {}) => {
+      if (!code || !(atlas.fijn.vlak[code] || extra.eigen) || tot <= van) return;
+      // Naam en vlag van hetzelfde land lopen in elkaar over, dus de kleur knippert niet.
+      const al = rij.find((n) => n.code === code && van <= n.tot + 14 && tot >= n.van - 14);
+      if (al) Object.assign(al, {van: Math.min(al.van, van), tot: Math.max(al.tot, tot), naam: al.naam || !!extra.naam, vlag: al.vlag || !!extra.vlag});
+      else rij.push({code, rol: 'hoofd', van, tot: Math.min(tot, eind), naam: false, vlag: false, ...extra});
+    };
+    for (const u of s.uitlichten) voeg(u.gebied === 'nederland' ? 'NLD' : codeVan(atlas, u.gebied) ?? u.gebied, u.van, u.tot ?? eind, provincies[u.gebied] ? {eigen: provincie(u.gebied)} : {});
+    for (const m of s.markeringen) {
+      const code = codeVan(atlas, m.naam);
+      if (code || !m.klein) voeg(code ?? landVan(atlas, m.plaats), m.van, Math.min(m.tot, eind), {vlag: true});
+    }
+    for (const o of s.objecten) if (o.soort === 'vlag') voeg(codeVan(atlas, o.land), o.van, Math.min(o.tot, eind), {naam: true, vlag: true});
+    rij.sort((a, b) => a.van - b.van);
+
+    const eerste = s.markeringen[0];
+    const brussel = eerste?.naam === 'Brussels' && /\b(EU|Europe|European|Europa|Europese)\b/.test(tekst);
+    const sterren = s.objecten.filter((o) => o.soort === 'sterren');
+    if (!rij.some((n) => n.van <= begin + 45) && eerste?.klein && !brussel) {
+      voeg(landVan(atlas, eerste.plaats), begin, eind, {naam: true, vlag: true});
+      rij.sort((a, b) => a.van - b.van);
+    }
+    // Het hoofdland blijft het onderwerp tot het einde, tenzij er daarna een ander land genoemd wordt.
+    const hoofd = rij[0];
+    if (hoofd && !rij.some((n) => n.van >= hoofd.tot - 5)) hoofd.tot = eind;
+    const codes = [...new Set(rij.map((n) => n.code))];
+    for (const n of rij) n.rol = codes.indexOf(n.code) === 0 || sterren.length ? 'hoofd' : 'tweede';
+    const unie = [...sterren.map((o) => [o.van, Math.min(o.tot, eind)]), ...(brussel ? [[begin, eind]] : [])];
+    if (unie.length) {
+      const [van, tot] = [Math.min(...unie.map((u) => u[0])), Math.max(...unie.map((u) => u[1]))];
+      for (const code of EU) uit.push({code, rol: 'eu', van, tot, naam: false, vlag: false});
+    }
+    uit.push(...rij);
+    // Wat bij het eerste woord van de film hoort, staat er al op het eerste frame.
+    if (i === 0) for (const n of rij) if (n.van <= 15) n.van = -30;
+    begin = eind;
+  });
+  // Eerst de Unie, dan de landen waar het om gaat, zodat die er bovenop liggen.
+  return uit.sort((a, b) => Number(b.rol === 'eu') - Number(a.rol === 'eu'));
+};

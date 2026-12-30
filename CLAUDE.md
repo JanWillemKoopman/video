@@ -12,6 +12,7 @@ Voor Nederlandse jongeren van 14 tot en met 20 jaar op TikTok en Instagram Reels
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
+| `docs/themas.md` | De ontwerpstijlen `default` en `NOS`: kiezen, renderen, aanpassen en een nieuwe toevoegen |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
 
@@ -22,6 +23,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 ### Format
 
 - Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Alleen als de gebruiker voor één editie zelf om minder berichten vraagt, staat dat aantal in `selectie.berichten`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
+- Vraag de gebruiker bij elke video die gemaakt wordt in welke stijl hij komt, `default` of `NOS`, en leg dat vast in `theme`. Het thema verandert nooit inhoud, stem of timing.
 - Internationaal nieuws past als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
@@ -54,6 +56,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `afleveringen/<naam>.json` bevat alle inhoud. Het schema met uitleg per veld staat in `src/aflevering.ts`.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
 - `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
+- `src/themas/` bevat de ontwerpstijlen en `src/plan.ts` het tijdplan dat ze delen. `default` moet pixel voor pixel gelijk blijven als er aan een ander thema wordt gewerkt.
+- `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
@@ -87,6 +91,7 @@ python scripts/kijkblad.py <naam>
 
 - `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
 - `--van` en `--tot` bij `render.ts` renderen een fragment.
+- `--theme NOS` kiest een andere stijl en hoort achter `render.ts`, `controle.py`, `kijkblad.py` en `beweging.py`. Het gaat vóór het veld `theme` in de aflevering.
 - `--publicatie` hoort achter `render.ts` én `controle.py`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
 - In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.

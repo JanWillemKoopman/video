@@ -12,12 +12,14 @@ from pathlib import Path
 import numpy as np
 
 from beweging import band, stiltes
+from thema import lees
 
 BASIS = Path(__file__).resolve().parent.parent
 publicatie = "--publicatie" in sys.argv
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
+rest, thema, bestand = lees(sys.argv[1:])
+args = [a for a in rest if not a.startswith("--")]
 naam = args[0]
-uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / naam
+uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / bestand
 tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
 aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
 proef = aflevering["soort"] == "proefshot"
@@ -32,7 +34,7 @@ if fragment := aflevering.get("proefscene"):
         z["begin"], z["eind"] = z["begin"] - nul, z["eind"] - nul
     tijdlijn = {**tijdlijn, "duur": scene["eind"] - nul, "scenes": [scene]}
     aflevering["scenes"] = [s for s in aflevering["scenes"] if s["id"] == fragment["scene"]]
-film = uit / f"{naam}.mp4"
+film = uit / f"{bestand}.mp4"
 regels, goed = [], True
 
 
@@ -76,7 +78,7 @@ if geluid:
 if proef:
     toets(len(list(uit.glob("controle-*.png"))) == 3, "drie controlebeelden aanwezig")
 else:
-    blokken = (uit / f"{naam}.srt").read_text(encoding="utf-8").strip().split("\n\n")
+    blokken = (uit / f"{bestand}.srt").read_text(encoding="utf-8").strip().split("\n\n")
     sec = lambda t: sum(float(x) * f for x, f in zip(t.replace(",", ".").split(":"), (3600, 60, 1)))
     tijden = [tuple(sec(t) for t in b.split("\n")[1].split(" --> ")) for b in blokken]
     toets(tijden[-1][1] <= duur, f"laatste ondertitel eindigt op {tijden[-1][1]:.2f} s, binnen de video")
@@ -86,7 +88,7 @@ else:
         blokken = [b for b, t in zip(blokken, tijden) if t[0] >= zinnen[0]["begin"] - 0.06]
     tekst = " ".join(" ".join(b.split("\n")[2:]) for b in blokken)
     toets(tekst == " ".join(z["tekst"] for z in zinnen), "ondertitels bevatten exact de uitgesproken tekst")
-    bronnen = (uit / f"{naam}-bronnen.md").read_text(encoding="utf-8")
+    bronnen = (uit / f"{bestand}-bronnen.md").read_text(encoding="utf-8")
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
@@ -113,7 +115,7 @@ else:
             toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or (6 if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
-        stil, _ = stiltes(film, band(naam))
+        stil, _ = stiltes(film, band(naam, thema))
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))
 if tijdlijn.get("mix"):
     from geluid import HZ, lees, moment, niveau
@@ -129,7 +131,7 @@ if (BASIS / "public" / "werk" / naam / "geluid.json").exists():
     toets(klopt, f"stem blijft bij elk woord minstens {MARGE} dB boven de accenten" if klopt else f"een accent zit te dicht op een woord, de grens is {MARGE} dB")
     regels += ["     " + r for r in per_accent]
     regels.append("LET OP meten is geen luisteren. Laat iemand het karakter en de zachte woorden rond elk accent beoordelen")
-toets((uit / f"{naam}-voice-over.wav").exists(), "losse voice-over aanwezig")
+toets((uit / f"{bestand}-voice-over.wav").exists(), "losse voice-over aanwezig")
 
 verslag = "\n".join([f"Controle van {film.name}", *regels, "", "Alles klopt." if goed else "Er zijn fouten gevonden."])
 (uit / "controle.txt").write_text(verslag + "\n", encoding="utf-8")

@@ -1,9 +1,10 @@
 import {fitText} from '@remotion/layout-utils';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import merk from '../../config/merk.json';
-import type {Beeld, Inhoud, Scene, Tijdlijn} from '../aflevering.ts';
+import type {Inhoud, Scene, Tijdlijn} from '../aflevering.ts';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
 import {FPS, kleur, letter} from '../thema.ts';
+import {uitsnede, type Mediabeeld} from './uitsnede.ts';
 
 /**
  * De schermlagen van het verhaaltemplate. Vaste indeling, van boven naar onder:
@@ -79,24 +80,14 @@ export const Plaatslabel: React.FC<{lens: Lens; naam: string; plaats: [number, n
 };
 
 const PROEF = 'repeating-linear-gradient(135deg, #17293A 0 34px, #1F3447 34px 68px)';
-export type Mediabeeld = {bron: Beeld; titel: string; label?: string; uitleg?: string; focus: [number, number]; zoom: number; naar?: {van: number; duur: number; focus: [number, number]; zoom: number; kring?: number}; van: number; tot: number};
 /** Het vaste venster. De balk zegt wat je ziet en van wie het is, ook als het archief is. */
-export const Venster: React.FC<Mediabeeld> = ({bron, titel, label, uitleg, focus, zoom, naar, van, tot}) => {
+export const Venster: React.FC<Mediabeeld> = (beeld) => {
+  const {bron, titel, label, uitleg, naar, van, tot} = beeld;
   const f = useCurrentFrame();
   if (f < van || f >= tot + 7) return null;
   const {op, schaal} = inUit(f, van, tot);
   const [breed, hoog] = [VENSTER.width, VENSTER.height - BALK];
-  const p = naar ? interpolate(f, [naar.van, naar.van + naar.duur * FPS], [0, 1], {...vast, easing: Easing.bezier(0.45, 0, 0.2, 1)}) : 0;
-  const mix = (a: number, b: number) => a + (b - a) * p;
-  // Een foto schuift zichtbaar door, zodat ook dit deel van het scherm nooit stilstaat.
-  const adem = bron.soort === 'video' ? 1 : 1.02 + 0.035 * ((f - van) / FPS);
-  const maat = Math.max(breed / bron.breedte, hoog / bron.hoogte) * (naar ? zoom * Math.pow(naar.zoom / zoom, p) : zoom) * adem;
-  const [b, h] = [bron.breedte * maat, bron.hoogte * maat];
-  const x = Math.min(0, Math.max(breed - b, breed / 2 - mix(focus[0], naar?.focus[0] ?? 0) * b));
-  const y = Math.min(0, Math.max(hoog - h, hoog / 2 - mix(focus[1], naar?.focus[1] ?? 0) * h));
-  const stijl: React.CSSProperties = {position: 'absolute', left: x, top: y, width: b, height: h, maxWidth: 'none'};
-  const pad = bron.soort === 'video' ? `${bron.pad}/${String(Math.min(bron.frames ?? 1, f - van + 1)).padStart(4, '0')}.jpg` : bron.pad;
-  const kring = naar?.kring ? interpolate(f, [naar.van + 0.55 * naar.duur * FPS, naar.van + naar.duur * FPS + 6], [0, 1], vast) : 0;
+  const {x, y, b, h, stijl, pad, kring} = uitsnede(beeld, breed, hoog, f);
   return (
     <div style={{position: 'absolute', ...VENSTER, opacity: op, transform: `scale(${schaal})`, borderRadius: 14, overflow: 'hidden', background: '#05090E', boxShadow: '0 18px 60px rgba(2,6,11,.75)'}}>
       <div style={{height: BALK, display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', fontFamily: letter.tekst, whiteSpace: 'nowrap', color: '#fff'}}>
@@ -206,7 +197,8 @@ export const Artikel: React.FC<Headline & {alleen: boolean}> = ({uitgever, datum
   );
 };
 
-const VORM: Record<Scene['tekens'][number]['teken'], React.ReactNode> = {
+/** De pictogrammen, zodat elk thema dezelfde set gebruikt. */
+export const VORM: Record<Scene['tekens'][number]['teken'], React.ReactNode> = {
   vraag: <><path d="M36 40a15 15 0 1 1 20 14c-4 2-6 4-6 10" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round" /><circle cx="50" cy="78" r="6.5" /></>,
   klok: <><circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" strokeWidth="8" /><path d="M50 34v17l12 7" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" /></>,
   hamer: <><rect x="34" y="24" width="30" height="20" rx="3" transform="rotate(35 49 34)" /><rect x="46" y="42" width="9" height="36" rx="4" transform="rotate(35 50 44)" /><rect x="50" y="74" width="28" height="7" rx="3" /></>,

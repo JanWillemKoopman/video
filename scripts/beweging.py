@@ -1,6 +1,6 @@
 """Meet of er buiten de ondertitels steeds iets beweegt. Meldt elke passage waarin het beeld stilstaat.
 
-    python scripts/beweging.py <naam> [map]
+    python scripts/beweging.py <naam> [map] [--theme NOS]
 """
 import json
 import subprocess
@@ -9,12 +9,15 @@ from pathlib import Path
 
 import numpy as np
 
+from thema import lees
+
 BASIS = Path(__file__).resolve().parent.parent
 B, H, FPS = 108, 192, 10
-# Ondertitels staan tussen 1300 en 1500 van de 1920 beeldlijnen, in het verhaaltemplate bovenaan tussen 250 en 370.
-def band(naam: str) -> slice:
+# Ondertitels staan tussen 1300 en 1500 van de 1920 beeldlijnen, in het verhaaltemplate bovenaan tussen 250 en 370
+# en in het thema NOS op de naad tussen kaart en beeld.
+def band(naam: str, thema: str = "default") -> slice:
     a = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(encoding="utf-8"))
-    van, tot = (250, 370) if a.get("werkwijze") == 3 else (1290, 1510)
+    van, tot = (940, 1040) if thema == "NOS" else (250, 370) if a.get("werkwijze") == 3 else (1290, 1510)
     return slice(int(van / 1920 * H), int(tot / 1920 * H))
 
 
@@ -42,9 +45,10 @@ def stiltes(film: Path, ondertitel: slice) -> tuple[list[tuple[float, float]], n
 
 
 if __name__ == "__main__":
-    naam = sys.argv[1]
-    uit = Path(sys.argv[2]) if len(sys.argv) > 2 else BASIS / "uitvoer" / naam
-    stil, deel = stiltes(uit / f"{naam}.mp4", band(naam))
+    args, thema, bestand = lees(sys.argv[1:])
+    naam = args[0]
+    uit = Path(args[1]) if len(args) > 1 else BASIS / "uitvoer" / bestand
+    stil, deel = stiltes(uit / f"{bestand}.mp4", band(naam, thema))
     tijdlijn = json.loads((BASIS / "public" / "werk" / naam / "tijdlijn.json").read_text(encoding="utf-8"))
     for s in tijdlijn["scenes"]:
         d = deel[int(s["begin"] * FPS):int(s["eind"] * FPS)]

@@ -1,6 +1,7 @@
 import {z} from 'zod';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
+import {leesThema} from './themas/namen.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 const standpunt = z.object({
@@ -155,6 +156,7 @@ const basisSchema = z.object({
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
+  theme: z.string().optional().describe('ontwerpstijl: default of NOS, zie docs/themas.md. Leeg is default. --theme bij het renderen gaat voor'),
   taal: z.enum(['nl', 'en']).default('nl').describe('taal van stem en beeld. Werkwijze 3 is altijd en'),
   volg: z.object({bij: moment}).optional().describe('werkwijze 3: vanaf dit woord in het laatste bericht staat het volgscherm er, met de naam uit config/merk.json'),
   vlaggen: z.boolean().optional().describe('alleen de wens van de gebruiker. true: vlaggen gevraagd, ze blijven dan ook staan als de camera inzoomt. false: geen vlaggen. Weglaten: de redactie kiest'),
@@ -229,6 +231,11 @@ const basisSchema = z.object({
 
 export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
+  if (a.theme) try {
+    if (leesThema(a.theme) !== 'default' && a.werkwijze !== 3) fout(`Thema ${a.theme} hoort bij het verhaaltemplate, werkwijze 3.`);
+  } catch (e) {
+    fout((e as Error).message);
+  }
   if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   for (const s of a.scenes) {

@@ -1,4 +1,4 @@
-import {kleur} from '../thema.ts';
+import {penseel} from './penseel.ts';
 import {bolHoog, projecteer, type Lens} from './projectie.ts';
 
 export type Doek = CanvasRenderingContext2D;
@@ -47,7 +47,7 @@ export const blok = (k: Kader, onder: Plat[], z0: number, z1: number, tint: {bov
 
 /** Donkere contour met een lichte rand om het geheel, daarna de vlakken van achter naar voor. */
 export const tekenVlakken = (x: Doek, vlakken: Vlak[], dik = 1) => {
-  for (const [breed, tint] of [[13, kleur.creme], [6, kleur.inkt]] as const) for (const v of vlakken) {
+  for (const [breed, tint] of penseel.contour) for (const v of vlakken) {
     pad(x, v.punten);
     x.strokeStyle = tint;
     x.lineWidth = breed * dik;
@@ -55,9 +55,10 @@ export const tekenVlakken = (x: Doek, vlakken: Vlak[], dik = 1) => {
   }
   for (const v of vlakken) {
     pad(x, v.punten);
-    x.fillStyle = v.kleur;
+    const vlakkleur = penseel.materiaal(v.kleur);
+    x.fillStyle = vlakkleur;
     x.fill();
-    x.strokeStyle = v.kleur;
+    x.strokeStyle = vlakkleur;
     x.lineWidth = 1;
     x.stroke();
     v.versier?.();
@@ -65,7 +66,8 @@ export const tekenVlakken = (x: Doek, vlakken: Vlak[], dik = 1) => {
 };
 export const rechthoek = (a: number, b: number, breed: number, midden = 0): Plat[] => [[a, midden - breed / 2], [b, midden - breed / 2], [b, midden + breed / 2], [a, midden + breed / 2]];
 
-export const gloed = (x: Doek, p: Scherm | null, r: number, rgb: string, sterkte: number) => {
+export const gloed = (x: Doek, p: Scherm | null, r: number, rgb: string, vol: number) => {
+  const sterkte = vol * penseel.gloed;
   if (!p || sterkte <= 0 || r <= 0) return;
   x.save();
   x.globalCompositeOperation = 'lighter';
