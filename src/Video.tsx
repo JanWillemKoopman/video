@@ -103,7 +103,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
             if (o.soort === 'aanval') return [{...o, ...deel, raakVan: op(o.raakBij)}];
             if (o.soort === 'boog') return [{...o, ...deel, breekVan: o.breekBij ? op(o.breekBij) : NOOIT}];
             if (o.soort === 'bouwsel') return [{...o, ...deel, brandVan: o.brandBij ? op(o.brandBij) : NOOIT, donkerVan: o.donkerBij ? op(o.donkerBij) : NOOIT}];
-            if (o.soort === 'knal' || o.soort === 'zone' || o.soort === 'storm' || o.soort === 'meteoren' || o.soort === 'stempel') return [{...o, ...deel}];
+            if (o.soort === 'knal' || o.soort === 'zone' || o.soort === 'storm' || o.soort === 'meteoren' || o.soort === 'sterren' || o.soort === 'stempel') return [{...o, ...deel}];
             if (o.soort === 'vlag') return [{...o, ...deel, altijd: aflevering.vlaggen === true}];
             if (o.soort === 'front') return [{...o, ...deel}];
           }

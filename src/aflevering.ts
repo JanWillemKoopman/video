@@ -108,14 +108,15 @@ const object = z.discriminatedUnion('soort', [
     duur: z.number().positive().default(1.6).describe('seconden van de aankomst, van één rit bij stroom of tot de opstelling compleet is'), spreiding: z.number().positive().default(1).describe('ruimte tussen de voorwerpen. Bij cirkel de straal, in voorwerpen'),
     maat: z.number().min(0.02).max(0.5).default(0.1), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), hoogte: z.number().min(0).default(0.7).describe('vlieghoogte, in voorwerpen'), richting: z.number().optional().describe('graden vanaf het oosten, tegen de klok in'),
     stilBij: moment.optional().describe('vanaf hier staat alles stil, alleen als stilvallen het nieuws is')}).describe('groep bewegende voorwerpen: vliegtuigen, schepen, vrachtwagens'),
-  z.object({soort: z.literal('aanval'), vorm: z.enum(['raket', 'drone', 'jet']), ...wanneer, vanaf: plaats, plaats, raakBij: moment.describe('op dit woord slaat de eerste in'), aantal: z.number().int().min(1).max(30).default(1),
+  z.object({soort: z.literal('aanval'), vorm: z.enum(['raket', 'drone', 'jet']), ...wanneer, vanaf: plaats, plaats, raakBij: moment.describe('op dit woord slaat de eerste in'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), aantal: z.number().int().min(1).max(30).default(1),
     onderschept: z.number().int().min(0).default(0).describe('hoeveel er onderweg worden neergehaald'), spreiding: z.number().min(0).default(2), maat: z.number().min(0.02).max(0.4).default(0.09), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()}).refine((o) => o.onderschept <= o.aantal, 'Er kunnen er niet meer onderschept zijn dan er vliegen.'),
   z.object({soort: z.literal('knal'), ...wanneer, plaats, maat: z.number().min(0.02).max(0.5).default(0.1), rook: z.boolean().default(true)}).describe('ontploffing met schokgolf en rook die doorloopt'),
-  z.object({soort: z.literal('boog'), ...wanneer, vanaf: plaats, plaats, duur: z.number().positive().default(1), tint: z.enum(['licht', 'rood', 'groen']).default('licht'), breekBij: moment.optional().describe('de verbinding breekt met een kruis')}).describe('lichtboog tussen twee plekken: een telefoontje, besluit, handel of ruzie'),
+  z.object({soort: z.literal('boog'), ...wanneer, vanaf: plaats, plaats, duur: z.number().positive().default(1), tint: z.enum(['licht', 'rood', 'groen']).default('licht'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), breekBij: moment.optional().describe('de verbinding breekt met een kruis')}).describe('lichtboog tussen twee plekken: een telefoontje, besluit, handel of ruzie'),
   z.object({soort: z.literal('zone'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, volgens de bron'), tint: z.enum(['rood', 'licht', 'blauw', 'oranje']).default('rood'), vulling: z.enum(['puls', 'radar', 'sneeuw', 'regen']).default('puls')}),
   z.object({soort: z.literal('storm'), ...wanneer, plaats, naar: plaats.optional(), duur: z.number().positive().default(6), straal: z.number().positive().describe('kilometer')}),
   z.object({soort: z.literal('bouwsel'), vorm: z.enum(GEBOUWEN), ...wanneer, plaats, maat: z.number().min(0.04).max(0.6).default(0.2), richting: z.number().default(-90), brandBij: moment.optional(), donkerBij: moment.optional().describe('de stroom valt uit')}).describe('herkenbaar gebouw, geen kopie van het echte'),
   z.object({soort: z.literal('meteoren'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer'), aantal: z.number().int().min(1).max(60).default(16)}),
+  z.object({soort: z.literal('sterren'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, waar de kring uitkomt'), vanStraal: z.number().positive().optional().describe('kilometer, waar de kring begint. Zonder waarde sluit hij van buiten naar binnen'), duur: z.number().positive().default(1.4)}).describe('kring van twaalf gouden EU-sterren die zich om een lidstaat sluit of juist wijder wordt'),
   z.object({soort: z.literal('stempel'), ...wanneer, plaats, tekst: z.string().max(24), tint: z.enum(['rood', 'groen']).default('rood'), dy: z.number().default(0).describe('pixels omlaag vanaf de plek')}),
 ]);
 /** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
@@ -164,6 +165,7 @@ const basisSchema = z.object({
     soort: z.enum(['dag', 'week', 'periode']).describe('dag: de peildatum, eventueel met de dag ervoor. week: precies zeven dagen. periode: door de gebruiker opgegeven en dus leidend'),
     peildatum: z.iso.date().describe('dag waarop de feiten voor het laatst zijn nagekeken'),
     opdracht: z.string().describe('de vraag van de gebruiker, zodat later te zien is waarom deze periode geldt'),
+    berichten: z.number().int().min(3).max(5).optional().describe('alleen als de gebruiker voor deze ene editie zelf om minder berichten vroeg, zet die vraag ook in opdracht. Zonder waarde geldt het vaste aantal'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
   stem: z.record(z.string(), z.unknown()).optional(),
@@ -310,7 +312,11 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
 }
 /** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/spraak.py en controle.py gebruiken dezelfde getallen. */
 export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}} as const;
-export const formatVan = (a: {werkwijze: number}) => FORMAT[a.werkwijze === 3 ? 3 : 2];
+/** Het vaste format. Alleen een uitdrukkelijke vraag van de gebruiker in `selectie.berichten` maakt het aantal voor één editie kleiner. */
+export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number}}): {berichten: number; duur: number} => {
+  const vast = FORMAT[a.werkwijze === 3 ? 3 : 2];
+  return {...vast, berichten: a.selectie?.berichten ?? vast.berichten};
+};
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
 /** Een gewone nieuwe aflevering. Eerdere afleveringen en losse proefscènes houden hun eigen aantal berichten. */
 export const isStandaard = (a: Vorm) => a.soort === 'nieuws' && a.werkwijze >= 2 && !a.proefscene;

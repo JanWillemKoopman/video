@@ -93,10 +93,11 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Protest, feest, publiek | Een clip of foto van de echte menigte, met op de kaart een puls op de plek | `vensters` met `zone` |
 | Raket-, drone- of luchtaanval | Vluchtbaan met inslag op het woord, zo nodig met `onderschept` | `aanval` |
 | Ontploffing of brand | Vuurbal, schokgolf en rook die blijft | `knal` |
-| Telefoontje, besluit, steun, ronselen, ruzie | Lichtboog, die kan breken met `breekBij` | `boog` |
+| Telefoontje, besluit, steun, ronselen, ruzie | Lichtboog, die kan breken met `breekBij`. Met `recht` volgt hij de grond, voor een gevlogen route | `boog` |
 | Gebied met gevaar, verbod, bereik of weer | Gekleurde cirkel met puls, radar, sneeuw of regen | `zone` |
 | Orkaan of zware storm | Draaiende spiraal die zich verplaatst | `storm` |
 | Meteoren | Vallende sterren uit één hoek | `meteoren` |
+| Een land komt bij de EU of viert dat | Twaalf gouden sterren die zich om het land sluiten, of ruimte maken met `vanStraal` | `sterren` |
 | Een fabriek, stad, stadion, regering, haven of datacentrum | Gebouw dat omhoogkomt, kan branden of donker worden | `bouwsel` |
 | Een uitkomst in één of twee woorden | Stempel | `stempel` |
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |

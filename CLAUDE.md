@@ -21,7 +21,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 ### Format
 
-- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
+- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Alleen als de gebruiker voor één editie zelf om minder berichten vraagt, staat dat aantal in `selectie.berichten`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
 - Internationaal nieuws past als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.

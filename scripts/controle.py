@@ -110,7 +110,7 @@ else:
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
-            toets(len(nieuws) == (6 if aflevering.get("werkwijze") == 3 else 4) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+            toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or (6 if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film, band(naam))

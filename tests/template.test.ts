@@ -306,6 +306,9 @@ const verhaalLijn = (duur = 2.4): Tijdlijn => ({
 test('het verhaaltemplate heeft zes Engelse berichten met een doorlopend kaartverhaal', () => {
   assert.equal(fouten(maakVerhaal()), '');
   for (const n of [4, 5, 7]) assert.match(fouten(maakVerhaal(n)), /precies 6 berichten/);
+  const vijf = {selectie: {...(maakVerhaal().selectie as object), berichten: 5}};
+  assert.equal(fouten(maakVerhaal(5, vijf)), '');
+  assert.match(fouten(maakVerhaal(6, vijf)), /precies 5 berichten/);
   assert.notEqual(fouten(maakVerhaal(6, {taal: 'nl'})), '');
   const kaal = maakVerhaal();
   kaal.scenes[2].objecten = kaal.scenes[2].objecten.slice(0, 1);

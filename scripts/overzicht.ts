@@ -10,14 +10,14 @@ import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
-type Concept = {werkwijze?: number; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
+type Concept = {werkwijze?: number; selectie?: {berichten?: number}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
   scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
 const a = lees<Concept>(`afleveringen/${naam}.json`);
 const scenes = a.scenes ?? [];
-const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3});
+const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, selectie: a.selectie});
 const staart = a.taal === 'en' ? '-en' : '';
 const stem = {...lees<{tempo: number; pauzeTussenZinnen: number}>(`config/stem${staart}.json`), ...a.stem};
 const uitspraak = {...lees<Record<string, string>>(`config/uitspraak${staart}.json`), ...a.uitspraak};

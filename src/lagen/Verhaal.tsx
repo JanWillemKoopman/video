@@ -102,7 +102,7 @@ export const Venster: React.FC<Mediabeeld> = ({bron, titel, label, uitleg, focus
       <div style={{height: BALK, display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', fontFamily: letter.tekst, whiteSpace: 'nowrap', color: '#fff'}}>
         <div style={{width: 13, height: 13, borderRadius: 7, background: FEL, opacity: 0.55 + 0.45 * Math.cos(f / 6)}} />
         <div style={{flex: 1, fontWeight: 700, fontSize: 27, letterSpacing: 1, textTransform: 'uppercase', overflow: 'hidden', textOverflow: 'ellipsis'}}>{titel}</div>
-        <div style={{fontWeight: 600, fontSize: 21, letterSpacing: 1.5, color: '#A9B8C4', textTransform: 'uppercase', maxWidth: 330, overflow: 'hidden', textOverflow: 'ellipsis'}}>{[label === 'File' || label === 'Archiefbeeld' ? `File${uitleg ? ` ${uitleg}` : ''}` : label === 'Illustrative image' ? 'Illustrative' : uitleg, bron.credit].filter(Boolean).join(' · ')}</div>
+        <div style={{fontWeight: 600, fontSize: 21, letterSpacing: 1.5, color: '#A9B8C4', textTransform: 'uppercase', maxWidth: 330, overflow: 'hidden', textOverflow: 'ellipsis'}}>{[label === 'File' || label === 'Archiefbeeld' ? `File${uitleg ? ` ${uitleg}` : ''}` : label === 'Illustrative image' ? 'Illustrative' : uitleg, bron.credit === 'maker onbekend' ? 'Maker unknown' : bron.credit].filter(Boolean).join(' · ')}</div>
       </div>
       <div style={{position: 'relative', height: hoog, overflow: 'hidden', background: '#000'}}>
         {bron.proef ? (

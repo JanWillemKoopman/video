@@ -1,0 +1,1903 @@
+{
+ "soort": "nieuws",
+ "titel": "Nieuws van 29 en 30 december 2026",
+ "regie": true,
+ "werkwijze": 3,
+ "taal": "en",
+ "datum": "2026-12-30",
+ "periode": {
+  "van": "2026-12-29",
+  "tot": "2026-12-30"
+ },
+ "selectie": {
+  "soort": "dag",
+  "peildatum": "2026-12-30",
+  "opdracht": "Vandaag, met vijf aangeleverde onderwerpen. De gebruiker vroeg tijdens het maken om het dit keer bij vijf berichten te houden",
+  "berichten": 5
+ },
+ "bronnenGeraadpleegd": "30 december 2026 tussen 12.50 en 13.40 uur",
+ "aanloop": 0.25,
+ "uitloop": 1.6,
+ "opening": {
+  "bovenregel": "Missile over",
+  "kop": "FINLAND",
+  "tot": "a Russian"
+ },
+ "volg": {
+  "bij": "Follow"
+ },
+ "scenes": [
+  {
+   "id": "finland",
+   "kop": "Russia admits missile over Finland",
+   "kernclaim": "Rusland erkent dat de raket die Finland op 23 december neerschoot een Russische Kh-101 was. Poetin betuigde spijt en noemt het een technische fout, en op 29 december zeiden Russische grensfunctionarissen hetzelfde tegen Finland. Raketdeskundige Fabian Hoffmann vindt dat de vluchtroute op opzet wijst.",
+   "keuze": {
+    "door": "gebruiker",
+    "aangeleverd": [
+     "Geplakte samenvatting van een artikel van The Guardian van 29 december over Poetin en de raket in Fins luchtruim"
+    ],
+    "wens": "Invalshoek over de kwetsbaarheid van de Europese buitengrenzen en de reactie op Russische provocaties",
+    "plek": 1
+   },
+   "verhaal": {
+    "vraag": "Hoe komt een Russische raket boven Finland terecht?",
+    "feit": "Een Finse straaljager schoot hem neer en Rusland betuigt spijt",
+    "gevolg": "Een deskundige betwijfelt of het echt een fout was",
+    "opening": "feit",
+    "moment": "Het vuur in het besneeuwde bos, gezien vanuit de straaljager",
+    "antwoordBij": "shot",
+    "gevoel": "spanning",
+    "speelrichting": "Urgent en beheerst bij de raket, vragend aan het eind"
+   },
+   "handeling": {
+    "eerst": "Een raket vliegt vanuit Rusland Finland in en twee straaljagers komen eraan",
+    "verandert": "Op shot wordt hij onderschept, daarna loopt er een lijn van Moskou naar Helsinki",
+    "eind": "De route ligt als rode lijn over de kaart met een vraagteken"
+   },
+   "gebeurtenisdatum": "2026-12-29",
+   "toelichtingDatum": "Finland en Rusland spraken elkaar op 29 december in Nuijamaa. De raket kwam op 23 december binnen en Poetin belde op 28 december",
+   "bronnen": [
+    {
+     "titel": "Suomen ja Venäjän rajavaltuutetut tapasivat tiistaina 29.12.2026.",
+     "uitgever": "Finse grenswacht via ePressi",
+     "url": "https://www.epressi.com/tiedotteet/turvallisuus/suomen-ja-venajan-rajavaltuutetut-tapasivat-tiistaina-29.12.2026..html",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "A rare near-apology from Putin – but was Finland incursion really an accident?",
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/29/putin-apology-finland-missile-incursion-russia",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Putin insists cruise missile that crossed into Finland malfunctioned; analysts are less sure",
+     "uitgever": "CNN via KRDO",
+     "url": "https://krdo.com/news/national-world/cnn-world/2026/12/29/putin-insists-cruise-missile-that-crossed-into-finland-malfunctioned-analysts-are-less-sure/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Putin apologizes to Finland president for Russian missile incursion, blames technical fault",
+     "uitgever": "CBC News",
+     "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28",
+     "opmerking": "Bron van de plek boven het Ladogameer waar de getekende route begint"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Last week, a Russian missile flew into Finland, until a fighter jet shot it down."
+    },
+    {
+     "tekst": "Now Putin says he regrets it, and blames a technical fault."
+    },
+    {
+     "tekst": "But one missile expert says the route looks planned."
+    },
+    {
+     "tekst": "So was it an accident, or a test?"
+    }
+   ],
+   "accent": [
+    "shot",
+    "regrets",
+    "planned",
+    "accident",
+    "test"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       28.6,
+       62.4
+      ],
+      "breedte": 1000,
+      "kanteling": 42,
+      "draaiing": 6
+     },
+     "duur": 1.1,
+     "aankomst": false
+    },
+    {
+     "op": "Putin",
+     "naar": {
+      "plaats": [
+       31.2,
+       59.2
+      ],
+      "breedte": 1750,
+      "kanteling": 38,
+      "draaiing": 0
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "But one",
+     "naar": {
+      "plaats": [
+       29.0,
+       62.3
+      ],
+      "breedte": 1050,
+      "kanteling": 42,
+      "draaiing": -6
+     },
+     "duur": 1.1,
+     "aankomst": false
+    },
+    {
+     "op": "accident",
+     "naar": {
+      "plaats": [
+       24,
+       56.5
+      ],
+      "breedte": 2900,
+      "kanteling": 34,
+      "draaiing": 0
+     },
+     "duur": 1.4,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Finland",
+     "plaats": [
+      26.0,
+      61.45
+     ],
+     "bij": "begin",
+     "tot": "Putin"
+    },
+    {
+     "naam": "Russia",
+     "plaats": [
+      34.4,
+      62.9
+     ],
+     "bij": "begin",
+     "tot": "Putin"
+    },
+    {
+     "naam": "Moscow",
+     "plaats": [
+      37.62,
+      55.75
+     ],
+     "bij": "Putin",
+     "tot": "But one",
+     "klein": true
+    },
+    {
+     "naam": "Helsinki",
+     "plaats": [
+      24.94,
+      60.17
+     ],
+     "bij": "Putin",
+     "tot": "But one",
+     "klein": true
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "aanval",
+     "vorm": "raket",
+     "recht": true,
+     "vanaf": [
+      31.6,
+      60.8
+     ],
+     "plaats": [
+      24.73,
+      64.32
+     ],
+     "bij": "begin",
+     "raakBij": "shot",
+     "aantal": 1,
+     "onderschept": 1,
+     "maat": 0.13,
+     "tot": "Putin"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "jet",
+     "aantal": 2,
+     "beweging": "aankomst",
+     "vanaf": [
+      21.5,
+      61.6
+     ],
+     "plaats": [
+      24.3,
+      63.3
+     ],
+     "bij": "Finland",
+     "duur": 1.8,
+     "maat": 0.11,
+     "tot": "Putin"
+    },
+    {
+     "soort": "knal",
+     "plaats": [
+      25.98,
+      63.68
+     ],
+     "bij": "down",
+     "maat": 0.06,
+     "tot": "accident"
+    },
+    {
+     "soort": "vlag",
+     "land": "Rusland",
+     "vak": [
+      27,
+      50,
+      48,
+      68
+     ],
+     "bij": "Putin",
+     "tot": "But one"
+    },
+    {
+     "soort": "vlag",
+     "land": "Finland",
+     "bij": "Putin",
+     "tot": "But one"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      37.62,
+      55.75
+     ],
+     "plaats": [
+      24.94,
+      60.17
+     ],
+     "bij": "says",
+     "duur": 0.9,
+     "tot": "But one"
+    },
+    {
+     "soort": "boog",
+     "recht": true,
+     "vanaf": [
+      31.6,
+      60.8
+     ],
+     "plaats": [
+      25.98,
+      63.68
+     ],
+     "bij": "missile expert",
+     "tint": "rood",
+     "duur": 1.3
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      25.98,
+      63.68
+     ],
+     "straal": 120,
+     "bij": "route",
+     "tint": "rood",
+     "vulling": "puls",
+     "tot": "accident"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      25.5,
+      62.8
+     ],
+     "straal": 480,
+     "bij": "accident",
+     "tint": "oranje",
+     "vulling": "radar"
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "telefoon",
+     "bij": "says",
+     "tot": "But one"
+    },
+    {
+     "teken": "vraag",
+     "bij": "planned"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "brand",
+     "bij": "begin",
+     "titel": "Crash site, Finland",
+     "uitleg": "23 Dec",
+     "focus": [
+      0.52,
+      0.5
+     ],
+     "zoom": 1.25,
+     "tot": "Putin",
+     "uitsnedeVoor": "188baa86"
+    },
+    {
+     "beeld": "stubb",
+     "bij": "Putin",
+     "titel": "Finland's president",
+     "uitleg": "28 Dec",
+     "focus": [
+      0.58,
+      0.42
+     ],
+     "tot": "But one",
+     "uitsnedeVoor": "4ae5a466"
+    },
+    {
+     "beeld": "onderzoek",
+     "bij": "But one",
+     "titel": "Investigators arrive",
+     "uitleg": "25 Dec",
+     "focus": [
+      0.5,
+      0.6
+     ],
+     "uitsnedeVoor": "7a807ac5"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "headline",
+     "uitgever": "CNN",
+     "datum": "2026-12-29",
+     "kop": "Putin insists cruise missile that crossed into Finland malfunctioned; analysts are less sure",
+     "markeer": "analysts are less sure",
+     "url": "https://krdo.com/news/national-world/cnn-world/2026/12/29/putin-insists-cruise-missile-that-crossed-into-finland-malfunctioned-analysts-are-less-sure/",
+     "bij": "expert",
+     "tot": "accident"
+    }
+   ]
+  },
+  {
+   "id": "eu20",
+   "kop": "Bulgaria and Romania, twenty years in the EU",
+   "kernclaim": "Op 1 januari 2027 zijn Bulgarije en Roemenië twintig jaar lid van de EU. Hun economie groeide volgens de Europese Commissie tussen 2007 en 2025 met ongeveer 50 procent. Van de kandidaten is Montenegro het verst.",
+   "keuze": {
+    "door": "gebruiker",
+    "aangeleverd": [
+     "Geplakte samenvatting van een artikel van European Sting van 30 december over twintig jaar lidmaatschap"
+    ],
+    "wens": "Invalshoek over wat uitbreiding heeft opgeleverd en wat dat leert voor Oekraïne en de Westelijke Balkan",
+    "plek": 2
+   },
+   "verhaal": {
+    "vraag": "Wat levert twintig jaar EU een land op?",
+    "feit": "Beide economieën groeiden met ongeveer de helft",
+    "gevolg": "Nieuwe landen willen erbij, met Montenegro voorop",
+    "opening": "situatie",
+    "moment": "De Europese vlag boven het feest in Boekarest in de nacht van de toetreding",
+    "antwoordBij": "economies",
+    "gevoel": "plezier",
+    "speelrichting": "Vrolijk en licht, nieuwsgierig bij wie de volgende is"
+   },
+   "handeling": {
+    "eerst": "De vlaggen van Bulgarije en Roemenië rollen uit en twaalf sterren sluiten zich eromheen",
+    "verandert": "In Sofia en Boekarest groeien steden omhoog",
+    "eind": "Vanuit Montenegro en Oekraïne lopen lijnen naar Brussel"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "Commission marks 20 years of EU membership for Bulgaria and Romania",
+     "uitgever": "Europese Commissie via The European Sting",
+     "url": "https://europeansting.com/2026/12/30/commission-marks-20-years-of-eu-membership-for-bulgaria-and-romania/",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "Enlargement: Albania and Montenegro close two chapters each",
+     "uitgever": "Eunews",
+     "url": "https://www.eunews.it/en/2026/12/15/enlargement-albania-and-montenegro-close-17-chapters-under-the-irish-presidency/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-15"
+    },
+    {
+     "titel": "ルーマニアとブルガリアがEUに加盟 - ルーマニア",
+     "uitgever": "AFPBB News",
+     "url": "https://www.afpbb.com/articles/-/2161621",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2007-01-01"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "On Friday, Bulgaria and Romania celebrate twenty years in the European Union."
+    },
+    {
+     "tekst": "Since they joined, their economies have grown by about half."
+    },
+    {
+     "tekst": "Now others want in. Montenegro is closest. Ukraine is trying too."
+    }
+   ],
+   "accent": [
+    "celebrate",
+    "half",
+    "Montenegro",
+    "Ukraine"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       25.1,
+       44.3
+      ],
+      "breedte": 1250,
+      "kanteling": 36,
+      "draaiing": -4
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "Since",
+     "naar": {
+      "plaats": [
+       25.0,
+       44.2
+      ],
+      "breedte": 950,
+      "kanteling": 46,
+      "draaiing": 8
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "Now others",
+     "naar": {
+      "plaats": [
+       17.5,
+       47.0
+      ],
+      "breedte": 2700,
+      "kanteling": 34,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Bulgaria",
+     "plaats": [
+      26.0,
+      42.55
+     ],
+     "bij": "begin",
+     "tot": "Now others"
+    },
+    {
+     "naam": "Romania",
+     "plaats": [
+      24.2,
+      46.3
+     ],
+     "bij": "begin",
+     "tot": "Now others"
+    },
+    {
+     "naam": "Brussels",
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "Now others",
+     "klein": true
+    },
+    {
+     "naam": "Montenegro",
+     "plaats": [
+      19.26,
+      42.44
+     ],
+     "bij": "Montenegro",
+     "klein": true
+    },
+    {
+     "naam": "Ukraine",
+     "plaats": [
+      31.5,
+      49.3
+     ],
+     "bij": "Ukraine"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "vlag",
+     "land": "Bulgarije",
+     "bij": "begin",
+     "tot": "Montenegro"
+    },
+    {
+     "soort": "vlag",
+     "land": "Roemenië",
+     "bij": "begin",
+     "tot": "Montenegro"
+    },
+    {
+     "soort": "sterren",
+     "plaats": [
+      25.1,
+      44.3
+     ],
+     "straal": 390,
+     "vanStraal": 900,
+     "bij": "celebrate",
+     "duur": 1.5,
+     "eerder": 0.3,
+     "tot": "Now others"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      23.4,
+      42.75
+     ],
+     "bij": "Since",
+     "maat": 0.15,
+     "tot": "Now others"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      26.5,
+      44.75
+     ],
+     "bij": "economies",
+     "maat": 0.17,
+     "tot": "Now others"
+    },
+    {
+     "soort": "sterren",
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "straal": 330,
+     "bij": "Now others",
+     "duur": 0.8
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      19.26,
+      42.44
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "Montenegro",
+     "tint": "groen",
+     "duur": 0.9
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      30.52,
+      50.45
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "Ukraine",
+     "duur": 0.9
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "kalender",
+     "tekst": "JAN",
+     "bij": "Friday",
+     "tot": "Since"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "boekarest",
+     "bij": "begin",
+     "titel": "Bucharest, joining night",
+     "label": "File",
+     "uitleg": "2007",
+     "focus": [
+      0.6,
+      0.4
+     ],
+     "tot": "economies",
+     "uitsnedeVoor": "2fe39abf"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "boven": "Both economies",
+     "waarde": "+50%",
+     "onder": "about, from 2007 to 2025",
+     "bron": "Source: European Commission",
+     "bij": "economies",
+     "tot": "others"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "The European Sting",
+     "datum": "2026-12-30",
+     "kop": "Commission marks 20 years of EU membership for Bulgaria and Romania",
+     "markeer": "20 years of EU membership",
+     "url": "https://europeansting.com/2026/12/30/commission-marks-20-years-of-eu-membership-for-bulgaria-and-romania/",
+     "bij": "others"
+    }
+   ]
+  },
+  {
+   "id": "turkey",
+   "kop": "Turkey warns over Made in Europe",
+   "kernclaim": "De EU werkt aan regels waardoor publiek geld vooral naar producten uit Europa gaat. Turkije valt daar in de huidige voorstellen voor auto's buiten en vreest 53 procent minder auto-export naar de EU in 2030. Ondernemersvoorman Nail Olpak noemde op 30 december een eigen voorkeur voor Made in Türkiye een logische stap. Er is nog niets besloten.",
+   "keuze": {
+    "door": "gebruiker",
+    "aangeleverd": [
+     "Geplakte samenvatting van een artikel van Hürriyet Daily News van 30 december over Made in Europe"
+    ],
+    "wens": "Invalshoek of Europa zijn industrie kan beschermen zonder handelspartners van zich te vervreemden",
+    "plek": 3
+   },
+   "verhaal": {
+    "vraag": "Wie mag er meedoen met Made in Europe?",
+    "feit": "Turkije vreest dat meer dan de helft van zijn auto-export naar de EU verdwijnt",
+    "gevolg": "Turkse ondernemers dreigen met een eigen voorkeur",
+    "opening": "gevolg",
+    "moment": "De Turkse autofabriek die voor Europa kan bouwen maar misschien buiten de regels valt",
+    "antwoordBij": "left",
+    "gevoel": "verbazing",
+    "speelrichting": "Zakelijk en vlot, scherper bij de waarschuwing"
+   },
+   "handeling": {
+    "eerst": "Munten stromen vanuit Brussel naar een autofabriek in Europa",
+    "verandert": "De auto's uit Turkije rijden nog, maar de lijn naar Brussel breekt en er blijven er minder over",
+    "eind": "Het stempel Made in Türkiye komt op de Turkse fabriek"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "Türkiye may consider reciprocal measures over ‘Made in EU’ plan: DEİK’s Olpak",
+     "uitgever": "Hürriyet Daily News",
+     "url": "https://www.hurriyetdailynews.com/turkiye-may-consider-reciprocal-measures-over-made-in-eu-plan-deiks-olpak-231188",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "Türkiye plans countermeasures if excluded from EU’s ‘Made in Europe’ plan",
+     "uitgever": "Hürriyet Daily News",
+     "url": "https://www.hurriyetdailynews.com/turkiye-plans-countermeasures-if-excluded-from-eus-made-in-europe-plan-230995",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-25",
+     "opmerking": "Bron van de 53 procent, uit een presentatie van de Turkse minister van Handel"
+    },
+    {
+     "titel": "EU Made in Europe Advances With Turkey Outside Auto Rules",
+     "uitgever": "Bosphorus News",
+     "url": "https://www.bosphorusnews.com/article/turkey-made-in-europe-council-auto-rules",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-17"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "The EU wants public money to go to cars made in Europe."
+    },
+    {
+     "tekst": "Turkey builds cars for Europe too, but could be left out."
+    },
+    {
+     "tekst": "It fears car exports to the EU will drop by more than half."
+    },
+    {
+     "tekst": "A business leader warns: then we may choose Made in Turkey."
+    }
+   ],
+   "accent": [
+    "Europe",
+    "left",
+    "half",
+    "warns",
+    "Turkey"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       8.6,
+       49.8
+      ],
+      "breedte": 1300,
+      "kanteling": 42,
+      "draaiing": -4
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "Turkey",
+     "naar": {
+      "plaats": [
+       24.0,
+       44.6
+      ],
+      "breedte": 2500,
+      "kanteling": 38,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "A business",
+     "naar": {
+      "plaats": [
+       29.6,
+       40.2
+      ],
+      "breedte": 900,
+      "kanteling": 46,
+      "draaiing": 8
+     },
+     "duur": 1.2,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Brussels",
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "begin",
+     "tot": "Turkey",
+     "klein": true
+    },
+    {
+     "naam": "Türkiye",
+     "plaats": [
+      34.6,
+      38.9
+     ],
+     "bij": "builds",
+     "tot": "A business",
+     "klein": true
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "fabriek",
+     "plaats": [
+      11.6,
+      49.4
+     ],
+     "bij": "begin",
+     "maat": 0.24,
+     "tot": "Turkey"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 8,
+     "beweging": "stroom",
+     "vanaf": [
+      4.35,
+      50.85
+     ],
+     "plaats": [
+      11.0,
+      49.6
+     ],
+     "bij": "begin",
+     "duur": 1.8,
+     "maat": 0.075,
+     "tot": "Turkey"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 4,
+     "beweging": "cirkel",
+     "plaats": [
+      11.6,
+      49.2
+     ],
+     "bij": "cars",
+     "spreiding": 2.4,
+     "maat": 0.08,
+     "tot": "Turkey"
+    },
+    {
+     "soort": "vlag",
+     "land": "Turkije",
+     "bij": "Turkey",
+     "tot": "A business"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "fabriek",
+     "plaats": [
+      29.2,
+      40.2
+     ],
+     "bij": "builds",
+     "maat": 0.17,
+     "tot": "A business"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 8,
+     "beweging": "stroom",
+     "vanaf": [
+      28.4,
+      41.0
+     ],
+     "plaats": [
+      13.5,
+      48.3
+     ],
+     "bij": "Turkey",
+     "duur": 3.2,
+     "maat": 0.085,
+     "tot": "drop"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      29.0,
+      41.0
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "but",
+     "duur": 0.6,
+     "breekBij": "left",
+     "tot": "drop"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 3,
+     "beweging": "stroom",
+     "vanaf": [
+      28.4,
+      41.0
+     ],
+     "plaats": [
+      13.5,
+      48.3
+     ],
+     "bij": "drop",
+     "duur": 3.2,
+     "maat": 0.085,
+     "tot": "A business"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "fabriek",
+     "plaats": [
+      29.4,
+      40.35
+     ],
+     "bij": "A business",
+     "maat": 0.24
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "auto",
+     "aantal": 5,
+     "beweging": "cirkel",
+     "plaats": [
+      29.4,
+      40.2
+     ],
+     "bij": "A business",
+     "spreiding": 2.6,
+     "maat": 0.09
+    },
+    {
+     "soort": "stempel",
+     "plaats": [
+      29.4,
+      40.2
+     ],
+     "tekst": "MADE IN TÜRKIYE",
+     "tint": "groen",
+     "bij": "choose",
+     "dy": 150
+    }
+   ],
+   "tekens": [],
+   "vensters": [
+    {
+     "beeld": "togg",
+     "bij": "Turkey",
+     "titel": "Car factory, Türkiye",
+     "label": "File",
+     "uitleg": "2024",
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "tot": "drop",
+     "uitsnedeVoor": "394ac1ff"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "headline",
+     "uitgever": "Bosphorus News",
+     "datum": "2026-12-17",
+     "kop": "EU Made in Europe Advances With Turkey Outside Auto Rules",
+     "markeer": "Turkey Outside Auto Rules",
+     "url": "https://www.bosphorusnews.com/article/turkey-made-in-europe-council-auto-rules",
+     "bij": "begin",
+     "tot": "Turkey"
+    },
+    {
+     "soort": "cijfer",
+     "boven": "Turkish forecast for 2030",
+     "waarde": "-53%",
+     "onder": "car exports to the EU",
+     "bron": "Source: Turkish trade ministry via Hürriyet",
+     "bij": "drop",
+     "tot": "business"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "Hürriyet Daily News",
+     "datum": "2026-12-30",
+     "kop": "Türkiye may consider reciprocal measures over ‘Made in EU’ plan: DEİK’s Olpak",
+     "markeer": "reciprocal measures",
+     "url": "https://www.hurriyetdailynews.com/turkiye-may-consider-reciprocal-measures-over-made-in-eu-plan-deiks-olpak-231188",
+     "bij": "business"
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "kop": "Last big payout from Europe's recovery fund",
+   "kernclaim": "De Europese Commissie betaalde op 28 december ruim 33 miljard euro aan Italië, Roemenië en Slowakije, de laatste geplande betalingen uit het herstelfonds. In Italië ging een deel naar het spoor. De leningen worden tot 2058 afgelost.",
+   "keuze": {
+    "door": "gebruiker",
+    "aangeleverd": [
+     "Geplakte samenvatting van een artikel van European Sting van 29 december over de laatste herstelbetalingen"
+    ],
+    "wens": "Invalshoek wat gezamenlijke Europese financiering heeft opgeleverd en wat er na NextGenerationEU komt",
+    "plek": 4,
+    "buitenPeriode": "De betaling was op 28 december, het artikel verscheen op 29 december. De gebruiker koos op 30 december voor meenemen toen dit werd voorgelegd"
+   },
+   "verhaal": {
+    "vraag": "Waar ging al dat geleende geld heen?",
+    "feit": "Ruim 33 miljard euro in één dag aan drie landen",
+    "gevolg": "Europa betaalt tot 2058 terug",
+    "opening": "feit",
+    "moment": "De tunnel waar het geld in ging",
+    "antwoordBij": "thirty-three",
+    "gevoel": "nieuwsgierigheid",
+    "speelrichting": "Rustig uitleggen, met een korte verbazing bij het jaartal"
+   },
+   "handeling": {
+    "eerst": "Munten stromen vanuit Brussel naar Italië, Roemenië en Slowakije",
+    "verandert": "In Noord-Italië rijden treinen over de nieuwe lijn",
+    "eind": "De munten rollen terug naar Brussel"
+   },
+   "gebeurtenisdatum": "2026-12-28",
+   "bronnen": [
+    {
+     "titel": "Commission disburses more than €33 billion in final payments to Italy, Romania and Slovakia, closing a landmark chapter in Europe's recovery and transformation",
+     "uitgever": "Europese Commissie via The European Sting",
+     "url": "https://europeansting.com/2026/12/29/commission-disburses-more-than-e33-billion-in-final-payments-to-italy-romania-and-slovakia-closing-a-landmark-chapter-in-europes-recovery-and-transformation/",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Italy receives €28.4b as EU pandemic recovery payments near completion",
+     "uitgever": "The Brussels Times",
+     "url": "https://www.brusselstimes.com/eu-affairs/2466015/italy-receives-e28-4b-as-eu-pandemic-recovery-payments-near-completion",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28",
+     "opmerking": "De pagina noemt geen datum, wel dat de Commissie dit maandag meldde"
+    },
+    {
+     "titel": "Pnrr, Fs: 25 miliardi di investimenti e tutti i target raggiunti. In Liguria avanti il Terzo Valico dei Giovi",
+     "uitgever": "Telenord",
+     "url": "https://telenord.it/pnrr-fs-25-miliardi-investimenti-tutti-target-raggiunti-111324",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-11-15"
+    },
+    {
+     "titel": "NextGenerationEU",
+     "uitgever": "Europese Commissie",
+     "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/eu-borrower-investor-relations/nextgenerationeu_en",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-30",
+     "opmerking": "Doorlopende pagina zonder datum, geraadpleegd op 30 december 2026"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "After the pandemic, EU countries borrowed money together."
+    },
+    {
+     "tekst": "This week came the last big payout: thirty-three billion euros for Italy, Romania and Slovakia."
+    },
+    {
+     "tekst": "In Italy, it helped build railways."
+    },
+    {
+     "tekst": "Paying it back takes until twenty fifty-eight."
+    }
+   ],
+   "accent": [
+    "together",
+    "thirty-three",
+    "billion",
+    "railways",
+    "twenty",
+    "fifty-eight"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       12.0,
+       47.6
+      ],
+      "breedte": 2100,
+      "kanteling": 38,
+      "draaiing": -4
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "This week",
+     "naar": {
+      "plaats": [
+       14.5,
+       46.6
+      ],
+      "breedte": 2500,
+      "kanteling": 40,
+      "draaiing": 4
+     },
+     "duur": 1.2,
+     "aankomst": false
+    },
+    {
+     "op": "In Italy",
+     "naar": {
+      "plaats": [
+       9.3,
+       44.9
+      ],
+      "breedte": 330,
+      "kanteling": 50,
+      "draaiing": -8
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "Paying",
+     "naar": {
+      "plaats": [
+       13.0,
+       47.4
+      ],
+      "breedte": 2400,
+      "kanteling": 36,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Brussels",
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "begin",
+     "tot": "In Italy",
+     "klein": true,
+     "boven": true
+    },
+    {
+     "naam": "Italy",
+     "plaats": [
+      15.4,
+      40.6
+     ],
+     "bij": "Italy",
+     "tot": "In Italy"
+    },
+    {
+     "naam": "Romania",
+     "plaats": [
+      25.0,
+      47.0
+     ],
+     "bij": "Romania",
+     "tot": "In Italy"
+    },
+    {
+     "naam": "Slovakia",
+     "plaats": [
+      19.4,
+      49.6
+     ],
+     "bij": "Slovakia",
+     "tot": "In Italy"
+    },
+    {
+     "naam": "Genoa",
+     "plaats": [
+      8.93,
+      44.41
+     ],
+     "bij": "In Italy",
+     "tot": "Paying",
+     "klein": true
+    },
+    {
+     "naam": "Milan",
+     "plaats": [
+      9.19,
+      45.46
+     ],
+     "bij": "In Italy",
+     "tot": "Paying",
+     "klein": true,
+     "boven": true
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "sterren",
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "straal": 260,
+     "bij": "begin",
+     "duur": 1.0,
+     "tot": "In Italy"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      12.5,
+      41.9
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "countries",
+     "duur": 0.7,
+     "tot": "This week"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      26.1,
+      44.43
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "borrowed",
+     "duur": 0.7,
+     "tot": "This week"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      21.0,
+      52.2
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "money",
+     "duur": 0.7,
+     "tot": "This week"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -3.7,
+      40.4
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "together",
+     "duur": 0.6,
+     "tot": "This week"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 9,
+     "beweging": "stroom",
+     "vanaf": [
+      4.35,
+      50.85
+     ],
+     "plaats": [
+      12.5,
+      42.4
+     ],
+     "bij": "last",
+     "duur": 2.0,
+     "maat": 0.085,
+     "tot": "In Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 5,
+     "beweging": "stroom",
+     "vanaf": [
+      4.35,
+      50.85
+     ],
+     "plaats": [
+      25.0,
+      45.2
+     ],
+     "bij": "Romania",
+     "duur": 1.8,
+     "maat": 0.07,
+     "tot": "In Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 4,
+     "beweging": "stroom",
+     "vanaf": [
+      4.35,
+      50.85
+     ],
+     "plaats": [
+      18.6,
+      48.5
+     ],
+     "bij": "Slovakia",
+     "duur": 1.5,
+     "maat": 0.06,
+     "tot": "In Italy"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "trein",
+     "aantal": 2,
+     "beweging": "stroom",
+     "vanaf": [
+      8.93,
+      44.3
+     ],
+     "plaats": [
+      9.2,
+      45.6
+     ],
+     "bij": "In Italy",
+     "duur": 2.6,
+     "maat": 0.1,
+     "tot": "Paying"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      8.93,
+      44.41
+     ],
+     "plaats": [
+      9.19,
+      45.46
+     ],
+     "bij": "In Italy",
+     "tint": "groen",
+     "duur": 0.8,
+     "tot": "Paying"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 9,
+     "beweging": "stroom",
+     "vanaf": [
+      12.5,
+      42.4
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "Paying",
+     "duur": 2.4,
+     "maat": 0.085
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "munt",
+     "aantal": 6,
+     "beweging": "stroom",
+     "vanaf": [
+      25.0,
+      45.2
+     ],
+     "plaats": [
+      4.35,
+      50.85
+     ],
+     "bij": "back",
+     "duur": 2.4,
+     "maat": 0.07
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "kalender",
+     "tekst": "2058",
+     "bij": "until"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "vlaggen",
+     "bij": "begin",
+     "titel": "Italian and EU flags",
+     "label": "Illustrative image",
+     "focus": [
+      0.5,
+      0.75
+     ],
+     "tot": "thirty-three",
+     "uitsnedeVoor": "00cedd92"
+    },
+    {
+     "beeld": "tunnel",
+     "bij": "In Italy",
+     "titel": "Rail tunnel near Genoa",
+     "label": "File",
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "tot": "until",
+     "uitsnedeVoor": "74e24241"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "boven": "Final payments",
+     "waarde": "€33 billion",
+     "onder": "to three countries",
+     "bron": "Source: European Commission",
+     "bij": "thirty-three",
+     "tot": "In Italy"
+    },
+    {
+     "soort": "cijfer",
+     "boven": "Repayment runs until",
+     "waarde": "2058",
+     "onder": "starting in 2028",
+     "bron": "Source: European Commission",
+     "bij": "until"
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "kop": "Blackouts in Ukraine before a truce",
+   "kernclaim": "Rusland viel in de nacht van 29 op 30 december de Oekraïense energievoorziening aan. Volgens president Zelensky zaten meer dan 420.000 huishoudens zonder stroom. In Kryvy Rih zaten 223 mijnwerkers vast en zij zijn allemaal gered. Op 30 december begon een ruil van 1.400 gevangenen en 's avonds moet een bestand van 48 uur ingaan.",
+   "keuze": {
+    "door": "gebruiker",
+    "aangeleverd": [
+     "Geplakte samenvatting zonder bron over Russische aanvallen op de energievoorziening, de gevangenenruil en de bestanden"
+    ],
+    "wens": "Invalshoek wat dit betekent voor energiezekerheid, steun aan Oekraïne en de Europese veiligheid",
+    "plek": 5
+   },
+   "verhaal": {
+    "vraag": "Wat gebeurt er als een hele stad zonder stroom valt?",
+    "feit": "223 mijnwerkers zaten onder de grond vast en kwamen er allemaal uit",
+    "gevolg": "Er is een kort bestand afgesproken en er komen gevangenen vrij",
+    "opening": "feit",
+    "moment": "Het licht gaat uit terwijl er 223 mensen in de mijn zitten",
+    "antwoordBij": "stuck",
+    "gevoel": "ernst",
+    "speelrichting": "Beheerst bij de aanval, opgelucht bij de redding, voorzichtig hoopvol aan het eind"
+   },
+   "handeling": {
+    "eerst": "Raketten en drones slaan in op Oekraïne en de stad gaat op zwart",
+    "verandert": "De camera zakt naar Kryvy Rih, waar de mijn donker is en daarna iedereen gered is",
+    "eind": "Groene lijnen lopen vanuit Belarus naar Kyiv en Moskou"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "Russia knocks out power and water supply in parts of Ukraine ahead of PoW swap and brief truce",
+     "uitgever": "AP via CP24",
+     "url": "https://www.cp24.com/news/world/2026/12/30/russia-knocks-out-power-and-water-supply-in-parts-of-ukraine-ahead-of-pow-swap-and-brief-truce/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "Massive prisoner swap begins as Russia batters Ukraine ahead of holiday truce",
+     "uitgever": "NBC News",
+     "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-miners-trapped-us-christmas-ceasefire-prisoner-swap-rcna617019",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "Russia bombards Kyiv with missiles hours before 2nd holiday ceasefire",
+     "uitgever": "ABC News",
+     "url": "https://abcnews.com/International/russia-bombards-kyiv-missiles-hours-2nd-holiday-ceasefire/story?id=139255932",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "Honderden Oekraïense mijnwerkers vast na Russische aanval, één dode bij Kyiv",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645828",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Russia hit Ukraine's power grid again. Kyiv says over four hundred thousand homes went dark."
+    },
+    {
+     "tekst": "In one city, two hundred twenty-three miners got stuck underground. All of them made it out."
+    },
+    {
+     "tekst": "Now a two-day truce should begin, and fourteen hundred prisoners are being swapped."
+    },
+    {
+     "tekst": "Follow for more."
+    }
+   ],
+   "accent": [
+    "hit",
+    "dark",
+    "stuck",
+    "out",
+    "truce",
+    "swapped"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       32.2,
+       48.9
+      ],
+      "breedte": 1600,
+      "kanteling": 42,
+      "draaiing": -4
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "In one",
+     "naar": {
+      "plaats": [
+       33.39,
+       47.91
+      ],
+      "breedte": 300,
+      "kanteling": 50,
+      "draaiing": 8
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "Now a",
+     "naar": {
+      "plaats": [
+       32.6,
+       52.6
+      ],
+      "breedte": 1700,
+      "kanteling": 38,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "Follow",
+     "naar": {
+      "plaats": [
+       15,
+       30
+      ],
+      "breedte": 15500,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.5
+     },
+     "duur": 1.0,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Kyiv",
+     "plaats": [
+      30.52,
+      50.0
+     ],
+     "bij": "begin",
+     "tot": "In one",
+     "klein": true
+    },
+    {
+     "naam": "Kryvyi Rih",
+     "plaats": [
+      33.39,
+      47.91
+     ],
+     "bij": "In one",
+     "tot": "Now a",
+     "klein": true
+    },
+    {
+     "naam": "Belarus",
+     "plaats": [
+      28.2,
+      53.6
+     ],
+     "bij": "Now a",
+     "tot": "Follow"
+    },
+    {
+     "naam": "Kyiv",
+     "plaats": [
+      30.52,
+      50.45
+     ],
+     "bij": "Now a",
+     "tot": "Follow",
+     "klein": true
+    },
+    {
+     "naam": "Moscow",
+     "plaats": [
+      37.62,
+      55.75
+     ],
+     "bij": "Now a",
+     "tot": "Follow",
+     "klein": true
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      30.5,
+      50.8
+     ],
+     "bij": "begin",
+     "maat": 0.19,
+     "donkerBij": "went",
+     "tot": "In one"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      35.6,
+      48.0
+     ],
+     "bij": "begin",
+     "maat": 0.16,
+     "donkerBij": "dark",
+     "tot": "In one"
+    },
+    {
+     "soort": "aanval",
+     "vorm": "raket",
+     "vanaf": [
+      38.6,
+      52.0
+     ],
+     "plaats": [
+      31.2,
+      50.7
+     ],
+     "bij": "begin",
+     "eerder": 0.6,
+     "raakBij": "hit",
+     "aantal": 5,
+     "onderschept": 2,
+     "spreiding": 3,
+     "maat": 0.09,
+     "tot": "In one"
+    },
+    {
+     "soort": "aanval",
+     "vorm": "drone",
+     "vanaf": [
+      38.6,
+      45.4
+     ],
+     "plaats": [
+      35.4,
+      47.9
+     ],
+     "bij": "begin",
+     "raakBij": "again",
+     "aantal": 4,
+     "onderschept": 2,
+     "spreiding": 2.4,
+     "maat": 0.08,
+     "tot": "In one"
+    },
+    {
+     "soort": "bouwsel",
+     "vorm": "fabriek",
+     "plaats": [
+      33.42,
+      48.0
+     ],
+     "bij": "In one",
+     "maat": 0.32,
+     "donkerBij": "stuck",
+     "tot": "Now a"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      33.42,
+      47.96
+     ],
+     "straal": 62,
+     "bij": "miners",
+     "tint": "oranje",
+     "vulling": "puls",
+     "tot": "All of"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      33.42,
+      47.96
+     ],
+     "straal": 62,
+     "bij": "All of",
+     "tint": "licht",
+     "vulling": "puls",
+     "tot": "Now a"
+    },
+    {
+     "soort": "stempel",
+     "plaats": [
+      33.42,
+      48.0
+     ],
+     "tekst": "ALL 223 SAFE",
+     "tint": "groen",
+     "bij": "made",
+     "dy": 175,
+     "tot": "Now a"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      29.2,
+      53.2
+     ],
+     "straal": 190,
+     "bij": "truce",
+     "tint": "licht",
+     "vulling": "puls",
+     "tot": "Follow"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      29.2,
+      53.2
+     ],
+     "plaats": [
+      30.52,
+      50.45
+     ],
+     "bij": "Now a",
+     "tint": "groen",
+     "duur": 1.0,
+     "tot": "Follow"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      29.2,
+      53.2
+     ],
+     "plaats": [
+      37.62,
+      55.75
+     ],
+     "bij": "truce",
+     "tint": "groen",
+     "duur": 1.0,
+     "tot": "Follow"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "vrachtwagen",
+     "aantal": 3,
+     "beweging": "stroom",
+     "vanaf": [
+      29.2,
+      53.2
+     ],
+     "plaats": [
+      30.5,
+      50.7
+     ],
+     "bij": "fourteen",
+     "duur": 2.2,
+     "maat": 0.09,
+     "tot": "Follow"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "vrachtwagen",
+     "aantal": 3,
+     "beweging": "stroom",
+     "vanaf": [
+      29.2,
+      53.2
+     ],
+     "plaats": [
+      37.2,
+      55.6
+     ],
+     "bij": "fourteen",
+     "duur": 2.6,
+     "maat": 0.09,
+     "tot": "Follow"
+    }
+   ],
+   "tekens": [
+    {
+     "teken": "klok",
+     "bij": "truce",
+     "tot": "Follow"
+    }
+   ],
+   "vensters": [
+    {
+     "beeld": "kyiv",
+     "bij": "begin",
+     "titel": "Kyiv, last night",
+     "uitleg": "30 Dec",
+     "focus": [
+      0.55,
+      0.55
+     ],
+     "tot": "over",
+     "uitsnedeVoor": "8142dfd0"
+    },
+    {
+     "beeld": "mijn",
+     "bij": "In one",
+     "titel": "Mine in Kryvyi Rih",
+     "label": "File",
+     "uitleg": "2010",
+     "focus": [
+      0.55,
+      0.4
+     ],
+     "tot": "Now a",
+     "uitsnedeVoor": "0764ea19"
+    }
+   ],
+   "kaartjes": [
+    {
+     "soort": "cijfer",
+     "boven": "More than",
+     "waarde": "420,000",
+     "onder": "homes without power",
+     "bron": "Source: President Zelenskyy via AP",
+     "bij": "over",
+     "tot": "In one"
+    },
+    {
+     "soort": "headline",
+     "uitgever": "NBC News",
+     "datum": "2026-12-30",
+     "kop": "Massive prisoner swap begins as Russia batters Ukraine ahead of holiday truce",
+     "markeer": "prisoner swap begins",
+     "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-miners-trapped-us-christmas-ceasefire-prisoner-swap-rcna617019",
+     "bij": "Now a",
+     "tot": "fourteen"
+    },
+    {
+     "soort": "cijfer",
+     "boven": "In two days",
+     "waarde": "1,400",
+     "onder": "prisoners, 700 from each side",
+     "bron": "Source: AP",
+     "bij": "fourteen",
+     "tot": "Follow"
+    }
+   ]
+  }
+ ]
+}

@@ -11,15 +11,16 @@ import {gebouwVlakken, schaduwvlek, teken3d, VAART, vlakken, VLIEGT, type Bouwse
  */
 type Duur = {van: number; tot: number; dooft?: boolean};
 export type Eenheden = Duur & {soort: 'eenheden'; vorm: Vorm; aantal: number; beweging: 'aankomst' | 'stroom' | 'cirkel' | 'opstelling'; plaats: Plat; vanaf?: Plat; duur: number; spreiding: number; maat: number; kleur?: string; hoogte: number; stopVan: number; richting?: number};
-export type Aanval = Duur & {soort: 'aanval'; vorm: 'raket' | 'drone' | 'jet'; vanaf: Plat; plaats: Plat; aantal: number; onderschept: number; raakVan: number; spreiding: number; maat: number; kleur?: string};
+export type Aanval = Duur & {soort: 'aanval'; vorm: 'raket' | 'drone' | 'jet'; vanaf: Plat; plaats: Plat; aantal: number; onderschept: number; recht?: boolean; raakVan: number; spreiding: number; maat: number; kleur?: string};
 export type Knal = Duur & {soort: 'knal'; plaats: Plat; maat: number; rook: boolean};
-export type Boog = Duur & {soort: 'boog'; vanaf: Plat; plaats: Plat; duur: number; tint: 'licht' | 'rood' | 'groen'; breekVan: number};
+export type Boog = Duur & {soort: 'boog'; vanaf: Plat; plaats: Plat; duur: number; tint: 'licht' | 'rood' | 'groen'; recht?: boolean; breekVan: number};
 export type Zone = Duur & {soort: 'zone'; plaats: Plat; straal: number; tint: 'rood' | 'licht' | 'blauw' | 'oranje'; vulling: 'puls' | 'radar' | 'sneeuw' | 'regen'};
 export type Storm = Duur & {soort: 'storm'; plaats: Plat; naar?: Plat; duur: number; straal: number};
 export type Bouw = Duur & {soort: 'bouwsel'; vorm: Bouwsel; plaats: Plat; maat: number; richting: number; brandVan: number; donkerVan: number};
 export type Stempel = Duur & {soort: 'stempel'; plaats: Plat; tekst: string; tint: 'rood' | 'groen'; dy: number};
 export type Meteoren = Duur & {soort: 'meteoren'; plaats: Plat; straal: number; aantal: number};
-export type Verhaal = Meteoren | Eenheden | Aanval | Knal | Boog | Zone | Storm | Bouw | Stempel;
+export type Sterren = Duur & {soort: 'sterren'; plaats: Plat; straal: number; vanStraal?: number; duur: number};
+export type Verhaal = Sterren | Meteoren | Eenheden | Aanval | Knal | Boog | Zone | Storm | Bouw | Stempel;
 export const isVerhaal = (o: {soort: string}): o is Verhaal => (VERHAAL as readonly string[]).includes(o.soort);
 type Teken = {x: Doek; lens: Lens; f: number};
 
@@ -201,7 +202,7 @@ const eenheden = ({x, lens, f}: Teken, o: Eenheden) => {
 const aanval = ({x, lens, f}: Teken, o: Aanval) => {
   const maat = inKm(lens, o.maat);
   const afstand = km(o.vanaf, o.plaats);
-  const top = afstand * (o.vorm === 'raket' ? 0.26 : 0.1);
+  const top = o.recht ? 0 : afstand * (o.vorm === 'raket' ? 0.26 : 0.1);
   const straal = maat * 0.85;
   const vlucht = Math.max(10, o.raakVan - o.van);
   const banen = Array.from({length: o.aantal}, (_, i) => {
@@ -266,7 +267,7 @@ const boog = ({x, lens, f}: Teken, o: Boog) => {
   const p = verloop(f, o.van, o.van + o.duur * FPS);
   const uit = 1 - klem((f - o.tot + 10) / 10);
   const rgb = TINT[o.tint];
-  const punt = (q: number) => projecteer(lens, bolHoog(...tussenpunt(o.vanaf, o.plaats, q), Math.sin(q * Math.PI) * Math.min(1100, afstand * 0.17)));
+  const punt = (q: number) => projecteer(lens, bolHoog(...tussenpunt(o.vanaf, o.plaats, q), o.recht ? 0 : Math.sin(q * Math.PI) * Math.min(1100, afstand * 0.17)));
   const N = 70;
   const stuk = f >= o.breekVan;
   for (const [dik, a] of [[20, 0.2], [10, 0.4], [4.5, 1]] as const) {
@@ -452,6 +453,41 @@ const meteoren = ({x, lens, f}: Teken, o: Meteoren) => {
   }
 };
 
+/** De twaalf sterren van de Europese vlag. Ze sluiten zich om een plek of maken ruimte, en blijven langzaam ronddraaien. */
+const sterren = ({x, lens, f}: Teken, o: Sterren) => {
+  const t = f - o.van;
+  const p = verloop(t, 0, o.duur * FPS);
+  const straal = (o.vanStraal ?? o.straal * 2.4) * (1 - p) + o.straal * p;
+  const zicht = klem(t / 8) * (1 - klem((f - o.tot + 8) / 8));
+  for (let i = 0; i < 12; i++) {
+    const h = (i / 12) * 2 * Math.PI - t * 0.011 - (1 - p) * 1.1;
+    const s = projecteer(lens, bol(...schuif(o.plaats, Math.cos(h) * straal, Math.sin(h) * straal)));
+    if (!s) continue;
+    const r = 34 * (1 + 0.09 * Math.sin(f / 7 + i * 1.3));
+    const vorm = (dx: number, dy: number) => {
+      x.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const g = -Math.PI / 2 + (k * Math.PI) / 5;
+        const q = k % 2 ? r * 0.42 : r;
+        x.lineTo(s[0] + dx + Math.cos(g) * q, s[1] + dy + Math.sin(g) * q);
+      }
+      x.closePath();
+    };
+    gloed(x, s, r * 2.1, '255,206,60', 0.45 * zicht);
+    x.globalAlpha = zicht;
+    vorm(4, 7);
+    x.fillStyle = 'rgba(3,9,16,.55)';
+    x.fill();
+    vorm(0, 0);
+    x.fillStyle = '#FFCC1A';
+    x.fill();
+    x.strokeStyle = '#8A6400';
+    x.lineWidth = 2.5;
+    x.stroke();
+    x.globalAlpha = 1;
+  }
+};
+
 export const tekenVerhaal = (l: Teken, o: Verhaal) => {
   if (o.soort === 'eenheden') eenheden(l, o);
   else if (o.soort === 'aanval') aanval(l, o);
@@ -461,5 +497,6 @@ export const tekenVerhaal = (l: Teken, o: Verhaal) => {
   else if (o.soort === 'storm') storm(l, o);
   else if (o.soort === 'bouwsel') bouw(l, o);
   else if (o.soort === 'meteoren') meteoren(l, o);
+  else if (o.soort === 'sterren') sterren(l, o);
   else stempel(l, o);
 };
