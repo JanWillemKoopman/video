@@ -6,7 +6,7 @@ import {VOORBEELDEN, vulAan} from '../scripts/geoeffecten-voorbeelden.ts';
 import {maakKlok} from '../scripts/proefbank.ts';
 import {afleveringSchema, geobestanden, type Aflevering} from '../src/aflevering.ts';
 import {controleerGeo, langsteFout} from '../src/geo/controle.ts';
-import {gegevensSchema, keurGegevens} from '../src/geo/gegevens.ts';
+import {gegevensSchema, keurGegevens, vulVisual} from '../src/geo/gegevens.ts';
 import {geoOpKlok} from '../src/geo/klok.ts';
 import {alleLabels, LETTER, strookDoos, strookVan} from '../src/geo/labels.ts';
 import {landVorm, maakKlaar, type Bestanden} from '../src/geo/plan.ts';
@@ -175,4 +175,12 @@ test('de weekaflevering met geografische effecten houdt tekst, stem, tijden en b
   // De documentatie noemt een effect alleen getest in een aflevering als dat ook zo is.
   const uitleg = readFileSync('docs/map-effects.md', 'utf8');
   for (const g of GEOEFFECTEN) assert.equal(new RegExp(`### ${g.nr} [\\s\\S]*?\\*\\*Status\\.\\*\\* In een echte aflevering`).exec(uitleg)?.[0].split('###').length === 2, nummers.has(g.nr), g.nr);
+});
+
+test('een kerncijfer noemt de eenheid nooit twee keer', () => {
+  const g = (soort: string, eenheid: string, maat: object) => ({titel: 'Total', soort, eenheid, periode: '28 Dec 2026', maat, totaal: 33.6, waarden: [], herkomst: {bron: 'Test'}});
+  const onder = (...a: [string, string, object]) => vulVisual({soort: 'kerncijfer'}, g(...a)).eenheid;
+  assert.equal(onder('bedrag', 'billion euros', {voor: '€', na: 'bn'}), '28 Dec 2026');
+  assert.equal(onder('percentage', '% of the labour force', {na: '%'}), 'of the labour force');
+  assert.equal(onder('aantal', 'children', {}), 'children');
 });

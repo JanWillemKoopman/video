@@ -46,6 +46,7 @@ npm run studio -- --props='{"naam":"<naam>","theme":"NOS"}'
 | `src/themas/register.ts` | De lijst met thema's |
 | `src/plan.ts` | De aflevering omgerekend naar frames. Elk thema krijgt hetzelfde plan |
 | `src/kaart/penseel.ts` | Kleuren en materialen voor alles wat op de kaart beweegt, met de waarden van `default` |
+| `src/geo/` | De geografische effecten. Eén tekenlaag, met de kleuren en letters van elk thema |
 | `src/themas/default/` | De compositie van `default`. De lagen staan in `src/lagen/`, de kleuren in `src/thema.ts` |
 | `src/themas/nos/` | Alles van `NOS` |
 

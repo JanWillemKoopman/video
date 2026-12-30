@@ -6,3 +6,4 @@ uitvoer/
 public/beeld/*/prive/
 __pycache__/
 .venv/
+public/geo/geoeffecten-*/

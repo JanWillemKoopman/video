@@ -73,7 +73,8 @@ export const vulVisual = (v: Los, g: Los): Los => {
     case 'ring': return {titel: g.titel, bron: kop.bron, totaal: g.totaal ?? 100, delen: groot, ...v};
     case 'trend': return {boven: g.titel, ...kop, punten: rij, ...v};
     case 'versus': return {...kop, links: rij[0], rechts: rij[1], ...v};
-    case 'kerncijfer': return {boven: g.titel, eenheid: g.eenheid, bron: kop.bron, waarde: toon(Number(deel ? deel.waarde : g.totaal), maat), ...v};
+    // Staat de eenheid al aan het getal vast, zoals bij €33.6bn of 25%, dan komt hij er niet nog eens onder.
+    case 'kerncijfer': return {boven: g.titel, eenheid: (g.soort === 'bedrag' && maat?.na ? '' : maat?.na === '%' ? String(g.eenheid).replace(/^%\s*/, '') : g.eenheid) || g.periode, bron: kop.bron, waarde: toon(Number(deel ? deel.waarde : g.totaal), maat), ...v};
     default: return v;
   }
 };
