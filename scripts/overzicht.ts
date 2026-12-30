@@ -5,13 +5,13 @@
  *   node scripts/overzicht.ts 2026-12-30-dag
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
-import {afleveringSchema, BERICHTEN, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {ACTIES, afleveringSchema, BERICHTEN, MAXDUUR, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
-  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]}[]};
+  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
@@ -47,7 +47,21 @@ const antwoorden = scenes.map((s, i) => {
 console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren, antwoorden));
 console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. De grens is ${MAXDUUR} s.\n`);
 
+/** De animaties op de kaart onder elkaar, zodat je ziet of ze het nieuws naspelen en onderling verschillen. */
+const acties = scenes.map((s) => [...new Set((s.objecten ?? []).filter((o) => ACTIES.includes(o.soort) || o.onthulBij).map((o) => o.soort))]);
+console.log('Animatie op de kaart');
+scenes.forEach((s, i) => {
+  const h = s.handeling;
+  console.log(`${i + 1}. ${acties[i].join(', ') || (s.zonderKaartactie ? `geen, want ${s.zonderKaartactie}` : 'ONTBREEKT')}${acties[i].length && h ? `\n   Eerst: ${h.eerst}\n   Dan: ${h.verandert}\n   Eind: ${h.eind}` : ''}`);
+});
+console.log('');
+
 const letOp: string[] = [];
+scenes.forEach((s, i) => {
+  if (!acties[i].length) letOp.push(`Bericht ${i + 1} heeft geen animatie op de kaart. ${s.zonderKaartactie ? 'Is er echt geen plek of handeling om na te spelen?' : 'Kies of bouw er een, zie docs/regie.md.'}`);
+  const zelfde = scenes.findIndex((_, j) => j < i && acties[j].length > 0 && acties[j].join() === acties[i].join());
+  if (zelfde >= 0) letOp.push(`Bericht ${zelfde + 1} en ${i + 1} hebben dezelfde animatie op de kaart. Past er bij een van de twee iets eigens?`);
+});
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
 if (totaal > MAXDUUR) letOp.push('Te lang. Schrap inhoud bij het bericht dat het minst verliest.');
 const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undefined) => scenes.slice(1).forEach((s, i) => {
@@ -72,6 +86,10 @@ for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.jso
   if (eerder.soort !== 'nieuws' || eerder.proefscene) continue;
   for (const s of scenes) if (s.bronnen?.some((b) => eerder.scenes?.some((e) => e.bronnen?.some((x) => x.url === b.url)))) letOp.push(`"${s.id}" gebruikt een bron die ook in ${bestand.replace('.json', '')} stond. Wat is er sindsdien nieuw?`);
 }
+scenes.forEach((s, i) => {
+  const n = s.geluiden?.length ?? 0;
+  if (n > 2) letOp.push(`Bericht ${i + 1} heeft ${n} geluidsaccenten. Eén of twee is meestal genoeg. Welke actie is echt belangrijk?`);
+});
 for (const l of letOp) console.log(`LET OP ${l}`);
 const uitslag = afleveringSchema.safeParse(a);
 if (!uitslag.success) console.log(`\nNog niet rond:\n${uitslag.error.issues.map((i) => `- ${i.path.join('.')}${i.path.length ? ': ' : ''}${i.message}`).join('\n')}`);

@@ -1,0 +1,921 @@
+{
+ "vingerafdruk": "7b8a9ac52340e1b6d7c10c42f2f9edd651665ecd61b1bdda76063975466193c9",
+ "stem": "nl_NL-pim-medium",
+ "duur": 59.328,
+ "scenes": [
+  {
+   "id": "vuurwerk",
+   "begin": 0.15,
+   "eind": 15.247,
+   "zinnen": [
+    {
+     "tekst": "Vuurwerk halen in Duitsland?",
+     "begin": 0.15,
+     "eind": 2.163,
+     "woorden": [
+      {
+       "woord": "Vuurwerk",
+       "begin": 0.2,
+       "eind": 0.746
+      },
+      {
+       "woord": "halen",
+       "begin": 0.78,
+       "eind": 1.14
+      },
+      {
+       "woord": "in",
+       "begin": 1.198,
+       "eind": 1.28
+      },
+      {
+       "woord": "Duitsland?",
+       "begin": 1.349,
+       "eind": 2.023
+      }
+     ]
+    },
+    {
+     "tekst": "Aan de grens kun je het zo weer kwijt zijn.",
+     "begin": 2.343,
+     "eind": 4.599,
+     "woorden": [
+      {
+       "woord": "Aan",
+       "begin": 2.393,
+       "eind": 2.497
+      },
+      {
+       "woord": "de",
+       "begin": 2.555,
+       "eind": 2.625
+      },
+      {
+       "woord": "grens",
+       "begin": 2.671,
+       "eind": 2.962
+      },
+      {
+       "woord": "kun",
+       "begin": 2.996,
+       "eind": 3.136
+      },
+      {
+       "woord": "je",
+       "begin": 3.182,
+       "eind": 3.252
+      },
+      {
+       "woord": "het",
+       "begin": 3.287,
+       "eind": 3.414
+      },
+      {
+       "woord": "zo",
+       "begin": 3.449,
+       "eind": 3.565
+      },
+      {
+       "woord": "weer",
+       "begin": 3.612,
+       "eind": 3.798
+      },
+      {
+       "woord": "kwijt",
+       "begin": 3.832,
+       "eind": 4.123
+      },
+      {
+       "woord": "zijn.",
+       "begin": 4.169,
+       "eind": 4.459
+      }
+     ]
+    },
+    {
+     "tekst": "In één nacht pakte de politie in Groningen en Drenthe bijna 1.200 kilo af.",
+     "begin": 4.779,
+     "eind": 9.973,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 4.829,
+       "eind": 4.992
+      },
+      {
+       "woord": "één",
+       "begin": 5.085,
+       "eind": 5.247
+      },
+      {
+       "woord": "nacht",
+       "begin": 5.294,
+       "eind": 5.503
+      },
+      {
+       "woord": "pakte",
+       "begin": 5.537,
+       "eind": 5.828
+      },
+      {
+       "woord": "de",
+       "begin": 5.897,
+       "eind": 5.967
+      },
+      {
+       "woord": "politie",
+       "begin": 6.002,
+       "eind": 6.489
+      },
+      {
+       "woord": "in",
+       "begin": 6.548,
+       "eind": 6.687
+      },
+      {
+       "woord": "Groningen",
+       "begin": 6.733,
+       "eind": 7.279
+      },
+      {
+       "woord": "en",
+       "begin": 7.407,
+       "eind": 7.511
+      },
+      {
+       "woord": "Drenthe",
+       "begin": 7.581,
+       "eind": 7.964
+      },
+      {
+       "woord": "bijna",
+       "begin": 7.999,
+       "eind": 8.382
+      },
+      {
+       "woord": "1.200",
+       "begin": 8.51,
+       "eind": 9.125
+      },
+      {
+       "woord": "kilo",
+       "begin": 9.16,
+       "eind": 9.496
+      },
+      {
+       "woord": "af.",
+       "begin": 9.566,
+       "eind": 9.833
+      }
+     ]
+    },
+    {
+     "tekst": "Het is de eerste jaarwisseling met een landelijk verbod.",
+     "begin": 10.153,
+     "eind": 13.257,
+     "woorden": [
+      {
+       "woord": "Het",
+       "begin": 10.203,
+       "eind": 10.389
+      },
+      {
+       "woord": "is",
+       "begin": 10.435,
+       "eind": 10.528
+      },
+      {
+       "woord": "de",
+       "begin": 10.609,
+       "eind": 10.691
+      },
+      {
+       "woord": "eerste",
+       "begin": 10.749,
+       "eind": 11.085
+      },
+      {
+       "woord": "jaarwisseling",
+       "begin": 11.132,
+       "eind": 11.794
+      },
+      {
+       "woord": "met",
+       "begin": 11.84,
+       "eind": 11.979
+      },
+      {
+       "woord": "een",
+       "begin": 12.026,
+       "eind": 12.13
+      },
+      {
+       "woord": "landelijk",
+       "begin": 12.177,
+       "eind": 12.595
+      },
+      {
+       "woord": "verbod.",
+       "begin": 12.653,
+       "eind": 13.117
+      }
+     ]
+    },
+    {
+     "tekst": "Sterretjes mogen nog wel.",
+     "begin": 13.437,
+     "eind": 15.067,
+     "woorden": [
+      {
+       "woord": "Sterretjes",
+       "begin": 13.487,
+       "eind": 14.137
+      },
+      {
+       "woord": "mogen",
+       "begin": 14.172,
+       "eind": 14.474
+      },
+      {
+       "woord": "nog",
+       "begin": 14.497,
+       "eind": 14.625
+      },
+      {
+       "woord": "wel.",
+       "begin": 14.648,
+       "eind": 14.927
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toscane",
+   "begin": 15.247,
+   "eind": 30.276,
+   "zinnen": [
+    {
+     "tekst": "Stel, je gaat met je partner op vakantie naar Toscane.",
+     "begin": 15.247,
+     "eind": 18.653,
+     "woorden": [
+      {
+       "woord": "Stel,",
+       "begin": 15.297,
+       "eind": 15.692
+      },
+      {
+       "woord": "je",
+       "begin": 15.912,
+       "eind": 15.993
+      },
+      {
+       "woord": "gaat",
+       "begin": 16.04,
+       "eind": 16.295
+      },
+      {
+       "woord": "met",
+       "begin": 16.33,
+       "eind": 16.481
+      },
+      {
+       "woord": "je",
+       "begin": 16.516,
+       "eind": 16.574
+      },
+      {
+       "woord": "partner",
+       "begin": 16.644,
+       "eind": 17.015
+      },
+      {
+       "woord": "op",
+       "begin": 17.073,
+       "eind": 17.166
+      },
+      {
+       "woord": "vakantie",
+       "begin": 17.212,
+       "eind": 17.677
+      },
+      {
+       "woord": "naar",
+       "begin": 17.735,
+       "eind": 17.886
+      },
+      {
+       "woord": "Toscane.",
+       "begin": 17.932,
+       "eind": 18.513
+      }
+     ]
+    },
+    {
+     "tekst": "Voor een man was dat volgens onderzoekers een val.",
+     "begin": 18.833,
+     "eind": 21.577,
+     "woorden": [
+      {
+       "woord": "Voor",
+       "begin": 18.883,
+       "eind": 19.103
+      },
+      {
+       "woord": "een",
+       "begin": 19.15,
+       "eind": 19.219
+      },
+      {
+       "woord": "man",
+       "begin": 19.278,
+       "eind": 19.498
+      },
+      {
+       "woord": "was",
+       "begin": 19.545,
+       "eind": 19.754
+      },
+      {
+       "woord": "dat",
+       "begin": 19.788,
+       "eind": 19.916
+      },
+      {
+       "woord": "volgens",
+       "begin": 19.939,
+       "eind": 20.346
+      },
+      {
+       "woord": "onderzoekers",
+       "begin": 20.392,
+       "eind": 20.984
+      },
+      {
+       "woord": "een",
+       "begin": 21.042,
+       "eind": 21.123
+      },
+      {
+       "woord": "val.",
+       "begin": 21.158,
+       "eind": 21.437
+      }
+     ]
+    },
+    {
+     "tekst": "Hij zou zijn vastgehouden tot hij anderhalf miljoen euro aan crypto overmaakte.",
+     "begin": 21.757,
+     "eind": 26.626,
+     "woorden": [
+      {
+       "woord": "Hij",
+       "begin": 21.807,
+       "eind": 22.016
+      },
+      {
+       "woord": "zou",
+       "begin": 22.074,
+       "eind": 22.271
+      },
+      {
+       "woord": "zijn",
+       "begin": 22.318,
+       "eind": 22.538
+      },
+      {
+       "woord": "vastgehouden",
+       "begin": 22.573,
+       "eind": 23.305
+      },
+      {
+       "woord": "tot",
+       "begin": 23.351,
+       "eind": 23.479
+      },
+      {
+       "woord": "hij",
+       "begin": 23.525,
+       "eind": 23.665
+      },
+      {
+       "woord": "anderhalf",
+       "begin": 23.734,
+       "eind": 24.28
+      },
+      {
+       "woord": "miljoen",
+       "begin": 24.326,
+       "eind": 24.651
+      },
+      {
+       "woord": "euro",
+       "begin": 24.709,
+       "eind": 25.035
+      },
+      {
+       "woord": "aan",
+       "begin": 25.081,
+       "eind": 25.29
+      },
+      {
+       "woord": "crypto",
+       "begin": 25.313,
+       "eind": 25.766
+      },
+      {
+       "woord": "overmaakte.",
+       "begin": 25.812,
+       "eind": 26.486
+      }
+     ]
+    },
+    {
+     "tekst": "Zijn partner is als verdachte uitgeleverd aan Duitsland.",
+     "begin": 26.806,
+     "eind": 30.096,
+     "woorden": [
+      {
+       "woord": "Zijn",
+       "begin": 26.856,
+       "eind": 27.111
+      },
+      {
+       "woord": "partner",
+       "begin": 27.158,
+       "eind": 27.518
+      },
+      {
+       "woord": "is",
+       "begin": 27.599,
+       "eind": 27.715
+      },
+      {
+       "woord": "als",
+       "begin": 27.785,
+       "eind": 27.935
+      },
+      {
+       "woord": "verdachte",
+       "begin": 27.982,
+       "eind": 28.388
+      },
+      {
+       "woord": "uitgeleverd",
+       "begin": 28.423,
+       "eind": 29.085
+      },
+      {
+       "woord": "aan",
+       "begin": 29.143,
+       "eind": 29.282
+      },
+      {
+       "woord": "Duitsland.",
+       "begin": 29.34,
+       "eind": 29.956
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuba",
+   "begin": 30.276,
+   "eind": 45.328,
+   "zinnen": [
+    {
+     "tekst": "Wie steunt de aanval op Cuba?",
+     "begin": 30.276,
+     "eind": 32.265,
+     "woorden": [
+      {
+       "woord": "Wie",
+       "begin": 30.326,
+       "eind": 30.558
+      },
+      {
+       "woord": "steunt",
+       "begin": 30.616,
+       "eind": 30.894
+      },
+      {
+       "woord": "de",
+       "begin": 30.941,
+       "eind": 31.022
+      },
+      {
+       "woord": "aanval",
+       "begin": 31.057,
+       "eind": 31.463
+      },
+      {
+       "woord": "op",
+       "begin": 31.533,
+       "eind": 31.638
+      },
+      {
+       "woord": "Cuba?",
+       "begin": 31.672,
+       "eind": 32.125
+      }
+     ]
+    },
+    {
+     "tekst": "Rusland, China en ook bondgenoot Frankrijk zien een schending van het internationaal recht.",
+     "begin": 32.445,
+     "eind": 37.894,
+     "woorden": [
+      {
+       "woord": "Rusland,",
+       "begin": 32.495,
+       "eind": 33.087
+      },
+      {
+       "woord": "China",
+       "begin": 33.261,
+       "eind": 33.668
+      },
+      {
+       "woord": "en",
+       "begin": 33.737,
+       "eind": 33.865
+      },
+      {
+       "woord": "ook",
+       "begin": 33.946,
+       "eind": 34.097
+      },
+      {
+       "woord": "bondgenoot",
+       "begin": 34.144,
+       "eind": 34.759
+      },
+      {
+       "woord": "Frankrijk",
+       "begin": 34.805,
+       "eind": 35.281
+      },
+      {
+       "woord": "zien",
+       "begin": 35.34,
+       "eind": 35.525
+      },
+      {
+       "woord": "een",
+       "begin": 35.572,
+       "eind": 35.688
+      },
+      {
+       "woord": "schending",
+       "begin": 35.734,
+       "eind": 36.129
+      },
+      {
+       "woord": "van",
+       "begin": 36.164,
+       "eind": 36.303
+      },
+      {
+       "woord": "het",
+       "begin": 36.338,
+       "eind": 36.477
+      },
+      {
+       "woord": "internationaal",
+       "begin": 36.524,
+       "eind": 37.336
+      },
+      {
+       "woord": "recht.",
+       "begin": 37.371,
+       "eind": 37.754
+      }
+     ]
+    },
+    {
+     "tekst": "Trump wijst op gevaarlijke drones, maar deskundigen betwijfelen dat.",
+     "begin": 38.074,
+     "eind": 42.316,
+     "woorden": [
+      {
+       "woord": "Trump",
+       "begin": 38.124,
+       "eind": 38.426
+      },
+      {
+       "woord": "wijst",
+       "begin": 38.473,
+       "eind": 38.763
+      },
+      {
+       "woord": "op",
+       "begin": 38.798,
+       "eind": 38.879
+      },
+      {
+       "woord": "gevaarlijke",
+       "begin": 38.937,
+       "eind": 39.46
+      },
+      {
+       "woord": "drones,",
+       "begin": 39.494,
+       "eind": 40.04
+      },
+      {
+       "woord": "maar",
+       "begin": 40.319,
+       "eind": 40.493
+      },
+      {
+       "woord": "deskundigen",
+       "begin": 40.528,
+       "eind": 41.12
+      },
+      {
+       "woord": "betwijfelen",
+       "begin": 41.178,
+       "eind": 41.84
+      },
+      {
+       "woord": "dat.",
+       "begin": 41.909,
+       "eind": 42.176
+      }
+     ]
+    },
+    {
+     "tekst": "Steun komt van Argentinië en Colombia.",
+     "begin": 42.496,
+     "eind": 45.148,
+     "woorden": [
+      {
+       "woord": "Steun",
+       "begin": 42.546,
+       "eind": 42.918
+      },
+      {
+       "woord": "komt",
+       "begin": 42.964,
+       "eind": 43.185
+      },
+      {
+       "woord": "van",
+       "begin": 43.231,
+       "eind": 43.382
+      },
+      {
+       "woord": "Argentinië",
+       "begin": 43.452,
+       "eind": 44.16
+      },
+      {
+       "woord": "en",
+       "begin": 44.241,
+       "eind": 44.357
+      },
+      {
+       "woord": "Colombia.",
+       "begin": 44.381,
+       "eind": 45.008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greaves",
+   "begin": 45.328,
+   "eind": 58.528,
+   "zinnen": [
+    {
+     "tekst": "Op haar twaalfde kreeg zij tips van Michael van Gerwen.",
+     "begin": 45.328,
+     "eind": 48.292,
+     "woorden": [
+      {
+       "woord": "Op",
+       "begin": 45.378,
+       "eind": 45.482
+      },
+      {
+       "woord": "haar",
+       "begin": 45.54,
+       "eind": 45.714
+      },
+      {
+       "woord": "twaalfde",
+       "begin": 45.749,
+       "eind": 46.121
+      },
+      {
+       "woord": "kreeg",
+       "begin": 46.144,
+       "eind": 46.411
+      },
+      {
+       "woord": "zij",
+       "begin": 46.48,
+       "eind": 46.62
+      },
+      {
+       "woord": "tips",
+       "begin": 46.666,
+       "eind": 46.887
+      },
+      {
+       "woord": "van",
+       "begin": 46.933,
+       "eind": 47.049
+      },
+      {
+       "woord": "Michael",
+       "begin": 47.107,
+       "eind": 47.467
+      },
+      {
+       "woord": "van",
+       "begin": 47.502,
+       "eind": 47.641
+      },
+      {
+       "woord": "Gerwen.",
+       "begin": 47.688,
+       "eind": 48.152
+      }
+     ]
+    },
+    {
+     "tekst": "Nu haalde Beau Greaves als eerste vrouw ooit de laatste zestien van het WK darts.",
+     "begin": 48.472,
+     "eind": 53.26,
+     "woorden": [
+      {
+       "woord": "Nu",
+       "begin": 48.522,
+       "eind": 48.72
+      },
+      {
+       "woord": "haalde",
+       "begin": 48.766,
+       "eind": 49.08
+      },
+      {
+       "woord": "Beau",
+       "begin": 49.126,
+       "eind": 49.312
+      },
+      {
+       "woord": "Greaves",
+       "begin": 49.335,
+       "eind": 49.614
+      },
+      {
+       "woord": "als",
+       "begin": 49.683,
+       "eind": 49.95
+      },
+      {
+       "woord": "eerste",
+       "begin": 50.032,
+       "eind": 50.333
+      },
+      {
+       "woord": "vrouw",
+       "begin": 50.38,
+       "eind": 50.647
+      },
+      {
+       "woord": "ooit",
+       "begin": 50.717,
+       "eind": 50.856
+      },
+      {
+       "woord": "de",
+       "begin": 50.902,
+       "eind": 50.984
+      },
+      {
+       "woord": "laatste",
+       "begin": 51.018,
+       "eind": 51.413
+      },
+      {
+       "woord": "zestien",
+       "begin": 51.483,
+       "eind": 51.878
+      },
+      {
+       "woord": "van",
+       "begin": 51.924,
+       "eind": 52.04
+      },
+      {
+       "woord": "het",
+       "begin": 52.075,
+       "eind": 52.179
+      },
+      {
+       "woord": "WK",
+       "begin": 52.226,
+       "eind": 52.586
+      },
+      {
+       "woord": "darts.",
+       "begin": 52.714,
+       "eind": 53.12
+      }
+     ]
+    },
+    {
+     "tekst": "Daar verloor ze.",
+     "begin": 53.44,
+     "eind": 54.559,
+     "woorden": [
+      {
+       "woord": "Daar",
+       "begin": 53.49,
+       "eind": 53.768
+      },
+      {
+       "woord": "verloor",
+       "begin": 53.815,
+       "eind": 54.198
+      },
+      {
+       "woord": "ze.",
+       "begin": 54.256,
+       "eind": 54.419
+      }
+     ]
+    },
+    {
+     "tekst": "En Van Gerwen?",
+     "begin": 54.739,
+     "eind": 55.881,
+     "woorden": [
+      {
+       "woord": "En",
+       "begin": 54.789,
+       "eind": 54.916
+      },
+      {
+       "woord": "Van",
+       "begin": 54.963,
+       "eind": 55.149
+      },
+      {
+       "woord": "Gerwen?",
+       "begin": 55.207,
+       "eind": 55.741
+      }
+     ]
+    },
+    {
+     "tekst": "Die lag er een ronde eerder uit.",
+     "begin": 56.231,
+     "eind": 58.348,
+     "woorden": [
+      {
+       "woord": "Die",
+       "begin": 56.281,
+       "eind": 56.513
+      },
+      {
+       "woord": "lag",
+       "begin": 56.559,
+       "eind": 56.757
+      },
+      {
+       "woord": "er",
+       "begin": 56.803,
+       "eind": 56.908
+      },
+      {
+       "woord": "een",
+       "begin": 56.977,
+       "eind": 57.093
+      },
+      {
+       "woord": "ronde",
+       "begin": 57.14,
+       "eind": 57.418
+      },
+      {
+       "woord": "eerder",
+       "begin": 57.488,
+       "eind": 57.79
+      },
+      {
+       "woord": "uit.",
+       "begin": 57.86,
+       "eind": 58.208
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -10,6 +10,8 @@ import {mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:
 import {after, test} from 'node:test';
 import {afleveringSchema, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBeeldverslag} from '../scripts/bronnenlijst.ts';
+import {leesWav, mengGeluid, schrijfWav} from '../scripts/geluid.ts';
+import {clipVolume, EFFECTEN, planGeluid} from '../src/geluid.ts';
 import {bereidBeeldenVoor, leesBeelden, verdrongen} from '../scripts/voorbereiden.ts';
 
 const NAAM = 'test-template';
@@ -21,8 +23,9 @@ const bericht = (i: number) => ({
   bronnen: [{titel: 'Test', uitgever: 'Test', url: `https://example.org/${i}`, soort: 'primair', gepubliceerd: '2027-02-03'}],
   verhaal: {vraag: 'v', feit: 'f', gevolg: 'g', opening: 'vraag', moment: 'm', antwoordBij: 'drie', gevoel: 'spanning', speelrichting: 's'}, keuze: {door: 'claude'} as Record<string, unknown>, handeling: {eerst: 'a', verandert: 'b', eind: 'c'}, overgang: {soort: 'beeld', waarom: 'w'}, idee: 'i',
   zinnen: [{tekst: 'Een twee drie vier.'}],
+  objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}, {soort: 'oordeel', plaats: [7, 53], bij: 'twee', teken: 'kruis'}],
   vensters: [{beeld: 'foto', bij: 'begin', titel: 'Test', naar: {bij: 'twee', focus: [0.5, 0.5], zoom: 2}}],
-  draaiboek: [['begin', 'foto'], ['twee', 'foto'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
+  draaiboek: [['begin', 'foto'], ['twee', 'object'], ['begin', 'titel']].map(([op, vorm]) => ({op, vorm, passage: 'p', kijker: 'k', bron: 'b'})),
 });
 type Invoer = Record<string, unknown> & {scenes: ReturnType<typeof bericht>[]};
 const maak = (aantal = 4, anders: Record<string, unknown> = {}): Invoer => ({
@@ -37,6 +40,17 @@ test('precies vier berichten', () => {
   const extra = maak(4);
   extra.scenes.push({...bericht(5), kop: undefined} as never);
   assert.match(fouten(extra), /precies 4 berichten/);
+});
+
+test('elk bericht heeft een animatie op de kaart met een regel in het draaiboek, of een reden waarom dat niet kan', () => {
+  const zonder = maak(4);
+  Object.assign(zonder.scenes[1], {objecten: [{soort: 'politie', plaats: [7, 53], bij: 'begin', maat: 1}]});
+  assert.match(fouten(zonder), /"b2" heeft geen animatie op de kaart/);
+  Object.assign(zonder.scenes[1], {objecten: maak(4).scenes[1].objecten});
+  Object.assign(zonder.scenes[1], {draaiboek: zonder.scenes[1].draaiboek.map((r) => ({...r, op: 'begin', vorm: 'titel'}))});
+  assert.match(fouten(zonder), /"b2" heeft geen eigen regel/);
+  Object.assign(zonder.scenes[1], {objecten: [], zonderKaartactie: 'Er is geen plek of beweging in de bronnen'});
+  assert.equal(fouten(zonder), '');
 });
 
 test('eerdere afleveringen blijven geldig en een nieuwe kan niet terug naar de oude werkwijze', () => {
@@ -177,4 +191,63 @@ test('de beste clip zonder licentie wint van een oude vrije foto en gaat van con
   assert.equal(vrij.concept, undefined);
   assert.equal(vrij.frames, 60);
   assert.throws(() => bereidBeeldenVoor(NAAM, a, true), /niet nagekeken/);
+});
+
+/** Tijdlijn met vier woorden per bericht. Tempo 2 is twee keer zo langzaam. */
+const lijn = (tempo = 1): Tijdlijn => ({
+  aflevering: NAAM, stem: 'test', audio: `werk/${NAAM}/voice-over.wav`, duur: 17 * tempo,
+  scenes: [0, 1, 2, 3].map((i) => ({id: `b${i + 1}`, begin: 4 * i * tempo, eind: (4 * i + 4) * tempo, zinnen: [{
+    tekst: 'Een twee drie vier.', begin: 4 * i * tempo, eind: (4 * i + 3) * tempo,
+    woorden: ['Een', 'twee', 'drie', 'vier.'].map((woord, n) => ({woord, begin: (4 * i + 0.75 * n) * tempo, eind: (4 * i + 0.75 * n + 0.6) * tempo})),
+  }]})),
+});
+const metGeluid = (geluiden: unknown[], venster: Record<string, unknown> = {}) => {
+  const a = maak(4);
+  const s = a.scenes[1];
+  Object.assign(s, {geluiden, camera: [{op: 'begin', naar: 'nederland', duur: 1}, {op: 'drie', naar: 'europa', duur: 1}], kaartjes: [{soort: 'cijfer', bij: 'vier', eerder: 0.2, waarde: '4', onder: 'o', bron: 'b'}]});
+  Object.assign(a.scenes[0], {camera: [{op: 'begin', naar: 'nederland'}]});
+  s.vensters = [{...s.vensters[0], bij: 'twee', eerder: 0.1, naar: {bij: 'drie', focus: [0.5, 0.5], zoom: 2, duur: 1, kring: 80}, ...venster}] as never;
+  Object.assign(s.draaiboek[0], {op: 'twee'});
+  return a;
+};
+
+test('een accent begint op het frame van zijn beeldactie en schuift mee met het spreektempo', () => {
+  const invoer = metGeluid([{soort: 'woosh', bij: 'drie', actie: 'camera'}, {soort: 'tik', bij: 'twee', actie: 'venster'}, {soort: 'tik', bij: 'drie', actie: 'detail', volume: 0.1}, {soort: 'puls', bij: 'vier', actie: 'cijfer'}, {soort: 'puls', bij: 'vier'}]);
+  assert.equal(fouten(invoer), '');
+  const a = afleveringSchema.parse(invoer);
+  const frames = (tempo: number) => planGeluid(a, lijn(tempo)).accenten.map((x) => x.frame);
+  const f = (s: number) => Math.round(s * 30);
+  assert.deepEqual(frames(1), [f(5.5), f(4.75) - 3, f(5.5) + f(0.55), f(6.25) - 6, f(6.25)]);
+  assert.deepEqual(frames(2), [f(11), f(9.5) - 3, f(11) + f(0.55), f(12.5) - 6, f(12.5)]);
+  assert.deepEqual(planGeluid(a, lijn()).accenten.map((x) => x.volume), [EFFECTEN.woosh.volume, EFFECTEN.tik.volume, 0.1, EFFECTEN.puls.volume, EFFECTEN.puls.volume]);
+});
+
+test('een accent zonder echte beeldactie en een oud geluid in een nieuwe aflevering worden geweigerd', () => {
+  assert.match(fouten(metGeluid([{soort: 'puls', bij: 'twee', actie: 'cijfer'}])), /begint geen cijfer/);
+  assert.match(fouten(metGeluid([{soort: 'overgang', bij: 'twee'}])), /woosh, tik en puls/);
+  assert.notEqual(fouten(metGeluid([{soort: 'tik', bij: 'twee', volume: 2}])), '');
+});
+
+test('de vaste geluiden staan in de repository en het mengen raakt de stem zelf niet', () => {
+  const inGit = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'public/geluid']).toString();
+  mkdirSync(`public/werk/${NAAM}`, {recursive: true});
+  const stem = new Float32Array(17 * 48000).fill(0.1);
+  schrijfWav(`public/werk/${NAAM}/voice-over.wav`, stem);
+  for (const e of Object.values(EFFECTEN)) assert.match(inGit, new RegExp(e.pad.split('/')[1]));
+  const los = afleveringSchema.parse(metGeluid([]));
+  assert.equal(mengGeluid(NAAM, los, lijn()), `werk/${NAAM}/voice-over.wav`);
+  const pad = mengGeluid(NAAM, afleveringSchema.parse(metGeluid([{soort: 'puls', bij: 'vier'}])), lijn());
+  const uit = leesWav(`public/${pad}`);
+  const begin = Math.round(6.25 * 30) * 1600;
+  assert.ok(uit.subarray(0, begin).every((v) => Math.abs(v - 0.1) < 1e-4));
+  assert.ok(uit.subarray(begin, begin + 9600).some((v) => Math.abs(v - 0.1) > 0.02));
+});
+
+test('origineel clipgeluid krijgt ruimte, zakt onder de stem en verdraagt geen accent', () => {
+  const venster = {tot: 'eind', bronGeluid: {volume: 0.8, onderStem: 0.1}};
+  const beelden = {foto: {soort: 'video', breedte: 1, hoogte: 1, credit: 'c', pad: 'p', geluid: 'g.wav'}} as never;
+  const [b] = planGeluid(afleveringSchema.parse(metGeluid([], venster)), lijn(), beelden).bronnen;
+  assert.ok(Math.abs(clipVolume(b, 150) - 0.1) < 1e-9);
+  assert.ok(Math.abs(clipVolume(b, 222) - 0.8) < 1e-9);
+  assert.throws(() => planGeluid(afleveringSchema.parse(metGeluid([{soort: 'puls', bij: 'vier'}], venster)), lijn(), beelden), /originele geluid/);
 });

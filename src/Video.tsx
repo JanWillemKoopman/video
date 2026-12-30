@@ -2,6 +2,8 @@ import {Audio} from '@remotion/media';
 import {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, cancelRender, Easing, interpolate, staticFile, useCurrentFrame, useDelayRender} from 'remotion';
 import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn, type Venster} from './aflevering.ts';
+import {planGeluid} from './geluid.ts';
+import {isActie} from './kaart/acties.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {Globe} from './kaart/Globe.tsx';
 import {klem, verloop} from './kaart/geo.ts';
@@ -16,6 +18,7 @@ import {Koptekst, Kopverloop} from './lagen/Koptekst.tsx';
 import {Markering} from './lagen/Markering.tsx';
 import {Mediavenster, Opening, Sluier} from './lagen/Mediavenster.tsx';
 import {Ondertiteling} from './lagen/Ondertiteling.tsx';
+import {Geluid} from './lagen/Geluid.tsx';
 import {Openingstitel} from './lagen/Openingstitel.tsx';
 import {Slot} from './lagen/Slot.tsx';
 import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
@@ -59,6 +62,8 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
     const scenes = aflevering.scenes.map((s, i) => {
       const tijd = tijdlijn.scenes[i];
       const eind = frame(tijd.eind);
+      // Het laatste beeld blijft staan tot voorbij het laatste frame, net als de kaartjes.
+      const eindVenster = aflevering.werkwijze === 2 && i === aflevering.scenes.length - 1 && !aflevering.slot ? frame(tijdlijn.duur) + 15 : eind;
       const op = (m: string) => frame(zoekMoment(tijd, m));
       // Een onderdeel mag iets eerder beginnen, zodat het op het woord zelf al leesbaar is.
       const start = (o: {bij: string; eerder: number}) => op(o.bij) - frame(o.eerder);
@@ -67,7 +72,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies nederland, een provincie of de Nederlandse naam van een land, bijvoorbeeld ${gebieden.filter((g) => g.toLowerCase().includes(u.gebied.toLowerCase()) || g[0] === u.gebied[0]).slice(0, 14).join(', ')}.`);
       return {
         ...s, eind, kopVan: i === 0 && !aflevering.opening && s.kopBij === 'begin' ? -30 : op(s.kopBij),
-        uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij)})),
+        uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: i === 0 && u.bij === 'begin' ? -30 : op(u.bij), tot: u.tot ? op(u.tot) : undefined})),
         // Kleine plaatsnamen verdwijnen zodra de camera vertrekt, anders schuiven ze door de kop.
         markeringen: s.markeringen.map((m, nr) => {
           const van = op(m.bij);
@@ -80,13 +85,20 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
           ...s.kaartjes.map((k) => ({kaart: k as Inhoud, plek: 'onder' as Plek, van: opent(k, 8), tot: k.tot ? op(k.tot) : eind})),
           ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: vervanger(v), plek: v.plek === 'vol' ? ('onder' as Plek) : v.plek, van: start(v), tot: v.tot ? op(v.tot) : eind})),
         ].map((k) => ({...k, jaren: k.kaart.soort === 'klimaatstreepjes' ? k.kaart.jaren.map((j) => ({...j, van: op(j.bij)})) : [], overzichtVan: k.kaart.soort === 'klimaatstreepjes' && k.kaart.overzichtBij ? op(k.kaart.overzichtBij) : undefined, punten: k.kaart.soort === 'grafiek' ? k.kaart.punten.map((p) => ({...p, van: p.bij ? op(p.bij) : undefined})) : []})),
-        vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eind, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
+        vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eindVenster, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
         // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
         objecten: s.objecten.flatMap((o): Getimed[] => {
           const g = 'data' in o ? geo[o.data] : undefined;
           if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na}] : [];
           const duur = {van: i === 0 && o.bij === 'begin' ? -30 : start(o), tot: o.tot ? op(o.tot) : eind};
           const na = (m?: string) => (m ? op(m) : NOOIT);
+          if (o.soort === 'controle' || o.soort === 'rit') {
+            if (g?.soort !== 'route') throw new Error(`Scène "${s.id}": ${o.soort} heeft een route nodig, ${o.data} is dat niet.`);
+            return [o.soort === 'rit' ? {...o, ...duur, geo: g} : {...o, ...duur, geo: g, stopVan: op(o.stopBij), buitVan: na(o.buitBij)}];
+          }
+          if (o.soort === 'val') return [{...o, ...duur, dichtVan: op(o.dichtBij)}];
+          if (o.soort === 'dartbord') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster, pijlen: o.pijlen.map((p) => ({...p, raakVan: op(p.raakBij), valtVan: na(p.valtBij)}))}];
+          if (isActie(o)) return [{...o, ...duur}];
           if (o.soort === 'rook') return [{...o, ...duur}];
           if (o.soort === 'route' && g?.soort === 'route') return [{...o, ...duur, geo: g, stilVan: na(o.stilBij), herstelVan: na(o.herstelBij)}];
           if (o.soort === 'gebouwen' && g?.soort === 'gebouwen') return [{...o, ...duur, geo: g, omgevingVan: op(o.omgevingBij)}];
@@ -97,7 +109,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         }),
       };
     });
-    return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, ondertitels: maakOndertitels(tijdlijn), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
+    return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: maakOndertitels(tijdlijn), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
   }, [aflevering, tijdlijn, beelden, geo]);
   const lagen = useMemo(() => {
     const ids = aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])));
@@ -126,7 +138,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
     interpolate(f, [tot - 10, tot], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const uitgelicht = [
     {gebied: 'nederland', sterkte: Number.isFinite(nlVan) ? op(nlVan) : 0},
-    ...plan.scenes.flatMap((s, i) => s.uitlichten.filter((u) => u.gebied !== 'nederland').map((u) => ({gebied: u.gebied, sterkte: op(u.van, i === laatste ? NOOIT : s.eind)}))),
+    ...plan.scenes.flatMap((s, i) => s.uitlichten.filter((u) => u.gebied !== 'nederland').map((u) => ({gebied: u.gebied, sterkte: op(u.van, u.tot ?? (i === laatste ? NOOIT : s.eind))}))),
   ];
   const slotVan = plan.scenes[laatste].eind;
   const sluiers = plan.scenes.flatMap((s, i) => [
@@ -184,6 +196,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         <div style={{position: 'absolute', top: 150, right: 60, background: kleur.oranje, color: kleur.inkt, fontFamily: letter.kop, fontWeight: 800, fontSize: 44, padding: '4px 20px', borderRadius: 10}}>DEMO, geen nieuws</div>
       )}
       <Audio src={staticFile(tijdlijn.mix ?? tijdlijn.audio)} />
+      <Geluid {...plan.geluid} />
     </AbsoluteFill>
   );
 };

@@ -413,7 +413,7 @@ def bewaar_bestand(pad: Path, naam: str, bron, start: str, duur: str) -> tuple[s
     doel = pad.parent / naam
     doel.parent.mkdir(parents=True, exist_ok=True)
     if video:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-t", duur, "-i", str(bron), "-an", "-vf", "scale='min(1600,iw)':-2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-g", "15", "-map_metadata", "-1", str(doel)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-t", duur, "-i", str(bron), "-map", "0:v:0", "-map", "0:a:0?", "-vf", "scale='min(1600,iw)':-2,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", "-g", "15", "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", str(doel)], check=True)
     else:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(bron), "-vf", "scale='min(2400,iw)':-2,format=yuvj420p", "-frames:v", "1", "-q:v", "2", "-map_metadata", "-1", str(doel)], check=True)
     return naam, meet(doel), hashlib.sha256(doel.read_bytes()).hexdigest()

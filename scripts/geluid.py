@@ -1,9 +1,13 @@
-"""Maakt korte montagegeluiden en mengt ze zacht onder de stem.
+"""De geluiden van het template. Alles is opgewekt uit tonen en ruis, dus zonder opnames of rechten.
 
-Alles is opgewekt uit tonen en ruis, dus zonder opnames of rechten. De klanken zijn bewust grafisch. Ze mogen
-nooit klinken als een opname van de gebeurtenis zelf. Dezelfde aflevering geeft steeds hetzelfde geluid.
-Los beluisteren kan met: python scripts/geluid.py <uitvoer.wav>
+    python scripts/geluid.py --maak               (schrijft woosh, tik en puls opnieuw naar public/geluid/)
+    python scripts/geluid.py --controle <naam>    (meet per accent hoe ver de stem erboven blijft)
+
+De klanken zijn bewust grafisch en mogen nooit klinken als een opname van de gebeurtenis zelf. Nieuwe afleveringen gebruiken
+de drie bestanden in public/geluid/. Waar en hoe hard die klinken staat in src/geluid.ts, het mengen gebeurt in scripts/geluid.ts.
+De functies klank en meng horen bij de vijf eerste klanken en blijven staan voor afleveringen die ze al gebruiken.
 """
+import json
 import re
 import sys
 import wave
@@ -12,6 +16,10 @@ from pathlib import Path
 import numpy as np
 
 HZ = 48000
+BASIS = Path(__file__).resolve().parent.parent
+OUD = ("overgang", "detail", "onthulling", "stilval", "herstart")
+# Zoveel decibel blijft elk woord boven een accent, over het hele geluid en in het gebied waar medeklinkers zitten.
+MARGE = 9
 # Zoveel decibel blijft een effect onder de stem op hetzelfde moment.
 AFSTAND = 14
 # Hoogste piek van stem en effecten samen, zodat er niets vervormt.
@@ -103,6 +111,8 @@ def meng(aflevering: dict, scenes: list[dict], stem: Path, doel: Path) -> int:
     aantal = 0
     for s, t in zip(aflevering["scenes"], scenes):
         for g in s.get("geluiden", []):
+            if g["soort"] not in OUD:
+                continue
             k = klank(g["soort"])
             a = max(0, int((moment(t, g["bij"]) - g.get("eerder", 0)) * HZ))
             k = k[:max(0, len(x) - a)]
@@ -119,8 +129,97 @@ def meng(aflevering: dict, scenes: list[dict], stem: Path, doel: Path) -> int:
     return aantal
 
 
+def effect(naam: str) -> np.ndarray:
+    """De vaste effecten. Piek op 0.7, zodat het volume in src/geluid.ts voor elk effect hetzelfde betekent."""
+    if naam == "woosh":
+        # Ruis die langzaam aanzwelt, langs het oor gaat en weer wegzakt. De toonhoogte loopt mee en blijft laag en zacht.
+        t = _tijd(0.75)
+        p = t / t[-1]
+        g = np.zeros_like(t)
+        midden = 230 + 330 * np.sin(np.pi * p ** 0.85) ** 1.5
+        banden = np.geomspace(160, 900, 14)
+        for nr, hz in enumerate(banden):
+            band = np.random.default_rng(100 + nr).standard_normal(len(t))
+            f = np.fft.rfft(band)
+            f *= np.exp(-((np.log(np.maximum(np.fft.rfftfreq(len(t), 1 / HZ), 1) / hz)) ** 2) / (2 * 0.13 ** 2))
+            band = np.fft.irfft(f, len(t))
+            g += band / band.std() * np.exp(-(np.log(midden / hz) ** 2) / (2 * 0.34 ** 2))
+        g *= np.where(p < 0.42, np.sin(np.pi / 2 * np.minimum(1, p / 0.42)) ** 2, np.cos(np.pi / 2 * np.clip((p - 0.42) / 0.58, 0, 1)) ** 2)
+    elif naam == "tik":
+        # Droog hout. Een heel korte aanslag en daarna meteen stil, zonder nagalm.
+        t = _tijd(0.09)
+        g = np.sin(2 * np.pi * 880 * t) * np.exp(-t * 95) + 0.5 * np.sin(2 * np.pi * 2090 * t) * np.exp(-t * 170)
+        g += 0.35 * _ruis(len(t), 1200, 4200) * np.exp(-t * 700)
+    elif naam == "puls":
+        # Warme lage toon met een kwint erboven. De hogere tonen zorgen dat hij ook uit een telefoonluidspreker komt.
+        t = _tijd(0.7)
+        g = sum(sterk * np.sin(2 * np.pi * hz * t) * np.exp(-t * af) for hz, sterk, af in ((220, 1, 5.5), (330, 0.75, 6.5), (440, 0.5, 8), (660, 0.25, 11), (880, 0.1, 15)))
+        g = np.tanh(1.3 * g * np.minimum(1, t / 0.028) ** 1.5)
+    else:
+        raise ValueError(naam)
+    begin, eind = int(0.0008 * HZ), int(0.02 * HZ)
+    g[:begin] *= np.linspace(0, 1, begin)
+    g[-eind:] *= np.linspace(1, 0, eind)
+    return 0.7 * g / np.abs(g).max()
+
+
+def _helder(x: np.ndarray) -> np.ndarray:
+    """Alleen het gebied van 1 tot 4 kilohertz, waar je medeklinkers aan herkent."""
+    f = np.fft.rfft(x)
+    hz = np.fft.rfftfreq(len(x), 1 / HZ)
+    f[(hz < 1000) | (hz > 4000)] = 0
+    return np.fft.irfft(f, len(x))
+
+
+def controle(naam: str) -> tuple[bool, list[str]]:
+    """Vergelijkt per accent de stem met alles wat eronder ligt, ook bij het woord ervoor en erna."""
+    werk = BASIS / "public" / "werk" / naam
+    plan = json.loads((werk / "geluid.json").read_text(encoding="utf-8"))
+    lijn = json.loads((werk / "tijdlijn.json").read_text(encoding="utf-8"))
+    stem, spoor = lees(BASIS / "public" / lijn["audio"]), lees(BASIS / "public" / plan["montage"])
+    laag = spoor - stem
+    helder = _helder(stem), _helder(laag)
+    woorden = [w for s in lijn["scenes"] for z in s["zinnen"] for w in z["woorden"]]
+    norm = np.median([niveau(stem[int(w["begin"] * HZ):int(w["eind"] * HZ)]) for w in woorden])
+    goed, regels = True, []
+
+    def afstand(w):
+        a, b = int(w["begin"] * HZ), int(w["eind"] * HZ)
+        return min(niveau(stem[a:b]) - niveau(laag[a:b]), niveau(helder[0][a:b]) - niveau(helder[1][a:b]))
+
+    for g in plan["accenten"]:
+        van = g["frame"] / 30
+        duur = len(lees(BASIS / "public" / g["pad"])) / HZ
+        onder = [i for i, w in enumerate(woorden) if w["eind"] > van and w["begin"] < van + duur]
+        voor = [i for i, w in enumerate(woorden) if w["eind"] <= van][-1:]
+        na = [i for i, w in enumerate(woorden) if w["begin"] >= van + duur][:1]
+        delen = []
+        for i in voor + onder + na:
+            w = woorden[i]
+            d, zacht = afstand(w), niveau(stem[int(w["begin"] * HZ):int(w["eind"] * HZ)]) - norm
+            fout = i in onder and d < MARGE
+            goed &= not fout
+            delen.append(f"{w['woord']} {'vrij' if d > 40 else f'{d:.0f} dB'}{f', zacht woord {zacht:.0f} dB' if zacht < -5 else ''}{', TE DICHTBIJ' if fout else ''}")
+        regels.append(f"{van:6.2f} s {g['soort']:5} volume {g['volume']:.2f}: " + " | ".join(delen))
+    for b in plan["bronnen"]:
+        over = [w for w in woorden if w["eind"] * 30 > b["frame"] and w["begin"] * 30 < b["tot"]]
+        krap = [w["woord"] for w in over if afstand(w) < MARGE]
+        goed &= not krap
+        vrij = (b["tot"] - b["frame"]) / 30 - sum(e - s for s, e in ((max(s, b["frame"]) / 30, min(e, b["tot"]) / 30) for s, e in b["stem"]))
+        regels.append(f"{b['frame'] / 30:6.2f} s origineel geluid van {b['beeld']}, {vrij:.1f} s vrij van de stem{f', te hard onder {chr(44).join(krap)}' if krap else ''}")
+    return goed, regels
+
+
 if __name__ == "__main__":
-    stukken = []
-    for naam in ("overgang", "detail", "onthulling", "stilval", "herstart"):
-        stukken += [klank(naam) * 0.25, np.zeros(HZ // 2)]
-    schrijf(Path(sys.argv[1]), np.concatenate(stukken))
+    if sys.argv[1:] == ["--maak"]:
+        (BASIS / "public" / "geluid").mkdir(exist_ok=True)
+        for naam in ("woosh", "tik", "puls"):
+            schrijf(BASIS / "public" / "geluid" / f"{naam}.wav", effect(naam))
+            print(f"public/geluid/{naam}.wav, {len(effect(naam)) / HZ:.2f} s")
+    elif len(sys.argv) == 3 and sys.argv[1] == "--controle":
+        goed, regels = controle(sys.argv[2])
+        print("Afstand tussen de stem en het geluid eronder, per woord", *regels, sep="\n")
+        print(f"Elk woord blijft minstens {MARGE} dB boven de geluiden." if goed else f"Niet elk woord blijft {MARGE} dB boven de geluiden. Zet het volume lager of kies een ander moment.")
+        sys.exit(0 if goed else 1)
+    else:
+        raise SystemExit(__doc__)

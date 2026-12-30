@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import {BREED, FPS, HOOG, kleur, letter, schaduw, veilig} from '../thema.ts';
+import {isActie, tekenActie, type Actie} from './acties.ts';
 import {klem, toeval, verloop, type Gebied, type Geo, type GeoVan} from './geo.ts';
 import {bol, bolHoog, projecteer, type Lens} from './projectie.ts';
 import {tekenSpoorbaan, type Voertuig} from './spoorbaan.ts';
@@ -9,6 +10,7 @@ type Punt = [number, number];
 type Duur = {van: number; tot: number};
 /** De objecten uit het afleveringsbestand, met frames in plaats van gesproken woorden. */
 export type Getimed =
+  | Actie
   | (Duur & {soort: 'netwerk'; geo: GeoVan<'gebieden'>; plaats: Punt; dooftVan: number; dooftTot: number})
   | (Duur & {soort: 'route'; geo: GeoVan<'route'>; duur: number; voertuig?: 'trein' | 'vliegtuig' | 'schip'; aantal: number; snelheid: number; stilVan: number; herstelVan: number; herstelAantal: number; stijl: 'lijn' | 'spoorbaan'; voertuigen: Voertuig[]; maat: number; remtijd: number; bijschrift?: string})
   | (Duur & {soort: 'gebied'; geo: GeoVan<'gebieden'>; namen?: string[]; label?: string; stijl: 'vlak' | 'lijn' | 'stippellijn'})
@@ -377,7 +379,8 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
       if (f < begin || f >= o.tot) continue;
       x.save();
       const laag = {x, lens, f};
-      if (o.soort === 'netwerk') netwerk(laag, o);
+      if (isActie(o)) tekenActie(laag, o);
+      else if (o.soort === 'netwerk') netwerk(laag, o);
       else if (o.soort === 'route') o.stijl === 'spoorbaan' ? tekenSpoorbaan(x, lens, f, {...o, punten: o.geo.punten}) : route(laag, o);
       else if (o.soort === 'gebied') gebied(laag, o);
       else if (o.soort === 'rook') rook(laag, o);
@@ -398,7 +401,7 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
 /** Labels volgen een plek op de kaart, maar houden een vaste leesbare grootte. */
 const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f}) => {
   if (o.soort === 'onthulling') return <Voorna lens={lens} o={o} f={f} />;
-  if (o.soort === 'route' && o.bijschrift) {
+  if ((o.soort === 'route' || o.soort === 'rit') && o.bijschrift) {
     return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: letter.tekst, fontWeight: 600, fontSize: 30, color: kleur.creme, textShadow: schaduw}}>{o.bijschrift}</div>;
   }
   if (o.soort !== 'gebouwen' && o.soort !== 'neerslag' && o.soort !== 'gebied') return null;

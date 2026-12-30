@@ -1,0 +1,34 @@
+{
+  "soort": "demo",
+  "titel": "Geluidsproef, geen nieuws",
+  "aanloop": 0.5,
+  "uitloop": 1.4,
+  "stem": {"tempo": 0.91, "pauzeTussenZinnen": 0.18},
+  "scenes": [
+    {
+      "id": "proef",
+      "kop": "Geluidsproef",
+      "zinnen": [
+        {"tekst": "Dit is een proef met geluid."},
+        {"tekst": "De kaart vliegt naar Utrecht."},
+        {"tekst": "Daar opent een venster met de bron."},
+        {"tekst": "En dan komt het cijfer, zestig seconden."}
+      ],
+      "camera": [
+        {"op": "begin", "naar": "nederland"},
+        {"op": "vliegt", "naar": {"plaats": [5.12, 52.09], "breedte": 60, "kanteling": 34, "hoogte": 0.62}, "duur": 1.5}
+      ],
+      "uitlichten": [{"gebied": "nederland", "bij": "begin"}, {"gebied": "Utrecht", "bij": "Utrecht"}],
+      "markeringen": [{"naam": "Utrecht", "plaats": [5.12, 52.09], "bij": "Utrecht", "tot": "opent"}],
+      "kaartjes": [
+        {"soort": "bronkaart", "bij": "opent", "eerder": 0.1, "tot": "En dan", "afzender": "Voorbeeldbron", "datum": "Proef", "tekst": "Zo opent een bronvenster", "regel": "De tik valt op het openen"},
+        {"soort": "cijfer", "bij": "zestig", "eerder": 0.2, "waarde": "60", "onder": "seconden per aflevering", "bron": "vast format", "groot": true, "maat": 300}
+      ],
+      "geluiden": [
+        {"soort": "woosh", "bij": "vliegt", "actie": "camera"},
+        {"soort": "tik", "bij": "opent", "actie": "venster"},
+        {"soort": "puls", "bij": "zestig", "actie": "cijfer"}
+      ]
+    }
+  ]
+}

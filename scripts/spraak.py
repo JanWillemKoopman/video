@@ -128,7 +128,7 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
     werk = BASIS / "public" / "werk" / naam
     wav, mix, opname = werk / "voice-over.wav", werk / "mix.wav", BASIS / "opname" / naam
     mix.unlink(missing_ok=True)
-    effecten = montage.meng(aflevering, segmenten, wav, mix) if any(s.get("geluiden") for s in aflevering["scenes"]) else 0
+    effecten = montage.meng(aflevering, segmenten, wav, mix) if any(g["soort"] in montage.OUD for s in aflevering["scenes"] for g in s.get("geluiden", [])) else 0
     (werk / "tijdlijn.json").write_text(json.dumps({
         "aflevering": naam,
         "stem": stemnaam,
