@@ -81,6 +81,8 @@ Zit een compositie in de weg, probeer dan in deze volgorde:
 3. Kies een kleinere compositie.
 4. Zet de naam in `magBedekken`, alleen als de kijker hem op dat moment echt niet nodig heeft.
 
+Voor lijnen, gebieden en cijfers uit `geo` telt de getekende vorm zelf en niet alleen het middelpunt. Hoeveel er vrij moet blijven, staat onder Controle in `docs/map-effects.md`. Zo'n melding begint met KAART. Een visual boven een geografisch effect heeft daarom altijd een `compositie`.
+
 In de stijl NOS weten ook de namen op de kaart waar de visual staat. Ze wijken uit en mogen lager staan dan vroeger als daar plaats is.
 
 ## Kiezen
@@ -140,7 +142,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 
 - De hoogte van tekst en grafieken is vóór de render een schatting. De render meet de echte hoogte en stopt als het niet klopt, maar een stapel kan daardoor een paar pixels meer of minder overlappen dan bedoeld.
 - Waar een gezicht zit, wordt geschat uit het uitknipsel. Bij een ongewone houding klopt dat niet altijd.
-- De controle kent plekken en geen vormen. Dat een ingekleurd land half achter een foto ligt, moet Claude zelf zien.
+- Een land uit `uitlichten` dat half achter een foto ligt, geeft een vraag en geen fout. Bij een geografisch effect is het wel een fout.
 - In Default wijken de namen op de kaart niet uit voor een visual. Kijk daar extra goed.
 - Er zijn hooguit twee visuals tegelijk. Dat is een keuze.
 - Een visual zit nooit vast aan een plek op de kaart. Een foto die op zijn echte plek landt, hoort bij fase 2C.

@@ -65,3 +65,5 @@ Bouw per onderdeel eerst één werkend voorbeeld met echt nieuws en pas daarna v
 **Leesbaarheid op 360 bij 640.** Ondertitel, koppen, namen en getallen zijn goed te lezen. De credit bij een vrijstaand portret en de onderste bronregel zijn klein en vragen moeite. Ze blijven wel zichtbaar.
 
 **De drie verbeteringen met de meeste zichtbare winst.** Een vrije plek en maat voor visuals, cijfers die op de kaart en in de visual tegelijk lopen, en plekken die in meer dan twee stappen in de tijd veranderen.
+
+> Bijgewerkt in fase 2B: cijfers per land, een vaarroute om West-Afrika, stromen naar meer landen, vier opnamen van het rif, de claim op de Paraceleilanden en de vulkaan zijn toegepast in `afleveringen/2026-12-30-week-v3.json`. Zie `docs/map-effects.md`.

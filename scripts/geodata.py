@@ -324,12 +324,18 @@ def lijn(a):
     breed, hoog = Image.open(BASIS / "public" / "geo" / a.aflevering / foto["bestand"]).size
     w, z, o, n = foto["vak"]
     p = np.array([[float(v) for v in deel.split(",")] for deel in a.pixels.split()])
+    if a.vlak:
+        p = np.vstack([p, p[:1]])
     for _ in range(3):
         # Hoeken afronden volgens Chaikin, de eindpunten blijven staan.
         q = np.empty((2 * (len(p) - 1), 2))
         q[0::2], q[1::2] = 0.75 * p[:-1] + 0.25 * p[1:], 0.25 * p[:-1] + 0.75 * p[1:]
         p = np.vstack([p[:1], q, p[-1:]])
     punten = [[w + x / breed * (o - w), n - y / hoog * (n - z)] for x, y in p]
+    if a.vlak:
+        km2 = vierkante_km(punten)
+        print(f"{km2:.2f} km²")
+        return bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": rond([np.mean(punten, axis=0)], 5)[0], "ringen": [rond(punten[:-1], 5)], "km2": round(float(km2), 1)}], "bron": f"Omtrek afgelezen op: {foto['bron']}"})
     midden = punten[len(punten) // 2]
     bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": rond([midden], 5)[0], "ringen": [rond(punten, 5)], "open": True}], "bron": f"Lijn afgelezen op: {foto['bron']}"})
 
@@ -566,7 +572,9 @@ def betwist(a):
         delen = [shape(s.__geo_interface__) for d, s in rij if d["BRK_NAME"] == naam]
         if not delen:
             raise SystemExit(f"{naam} staat niet in de lijst. Kijk met --namen ?")
-        s = unary_union([d.buffer(0.002) for d in delen]).simplify(a.grof)
+        s = unary_union([d.buffer(0.002) for d in delen])
+        # Losse rotsen zijn op de kaart niet te zien. De omtrek om de groep wijst hem aan en is geen grens in zee.
+        s = s.convex_hull.buffer(0.12).simplify(a.grof) if a.groep else s.simplify(a.grof)
         vlakken = sorted(getattr(s, "geoms", [s]), key=lambda x: -x.area)
         m = vlakken[0].representative_point()
         uit.append({"naam": naam, "midden": [round(m.x, 4), round(m.y, 4)], "ringen": [rond(v.exterior.coords[:-1]) for v in vlakken if v.area > vlakken[0].area * 0.001]})
@@ -610,6 +618,7 @@ def main():
         if naam == "lijn":
             o.add_argument("--foto", required=True)
             o.add_argument("--pixels", required=True)
+            o.add_argument("--vlak", action="store_true", help="sluit de lijn tot een vlak en meet de oppervlakte")
         if naam == "zeeroute":
             o.add_argument("--via", required=True, help="lon,lat;lon,lat;... van vertrek naar aankomst, met tussenpunten als de weg bekend is")
             o.add_argument("--dicht", default="", help=f"doorgangen die dicht zijn, uit {', '.join(DOORGANGEN)}")
@@ -635,6 +644,7 @@ def main():
             o.add_argument("--minst", type=float, default=0.002)
         if naam == "betwist":
             o.add_argument("--namen", required=True)
+            o.add_argument("--groep", action="store_true", help="één omtrek om een groep eilanden heen, geen grens in zee")
             o.add_argument("--grof", type=float, default=0.004)
         if naam == "bevingen":
             o.add_argument("--van", required=True)

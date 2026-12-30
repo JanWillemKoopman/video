@@ -41,6 +41,8 @@ Ga per zin deze vragen af en stop bij de eerste die beslist. Begin bij de inhoud
 | Een bewering klopt niet | `feitencheck` | Alleen met bewijs dat je zelf hebt gelezen |
 | Het kan twee kanten op | `scenario` | Alleen gevolgen die een bron noemt |
 
+Vraag je bij elke zin eerst af of de kaart het zelf kan. Dat kan sinds fase 2B vaker, zie Kiezen in `docs/map-effects.md`. Een visual met cijfers die ook op de kaart staan, krijgt `gegevens` in plaats van losse getallen.
+
 ### Ritme
 
 - Een bericht heeft meestal twee of drie visuals. Vier kan als de zinnen echt verschillende dingen vertellen.

@@ -213,6 +213,12 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
 - **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
+- **Geografische effecten.** Kies ze vóór de tekst vaststaat, met de twaalf vragen onder Kiezen in `docs/map-effects.md`, en leg ze vast in `geo` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
+  1. Zoek eerst de gegevens: de bron, de link, de peildatum en of het gemeten is. Zonder betrouwbare gegevens komt er geen effect.
+  2. Zet cijfers één keer in `gegevens` en verwijs er vanuit `geo` en de visual naar.
+  3. Haal vormen en routes op met `scripts/geodata.py`. Kijk elk satellietbeeld zelf na op bewolking en datum.
+  4. Los elke regel met KAART uit `node scripts/overzicht.ts <naam>` op. Meestal helpt een ruimere camera, een hogere `hoogte` of een langere periode.
+  5. Zet een markering, kring of puls alleen nog waar geen geografisch effect het verhaal al vertelt.
 - **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
   2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.

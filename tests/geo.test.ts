@@ -165,3 +165,14 @@ test('labels vallen niet over elkaar of over de strook, en zijn op een telefoon 
     }
   });
 });
+
+test('de weekaflevering met geografische effecten houdt tekst, stem, tijden en beelden van de vorige versie', () => {
+  const lees = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+  const [oud, nieuw] = ['2026-12-30-week-v2', '2026-12-30-week-v3'].map((n) => ({a: lees(`afleveringen/${n}.json`), t: lees(`opname/${n}/tijdlijn.json`)}));
+  assert.deepEqual(nieuw.t.scenes, oud.t.scenes);
+  assert.deepEqual(nieuw.a.scenes.map((s: {id: string; zinnen: unknown; visuals: unknown}) => [s.id, s.zinnen, s.visuals]), oud.a.scenes.map((s: {id: string; zinnen: unknown; visuals: unknown}) => [s.id, s.zinnen, s.visuals]));
+  const nummers = new Set(nieuw.a.scenes.flatMap((s: {geo?: unknown[]}) => (s.geo ?? []).flatMap((g) => nummersVan(geoSchema.parse(g)))));
+  // De documentatie noemt een effect alleen getest in een aflevering als dat ook zo is.
+  const uitleg = readFileSync('docs/map-effects.md', 'utf8');
+  for (const g of GEOEFFECTEN) assert.equal(new RegExp(`### ${g.nr} [\\s\\S]*?\\*\\*Status\\.\\*\\* In een echte aflevering`).exec(uitleg)?.[0].split('###').length === 2, nummers.has(g.nr), g.nr);
+});

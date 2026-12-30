@@ -40,6 +40,8 @@ export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart'
   const chromiumOptions = {gl: 'swangle' as const};
   const browserExecutable = process.env.REMOTION_BROWSER ?? null;
   const serveUrl = await bundle({entryPoint: 'src/index.ts'});
+  // De bundel is een kopie van heel public/. Zonder opruimen loopt de schijf vol.
+  process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
   const inputProps = {naam, theme, zones, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
   const puppeteerInstance = await openBrowser('chrome', {chromiumOptions, browserExecutable});
   const gedeeld = {serveUrl, inputProps, puppeteerInstance, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000};

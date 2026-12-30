@@ -86,6 +86,8 @@ Er staat geen kop boven een bericht. `kop` blijft wel verplicht voor de bronnenl
 
 ## De bibliotheek
 
+Kijk eerst in `docs/map-effects.md`. Gaat het om cijfers, een route, een gebied dat verandert, een claim of een natuurverschijnsel, dan staat het effect daar, met bron en controle. De animaties hieronder zijn voor alles daarbuiten, zoals een aankomst, een gebouw of een aanval.
+
 Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, bouw dan iets nieuws en zet het hier in de tabel. Kijk ook welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
 | Het nieuws | Kies | In het bestand |

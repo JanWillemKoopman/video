@@ -1,0 +1,1117 @@
+{
+ "vingerafdruk": "47e5a0de9125ae2926b13cdd67a290c184e9476394f696ff98148f32613f896d",
+ "stem": "en_US-norman-medium",
+ "duur": 66.456,
+ "scenes": [
+  {
+   "id": "vulkaan",
+   "begin": 0.25,
+   "eind": 13.23,
+   "zinnen": [
+    {
+     "tekst": "A volcano in Hawaii just broke its own record.",
+     "begin": 0.25,
+     "eind": 2.711,
+     "woorden": [
+      {
+       "woord": "A",
+       "begin": 0.296,
+       "eind": 0.343
+      },
+      {
+       "woord": "volcano",
+       "begin": 0.401,
+       "eind": 0.97
+      },
+      {
+       "woord": "in",
+       "begin": 1.063,
+       "eind": 1.156
+      },
+      {
+       "woord": "Hawaii",
+       "begin": 1.19,
+       "eind": 1.469
+      },
+      {
+       "woord": "just",
+       "begin": 1.504,
+       "eind": 1.666
+      },
+      {
+       "woord": "broke",
+       "begin": 1.724,
+       "eind": 1.933
+      },
+      {
+       "woord": "its",
+       "begin": 1.98,
+       "eind": 2.061
+      },
+      {
+       "woord": "own",
+       "begin": 2.108,
+       "eind": 2.235
+      },
+      {
+       "woord": "record.",
+       "begin": 2.282,
+       "eind": 2.653
+      }
+     ]
+    },
+    {
+     "tekst": "Its fountain was two hundred seventy meters high.",
+     "begin": 2.971,
+     "eind": 5.17,
+     "woorden": [
+      {
+       "woord": "Its",
+       "begin": 3.021,
+       "eind": 3.137
+      },
+      {
+       "woord": "fountain",
+       "begin": 3.172,
+       "eind": 3.416
+      },
+      {
+       "woord": "was",
+       "begin": 3.451,
+       "eind": 3.567
+      },
+      {
+       "woord": "two",
+       "begin": 3.59,
+       "eind": 3.706
+      },
+      {
+       "woord": "hundred",
+       "begin": 3.729,
+       "eind": 3.973
+      },
+      {
+       "woord": "seventy",
+       "begin": 4.02,
+       "eind": 4.298
+      },
+      {
+       "woord": "meters",
+       "begin": 4.322,
+       "eind": 4.658
+      },
+      {
+       "woord": "high.",
+       "begin": 4.693,
+       "eind": 5.03
+      }
+     ]
+    },
+    {
+     "tekst": "But the record is how much came out. Sixteen hundred cubic meters, every second.",
+     "begin": 5.43,
+     "eind": 10.074,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 5.453,
+       "eind": 5.558
+      },
+      {
+       "woord": "the",
+       "begin": 5.581,
+       "eind": 5.627
+      },
+      {
+       "woord": "record",
+       "begin": 5.662,
+       "eind": 6.022
+      },
+      {
+       "woord": "is",
+       "begin": 6.115,
+       "eind": 6.196
+      },
+      {
+       "woord": "how",
+       "begin": 6.242,
+       "eind": 6.359
+      },
+      {
+       "woord": "much",
+       "begin": 6.382,
+       "eind": 6.556
+      },
+      {
+       "woord": "came",
+       "begin": 6.591,
+       "eind": 6.811
+      },
+      {
+       "woord": "out.",
+       "begin": 6.869,
+       "eind": 7.102
+      },
+      {
+       "woord": "Sixteen",
+       "begin": 7.253,
+       "eind": 7.729
+      },
+      {
+       "woord": "hundred",
+       "begin": 7.763,
+       "eind": 8.019
+      },
+      {
+       "woord": "cubic",
+       "begin": 8.065,
+       "eind": 8.344
+      },
+      {
+       "woord": "meters,",
+       "begin": 8.39,
+       "eind": 8.82
+      },
+      {
+       "woord": "every",
+       "begin": 9.203,
+       "eind": 9.458
+      },
+      {
+       "woord": "second.",
+       "begin": 9.505,
+       "eind": 9.934
+      }
+     ]
+    },
+    {
+     "tekst": "That fills an Olympic pool in under two seconds.",
+     "begin": 10.334,
+     "eind": 12.97,
+     "woorden": [
+      {
+       "woord": "That",
+       "begin": 10.358,
+       "eind": 10.497
+      },
+      {
+       "woord": "fills",
+       "begin": 10.543,
+       "eind": 10.915
+      },
+      {
+       "woord": "an",
+       "begin": 11.019,
+       "eind": 11.089
+      },
+      {
+       "woord": "Olympic",
+       "begin": 11.112,
+       "eind": 11.449
+      },
+      {
+       "woord": "pool",
+       "begin": 11.495,
+       "eind": 11.774
+      },
+      {
+       "woord": "in",
+       "begin": 11.809,
+       "eind": 11.879
+      },
+      {
+       "woord": "under",
+       "begin": 11.902,
+       "eind": 12.064
+      },
+      {
+       "woord": "two",
+       "begin": 12.111,
+       "eind": 12.273
+      },
+      {
+       "woord": "seconds.",
+       "begin": 12.308,
+       "eind": 12.831
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "begin": 13.23,
+   "eind": 25.896,
+   "zinnen": [
+    {
+     "tekst": "Meta's AI boss is saying sorry.",
+     "begin": 13.23,
+     "eind": 15.103,
+     "woorden": [
+      {
+       "woord": "Meta's",
+       "begin": 13.28,
+       "eind": 13.547
+      },
+      {
+       "woord": "AI",
+       "begin": 13.582,
+       "eind": 13.721
+      },
+      {
+       "woord": "boss",
+       "begin": 13.756,
+       "eind": 14.127
+      },
+      {
+       "woord": "is",
+       "begin": 14.185,
+       "eind": 14.29
+      },
+      {
+       "woord": "saying",
+       "begin": 14.313,
+       "eind": 14.545
+      },
+      {
+       "woord": "sorry.",
+       "begin": 14.58,
+       "eind": 14.963
+      }
+     ]
+    },
+    {
+     "tekst": "At a private event, Alexandr Wang told founders that humans are so stupid.",
+     "begin": 15.363,
+     "eind": 19.674,
+     "woorden": [
+      {
+       "woord": "At",
+       "begin": 15.413,
+       "eind": 15.518
+      },
+      {
+       "woord": "a",
+       "begin": 15.518,
+       "eind": 15.674
+      },
+      {
+       "woord": "private",
+       "begin": 15.674,
+       "eind": 16.091
+      },
+      {
+       "woord": "event,",
+       "begin": 16.091,
+       "eind": 16.507
+      },
+      {
+       "woord": "Alexandr",
+       "begin": 16.507,
+       "eind": 17.08
+      },
+      {
+       "woord": "Wang",
+       "begin": 17.08,
+       "eind": 17.341
+      },
+      {
+       "woord": "told",
+       "begin": 17.341,
+       "eind": 17.654
+      },
+      {
+       "woord": "founders",
+       "begin": 17.654,
+       "eind": 18.07
+      },
+      {
+       "woord": "that",
+       "begin": 18.07,
+       "eind": 18.279
+      },
+      {
+       "woord": "humans",
+       "begin": 18.279,
+       "eind": 18.748
+      },
+      {
+       "woord": "are",
+       "begin": 18.748,
+       "eind": 18.852
+      },
+      {
+       "woord": "so",
+       "begin": 18.852,
+       "eind": 19.06
+      },
+      {
+       "woord": "stupid.",
+       "begin": 19.06,
+       "eind": 19.581
+      }
+     ]
+    },
+    {
+     "tekst": "Then the audio leaked.",
+     "begin": 20.124,
+     "eind": 21.417,
+     "woorden": [
+      {
+       "woord": "Then",
+       "begin": 20.174,
+       "eind": 20.313
+      },
+      {
+       "woord": "the",
+       "begin": 20.348,
+       "eind": 20.441
+      },
+      {
+       "woord": "audio",
+       "begin": 20.488,
+       "eind": 20.906
+      },
+      {
+       "woord": "leaked.",
+       "begin": 20.94,
+       "eind": 21.277
+      }
+     ]
+    },
+    {
+     "tekst": "Now he calls his words dumb and wrong, but also taken out of context.",
+     "begin": 21.677,
+     "eind": 25.636,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 21.724,
+       "eind": 21.942
+      },
+      {
+       "woord": "he",
+       "begin": 21.942,
+       "eind": 22.105
+      },
+      {
+       "woord": "calls",
+       "begin": 22.105,
+       "eind": 22.433
+      },
+      {
+       "woord": "his",
+       "begin": 22.433,
+       "eind": 22.651
+      },
+      {
+       "woord": "words",
+       "begin": 22.651,
+       "eind": 22.979
+      },
+      {
+       "woord": "dumb",
+       "begin": 22.979,
+       "eind": 23.197
+      },
+      {
+       "woord": "and",
+       "begin": 23.197,
+       "eind": 23.361
+      },
+      {
+       "woord": "wrong,",
+       "begin": 23.361,
+       "eind": 23.688
+      },
+      {
+       "woord": "but",
+       "begin": 23.688,
+       "eind": 23.906
+      },
+      {
+       "woord": "also",
+       "begin": 23.906,
+       "eind": 24.288
+      },
+      {
+       "woord": "taken",
+       "begin": 24.288,
+       "eind": 24.67
+      },
+      {
+       "woord": "out",
+       "begin": 24.67,
+       "eind": 24.888
+      },
+      {
+       "woord": "of",
+       "begin": 24.888,
+       "eind": 24.998
+      },
+      {
+       "woord": "context.",
+       "begin": 24.998,
+       "eind": 25.543
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rif",
+   "begin": 25.896,
+   "eind": 38.036,
+   "zinnen": [
+    {
+     "tekst": "Early last year, this was just a reef in the South China Sea.",
+     "begin": 25.896,
+     "eind": 29.356,
+     "woorden": [
+      {
+       "woord": "Early",
+       "begin": 25.943,
+       "eind": 26.222
+      },
+      {
+       "woord": "last",
+       "begin": 26.222,
+       "eind": 26.501
+      },
+      {
+       "woord": "year,",
+       "begin": 26.501,
+       "eind": 26.837
+      },
+      {
+       "woord": "this",
+       "begin": 26.837,
+       "eind": 27.06
+      },
+      {
+       "woord": "was",
+       "begin": 27.06,
+       "eind": 27.228
+      },
+      {
+       "woord": "just",
+       "begin": 27.228,
+       "eind": 27.563
+      },
+      {
+       "woord": "a",
+       "begin": 27.563,
+       "eind": 27.731
+      },
+      {
+       "woord": "reef",
+       "begin": 27.731,
+       "eind": 28.01
+      },
+      {
+       "woord": "in",
+       "begin": 28.01,
+       "eind": 28.178
+      },
+      {
+       "woord": "the",
+       "begin": 28.178,
+       "eind": 28.29
+      },
+      {
+       "woord": "South",
+       "begin": 28.29,
+       "eind": 28.569
+      },
+      {
+       "woord": "China",
+       "begin": 28.569,
+       "eind": 28.96
+      },
+      {
+       "woord": "Sea.",
+       "begin": 28.96,
+       "eind": 29.24
+      }
+     ]
+    },
+    {
+     "tekst": "This is it today.",
+     "begin": 29.706,
+     "eind": 30.87,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 29.756,
+       "eind": 29.93
+      },
+      {
+       "woord": "is",
+       "begin": 30.034,
+       "eind": 30.127
+      },
+      {
+       "woord": "it",
+       "begin": 30.151,
+       "eind": 30.232
+      },
+      {
+       "woord": "today.",
+       "begin": 30.29,
+       "eind": 30.766
+      }
+     ]
+    },
+    {
+     "tekst": "China built an island here, and its three-kilometer runway is almost finished.",
+     "begin": 31.13,
+     "eind": 35.507,
+     "woorden": [
+      {
+       "woord": "China",
+       "begin": 31.177,
+       "eind": 31.479
+      },
+      {
+       "woord": "built",
+       "begin": 31.502,
+       "eind": 31.781
+      },
+      {
+       "woord": "an",
+       "begin": 31.85,
+       "eind": 31.943
+      },
+      {
+       "woord": "island",
+       "begin": 32.001,
+       "eind": 32.291
+      },
+      {
+       "woord": "here,",
+       "begin": 32.326,
+       "eind": 32.616
+      },
+      {
+       "woord": "and",
+       "begin": 32.791,
+       "eind": 32.965
+      },
+      {
+       "woord": "its",
+       "begin": 33.0,
+       "eind": 33.127
+      },
+      {
+       "woord": "three-kilometer",
+       "begin": 33.151,
+       "eind": 33.824
+      },
+      {
+       "woord": "runway",
+       "begin": 33.905,
+       "eind": 34.358
+      },
+      {
+       "woord": "is",
+       "begin": 34.416,
+       "eind": 34.497
+      },
+      {
+       "woord": "almost",
+       "begin": 34.532,
+       "eind": 34.927
+      },
+      {
+       "woord": "finished.",
+       "begin": 34.95,
+       "eind": 35.368
+      }
+     ]
+    },
+    {
+     "tekst": "But Vietnam claims it too.",
+     "begin": 35.767,
+     "eind": 37.776,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 35.802,
+       "eind": 36.023
+      },
+      {
+       "woord": "Vietnam",
+       "begin": 36.162,
+       "eind": 36.743
+      },
+      {
+       "woord": "claims",
+       "begin": 36.824,
+       "eind": 37.149
+      },
+      {
+       "woord": "it",
+       "begin": 37.184,
+       "eind": 37.23
+      },
+      {
+       "woord": "too.",
+       "begin": 37.265,
+       "eind": 37.648
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "begin": 38.036,
+   "eind": 50.889,
+   "zinnen": [
+    {
+     "tekst": "For seventy years, South Korea sent children abroad for adoption.",
+     "begin": 38.036,
+     "eind": 42.205,
+     "woorden": [
+      {
+       "woord": "For",
+       "begin": 38.071,
+       "eind": 38.187
+      },
+      {
+       "woord": "seventy",
+       "begin": 38.233,
+       "eind": 38.547
+      },
+      {
+       "woord": "years,",
+       "begin": 38.57,
+       "eind": 39.0
+      },
+      {
+       "woord": "South",
+       "begin": 39.464,
+       "eind": 39.766
+      },
+      {
+       "woord": "Korea",
+       "begin": 39.824,
+       "eind": 40.126
+      },
+      {
+       "woord": "sent",
+       "begin": 40.172,
+       "eind": 40.381
+      },
+      {
+       "woord": "children",
+       "begin": 40.416,
+       "eind": 40.822
+      },
+      {
+       "woord": "abroad",
+       "begin": 40.892,
+       "eind": 41.333
+      },
+      {
+       "woord": "for",
+       "begin": 41.403,
+       "eind": 41.554
+      },
+      {
+       "woord": "adoption.",
+       "begin": 41.577,
+       "eind": 42.065
+      }
+     ]
+    },
+    {
+     "tekst": "Investigators found that records were faked.",
+     "begin": 42.465,
+     "eind": 44.694,
+     "woorden": [
+      {
+       "woord": "Investigators",
+       "begin": 42.511,
+       "eind": 43.219
+      },
+      {
+       "woord": "found",
+       "begin": 43.254,
+       "eind": 43.544
+      },
+      {
+       "woord": "that",
+       "begin": 43.567,
+       "eind": 43.684
+      },
+      {
+       "woord": "records",
+       "begin": 43.718,
+       "eind": 44.125
+      },
+      {
+       "woord": "were",
+       "begin": 44.148,
+       "eind": 44.241
+      },
+      {
+       "woord": "faked.",
+       "begin": 44.287,
+       "eind": 44.612
+      }
+     ]
+    },
+    {
+     "tekst": "At the peak, almost nine thousand left in one year.",
+     "begin": 44.954,
+     "eind": 48.17,
+     "woorden": [
+      {
+       "woord": "At",
+       "begin": 45.0,
+       "eind": 45.093
+      },
+      {
+       "woord": "the",
+       "begin": 45.151,
+       "eind": 45.232
+      },
+      {
+       "woord": "peak,",
+       "begin": 45.279,
+       "eind": 45.569
+      },
+      {
+       "woord": "almost",
+       "begin": 46.091,
+       "eind": 46.451
+      },
+      {
+       "woord": "nine",
+       "begin": 46.498,
+       "eind": 46.73
+      },
+      {
+       "woord": "thousand",
+       "begin": 46.765,
+       "eind": 47.067
+      },
+      {
+       "woord": "left",
+       "begin": 47.101,
+       "eind": 47.369
+      },
+      {
+       "woord": "in",
+       "begin": 47.438,
+       "eind": 47.543
+      },
+      {
+       "woord": "one",
+       "begin": 47.601,
+       "eind": 47.752
+      },
+      {
+       "woord": "year.",
+       "begin": 47.821,
+       "eind": 48.077
+      }
+     ]
+    },
+    {
+     "tekst": "This year, it is expected to be zero.",
+     "begin": 48.42,
+     "eind": 50.629,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 48.47,
+       "eind": 48.684
+      },
+      {
+       "woord": "year,",
+       "begin": 48.684,
+       "eind": 49.005
+      },
+      {
+       "woord": "it",
+       "begin": 49.005,
+       "eind": 49.113
+      },
+      {
+       "woord": "is",
+       "begin": 49.113,
+       "eind": 49.22
+      },
+      {
+       "woord": "expected",
+       "begin": 49.22,
+       "eind": 49.756
+      },
+      {
+       "woord": "to",
+       "begin": 49.756,
+       "eind": 49.916
+      },
+      {
+       "woord": "be",
+       "begin": 49.916,
+       "eind": 50.131
+      },
+      {
+       "woord": "zero.",
+       "begin": 50.131,
+       "eind": 50.559
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cacao",
+   "begin": 50.889,
+   "eind": 64.856,
+   "zinnen": [
+    {
+     "tekst": "From today, big companies in Europe must prove their chocolate cost no forest.",
+     "begin": 50.889,
+     "eind": 55.37,
+     "woorden": [
+      {
+       "woord": "From",
+       "begin": 50.912,
+       "eind": 51.052
+      },
+      {
+       "woord": "today,",
+       "begin": 51.086,
+       "eind": 51.493
+      },
+      {
+       "woord": "big",
+       "begin": 51.864,
+       "eind": 52.015
+      },
+      {
+       "woord": "companies",
+       "begin": 52.05,
+       "eind": 52.503
+      },
+      {
+       "woord": "in",
+       "begin": 52.561,
+       "eind": 52.607
+      },
+      {
+       "woord": "Europe",
+       "begin": 52.665,
+       "eind": 52.909
+      },
+      {
+       "woord": "must",
+       "begin": 52.99,
+       "eind": 53.176
+      },
+      {
+       "woord": "prove",
+       "begin": 53.211,
+       "eind": 53.397
+      },
+      {
+       "woord": "their",
+       "begin": 53.42,
+       "eind": 53.513
+      },
+      {
+       "woord": "chocolate",
+       "begin": 53.559,
+       "eind": 53.954
+      },
+      {
+       "woord": "cost",
+       "begin": 54.012,
+       "eind": 54.384
+      },
+      {
+       "woord": "no",
+       "begin": 54.535,
+       "eind": 54.709
+      },
+      {
+       "woord": "forest.",
+       "begin": 54.744,
+       "eind": 55.243
+      }
+     ]
+    },
+    {
+     "tekst": "They must trace the cocoa to the exact piece of land.",
+     "begin": 55.63,
+     "eind": 58.499,
+     "woorden": [
+      {
+       "woord": "They",
+       "begin": 55.665,
+       "eind": 55.77
+      },
+      {
+       "woord": "must",
+       "begin": 55.793,
+       "eind": 55.967
+      },
+      {
+       "woord": "trace",
+       "begin": 55.99,
+       "eind": 56.269
+      },
+      {
+       "woord": "the",
+       "begin": 56.315,
+       "eind": 56.397
+      },
+      {
+       "woord": "cocoa",
+       "begin": 56.443,
+       "eind": 56.757
+      },
+      {
+       "woord": "to",
+       "begin": 56.803,
+       "eind": 56.884
+      },
+      {
+       "woord": "the",
+       "begin": 56.919,
+       "eind": 57.024
+      },
+      {
+       "woord": "exact",
+       "begin": 57.047,
+       "eind": 57.476
+      },
+      {
+       "woord": "piece",
+       "begin": 57.558,
+       "eind": 57.802
+      },
+      {
+       "woord": "of",
+       "begin": 57.871,
+       "eind": 57.941
+      },
+      {
+       "woord": "land.",
+       "begin": 57.999,
+       "eind": 58.359
+      }
+     ]
+    },
+    {
+     "tekst": "Most of it grows in West Africa, and no country imports more than the Netherlands.",
+     "begin": 58.759,
+     "eind": 63.14,
+     "woorden": [
+      {
+       "woord": "Most",
+       "begin": 58.809,
+       "eind": 59.064
+      },
+      {
+       "woord": "of",
+       "begin": 59.099,
+       "eind": 59.18
+      },
+      {
+       "woord": "it",
+       "begin": 59.215,
+       "eind": 59.262
+      },
+      {
+       "woord": "grows",
+       "begin": 59.32,
+       "eind": 59.61
+      },
+      {
+       "woord": "in",
+       "begin": 59.68,
+       "eind": 59.761
+      },
+      {
+       "woord": "West",
+       "begin": 59.784,
+       "eind": 60.005
+      },
+      {
+       "woord": "Africa,",
+       "begin": 60.063,
+       "eind": 60.539
+      },
+      {
+       "woord": "and",
+       "begin": 60.759,
+       "eind": 60.933
+      },
+      {
+       "woord": "no",
+       "begin": 60.968,
+       "eind": 61.096
+      },
+      {
+       "woord": "country",
+       "begin": 61.154,
+       "eind": 61.467
+      },
+      {
+       "woord": "imports",
+       "begin": 61.514,
+       "eind": 61.909
+      },
+      {
+       "woord": "more",
+       "begin": 61.967,
+       "eind": 62.164
+      },
+      {
+       "woord": "than",
+       "begin": 62.199,
+       "eind": 62.292
+      },
+      {
+       "woord": "the",
+       "begin": 62.315,
+       "eind": 62.385
+      },
+      {
+       "woord": "Netherlands.",
+       "begin": 62.42,
+       "eind": 63.0
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for more.",
+     "begin": 63.4,
+     "eind": 64.596,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 63.423,
+       "eind": 63.818
+      },
+      {
+       "woord": "for",
+       "begin": 63.911,
+       "eind": 64.085
+      },
+      {
+       "woord": "more.",
+       "begin": 64.143,
+       "eind": 64.491
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

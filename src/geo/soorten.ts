@@ -100,8 +100,8 @@ export const GEOEFFECTEN: Regel[] = [
   r(28, 'Storm track', 'natuur', 'stormbaan', 'gemeten en verwachte punten', 'waar een storm was en waar hij heen kan'),
   r(29, 'Weather front', 'natuur', 'weerfront', 'kou of warmte', 'weer dat omslaat en over een land trekt'),
 ];
-/** De G-nummers die een effect uit een aflevering gebruikt. Alleen een echte groei of krimp telt als G13 of G14, dat hangt van de vormen af. */
-export const nummersVan = (g: Geo, groei?: 'groei' | 'krimp'): string[] => GEOEFFECTEN.filter((x) => x.past(g) && !(x.nr === 'G13' && groei === 'krimp') && !(x.nr === 'G14' && groei !== 'krimp')).map((x) => x.nr);
+/** De G-nummers die een effect uit een aflevering gebruikt. Alleen een echte groei of krimp telt als G13 of G14. Eén meting is een gebied en geen ontwikkeling. */
+export const nummersVan = (g: Geo, groei?: 'groei' | 'krimp'): string[] => GEOEFFECTEN.filter((x) => x.past(g) && !(x.nr === 'G13' && (groei === 'krimp' || (g.soort === 'ontwikkeling' && g.stappen.length < 2))) && !(x.nr === 'G14' && groei !== 'krimp')).map((x) => x.nr);
 
 /** Alle geobestanden die een effect nodig heeft. */
 export const bestandenVan = (g: Geo): string[] => {

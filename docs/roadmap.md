@@ -18,8 +18,8 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
-| 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 7 van de 12 composities ook in een aflevering. Wacht op het oordeel van de gebruiker |
-| 2B | Geografische effecten | Gepland. Veel bouwstenen bestaan al |
+| 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 7 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
+| 2B | Geografische effecten | Getest. 27 van de 29 met echte gegevens, waarvan 7 in een aflevering. Wacht op het oordeel van de gebruiker |
 | 2C | Geavanceerde visuele effecten | Gepland |
 | 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
 | 4 | Sound design | Gepland. Drie vaste accenten bestaan al |
@@ -55,19 +55,28 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Doel.** Visuals niet meer altijd op dezelfde plek, maar waar en zo groot als het moment vraagt, en van plaats veranderend als het verhaal verschuift.
 - **Gerealiseerd.** Twaalf composities in één tabel, verplaatsen op een gesproken woord, een tweede visual die meebeweegt, bescherming van plekken op de kaart met de echte camera, controles in het echte beeld, een demonstratie en regels voor de keuze. Alles staat in `docs/compositions.md`.
 - **Open.** C04, C05, C09, C10 en C12 wachten op een aflevering waarin ze inhoudelijk passen.
-- **Beperkingen.** Teksthoogte is vooraf een schatting. De controle kent plekken en geen vlakken, dus een half bedekt land ziet alleen Claude. In Default wijken kaartnamen niet uit.
+- **Beperkingen.** Teksthoogte is vooraf een schatting. In Default wijken kaartnamen niet uit.
 - **Keuzes.** De compositie staat in het afleveringsbestand en de render kiest nooit zelf. Geen vrije coördinaten per visual, want dan wordt elke aflevering een eigen ontwerp. Zonder `compositie` blijft alles op de vaste plek, zodat eerdere films gelijk blijven.
 - **Voor 2B.** De kaartlaag moet voortaan weten waar een visual staat. `kaartruimte.ts` geeft die plek per frame.
 - **Voor 2C.** Een visual die aan een plek op de kaart vastzit, en een echt masker van het gezicht.
 
 ## Fase 2B. Geografische effecten
 
-- **Doel.** Een volledige bibliotheek voor alles wat op de kaart gebeurt.
-- **Gewenst.** Kaartbewegingen, gebiedseffecten, routes, objecten, verspreiding, reconstructies en geografische datavisualisaties.
-- **Bestaat al.** Aankomst, stroom, rondjes, aanval, lichtboog, zone, storm, gebouwen, sterren, vlag en luchtfoto, zie De bibliotheek in `docs/verhaal.md`. Kring, pijl en spot werken ook op een plek op de kaart.
-- **Mogelijkheden.** Een gebied dat groeit of krimpt over de tijd, zoals een front, brand of overstroming. Landen gekleurd naar een cijfer, met legenda. Provincies en regio's in de NOS-kaart. Een route die de camera volgt. Een reconstructie in stappen met tijden. Afstand en schaal op de kaart zelf.
-- **Volgorde.** Uit de praktijktest van 30 december 2026 kwam deze volgorde. Cijfers op de kaart, een plek in de tijd, echte routes, gebieden met een claim en een vorm voor natuurgeweld. De onderbouwing met tijdcodes staat in `docs/praktijktest-2026-12-30.md`. Na fase 2A.5 is het advies om echte routes naar de tweede plek te halen, vóór een plek in de tijd. De rechte lijn over de Sahara valt nu meer op, omdat hij vlak boven de visual loopt. Laat cijfers op de kaart meteen dezelfde gegevens gebruiken als de visual ernaast. De gebruiker heeft deze fase nog niet vrijgegeven.
-- **Hangt af van.** Betrouwbare geodata met datum en bron. Document wordt `docs/map-effects.md`.
+- **Doel.** De kaart vertelt steeds vaker zelf wat er gebeurt.
+- **Gerealiseerd.** Veertien soorten die samen 29 effecten maken, met één bron voor cijfers, verplichte herkomst, labels voor wat niet gemeten is, een controle op lijnen en vlakken vóór de render, en zes nieuwe manieren om geodata op te halen. Alles staat in `docs/map-effects.md`.
+
+| Werkpakket | Effecten | Gebouwd | Met echte gegevens | In een aflevering |
+| --- | --- | --- | --- | --- |
+| 2B.1 Cijfers | G01 tot en met G06 | 6 van 6 | 6 | G02, G05 |
+| 2B.2 Routes | G07 tot en met G12 | 6 van 6 | 5, G12 alleen technisch | G08 |
+| 2B.3 Tijd | G13 tot en met G18 | 6 van 6 | 6 | G16, G18 |
+| 2B.4 Grenzen | G19 tot en met G23 | 5 van 5 | 5 | G19 |
+| 2B.5 Natuur | G24 tot en met G29 | 6 van 6 | 5, G29 alleen technisch | G24 |
+
+- **Open.** 22 effecten wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
+- **Beperkingen.** Satellietbeeld heeft 10 meter per pixel en hangt af van bewolking. Een zeeroute is altijd een aanname. Voor fronten, luchtruim en lopende branden ontbreekt meestal een vrije en actuele omtrek. In Default wijken gewone kaartnamen niet uit.
+- **Keuzes.** Tussen twee metingen wordt niets verzonnen, dus een gebied wisselt en vloeit niet, tenzij er Schematic bij staat. Een absoluut aantal mag niet in een kleurvlak. Eén tekenlaag voor beide thema's. De controle meet de getekende vorm en niet alleen het middelpunt.
+- **Voor 2C.** Elk effect heeft een plek per frame, dus een foto of staaf kan daar later aan vastzitten. De drie dingen die nu het meest ontbreken, zijn een foto die op haar plek landt, een camera die een route volgt en een kaartvorm die overgaat in een grafiek.
 
 ## Fase 2C. Geavanceerde visuele effecten
 

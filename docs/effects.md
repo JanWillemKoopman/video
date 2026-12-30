@@ -178,7 +178,7 @@ De inventarisatie van fase 1.5. Wat al werkte, is uitgebreid en niet opnieuw geb
 | E22 Focus | Niets | Nieuw, ook op de NOS-kaart |
 | E23 Deel van geheel | `aandeel`, alleen voor stippen | Nieuw voor bedragen |
 
-Al herbruikbaar en ongewijzigd gebleven: routes en stromen op de kaart, landen inkleuren, namen met botsingscontrole, camerabewegingen en het in- en uitkomen van visuals. Die horen bij de kaart en komen terug in fase 2B.
+Al herbruikbaar en ongewijzigd gebleven: routes en stromen op de kaart, landen inkleuren, namen met botsingscontrole, camerabewegingen en het in- en uitkomen van visuals. Die horen bij de kaart. Routes, stromen en ingekleurde landen staan sinds fase 2B in `docs/map-effects.md`.
 
 ## Techniek
 

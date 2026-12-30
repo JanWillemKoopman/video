@@ -14,8 +14,8 @@ Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig ee
 | --- | --- | --- |
 | 1 | Wereldkaart, altijd over het hele scherm | `src/kaart/`, `src/themas/nos/Kaart.tsx` |
 | 2 | Camera | `camera` per bericht |
-| 3 | Landen, namen, vlaggen en routes | `markeringen`, `objecten` |
-| 4 | Voorwerpen en gebeurtenissen op de kaart | `objecten`, `docs/verhaal.md` |
+| 3 | Landen, namen, vlaggen, cijfers, routes en gebieden | `markeringen`, `geo`, `gegevens`, `docs/map-effects.md` |
+| 4 | Voorwerpen en gebeurtenissen op de kaart | `geo`, `objecten`, `docs/verhaal.md` |
 | 5 | Grote losse beelden, zoals een uitgeknipte persoon | `visuals`, `beeld.py vrijstaand` |
 | 6 | De 36 visuals, los boven de kaart, met hun plek en maat | `visuals`, `docs/visuals.md`, `compositie`, `docs/compositions.md` |
 | 7 | Effecten die de aandacht sturen | `effecten`, `docs/effects.md` |
@@ -31,6 +31,8 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
+| `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
+| `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
 | `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
 | `docs/roadmap.md` | Het einddoel, de fasen 1 tot en met 6 met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/praktijktest-2026-12-30.md` | Wat het systeem goed en slecht deed in een echte aflevering, met het advies voor fase 2B |
@@ -42,8 +44,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 | Je gaat | Lees |
 | --- | --- |
-| Een aflevering maken | De skill, `docs/verhaal.md`, `docs/regie.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` |
-| Aan een visual, effect of compositie werken | `docs/visuals.md`, `docs/effects.md` of `docs/compositions.md`, en de status in `docs/roadmap.md` |
+| Een aflevering maken | De skill, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` |
+| Aan een visual, effect, compositie of geografisch effect werken | `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` of `docs/map-effects.md`, en de status in `docs/roadmap.md` |
 | Aan de stijl of kaart werken | `docs/themas.md` |
 | Aan een nieuwe fase beginnen | `docs/roadmap.md`. Bouw alleen wat de gebruiker voor die fase heeft vrijgegeven |
 
@@ -60,6 +62,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
+- Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
 - De film opent met het eerste bericht en sluit met het volgscherm. De bronnen staan in de bronnenlijst voor de beschrijving.
 
@@ -96,6 +99,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
+- `src/geo/` bevat de geografische effecten die beide thema's delen: het schema en register in `soorten.ts`, de cijfers in `gegevens.ts`, het rekenwerk in `rekenen.ts`, het tekenen in `teken.ts` en de controle in `controle.ts`. `scripts/geoeffecten.ts` toont ze.
 - `src/visuals/` bevat de 36 visuals en de effecten die beide thema's delen. `scripts/visuals.ts` toont de visuals los in de proefbank en `scripts/effecten.ts` de effecten met echt materiaal. `scripts/composities.ts` toont de composities. `src/visuals/composities.ts` bevat alle plekken en maten en `src/visuals/kaartruimte.ts` controleert of de kaart zichtbaar blijft. `src/visuals/leesvenster.ts` rekent de leestijd en de wissel tussen berichten uit.
 - `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
 - `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
@@ -117,6 +121,7 @@ node scripts/overzicht.ts <naam>
 node scripts/visuals.ts --soort quote
 node scripts/effecten.ts --soort E09
 node scripts/composities.ts --soort C08
+node scripts/geoeffecten.ts --soort G08
 python scripts/spraak.py afleveringen/<naam>.json
 node scripts/geluid.ts <naam>
 python scripts/geluid.py --controle <naam>

@@ -72,13 +72,15 @@ export const Vak: React.FC<{h: Getoond; children: React.ReactNode}> = ({h, child
   const citaat = klok.effect('citaat');
   const kant = h.v.kant ?? {portret: 'rechts', foto: 'links', kerncijfer: 'links'}[h.v.soort as string] ?? 'midden';
   const {letter, kleur} = s;
+  // Een tweede visual schuift dicht over de eerste heen. Half doorzichtig lopen twee teksten door elkaar.
+  const bovenop = h.baan?.rol === 'tweede';
   return (
     <KlokContext.Provider value={klok}>
       <div data-visual={h.v.soort} data-rol={h.baan?.rol} data-rust={ruimte && f >= h.van + IN && f < h.tot - UIT ? ruimte.rust : undefined} style={{position: 'absolute', ...(ruimte
         // De compositie beweegt dit buitenste vlak, het opkomen het vlak daarbinnen en een effect alleen het beeld zelf. Zo zitten bewegingen elkaar nooit in de weg.
         ? {left: ruimte.x, top: ruimte.y, width: ruimte.w, transformOrigin: `${100 * ruimte.ax}% ${100 * ruimte.ay}%`, transform: `translate(${-100 * ruimte.ax}%, ${-100 * ruimte.ay}%) scale(${schaal})`}
         : {left: s.vak.links, bottom: 1920 - s.vak.onder, width: KAART, transformOrigin: 'left bottom', transform: `scale(${schaal})`}), fontFamily: letter.familie, fontWeight: letter.gewoon, color: kleur.tekst, fontSize: 17, lineHeight: 1.2}}>
-        <div ref={doos} style={{display: 'flex', flexDirection: 'column', alignItems: {links: 'flex-start', midden: 'center', rechts: 'flex-end'}[kant], opacity: Math.min(1, p * 1.5) * (1 - weg), transform: `translateY(${(1 - p) * 13 - weg * 4}px) scale(${0.972 + 0.028 * p})`, transformOrigin: '50% 100%'}}>
+        <div ref={doos} style={{display: 'flex', flexDirection: 'column', alignItems: {links: 'flex-start', midden: 'center', rechts: 'flex-end'}[kant], opacity: Math.min(1, p * (bovenop ? 8 : 1.5)) * (1 - weg), transform: `translateY(${(1 - p) * (bovenop ? 60 : 13) - weg * 4}px) scale(${0.972 + 0.028 * p})`, transformOrigin: '50% 100%'}}>
           {(h.v.steun || h.v.aard) && <div style={{display: 'flex', alignSelf: 'flex-start', marginBottom: 7}}>
             {h.v.steun && <Strook toon="accent" stijl={{fontSize: 16, fontWeight: letter.sterk, padding: '5px 10px 6px'}}>{h.v.steun}</Strook>}
             {h.v.aard && <Strook toon="label" stijl={{fontSize: 16, fontWeight: letter.sterk, padding: '5px 10px 6px'}}>{h.v.aard}</Strook>}

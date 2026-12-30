@@ -38,7 +38,7 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
   const breed = ruimte ? ruimte.w - 6 : (v.groot ? 952 / (s.vak.breed / KAART) : KAART) - 6;
   // Een vierkante foto blijft vierkant genoeg om te herkennen, maar wordt nooit hoger dan het vak.
   const hoog = ruimte ? ruimte.h - 6 : Math.min(v.groot ? 316 : 286, breed / Math.max(1.5, Math.min(1.78, vorm)));
-  // Staat er onderin een tweede visual, dan verhuist de titel naar boven. Tijdens een wissel schuift hij mee.
+  // Staat er onderin een tweede visual, dan staat de titel boven. Tijdens een wissel gaat hij onder weg en komt boven terug, zodat hij nooit half achter de tweede visual vandaan schuift.
   const t = ruimte?.label ?? 0;
   const vn = effect('voorna');
   // Hoeveel van de breedte nog het eerste beeld toont. De scheiding schuift van rechts naar haar vaste plek.
@@ -52,7 +52,7 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
         <Strook toon="label" stijl={{position: 'absolute', left: 12, top: b.concept ? 36 : 12, fontSize: 16, opacity: Math.min(1, deel * 4)}}>{vn.voor}</Strook>
         <Strook toon="accent" stijl={{position: 'absolute', right: 12, top: 12, fontSize: 16, opacity: Math.max(0, vn.p * 2 - 1)}}>{vn.na}</Strook>
       </>}
-      <div style={{position: 'absolute', left: 14, ...(t > 0 ? {top: hoog - 8 + (14 + (b.concept ? 26 : 0) - (hoog - 8)) * t, transform: `translateY(${-100 * (1 - t)}%)`} : {bottom: 14})}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: [...new Set([b, ...(vn && h.beelden[vn.beeld] ? [h.beelden[vn.beeld]] : [])].map(maker))].join(' · '), toon: 'label' as const}]} /></div>
+      <div style={{position: 'absolute', left: 14, ...(t > 0.5 ? {top: 14 + (b.concept ? 26 : 0)} : {bottom: 14}), ...(t > 0 && t < 1 ? {opacity: t > 0.5 ? Math.max(0, t * 2.5 - 1.5) : Math.max(0, 1 - t * 5)} : {})}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: [...new Set([b, ...(vn && h.beelden[vn.beeld] ? [h.beelden[vn.beeld]] : [])].map(maker))].join(' · '), toon: 'label' as const}]} /></div>
     </div>
   );
 };

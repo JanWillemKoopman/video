@@ -15,6 +15,7 @@ Iemand van 14 tot en met 20 jaar scrolt langs en blijft hangen. De film heeft de
 De kaart speelt het nieuws na op de echte plek. Hoe spannender dat eruitziet, hoe strenger deze regels tellen.
 
 - **Laat zien wat de bronnen beschrijven.** Aantallen, richting en plek kloppen, of het beeld is duidelijk een symbool. Drie straaljagers in beeld betekent niet dat het er drie waren, dus noem dat aantal nergens.
+- **Een kaart is een bewering.** Een lijn, rand of cirkel leest als feit. Teken hem alleen met een bron, en laat zien of hij gemeten, geschat of schematisch is. Wijs geen stuk grond aan als niemand weet welk stuk het is.
 - **Is de toedracht onbekend,** kies dan een symbool of zeg erbij dat het schematisch is.
 - **Beeld nooit** herkenbare mensen, letsel of een zelfbedachte toedracht uit. Teken geen mensen, ook geen poppetjes. Zie De bibliotheek in `docs/verhaal.md`.
 - **Een bewering blijft een bewering.** Zet er een vraagteken bij of wie het zegt, ook als het beeld er al is.

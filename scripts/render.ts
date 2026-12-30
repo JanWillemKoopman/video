@@ -80,6 +80,8 @@ const totS = values.tot ? Number(values.tot) : proefnr >= 0 ? tijdlijn.scenes[pr
 const start = Date.now();
 const seconden = () => ((Date.now() - start) / 1000).toFixed(0);
 const serveUrl = await bundle({entryPoint: 'src/index.ts'});
+// De bundel is een kopie van heel public/. Zonder opruimen loopt de schijf vol.
+process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 const inputProps = {naam, theme: thema, zones: values.zones, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};

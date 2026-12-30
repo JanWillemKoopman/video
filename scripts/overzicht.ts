@@ -105,7 +105,7 @@ scenes.forEach((s, i) => {
   });
   for (const ruw of s.geo ?? []) {
     const g = geoSchema.safeParse(ruw);
-    if (g.success) console.log(`${i + 1}. ${seconde(i, g.data.bij).toFixed(1)} s op de kaart ${nummersVan(g.data).join(', ')} ${g.data.soort}. ${g.data.waarom}`);
+    if (g.success) console.log(`${i + 1}. ${seconde(i, g.data.bij).toFixed(1)} s op de kaart ${nummersVan(g.data).join(', ') || 'zonder nummer'} ${g.data.soort}. ${g.data.waarom}`);
     else letOp.push(`Bericht ${i + 1}, geo-effect "${ruw.soort}": ${g.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}. Zie docs/map-effects.md.`);
   }
   for (const k of s.alleenKaart ?? []) console.log(`${i + 1}. vanaf ${seconde(i, k.bij).toFixed(1)} s Alleen kaart. ${k.waarom}`);

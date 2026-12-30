@@ -59,7 +59,7 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
       const tekst = q.w.waarde === null ? 'No data' : toon(q.w.waarde, d.maat);
       const r = g.soort === 'waarden' && g.vorm === 'symbool' && q.w.waarde ? symboolStraal(q.w.waarde, top, g.maxStraal) : 0;
       // In een grote cirkel past het getal erin. Anders staat het eronder, zodat de cirkel zelf vrij blijft.
-      const past = r > breedte(tekst, LETTER.waarde) / 2 + 14 && r > 54;
+      const past = r > Math.max(breedte(tekst, LETTER.waarde), breedte(q.w.naam, LETTER.naam)) / 2 + 14;
       const dy = g.soort === 'stromen' ? 66 : g.soort === 'waarden' && g.vorm === 'getal' ? -58 : past ? 0 : r ? r + 48 : g.soort === 'waarden' && g.vorm === 'symbool' ? 62 : 0;
       uit.push(maak(`${d.id}-${q.w.naam}`, q.plaats, s, aan, {boven: q.w.naam, tekst, klein: aard || undefined, nadruk: nu, vorm: past ? 'wit' : 'kaart'}, dy));
     }

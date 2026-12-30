@@ -23,6 +23,23 @@ Alle kaartbestanden staan in `public/kaart`. Tijdens het renderen is geen kaarts
 | `public/geo`, 3D-gebouwen | 3DBAG van TU Delft en 3DGI | CC BY 4.0, naamsvermelding **verplicht** |
 | `public/geo`, spoorlijnen | ProRail via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
 | `public/geo`, gemeenten en provincies | CBS en Kadaster via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+| `public/geo`, gemeten water, land of brand | Door ons gemeten op Copernicus Sentinel-2 L2A (`geodata.py vlak` en `lijn`) | Als hierboven. Noem dat wij het maten |
+| `public/geo`, zeeroute | Berekend op Natural Earth (`geodata.py zeeroute`) | Publiek domein. Altijd schematisch |
+| `public/geo`, betwist gebied | Natural Earth, disputed areas (`geodata.py betwist`) | Publiek domein |
+| `public/geo`, aardbevingen | US Geological Survey, ANSS-catalogus (`geodata.py bevingen`) | Publiek domein |
+| `public/geo`, brandomtrek VS | National Interagency Fire Center (`geodata.py geojson`) | Publiek domein |
+
+Cijfers voor `gegevens` hebben hun bron in het afleveringsbestand. Deze zijn gebruikt en werken zonder sleutel.
+
+| Bron | Goed voor | Voorwaarden |
+| --- | --- | --- |
+| World Bank Open Data | Landen wereldwijd, per jaar | CC BY 4.0 |
+| Eurostat | Landen en regio's in Europa | Vrij met bronvermelding |
+| CBS StatLine | Nederland, provincies en gemeenten | CC BY 4.0 |
+| NOAA National Hurricane Center | Stormbanen en verwachting | Publiek domein |
+| ICCO, kwartaalbulletin | Cacao-oogst per land | Cijfers overnemen met bronvermelding |
+
+Moeilijk te krijgen zijn actuele frontlijnen, luchtruimsluitingen, zones van overheden en scheepsbewegingen. Die zijn vaak betaald, vertraagd of van één partij. Gebruik ze pas als de bron en de datum in beeld kunnen.
 
 De bestanden in `public/geo` horen bij één aflevering. Hun bronregel komt vanzelf in de bronnenlijst en in de tekst voor de beschrijving.
 
