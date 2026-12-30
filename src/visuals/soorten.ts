@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {GEBOUWEN, VORMEN} from '../kaart/verhaalsoorten.ts';
+import {compositieSchema, keurCompositie} from './composities.ts';
 import {effectSchema, keurEffecten} from './effecten.ts';
 
 /**
@@ -39,6 +40,8 @@ const basis = {
   aard: z.enum(['Forecast', 'Estimate', 'Claim', 'Preliminary', 'Our summary']).optional().describe('staat als label boven de visual als de inhoud geen vastgesteld feit is: een prognose, schatting, bewering van één partij, voorlopig cijfer of eigen samenvatting'),
   effecten: z.array(effectSchema).max(4).default([]).describe('hoe de aandacht binnen deze visual loopt, zie docs/effects.md. Leeg is een gewone keuze'),
   anker: plaats.optional().describe('plek op de kaart waar een lijn vanaf de visual naartoe loopt'),
+  compositie: compositieSchema.optional().describe('waar en hoe groot de visual staat, zie docs/compositions.md. Zonder waarde de vaste plek onderin'),
+  samen: z.boolean().default(false).describe('staat naast of over de hoofdvisual die er dan is, in het tweede vak van diens compositie'),
 };
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();
 
@@ -59,7 +62,7 @@ export const visualSchema = z.discriminatedUnion('soort', [
   S('groei', {boven: kort(34), begin: z.number().optional(), eind: z.number().optional(), procent: z.number().min(-100).optional().describe('alleen als de bron het percentage geeft en niet de twee waarden'), periode: kort(34), maat, ...bron}),
   S('trend', {boven: kort(48), eenheid: kort(24), maat, punten: z.array(reeks.omit({naam: true}).extend({naam: kort(12)})).min(3).max(60), ...bron}),
   S('versus', {links: reeks, rechts: reeks, eenheid: kort(24), maat, ...bron}),
-  S('ranglijst', {boven: kort(48), eenheid: kort(24), maat, rijen: z.array(reeks.extend({hoofd: z.boolean().default(false)})).min(2).max(6), volgorde: z.enum(['grootte', 'vast']).default('grootte').describe('vast: bijvoorbeeld jaren of een schaal, die niet op grootte staan'), ...bron}),
+  S('ranglijst', {boven: kort(48), eenheid: kort(24), maat, rijen: z.array(reeks.extend({hoofd: z.boolean().default(false), verwacht: z.boolean().default(false).describe('een prognose, die krijgt een eigen label en een stippellijn erboven')})).min(2).max(6), volgorde: z.enum(['grootte', 'vast']).default('grootte').describe('vast: bijvoorbeeld jaren of een schaal, die niet op grootte staan'), ...bron}),
   S('aandeel', {boven: kort(44), deel: z.number().int().min(0), totaal: z.number().int().min(2).max(20), ...bron}),
   S('reisroute', {titel: kort(34), haltes: z.array(z.object({plaats: kort(16), tijd: kort(8), ...bijOp})).min(2).max(4), nu: z.number().int().min(0).default(0).describe('halte waar de reis nu is'), tijdzone: kort(40), ...bron}),
   S('omleiding', {titel: kort(34), van: kort(16), naar: kort(16), gewoon: z.number().positive().describe('minuten langs de normale route'), om: z.number().positive().describe('minuten langs de omleiding'), dicht: kort(16).default('Closed'), ...bron}),
@@ -167,7 +170,7 @@ export const keur = (v: Visual): string[] => {
     eis((v.vorm === 'vertaald') === !!v.uitTaal, 'een vertaald citaat noemt de oorspronkelijke taal, en alleen een vertaald citaat doet dat');
     eis(v.vorm !== 'parafrase' || !/[“”"]/.test(v.citaat), 'een parafrase heeft geen aanhalingstekens');
   }
-  uit.push(...keurEffecten(v));
+  uit.push(...keurEffecten(v), ...keurCompositie(v));
   if (v.soort === 'object') eis(!v.vorm !== !v.beeld, 'geef een vorm of een beeld, niet allebei');
   if (v.soort === 'bronnen') eis(v.hoofd < v.koppen.length && new Set(v.koppen.map((k) => k.url)).size === v.koppen.length, 'elke kop heeft een eigen link en hoofd wijst er één aan');
   if (v.soort === 'tijdlijn') eis(v.nu < v.punten.length, 'het actuele punt bestaat niet');

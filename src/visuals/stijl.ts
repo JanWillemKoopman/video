@@ -13,8 +13,9 @@ export type Stijl = {
   };
   radius: number; schaduw: string; objectschaduw: string;
   /** Het vak in beeldpixels: linkerkant, breedte en de vaste onderkant. Een visual groeit van daar naar boven. */
-  vak: {links: number; breed: number; onder: number; hoogst: number};
+  vak: Vak;
 };
+export type Vak = {links: number; breed: number; onder: number; hoogst: number};
 export const StijlContext = createContext<Stijl | null>(null);
 export const useStijl = () => {
   const s = useContext(StijlContext);

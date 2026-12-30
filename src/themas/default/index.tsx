@@ -16,6 +16,7 @@ import {maakVisuals} from '../../visuals/plan.ts';
 import type {Stijl} from '../../visuals/stijl.ts';
 import {Visuals} from '../../visuals/Visuals.tsx';
 import type {Thema, VerhaalProps} from '../types.ts';
+import {VAKKEN} from '../vakken.ts';
 
 /** De visuals in de kleuren van dit thema: donkere kaarten, oranje als accent en Barlow. */
 const visualstijl: Stijl = {
@@ -26,7 +27,7 @@ const visualstijl: Stijl = {
     markering: 'rgba(255,122,31,.42)', label: '#26394A', opAccent: kleur.inkt, opTweede: kleur.inkt, opLabel: '#FFFFFF', blauwvlak: '#1D3143', kader: kleur.creme,
   },
   radius: 9, schaduw: '0 9px 30px rgba(2,6,11,.62)', objectschaduw: 'drop-shadow(0 5px 12px rgba(2,6,11,.6))',
-  vak: {links: 100, breed: 850, onder: 1492, hoogst: 640},
+  vak: VAKKEN.default,
 };
 
 /** De oorspronkelijke stijl: satellietbeeld, donkere ruimte en oranje accenten. De lagen staan in src/lagen/, de kleuren in src/thema.ts. */

@@ -1,5 +1,6 @@
 import {interpolate, useCurrentFrame} from 'remotion';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
+import {doosVan, standOp} from './composities.ts';
 import {vast, zacht} from './onderdelen.tsx';
 import type {Getoond} from './plan.ts';
 import type {Stijl} from './stijl.ts';
@@ -24,6 +25,8 @@ export const OpKaart: React.FC<{rij: Getoond[]; lens: Lens; stijl: Stijl}> = ({r
         const p = interpolate(f, [h.van + 2, h.van + 16], [0, 1], {...vast, easing: zacht});
         const punt = h.anker && projecteer(lens, bol(...h.anker));
         const v = h.v;
+        const doos = h.baan && doosVan(standOp({...h, baan: h.baan}, f, vak));
+        const [links, rechts, eind] = doos ? [doos[0], doos[2], doos[1] + 60] : [vak.links, vak.links + vak.breed, vak.onder - 60];
         return (
           <g key={i} opacity={op} fill="none">
             {v.soort === 'bereik' && [...v.ringen].reverse().map((r, k) => {
@@ -32,9 +35,8 @@ export const OpKaart: React.FC<{rij: Getoond[]; lens: Lens; stijl: Stijl}> = ({r
               const binnen = k === v.ringen.length - 1;
               return <polygon key={k} points={q.map((c) => c!.join(',')).join(' ')} fill={binnen ? kleur.accent : kleur.tweede} fillOpacity={0.14} stroke={binnen ? kleur.accent : kleur.tweede} strokeWidth={4} />;
             })}
-            {punt && punt[1] < vak.onder - 260 && (() => {
-              const x = Math.min(vak.links + vak.breed - 70, Math.max(vak.links + 70, punt[0]));
-              const eind = vak.onder - 60;
+            {punt && punt[1] < (doos ? doos[1] : vak.onder - 260) && (() => {
+              const x = Math.min(rechts - 70, Math.max(links + 70, punt[0]));
               const d = `M${punt[0]} ${punt[1] + 12}L${punt[0] + (x - punt[0]) * p} ${punt[1] + 12 + (eind - punt[1] - 12) * p}`;
               return <><path d={d} stroke={kleur.kader} strokeWidth={8} /><path d={d} stroke={kleur.tekst} strokeWidth={3} /></>;
             })()}

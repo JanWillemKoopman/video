@@ -7,7 +7,11 @@
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
+import {VAKKEN} from '../src/themas/vakken.ts';
+import {kiesThema} from '../src/themas/namen.ts';
+import {aardVan, COMPOSITIES, VERPLAATS, zetOpRij} from '../src/visuals/composities.ts';
 import {EFFECTEN} from '../src/visuals/effecten.ts';
+import {controleerCompositie, herhaling, mogelijkheden, type Beelden} from '../src/visuals/kaartruimte.ts';
 import {leesvenster, NA_WISSEL, RUST} from '../src/visuals/leesvenster.ts';
 import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
@@ -76,18 +80,22 @@ const gekozen: {i: number; soort: Soort}[] = [];
 if (scenes.some((s) => s.visuals?.length)) console.log('Visuals boven de kaart');
 scenes.forEach((s, i) => {
   const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(ruw), van: Math.max(i ? seconde(i, 'begin') + NA_WISSEL / FPS : 0, seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15))}));
-  rij.forEach(({ruw, uitslag, van}, k) => {
+  const klaar = zetOpRij(rij.map((x) => ({...x, tot: Math.min(x.ruw.tot ? seconde(i, String(x.ruw.tot)) : Infinity, seconde(i, 'eind'))})), (x) => !!x.ruw.samen, RUST / FPS);
+  klaar.forEach(({ruw, uitslag, van, tot, gast}) => {
     const soort = ruw.soort as Soort;
     const naamVan = `Bericht ${i + 1}, visual "${ruw.soort}" op "${ruw.bij}"`;
     if (!REGISTER[soort]) return void letOp.push(`${naamVan} bestaat niet. Kies uit ${SOORTEN.join(', ')}.`);
     gekozen.push({i, soort});
-    const tot = Math.min(ruw.tot ? seconde(i, String(ruw.tot)) : Infinity, (rij[k + 1]?.van ?? Infinity) - RUST / FPS, seconde(i, 'eind'));
     const fouten = uitslag.success ? keur(uitslag.data as Visual) : uitslag.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`);
     const duur = tot - van;
-    const lees = uitslag.success && !Number.isNaN(duur) ? leesvenster(uitslag.data as Visual, van, tot, (w) => seconde(i, w)) : undefined;
+    const stappen = ((uitslag.success && (ruw.samen ? klaar[gast ?? -1]?.uitslag.data as Visual | undefined : uitslag.data as Visual)?.compositie?.dan) || []).filter((d) => seconde(i, d.bij) > van + 0.4 && seconde(i, d.bij) < tot);
+    const lees = uitslag.success && !Number.isNaN(duur) ? leesvenster(uitslag.data as Visual, van, tot, (w) => seconde(i, w), ['tekst', 'grafiek'].includes(aardVan(soort)) ? (stappen.length * VERPLAATS) / FPS : 0) : undefined;
     if (lees && uitslag.success) for (const e of (uitslag.data as Visual).effecten) console.log(`     ${EFFECTEN[e.soort].nr} ${EFFECTEN[e.soort].naam} op "${e.bij}". ${e.waarom}`);
     console.log(`${i + 1}. ${van.toFixed(1)}–${tot.toFixed(1)} s ${REGISTER[soort].naam}. ${ruw.waarom ?? 'WAAROM ONTBREEKT'}`);
     if (lees) console.log(`     leesbaar na ${lees.intro.toFixed(1)} s, compleet na ${lees.alles.toFixed(1)} s, dan ${lees.netto.toFixed(1)} s te lezen en ${lees.nodig.toFixed(1)} s nodig`);
+    const c = uitslag.success ? (uitslag.data as Visual).compositie : undefined;
+    if (c) for (const [k, q] of [{...c, bij: ruw.bij}, ...c.dan].entries()) console.log(`     ${k ? `op "${q.bij}" naar ` : ''}${COMPOSITIES[q.vorm].nr} ${q.vorm}${q.spiegel ? ' gespiegeld' : ''}. ${q.waarom}`);
+    if (ruw.samen) console.log('     staat samen met de hoofdvisual');
     if (Number.isNaN(duur)) letOp.push(`${naamVan} verwijst naar een woord dat niet in de tekst staat.`);
     const terug = REGISTER[soort].terugval;
     if (fouten.length) letOp.push(`${naamVan}: ${fouten.join('; ')}. Nodig is ${REGISTER[soort].nodig}. Zijn die gegevens er niet, neem dan ${terug === 'kaart' ? 'alleen de kaart' : `"${terug}" (${REGISTER[terug].nodig})`}.`);
@@ -150,5 +158,16 @@ scenes.forEach((s, i) => {
 });
 for (const l of letOp) console.log(`LET OP ${l}`);
 const uitslag = afleveringSchema.safeParse(a);
+if (uitslag.success && gemeten && uitslag.data.werkwijze === 3 && uitslag.data.scenes.some((s) => s.visuals.length)) {
+  const vak = VAKKEN[kiesThema(undefined, uitslag.data)];
+  const beelden: Beelden = Object.fromEntries(Object.entries(leesBeelden(naam, a.basis)).map(([id, b]) => {
+    const {breedte = 1600, hoogte = 900, vrijstaand} = b as {breedte?: number; hoogte?: number; vrijstaand?: {bestand: string; vak?: [number, number, number, number]}};
+    return [id, {breedte, hoogte, vrij: vrijstaand && {pad: vrijstaand.bestand, vak: vrijstaand.vak}}];
+  }));
+  console.log('\nWaar elke visual kan staan. Tussen haakjes wat hij op de kaart te lang zou bedekken.');
+  uitslag.data.scenes.forEach((_, i) => mogelijkheden(uitslag.data, gemeten, i, vak, beelden).forEach(({v, vormen}) => console.log(`${i + 1}. ${v.soort} op "${v.bij}": ${vormen.map((x) => `${x.vorm}${x.bedekt.length ? ` (${[...new Set(x.bedekt)].join(', ')})` : ''}`).join(', ')}`)));
+  for (const m of controleerCompositie(uitslag.data, gemeten, vak, beelden)) console.log(`LET OP ${m}`);
+}
+if (uitslag.success) for (const m of herhaling(uitslag.data)) console.log(`LET OP ${m}`);
 if (!uitslag.success) console.log(`\nNog niet rond:\n${uitslag.error.issues.map((i) => `- ${i.path.join('.')}${i.path.length ? ': ' : ''}${i.message}`).join('\n')}`);
 else console.log('\nHet afleveringsbestand is volledig.');

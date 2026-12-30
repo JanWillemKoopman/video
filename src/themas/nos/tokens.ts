@@ -1,5 +1,6 @@
 import {Easing} from 'remotion';
 import type {Stijl} from '../../visuals/stijl.ts';
+import {VAKKEN} from '../vakken.ts';
 
 /**
  * Alle ontwerpwaarden van het thema NOS. Pas kleur, letter, kaart en beweging hier aan, nergens anders.
@@ -22,7 +23,7 @@ export const zone = {boven: 150, onder: 320, links: 64, rechts: 150};
  * De kaart vult altijd het hele scherm. Daarboven staat links één vaste lijn. Een visual rust op `visual` en groeit omhoog,
  * de ondertitel staat er los onder. `namen` is de laagste plek voor een naam op de kaart.
  */
-export const raster = {links: 64, breed: 880, visual: 1450, hoogst: 640, ondertitel: 1490, namen: 930};
+export const raster = {links: VAKKEN.NOS.links, breed: VAKKEN.NOS.breed, visual: VAKKEN.NOS.onder, hoogst: VAKKEN.NOS.hoogst, ondertitel: 1490, namen: 930};
 /** Duur in frames bij dertig beelden per seconde. */
 export const beweging = {
   klein: 6, kop: 8, venster: 11, kaart: 9, land: 12, cijfer: 16, uit: 6, weg: 22,
@@ -47,5 +48,5 @@ export const visualstijl: Stijl = {
     markering: kleuren.zachtrood, label: kleuren.donker, opAccent: kleuren.wit, opTweede: kleuren.wit, opLabel: kleuren.wit, blauwvlak: '#EDF2F6', kader: kleuren.wit,
   },
   radius: 5, schaduw: '0 6px 14px rgba(36,56,72,.17), 0 1px 3px rgba(22,35,52,.12)', objectschaduw: 'drop-shadow(0 4px 6px rgba(36,56,72,.24))',
-  vak: {links: raster.links, breed: raster.breed, onder: raster.visual, hoogst: raster.hoogst},
+  vak: VAKKEN.NOS,
 };

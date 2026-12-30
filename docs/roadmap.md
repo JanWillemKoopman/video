@@ -18,6 +18,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
+| 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 7 van de 12 composities ook in een aflevering. Wacht op het oordeel van de gebruiker |
 | 2B | Geografische effecten | Gepland. Veel bouwstenen bestaan al |
 | 2C | Geavanceerde visuele effecten | Gepland |
 | 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
@@ -32,7 +33,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Doel.** Vaste vormen waarmee elk soort nieuws te vertellen is, los boven de kaart.
 - **Gerealiseerd.** 36 vormen naar ontwerp van een designer van de gebruiker, in `NOS` en `default`. Keuze per zin met reden, controle op rekenwerk en herhaling, en een proefbank.
 - **Open.** 22 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
-- **Keuzes.** De kaart vult altijd het hele scherm. Eén visual tegelijk. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
+- **Keuzes.** De kaart vult altijd het hele scherm. Eén hoofdvisual tegelijk, sinds fase 2A.5 met hooguit één tweede ernaast. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
 
 ## Fase 1.5. Kwaliteit en optimalisatie
 
@@ -48,6 +49,16 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Open.** E03, E04, E08, E11, E16 en E18 wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
 - **Beperkingen.** Een kring volgt de foto en niet een bewegend voorwerp in een clip. Zet de clip daarom stil. Een uitknipsel vraagt een foto met een duidelijke persoon.
 - **Keuzes.** Eén lijst `effecten` in plaats van losse velden per vorm. De opbouw van een grafiek is geen effect maar een woord per onderdeel. Oudere schrijfwijzen blijven werken.
+
+## Fase 2A.5. Dynamische compositie en visuele regie
+
+- **Doel.** Visuals niet meer altijd op dezelfde plek, maar waar en zo groot als het moment vraagt, en van plaats veranderend als het verhaal verschuift.
+- **Gerealiseerd.** Twaalf composities in één tabel, verplaatsen op een gesproken woord, een tweede visual die meebeweegt, bescherming van plekken op de kaart met de echte camera, controles in het echte beeld, een demonstratie en regels voor de keuze. Alles staat in `docs/compositions.md`.
+- **Open.** C04, C05, C09, C10 en C12 wachten op een aflevering waarin ze inhoudelijk passen.
+- **Beperkingen.** Teksthoogte is vooraf een schatting. De controle kent plekken en geen vlakken, dus een half bedekt land ziet alleen Claude. In Default wijken kaartnamen niet uit.
+- **Keuzes.** De compositie staat in het afleveringsbestand en de render kiest nooit zelf. Geen vrije coördinaten per visual, want dan wordt elke aflevering een eigen ontwerp. Zonder `compositie` blijft alles op de vaste plek, zodat eerdere films gelijk blijven.
+- **Voor 2B.** De kaartlaag moet voortaan weten waar een visual staat. `kaartruimte.ts` geeft die plek per frame.
+- **Voor 2C.** Een visual die aan een plek op de kaart vastzit, en een echt masker van het gezicht.
 
 ## Fase 2B. Geografische effecten
 
@@ -68,9 +79,9 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** Claude bepaalt zelf hoe elk verhaal het best wordt verteld en gemonteerd.
 - **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, cameraregie, afwisseling en de samenwerking tussen kaart, vormen en effecten.
-- **Geleerd.** Visuals staan altijd op dezelfde plek onderin en dat patroon gaat opvallen. Een vrije plek en maat per visual is de grootste winst buiten de kaart.
+- **Geleerd.** De vaste plek onderin viel op als patroon. Dat is opgelost in fase 2A.5. Een beeld dat blijft staan en van rol verandert, bindt zinnen beter dan steeds een nieuw beeld.
 - **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, de ritmecontrole en de melding bij twee aandachtspunten.
-- **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md` en `docs/effects.md` komen daar dan samen.
+- **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` komen daar dan samen.
 
 ## Fase 4. Sound design
 

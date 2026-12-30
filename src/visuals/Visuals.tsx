@@ -1,4 +1,5 @@
-import {Img, interpolate, staticFile} from 'remotion';
+import {useLayoutEffect, useRef} from 'react';
+import {cancelRender, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {telOp} from '../lagen/Verhaal.tsx';
 import type {Kader, Vlak} from '../kaart/blok.ts';
 import {penseel, STANDAARD, pakPenseel} from '../kaart/penseel.ts';
@@ -16,12 +17,12 @@ const JAAR = /^(19|20)\d\d$/;
 
 /** 01 en 02. Eén mediacomponent voor breed, vierkant en staand beeld. */
 const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
-  const {h, s, na, effect} = useKlok();
+  const {h, s, na, effect, ruimte} = useKlok();
   const b = h.beelden[v.beeld];
   const vorm = b.breedte / b.hoogte;
   const aard = [v.label === 'File' ? 'File' : v.label ? 'Illustrative' : null, v.uitleg].filter(Boolean).join(' ');
   const bijschrift = v.soort === 'foto' ? v.bijschrift : undefined;
-  if (vorm < 0.9 || bijschrift) {
+  if (!ruimte && (vorm < 0.9 || bijschrift)) {
     const [breed, hoog] = [236, 300];
     return (
       <div style={{position: 'relative', width: 420, height: hoog + 6}}>
@@ -34,9 +35,11 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
       </div>
     );
   }
-  const breed = (v.groot ? 952 / (s.vak.breed / KAART) : KAART) - 6;
+  const breed = ruimte ? ruimte.w - 6 : (v.groot ? 952 / (s.vak.breed / KAART) : KAART) - 6;
   // Een vierkante foto blijft vierkant genoeg om te herkennen, maar wordt nooit hoger dan het vak.
-  const hoog = Math.min(v.groot ? 316 : 286, breed / Math.max(1.5, Math.min(1.78, vorm)));
+  const hoog = ruimte ? ruimte.h - 6 : Math.min(v.groot ? 316 : 286, breed / Math.max(1.5, Math.min(1.78, vorm)));
+  // Staat er onderin een tweede visual, dan verhuist de titel naar boven. Tijdens een wissel schuift hij mee.
+  const t = ruimte?.label ?? 0;
   const vn = effect('voorna');
   // Hoeveel van de breedte nog het eerste beeld toont. De scheiding schuift van rechts naar haar vaste plek.
   const deel = vn ? 1 - (1 - vn.eind) * vn.p : 1;
@@ -49,28 +52,40 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
         <Strook toon="label" stijl={{position: 'absolute', left: 12, top: b.concept ? 36 : 12, fontSize: 16, opacity: Math.min(1, deel * 4)}}>{vn.voor}</Strook>
         <Strook toon="accent" stijl={{position: 'absolute', right: 12, top: 12, fontSize: 16, opacity: Math.max(0, vn.p * 2 - 1)}}>{vn.na}</Strook>
       </>}
-      <div style={{position: 'absolute', left: 14, bottom: 14}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: [...new Set([b, ...(vn && h.beelden[vn.beeld] ? [h.beelden[vn.beeld]] : [])].map(maker))].join(' · '), toon: 'label' as const}]} /></div>
+      <div style={{position: 'absolute', left: 14, ...(t > 0 ? {top: hoog - 8 + (14 + (b.concept ? 26 : 0) - (hoog - 8)) * t, transform: `translateY(${-100 * (1 - t)}%)`} : {bottom: 14})}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: [...new Set([b, ...(vn && h.beelden[vn.beeld] ? [h.beelden[vn.beeld]] : [])].map(maker))].join(' · '), toon: 'label' as const}]} /></div>
     </div>
   );
 };
 
-const Portret: V<'portret'> = ({v}) => <Persoon b={useKlok().h.beelden[v.beeld]} naam={v.naam} rol={v.rol} focus={v.focus} zoom={v.zoom} breed={262} hoog={312} />;
+const Portret: V<'portret'> = ({v}) => {
+  const {h, ruimte} = useKlok();
+  return <Persoon b={h.beelden[v.beeld]} naam={v.naam} rol={v.rol} focus={v.focus} zoom={v.zoom} breed={ruimte?.w ?? 262} hoog={ruimte?.h ?? 312} />;
+};
 const Duo: V<'duo'> = ({v}) => {
-  const {h} = useKlok();
-  return <Rij stijl={{width: KAART, gap: 8}}>{([[v.links, 'accent'], [v.rechts, 'tweede']] as const).map(([p, tint], i) => <Persoon key={i} b={h.beelden[p.beeld]} naam={p.naam} rol={p.rol} focus={p.focus} zoom={p.zoom} breed={225} hoog={288} tint={tint} />)}</Rij>;
+  const {h, ruimte} = useKlok();
+  const breed = ruimte?.w ?? KAART;
+  return <Rij stijl={{width: breed, gap: 8}}>{([[v.links, 'accent'], [v.rechts, 'tweede']] as const).map(([p, tint], i) => <Persoon key={i} b={h.beelden[p.beeld]} naam={p.naam} rol={p.rol} focus={p.focus} zoom={p.zoom} breed={(breed - 8) / 2} hoog={ruimte?.h ?? 288} tint={tint} />)}</Rij>;
 };
 const Quote: V<'quote'> = ({v}) => {
-  const {h, s} = useKlok();
+  const {h, s, ruimte} = useKlok();
   const b = v.beeld ? h.beelden[v.beeld] : undefined;
   const n = v.citaat.length;
   // Een functie van twee regels duwt de naam omhoog. De kaart schuift dan mee, anders ligt ze over de naam.
   // Alleen een letterlijk of vertaald citaat krijgt een aanhalingsteken. Een samenvatting van ons zegt dat ook.
   const teken = v.vorm === 'parafrase' ? <Strook toon="label" stijl={{marginBottom: 9}}>In our words</Strook> : <div style={{fontSize: 68, height: 34, lineHeight: 1, color: s.kleur.accent, fontWeight: s.letter.kop}}>“</div>;
   const herkomst = v.vorm === 'vertaald' ? `Translated from ${v.uitTaal} · ${v.bron}` : v.bron;
+  if (!b && h.baan?.rol === 'tweede') return (
+    // Naast een portret staat de naam al bij de persoon. De kaart zegt dan alleen waar en waarvandaan.
+    <Kaart stijl={{padding: '16px 17px 14px'}}>
+      {teken}
+      <Kop maat={n > 100 ? 21 : n > 64 ? 24 : n > 32 ? 28 : 36}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
+      <Klein stijl={{marginTop: 10}}>{h.naast ? '' : `${v.spreker}. `}{v.rol ? `${v.rol}. ` : ''}{herkomst}</Klein>
+    </Kaart>
+  );
   if (!b) return (
     <Kaart>
       {teken}
-      <Kop maat={n > 90 ? 24 : 28}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
+      <Kop maat={(n > 90 ? 24 : 28) - (ruimte && ruimte.w < 330 ? 3 : 0)}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
       <Lijn />
       <Rij><div><b style={{fontWeight: s.letter.kop}}>{v.spreker}</b>{v.rol && <Klein>{v.rol}</Klein>}</div><Klein stijl={{textAlign: 'right', maxWidth: 190}}>{herkomst}</Klein></Rij>
     </Kaart>
@@ -142,15 +157,18 @@ const Voorwerp: V<'object'> = ({v}) => {
 };
 
 const Post: V<'post'> = ({v}) => {
-  const {h, s} = useKlok();
+  const {h, s, ruimte} = useKlok();
+  // In een smal vak krijgt het platform een eigen regel, zodat de naam niet klein hoeft.
+  const smal = !!ruimte && ruimte.w < 340;
   const b = v.beeld ? h.beelden[v.beeld] : undefined;
   const n = v.bericht.length;
   return (
-    <Kaart>
+    <Kaart stijl={smal ? {padding: '16px 17px 14px'} : undefined}>
+      {smal && <Strook toon="label" stijl={{marginBottom: 10}}>Post on {v.platform}</Strook>}
       <Rij>
         <svg viewBox="0 0 48 48" width={46} height={46} style={{flex: 'none'}}><circle cx={24} cy={24} r={24} fill={s.kleur.baan} /><Txt x={24} y={32} t={v.auteur[0]} maat={22} /></svg>
         <div style={{flex: 1, minWidth: 0}}><Kop maat={v.auteur.length > 20 ? 18 : 21}>{v.auteur}</Kop>{v.account && <Klein>{v.account}</Klein>}</div>
-        <Strook toon="label">Post on {v.platform}</Strook>
+        {!smal && <Strook toon="label">Post on {v.platform}</Strook>}
       </Rij>
       <div style={{display: 'flex', gap: 14, margin: '12px 0', alignItems: 'center'}}>
         <div style={{flex: 1, fontSize: n > 160 ? 17 : n > 90 || b ? 19 : 22, lineHeight: 1.27, letterSpacing: '-0.015em'}}><Stift tekst={v.bericht} deel={v.markeer} /></div>
@@ -181,9 +199,9 @@ const Balkjes: React.FC<{aantal: number; laatste?: number}> = ({aantal, laatste 
   return <>{Array.from({length: aantal}, (_, i) => <div key={i} style={{background: kleur.baan, height: 8, margin: '9px 0', width: i === aantal - 1 ? `${laatste}%` : undefined}} />)}</>;
 };
 const Document: V<'document'> = ({v}) => {
-  const {s} = useKlok();
+  const {s, ruimte} = useKlok();
   return (
-    <Kaart breed={440} stijl={{transform: 'rotate(-1deg)'}}>
+    <Kaart breed={ruimte ? ruimte.w - 18 : 440} stijl={{transform: 'rotate(-1deg)'}}>
       <Rij><b style={{fontWeight: s.letter.kop, fontSize: 18}}>{v.organisatie}</b><Klein>{datumEn(v.datum)}</Klein></Rij>
       {v.titel && <Klein stijl={{marginTop: 3}}>{v.titel}</Klein>}
       <Balkjes aantal={v.passage.length > 110 ? 1 : 2} />
@@ -211,8 +229,8 @@ const Bronnen: V<'bronnen'> = ({v}) => {
 };
 /** 11. Losse stroken die zich naar de tekst voegen, met een punt in de accentkleur. */
 const Openingskop: V<'kop'> = ({v}) => {
-  const {s, stap} = useKlok();
-  const maat = Math.min(...v.regels.map((r) => pas(s, `${r}.`, KAART - 24, 50, s.letter.kop, -0.04)));
+  const {s, stap, ruimte} = useKlok();
+  const maat = Math.min(...v.regels.map((r) => pas(s, `${r}.`, (ruimte?.w ?? KAART) - 24, 50, s.letter.kop, -0.04)));
   const open = (p: number) => ({clipPath: p < 1 ? `inset(0 ${100 * (1 - p)}% 0 0)` : undefined});
   return (
     <div style={{filter: s.objectschaduw, alignSelf: 'flex-start'}}>
@@ -247,18 +265,19 @@ const Tijdlijn: V<'tijdlijn'> = ({v}) => {
 };
 
 const Kerncijfer: V<'kerncijfer'> = ({v}) => {
-  const {s, na, effect} = useKlok();
+  const {s, na, effect, ruimte} = useKlok();
   const wijze = effect('getal')?.wijze ?? 'onthul';
   const anders = effect('verandering');
   const geheel = effect('deelgeheel');
   const q = anders?.p ?? 1;
-  const breed = KAART - 63;
+  const vlak = ruimte?.w ?? KAART - 25;
+  const breed = vlak - 38;
   // Een teller is grijs zolang hij loopt en krijgt pas kleur als het echte getal er staat.
   const p = JAAR.test(v.waarde) || wijze !== 'tel' ? 1 : na(1, 19);
   const op = Math.min(1, na(1, 8) * 1.4);
   const maat = wijze === 'groei' ? 0.86 + 0.14 * na(1, 16) : 1;
   return (
-    <Kaart breed={KAART - 25}>
+    <Kaart breed={vlak}>
       {v.boven && <Kop>{v.boven}</Kop>}
       {anders && <div style={{display: 'flex', alignItems: 'baseline', gap: 9, height: 28, opacity: q}}><b style={{fontWeight: s.letter.kop, fontSize: 24, color: s.kleur.tekst2, fontVariantNumeric: 'tabular-nums'}}>{anders.oud}</b><Klein>{anders.label}</Klein></div>}
       <div style={{position: 'relative'}}>
@@ -372,8 +391,8 @@ const Ranglijst: V<'ranglijst'> = ({v}) => {
         const p = stap(i * VOLGORDE.ranglijst, q.bij);
         const kleur = hoofd ? (q.hoofd ? s.kleur.accent : s.kleur.derde) : [s.kleur.accent, s.kleur.tweede][i] ?? s.kleur.derde;
         return (
-          <div key={i} data-deel={q.naam} style={{marginTop: krap ? 6 : 12, opacity: licht(q.naam)}}>
-            <Rij stijl={{fontSize: krap ? 15 : 16.5, fontWeight: s.letter.kop, lineHeight: 1.15}}><span>{q.naam}</span><span style={{fontVariantNumeric: 'tabular-nums', opacity: Math.min(1, p * 1.6)}}>{toon(q.waarde, v.maat)}</span></Rij>
+          <div key={i} data-deel={q.naam} style={{marginTop: krap ? 6 : 12, opacity: licht(q.naam), ...(q.verwacht ? {borderTop: `2px dashed ${s.kleur.derde}`, paddingTop: krap ? 5 : 10} : {})}}>
+            <Rij stijl={{fontSize: krap ? 15 : 16.5, fontWeight: s.letter.kop, lineHeight: 1.15}}><span style={q.verwacht ? {display: 'flex', alignItems: 'center', gap: 8} : undefined}>{q.naam}{q.verwacht && <Strook toon="label" stijl={{fontSize: 13, padding: '1px 6px 2px'}}>Expected</Strook>}</span><span style={{fontVariantNumeric: 'tabular-nums', opacity: Math.min(1, p * 1.6)}}>{toon(q.waarde, v.maat)}</span></Rij>
             <div style={{height: krap ? 8 : 11, background: s.kleur.blauwvlak, marginTop: 3}}><div style={{height: '100%', width: `${(100 * q.waarde * p) / top}%`, background: kleur}} /></div>
           </div>
         );
@@ -811,6 +830,45 @@ const TEKEN: {[K in Soort]: V<K>} = {
   kerncijfer: Kerncijfer, groei: Groei, trend: Trend, versus: Versus, ranglijst: Ranglijst, aandeel: Aandeel, reisroute: Reisroute, omleiding: Omleiding, bereik: Bereik, netwerk: Netwerk, geldstromen: Geldstromen, schaal: Schaal,
   ring: Ring, raming: Raming, intensiteit: Intensiteit, waterval: Waterval, positie: Positie, spreiding: Spreiding, deadline: Deadline, mijlpaal: Mijlpaal, audio: Audio, score: Score, feitencheck: Feitencheck, scenario: Scenario,
 };
+/**
+ * Meet in het echte beeld of een compositie klopt. Tekst blijft in beeld, boven de ondertitel en weg van de knoppen van de apps,
+ * en een tweede visual ligt nooit over een gezicht, naam of tekst van de hoofdvisual. Een fout stopt de render.
+ */
+const Bewaker: React.FC<{stijl: Stijl}> = ({stijl: {vak}}) => {
+  const f = useCurrentFrame();
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const vlak = ref.current!.parentElement!;
+    const nul = vlak.getBoundingClientRect();
+    const k = nul.width / 1080;
+    const doos = (e: Element) => {
+      const b = e.getBoundingClientRect();
+      return [(b.left - nul.left) / k, (b.top - nul.top) / k, (b.right - nul.left) / k, (b.bottom - nul.top) / k];
+    };
+    // Tijdens het opkomen, weggaan en verplaatsen staat nog niets op zijn plek.
+    const stil = [...vlak.querySelectorAll<HTMLElement>('[data-visual][data-rust="1"]')];
+    // Het merk CONCEPT verdwijnt met de toestemming en telt daarom niet mee.
+    const tekst = (e: Element) => [...e.querySelectorAll<HTMLElement>('[data-past], [data-vrij]')].filter((t) => !t.textContent?.startsWith('CONCEPT') && t.offsetWidth > 0);
+    const naam = (e: HTMLElement) => e.dataset.vrij ?? `"${e.textContent?.slice(0, 50)}"`;
+    const fout = (e: HTMLElement, t: string) => cancelRender(new Error(`Compositie op ${(f / 30).toFixed(1)} s, visual "${e.dataset.visual}": ${t}`));
+    for (const e of stil) for (const t of tekst(e)) if (!t.dataset.vrij) {
+      const [x0, y0, x1, y1] = doos(t);
+      if (x0 < 24 || y0 < 140 || x1 > vak.links + vak.breed + 72) fout(e, `${naam(t)} valt buiten de veilige rand (${Math.round(x0)} tot ${Math.round(x1)} breed, ${Math.round(y0)} hoog). Kort in of kies een andere compositie.`);
+      if (y1 > vak.onder + 26) fout(e, `${naam(t)} komt ${Math.round(y1 - vak.onder)} pixels te laag, bij de ondertitel. Kort in of kies een andere compositie.`);
+    }
+    const hoofd = stil.find((e) => e.dataset.rol === 'hoofd');
+    const tweede = stil.find((e) => e.dataset.rol === 'tweede');
+    if (!hoofd || !tweede) return;
+    const vlakken = [...tweede.querySelectorAll('[data-kaart]')].map(doos);
+    for (const v of vlakken.length ? vlakken : [doos(tweede)]) for (const t of tekst(hoofd)) {
+      const d = doos(t);
+      const over = [Math.min(d[2], v[2]) - Math.max(d[0], v[0]), Math.min(d[3], v[3]) - Math.max(d[1], v[1])];
+      if (over[0] > 4 && over[1] > 4) fout(tweede, `ligt over ${naam(t)} van "${hoofd.dataset.visual}". Kort in, spiegel of kies een andere compositie.`);
+    }
+  });
+  return <span ref={ref} hidden />;
+};
+
 /** Alle visuals van een film. Het thema geeft de stijl, de rest is voor elk thema gelijk. */
 export const Visuals: React.FC<{rij: Getoond[]; stijl: Stijl}> = ({rij, stijl}) => (
   <StijlContext.Provider value={stijl}>
@@ -818,5 +876,6 @@ export const Visuals: React.FC<{rij: Getoond[]; stijl: Stijl}> = ({rij, stijl}) 
       const Teken = TEKEN[h.v.soort] as React.FC<{v: typeof h.v}>;
       return <Vak key={i} h={h}><Teken v={h.v} /></Vak>;
     })}
+    {rij.some((h) => h.baan) && <Bewaker stijl={stijl} />}
   </StijlContext.Provider>
 );

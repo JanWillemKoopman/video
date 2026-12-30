@@ -54,6 +54,8 @@ Tijden zijn seconden in de film. Verwacht gebruik is een schatting van de redact
 
 Bouw per onderdeel eerst één werkend voorbeeld met echt nieuws en pas daarna varianten. De grootste zichtbare winst buiten 2B is een vrije plek en maat voor visuals. Dat is geen kaarteffect en hoort bij de regie van fase 3, maar zou eerder mogen.
 
+> Bijgewerkt in fase 2A.5: de vrije plek voor visuals, het grote portret en de datum die tijdens het schuiven werd afgesneden, zijn opgelost. Zie `docs/compositions.md` en `afleveringen/2026-12-30-week-v2.json`. De volgorde voor fase 2B blijft staan.
+
 ## Oordeel
 
 **Goed genoeg om te herhalen.** Kaart en camera, wissel tussen berichten, ondertitel, leestijd, grafieken met woorden als klok, bronnen en toestemming, en de stem.

@@ -6,7 +6,7 @@ Status van fase 2A op 30 december 2026: alle zeventien effecten zijn gebouwd, ge
 
 ## Zo kies je
 
-Ga dit per zin na, nadat de visual is gekozen.
+Ga dit per zin na, nadat de visual en zijn compositie zijn gekozen. Een effect beweegt mee als de visual van plaats verandert. Laat een pijl of kring eindigen voordat dat gebeurt.
 
 1. **Ziet de kijker zonder hulp waar het om gaat?** Dan geen effect.
 2. **Wat is het ene ding waar de blik heen moet?** Een detail, een woord, een staaf of een plek op de kaart.

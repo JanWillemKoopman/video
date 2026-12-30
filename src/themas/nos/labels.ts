@@ -8,7 +8,8 @@ import {FPS} from '../../maten.ts';
 import type {Plan} from '../../plan.ts';
 import {codeVan, type Atlas} from './atlas.ts';
 import type {Nadruk} from './nadruk.ts';
-import {letter, maten, raster, zone} from './tokens.ts';
+import {doosVan as vlakVan, standOp} from '../../visuals/composities.ts';
+import {letter, maten, raster, visualstijl, zone} from './tokens.ts';
 
 /**
  * Plaatst alle namen op de kaart, één keer vooraf voor de hele film. Een naam krijgt één vaste kant en vaste momenten
@@ -21,24 +22,29 @@ export type Label = {
   /** Een land dat kleiner is dan zijn naam. */ klein?: boolean;
   onderregel?: string; onderregelVan?: number; breed: number; hoog: number;
   /** Midden van de naam, gerekend vanaf de plek op de kaart. */ dx: number; dy: number; beurten: [number, number][];
+  /** Laagste plek voor een naam in deze film. */ onder: number;
 };
 const STAP = 3;
 /** Hoe hoog een visual boven de gewone kaarten uitkomt, in pixels vanaf zijn onderkant. */
 const hoogteVan = ({v}: Getoond) => (v.effecten.some((e) => e.soort === 'citaat') || ['portret', 'duo', 'quote', 'object'].includes(v.soort) ? raster.hoogst : v.soort === 'video' || v.soort === 'foto' ? (v.groot ? 640 : 'bijschrift' in v && v.bijschrift ? 600 : 575) : 0);
-const ONDER = raster.namen;
+/**
+ * Met de vaste plek onderin blijft de onderste helft vrij van namen. Kiest een film composities, dan mag een naam overal staan
+ * waar op dat moment geen visual is, tot vlak boven de ondertitel.
+ */
+const onderkant = (visuals: Getoond[]) => (visuals.some((h) => h.baan) ? raster.visual - 20 : raster.namen);
 /** Onderkant van de openingskop. */
 export const OPENING = 420;
 const raakt = (a: Doos, b: Doos, lucht = 8) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
 const overlap = (a: Doos, b: Doos) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 
 /** Waar een naam op dit moment staat. Landnamen schuiven aan de rand een stukje mee, zodat ze leesbaar blijven. */
-export const plekVan = (l: Pick<Label, 'plaats' | 'dx' | 'dy' | 'breed' | 'hoog' | 'soort'>, lens: Lens): {punt: Punt; midden: Punt} | null => {
+export const plekVan = (l: Pick<Label, 'plaats' | 'dx' | 'dy' | 'breed' | 'hoog' | 'soort' | 'onder'>, lens: Lens): {punt: Punt; midden: Punt} | null => {
   const p = projecteer(lens, bol(...l.plaats));
   if (!p) return null;
   const vrij: Punt = [p[0] + l.dx, p[1] + l.dy];
   if (l.soort !== 'land') return {punt: p, midden: vrij};
   const [w, h] = [l.breed / 2, l.hoog / 2];
-  return {punt: p, midden: [Math.min(1080 - 48 - w, Math.max(48 + w, vrij[0])), Math.min(ONDER - h, Math.max(zone.boven + h, vrij[1]))]};
+  return {punt: p, midden: [Math.min(1080 - 48 - w, Math.max(48 + w, vrij[0])), Math.min(l.onder - h, Math.max(zone.boven + h, vrij[1]))]};
 };
 const doosVan = (l: Label, lens: Lens): Doos | null => {
   const q = plekVan(l, lens);
@@ -47,8 +53,8 @@ const doosVan = (l: Label, lens: Lens): Doos | null => {
   const [x, y] = q.midden;
   // Een stip achter het beeld onderin of buiten beeld heeft geen naam nodig. Een land mag iets buiten beeld liggen.
   const ruim = l.soort === 'land' ? 130 : 0;
-  if (q.punt[0] < 24 - ruim || q.punt[0] > 1056 + ruim || q.punt[1] < zone.boven - 20 - ruim || q.punt[1] > ONDER + ruim) return null;
-  if (l.soort !== 'land' && (x - w < 24 || x + w > 1056 || y - h < zone.boven - 20 || y + h > ONDER)) return null;
+  if (q.punt[0] < 24 - ruim || q.punt[0] > 1056 + ruim || q.punt[1] < zone.boven - 20 - ruim || q.punt[1] > l.onder + ruim) return null;
+  if (l.soort !== 'land' && (x - w < 24 || x + w > 1056 || y - h < zone.boven - 20 || y + h > l.onder)) return null;
   // De stip links van een plaatsnaam hoort bij de ruimte die hij inneemt.
   return [x - w - (l.soort === 'contextstad' ? 24 : 0), y - h, x + w, y + h];
 };
@@ -89,6 +95,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   };
   const taal = aflevering.taal;
   const eind = plan.volgVan;
+  const ONDER = onderkant(visuals);
   const beeld = Array.from({length: Math.ceil(eind / STAP)}, (_, i) => {
     const f = i * STAP;
     const lens = maakLens(plan.camera.stand(f / FPS));
@@ -101,6 +108,11 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
       const p = h.anker && projecteer(lens, bol(...h.anker));
       if (p) vast.push([p[0] - 5, p[1] + 14, p[0] + 5, ONDER]);
       // Een persoon of staande foto komt hoger dan de gewone kaarten.
+      if (h.baan) {
+        const d = vlakVan(standOp({...h, baan: h.baan}, Math.max(f, h.van), visualstijl.vak));
+        dicht.push([d[0] - 6, d[1] - 10, d[2] + 6, d[3] + 6]);
+        continue;
+      }
       const hoogte = hoogteVan(h);
       if (raster.visual - hoogte < ONDER) dicht.push([raster.links, raster.visual - hoogte, raster.links + raster.breed, 1920]);
     }
@@ -109,11 +121,11 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   const klaar: {label: Label; dozen: (Doos | null)[]}[] = [];
 
   /** Kiest de kant met de minste overlap over de hele tijd dat de naam er staat. */
-  const onderwerp = (l: Omit<Label, 'dx' | 'dy' | 'beurten'>, van: number, tot: number) => {
+  const onderwerp = (l: Omit<Label, 'dx' | 'dy' | 'beurten' | 'onder'>, van: number, tot: number) => {
     let beste: {label: Label; dozen: (Doos | null)[]} | null = null;
     let score = Infinity;
     kanten(l.soort, l.breed, l.hoog).forEach(([dx, dy], nr) => {
-      const label: Label = {...l, dx, dy, beurten: []};
+      const label: Label = {...l, dx, dy, beurten: [], onder: ONDER};
       let som = nr * 0.02;
       let telt = 0;
       const dozen = beeld.map((b, i) => {
@@ -202,7 +214,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   for (const [code, l] of Object.entries(atlas.landen).sort(([, a], [, b]) => b.maat - a.maat)) {
     const naam = l[taal];
     const breed = meet(naam, maten.context, letter.gewoon, 0.16);
-    omgeving({id: `context-${code}`, soort: 'context', naam, plaats: l.plek, breed, hoog: 34, dx: 0, dy: 0, beurten: []},
+    omgeving({id: `context-${code}`, soort: 'context', naam, plaats: l.plek, breed, hoog: 34, dx: 0, dy: 0, beurten: [], onder: ONDER},
       (b) => b.lens.stand.breedte < 9000 && l.maat * 111 * (1080 / b.lens.stand.breedte) > Math.min(190, breed * 0.95) && !nadruk.some((n) => n.rol !== 'eu' && n.code === code && b.f >= n.van - 10 && b.f < n.tot));
   }
   const steden = atlas.plaatsen.filter((p) => (p.hoofdstad || p.vanaf < 6.7) && (atlas.landen[p.land]?.maat ?? 0) > 1.4);
@@ -212,7 +224,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     if (!beeld.some((b) => b.lens.stand.breedte < 2600 && Math.abs(b.lens.stand.lat - p.plek[1]) * 111 < b.lens.stand.breedte && Math.abs(b.lens.stand.lon - p.plek[0]) * 80 < b.lens.stand.breedte)) continue;
     const naam = p[taal];
     const breed = meet(naam, maten.context, letter.gewoon) + 8;
-    omgeving({id: `stad-${p.en}-${p.plek[0]}`, soort: 'contextstad', naam, plaats: p.plek, hoofdstad: p.hoofdstad, breed, hoog: 36, dx: breed / 2 + 14, dy: 0, beurten: []},
+    omgeving({id: `stad-${p.en}-${p.plek[0]}`, soort: 'contextstad', naam, plaats: p.plek, hoofdstad: p.hoofdstad, breed, hoog: 36, dx: breed / 2 + 14, dy: 0, beurten: [], onder: ONDER},
       (b) => b.lens.stand.breedte < (p.hoofdstad ? 2400 : p.vanaf < 4 ? 1300 : p.vanaf < 5.7 ? 800 : 420));
   }
   return klaar.map((k) => k.label).filter((l) => l.beurten.length);

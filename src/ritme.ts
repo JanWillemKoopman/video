@@ -1,6 +1,7 @@
 import {FPS} from './maten.ts';
 import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from './visuals/effecten.ts';
 import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
+import {aardVan, COMPOSITIES, VERPLAATS, WACHT, zetOpRij} from './visuals/composities.ts';
 import {momentenVan} from './visuals/soorten.ts';
 import {ACTIES, objectMomenten, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 
@@ -16,9 +17,15 @@ export const leesduur = (a: Aflevering, t: Tijdlijn, i: number) => {
   const op = (m: string) => zoekMoment(tijd, m);
   const einde = a.volg && i === a.scenes.length - 1 ? op(a.volg.bij) : tijd.eind;
   const rij = a.scenes[i].visuals.map((v) => ({v, van: Math.max(eersteStart(t, i) / FPS, op(v.bij) - v.eerder), tot: v.tot ? op(v.tot) : einde})).sort((x, y) => x.van - y.van);
-  return rij.map(({v, van, tot}, k) => {
-    const eind = Math.min(tot, (rij[k + 1]?.van ?? Infinity) - RUST / FPS);
-    return {v, soort: v.soort, van, tot: eind, ...leesvenster(v, van, eind, op)};
+  const klaar = zetOpRij(rij, (x) => x.v.samen, RUST / FPS);
+  return klaar.map(({v, van: begin, tot, gast}) => {
+    // Maakt de hoofdvisual op dit woord eerst plaats, dan komt de tweede visual iets later, net als in maakBanen.
+    const plaats = v.samen ? klaar[gast ?? -1]?.v.compositie?.dan.filter((d) => op(d.bij) - 5 / FPS <= begin + 8 / FPS).at(-1) : undefined;
+    const van = plaats && COMPOSITIES[plaats.vorm].wacht ? Math.max(begin, op(plaats.bij) + (WACHT - 5) / FPS) : begin;
+    // Verplaatsingen tijdens het lezen. Een tweede visual beweegt mee met zijn hoofdvisual, een foto blijft ook dan te zien.
+    const stappen = (v.samen ? klaar[gast ?? -1]?.v : v)?.compositie?.dan.filter((d) => op(d.bij) > van + 0.4 && op(d.bij) < tot) ?? [];
+    const onrust = ['tekst', 'grafiek'].includes(aardVan(v.soort)) ? (stappen.length * VERPLAATS) / FPS : 0;
+    return {v, soort: v.soort, van, tot, ...leesvenster(v, van, tot, op, onrust)};
   });
 };
 const doelNaam = (d: object) => JSON.stringify(Object.values(d)[0]);

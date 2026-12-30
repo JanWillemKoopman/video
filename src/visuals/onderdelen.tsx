@@ -3,6 +3,7 @@ import {cancelRender, Easing, Img, interpolate, interpolateColors, staticFile, u
 import type {Beeld} from '../aflevering.ts';
 import {uitsnede} from '../lagen/uitsnede.ts';
 import {Aanwijzers, Citaatblok, Spot} from './Effecten.tsx';
+import {standOp, type Stand} from './composities.ts';
 import {duurVanEffect, type Effect, type EffectSoort} from './effecten.ts';
 import {IN, UIT} from './leesvenster.ts';
 import type {Getoond} from './plan.ts';
@@ -16,7 +17,7 @@ const wissel = Easing.bezier(0.4, 0, 0.2, 1);
 /** Een effect met zijn frames. `p` loopt van 0 naar 1 bij het opkomen, `weg` van 0 naar 1 bij het verdwijnen. */
 export type Lopend<E extends Effect = Effect> = E & {nr: number; van: number; einde: number; p: number; weg: number; aan: number};
 type Klok = {f: number; h: Getoond; s: Stijl; /** Voortgang van een onderdeel. Het volgt zijn woord, en anders de volgorde. */ stap: (nr: number, bij?: string, duur?: number) => number; /** Voortgang vanaf een vast aantal frames na het begin. */ na: (frames: number, duur?: number) => number;
-  /** De effecten van deze visual, met waar ze nu zijn. */ effecten: Lopend[]; effect: <K extends EffectSoort>(soort: K) => Lopend<Extract<Effect, {soort: K}>> | undefined;
+  /** De effecten van deze visual, met waar ze nu zijn. */ effecten: Lopend[]; /** De maat die de compositie nu geeft. Zonder compositie kiest een visual zelf. */ ruimte?: Stand & {rust: number}; effect: <K extends EffectSoort>(soort: K) => Lopend<Extract<Effect, {soort: K}>> | undefined;
   /** Hoe helder een deel van een grafiek is. Heeft een ander deel de focus, dan wordt dit deel rustiger. */ licht: (deel: string) => number};
 const KlokContext = createContext<Klok | null>(null);
 export const useKlok = () => useContext(KlokContext)!;
@@ -36,12 +37,13 @@ export const Vak: React.FC<{h: Getoond; children: React.ReactNode}> = ({h, child
   const f = useCurrentFrame();
   const s = useStijl();
   const doos = useRef<HTMLDivElement>(null);
-  const schaal = s.vak.breed / KAART;
+  const ruimte = h.baan && standOp({...h, baan: h.baan}, f, s.vak);
+  const schaal = ruimte?.k ?? s.vak.breed / KAART;
   useLayoutEffect(() => {
     const el = doos.current;
     if (!el) return;
     const fout = (t: string) => cancelRender(new Error(`Visual "${h.v.soort}" in "${h.scene}": ${t}`));
-    if (el.offsetHeight * schaal > s.vak.hoogst + 1) fout(`${Math.round(el.offsetHeight * schaal)} pixels hoog, er passen er ${s.vak.hoogst}. Kort de tekst in.`);
+    if (!ruimte && el.offsetHeight * schaal > s.vak.hoogst + 1) fout(`${Math.round(el.offsetHeight * schaal)} pixels hoog, er passen er ${s.vak.hoogst}. Kort de tekst in.`);
     for (const e of el.querySelectorAll<HTMLElement>('[data-past]')) if (e.scrollWidth > e.clientWidth + 1.5) fout(`"${e.textContent}" loopt buiten zijn vlak.`);
     for (const t of el.querySelectorAll<SVGTextElement>('svg[data-past] text')) {
       const b = t.getBBox();
@@ -61,7 +63,7 @@ export const Vak: React.FC<{h: Getoond; children: React.ReactNode}> = ({h, child
     return {...e, nr, van, einde, p, weg, aan: p * (1 - weg)};
   });
   const klok: Klok = {
-    f, h, s, effecten,
+    f, h, s, effecten, ruimte,
     effect: (soort) => effecten.find((e) => e.soort === soort) as never,
     licht: (deel) => 1 - 0.7 * Math.min(1, effecten.reduce((t, e) => t + (e.soort === 'focus' && e.doel.deel !== deel ? e.aan : 0), 0)),
     stap: (nr, bij, duur = 12) => interpolate(f - (bij && bij in h.op ? h.op[bij] - 3 : h.van + 5 + nr * 5), [0, duur], [0, 1], {...vast, easing: zacht}),
@@ -72,7 +74,10 @@ export const Vak: React.FC<{h: Getoond; children: React.ReactNode}> = ({h, child
   const {letter, kleur} = s;
   return (
     <KlokContext.Provider value={klok}>
-      <div data-visual={h.v.soort} style={{position: 'absolute', left: s.vak.links, bottom: 1920 - s.vak.onder, width: KAART, transformOrigin: 'left bottom', transform: `scale(${schaal})`, fontFamily: letter.familie, fontWeight: letter.gewoon, color: kleur.tekst, fontSize: 17, lineHeight: 1.2}}>
+      <div data-visual={h.v.soort} data-rol={h.baan?.rol} data-rust={ruimte && f >= h.van + IN && f < h.tot - UIT ? ruimte.rust : undefined} style={{position: 'absolute', ...(ruimte
+        // De compositie beweegt dit buitenste vlak, het opkomen het vlak daarbinnen en een effect alleen het beeld zelf. Zo zitten bewegingen elkaar nooit in de weg.
+        ? {left: ruimte.x, top: ruimte.y, width: ruimte.w, transformOrigin: `${100 * ruimte.ax}% ${100 * ruimte.ay}%`, transform: `translate(${-100 * ruimte.ax}%, ${-100 * ruimte.ay}%) scale(${schaal})`}
+        : {left: s.vak.links, bottom: 1920 - s.vak.onder, width: KAART, transformOrigin: 'left bottom', transform: `scale(${schaal})`}), fontFamily: letter.familie, fontWeight: letter.gewoon, color: kleur.tekst, fontSize: 17, lineHeight: 1.2}}>
         <div ref={doos} style={{display: 'flex', flexDirection: 'column', alignItems: {links: 'flex-start', midden: 'center', rechts: 'flex-end'}[kant], opacity: Math.min(1, p * 1.5) * (1 - weg), transform: `translateY(${(1 - p) * 13 - weg * 4}px) scale(${0.972 + 0.028 * p})`, transformOrigin: '50% 100%'}}>
           {(h.v.steun || h.v.aard) && <div style={{display: 'flex', alignSelf: 'flex-start', marginBottom: 7}}>
             {h.v.steun && <Strook toon="accent" stijl={{fontSize: 16, fontWeight: letter.sterk, padding: '5px 10px 6px'}}>{h.v.steun}</Strook>}
@@ -87,13 +92,15 @@ export const Vak: React.FC<{h: Getoond; children: React.ReactNode}> = ({h, child
   );
 };
 
-export const Kaart: React.FC<{breed?: number; stijl?: React.CSSProperties; children: React.ReactNode}> = ({breed = KAART, stijl, children}) => {
+export const Kaart: React.FC<{breed?: number; stijl?: React.CSSProperties; children: React.ReactNode}> = ({breed, stijl, children}) => {
   const s = useStijl();
-  return <div data-kaart style={{background: s.kleur.vlak, borderRadius: s.radius, boxShadow: s.schaduw, padding: 19, width: breed, boxSizing: 'border-box', position: 'relative', ...stijl}}>{children}</div>;
+  const ruimte = useKlok()?.ruimte;
+  return <div data-kaart style={{background: s.kleur.vlak, borderRadius: s.radius, boxShadow: s.schaduw, padding: 19, width: breed ?? ruimte?.w ?? KAART, boxSizing: 'border-box', position: 'relative', ...stijl}}>{children}</div>;
 };
 export const Klein: React.FC<{children: React.ReactNode; stijl?: React.CSSProperties}> = ({children, stijl}) => {
   const s = useStijl();
-  return <div data-past style={{fontSize: 14, fontWeight: s.letter.gewoon, color: s.kleur.tekst2, lineHeight: 1.3, ...stijl}}>{children}</div>;
+  // In een compositie is de bron iets groter, want daar staat ze soms ver van de rest.
+  return <div data-past style={{fontSize: useKlok()?.ruimte ? 15 : 14, fontWeight: s.letter.gewoon, color: s.kleur.tekst2, lineHeight: 1.3, ...stijl}}>{children}</div>;
 };
 export const Kop: React.FC<{maat?: number; children: React.ReactNode; stijl?: React.CSSProperties}> = ({maat = 21, children, stijl}) => {
   const s = useStijl();
@@ -157,7 +164,7 @@ type Beeldvak = {focus?: [number, number]; zoom?: number; naar?: {bij: string; f
  * Het hoofdbeeld van een visual volgt de effecten duw, stil en detail. `naar` is de korte schrijfwijze voor een duw met kring.
  */
 export const Fotokader: React.FC<Beeldvak & {b: Beeld; breed: number; hoog: number; rand?: number; merk?: boolean; hoofd?: boolean}> = ({b, breed, hoog, focus = [0.5, 0.5], zoom = 1, naar, rand = 3, merk = true, hoofd = false}) => {
-  const {f, h, s, effect, effecten} = useKlok();
+  const {f, h, s, effect, effecten, ruimte} = useKlok();
   const {letter, kleur} = s;
   const duw = hoofd ? effect('duw') : undefined;
   const stil = hoofd ? effect('stil') : undefined;
@@ -180,7 +187,7 @@ export const Fotokader: React.FC<Beeldvak & {b: Beeld; breed: number; hoog: numb
       {straal > 0 && u.kring > 0 && !b.proef && <div style={{position: 'absolute', left: u.x + doel!.focus[0] * u.b - straal, top: u.y + doel!.focus[1] * u.h - straal, width: 2 * straal, height: 2 * straal, borderRadius: '50%', border: `3px solid ${kleur.accent}`, outline: `1.5px solid ${kleur.kader}`, boxSizing: 'border-box', opacity: u.kring, transform: `scale(${1.25 - 0.25 * u.kring})`}} />}
       {spots.map((e) => <Spotvak key={e.nr} e={e} u={u} breed={breed} hoog={hoog} />)}
       {detail && !b.proef && detail.aan > 0 && <Loep e={detail} u={u} breed={breed} hoog={hoog} />}
-      {stil && stil.aan > 0 && <Strook toon="label" stijl={{position: 'absolute', right: 9, top: 9, fontSize: 13, opacity: stil.aan}}>{stil.tekst}</Strook>}
+      {stil && stil.aan > 0 && <Strook toon="label" stijl={{position: 'absolute', right: ruimte ? 24 : 9, top: ruimte ? 14 : 9, fontSize: ruimte ? 15 : 13, opacity: stil.aan}}>{stil.tekst}</Strook>}
       {merk && <Merk b={b} />}
     </div>
   );
@@ -220,14 +227,17 @@ const Loep: React.FC<{e: Lopend<Extract<Effect, {soort: 'detail'}>>; u: ReturnTy
   );
 };
 /** Naam op een lichte strook met daaronder een donkere of rode strook. Schuift van links open. */
-export const Naamlabel: React.FC<{naam: string; onder: {tekst: string; toon: 'label' | 'accent' | 'tweede'}[]; breed: number; maat?: number}> = ({naam, onder, breed, maat = 18}) => {
-  const {na, s} = useKlok();
+export const Naamlabel: React.FC<{naam: string; onder: {tekst: string; toon: 'label' | 'accent' | 'tweede'}[]; breed: number; maat?: number; klein?: number}> = ({naam, onder, breed, maat = 18, klein = 14}) => {
+  const {na, s, ruimte} = useKlok();
   const p = na(4, 10);
+  // Een lange naam in een smal vak krijgt twee regels in plaats van kleine letters.
+  const past = pas(s, naam, breed - 18, maat, s.letter.kop, 0, ruimte ? 0 : 12.5);
+  const twee = !!ruimte && past < 15;
   return (
     <div style={{clipPath: p < 1 ? `inset(-6px ${100 * (1 - p)}% -6px 0)` : undefined, filter: s.objectschaduw, maxWidth: breed}}>
-      <Strook toon="vlak" stijl={{fontSize: pas(s, naam, breed - 18, maat), fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: 'nowrap'}}>{naam}</Strook>
+      <Strook toon="vlak" stijl={{fontSize: twee ? Math.min(maat, 16.5) : past, fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: twee ? 'normal' : 'nowrap'}}>{naam}</Strook>
       {/* Een lange credit loopt door op een tweede regel. Hij wordt nooit afgekapt. */}
-      <div style={{display: 'flex', maxWidth: breed}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
+      <div style={{display: 'flex', maxWidth: breed}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', fontSize: klein, ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
     </div>
   );
 };
@@ -248,7 +258,10 @@ const Fotoachter: React.FC<{b: Beeld; vak: [number, number, number, number]; bre
 export type Mens = {b?: Beeld; naam: string; rol?: string; focus?: [number, number]; zoom?: number};
 /** Een persoon staat vrij op de kaart als het portret is uitgeknipt. Zonder uitknipsel staat hij in een fotokader. */
 export const Persoon: React.FC<Mens & {breed: number; hoog: number; tint?: 'accent' | 'tweede' | 'label'}> = ({b, naam, rol, focus = [0.5, 0.35], zoom = 1, breed, hoog, tint = 'label'}) => {
-  const {f, h, s, na, effect} = useKlok();
+  const {f, h, s, na, effect, ruimte} = useKlok();
+  // Een groot portret krijgt een grotere naam, met dezelfde vloeiende overgang als het portret zelf.
+  const groei = ruimte ? Math.min(1, Math.max(0, (hoog - 312) / 160)) : 0;
+  const links = ruimte && h.v.soort !== 'duo' ? (ruimte.naam - ruimte.x) / ruimte.k + ruimte.ax * ruimte.w : 8;
   const vrij = b?.vrij;
   const uit = vrij ? effect('uitknip') : undefined;
   const los = uit?.wijze === 'losmaken' && vrij?.vak ? uit : undefined;
@@ -261,10 +274,12 @@ export const Persoon: React.FC<Mens & {breed: number; hoog: number; tint?: 'acce
       {vrij ? <Img src={staticFile(vrij.pad)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', filter: `${s.objectschaduw}`, transform: `scale(${adem})`, transformOrigin: '50% 100%'}} />
         : b && !b.proef ? <Fotokader b={b} breed={breed - 6} hoog={hoog - 6} focus={focus} zoom={zoom} merk={false} />
           : <svg viewBox="0 0 215 275" preserveAspectRatio="xMidYMax meet" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', filter: s.objectschaduw}}><g fill={s.kleur.derde} stroke={s.kleur.kader} strokeWidth={3}><ellipse cx={108} cy={68} rx={54} ry={65} /><path d="M3 272Q3 140 108 140T212 272Z" /></g></svg>}
-      {b?.concept && <Strook toon="label" stijl={{position: 'absolute', left: 6, top: 8, fontSize: 12.5, padding: '3px 7px 4px'}}>CONCEPT</Strook>}
+      {b?.concept && !ruimte && <Strook toon="label" stijl={{position: 'absolute', left: 6, top: 8, fontSize: 12.5, padding: '3px 7px 4px'}}>CONCEPT</Strook>}
       {b?.proef && <Strook toon="label" stijl={{position: 'absolute', left: 6, top: 8, fontSize: 12.5, maxWidth: breed - 12}}>PROEF. {b.proef.status}</Strook>}
-      <div style={{position: 'absolute', left: 8, bottom: 16}}><Naamlabel naam={naam} onder={rol ? [{tekst: rol, toon: tint}] : []} breed={breed - 4} /></div>
-      {b && !b.proef && <div style={{position: 'absolute', left: 8, bottom: -3, fontSize: 12.5, fontWeight: s.letter.gewoon, background: s.kleur.vlak, color: s.kleur.tekst2, padding: '1px 5px 2px', whiteSpace: 'nowrap', maxWidth: breed + 20}}>{maker(b)}</div>}
+      {/* Het gezicht. Een tweede visual mag hier nooit overheen, dat meet de render. */}
+      {ruimte && b && <div data-vrij="het gezicht" style={{position: 'absolute', left: '32%', width: '36%', top: '8%', height: '36%'}} />}
+      <div style={{position: 'absolute', left: links, bottom: ruimte ? 20 : 16}}><Naamlabel naam={naam} onder={rol ? [{tekst: rol, toon: tint}] : []} breed={breed - 4} maat={18 + 8 * groei} klein={14 + 4 * groei} /></div>
+      {b && !b.proef && <div style={{position: 'absolute', left: links, bottom: -3, fontSize: ruimte ? 14.5 : 12.5, fontWeight: s.letter.gewoon, background: s.kleur.vlak, color: s.kleur.tekst2, padding: '1px 5px 2px', whiteSpace: 'nowrap', maxWidth: ruimte && h.v.soort !== 'duo' ? undefined : breed + (ruimte ? -14 : 20), ...(ruimte ? {overflow: 'hidden', textOverflow: 'ellipsis'} : {})}}>{ruimte && b.concept && <span style={{background: s.kleur.label, color: s.kleur.opLabel, fontWeight: s.letter.sterk, padding: '1px 6px 2px', margin: '0 6px 0 -5px'}}>CONCEPT</span>}{maker(b)}</div>}
     </div>
   );
 };

@@ -3,6 +3,7 @@ import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
 import {leesThema} from './themas/namen.ts';
 import {kaartEffectSchema} from './visuals/effecten.ts';
+import {keurSamen} from './visuals/composities.ts';
 import {beeldenVan, keur, linksVan, visualSchema, type Beeldgebruik} from './visuals/soorten.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
@@ -67,7 +68,7 @@ const venster = z.object({
 const geo = z.string().describe('bestand uit public/geo/<editie>/, gemaakt met scripts/geodata.py');
 /** Alles wat op de kaart gebeurt. Deze onderdelen zitten vast aan de wereld en bewegen met de camera mee. */
 const object = z.discriminatedUnion('soort', [
-  z.object({soort: z.literal('luchtfoto'), data: geo, onthulBij: moment.optional().describe('schuift op dit moment van links naar rechts over de vorige luchtfoto'), tot: moment.optional(), duur: z.number().positive().default(2),
+  z.object({soort: z.literal('luchtfoto'), data: geo, onthulBij: moment.optional().describe('schuift op dit moment van links naar rechts over de vorige luchtfoto'), tot: moment.optional(), duur: z.number().positive().default(2), heel: z.boolean().default(false).describe('de datums wisselen in hun geheel in plaats van half in beeld te schuiven. Zet dit aan in elke nieuwe aflevering'),
     voor: z.string().optional().describe('naam van het oude beeld'), na: z.string().optional().describe('naam van het nieuwe beeld'), credit: z.string().max(48).optional().describe('klein onder de namen, wie de beelden maakte')}),
   z.object({soort: z.literal('gebouwen'), data: geo, ...wanneer, omgevingBij: moment.default('begin'), label: z.string(), onderregel: z.string().optional()}),
   z.object({soort: z.literal('netwerk'), data: geo, van: plaats, ...wanneer, dooftBij: moment, dooftTot: moment}),
@@ -347,6 +348,7 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
     if (acties.length < 2 && (a.soort === 'nieuws' || s.verhaal)) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
     if (!s.vensters.length && !s.kaartjes.length && !s.visuals.length && !s.alleenKaart.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Kies een visual uit docs/visuals.md of leg in "alleenKaart" vast waarom de kaart genoeg vertelt.`);
     if (s.visuals.length && (s.vensters.length || s.kaartjes.length)) fout(`Bericht "${s.id}" gebruikt visuals en ook vensters of kaartjes. Kies alles uit de visuals.`);
+    for (const m of keurSamen(s.visuals)) fout(`Bericht "${s.id}": ${m}.`);
     for (const v of s.visuals) {
       for (const m of keur(v)) fout(`Visual "${v.soort}" in "${s.id}": ${m}.`);
       if (a.soort === 'nieuws') for (const u of linksVan(v)) if (!s.bronnen.some((b) => b.url === u)) fout(`Visual "${v.soort}" in "${s.id}": ${u} staat niet bij de bronnen van dit bericht.`);

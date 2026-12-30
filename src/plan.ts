@@ -73,7 +73,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
       // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
       objecten: s.objecten.flatMap((o): Getimed[] => {
         const g = 'data' in o ? geo[o.data] : undefined;
-        if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na, credit: o.credit}] : [];
+        if (o.soort === 'luchtfoto') return o.onthulBij && g?.soort === 'luchtfoto' ? [{soort: 'onthulling', geo: g, van: op(o.onthulBij), tot: o.tot ? op(o.tot) : eind, duur: o.duur, voor: o.voor, na: o.na, credit: o.credit, heel: o.heel}] : [];
         // In het verhaaltemplate blijft de handeling doorlopen tot de camera echt vertrokken is.
         if (verhaal) {
           const van = i === 0 && o.bij === 'begin' ? -30 : start(o);

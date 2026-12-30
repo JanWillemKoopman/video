@@ -33,7 +33,8 @@ export type Leesvenster = {
   /** Van leesbare kern tot vervagen. */ netto: number; /** Van het laatste onderdeel tot vervagen. */ naLaatste: number; nodig: number; /** Leeg als er genoeg tijd is. */ tekort: string[];
 };
 /** `op` geeft het moment van een woord in seconden, op dezelfde klok als `van` en `tot`. */
-export const leesvenster = (v: Visual, van: number, tot: number, op: (woord: string) => number): Leesvenster => {
+/** `onrust` zijn de seconden dat de tekst verplaatst wordt. Dan leest niemand, dus die tellen niet mee. */
+export const leesvenster = (v: Visual, van: number, tot: number, op: (woord: string) => number, onrust = 0): Leesvenster => {
   const f = (frames: number) => frames / FPS;
   const zelf = (nr: number, duur = 12) => f(5 + nr * 5 + 0.35 * duur);
   const stap = (nr: number, bij?: string, duur = 12) => (bij ? Math.max(f(INLEES), op(bij) - van + f(0.35 * duur - 3)) : zelf(nr, duur));
@@ -68,7 +69,7 @@ export const leesvenster = (v: Visual, van: number, tot: number, op: (woord: str
   const eind = zichtbaar - f(UITLEES);
   const [intro, alles] = [Math.min(...delen), Math.max(...delen)];
   const nodig = leestijd(v) + v.effecten.reduce((t, e) => t + extraTijd(e), 0);
-  const [netto, naLaatste] = [eind - intro, eind - alles];
+  const [netto, naLaatste] = [eind - intro - onrust, eind - alles];
   const tekort: string[] = [];
   if (netto < nodig - 0.02) tekort.push(`is ${netto.toFixed(1)} s leesbaar en vraagt ongeveer ${nodig.toFixed(1)} s`);
   if (delen.length > 1 && naLaatste < NA_LAATSTE) tekort.push(`toont het laatste onderdeel maar ${Math.max(0, naLaatste).toFixed(1)} s`);

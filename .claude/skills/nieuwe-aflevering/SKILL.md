@@ -213,7 +213,15 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
 - **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
-- **Visuals.** Er staat er hooguit één tegelijk in `visuals`, elk met `waarom`. Laat een getal starten op het woord zelf en geef onderdelen een eigen `bij`. Vertelt de kaart de zin alleen, gebruik dan `alleenKaart`. `vensters` en `kaartjes` zijn alleen voor oudere afleveringen.
+- **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
+  1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
+  2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.
+  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`. Houd lange tekst en grafieken op `laag`.
+  4. Zet de camera hoger met `hoogte` als het onderwerp achter de visual verdwijnt.
+  5. Bekijk stilstaande beelden vlak voor, tijdens en na elke verplaatsing.
+- **Luchtfoto's.** Zet `heel` aan als er datums bij staan.
+- **Prognose in een ranglijst.** Zet `verwacht` bij die rij, dan staat er een lijn en een label tussen het gemeten en het verwachte cijfer.
+- **Visuals.** Er staat één hoofdvisual tegelijk in `visuals`, elk met `waarom`. Een tweede kan erbij met `samen`, alleen als hij bij de eerste hoort. Laat een getal starten op het woord zelf en geef onderdelen een eigen `bij`. Vertelt de kaart de zin alleen, gebruik dan `alleenKaart`. `vensters` en `kaartjes` zijn alleen voor oudere afleveringen.
 - **Personen.** Staat iemand in `portret`, `duo` of `quote`, knip de foto dan uit met `beeld.py vrijstaand` en bekijk de randen.
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
 - **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.

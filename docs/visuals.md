@@ -1,6 +1,6 @@
 # Visuals boven de kaart
 
-De kaart is de achtergrond van de hele film. Daarboven verschijnt hooguit één visual tegelijk, gekozen uit 36 vormen. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
+De kaart is de achtergrond van de hele film. Daarboven staat één hoofdvisual tegelijk, gekozen uit 36 vormen. Hooguit één tweede visual staat ernaast of eroverheen als hij bij de eerste hoort. Waar en hoe groot ze staan, bepaalt de compositie uit `docs/compositions.md`. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
 
 ## Zo kies je
 

@@ -72,7 +72,8 @@ const verenig = (rij: DOMRect[]): DOMRect | null => (rij.length ? rij.reduce((a,
  * de foto schuift, om woorden als de regel anders afbreekt en om een staaf als de grafiek een andere maat krijgt.
  */
 export const Aanwijzers: React.FC<{dek: number}> = ({dek}) => {
-  const {h, s, effecten, effect} = useKlok();
+  const {h, s, effecten, effect, ruimte} = useKlok();
+  const breed = ruimte?.w ?? KAART;
   const svg = useRef<SVGSVGElement>(null);
   const [plek, zet] = useState<Record<number, {r: Rect; vlak: Rect}>>({});
   // Een spot in een foto tekent het Fotokader zelf, onder de titel en de credit. Die blijven zo altijd leesbaar.
@@ -82,7 +83,7 @@ export const Aanwijzers: React.FC<{dek: number}> = ({dek}) => {
     const vak = svg.current?.parentElement;
     if (!vak || !wijzers.length) return;
     const nul = vak.getBoundingClientRect();
-    const k = nul.width / KAART;
+    const k = nul.width / vak.offsetWidth;
     const om = (d: DOMRect): Rect => ({x: (d.left - nul.left) / k, y: (d.top - nul.top) / k, b: d.width / k, h: d.height / k});
     const uit: typeof plek = {};
     const beeld = vak.querySelector<HTMLElement>('[data-hoofdbeeld]');
@@ -95,7 +96,7 @@ export const Aanwijzers: React.FC<{dek: number}> = ({dek}) => {
         const r = 'punt' in d ? {x: b.x + d.punt[0] * b.b - straal, y: b.y + d.punt[1] * b.h - straal, b: 2 * straal, h: 2 * straal} : {x: b.x + d.vak[0] * b.b, y: b.y + d.vak[1] * b.h, b: (d.vak[2] - d.vak[0]) * b.b, h: (d.vak[3] - d.vak[1]) * b.h};
         const kader = om(beeld.parentElement!.getBoundingClientRect());
         // De onderste strook is van de titel en de credit, daar komt geen uitleg overheen.
-        uit[e.nr] = {r, vlak: {...kader, h: kader.h - 62}};
+        uit[e.nr] = {r, vlak: {...kader, y: kader.y + (ruimte && ruimte.label > 0.5 ? 62 : 0), h: kader.h - 62}};
       } else if ('tekst' in d) {
         const spans = [...vak.querySelectorAll<HTMLElement>('[data-effect]')].filter((x) => x.dataset.effect!.split(' ').includes(String(e.nr)));
         // Een kring om woorden op twee regels wordt één vlak om beide regels.
@@ -118,20 +119,20 @@ export const Aanwijzers: React.FC<{dek: number}> = ({dek}) => {
     const krap = !('punt' in e.doel);
     if (e.soort === 'spot') return <Spot key={e.nr} r={r} vlak={vlak} sterkte={e.sterkte * e.aan} krap={krap} hoek={s.radius} />;
     if (e.soort === 'kring') return <Kring key={e.nr} r={r} kleur={kleurVan(s, e.kleur)} p={e.p} weg={e.weg} krap={krap} />;
-    return <Pijl key={e.nr} r={r} e={e} p={e.p} weg={e.weg} ruimte={{x: 6, y: vlak.y, b: KAART - 12, h: vlak.h}} />;
+    return <Pijl key={e.nr} r={r} e={e} p={e.p} weg={e.weg} ruimte={{x: 6, y: vlak.y, b: breed - 12, h: vlak.h}} />;
   });
-  return <svg ref={svg} data-aanwijzers={h.v.soort} width={KAART} height={400} viewBox={`0 0 ${KAART} 400`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: dek}}>{teken('spot')}{teken('kring')}{teken('pijl')}</svg>;
+  return <svg ref={svg} data-aanwijzers={h.v.soort} width={breed} height={400} viewBox={`0 0 ${breed} 400`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: dek}}>{teken('spot')}{teken('kring')}{teken('pijl')}</svg>;
 };
 
 /** E16. De uitspraak komt los uit de bron. De bron zelf blijft eronder te zien, zodat duidelijk is waar de woorden vandaan komen. */
 export const Citaatblok: React.FC<{e: Lopend<Extract<Effect, {soort: 'citaat'}>>; dek: number}> = ({e, dek}) => {
-  const {h, s} = useKlok();
+  const {h, s, ruimte} = useKlok();
   const v = h.v;
   if (e.aan <= 0) return null;
   const bron = v.soort === 'artikel' ? `${v.uitgever}, ${datumEn(v.datum)}` : v.soort === 'document' ? `${v.organisatie}, ${v.pagina}, ${datumEn(v.datum)}` : v.soort === 'post' ? `Post on ${v.platform}, ${datumEn(v.datum)}` : '';
   const n = e.doel.tekst.length;
   return (
-    <div style={{position: 'absolute', left: 0, bottom: 0, width: KAART, opacity: Math.min(1, e.p * 1.8) * (1 - e.weg) * dek, transform: `translateY(${-52 + 26 * (1 - e.p)}px) scale(${0.94 + 0.06 * e.p})`, transformOrigin: '50% 70%'}}>
+    <div style={{position: 'absolute', left: 0, bottom: 0, width: ruimte?.w ?? KAART, opacity: Math.min(1, e.p * 1.8) * (1 - e.weg) * dek, transform: `translateY(${-52 + 26 * (1 - e.p)}px) scale(${0.94 + 0.06 * e.p})`, transformOrigin: '50% 70%'}}>
       <Kaart stijl={{padding: '14px 20px 15px', borderLeft: `6px solid ${s.kleur.accent}`, boxShadow: s.schaduw}}>
         <div style={{fontSize: 62, height: 30, lineHeight: 1, color: s.kleur.accent, fontWeight: s.letter.kop}}>“</div>
         <Kop maat={n > 90 ? 23 : n > 50 ? 27 : 31}>{e.doel.tekst}”</Kop>

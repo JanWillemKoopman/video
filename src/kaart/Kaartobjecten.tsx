@@ -20,7 +20,7 @@ export type Getimed =
   | (Duur & {soort: 'rook'; plaats: Punt; straal: number})
   | (Duur & {soort: 'neerslag'; geo: GeoVan<'gebieden'>; vorm: 'sneeuw' | 'regen'; aard: string; hoogte: number})
   | (Duur & {soort: 'gebouwen'; geo: GeoVan<'gebouwen'>; label: string; onderregel?: string; omgevingVan: number})
-  | (Duur & {soort: 'onthulling'; geo: GeoVan<'luchtfoto'>; duur: number; voor?: string; na?: string; credit?: string});
+  | (Duur & {soort: 'onthulling'; geo: GeoVan<'luchtfoto'>; duur: number; voor?: string; na?: string; credit?: string; heel?: boolean});
 
 type Doek = CanvasRenderingContext2D;
 type Teken = {x: Doek; lens: Lens; f: number};
@@ -453,8 +453,12 @@ const Voorna: React.FC<{lens: Lens; o: Extract<Getimed, {soort: 'onthulling'}>; 
   const rand = projecteer(lens, bol(w + (oost - w) * p, (z + n) / 2))?.[0] ?? (p > 0.5 ? BREED : 0);
   const op = verloop(f, o.van - 24, o.van - 14) * (1 - verloop(f, o.tot - 8, o.tot));
   if (op <= 0) return null;
+  // Met `heel` staat er altijd een hele datum of geen. De oude maakt plaats voordat de rand hem raakt, de nieuwe komt als de rand voorbij is.
+  const breed = (t: string) => t.length * 49 + 52;
+  const klem = (n: number) => Math.min(1, Math.max(0, n));
+  const zicht = (tekst: string, fel: boolean) => (!o.heel ? 1 : fel ? klem((rand - 72 - breed(tekst)) / 60) : klem((BREED - 150 - breed(tekst) - rand) / 60));
   const chip = (tekst: string | undefined, stijl: React.CSSProperties, fel: boolean) => tekst ? (
-    <div style={{position: 'absolute', top: 1130, opacity: op, fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: fel ? penseel.kleur.opAccent : penseel.kleur.inkt, background: fel ? penseel.kleur.oranje : penseel.kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
+    <div style={{position: 'absolute', top: 1130, opacity: op * zicht(tekst, fel), fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: fel ? penseel.kleur.opAccent : penseel.kleur.inkt, background: fel ? penseel.kleur.oranje : penseel.kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
   ) : null;
   return (
     <>

@@ -18,6 +18,8 @@ import {openBrowser, renderFrames, renderStill, selectComposition} from '@remoti
 import {afleveringSchema, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
+import {VAKKEN} from '../src/themas/vakken.ts';
+import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
@@ -55,6 +57,11 @@ if (aflevering.werkwijze === 3) {
   if (gaten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Het beeld valt ergens stil. Los eerst de regels met RITME op.');
 }
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
+if (aflevering.werkwijze === 3) {
+  const fouten = controleerCompositie(aflevering, tijdlijn, VAKKEN[thema], beelden);
+  for (const m of fouten) console.log(`COMPOSITIE ${m}`);
+  if (fouten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Een visual staat niet goed ten opzichte van de kaart. Los eerst de regels met COMPOSITIE op.');
+}
 // Eén keer uitgerekend uit de woordtijden en frames van nu, zodat een verschoven beeld ook zijn geluid meeneemt.
 const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
 const lijst = leesBeelden(naam, aflevering.basis);

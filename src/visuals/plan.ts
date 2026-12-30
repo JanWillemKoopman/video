@@ -1,11 +1,12 @@
 import type {Beeld} from '../aflevering.ts';
 import type {Plan} from '../plan.ts';
 import {FPS} from '../maten.ts';
+import {maakBanen, zetOpRij, type Baan} from './composities.ts';
 import {RUST} from './leesvenster.ts';
 import type {Visual} from './soorten.ts';
 
 /** Een visual met zijn frames. `op` geeft het frame van elk woord waarop binnen de visual iets verandert. */
-export type Getoond = {v: Visual; scene: string; van: number; tot: number; op: Record<string, number>; beelden: Record<string, Beeld>; anker?: [number, number]};
+export type Getoond = {v: Visual; scene: string; van: number; tot: number; op: Record<string, number>; beelden: Record<string, Beeld>; anker?: [number, number]; /** De plekken waar hij achtereenvolgens staat. Zonder waarde de vaste plek onderin. */ baan?: Baan; /** Staat naast een portret van dezelfde persoon. */ naast?: boolean};
 export {RUST};
 /** Zo kort is een beeld alleen een flits. */
 const KORTST = 24;
@@ -18,7 +19,7 @@ export const datumEn = (d: string) => {
 
 /** Eerdere afleveringen beschrijven hun beeld als `vensters` en `kaartjes`. Dit zet ze om naar dezelfde visuals. */
 const uitVensters = (plan: Plan): Getoond[] => plan.scenes.flatMap((s): Getoond[] => {
-  const basis = {bij: 'begin', eerder: 0, effecten: [], waarom: 'overgenomen uit vensters en kaartjes'};
+  const basis = {bij: 'begin', eerder: 0, effecten: [], samen: false, waarom: 'overgenomen uit vensters en kaartjes'};
   const koppen: [number, number][] = [];
   const kaartjes = s.kaartjes.flatMap((k): Getoond[] => {
     const deel = {scene: s.id, van: k.van, tot: k.tot, op: {}, beelden: {}};
@@ -33,7 +34,7 @@ const uitVensters = (plan: Plan): Getoond[] => plan.scenes.flatMap((s): Getoond[
       if (deelwaarde >= -100 && deelwaarde <= 300) return [{...deel, v: {...basis, soort: 'groei', boven: c.boven ?? '', procent: deelwaarde, periode: c.onder, maat: {voor: '', na: '', decimalen: 0}, bron: c.bron}}];
       return [{...deel, v: {...basis, soort: 'kerncijfer', boven: c.boven, waarde: c.waarde, eenheid: `${c.onder}${c.per ? ` ${c.per}` : ''}`, bron: c.bron}}];
     }
-    if (c.soort === 'grafiek') return [{...deel, op: Object.fromEntries(k.punten.flatMap((p) => (p.bij && p.van !== undefined ? [[p.bij, p.van]] : []))), v: {...basis, soort: 'ranglijst', boven: c.boven, eenheid: c.eenheid, bron: c.bron, volgorde: 'vast', maat: {voor: '', na: '', decimalen: c.decimalen}, rijen: c.punten.map((p) => ({naam: p.naam, waarde: p.waarde, bij: p.bij, hoofd: p.hoofd}))}}];
+    if (c.soort === 'grafiek') return [{...deel, op: Object.fromEntries(k.punten.flatMap((p) => (p.bij && p.van !== undefined ? [[p.bij, p.van]] : []))), v: {...basis, soort: 'ranglijst', boven: c.boven, eenheid: c.eenheid, bron: c.bron, volgorde: 'vast', maat: {voor: '', na: '', decimalen: c.decimalen}, rijen: c.punten.map((p) => ({naam: p.naam, waarde: p.waarde, bij: p.bij, hoofd: p.hoofd, verwacht: false}))}}];
     return [];
   });
   const vensters = s.vensters.flatMap((v): Getoond[] => {
@@ -49,11 +50,15 @@ const uitVensters = (plan: Plan): Getoond[] => plan.scenes.flatMap((s): Getoond[
   return [...kaartjes, ...vensters];
 });
 
-/** Alle visuals van de film op volgorde. Er staat er nooit meer dan één tegelijk en elke wissel laat even alleen de kaart zien. */
+/** Alle visuals van de film op volgorde. Er is één hoofdvisual tegelijk en elke wissel laat even alleen de kaart zien. */
 export const maakVisuals = (plan: Plan, metVensters: boolean): Getoond[] => {
   const rij = [...plan.scenes.flatMap((s) => s.visuals.map((v): Getoond => ({...v, scene: s.id, anker: v.v.anker}))), ...(metVensters ? uitVensters(plan) : [])].sort((a, b) => a.van - b.van);
   // Een visual uit een later bericht mag er nooit tegelijk staan met de vorige, dus de vorige wijkt.
-  return rij.map((h, i) => ({...h, tot: Math.min(h.tot, (rij[i + 1]?.van ?? Infinity) - RUST, plan.volgVan)})).filter((h) => h.tot > h.van);
+  const op = zetOpRij(rij, (h) => h.v.samen, RUST).map((h) => ({...h, tot: Math.min(h.tot, plan.volgVan)}));
+  return maakBanen(op, (h, m) => h.op[m]).map((h) => {
+    const gast = h.v.samen ? op[h.gast!].v : undefined;
+    return {...h, naast: gast?.soort === 'portret' && ((h.v.soort === 'quote' && h.v.spreker === gast.naam) || (h.v.soort === 'post' && h.v.auteur === gast.naam))};
+  }).filter((h) => h.tot > h.van);
 };
 /** Duur in seconden, zoals de kijker hem ziet. */
 export const duurVan = (h: Pick<Getoond, 'van' | 'tot'>) => (h.tot - Math.max(0, h.van)) / FPS;

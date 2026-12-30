@@ -107,7 +107,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |
 | Landen als partij | Vlag over het land. Alle landen kunnen | `vlag` |
 | Landen die voor of tegen zijn | Kruis of vinkje op het genoemde woord | `oordeel` |
-| Een plek die in de tijd is veranderd | Twee luchtfoto's van dezelfde plek, waarvan de nieuwe over de oude schuift. Zet datum en maker erbij met `voor`, `na` en `credit` | `luchtfoto` met `onthulBij` |
+| Een plek die in de tijd is veranderd | Twee luchtfoto's van dezelfde plek, waarvan de nieuwe over de oude schuift. Zet datum en maker erbij met `voor`, `na` en `credit`, en `heel` aan zodat er nooit een halve datum staat | `luchtfoto` met `onthulBij` |
 | Lokval, darts, front, treinen, een echt gebouw | De eerdere animaties | `val`, `dartbord`, `front`, `route`, `gebouwen` |
 
 **Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, auto, politieauto, trein, doos, munt, chip en bal.

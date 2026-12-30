@@ -1,0 +1,32 @@
+{
+  "poetin": {
+    "bestand": "poetin.jpg",
+    "soort": "foto",
+    "breedte": 1274,
+    "hoogte": 1732,
+    "titel": "File:Vladimir Putin 17-11-2021 (cropped).jpg",
+    "bronpagina": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_17-11-2021_(cropped).jpg",
+    "bestandsUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Vladimir_Putin_17-11-2021_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "maker": "Kremlin.ru",
+    "licentie": "CC BY 4.0",
+    "licentieUrl": "https://creativecommons.org/licenses/by/4.0",
+    "credit": "Kremlin.ru, CC BY 4.0",
+    "bewerking": "Verkleind. In de video bijgesneden tot het venster",
+    "datumOpname": "2021-11-17",
+    "passage": "Demonstratie van compositie C09",
+    "reden": "Vrij portret van de tegenspeler van Stubb in het bericht over de raket",
+    "opgehaald": "2026-12-30",
+    "sha256": "0c0e821377e593f08c2a91db5384d3f22fc33d9934702112bfdb98dc44716a36",
+    "vrijstaand": {
+      "bestand": "poetin-vrij.png",
+      "sha256": "3ff5ffdef35e9e74eac04e4e89ea6fa768ca01b65a6e7b9cd15fa20e8caead14",
+      "van": "0c0e821377e593f08c2a91db5384d3f22fc33d9934702112bfdb98dc44716a36",
+      "vak": [
+        0.0,
+        0.0572,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}
