@@ -35,7 +35,7 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 
 ## Nooit stil
 
-- Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, menigtes schuifelen. Dat zit in de animaties zelf.
+- Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
 - De camera duwt en draait na aankomst vanzelf door. Geef alleen een `zweef` als het rustiger moet.
 - `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie. Een aflevering die zakt, wordt niet gerenderd.
@@ -90,23 +90,24 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Patrouille, dreiging, zoektocht | Rondjes boven of om een plek | `eenheden` met `cirkel` |
 | Verkeer, handel, vlucht, geldstroom | Doorlopende rij van A naar B | `eenheden` met `stroom` |
 | Een aantal dat je moet voelen | Rijen die één voor één verschijnen | `eenheden` met `opstelling` |
-| Protest, feest, publiek, run op een bank | Mensen die toestromen | `eenheden` met `menigte` |
+| Protest, feest, publiek | Een clip of foto van de echte menigte, met op de kaart een puls op de plek | `vensters` met `zone` |
 | Raket-, drone- of luchtaanval | Vluchtbaan met inslag op het woord, zo nodig met `onderschept` | `aanval` |
 | Ontploffing of brand | Vuurbal, schokgolf en rook die blijft | `knal` |
 | Telefoontje, besluit, steun, ronselen, ruzie | Lichtboog, die kan breken met `breekBij` | `boog` |
 | Gebied met gevaar, verbod, bereik of weer | Gekleurde cirkel met puls, radar, sneeuw of regen | `zone` |
 | Orkaan of zware storm | Draaiende spiraal die zich verplaatst | `storm` |
 | Meteoren | Vallende sterren uit één hoek | `meteoren` |
-| Een fabriek, wijk, stadion, regering, haven of datacentrum | Gebouw dat omhoogkomt, kan branden of donker worden | `bouwsel` |
+| Een fabriek, stad, stadion, regering, haven of datacentrum | Gebouw dat omhoogkomt, kan branden of donker worden | `bouwsel` |
 | Een uitkomst in één of twee woorden | Stempel | `stempel` |
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |
 | Landen als partij | Vlag over het land. Alle landen kunnen | `vlag` |
 | Landen die voor of tegen zijn | Kruis of vinkje op het genoemde woord | `oordeel` |
 | Lokval, darts, front, treinen, een echt gebouw | De eerdere animaties | `val`, `dartbord`, `front`, `route`, `gebouwen` |
 
-**Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, soldaat, mens, tank, vrachtwagen, auto, politieauto, trein, doos, munt, chip en bal.
+**Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, auto, politieauto, trein, doos, munt, chip en bal.
 
-- `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep en 0.055 een menigte.
+- `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep.
+- **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.
 - Een nieuw voorwerp teken je in `src/kaart/vormen.ts`, een nieuwe handeling in `src/kaart/verhaal.ts`. Voeg de naam toe in `src/kaart/verhaalsoorten.ts` en de velden in `src/aflevering.ts`.
 - Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag.
 - Zet namen, stempels en grote voorwerpen niet op dezelfde plek. Controleer dat met stilstaande beelden.

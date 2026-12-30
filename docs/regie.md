@@ -16,7 +16,7 @@ De kaart speelt het nieuws na op de echte plek. Hoe spannender dat eruitziet, ho
 
 - **Laat zien wat de bronnen beschrijven.** Aantallen, richting en plek kloppen, of het beeld is duidelijk een symbool. Drie straaljagers in beeld betekent niet dat het er drie waren, dus noem dat aantal nergens.
 - **Is de toedracht onbekend,** kies dan een symbool of zeg erbij dat het schematisch is.
-- **Beeld nooit** herkenbare mensen, letsel of een zelfbedachte toedracht uit. Mensen en soldaten zijn kleine poppetjes zonder gezicht en worden nooit geraakt.
+- **Beeld nooit** herkenbare mensen, letsel of een zelfbedachte toedracht uit. Teken geen mensen, ook geen poppetjes. Zie De bibliotheek in `docs/verhaal.md`.
 - **Een bewering blijft een bewering.** Zet er een vraagteken bij of wie het zegt, ook als het beeld er al is.
 - **Buig het nieuws nooit naar een animatie toe.** Past er geen, bouw er dan een.
 

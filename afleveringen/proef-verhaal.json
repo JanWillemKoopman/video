@@ -536,24 +536,13 @@
    "objecten": [
     {
      "soort": "bouwsel",
-     "vorm": "huizen",
-     "plaats": [
-      4.33,
-      51.27
-     ],
-     "bij": "begin",
-     "maat": 0.2,
-     "tot": "Police"
-    },
-    {
-     "soort": "bouwsel",
      "vorm": "stad",
      "plaats": [
-      4.5,
-      51.2
+      4.42,
+      51.22
      ],
      "bij": "begin",
-     "maat": 0.26,
+     "maat": 0.3,
      "tot": "Police"
     },
     {
@@ -809,17 +798,6 @@
     }
    ],
    "objecten": [
-    {
-     "soort": "bouwsel",
-     "vorm": "huizen",
-     "plaats": [
-      11.12,
-      43.62
-     ],
-     "bij": "begin",
-     "maat": 0.24,
-     "tot": "Italy"
-    },
     {
      "soort": "eenheden",
      "vorm": "auto",
@@ -1288,20 +1266,6 @@
      "maat": 0.22
     },
     {
-     "soort": "eenheden",
-     "vorm": "mens",
-     "aantal": 26,
-     "beweging": "menigte",
-     "plaats": [
-      -0.95,
-      51.2
-     ],
-     "bij": "begin",
-     "spreiding": 3.2,
-     "duur": 1.6,
-     "maat": 0.055
-    },
-    {
      "soort": "dartbord",
      "plaats": [
       -0.1,
@@ -1470,28 +1434,15 @@
      "eerder": 0.3
     },
     {
-     "soort": "bouwsel",
-     "vorm": "huizen",
+     "soort": "zone",
      "plaats": [
-      4.6,
-      52.5
+      5.4,
+      52.2
      ],
+     "straal": 170,
      "bij": "begin",
-     "maat": 0.2
-    },
-    {
-     "soort": "eenheden",
-     "vorm": "mens",
-     "aantal": 9,
-     "beweging": "menigte",
-     "plaats": [
-      7.3,
-      52.3
-     ],
-     "bij": "begin",
-     "spreiding": 3,
-     "duur": 0.8,
-     "maat": 0.075
+     "tint": "blauw",
+     "vulling": "puls"
     }
    ],
    "tekens": [

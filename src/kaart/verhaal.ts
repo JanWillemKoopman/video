@@ -10,7 +10,7 @@ import {gebouwVlakken, schaduwvlek, teken3d, VAART, vlakken, VLIEGT, type Bouwse
  * vliegtuigen draaien rondjes, schepen deinen, rook stijgt. Stil wordt het alleen als het nieuws dat zegt.
  */
 type Duur = {van: number; tot: number; dooft?: boolean};
-export type Eenheden = Duur & {soort: 'eenheden'; vorm: Vorm; aantal: number; beweging: 'aankomst' | 'stroom' | 'cirkel' | 'opstelling' | 'menigte'; plaats: Plat; vanaf?: Plat; duur: number; spreiding: number; maat: number; kleur?: string; hoogte: number; stopVan: number; richting?: number};
+export type Eenheden = Duur & {soort: 'eenheden'; vorm: Vorm; aantal: number; beweging: 'aankomst' | 'stroom' | 'cirkel' | 'opstelling'; plaats: Plat; vanaf?: Plat; duur: number; spreiding: number; maat: number; kleur?: string; hoogte: number; stopVan: number; richting?: number};
 export type Aanval = Duur & {soort: 'aanval'; vorm: 'raket' | 'drone' | 'jet'; vanaf: Plat; plaats: Plat; aantal: number; onderschept: number; raakVan: number; spreiding: number; maat: number; kleur?: string};
 export type Knal = Duur & {soort: 'knal'; plaats: Plat; maat: number; rook: boolean};
 export type Boog = Duur & {soort: 'boog'; vanaf: Plat; plaats: Plat; duur: number; tint: 'licht' | 'rood' | 'groen'; breekVan: number};
@@ -156,15 +156,6 @@ const eenheden = ({x, lens, f}: Teken, o: Eenheden) => {
       };
       const p = (loop / lang + i / o.aantal) % 1;
       zicht = klem(p * 12) * klem((1 - p) * 12) * klem(t / 10);
-    } else if (o.beweging === 'menigte') {
-      // Een menigte die toestroomt en blijft bewegen, elk mens op een eigen plek.
-      const h = toeval(i * 3.1) * 2 * Math.PI;
-      const ver = Math.sqrt(toeval(i * 7.7 + 1)) * ruim;
-      const doel = schuif(o.plaats, Math.cos(h) * ver, Math.sin(h) * ver * 0.7);
-      const start = schuif(o.plaats, Math.cos(h) * ruim * 3, Math.sin(h) * ruim * 2.2);
-      const p = verloop(loop, i * 1.2, i * 1.2 + o.duur * FPS);
-      waar = () => ({plaats: schuif([start[0] + (doel[0] - start[0]) * p, start[1] + (doel[1] - start[1]) * p], Math.sin(loop / 11 + i) * maat * 0.09, Math.cos(loop / 13 + i * 2) * maat * 0.07), r: p < 1 ? koers(start, doel) : h + Math.sin(loop / 30 + i) * 0.6, h: 0});
-      zicht = klem((t - i * 1.2) / 8);
     } else {
       const [v, z] = formatie(o.vorm, i, o.aantal);
       const a = o.vanaf ?? o.plaats;

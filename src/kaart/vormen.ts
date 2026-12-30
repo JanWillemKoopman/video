@@ -85,19 +85,6 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
     ...b(rechthoek(-0.46, -0.32, 0.13), 0.07, 0.21, WIT),
     ...b(rechthoek(-0.46, -0.42, 0.05), 0.21, 0.28, t('#E4342B', '#8E1D17')),
   ];
-  if (vorm === 'soldaat' || vorm === 'mens') {
-    const leger = vorm === 'soldaat';
-    // Een pion van blokken: nooit een herkenbaar mens. Stap voor stap op en neer.
-    const stap = Math.abs(Math.sin(f / 5 + i * 1.3)) * 0.07;
-    const jas = kleur ? verf(kleur) : leger ? LEGER : verf(['#E4572E', '#2E86AB', '#F3B61F', '#F2F4F3', '#8E5EA2', '#3BA55C'][i % 6]);
-    const been = Math.sin(f / 5 + i * 1.3) * 0.09;
-    return [
-      ...[-1, 1].flatMap((z) => b(rechthoek(-0.06 + z * been, 0.06 + z * been, 0.11, z * 0.08), 0, 0.34, DONKER)),
-      ...b(rechthoek(-0.1, 0.1, 0.34), 0.32 + stap, 0.72 + stap, jas, rechthoek(-0.09, 0.09, 0.28)),
-      ...(leger ? b(rechthoek(0.02, 0.5, 0.05, 0.13), 0.5 + stap, 0.56 + stap, t('#22282E', '#12161A')) : []),
-      ...b(rond(0.1, 8), 0.74 + stap, 0.93 + stap, leger ? t('#68734A', '#3C4429') : t('#D9A880', '#9A6E4C'), rond(0.085, 8)),
-    ];
-  }
   if (vorm === 'tank') return [
     ...[-1, 1].flatMap((z) => b(rechthoek(-0.45, 0.42, 0.11, z * 0.19), 0, 0.14, DONKER)),
     ...b(rechthoek(-0.46, 0.44, 0.34), 0.08, 0.2, kleur ? verf(kleur) : LEGER, rechthoek(-0.42, 0.34, 0.32)),
@@ -143,10 +130,6 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
     ...[0.24, 0, -0.24].flatMap((v) => b(rechthoek(v - 0.12, v + 0.12, 0.5, -0.05), 0.03, 0.34, t('#8B99A5', '#4B5862', '#5E6C77'), rechthoek(v - 0.12, v - 0.02, 0.5, -0.05))),
     ...[-0.2, 0.05].flatMap((v) => b(verschuif(rond(0.055, 8), v, 0.3), 0.03, 0.72, t('#E8653A', '#9C4223'), verschuif(rond(0.04, 8), v, 0.3))),
   ];
-  if (soort === 'huizen') return [[0.3, -0.25], [0.28, 0.22], [-0.05, -0.02], [-0.3, -0.3], [-0.34, 0.24]].flatMap(([v, r]) => [
-    ...blokje(v, r, 0.24, 0.22, 0.16, t('#F0E3CE', '#B49E80', '#CDB896')),
-    ...b(rechthoek(v - 0.14, v + 0.14, 0.26, r), 0.16, 0.28, t('#C5573A', '#8A3420', '#A54430'), rechthoek(v - 0.12, v + 0.12, 0.02, r)),
-  ]);
   if (soort === 'stad') return [[0.34, -0.3, 0.3], [0.32, 0.05, 0.46], [0.3, 0.34, 0.26], [0, -0.32, 0.42], [0, 0, 0.78], [0.02, 0.32, 0.52], [-0.32, -0.3, 0.28], [-0.32, 0.03, 0.5], [-0.32, 0.34, 0.36]].flatMap(([v, r, h], i) =>
     blokje(v, r, 0.2, 0.2, h, i % 3 === 0 ? t('#D7DEE3', '#7C8A96', '#98A6B1') : i % 3 === 1 ? t('#B9CBD8', '#4F6779', '#69839A') : t('#E9DDCB', '#94826A', '#B09C80')));
   if (soort === 'stadion') return [
