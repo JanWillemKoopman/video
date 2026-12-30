@@ -159,8 +159,8 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Samen met.** G01, G02, G05 en E22.
 - **Journalistiek.** Kaart en grafiek lezen uit één blok `gegevens` en kunnen elkaar niet tegenspreken.
 - **Techniek.** De andere landen dimmen, ze verdwijnen niet.
-- **Voorbeeld.** `--soort G04` en `--soort X1`.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Voorbeeld.** `--soort G04`, `--soort X1` en het bericht over Zuid-Korea.
+- **Status.** In een echte aflevering, `2026-12-30-week-v3`.
 
 ### G05 Data flow
 

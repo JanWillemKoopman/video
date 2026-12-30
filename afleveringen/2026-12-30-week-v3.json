@@ -118,45 +118,60 @@
           "op": "Its fountain",
           "naar": {
             "plaats": [
-              -155.4,
+              -155.42,
               19.45
             ],
-            "breedte": 230,
+            "breedte": 250,
             "kanteling": 38,
             "draaiing": 0,
             "hoogte": 0.23
           },
-          "duur": 1.1,
+          "duur": 1.0,
+          "aankomst": false
+        },
+        {
+          "op": "seventy",
+          "naar": {
+            "plaats": [
+              -155.36,
+              19.43
+            ],
+            "breedte": 165,
+            "kanteling": 38,
+            "draaiing": 0,
+            "hoogte": 0.22
+          },
+          "duur": 1.9,
           "aankomst": false
         },
         {
           "op": "But the",
           "naar": {
             "plaats": [
-              -155.296,
-              19.4075
+              -155.297,
+              19.4078
             ],
-            "breedte": 10.5,
+            "breedte": 14.5,
             "kanteling": 0,
             "draaiing": 0,
-            "hoogte": 0.19
+            "hoogte": 0.185
           },
           "duur": 2.0,
           "aankomst": false
         },
         {
-          "op": "every",
+          "op": "cubic",
           "naar": {
             "plaats": [
               -155.2955,
-              19.4075
+              19.407
             ],
-            "breedte": 9.6,
+            "breedte": 9.4,
             "kanteling": 0,
             "draaiing": 0,
-            "hoogte": 0.19
+            "hoogte": 0.18
           },
-          "duur": 3.4,
+          "duur": 5.1,
           "aankomst": false
         }
       ],
@@ -1275,6 +1290,13 @@
           "richting": "uit",
           "maxDikte": 44,
           "duur": 1.1,
+          "focus": [
+            {
+              "deel": "Netherlands",
+              "bij": "Investigators",
+              "tot": "At the"
+            }
+          ],
           "bij": "children",
           "waarom": "De stem zegt alleen naar het buitenland. De dikte laat zien dat twee op de drie kinderen naar de Verenigde Staten gingen en dat ook Nederland meedeed"
         }
@@ -1388,13 +1410,13 @@
           "op": "Most of",
           "naar": {
             "plaats": [
-              -8,
+              -6.8,
               7.2
             ],
-            "breedte": 5000,
+            "breedte": 5600,
             "kanteling": 0,
             "draaiing": 0,
-            "hoogte": 0.165
+            "hoogte": 0.184
           },
           "duur": 1.4,
           "aankomst": false
@@ -1624,7 +1646,7 @@
           "soort": "waarden",
           "gegevens": "cacao",
           "vorm": "symbool",
-          "maxStraal": 70,
+          "maxStraal": 62,
           "bij": "Most of",
           "tot": "no country",
           "waarom": "Zeventig procent gaat over een hele regio. De cirkels laten zien dat het om meer landen gaat en welk land verreweg het meeste oogst"

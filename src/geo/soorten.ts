@@ -73,7 +73,7 @@ export const GEOEFFECTEN: Regel[] = [
   r(1, 'Country data fill', 'cijfers', 'waarden', 'vorm vlak', 'landen of regio\'s vergelijken op een relatieve waarde', (g) => g.vorm === 'vlak'),
   r(2, 'Proportional symbols', 'cijfers', 'waarden', 'vorm symbool', 'absolute aantallen op hun plek', (g) => g.vorm === 'symbool'),
   r(3, 'Geographic numbers', 'cijfers', 'waarden', 'vorm getal', 'een paar exacte getallen op hun plek', (g) => g.vorm === 'getal'),
-  r(4, 'Geographic data focus', 'cijfers', 'waarden', 'focus, of een focus-effect in een visual met dezelfde gegevens', 'één land uit een vergelijking lichten en daarna weer alles tonen', (g) => g.focus.length > 0),
+  {...r(4, 'Geographic data focus', 'cijfers', 'waarden', 'focus, of een focus-effect in een visual met dezelfde gegevens', 'één land uit een vergelijking lichten en daarna weer alles tonen'), past: (g) => (g.soort === 'waarden' || g.soort === 'stromen') && g.focus.length > 0},
   r(5, 'Data flow', 'cijfers', 'stromen', 'richting uit of naar', 'geld, goederen of mensen, met een dikte die klopt met de hoeveelheid'),
   r(6, 'Heatmap', 'cijfers', 'dichtheid', 'vakken van gelijke grootte', 'waar honderden echte plekken dicht op elkaar liggen'),
   r(7, 'Flight route', 'routes', 'reis', 'wijze vlucht', 'een vlucht tussen twee plekken', (g) => g.wijze === 'vlucht'),
