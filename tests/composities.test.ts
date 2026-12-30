@@ -105,6 +105,9 @@ test('de controle ziet het als een visual iets op de kaart bedekt, ook na een ca
   assert.match(laag, /"Meta headquarters" op de kaart/);
   const bewust = controleerCompositie(rek((a) => { delete a.scenes[1].camera[0].naar.hoogte; a.scenes[1].visuals[0].compositie.magBedekken = ['Meta headquarters', 'San Francisco', 'bouwsel stad']; }), t, VAKKEN.NOS, beelden);
   assert.deepEqual(bewust, []);
+  // De krater is later lang genoeg te zien, maar mag niet eerst seconden achter de clip zitten.
+  const vroeg = controleerCompositie(rek((a) => { const c = a.scenes[0].visuals[0].compositie; c.vorm = 'groot'; c.dan.shift(); }), t, VAKKEN.NOS, beelden).join(' ');
+  assert.match(vroeg, /"zone" op de kaart is .* pas na/);
   const kort = controleerCompositie(rek((a) => { a.scenes[0].visuals[0].compositie.dan.unshift({bij: 'the record', vorm: 'laag', waarom: 'Een plek die veel te kort duurt'}); }), t, VAKKEN.NOS, beelden).join(' ');
   assert.match(kort, /s stil in laag/);
   assert.ok(mogelijkheden(rek(() => {}), t, 0, VAKKEN.NOS, beelden)[0].vormen.length > 4);

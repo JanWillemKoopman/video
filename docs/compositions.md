@@ -70,7 +70,7 @@ Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combi
 
 ## De kaart beschermen
 
-`src/visuals/kaartruimte.ts` projecteert elke plaats met een naam, elk kaarteffect en elk voorwerp met de echte camera van de film, over de hele tijd dat het te zien is. Een plek moet minstens een seconde vrij te zien zijn, of de helft van zijn tijd als die korter is. Zo valt ook op dat een visual pas na een camerabeweging iets bedekt.
+`src/visuals/kaartruimte.ts` projecteert elke plaats met een naam, elk kaarteffect en elk voorwerp met de echte camera van de film, over de hele tijd dat het te zien is. Een plek moet minstens een seconde vrij te zien zijn, of de helft van zijn tijd als die korter is. Hij mag ook niet eerst langer dan een seconde achter een visual zitten. Anders ziet de kijker pas later waar het nieuws is. Zo valt ook op dat een visual pas na een camerabeweging iets bedekt.
 
 `scripts/overzicht.ts` toont per visual in welke composities hij kan staan en wat hij daar zou bedekken. `render.ts` stopt op een melding met COMPOSITIE.
 
@@ -108,6 +108,8 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 - Elke zin is één handeling. Eerst inzoomen, dan het oude rif, dan het nieuwe eroverheen, dan uitzoomen naar de landen die het opeisen.
 - De datums staan groot in beeld, omdat zonder datum niemand ziet wat er veranderde. Zet `heel` aan bij de luchtfoto, dan schuift er nooit een halve datum in beeld.
 - Er is geen venster. Elk venster had juist de plek bedekt waar het om gaat.
+
+**Eerst waar, dan wat**, in `-v2`, bericht `vulkaan`. De clip opent klein, zodat je de eilanden met de krater ziet. Hij groeit op "Its fountain", terwijl de camera het eiland erboven zet. In de eerste proef opende de clip groot en zat de vulkaan zes seconden achter zijn eigen beeld. Daar komt de regel over de eerste seconde vandaan.
 
 **Een persoon die plaatsmaakt**, in `-v2`, bericht `meta`. Eerst het portret, dan een stap opzij voor het citaat, klein tijdens het lek en weer groter met het excuus. Omdat citaat en excuus op dezelfde plek staan, zie je het verschil.
 

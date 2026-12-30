@@ -18,6 +18,8 @@ export type Beelden = Record<string, Pick<Beeld, 'breedte' | 'hoogte' | 'vrij'>>
 type Punt = {naam: string; plaats: [number, number]; van: number; tot: number};
 /** Zo lang moet een plek op de kaart minstens vrij te zien zijn, of de helft van zijn tijd als die korter is. */
 export const VRIJ = 1;
+/** Zo lang mag een plek hooguit achter een visual zitten voordat hij voor het eerst te zien is. */
+export const LAAT = 1;
 const LUCHT = 14;
 
 /** Alle plekken in een bericht waar de kijker iets moet kunnen zien. */
@@ -29,7 +31,7 @@ const punten = (a: Aflevering, t: Tijdlijn, i: number, camera: ReturnType<typeof
   const uit: Punt[] = s.markeringen.map((m) => ({naam: m.naam, plaats: m.plaats, van: op(m.bij), tot: m.tot ? op(m.tot) : m.klein ? Math.min(einde, Math.round(camera.vertrekNa(zoekMoment(tijd, m.bij)) * FPS)) : einde}));
   for (const e of s.effecten) uit.push({naam: 'tekst' in e && e.tekst ? e.tekst : e.soort, plaats: e.doel.plaats, van: op(e.bij), tot: e.tot ? op(e.tot) : einde});
   for (const o of s.objecten) {
-    if (!('bij' in o) || !('plaats' in o) || !['boog', 'eenheden', 'bouwsel', 'aanval', 'stempel', 'knal', 'storm'].includes(o.soort)) continue;
+    if (!('bij' in o) || !('plaats' in o) || !['boog', 'eenheden', 'bouwsel', 'aanval', 'stempel', 'knal', 'storm', 'zone', 'rook'].includes(o.soort)) continue;
     const deel = {van: op(o.bij), tot: 'tot' in o && o.tot ? op(o.tot) : einde};
     const vanaf = 'vanaf' in o ? o.vanaf : undefined;
     const naam = 'vorm' in o ? `${o.soort} ${o.vorm}` : o.soort;
@@ -50,13 +52,13 @@ const opKlok = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, anders?
   return maakBanen(rij.map((r) => (anders?.has(r.v) ? {...r, v: {...r.v, compositie: {vorm: anders.get(r.v)!, spiegel: false, waarom: '', dan: [], magBedekken: []}}} : r)), (_, m) => op(m));
 };
 
-export type Bedekt = {naam: string; /** Seconden dat de plek in beeld is. */ zicht: number; /** Seconden dat hij vrij te zien is. */ vrij: number; door: string};
+export type Bedekt = {naam: string; /** Seconden dat de plek in beeld is. */ zicht: number; /** Seconden dat hij vrij te zien is. */ vrij: number; /** Seconden tussen verschijnen en voor het eerst vrij te zien zijn. */ laat: number; door: string};
 const binnen = ([x, y]: [number, number], d: Doos) => x > d[0] - LUCHT && x < d[2] + LUCHT && y > d[1] - LUCHT && y < d[3] + LUCHT;
 const bedekking = (a: Aflevering, t: Tijdlijn, i: number, rij: Rij[], vak: Vak): Bedekt[] => {
   const camera = maakCamerapad(a, t);
   const STAP = 3;
   return punten(a, t, i, camera).flatMap((p) => {
-    let [zicht, vrij] = [0, 0];
+    let [zicht, vrij, laat] = [0, 0, 0];
     const door = new Set<string>();
     for (let f = p.van; f < p.tot; f += STAP) {
       const q = projecteer(maakLens(camera.stand(f / FPS)), bol(...p.plaats));
@@ -64,9 +66,12 @@ const bedekking = (a: Aflevering, t: Tijdlijn, i: number, rij: Rij[], vak: Vak):
       zicht += STAP / FPS;
       const boven = rij.filter((r) => r.baan && f >= r.van && f < r.tot && !r.v.compositie?.magBedekken.includes(p.naam) && !(r.v.samen && rij[r.gast ?? -1]?.v.compositie?.magBedekken.includes(p.naam)) && binnen(q, doosVan(standOp({v: r.v, beelden: r.beelden, baan: r.baan}, f, vak))));
       if (boven.length) boven.forEach((r) => door.add(r.v.soort));
-      else vrij += STAP / FPS;
+      else {
+        if (!vrij) laat = zicht - STAP / FPS;
+        vrij += STAP / FPS;
+      }
     }
-    return door.size && vrij < Math.min(VRIJ, zicht / 2) ? [{naam: p.naam, zicht, vrij, door: [...door].join(' en ')}] : [];
+    return door.size && (vrij < Math.min(VRIJ, zicht / 2) || laat > LAAT) ? [{naam: p.naam, zicht, vrij, laat, door: [...door].join(' en ')}] : [];
   });
 };
 
@@ -86,7 +91,7 @@ export const controleerCompositie = (a: Aflevering, t: Tijdlijn, vak: Vak, beeld
       if (x.vorm === 'held' && r.v.soort === 'portret' && r.beelden[r.v.beeld] && !r.beelden[r.v.beeld].vrij) uit.push(`${naam}: ${r.v.beeld} is niet uitgeknipt. Knip hem uit met scripts/beeld.py vrijstaand, of kies ${COMPOSITIES.held.terugval}.`);
     });
   }
-  for (const b of bedekking(a, t, i, rij, vak)) uit.push(`${s.id}: "${b.naam}" op de kaart is ${b.zicht.toFixed(1)} s in beeld maar maar ${b.vrij.toFixed(1)} s vrij te zien, door ${b.door}. Kies een andere compositie, verplaats de camera of zet de naam in magBedekken als dat bewust is.`);
+  for (const b of bedekking(a, t, i, rij, vak)) uit.push(`${s.id}: "${b.naam}" op de kaart is ${b.zicht.toFixed(1)} s in beeld ${b.laat > LAAT && b.vrij >= VRIJ ? `maar komt pas na ${b.laat.toFixed(1)} s` : `maar komt maar ${b.vrij.toFixed(1)} s`} achter ${b.door} vandaan. Kies een andere compositie, verplaats de camera of zet de naam in magBedekken als dat bewust is.`);
   return uit;
 });
 

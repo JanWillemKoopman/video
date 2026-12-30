@@ -122,7 +122,8 @@
             ],
             "breedte": 230,
             "kanteling": 38,
-            "draaiing": 0
+            "draaiing": 0,
+            "hoogte": 0.2
           },
           "duur": 1.6,
           "aankomst": false
@@ -224,9 +225,14 @@
             }
           ],
           "compositie": {
-            "vorm": "groot",
-            "waarom": "De fontein is het nieuws. Groot in beeld zie je pas hoe hoog hij is, en de krater ligt op de kaart erboven",
+            "vorm": "laag",
+            "waarom": "Eerst moet je zien waar dit is. De clip laat de eilanden met de krater vrij",
             "dan": [
+              {
+                "bij": "Its fountain",
+                "vorm": "groot",
+                "waarom": "Nu gaat het over de hoogte van de fontein. Groot zie je pas hoe hoog hij is, en het eiland staat erboven"
+              },
               {
                 "bij": "how much",
                 "vorm": "stapel",
@@ -1272,7 +1278,7 @@
             "breedte": 4200,
             "kanteling": 14,
             "draaiing": 0,
-            "hoogte": 0.24
+            "hoogte": 0.18
           },
           "duur": 1.4,
           "aankomst": false
