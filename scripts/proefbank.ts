@@ -1,0 +1,44 @@
+/** Wat de proefbank van de visuals en die van de effecten delen: bestanden klaarzetten, renderen en een blad maken. */
+import {execFileSync} from 'node:child_process';
+import {rmSync, writeFileSync} from 'node:fs';
+import {bundle} from '@remotion/bundler';
+import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
+import type {Aflevering, Beeld, Tijdlijn} from '../src/aflevering.ts';
+import type {Themanaam} from '../src/themas/namen.ts';
+
+export const ff = (...a: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
+
+/** Zet een gemaakte aflevering klaar in public/werk, zoals voorbereiden.ts dat voor een echte doet. */
+export const zetKlaar = (naam: string, aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeld>) => {
+  for (const [soort, d] of Object.entries({aflevering, tijdlijn, beeld: beelden})) writeFileSync(`public/werk/${naam}/${soort}.json`, JSON.stringify(d));
+};
+
+export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart', ondertitel = true}: {naam: string; theme: Themanaam; zones?: boolean; grond?: string; ondertitel?: boolean}) => {
+  const chromiumOptions = {gl: 'swangle' as const};
+  const browserExecutable = process.env.REMOTION_BROWSER ?? null;
+  const serveUrl = await bundle({entryPoint: 'src/index.ts'});
+  const inputProps = {naam, theme, zones, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+  const puppeteerInstance = await openBrowser('chrome', {chromiumOptions, browserExecutable});
+  const gedeeld = {serveUrl, inputProps, puppeteerInstance, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000};
+  const composition = await selectComposition({...gedeeld, id: 'Nieuwsaflevering'});
+  return {
+    beelden: async (rij: {uit: string; frame: number}[]) => {
+      let volgende = 0;
+      await Promise.all(Array.from({length: 4}, async () => {
+        for (let i = volgende++; i < rij.length; i = volgende++) await renderStill({...gedeeld, composition, frame: rij[i].frame, output: rij[i].uit, imageFormat: 'png'});
+      }));
+    },
+    film: (uit: string, frames: number, van = 0) => renderMedia({...gedeeld, composition, codec: 'h264', crf: 20, concurrency: 4, outputLocation: uit, frameRange: [van, van + frames - 1]}),
+    sluit: async () => {
+      await puppeteerInstance.close({silent: true});
+      rmSync(`public/werk/${naam}`, {recursive: true, force: true});
+    },
+  };
+};
+
+/** Zet beelden in rijen naast elkaar op een wit blad. */
+export const blad = (bestanden: string[], uit: string, per = 6) => {
+  const naast = Math.min(per, bestanden.length);
+  const plek = bestanden.map((_, i) => `${(i % naast) * 364}_${Math.floor(i / naast) * 644}`);
+  ff(...bestanden.flatMap((b) => ['-i', b]), '-filter_complex', `${bestanden.map((_, i) => `[${i}:v]scale=360:640,format=rgb24,pad=364:644[v${i}];`).join('')}${bestanden.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${bestanden.length}:layout=${plek.join('|')}:fill=white`, '-frames:v', '1', '-q:v', '2', uit);
+};

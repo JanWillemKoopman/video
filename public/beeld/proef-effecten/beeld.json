@@ -1,0 +1,60 @@
+{
+  "mvg": {
+    "bestand": "mvg.jpg",
+    "soort": "foto",
+    "breedte": 1280,
+    "hoogte": 854,
+    "titel": "File:Michael van Gerwen 6-5 Krzysztof Ratajski - Michael van Gerwen - 2019251193641 2019-09-08 PDC European Darts Matchplay - 0178 - B70I7415.jpg",
+    "bronpagina": "https://commons.wikimedia.org/wiki/File:Michael_van_Gerwen_6-5_Krzysztof_Ratajski_-_Michael_van_Gerwen_-_2019251193641_2019-09-08_PDC_European_Darts_Matchplay_-_0178_-_B70I7415.jpg",
+    "bestandsUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Michael_van_Gerwen_6-5_Krzysztof_Ratajski_-_Michael_van_Gerwen_-_2019251193641_2019-09-08_PDC_European_Darts_Matchplay_-_0178_-_B70I7415.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "maker": "Sven Mandel",
+    "licentie": "CC BY-SA 4.0",
+    "licentieUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Sven Mandel, CC BY-SA 4.0",
+    "bewerking": "Verkleind. In de video bijgesneden tot het venster",
+    "datumOpname": "2019-09-08 19:36:41",
+    "passage": "Michael van Gerwen is out",
+    "reden": "Hij staat er groot op tijdens een wedstrijd",
+    "opgehaald": "2026-12-30",
+    "sha256": "35018db3ad07a39352b0459076e2e9b9587e392f505fad72bcf89063d7f10219",
+    "vrijstaand": {
+      "bestand": "mvg-vrij.png",
+      "sha256": "68446da99dcf4e1b175d61f4c42469555e88e21237bcf0c5acb023a9edcce136",
+      "van": "35018db3ad07a39352b0459076e2e9b9587e392f505fad72bcf89063d7f10219",
+      "vak": [
+        0.2305,
+        0.0585,
+        0.7539,
+        0.74
+      ]
+    }
+  },
+  "lucht-2016": {
+    "soort": "foto",
+    "bestand": "lucht-2016.jpg",
+    "titel": "Luchtfoto 2016, A24 bij Vlaardingen",
+    "bron": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+    "laag": "2016_ortho25",
+    "bbox": "EPSG:28992 78600,435700,79800,436400",
+    "credit": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+    "licentie": "CC BY 4.0",
+    "breedte": 1200,
+    "hoogte": 700,
+    "sha256": "48b303acb6ced22dcff3d34ecfbb592c6d147ebe6c1a015cdb7959778eff9e64",
+    "reden": "Zelfde uitsnede in twee jaren, met en zonder de snelweg"
+  },
+  "lucht-2025": {
+    "soort": "foto",
+    "bestand": "lucht-2025.jpg",
+    "titel": "Luchtfoto 2025, A24 bij Vlaardingen",
+    "bron": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+    "laag": "2025_ortho25",
+    "bbox": "EPSG:28992 78600,435700,79800,436400",
+    "credit": "Beeldmateriaal.nl / PDOK, CC BY 4.0",
+    "licentie": "CC BY 4.0",
+    "breedte": 1200,
+    "hoogte": 700,
+    "sha256": "fc66dfa1094c1ab390fa0a6da87019be9be2fbd3ff56bf7e4630a9ef8df4d708",
+    "reden": "Zelfde uitsnede in twee jaren, met en zonder de snelweg"
+  }
+}

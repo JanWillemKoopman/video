@@ -5,6 +5,7 @@ import {AbsoluteFill, staticFile} from 'remotion';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {Geluid} from '../../lagen/Geluid.tsx';
 import {ENKEL, maakOndertitels} from '../../ondertitels.ts';
+import {KaartEffecten} from '../../visuals/Effecten.tsx';
 import {OpKaart} from '../../visuals/OpKaart.tsx';
 import {maakVisuals} from '../../visuals/plan.ts';
 import {Visuals} from '../../visuals/Visuals.tsx';
@@ -22,8 +23,8 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lage
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
   const {nadruk, visuals, labels, ondertitels, accent} = useMemo(() => {
-    const nadruk = maakNadruk(aflevering, plan, atlas);
     const visuals = maakVisuals(plan, true);
+    const nadruk = maakNadruk(aflevering, plan, atlas, visuals);
     return {
       nadruk, visuals, labels: planLabels(aflevering, plan, atlas, nadruk, visuals), ondertitels: maakOndertitels(tijdlijn, ENKEL),
       accent: new Set(plan.woorden.flatMap((g) => g.woorden.filter((w) => w.accent).map((w) => w.van))),
@@ -35,6 +36,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lage
       {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} />}
       <Kaartobjecten lens={lens} objecten={objecten} stijl={penseel} />
       </>}
+      {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
       <OpKaart rij={visuals} lens={lens} stijl={visualstijl} />
       {!kaal && <Labels labels={labels} lens={lens} />}
       <Visuals rij={visuals} stijl={visualstijl} />

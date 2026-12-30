@@ -67,7 +67,7 @@ export const Teken: React.FC<Plan['tekens'][number]> = ({teken, verbod, tekst, v
     <svg viewBox="0 0 100 100" width={160} height={160} style={{position: 'absolute', left: raster.links, top: zone.boven + 16, opacity: op, transform: `translateY(${y}px) scale(${schaal})`, color: kleuren.rood, fill: 'currentColor', filter: 'drop-shadow(0 5px 12px rgba(32,44,56,.2))'}}>
       <circle cx="50" cy="50" r="48" fill="#fff" />
       <g transform="translate(9 9) scale(.82)">{VORM[teken]}</g>
-      {teken === 'kalender' && tekst && <text x="50" y="64" textAnchor="middle" fontSize="18" fontWeight="800" fontFamily={letter.familie}>{tekst}</text>}
+      {teken === 'kalender' && tekst && <text x="50" y="64" textAnchor="middle" fontSize={tekst.length > 3 ? 15 : 18} fontWeight="800" fontFamily={letter.familie}>{tekst}</text>}
       {verbod && <><path d={`M19 19L${19 + 62 * streep} ${19 + 62 * streep}`} stroke="#fff" strokeWidth="13" /><path d={`M19 19L${19 + 62 * streep} ${19 + 62 * streep}`} stroke={kleuren.tekst} strokeWidth="6" /></>}
     </svg>
   );

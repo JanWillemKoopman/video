@@ -1,10 +1,11 @@
-import {Img, staticFile} from 'remotion';
+import {Img, interpolate, staticFile} from 'remotion';
 import {telOp} from '../lagen/Verhaal.tsx';
 import type {Kader, Vlak} from '../kaart/blok.ts';
 import {penseel, STANDAARD, pakPenseel} from '../kaart/penseel.ts';
 import {gebouwVlakken, vlakken, type Bouwsel, type Vorm} from '../kaart/vormen.ts';
 import {GEBOUWEN} from '../kaart/verhaalsoorten.ts';
-import {Blokje, Bron, Fotokader, Grafiek, Groot, Kaart, Klein, Kop, Lijn, maker, Naamlabel, pas, Persoon, Rij, Stift, Strook, Titel, Txt, useKlok, Vak} from './onderdelen.tsx';
+import {Blokje, Bron, Fotokader, Grafiek, Groot, Kaart, Klein, Kop, Lijn, maker, Naamlabel, pas, Persoon, Rij, Stift, Strook, Titel, Txt, useKlok, Vak, vast, zacht} from './onderdelen.tsx';
+import {VOLGORDE} from './leesvenster.ts';
 import {datumEn, type Getoond} from './plan.ts';
 import {procentVan, resterend, toon, type Soort, type Van} from './soorten.ts';
 import {KAART, StijlContext, type Stijl} from './stijl.ts';
@@ -15,7 +16,7 @@ const JAAR = /^(19|20)\d\d$/;
 
 /** 01 en 02. Eén mediacomponent voor breed, vierkant en staand beeld. */
 const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
-  const {h, s, na} = useKlok();
+  const {h, s, na, effect} = useKlok();
   const b = h.beelden[v.beeld];
   const vorm = b.breedte / b.hoogte;
   const aard = [v.label === 'File' ? 'File' : v.label ? 'Illustrative' : null, v.uitleg].filter(Boolean).join(' ');
@@ -24,7 +25,7 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
     const [breed, hoog] = [236, 300];
     return (
       <div style={{position: 'relative', width: 420, height: hoog + 6}}>
-        <Fotokader b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
+        <Fotokader hoofd b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
         <Kaart breed={222} stijl={{position: 'absolute', right: 0, bottom: 26, padding: 14, opacity: na(5, 9), transform: `translateX(${14 * (1 - na(5, 9))}px)`}}>
           {aard && <Strook toon="accent" stijl={{marginBottom: 9}}>{aard}</Strook>}
           <Kop maat={(bijschrift ?? v.titel).length > 60 ? 18 : 21}>{bijschrift ?? v.titel}</Kop>
@@ -36,10 +37,19 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
   const breed = (v.groot ? 952 / (s.vak.breed / KAART) : KAART) - 6;
   // Een vierkante foto blijft vierkant genoeg om te herkennen, maar wordt nooit hoger dan het vak.
   const hoog = Math.min(v.groot ? 316 : 286, breed / Math.max(1.5, Math.min(1.78, vorm)));
+  const vn = effect('voorna');
+  // Hoeveel van de breedte nog het eerste beeld toont. De scheiding schuift van rechts naar haar vaste plek.
+  const deel = vn ? 1 - (1 - vn.eind) * vn.p : 1;
   return (
     <div style={{position: 'relative', alignSelf: 'flex-start'}}>
-      <Fotokader b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
-      <div style={{position: 'absolute', left: 14, bottom: 14}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: maker(b), toon: 'label' as const}]} /></div>
+      <Fotokader hoofd b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
+      {vn && h.beelden[vn.beeld] && <>
+        <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${100 * deel}%)`}}><Fotokader hoofd b={h.beelden[vn.beeld]} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} merk={false} /></div>
+        {vn.p > 0 && deel > 0.01 && <div style={{position: 'absolute', top: 0, bottom: 0, left: `calc(${100 * deel}% - 2px)`, width: 4, background: s.kleur.kader, boxShadow: s.schaduw}} />}
+        <Strook toon="label" stijl={{position: 'absolute', left: 12, top: b.concept ? 36 : 12, fontSize: 16, opacity: Math.min(1, deel * 4)}}>{vn.voor}</Strook>
+        <Strook toon="accent" stijl={{position: 'absolute', right: 12, top: 12, fontSize: 16, opacity: Math.max(0, vn.p * 2 - 1)}}>{vn.na}</Strook>
+      </>}
+      <div style={{position: 'absolute', left: 14, bottom: 14}}><Naamlabel naam={v.titel} breed={breed - 28} onder={[...(aard ? [{tekst: aard, toon: 'accent' as const}] : []), {tekst: [...new Set([b, ...(vn && h.beelden[vn.beeld] ? [h.beelden[vn.beeld]] : [])].map(maker))].join(' · '), toon: 'label' as const}]} /></div>
     </div>
   );
 };
@@ -53,13 +63,15 @@ const Quote: V<'quote'> = ({v}) => {
   const {h, s} = useKlok();
   const b = v.beeld ? h.beelden[v.beeld] : undefined;
   const n = v.citaat.length;
-  const teken = <div style={{fontSize: 68, height: 34, lineHeight: 1, color: s.kleur.accent, fontWeight: s.letter.kop}}>“</div>;
+  // Alleen een letterlijk of vertaald citaat krijgt een aanhalingsteken. Een samenvatting van ons zegt dat ook.
+  const teken = v.vorm === 'parafrase' ? <Strook toon="label" stijl={{marginBottom: 9}}>In our words</Strook> : <div style={{fontSize: 68, height: 34, lineHeight: 1, color: s.kleur.accent, fontWeight: s.letter.kop}}>“</div>;
+  const herkomst = v.vorm === 'vertaald' ? `Translated from ${v.uitTaal} · ${v.bron}` : v.bron;
   if (!b) return (
     <Kaart>
       {teken}
       <Kop maat={n > 90 ? 24 : 28}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
       <Lijn />
-      <Rij><div><b style={{fontWeight: s.letter.kop}}>{v.spreker}</b>{v.rol && <Klein>{v.rol}</Klein>}</div><Klein stijl={{textAlign: 'right', maxWidth: 190}}>{v.bron}</Klein></Rij>
+      <Rij><div><b style={{fontWeight: s.letter.kop}}>{v.spreker}</b>{v.rol && <Klein>{v.rol}</Klein>}</div><Klein stijl={{textAlign: 'right', maxWidth: 190}}>{herkomst}</Klein></Rij>
     </Kaart>
   );
   return (
@@ -68,7 +80,7 @@ const Quote: V<'quote'> = ({v}) => {
       <Kaart breed={262} stijl={{position: 'absolute', left: 0, bottom: 74, padding: '16px 17px 14px'}}>
         {teken}
         <Kop maat={n > 100 ? 18.5 : n > 64 ? 21 : 25}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
-        <Klein stijl={{marginTop: 9}}>{v.bron}</Klein>
+        <Klein stijl={{marginTop: 9}}>{herkomst}</Klein>
       </Kaart>
     </div>
   );
@@ -114,7 +126,7 @@ const Voorwerp: V<'object'> = ({v}) => {
         {[...zet(boven).map((l) => [l, 34] as const), ...zet(rij.slice(boven.length)).map((l) => [l, 256] as const)].map(([l, y]) => {
           const p = stap(l.nr + 1, l.bij);
           return (
-            <g key={l.nr} opacity={Math.min(1, p * 2)}>
+            <g key={l.nr} data-deel={l.tekst} opacity={Math.min(1, p * 2)}>
               <path d={`M${l.x} ${l.y}L${l.x + (l.mid - l.x) * p} ${l.y + (y - l.y) * p}`} stroke={s.kleur.kader} strokeWidth={5} /><path d={`M${l.x} ${l.y}L${l.x + (l.mid - l.x) * p} ${l.y + (y - l.y) * p}`} stroke={s.kleur.accent} strokeWidth={2.4} />
               <circle cx={l.x} cy={l.y} r={6.5} fill={s.kleur.accent} stroke={s.kleur.kader} strokeWidth={2} />
               <g opacity={Math.max(0, p * 2 - 1)} style={{filter: s.objectschaduw}}><rect x={l.mid - l.breed / 2} y={y - 32 + (y > 100 ? 32 : 0)} width={l.breed} height={32} rx={2} fill={s.kleur.vlak} /></g>
@@ -153,7 +165,7 @@ const Artikel: V<'artikel'> = ({v}) => {
   const n = v.kop.length;
   return (
     <Kaart>
-      <Rij><b style={{fontWeight: s.letter.kop, fontSize: 18}}>{v.uitgever}</b><Klein>{datumEn(v.datum)}</Klein></Rij>
+      <Rij><b style={{fontWeight: s.letter.kop, fontSize: 18}}>{v.uitgever}</b><Klein>{datumEn(v.datum)}{v.ingekort ? ' · headline shortened' : ''}</Klein></Rij>
       <Lijn />
       <div style={{display: 'flex', gap: 14, alignItems: 'center'}}>
         <Kop maat={b ? (n > 80 ? 20 : n > 50 ? 24 : 28) : n > 95 ? 24 : n > 60 ? 27 : 31} stijl={{flex: 1, letterSpacing: '-0.03em', lineHeight: 1.14}}><Stift tekst={v.kop} deel={v.markeer} /></Kop>
@@ -185,7 +197,7 @@ const Bronnen: V<'bronnen'> = ({v}) => {
   return (
     <div style={{width: KAART}}>
       {v.koppen.map((k, i) => {
-        const p = stap(i * 1.4, k.bij);
+        const p = stap(i * VOLGORDE.bronnen, k.bij);
         return (
           <Kaart key={i} stijl={{padding: '10px 16px 11px', marginTop: i ? 9 : 0, borderLeft: `5px solid ${i === v.hoofd ? s.kleur.accent : s.kleur.vlak}`, opacity: p, transform: `translateX(${(1 - p) * -16}px)`}}>
             <Klein><b style={{fontWeight: s.letter.kop, color: s.kleur.tekst}}>{k.uitgever}</b> · {datumEn(k.datum)}</Klein>
@@ -209,20 +221,20 @@ const Openingskop: V<'kop'> = ({v}) => {
   );
 };
 const Tijdlijn: V<'tijdlijn'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   const n = v.punten.length;
   const hoog = n > 3 ? 54 : 62;
   return (
     <Kaart>
       {v.titel && <Kop stijl={{marginBottom: 6}}>{v.titel}</Kop>}
       {v.punten.map((p, i) => {
-        const q = stap(i * 1.6, p.bij);
+        const q = stap(i * VOLGORDE.tijdlijn, p.bij);
         const nu = i === v.nu;
         return (
-          <div key={i} style={{display: 'flex', alignItems: 'center', height: hoog, position: 'relative'}}>
+          <div key={i} data-deel={p.tijd} style={{display: 'flex', alignItems: 'center', height: hoog, position: 'relative', opacity: licht(p.tijd)}}>
             <div style={{width: 84, fontSize: pas(s, p.tijd, 78, 20), fontWeight: s.letter.kop, color: nu ? s.kleur.accent : s.kleur.tekst, opacity: q}}>{p.tijd}</div>
             <div style={{width: 3, height: '100%', position: 'relative'}}>
-              {i < n - 1 && <div style={{position: 'absolute', left: 0, width: 3, top: '50%', height: hoog, background: s.kleur.rest, transformOrigin: 'top', transform: `scaleY(${stap((i + 1) * 1.6, v.punten[i + 1].bij)})`}} />}
+              {i < n - 1 && <div style={{position: 'absolute', left: 0, width: 3, top: '50%', height: hoog, background: s.kleur.rest, transformOrigin: 'top', transform: `scaleY(${stap((i + 1) * VOLGORDE.tijdlijn, v.punten[i + 1].bij)})`}} />}
               <div style={{position: 'absolute', left: -7, top: hoog / 2 - 8.5, width: 17, height: 17, borderRadius: '50%', background: nu ? s.kleur.accent : s.kleur.label, transform: `scale(${q})`, zIndex: 1}} />
             </div>
             <Kop maat={p.tekst.length > 28 ? 18 : 20.5} stijl={{flex: 1, paddingLeft: 22, opacity: q}}>{p.tekst}</Kop>
@@ -234,12 +246,29 @@ const Tijdlijn: V<'tijdlijn'> = ({v}) => {
 };
 
 const Kerncijfer: V<'kerncijfer'> = ({v}) => {
-  const p = useKlok().na(1, 19);
+  const {s, na, effect} = useKlok();
+  const wijze = effect('getal')?.wijze ?? 'onthul';
+  const anders = effect('verandering');
+  const geheel = effect('deelgeheel');
+  const q = anders?.p ?? 1;
+  const breed = KAART - 63;
+  // Een teller is grijs zolang hij loopt en krijgt pas kleur als het echte getal er staat.
+  const p = JAAR.test(v.waarde) || wijze !== 'tel' ? 1 : na(1, 19);
+  const op = Math.min(1, na(1, 8) * 1.4);
+  const maat = wijze === 'groei' ? 0.86 + 0.14 * na(1, 16) : 1;
   return (
     <Kaart breed={KAART - 25}>
       {v.boven && <Kop>{v.boven}</Kop>}
-      <Groot tekst={JAAR.test(v.waarde) ? v.waarde : telOp(v.waarde, p)} eind={v.waarde} breed={KAART - 63} maat={72} />
-      <Kop stijl={{margin: '3px 0 11px'}}>{v.eenheid}</Kop>
+      {anders && <div style={{display: 'flex', alignItems: 'baseline', gap: 9, height: 28, opacity: q}}><b style={{fontWeight: s.letter.kop, fontSize: 24, color: s.kleur.tekst2, fontVariantNumeric: 'tabular-nums'}}>{anders.oud}</b><Klein>{anders.label}</Klein></div>}
+      <div style={{position: 'relative'}}>
+        {anders && q < 1 && <div style={{position: 'absolute', inset: 0, opacity: 1 - Math.min(1, q * 1.7), transform: `translateY(${-26 * q}px) scale(${1 - 0.35 * q})`, transformOrigin: '0 0'}}><Groot tekst={anders.oud} eind={anders.oud} breed={breed} maat={72} kleur={s.kleur.tekst} /><Kop>{anders.label}</Kop></div>}
+        <div style={{opacity: op * Math.max(0, q * 1.7 - 0.7), transform: `translateY(${18 * (1 - q)}px) scale(${maat})`, transformOrigin: '0 70%'}}><Groot tekst={p < 1 ? telOp(v.waarde, p) : v.waarde} eind={v.waarde} breed={breed} maat={72} kleur={p < 1 ? s.kleur.derde : undefined} /></div>
+      </div>
+      <Kop stijl={{margin: '3px 0 11px', opacity: Math.max(0, q * 1.7 - 0.7)}}>{v.eenheid}</Kop>
+      {geheel && <div style={{margin: '0 0 11px', opacity: Math.min(1, geheel.aan * 2)}}>
+        <div style={{height: 17, background: s.kleur.baan, borderRadius: 3, overflow: 'hidden'}}><div data-deelgeheel style={{height: '100%', width: `${(100 * geheel.deel * geheel.aan) / geheel.geheel}%`, background: s.kleur.accent}} /></div>
+        <Klein stijl={{marginTop: 5, color: s.kleur.tekst, fontWeight: s.letter.sterk}}>{geheel.tekst}</Klein>
+      </div>}
       <Klein>{v.bron}</Klein>
     </Kaart>
   );
@@ -259,7 +288,7 @@ const Groei: V<'groei'> = ({v}) => {
       <Rij stijl={{alignItems: 'flex-end'}}>
         <div style={{flex: 1, minWidth: 0}}>
           <Kop>{v.boven}</Kop>
-          <Groot tekst={schrijf(Math.round(pct * (0.35 + 0.65 * p)))} eind={schrijf(pct)} breed={262} maat={76} />
+          <Groot tekst={schrijf(pct)} eind={schrijf(pct)} breed={262} maat={76} />
           {waarden && <Kop maat={17}>From {toon(a, v.maat)} to {toon(b, v.maat)}</Kop>}
           <Klein stijl={{marginTop: 3}}>{v.periode}</Klein>
         </div>
@@ -274,28 +303,36 @@ const Groei: V<'groei'> = ({v}) => {
   );
 };
 const Trend: V<'trend'> = ({v}) => {
-  const {s, na} = useKlok();
-  const p = na(4, 34);
+  const {s, h, f, na, licht} = useKlok();
   const w = v.punten.map((q) => q.waarde);
   const [laag, hoog] = [Math.min(...w), Math.max(...w)];
   // Een as die niet bij nul begint, noemt zijn onderste en bovenste waarde.
   const onder = laag >= 0 && laag < 0.4 * hoog ? 0 : laag;
   const X = (i: number) => 5 + (i / (w.length - 1)) * 335;
   const Y = (n: number) => 142 - ((n - onder) / (hoog - onder || 1)) * 112;
-  const vol = p * (w.length - 1);
+  // Met woorden loopt de lijn steeds door tot het punt dat de stem noemt. Zonder woorden in één keer.
+  const haltes = v.punten.flatMap((q, i) => (q.bij && q.bij in h.op ? [{i, op: h.op[q.bij] - 3}] : []));
+  if (haltes.length && haltes.at(-1)!.i < w.length - 1) haltes.push({i: w.length - 1, op: haltes.at(-1)!.op + 14});
+  const vol = haltes.length ? haltes.reduce((t, q) => t + (q.i - t) * interpolate(f, [q.op, q.op + 14], [0, 1], {...vast, easing: zacht}), 0) : na(4, 34) * (w.length - 1);
   const n = Math.min(w.length - 2, Math.floor(vol));
-  const nu = w[n] + (w[n + 1] - w[n]) * (vol - n);
-  const [x, y] = [X(vol), Y(nu)];
-  const m = toon(w.at(-1)!, v.maat);
+  const [x, y] = [X(vol), Y(w[n] + (w[n + 1] - w[n]) * (vol - n))];
+  // Naast de lijn staat alleen een gemeten waarde. Onderweg staat er dus geen getal.
+  const klaar = Math.min(1, Math.max(0, (vol - (w.length - 1) + 0.12) / 0.12));
+  const doelen = v.punten.flatMap((q, i) => (licht(q.naam) > licht('') + 0.05 ? [{...q, i}] : []));
   return (
     <Kaart>
       <Titel a={v.boven} b={v.eenheid} />
       <Grafiek hoog={172} stijl={{marginTop: 6}}>
         {[onder, (onder + hoog) / 2, hoog].map((g, i) => <line key={i} x1={5} x2={340} y1={Y(g)} y2={Y(g)} stroke={s.kleur.lijn} strokeWidth={2} />)}
-        <path d={`M${w.slice(0, n + 1).map((q, i) => `${X(i)} ${Y(q)}`).join('L')}L${x} ${y}`} stroke={s.kleur.accent} strokeWidth={5} fill="none" strokeLinejoin="round" />
-        <circle cx={x} cy={y} r={8} fill={s.kleur.accent} />
-        <Txt x={352} y={Math.max(24, y + 8)} t={p >= 1 ? m : toon(nu, v.maat)} maat={24} kleur={s.kleur.accent} anker="start" breed={66} />
-        <circle cx={5} cy={Y(w[0])} r={5} fill={s.kleur.accent} /><Txt x={0} y={Y(w[0]) + (w[1] > w[0] ? -13 : Y(w[0]) > 40 ? -13 : 27)} t={toon(w[0], v.maat)} maat={17} anker="start" />
+        <g opacity={licht('')}>
+          <path d={`M${w.slice(0, n + 1).map((q, i) => `${X(i)} ${Y(q)}`).join('L')}L${x} ${y}`} stroke={s.kleur.accent} strokeWidth={5} fill="none" strokeLinejoin="round" />
+          <circle cx={x} cy={y} r={8} fill={s.kleur.accent} />
+          <Txt x={352} y={Math.max(24, y + 8)} t={toon(w.at(-1)!, v.maat)} maat={24} kleur={s.kleur.accent} anker="start" breed={66} op={klaar} />
+          <circle cx={5} cy={Y(w[0])} r={5} fill={s.kleur.accent} /><Txt x={0} y={Y(w[0]) + (w[1] > w[0] ? -13 : Y(w[0]) > 40 ? -13 : 27)} t={toon(w[0], v.maat)} maat={17} anker="start" />
+        </g>
+        {/* Onzichtbare ankers, zodat een kring of pijl elk meetpunt kan vinden. */}
+        {v.punten.map((q, i) => <circle key={i} data-deel={q.naam} cx={X(i)} cy={Y(q.waarde)} r={11} fill="transparent" />)}
+        {doelen.map((q) => <g key={q.i} opacity={(licht(q.naam) - licht('')) / 0.7}><circle cx={X(q.i)} cy={Y(q.waarde)} r={9} fill={s.kleur.accent} stroke={s.kleur.vlak} strokeWidth={3} /><Txt x={Math.min(330, Math.max(22, X(q.i)))} y={Y(q.waarde) > 45 ? Y(q.waarde) - 17 : Y(q.waarde) + 32} t={toon(q.waarde, v.maat)} maat={22} /></g>)}
         <Txt x={5} y={166} t={v.punten[0].naam} maat={14.5} kleur={s.kleur.tekst2} anker="start" dikte={s.letter.gewoon} /><Txt x={340} y={166} t={v.punten.at(-1)!.naam} maat={14.5} kleur={s.kleur.tekst2} anker="end" dikte={s.letter.gewoon} />
       </Grafiek>
       <Bron>{onder > 0 ? `Scale starts at ${toon(onder, v.maat)} · ` : ''}{v.bron}</Bron>
@@ -303,16 +340,16 @@ const Trend: V<'trend'> = ({v}) => {
   );
 };
 const Versus: V<'versus'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   return (
     <Kaart>
       <div style={{display: 'flex'}}>
         {[v.links, v.rechts].map((q, i) => {
-          const p = stap(i * 2, q.bij, 16);
+          const p = stap(i * VOLGORDE.versus, q.bij);
           return (
-            <div key={i} style={{flex: 1, minWidth: 0, opacity: Math.min(1, p * 2), ...(i ? {borderLeft: `2px solid ${s.kleur.lijn}`, paddingLeft: 20} : {paddingRight: 12})}}>
+            <div key={i} data-deel={q.naam} style={{flex: 1, minWidth: 0, opacity: Math.min(1, p * 2) * licht(q.naam), ...(i ? {borderLeft: `2px solid ${s.kleur.lijn}`, paddingLeft: 20} : {paddingRight: 12})}}>
               <Kop maat={q.naam.length > 16 ? 17 : 21}>{q.naam}</Kop>
-              <Groot tekst={toon(q.waarde * p, v.maat)} eind={toon(q.waarde, v.maat)} breed={186} kleur={i ? s.kleur.tweede : undefined} />
+              <Groot tekst={toon(q.waarde, v.maat)} eind={toon(q.waarde, v.maat)} breed={186} kleur={i ? s.kleur.tweede : undefined} />
               <b style={{fontWeight: s.letter.kop}}>{v.eenheid}</b>
             </div>
           );
@@ -323,7 +360,7 @@ const Versus: V<'versus'> = ({v}) => {
   );
 };
 const Ranglijst: V<'ranglijst'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   const top = Math.max(...v.rijen.map((q) => q.waarde)) || 1;
   const hoofd = v.rijen.some((q) => q.hoofd);
   const krap = v.rijen.length > 4;
@@ -331,11 +368,11 @@ const Ranglijst: V<'ranglijst'> = ({v}) => {
     <Kaart stijl={{paddingBottom: 15}}>
       <Titel a={v.boven} b={v.eenheid} />
       {v.rijen.map((q, i) => {
-        const p = stap(i, q.bij, 16);
+        const p = stap(i * VOLGORDE.ranglijst, q.bij);
         const kleur = hoofd ? (q.hoofd ? s.kleur.accent : s.kleur.derde) : [s.kleur.accent, s.kleur.tweede][i] ?? s.kleur.derde;
         return (
-          <div key={i} style={{marginTop: krap ? 6 : 12}}>
-            <Rij stijl={{fontSize: krap ? 15 : 16.5, fontWeight: s.letter.kop, lineHeight: 1.15}}><span>{q.naam}</span><span style={{fontVariantNumeric: 'tabular-nums'}}>{toon(q.waarde * p, v.maat)}</span></Rij>
+          <div key={i} data-deel={q.naam} style={{marginTop: krap ? 6 : 12, opacity: licht(q.naam)}}>
+            <Rij stijl={{fontSize: krap ? 15 : 16.5, fontWeight: s.letter.kop, lineHeight: 1.15}}><span>{q.naam}</span><span style={{fontVariantNumeric: 'tabular-nums', opacity: Math.min(1, p * 1.6)}}>{toon(q.waarde, v.maat)}</span></Rij>
             <div style={{height: krap ? 8 : 11, background: s.kleur.blauwvlak, marginTop: 3}}><div style={{height: '100%', width: `${(100 * q.waarde * p) / top}%`, background: kleur}} /></div>
           </div>
         );
@@ -424,16 +461,16 @@ const Bereik: V<'bereik'> = ({v}) => {
   );
 };
 const Netwerk: V<'netwerk'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   const plek = {2: [[70, 89], [350, 89]], 3: [[70, 39], [350, 39], [210, 148]], 4: [[70, 39], [350, 39], [70, 139], [350, 139]]}[v.partijen.length]!;
   return (
     <Kaart>
       <Titel a={v.titel} />
       <Grafiek hoog={176}>
         {v.partijen.map((q, i) => {
-          const p = stap(i * 1.4 + 1, q.bij);
+          const p = stap(i * VOLGORDE.netwerk + 1, q.bij);
           const [x, y] = plek[i];
-          return <g key={i}><line x1={210} y1={89} x2={210 + (x - 210) * p} y2={89 + (y - 89) * p} stroke={s.kleur.derde} strokeWidth={2.5} /><Blokje x={x} y={y} t={q.naam} breed={136} op={p} />{q.relatie && <Txt x={x} y={y + 33} t={q.relatie} maat={13.5} dikte={s.letter.gewoon} kleur={s.kleur.tekst2} breed={136} op={p} />}</g>;
+          return <g key={i} data-deel={q.naam} opacity={licht(q.naam)}><line x1={210} y1={89} x2={210 + (x - 210) * p} y2={89 + (y - 89) * p} stroke={s.kleur.derde} strokeWidth={2.5} /><Blokje x={x} y={y} t={q.naam} breed={136} op={p} />{q.relatie && <Txt x={x} y={y + 33} t={q.relatie} maat={13.5} dikte={s.letter.gewoon} kleur={s.kleur.tekst2} breed={136} op={p} />}</g>;
         })}
         <Blokje x={210} y={89} t={v.midden} breed={116} actief />
       </Grafiek>
@@ -443,7 +480,7 @@ const Netwerk: V<'netwerk'> = ({v}) => {
 };
 /** 23. De dikte van elke stroom is precies zijn deel van het totaal. */
 const Geldstromen: V<'geldstromen'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   const n = v.delen.length;
   const H = 104;
   const lucht = n > 3 ? 12 : 18;
@@ -469,9 +506,9 @@ const Geldstromen: V<'geldstromen'> = ({v}) => {
           const [y, Y] = [links + d / 2, rechts + d / 2];
           links += d;
           rechts += d + lucht;
-          const p = stap(i * 1.5 + 0.5, q.bij, 18);
+          const p = stap(i * VOLGORDE.geldstromen + 0.5, q.bij, 18);
           const kleur = [s.kleur.accent, s.kleur.tweede, s.kleur.derde, s.kleur.rest][i];
-          return <g key={i}><path d={`M83 ${y}C150 ${y} 168 ${Y} 236 ${Y}`} stroke={kleur} strokeWidth={d} fill="none" pathLength={1} strokeDasharray={`${p} 1.01`} opacity={p > 0 ? 1 : 0} /><rect x={235} y={Y - d / 2} width={6} height={d} fill={s.kleur.tekst} opacity={p} />{Math.abs(naamY[i] - Y) > 3 && <path d={`M241 ${Y}L250 ${naamY[i]}`} stroke={s.kleur.derde} strokeWidth={1.4} opacity={p} />}<Txt x={253} y={naamY[i] + 5.5} t={q.naam} maat={15.5} anker="start" op={p} breed={104} /><Txt x={418} y={naamY[i] + 6} t={toon(q.waarde, v.maat)} maat={18} anker="end" kleur={i === 0 ? s.kleur.accent : undefined} op={p} breed={58} /></g>;
+          return <g key={i} opacity={licht(q.naam)}><path d={`M83 ${y}C150 ${y} 168 ${Y} 236 ${Y}`} stroke={kleur} strokeWidth={d} fill="none" pathLength={1} strokeDasharray={`${p} 1.01`} opacity={p > 0 ? 1 : 0} /><rect x={235} y={Y - d / 2} width={6} height={d} fill={s.kleur.tekst} opacity={p} />{Math.abs(naamY[i] - Y) > 3 && <path d={`M241 ${Y}L250 ${naamY[i]}`} stroke={s.kleur.derde} strokeWidth={1.4} opacity={p} />}<g data-deel={q.naam}><Txt x={253} y={naamY[i] + 5.5} t={q.naam} maat={15.5} anker="start" op={p} breed={104} /><Txt x={418} y={naamY[i] + 6} t={toon(q.waarde, v.maat)} maat={18} anker="end" kleur={i === 0 ? s.kleur.accent : undefined} op={p} breed={58} /></g></g>;
         })}
         <rect x={76} y={92 - H / 2} width={7} height={H} fill={s.kleur.tekst} /><Txt x={68} y={100} t={toon(v.totaal, v.maat)} maat={24} anker="end" breed={66} />
       </Grafiek>
@@ -508,8 +545,10 @@ const Schaal: V<'schaal'> = ({v}) => {
 };
 
 const Ring: V<'ring'> = ({v}) => {
-  const {s, na} = useKlok();
+  const {s, na, stap, licht} = useKlok();
   const p = na(4, 24);
+  // Zonder woorden vult de ring in één keer. Met woorden komt elk deel er op zijn eigen woord bij.
+  const perWoord = v.delen.some((q) => q.bij);
   const kleuren = [s.kleur.accent, s.kleur.tweede, s.kleur.derde, s.kleur.rest];
   let tot = 0;
   const hoog = Math.max(2, v.delen.length) * 38;
@@ -522,9 +561,10 @@ const Ring: V<'ring'> = ({v}) => {
           const deel = (100 * q.waarde) / v.totaal;
           const begin = tot;
           tot += deel;
-          const zicht = Math.max(0, Math.min(deel, 100 * p - begin));
+          const eigen = perWoord ? stap(i * 1.5, q.bij, 16) : 1;
+          const zicht = perWoord ? deel * eigen : Math.max(0, Math.min(deel, 100 * p - begin));
           const y = 89 - hoog / 2 + i * 38 + 19;
-          return <g key={i}>{zicht > 0 && <circle cx={89} cy={89} r={61} fill="none" stroke={kleuren[i]} strokeWidth={23} pathLength={100} strokeDasharray={`${zicht} ${100 - zicht}`} strokeDashoffset={-begin} transform="rotate(-90 89 89)" />}<rect x={196} y={y - 7} width={14} height={14} fill={kleuren[i]} /><Txt x={220} y={y + 6} t={q.naam} maat={18} anker="start" breed={116} /><Txt x={414} y={y + 6} t={`${q.waarde.toLocaleString('en-US')}${v.eenheid === '%' ? '%' : ` ${v.eenheid}`}`} maat={18} anker="end" breed={70} /></g>;
+          return <g key={i} opacity={licht(q.naam)}>{zicht > 0 && <circle cx={89} cy={89} r={61} fill="none" stroke={kleuren[i]} strokeWidth={23} pathLength={100} strokeDasharray={`${zicht} ${100 - zicht}`} strokeDashoffset={-begin} transform="rotate(-90 89 89)" />}<g data-deel={q.naam} opacity={eigen}><rect x={196} y={y - 7} width={14} height={14} fill={kleuren[i]} /><Txt x={220} y={y + 6} t={q.naam} maat={18} anker="start" breed={116} /><Txt x={414} y={y + 6} t={`${q.waarde.toLocaleString('en-US')}${v.eenheid === '%' ? '%' : ` ${v.eenheid}`}`} maat={18} anker="end" breed={70} /></g></g>;
         })}
         <Txt x={89} y={v.eenheid === '%' ? 97 : 92} t={`${v.totaal.toLocaleString('en-US')}${v.eenheid === '%' ? '%' : ''}`} maat={23} breed={84} />{v.eenheid !== '%' && <Txt x={89} y={110} t={v.eenheid} maat={14} dikte={s.letter.gewoon} breed={80} />}
       </Grafiek>
@@ -584,7 +624,7 @@ const Intensiteit: V<'intensiteit'> = ({v}) => {
   );
 };
 const Waterval: V<'waterval'> = ({v}) => {
-  const {s, stap} = useKlok();
+  const {s, stap, licht} = useKlok();
   const n = v.mutaties.length + 2;
   let stand = v.begin.waarde;
   const kolommen = [{...v.begin, bij: undefined, laag: 0, hoog: stand, soort: 'vast'}, ...v.mutaties.map((q) => {
@@ -601,12 +641,12 @@ const Waterval: V<'waterval'> = ({v}) => {
       <Titel a={v.titel} b={v.eenheid} />
       <Grafiek hoog={174}>
         {kolommen.map((k, i) => {
-          const p = stap(i * 1.6, k.bij);
+          const p = stap(i * VOLGORDE.waterval, k.bij);
           const x = vak * i + vak * 0.19;
           const breed = vak * 0.62;
           niveau = k.soort === 'min' ? k.laag : k.hoog;
           const teken = k.soort === 'vast' ? toon(k.waarde, v.maat) : `${k.waarde > 0 ? '+' : ''}${toon(k.waarde, v.maat)}`;
-          return <g key={i} opacity={Math.min(1, p * 2)}><rect x={x} y={144 - H(k.soort === 'min' ? k.hoog : k.laag) - (k.soort === 'min' ? 0 : H(k.hoog - k.laag) * p)} width={breed} height={H(k.hoog - k.laag) * p} fill={k.soort === 'vast' ? s.kleur.tweede : k.soort === 'plus' ? s.kleur.accent : s.kleur.derde} /><Txt x={x + breed / 2} y={137 - H(k.hoog)} t={teken} maat={19} breed={vak - 6} /><Txt x={x + breed / 2} y={166} t={k.naam} maat={15} breed={vak - 6} />{i < n - 1 && <line x1={x + breed} x2={x + vak} y1={144 - H(niveau)} y2={144 - H(niveau)} stroke={s.kleur.derde} strokeDasharray="4 3" />}</g>;
+          return <g key={i} data-deel={k.naam} opacity={Math.min(1, p * 2) * licht(k.naam)}><rect x={x} y={144 - H(k.soort === 'min' ? k.hoog : k.laag) - (k.soort === 'min' ? 0 : H(k.hoog - k.laag) * p)} width={breed} height={H(k.hoog - k.laag) * p} fill={k.soort === 'vast' ? s.kleur.tweede : k.soort === 'plus' ? s.kleur.accent : s.kleur.derde} /><Txt x={x + breed / 2} y={137 - H(k.hoog)} t={teken} maat={19} breed={vak - 6} /><Txt x={x + breed / 2} y={166} t={k.naam} maat={15} breed={vak - 6} />{i < n - 1 && <line x1={x + breed} x2={x + vak} y1={144 - H(niveau)} y2={144 - H(niveau)} stroke={s.kleur.derde} strokeDasharray="4 3" />}</g>;
         })}
         <line x1={0} x2={420} y1={144} y2={144} stroke={s.kleur.rest} strokeWidth={2} />
       </Grafiek>
@@ -615,7 +655,7 @@ const Waterval: V<'waterval'> = ({v}) => {
   );
 };
 const Positie: V<'positie'> = ({v}) => {
-  const {s, na} = useKlok();
+  const {s, na, licht} = useKlok();
   const n = v.toen.length;
   const rij = n > 3 ? 34 : 46;
   const p = na(6, 20);
@@ -630,7 +670,7 @@ const Positie: V<'positie'> = ({v}) => {
           const hoofd = t === v.hoofd;
           const kleur = hoofd ? s.kleur.accent : j < i ? s.kleur.tweede : s.kleur.derde;
           const letter = hoofd ? s.kleur.accent : s.kleur.tekst;
-          return <g key={t}><line x1={136} y1={Y(i)} x2={136 + 148 * p} y2={Y(i) + (Y(j) - Y(i)) * p} stroke={kleur} strokeWidth={hoofd ? 5 : 3.5} /><circle cx={136} cy={Y(i)} r={6} fill={kleur} /><circle cx={136 + 148 * p} cy={Y(i) + (Y(j) - Y(i)) * p} r={6} fill={kleur} /><Txt x={0} y={Y(i) + 6} t={`${i + 1}  ${t}`} maat={16.5} anker="start" kleur={letter} breed={122} /><Txt x={420} y={Y(j) + 6} t={`${t}  ${j + 1}`} maat={16.5} anker="end" kleur={letter} breed={122} op={na(20, 8)} /></g>;
+          return <g key={t} opacity={licht(t)}><line x1={136} y1={Y(i)} x2={136 + 148 * p} y2={Y(i) + (Y(j) - Y(i)) * p} stroke={kleur} strokeWidth={hoofd ? 5 : 3.5} /><circle cx={136} cy={Y(i)} r={6} fill={kleur} /><circle cx={136 + 148 * p} cy={Y(i) + (Y(j) - Y(i)) * p} r={6} fill={kleur} /><Txt x={0} y={Y(i) + 6} t={`${i + 1}  ${t}`} maat={16.5} anker="start" kleur={letter} breed={122} /><Txt x={420} y={Y(j) + 6} t={`${t}  ${j + 1}`} maat={16.5} anker="end" kleur={letter} breed={122} op={na(20, 8)} /></g>;
         })}
       </Grafiek>
       <Klein>{v.bron}</Klein>
@@ -689,10 +729,10 @@ const Mijlpaal: V<'mijlpaal'> = ({v}) => {
   return (
     <Kaart>
       <Titel a={v.titel} b={v.eenheid} />
-      <Groot tekst={toon(v.nu * p, v.maat)} eind={toon(v.nu, v.maat)} breed={400} />
+      <Groot tekst={toon(v.nu, v.maat)} eind={toon(v.nu, v.maat)} breed={400} />
       <Grafiek hoog={60}>
         <rect y={12} width={420} height={15} rx={4} fill={s.kleur.baan} /><rect y={12} width={x} height={15} rx={4} fill={s.kleur.accent} /><line x1={x} x2={x} y1={5} y2={33} stroke={s.kleur.tekst} strokeWidth={2} />
-        {deel > 0.17 && <Txt x={0} y={54} t={toon(0, v.maat)} maat={15} anker="start" breed={60} />}<Txt x={Math.max(24, Math.min(396, x))} y={54} t={v.nu > 0 && deel < 0.01 ? '<1%' : `${Math.round(deel * 100 * p)}%`} maat={17} kleur={s.kleur.accent} />{deel < 0.78 && <Txt x={420} y={54} t={toon(v.doel, v.maat)} maat={15} anker="end" breed={90} />}
+        {deel > 0.17 && <Txt x={0} y={54} t={toon(0, v.maat)} maat={15} anker="start" breed={60} />}<Txt x={Math.max(24, Math.min(396, x))} y={54} t={v.nu > 0 && deel < 0.01 ? '<1%' : `${Math.round(deel * 100)}%`} maat={17} kleur={s.kleur.accent} op={Math.max(0, p * 3 - 2)} />{deel < 0.78 && <Txt x={420} y={54} t={toon(v.doel, v.maat)} maat={15} anker="end" breed={90} />}
       </Grafiek>
       <Bron>Goal {toon(v.doel, v.maat)} · {datumEn(v.peildatum)} · {v.bron}</Bron>
     </Kaart>
@@ -755,7 +795,7 @@ const Scenario: V<'scenario'> = ({v}) => {
       <Grafiek hoog={166}>
         {v.takken.map((t, i) => {
           const x = i ? 318 : 102;
-          const p = stap(2 + i * 2, t.bij);
+          const p = stap(2 + i * VOLGORDE.scenario, t.bij);
           return <g key={i}><path d={`M210 50V78H${210 + (x - 210) * Math.min(1, p * 1.6)}`} stroke={s.kleur.derde} strokeWidth={2.5} fill="none" /><g opacity={Math.max(0, p * 2 - 1)}><line x1={x} x2={x} y1={77} y2={96} stroke={s.kleur.derde} strokeWidth={2.5} /><Blokje x={x} y={110} t={t.voorwaarde} breed={184} actief={i === 0} /><Txt x={x} y={152} t={t.gevolg} maat={17} breed={196} /></g></g>;
         })}
         <Blokje x={210} y={33} t={v.moment} breed={172} /><circle cx={210} cy={78} r={5} fill={s.kleur.tweede} />

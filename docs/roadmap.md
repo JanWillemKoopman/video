@@ -1,0 +1,89 @@
+# Roadmap
+
+Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het begin van een sessie die aan het systeem zelf werkt. De regels voor een aflevering staan in de andere documenten.
+
+**Het doel.** De gebruiker geeft een dag, week of een paar artikelen op. Claude maakt daar zelfstandig een verticale nieuwsvideo van die snel en spannend kijkt, waarin elk feit klopt en elk beeld iets toevoegt. Claude is daarbij redacteur, datajournalist, vormgever en regisseur tegelijk. De gebruiker regelt de toestemming voor beeld en publiceert.
+
+## Status
+
+| Betekenis | |
+| --- | --- |
+| Gepland | Alleen beschreven |
+| In ontwikkeling | Er is code, maar nog niet alles werkt |
+| Gebouwd | Alles werkt en de automatische tests slagen |
+| Getest | Ook bekeken met echt nieuws of echt materiaal |
+
+| Fase | Onderwerp | Status op 30 december 2026 |
+| --- | --- | --- |
+| 1 | Visualisatiebibliotheek | Gebouwd. 13 van de 36 vormen getest |
+| 1.5 | Kwaliteit en optimalisatie | Getest |
+| 2A | Algemene effecten | Getest. 5 van de 17 ook in een aflevering |
+| 2B | Geografische effecten | Gepland. Veel bouwstenen bestaan al |
+| 2C | Geavanceerde visuele effecten | Gepland |
+| 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
+| 4 | Sound design | Gepland. Drie vaste accenten bestaan al |
+| 5 | Automatische kwaliteitscontrole | Gepland. Losse controles bestaan al |
+| 6 | Volledig geautomatiseerde productie | Gepland |
+
+Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij als een fase begint, verandert of klaar is. Noem iets pas gebouwd als het werkt.
+
+## Fase 1. Visualisatiebibliotheek
+
+- **Doel.** Vaste vormen waarmee elk soort nieuws te vertellen is, los boven de kaart.
+- **Gerealiseerd.** 36 vormen naar ontwerp van een designer van de gebruiker, in `NOS` en `default`. Keuze per zin met reden, controle op rekenwerk en herhaling, en een proefbank.
+- **Open.** 23 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
+- **Keuzes.** De kaart vult altijd het hele scherm. Eén visual tegelijk. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
+
+## Fase 1.5. Kwaliteit en optimalisatie
+
+- **Doel.** Alles wat er is, moet te lezen zijn en niets mag een verkeerd verband leggen.
+- **Gerealiseerd.** Netto leestijd per visual. Een vaste wissel tussen berichten, waarbij oude landen, namen en pijlen weg zijn voordat het nieuwe beeld komt. Getallen zonder tussenwaarden. Zichtbaar verschil tussen citaat, vertaling, samenvatting, prognose en schatting. Lange credits lopen door op een tweede regel.
+- **Beperkingen.** Of iets prettig leest, blijft een oordeel. De leestijd is een vuistregel en geen onderzoek met kijkers.
+- **Keuzes.** De norm voor leestijd bleef gelijk en de meting werd strenger. De nieuwe wissel geldt alleen voor afleveringen met `visuals`, zodat oudere films niet veranderen.
+
+## Fase 2A. Algemene effecten
+
+- **Doel.** De aandacht sturen in elk soort beeld, met effecten die losstaan van een onderwerp.
+- **Gerealiseerd.** Zeventien effecten, een demonstratie met echt materiaal en regels voor de keuze. Alles staat in `docs/effects.md`.
+- **Open.** Twaalf effecten wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
+- **Beperkingen.** Een kring volgt de foto en niet een bewegend voorwerp in een clip. Zet de clip daarom stil. Een uitknipsel vraagt een foto met een duidelijke persoon.
+- **Keuzes.** Eén lijst `effecten` in plaats van losse velden per vorm. De opbouw van een grafiek is geen effect maar een woord per onderdeel. Oudere schrijfwijzen blijven werken.
+
+## Fase 2B. Geografische effecten
+
+- **Doel.** Een volledige bibliotheek voor alles wat op de kaart gebeurt.
+- **Gewenst.** Kaartbewegingen, gebiedseffecten, routes, objecten, verspreiding, reconstructies en geografische datavisualisaties.
+- **Bestaat al.** Aankomst, stroom, rondjes, aanval, lichtboog, zone, storm, gebouwen, sterren, vlag en luchtfoto, zie De bibliotheek in `docs/verhaal.md`. Kring, pijl en spot werken ook op een plek op de kaart.
+- **Mogelijkheden.** Een gebied dat groeit of krimpt over de tijd, zoals een front, brand of overstroming. Landen gekleurd naar een cijfer, met legenda. Provincies en regio's in de NOS-kaart. Een route die de camera volgt. Een reconstructie in stappen met tijden. Afstand en schaal op de kaart zelf.
+- **Hangt af van.** Betrouwbare geodata met datum en bron. Document wordt `docs/map-effects.md`.
+
+## Fase 2C. Geavanceerde visuele effecten
+
+- **Doel.** Beeld, illustratie, 3D en kaart in elkaar laten overlopen.
+- **Mogelijkheden.** Een foto die op haar echte plek op de kaart landt. Een staaf die uit een land omhoogkomt. Een uitgeknipte persoon of voorwerp groot voor de kaart, met diepte. Een visual die overgaat in de volgende als ze over hetzelfde gaan. Een kring die een bewegend voorwerp in een clip volgt.
+- **Hangt af van.** Fase 2A en 2B. De kaart blijft ook dan het hele scherm vullen.
+
+## Fase 3. Intelligente regie en montage
+
+- **Doel.** Claude bepaalt zelf hoe elk verhaal het best wordt verteld en gemonteerd.
+- **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, cameraregie, afwisseling en de samenwerking tussen kaart, vormen en effecten.
+- **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, de ritmecontrole en de melding bij twee aandachtspunten.
+- **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md` en `docs/effects.md` komen daar dan samen.
+
+## Fase 4. Sound design
+
+- **Doel.** Subtiele geluiden die bij beeld en stem passen.
+- **Bestaat al.** `woosh`, `tik` en `puls`, gemengd onder de stem, met een meting van de afstand tot de stem. Regels in `docs/regie.md`.
+- **Beperking.** Claude kan geluid meten en niet beluisteren. De gebruiker blijft hier de beoordelaar. Document wordt `docs/audio.md`.
+
+## Fase 5. Automatische kwaliteitscontrole
+
+- **Doel.** De video zelf beoordelen en waar mogelijk verbeteren vóór de oplevering.
+- **Bestaat al.** `npm test`, `src/ritme.ts`, `scripts/overzicht.ts`, `scripts/controle.py`, `scripts/beweging.py` en `scripts/kijkblad.py`.
+- **Mogelijkheden.** Overlap meten in echte beelden, kleinste letter per beeld, en afwijkingen tussen script en beeld. Document wordt `docs/quality-control.md`.
+
+## Fase 6. Volledig geautomatiseerde productie
+
+- **Doel.** Van gekozen artikelen tot een gemonteerde video.
+- **Bestaat al.** De skill `nieuwe-aflevering` en de render op GitHub.
+- **Blijft bij de gebruiker.** Toestemming voor beeld en het publiceren. Document wordt `docs/production.md`. Tot die tijd is de skill de enige beschrijving van de productie.

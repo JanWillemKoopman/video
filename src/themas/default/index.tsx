@@ -10,6 +10,7 @@ import {Sterren} from '../../lagen/Sterren.tsx';
 import {Artikel, Begin, Leesrand, Plaatslabel, Teken, Venster, Vlakkaart, Volgknop, Volgtitel, Woorden} from '../../lagen/Verhaal.tsx';
 import {NOOIT} from '../../plan.ts';
 import {kleur, letter} from '../../thema.ts';
+import {KaartEffecten} from '../../visuals/Effecten.tsx';
 import {OpKaart} from '../../visuals/OpKaart.tsx';
 import {maakVisuals} from '../../visuals/plan.ts';
 import type {Stijl} from '../../visuals/stijl.ts';
@@ -45,13 +46,14 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lage
       <Kaartobjecten lens={lens} objecten={objecten} />
       <AbsoluteFill style={{opacity: 1 - volg}}><Leesrand /></AbsoluteFill></>}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}
-      {plan.scenes.flatMap((s) => s.markeringen.map((m) => <Plaatslabel key={`${s.id}${m.naam}${m.van}`} lens={lens} {...m} tot={Math.min(m.tot, s.eind + 6, plan.volgVan)} />))}
+      {plan.scenes.flatMap((s) => s.markeringen.map((m) => <Plaatslabel key={`${s.id}${m.naam}${m.van}`} lens={lens} {...m} tot={Math.min(m.tot, s.geoTot, plan.volgVan)} />))}
       {plan.scenes.flatMap((s, si) => s.kaartjes.map(({kaart, van, tot, punten}, i) => {
         const einde = Math.min(si === laatste ? plan.volgVan : NOOIT, tot);
         if (kaart.soort !== 'headline') return <Vlakkaart key={`${s.id}${i}`} kaart={kaart} punten={punten} van={van} tot={einde} />;
         return <Artikel key={`${s.id}${i}`} {...kaart} van={van} tot={einde} alleen={!media.some((m) => m.van < tot - 5 && m.tot > van + 5)} />;
       }))}
       {plan.scenes.flatMap((s) => s.vensters.map((v, i) => <Venster key={`${s.id}${i}`} {...v} />))}
+      {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
       {visuals.length > 0 && <><OpKaart rij={visuals} lens={lens} stijl={visualstijl} /><Visuals rij={visuals} stijl={visualstijl} /></>}
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {proef?.ondertitel !== false && <Woorden groepen={plan.woorden.filter((g) => g.tot > plan.openingTot)} tot={plan.volgVan} />}

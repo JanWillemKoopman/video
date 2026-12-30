@@ -1,8 +1,8 @@
-import type {Visual} from '../src/visuals/soorten.ts';
+import type {VisualInvoer} from '../src/visuals/soorten.ts';
 
 /** Verzonnen vulling om de visuals te bekijken en te testen. Komt nooit in een aflevering, elke bronregel zegt dat ook. */
-type Deel<T> = T extends unknown ? Omit<T, 'bij' | 'tot' | 'eerder' | 'waarom' | 'kant' | 'steun' | 'anker'> & Partial<Pick<Visual, 'kant' | 'steun' | 'anker'>> : never;
-export type Voorbeeld = Deel<Visual>;
+type Deel<T> = T extends unknown ? Omit<T, 'bij' | 'tot' | 'eerder' | 'waarom'> : never;
+export type Voorbeeld = Deel<VisualInvoer>;
 const bron = 'Source: example data';
 const url = 'https://example.com/';
 const geen = {voor: '', na: '', decimalen: 0};

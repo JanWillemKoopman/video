@@ -1,15 +1,32 @@
-import {leestijd, momentenVan} from './visuals/soorten.ts';
+import {FPS} from './maten.ts';
+import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from './visuals/effecten.ts';
+import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
+import {momentenVan} from './visuals/soorten.ts';
 import {ACTIES, objectMomenten, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 
 /** Grenzen van het verhaaltemplate in seconden, afgeleid van de geanalyseerde voorbeelden. Zie docs/verhaal.md. */
 export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling: 1.2};
 
-/** Hoe lang elke visual van een bericht echt te zien is, tot de volgende begint, en hoeveel leestijd hij vraagt. */
+/**
+ * Hoe lang elke visual van een bericht echt te lezen is, op de klok van de film. Een visual stopt als de volgende begint
+ * en de eerste van een bericht wacht tot de kaartinformatie van het vorige bericht weg is, net als in src/plan.ts.
+ */
 export const leesduur = (a: Aflevering, t: Tijdlijn, i: number) => {
   const tijd = t.scenes[i];
-  const einde = a.volg && i === a.scenes.length - 1 ? zoekMoment(tijd, a.volg.bij) : tijd.eind;
-  const rij = a.scenes[i].visuals.map((v) => ({v, van: Math.max(0, zoekMoment(tijd, v.bij) - v.eerder), tot: v.tot ? zoekMoment(tijd, v.tot) : einde})).sort((x, y) => x.van - y.van);
-  return rij.map(({v, van, tot}, k) => ({soort: v.soort, van, nodig: leestijd(v), duur: Math.min(tot, (rij[k + 1]?.van ?? Infinity) - 0.13) - van}));
+  const op = (m: string) => zoekMoment(tijd, m);
+  const einde = a.volg && i === a.scenes.length - 1 ? op(a.volg.bij) : tijd.eind;
+  const rij = a.scenes[i].visuals.map((v) => ({v, van: Math.max(eersteStart(t, i) / FPS, op(v.bij) - v.eerder), tot: v.tot ? op(v.tot) : einde})).sort((x, y) => x.van - y.van);
+  return rij.map(({v, van, tot}, k) => {
+    const eind = Math.min(tot, (rij[k + 1]?.van ?? Infinity) - RUST / FPS);
+    return {v, soort: v.soort, van, tot: eind, ...leesvenster(v, van, eind, op)};
+  });
+};
+const doelNaam = (d: object) => JSON.stringify(Object.values(d)[0]);
+/** Wat in een bericht op welk moment zelf de blik vraagt: effecten op een visual en op de kaart. */
+export const aandacht = (a: Aflevering, t: Tijdlijn, i: number): Aandacht[] => {
+  const op = (m: string) => zoekMoment(t.scenes[i], m);
+  const uit = (e: Effect | KaartEffect, tot: number): Aandacht[] => (EFFECTEN[e.soort].aandacht ? [{naam: EFFECTEN[e.soort].naam, doel: 'doel' in e ? doelNaam(e.doel) : e.soort, van: op(e.bij) - e.eerder, tot: e.tot ? op(e.tot) : tot}] : []);
+  return [...leesduur(a, t, i).flatMap(({v, tot}) => v.effecten.flatMap((e) => uit(e, tot))), ...a.scenes[i].effecten.flatMap((e) => uit(e, t.scenes[i].eind))];
 };
 
 /**
@@ -29,11 +46,12 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     const duur = (o: {bij: string; eerder: number; tot?: string}): [number, number] => [op(o.bij) - o.eerder, o.tot ? op(o.tot) : tijd.eind];
     for (const o of [...s.vensters, ...s.kaartjes, ...s.visuals]) tweede.push(duur(o));
     for (const o of s.alleenKaart) tweede.push([op(o.bij), o.tot ? op(o.tot) : tijd.eind]);
-    for (const {soort, nodig, duur: d} of leesduur(a, t, i)) if (d < 0.8 * nodig) uit.push(`${s.id}: visual "${soort}" staat ${d.toFixed(1)} s in beeld en heeft ongeveer ${nodig.toFixed(1)} s nodig om te lezen.`);
+    for (const {soort, tekort} of leesduur(a, t, i)) for (const m of tekort) uit.push(`${s.id}: visual "${soort}" ${m}.`);
+    for (const [x, y] of botsingen(aandacht(a, t, i))) uit.push(`${s.id}: ${x.naam} en ${y.naam} vragen rond ${Math.max(x.van, y.van).toFixed(1)} s tegelijk de aandacht voor iets anders. Laat het ene eindigen waar het andere begint.`);
     for (const o of s.objecten) if ('bij' in o && (ACTIES.includes(o.soort) || o.soort === 'vlag')) handeling.push(duur(o));
     nieuw.push(...s.camera.map((c) => op(c.op)));
     for (const o of [...s.vensters, ...s.kaartjes, ...s.objecten, ...s.markeringen, ...s.tekens]) if ('bij' in o) nieuw.push(op(o.bij) - ('eerder' in o ? o.eerder : 0));
-    nieuw.push(...s.visuals.map((v) => op(v.bij) - v.eerder), ...s.visuals.flatMap(momentenVan).map(op));
+    nieuw.push(...s.effecten.map((e) => op(e.bij)), ...s.visuals.map((v) => op(v.bij) - v.eerder), ...s.visuals.flatMap(momentenVan).map(op));
     nieuw.push(...s.objecten.flatMap(objectMomenten).map(op));
   });
   const waar = (s: number) => a.scenes[Math.max(0, t.scenes.findLastIndex((x) => x.begin <= s))].id;

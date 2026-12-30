@@ -5,7 +5,7 @@ description: Maakt een nieuwe aflevering van Nederland in 60 seconden met precie
 
 # Nieuwe aflevering
 
-De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. Lees ze alle drie eerst. De velden staan met uitleg in `src/aflevering.ts`.
+De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. Lees ze alle vijf eerst. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
@@ -28,7 +28,7 @@ De hoofdsessie kiest de zes berichten en is de enige die het afleveringsbestand,
 | Nieuwsonderzoeker | Periode, peildatum en een deel van de kandidaten, met de wensen van de gebruiker | De nieuwsvelden van stap 2 per kandidaat, als tekst | Stap 2, hooguit drie tegelijk |
 | Beeldredacteur | Een kandidaat met gecontroleerde feiten | Het beste beeld en hooguit twee reserves, met link, credit, tijdcode en één zin motivatie. Rangschikt alleen op de vragen onder Het beeld kiezen in `docs/regie.md` en noemt geen licenties | Stap 2, naast de nieuwsonderzoeker |
 | Scriptredacteur | De zes gecontroleerde kandidaten | Engelse tekst en `verhaal` | Stap 4 |
-| Beeldregisseur | Dezelfde zes kandidaten en de tekst | Per zin de handeling op de kaart en de visual met `waarom`, volgens `docs/visuals.md` | Stap 4, samen met de scriptredacteur |
+| Beeldregisseur | Dezelfde zes kandidaten en de tekst | Per zin de handeling op de kaart en de visual met `waarom` volgens `docs/visuals.md`, en alleen als het helpt een effect volgens `docs/effects.md` | Stap 4, samen met de scriptredacteur |
 | Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md`, `docs/verhaal.md` en `docs/regie.md` | Antwoord op de controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
 
 Een feit dat niet in de gecontroleerde kandidaten staat, komt er bij script of beeld niet alsnog in. Ga dan terug naar de bron. Renderen gebeurt alleen met de bestaande scripts.
@@ -151,7 +151,7 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 
 Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin, volgens `docs/verhaal.md`.
 
-1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Kies die zelf per zin met de zes vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
+1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Kies die zelf per zin met de vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
 2. Kies per handeling iets uit de bibliotheek in `docs/verhaal.md`. Past er niets echt, bouw dan een nieuwe zoals daar staat. Kijk welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
    ```bash
@@ -208,6 +208,9 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 
 - **Woorden.** `bij`, `op`, `tot` en `raakBij` verwijzen naar een gesproken woord in hetzelfde bericht. Komt het woord vaker voor, dan telt het eerste. Een inslag of klap valt precies op het woord.
 - **Camera.** Elk bericht heeft twee of drie standen in `camera`. `hoogte` en `zweef` kun je weglaten.
+- **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
+- **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
+- **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
 - **Visuals.** Er staat er hooguit één tegelijk in `visuals`, elk met `waarom`. Laat een getal starten op het woord zelf en geef onderdelen een eigen `bij`. Vertelt de kaart de zin alleen, gebruik dan `alleenKaart`. `vensters` en `kaartjes` zijn alleen voor oudere afleveringen.
 - **Personen.** Staat iemand in `portret`, `duo` of `quote`, knip de foto dan uit met `beeld.py vrijstaand` en bekijk de randen.
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
@@ -247,7 +250,8 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
    python scripts/spraak.py afleveringen/<naam>.json --vast
    ```
 
-6. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
+6. Werk de teststatus bij in `docs/visuals.md` en `docs/effects.md` als een vorm of effect voor het eerst in een aflevering zit. Leg een nieuwe afspraak met de gebruiker vast in het bestand waar die regel thuishoort.
+7. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
 
 Lever de film, ondertitels, bronnenlijst en het beeldverslag op. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
 

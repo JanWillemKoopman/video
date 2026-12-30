@@ -1,6 +1,6 @@
 # Visuals boven de kaart
 
-De kaart is de achtergrond van de hele film. Daarboven verschijnt hooguit één visual tegelijk, gekozen uit 36 vormen. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen.
+De kaart is de achtergrond van de hele film. Daarboven verschijnt hooguit één visual tegelijk, gekozen uit 36 vormen. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
 
 ## Zo kies je
 
@@ -10,8 +10,10 @@ Ga per zin deze vragen af en stop bij de eerste die beslist. Begin bij de inhoud
 2. **Wat moet de kijker na deze zin weten dat hij nog niet hoort of ziet?** Schrijf dat op in één zin. Dat wordt `waarom`. Herhaalt de visual alleen wat de stem zegt, dan is het de verkeerde.
 3. **Welk soort informatie is dat?** Kies in de tabel hieronder.
 4. **Heb je alle gegevens uit een gelezen bron?** Mist er iets, volg dan de terugval in de grote tabel. Vul nooit zelf iets in. Kom je weer bij een vorm die al afviel, dan blijft alleen de kaart over.
-5. **Is er genoeg tijd?** Het overzicht rekent de leestijd uit. Kort eerst in, begin dan eerder en kies pas daarna een snellere vorm.
+5. **Is er genoeg tijd?** Het overzicht rekent de leestijd uit, zie Leestijd. Kort eerst in, begin dan eerder en kies pas daarna een snellere vorm.
 6. **Hoe voelt het naast de vorige twee?** Is het weer dezelfde vorm, kijk dan of een andere de inhoud net zo goed vertelt. Afwisseling is nooit een reden om een slechtere vorm te kiezen.
+7. **Waar moet de blik heen, en doet de kaart daar aan mee?** Kies zo nodig een effect volgens `docs/effects.md`. Laat kaart en visual hetzelfde aanwijzen en geef de rest rust.
+8. **Hoe gaat het verder?** Kijk wat de volgende zin nodig heeft. Eindigt de visual op het woord waar het onderwerp wisselt?
 
 | Wat de zin vertelt | Eerste keuze | Let op |
 | --- | --- | --- |
@@ -46,6 +48,27 @@ Ga per zin deze vragen af en stop bij de eerste die beslist. Begin bij de inhoud
 - `groot` mag één keer per film, op het beeld waar de film om draait.
 - Wissel op het woord waar de inhoud wisselt. Geef onderdelen een eigen `bij`, zoals elk land in `geldstromen` op zijn naam. Dan bouwt de visual mee met de stem.
 - Tussen twee visuals is er altijd even alleen kaart. Dat regelt `src/visuals/plan.ts`.
+
+### Leestijd
+
+Een visual telt pas als leesbaar wanneer hij binnen is en telt niet meer mee zodra hij weggaat. `src/visuals/leesvenster.ts` rekent dat uit voor elke soort en elk effect, en `scripts/overzicht.ts` toont het per visual.
+
+- **Nodig** is ruim een halve seconde plus een kwart seconde per woord dat je moet lezen, met extra tijd voor sommige effecten.
+- **Leesbaar** is de tijd tussen het moment dat de kern er staat en het weggaan. Het laatste onderdeel van een grafiek blijft minstens 0,6 seconde staan.
+- Verlaag de norm nooit om een melding weg te krijgen. Een ingekorte kop krijgt `"ingekort": true` en een … op de plek waar iets weg is. De betekenis blijft gelijk en in beeld staat dat de kop is ingekort.
+
+### Wat voor informatie het is
+
+De kijker ziet het verschil tussen een feit en iets anders.
+
+| Het is | Zo zet je het neer |
+| --- | --- |
+| Een letterlijk citaat | `quote`, met aanhalingstekens |
+| Een citaat dat wij vertaalden | `"vorm": "vertaald"` met `uitTaal`. In beeld staat Translated from |
+| Een samenvatting van wat iemand zei | `"vorm": "parafrase"`. Zonder aanhalingstekens en met In our words |
+| Een prognose, schatting, bewering van één partij of voorlopig cijfer | `aard` met `Forecast`, `Estimate`, `Claim` of `Preliminary` |
+| Onze eigen samenvatting of duiding | `aard` met `Our summary` |
+| Een vastgesteld feit | Geen label, wel de bron |
 
 ### Voorbeeld van een keuze
 
@@ -100,6 +123,56 @@ De kolom Nodig is verplicht, het schema in `src/visuals/soorten.ts` dwingt het a
 | 34 | `score` | Score | een wedstrijduitslag | teams, stand en status | `versus` | Nieuw |
 | 35 | `feitencheck` | Feitencheck | een controleerbare bewering toetsen | bewering, bewijs, oordeel en bron | `artikel` | Nieuw |
 | 36 | `scenario` | Scenario's | wat er kan gebeuren na een beslissing | beslismoment, voorwaarden en gevolgen | `kop` | Nieuw |
+
+### Grenzen, instellingen en teststatus
+
+Velden die elke visual heeft, zoals `kant`, `steun` en `aard`, staan niet in de tabel. De groepen in de kolom Effecten zijn
+
+- **foto** met `kring`, `pijl`, `spot`, `detail` en `duw`
+- **tekst** met `stift`, `woord`, `zinsdelen`, `kring`, `pijl` en `spot`
+- **deel** met `focus`, `kring`, `pijl` en `spot`
+- **getal** met `getal`, `verandering` en `deelgeheel`
+
+Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt, *demonstratie* als hij met echt materiaal in `scripts/effecten.ts` staat en *voorbeelddata* als hij alleen met verzonnen gegevens in de proefbank is bekeken. Werk die kolom bij na elke aflevering.
+
+| Nr | Soort | Minder geschikt als | Instellingen | Effecten | Getest |
+| --- | --- | --- | --- | --- | --- |
+| 1 | video | de clip niets van de gebeurtenis zelf laat zien | `groot`, `naar`, `bronGeluid` | foto, stil | demonstratie |
+| 2 | foto | de foto alleen het onderwerp vult | `groot`, `bijschrift`, `naar` | foto, voorna | aflevering |
+| 3 | portret | de stem het over iemand anders heeft | `focus`, `zoom` | uitknip | demonstratie |
+| 4 | duo | de twee niet echt tegenover elkaar staan | `focus`, `zoom` | geen | voorbeelddata |
+| 5 | quote | het citaat alleen herhaalt wat de stem zegt | `vorm`, `beeld`, `markeer` | tekst, uitknip | aflevering |
+| 6 | object | een foto het beter laat zien | `vorm`, `beeld`, `kleur` | deel | voorbeelddata |
+| 7 | post | de post alleen een aanleiding is | `beeld`, `account`, `tijd` | tekst, citaat | demonstratie |
+| 8 | artikel | de kop niets toevoegt aan de stem | `beeld`, `markeer`, `ingekort` | tekst, citaat | aflevering |
+| 9 | document | de passage jargon is dat uitleg vraagt | `titel`, `markeer`, `ingekort` | tekst, citaat | demonstratie |
+| 10 | bronnen | alle koppen hetzelfde zeggen | `hoofd` | tekst | voorbeelddata |
+| 11 | kop | de stem het begrip al uitlegt | twee regels | geen | aflevering |
+| 12 | tijdlijn | er maar één moment is | `titel`, `nu` | deel | aflevering |
+| 13 | kerncijfer | er al vier getallen in de film zitten | `boven` | getal | aflevering |
+| 14 | groei | de twee momenten anders zijn gemeten | `begin` en `eind`, of `procent` | geen | aflevering |
+| 15 | trend | er minder dan drie meetpunten zijn | `maat`, `bij` per punt | deel | demonstratie |
+| 16 | versus | de eenheid of periode verschilt | `maat` | deel | voorbeelddata |
+| 17 | ranglijst | de lijst niet volledig is en dat niet erbij staat | `volgorde` | deel | voorbeelddata |
+| 18 | aandeel | het niet om mensen of losse dingen gaat | geen | geen | voorbeelddata |
+| 19 | reisroute | de kaart de reis al laat zien | `nu` | geen | voorbeelddata |
+| 20 | omleiding | de reistijden niet uit een bron komen | `dicht` | geen | voorbeelddata |
+| 21 | bereik | bereik afhangt van iets dat onbekend is | tot drie ringen | geen | voorbeelddata |
+| 22 | netwerk | een relatie alleen wordt vermoed | geen | deel | voorbeelddata |
+| 23 | geldstromen | de delen samen niet het totaal zijn | `maat` | deel | aflevering |
+| 24 | schaal | het verschil klein is | `eenheid`, `decimalen` | geen | voorbeelddata |
+| 25 | ring | er meer dan vier delen zijn | `totaal` | deel | voorbeelddata |
+| 26 | raming | de bron geen bandbreedte geeft | `maat` | geen | voorbeelddata |
+| 27 | intensiteit | losse waarden belangrijker zijn dan het patroon | geen | geen | voorbeelddata |
+| 28 | waterval | er geen begin en eind is | `maat` | deel | voorbeelddata |
+| 29 | positie | de deelnemers niet in beide lijsten staan | geen | deel | voorbeelddata |
+| 30 | spreiding | er alleen een gemiddelde is | `stap` | geen | voorbeelddata |
+| 31 | deadline | de film later wordt bekeken | geen | geen | voorbeelddata |
+| 32 | mijlpaal | het doel van één partij is en dat niet erbij staat | `maat` | geen | voorbeelddata |
+| 33 | audio | het geluid niets toevoegt aan de woorden | geen | tekst | voorbeelddata |
+| 34 | score | de wedstrijd nog bezig is zonder tijd erbij | `extra` | geen | voorbeelddata |
+| 35 | feitencheck | je het bewijs niet zelf hebt gelezen | `cijfer`, `markeer` | tekst | voorbeelddata |
+| 36 | scenario | een gevolg onze eigen verwachting is | geen | geen | voorbeelddata |
 
 ## In het afleveringsbestand
 

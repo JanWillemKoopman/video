@@ -1,12 +1,12 @@
 import type {Beeld} from '../aflevering.ts';
 import type {Plan} from '../plan.ts';
 import {FPS} from '../maten.ts';
+import {RUST} from './leesvenster.ts';
 import type {Visual} from './soorten.ts';
 
 /** Een visual met zijn frames. `op` geeft het frame van elk woord waarop binnen de visual iets verandert. */
 export type Getoond = {v: Visual; scene: string; van: number; tot: number; op: Record<string, number>; beelden: Record<string, Beeld>; anker?: [number, number]};
-/** Frames kaart tussen twee visuals. Zo loopt er bij een wissel nooit iets door elkaar. */
-export const RUST = 4;
+export {RUST};
 /** Zo kort is een beeld alleen een flits. */
 const KORTST = 24;
 
@@ -18,14 +18,14 @@ export const datumEn = (d: string) => {
 
 /** Eerdere afleveringen beschrijven hun beeld als `vensters` en `kaartjes`. Dit zet ze om naar dezelfde visuals. */
 const uitVensters = (plan: Plan): Getoond[] => plan.scenes.flatMap((s): Getoond[] => {
-  const basis = {bij: 'begin', eerder: 0, waarom: 'overgenomen uit vensters en kaartjes'};
+  const basis = {bij: 'begin', eerder: 0, effecten: [], waarom: 'overgenomen uit vensters en kaartjes'};
   const koppen: [number, number][] = [];
   const kaartjes = s.kaartjes.flatMap((k): Getoond[] => {
     const deel = {scene: s.id, van: k.van, tot: k.tot, op: {}, beelden: {}};
     const c = k.kaart;
     if (c.soort === 'headline') {
       koppen.push([k.van, k.tot]);
-      return [{...deel, v: {...basis, soort: 'artikel', uitgever: c.uitgever, kop: c.kop, datum: c.datum, markeer: c.markeer, url: c.url}}];
+      return [{...deel, v: {...basis, soort: 'artikel', ingekort: false, uitgever: c.uitgever, kop: c.kop, datum: c.datum, markeer: c.markeer, url: c.url}}];
     }
     if (c.soort === 'cijfer') {
       const procent = c.waarde.match(/^([+\-−])(\d+(?:\.\d+)?)%$/);
@@ -52,6 +52,7 @@ const uitVensters = (plan: Plan): Getoond[] => plan.scenes.flatMap((s): Getoond[
 /** Alle visuals van de film op volgorde. Er staat er nooit meer dan één tegelijk en elke wissel laat even alleen de kaart zien. */
 export const maakVisuals = (plan: Plan, metVensters: boolean): Getoond[] => {
   const rij = [...plan.scenes.flatMap((s) => s.visuals.map((v): Getoond => ({...v, scene: s.id, anker: v.v.anker}))), ...(metVensters ? uitVensters(plan) : [])].sort((a, b) => a.van - b.van);
+  // Een visual uit een later bericht mag er nooit tegelijk staan met de vorige, dus de vorige wijkt.
   return rij.map((h, i) => ({...h, tot: Math.min(h.tot, (rij[i + 1]?.van ?? Infinity) - RUST, plan.volgVan)})).filter((h) => h.tot > h.van);
 };
 /** Duur in seconden, zoals de kijker hem ziet. */

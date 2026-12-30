@@ -109,7 +109,7 @@ test('visuals volgen elkaar op met een moment kaart ertussen en vallen op hun ge
   assert.ok(rij.length > 12);
   rij.forEach((h, i) => { if (rij[i + 1]) assert.ok(h.tot + RUST <= rij[i + 1].van, `${h.v.soort} en ${rij[i + 1].v.soort}`); });
   const quote = rij.find((h) => h.v.soort === 'quote')!;
-  assert.ok(Math.abs(quote.van / 30 - (5.6 - 0.15)) < 0.12);
+  assert.ok(Math.abs(quote.van / 30 - (5.6 - quote.v.eerder)) < 0.12);
 });
 
 test('een oudere aflevering met vensters en kaartjes krijgt dezelfde losse visuals', () => {
@@ -138,7 +138,7 @@ test('nieuwe afleveringen kiezen uit de bibliotheek, met de bron bij het bericht
 test('te korte leestijd wordt gemeld vóór de render', () => {
   const a = lees(NAAM);
   a.scenes[0].visuals[2].tot = 'missile expert';
-  assert.match(controleerRitme(afleveringSchema.parse(a), tijdlijn).join(' '), /artikel.*nodig/);
+  assert.match(controleerRitme(afleveringSchema.parse(a), tijdlijn).join(' '), /artikel" is .* leesbaar en vraagt ongeveer/);
 });
 
 test('beelden en links van een visual zijn bekend voor toestemming en bronnenlijst', () => {

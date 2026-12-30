@@ -3,12 +3,13 @@ import type {Aflevering} from '../../aflevering.ts';
 import {klem} from '../../kaart/geo.ts';
 import type {Plan} from '../../plan.ts';
 import {codeVan, landVan, stuk, type Atlas, type Lijnstuk} from './atlas.ts';
+import type {Getoond} from '../../visuals/plan.ts';
 import {beweging, type Rol} from './tokens.ts';
 
 /** Een land dat kleur krijgt zolang het onderwerp is. */
-export type Nadruk = {code: string; rol: Rol; van: number; tot: number; eigen?: Lijnstuk[]; /** Zet er vanzelf een naam bij als de aflevering dat niet doet. */ naam: boolean; vlag: boolean};
+export type Nadruk = {code: string; rol: Rol; van: number; tot: number; eigen?: Lijnstuk[]; /** Zet er vanzelf een naam bij als de aflevering dat niet doet. */ naam: boolean; vlag: boolean; /** Tijd waarin een grafiek een ander land de focus geeft. Dit land wordt dan rustiger. */ rustig?: [number, number][]};
 export const EU = ['AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD', 'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE'];
-export const sterkte = (n: Pick<Nadruk, 'van' | 'tot'>, f: number) => klem((f - n.van) / beweging.land) * klem((n.tot - f) / 10);
+export const sterkte = (n: Pick<Nadruk, 'van' | 'tot' | 'rustig'>, f: number) => klem((f - n.van) / beweging.land) * klem((n.tot - f) / 10) * (1 - 0.62 * Math.min(1, (n.rustig ?? []).reduce((t, [a, b]) => t + klem((f - a) / 8) * klem((b - f) / 8), 0)));
 
 const provincies = grenzen.provincies as Record<string, number[][][]>;
 const provincie = (naam: string): Lijnstuk[] => provincies[naam].map((r) => {
@@ -22,11 +23,11 @@ const provincie = (naam: string): Lijnstuk[] => provincies[naam].map((r) => {
  * - komen de Europese sterren in beeld, dan krijgt de Europese Unie een ingetogen blauw en zijn de genoemde landen gelijk;
  * - noemt het bericht geen land, dan telt het land van de eerste genoemde stad. Brussel in een bericht over Europa staat voor de Unie.
  */
-export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas): Nadruk[] => {
+export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, visuals: Getoond[] = []): Nadruk[] => {
   const uit: Nadruk[] = [];
   let begin = -30;
   plan.scenes.forEach((s, i) => {
-    const eind = Math.min(s.eind + 6, plan.volgVan);
+    const eind = Math.min(s.geoTot, plan.volgVan);
     const tekst = aflevering.scenes[i].zinnen.map((z) => z.tekst).join(' ');
     const rij: Nadruk[] = [];
     const voeg = (code: string | undefined, van: number, tot: number, extra: Partial<Nadruk> = {}) => {
@@ -60,6 +61,13 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas): Na
     if (unie.length) {
       const [van, tot] = [Math.min(...unie.map((u) => u[0])), Math.max(...unie.map((u) => u[1]))];
       for (const code of EU) uit.push({code, rol: 'eu', van, tot, naam: false, vlag: false});
+    }
+    // Kaart en grafiek wijzen hetzelfde land aan. Heeft in een grafiek één land de focus, dan stappen de andere landen even terug.
+    for (const h of visuals) if (h.scene === s.id) for (const e of h.v.effecten) if (e.soort === 'focus') {
+      const code = codeVan(atlas, e.doel.deel);
+      if (!code || !codes.includes(code)) continue;
+      const deel: [number, number] = [(h.op[e.bij] ?? h.van) - Math.round(e.eerder * 30), Math.min(h.tot, e.tot ? h.op[e.tot] ?? h.tot : h.tot)];
+      for (const n of rij) if (n.code !== code) n.rustig = [...(n.rustig ?? []), deel];
     }
     uit.push(...rij);
     // Wat bij het eerste woord van de film hoort, staat er al op het eerste frame.

@@ -367,7 +367,17 @@
           "uitsnedeVoor": "4ae5a466",
           "bron": "Source: CBC News",
           "url": "https://www.cbc.ca/news/world/russia-putin-russian-cruise-missile-finland-9.7475785",
-          "waarom": "De stem vertelt over Poetin en Stubb staat in beeld. Zijn letterlijke woorden over dat gesprek maken duidelijk wie hij is en waarom hij er staat"
+          "waarom": "De stem vertelt over Poetin en Stubb staat in beeld. Zijn letterlijke woorden over dat gesprek maken duidelijk wie hij is en waarom hij er staat",
+          "eerder": 0.35,
+          "effecten": [
+            {
+              "soort": "uitknip",
+              "bij": "Putin",
+              "eerder": 0.1,
+              "tempo": "rustig",
+              "waarom": "De kijker ziet eerst de persconferentie en houdt dan alleen Stubb over, dus het is duidelijk dat dit een echte foto van dat moment is"
+            }
+          ]
         },
         {
           "soort": "artikel",
@@ -375,10 +385,20 @@
           "tot": "accident",
           "uitgever": "CNN",
           "datum": "2026-12-29",
-          "kop": "Putin insists cruise missile that crossed into Finland malfunctioned; analysts are less sure",
-          "markeer": "analysts are less sure",
+          "kop": "Putin insists cruise missile … malfunctioned; analysts are less sure",
           "url": "https://krdo.com/news/national-world/cnn-world/2026/12/29/putin-insists-cruise-missile-that-crossed-into-finland-malfunctioned-analysts-are-less-sure/",
-          "waarom": "De twijfel komt van deskundigen en niet van ons. Een echte kop met de twijfel gemarkeerd laat zien wie dat zegt"
+          "waarom": "De twijfel komt van deskundigen en niet van ons. Een echte kop met de twijfel gemarkeerd laat zien wie dat zegt",
+          "ingekort": true,
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "analysts are less sure"
+              },
+              "bij": "route",
+              "waarom": "De twijfel wordt gemarkeerd op het moment dat de stem zegt dat de route gepland lijkt"
+            }
+          ]
         }
       ],
       "alleenKaart": [
@@ -386,7 +406,8 @@
           "bij": "accident",
           "waarom": "De vraag gaat over de route die al als rode lijn op de kaart ligt. Een beeld erbij zou een antwoord suggereren"
         }
-      ]
+      ],
+      "effecten": []
     },
     {
       "id": "eu20",
@@ -965,7 +986,7 @@
         {
           "soort": "artikel",
           "bij": "begin",
-          "tot": "Turkey",
+          "tot": "for Europe",
           "uitgever": "Bosphorus News",
           "datum": "2026-12-17",
           "kop": "EU Made in Europe Advances With Turkey Outside Auto Rules",
@@ -976,7 +997,7 @@
         {
           "soort": "foto",
           "beeld": "togg",
-          "bij": "Turkey",
+          "bij": "for Europe",
           "tot": "exports",
           "titel": "Car factory, Türkiye",
           "label": "File",
@@ -998,21 +1019,32 @@
           "tot": "business",
           "boven": "Turkish car exports to EU",
           "procent": -53,
-          "periode": "Turkish forecast for 2030",
+          "periode": "by 2030, says Türkiye",
           "bron": "Source: Turkish trade ministry via Hürriyet",
-          "waarom": "Meer dan de helft minder zie je meteen aan een staaf die halveert. De periode noemt dat het een Turkse verwachting is"
+          "waarom": "Meer dan de helft minder zie je meteen aan een staaf die halveert. De periode noemt dat het een Turkse verwachting is",
+          "aard": "Forecast"
         },
         {
           "soort": "quote",
-          "bij": "business",
+          "bij": "A business",
           "citaat": "… it would be natural to consider … a ‘Made in Türkiye’ approach",
-          "markeer": "‘Made in Türkiye’",
           "ingekort": true,
           "spreker": "Nail Olpak",
           "rol": "Head of business council DEİK",
           "bron": "Source: Hürriyet Daily News",
           "url": "https://www.hurriyetdailynews.com/turkiye-may-consider-reciprocal-measures-over-made-in-eu-plan-deiks-olpak-231188",
-          "waarom": "De stem kondigt aan wat een ondernemersleider zegt. Dan horen zijn eigen woorden in beeld en niet een kop erover"
+          "waarom": "De stem kondigt aan wat een ondernemersleider zegt. Dan horen zijn eigen woorden in beeld en niet een kop erover",
+          "eerder": 0.5,
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "‘Made in Türkiye’"
+              },
+              "bij": "we may",
+              "waarom": "De tegenzet staat achter in een lange zin. De stift wijst hem aan als de stem hem aankondigt"
+            }
+          ]
         }
       ]
     },
@@ -1457,7 +1489,37 @@
             }
           ],
           "bron": "Source: European Commission",
-          "waarom": "Eén bedrag gaat naar drie landen. De breedte van de stromen laat zien dat bijna alles naar Italië gaat, dat vertelt de stem niet"
+          "waarom": "Eén bedrag gaat naar drie landen. De breedte van de stromen laat zien dat bijna alles naar Italië gaat, dat vertelt de stem niet",
+          "effecten": [
+            {
+              "soort": "focus",
+              "doel": {
+                "deel": "Italy"
+              },
+              "bij": "Italy",
+              "tot": "Romania",
+              "waarom": "De stem noemt Italië. Kaart en grafiek wijzen dan allebei alleen Italië aan"
+            },
+            {
+              "soort": "focus",
+              "doel": {
+                "deel": "Romania"
+              },
+              "bij": "Romania",
+              "tot": "Slovakia",
+              "waarom": "De blik gaat met de stem mee naar het tweede land"
+            },
+            {
+              "soort": "focus",
+              "doel": {
+                "deel": "Slovakia"
+              },
+              "bij": "Slovakia",
+              "tot": "In",
+              "eerder": 0.1,
+              "waarom": "Het derde land is klein en valt zonder focus weg"
+            }
+          ]
         },
         {
           "soort": "foto",
@@ -1471,7 +1533,8 @@
             0.55
           ],
           "uitsnedeVoor": "74e24241",
-          "waarom": "Hier is het geld echt aan uitgegeven. De tunnel hoort bij het spoor waar op de kaart de trein rijdt"
+          "waarom": "Hier is het geld echt aan uitgegeven. De tunnel hoort bij het spoor waar op de kaart de trein rijdt",
+          "eerder": 0
         },
         {
           "soort": "tijdlijn",
@@ -1487,12 +1550,13 @@
             },
             {
               "tijd": "2058",
-              "tekst": "Payback ends",
+              "tekst": "Repaid",
               "bij": "fifty-eight"
             }
           ],
           "nu": 2,
-          "waarom": "Dertig jaar terugbetalen begrijp je pas naast het begin. Een los jaartal zou alleen herhalen wat de stem zegt"
+          "waarom": "Dertig jaar terugbetalen begrijp je pas naast het begin. Een los jaartal zou alleen herhalen wat de stem zegt",
+          "eerder": 0.6
         }
       ]
     },
@@ -1787,18 +1851,6 @@
           "tot": "Now a"
         },
         {
-          "soort": "stempel",
-          "plaats": [
-            33.42,
-            48.0
-          ],
-          "tekst": "ALL 223 SAFE",
-          "tint": "groen",
-          "bij": "made",
-          "dy": 175,
-          "tot": "Now a"
-        },
-        {
           "soort": "zone",
           "plaats": [
             29.2,
@@ -1915,7 +1967,7 @@
           "bij": "All of",
           "tot": "truce",
           "titel": "Miners in Kryvyi Rih",
-          "bijschrift": "All 223 miners made it out",
+          "bijschrift": "All 223 are safe",
           "uitleg": "30 Dec",
           "focus": [
             0.6,

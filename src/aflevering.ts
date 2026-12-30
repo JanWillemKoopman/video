@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
 import {leesThema} from './themas/namen.ts';
+import {kaartEffectSchema} from './visuals/effecten.ts';
 import {beeldenVan, keur, linksVan, visualSchema, type Beeldgebruik} from './visuals/soorten.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
@@ -225,6 +226,7 @@ const basisSchema = z.object({
     vensters: z.array(venster).default([]),
     visuals: z.array(visualSchema).default([]).describe('werkwijze 3: de beelden boven de kaart, gekozen volgens docs/visuals.md. Vervangt vensters en kaartjes'),
     alleenKaart: z.array(z.object({bij: moment, tot: moment.optional(), waarom: z.string().min(20)})).default([]).describe('stukken waarin de kaart het hele verhaal vertelt en er bewust niets boven staat'),
+    effecten: z.array(kaartEffectSchema).max(3).default([]).describe('werkwijze 3: een kring, pijl of spot op een plek op de kaart, zie docs/effects.md. Het effect volgt de plek terwijl de camera beweegt'),
     objecten: z.array(object).default([]),
     geluiden: z.array(geluid).default([]),
     accent: z.array(z.string()).default([]).describe('werkwijze 3: woorden die in de ondertitel een kleur krijgen, hooguit een paar per bericht'),
@@ -341,7 +343,8 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
     if (a.soort === 'nieuws' && (!s.verhaal || !s.handeling)) fout(`Bericht "${s.id}" mist verhaal of handeling. Schrijf op wat er eerst te zien is, wat er verandert en hoe het eindigt.`);
     for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
     const acties = s.objecten.filter((o) => ACTIES.includes(o.soort));
-    if (acties.length < 2) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
+    // Een los voorbeeld uit de proefbank is een demo zonder verhaal en hoeft het nieuws niet na te spelen.
+    if (acties.length < 2 && (a.soort === 'nieuws' || s.verhaal)) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
     if (!s.vensters.length && !s.kaartjes.length && !s.visuals.length && !s.alleenKaart.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Kies een visual uit docs/visuals.md of leg in "alleenKaart" vast waarom de kaart genoeg vertelt.`);
     if (s.visuals.length && (s.vensters.length || s.kaartjes.length)) fout(`Bericht "${s.id}" gebruikt visuals en ook vensters of kaartjes. Kies alles uit de visuals.`);
     for (const v of s.visuals) {
@@ -389,7 +392,7 @@ export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte:
   /** Het originele geluid van een clip, alleen als een venster daarom vraagt. */ geluid?: string;
   /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;
   /** Het echte beeld in een conceptversie, terwijl de vrijgave nog openstaat. */ concept?: string;
-  /** Het portret of voorwerp zonder achtergrond, als dat is uitgeknipt. */ vrij?: {pad: string};
+  /** Het portret of voorwerp zonder achtergrond, als dat is uitgeknipt. `vak` is de plek in de hele foto. */ vrij?: {pad: string; vak?: [number, number, number, number]};
   /** Hoogte van de geluidsgolf, van 0 tot 1, uit het echte geluid van de clip. */ golf?: number[]; /** Lengte van dat geluid in seconden. */ duur?: number;
   /** Alleen bij een proefvenster: het gekozen beeld mag of kan nog niet getoond worden. */
   proef?: {status: string; toont: string; herkomst: string}};

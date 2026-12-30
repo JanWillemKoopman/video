@@ -6,7 +6,10 @@
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
-import {REGISTER, SOORTEN, keur, leestijd, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
+import {FPS} from '../src/maten.ts';
+import {EFFECTEN} from '../src/visuals/effecten.ts';
+import {leesvenster, NA_WISSEL, RUST} from '../src/visuals/leesvenster.ts';
+import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
@@ -72,21 +75,23 @@ const seconde = (i: number, woord: string) => {
 const gekozen: {i: number; soort: Soort}[] = [];
 if (scenes.some((s) => s.visuals?.length)) console.log('Visuals boven de kaart');
 scenes.forEach((s, i) => {
-  const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(ruw), van: seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15)}));
+  const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(ruw), van: Math.max(i ? seconde(i, 'begin') + NA_WISSEL / FPS : 0, seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15))}));
   rij.forEach(({ruw, uitslag, van}, k) => {
     const soort = ruw.soort as Soort;
     const naamVan = `Bericht ${i + 1}, visual "${ruw.soort}" op "${ruw.bij}"`;
     if (!REGISTER[soort]) return void letOp.push(`${naamVan} bestaat niet. Kies uit ${SOORTEN.join(', ')}.`);
     gekozen.push({i, soort});
-    const tot = Math.min(ruw.tot ? seconde(i, String(ruw.tot)) : Infinity, rij[k + 1]?.van ?? Infinity, seconde(i, 'eind'));
+    const tot = Math.min(ruw.tot ? seconde(i, String(ruw.tot)) : Infinity, (rij[k + 1]?.van ?? Infinity) - RUST / FPS, seconde(i, 'eind'));
     const fouten = uitslag.success ? keur(uitslag.data as Visual) : uitslag.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`);
     const duur = tot - van;
-    const nodig = uitslag.success ? leestijd(uitslag.data as Visual) : NaN;
+    const lees = uitslag.success && !Number.isNaN(duur) ? leesvenster(uitslag.data as Visual, van, tot, (w) => seconde(i, w)) : undefined;
+    if (lees && uitslag.success) for (const e of (uitslag.data as Visual).effecten) console.log(`     ${EFFECTEN[e.soort].nr} ${EFFECTEN[e.soort].naam} op "${e.bij}". ${e.waarom}`);
     console.log(`${i + 1}. ${van.toFixed(1)}–${tot.toFixed(1)} s ${REGISTER[soort].naam}. ${ruw.waarom ?? 'WAAROM ONTBREEKT'}`);
+    if (lees) console.log(`     leesbaar na ${lees.intro.toFixed(1)} s, compleet na ${lees.alles.toFixed(1)} s, dan ${lees.netto.toFixed(1)} s te lezen en ${lees.nodig.toFixed(1)} s nodig`);
     if (Number.isNaN(duur)) letOp.push(`${naamVan} verwijst naar een woord dat niet in de tekst staat.`);
     const terug = REGISTER[soort].terugval;
     if (fouten.length) letOp.push(`${naamVan}: ${fouten.join('; ')}. Nodig is ${REGISTER[soort].nodig}. Zijn die gegevens er niet, neem dan ${terug === 'kaart' ? 'alleen de kaart' : `"${terug}" (${REGISTER[terug].nodig})`}.`);
-    else if (duur < nodig) letOp.push(`${naamVan} staat ${duur.toFixed(1)} s in beeld en vraagt ongeveer ${nodig.toFixed(1)} s. ${duur < nodig * 0.8 ? 'Dat is te kort. ' : ''}Kort in, begin eerder of kies een vorm die sneller leest.`);
+    else for (const m of lees?.tekort ?? []) letOp.push(`${naamVan} ${m}. Kort in, begin eerder of kies een vorm die sneller leest.`);
   });
   for (const k of s.alleenKaart ?? []) console.log(`${i + 1}. vanaf ${seconde(i, k.bij).toFixed(1)} s Alleen kaart. ${k.waarom}`);
   if (rij.length > 3) letOp.push(`Bericht ${i + 1} heeft ${rij.length} visuals. Wat kan de kaart zelf vertellen?`);

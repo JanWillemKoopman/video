@@ -12,7 +12,7 @@ export type Beeldregel = {
   datumOpname?: string;
   /** Begin en eind van het gekozen stuk van een clip, of "onbekend". */ fragment?: string;
   /** Vroegst gevonden bron, als de maker onbekend is. */ vroegsteBron?: string;
-  /** Uitgeknipt portret of voorwerp, gemaakt met scripts/beeld.py vrijstaand. Hoort bij het bestand met die sha256. */ vrijstaand?: {bestand: string; sha256: string; van: string};
+  /** Uitgeknipt portret of voorwerp, gemaakt met scripts/beeld.py vrijstaand. Hoort bij het bestand met die sha256. */ vrijstaand?: {bestand: string; sha256: string; van: string; /** Plek van het uitknipsel in de hele foto, als delen van breedte en hoogte. */ vak?: [number, number, number, number]};
   /** Lokale kopie voor de conceptmontage. Staat in prive en dus nooit in git. */ concept?: {bestand: string; sha256: string};
   /** Alleen bij een gekozen beeld van een openbare bron, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
@@ -131,7 +131,7 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
         else if (vrij) {
           if (createHash('sha256').update(readFileSync(`${b.map}/${vrij.bestand}`)).digest('hex') !== vrij.sha256) throw new Error('het uitknipsel is veranderd');
           copyFileSync(`${b.map}/${vrij.bestand}`, `${doel}/${id}/vrij.png`);
-          klaar[id].vrij = {pad: `werk/${naam}/beeld/${id}/vrij.png`};
+          klaar[id].vrij = {pad: `werk/${naam}/beeld/${id}/vrij.png`, ...(b.vrijstaand?.vak ? {vak: b.vrijstaand.vak} : {})};
         }
       }
       // Uitsnede, timing, label en ring zijn voor één bestand gekozen. Na een vervanging moet iemand opnieuw kijken.

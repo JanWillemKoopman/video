@@ -519,6 +519,8 @@ def vrijstaand(a):
         raise SystemExit("Het uitknipmodel is niet het vastgelegde bestand. Probeer het opnieuw.")
     foto = Image.open(bron).convert("RGB")
     l, t, r, o = (float(x) for x in a.vak.split(","))
+    heel = foto.size
+    hoek = (round(l * foto.width), round(t * foto.height))
     foto = foto.crop((round(l * foto.width), round(t * foto.height), round(r * foto.width), round(o * foto.height)))
     x = np.asarray(foto.resize((320, 320), Image.LANCZOS), dtype=np.float32)
     x = (x / max(x.max(), 1e-6) - np.array([0.485, 0.456, 0.406], dtype=np.float32)) / np.array([0.229, 0.224, 0.225], dtype=np.float32)
@@ -535,7 +537,9 @@ def vrijstaand(a):
     uit.putalpha(masker)
     naam = str(Path(vast["bestand"]).with_name(f"{a.id}-vrij.png"))
     uit.crop(vak).save(pad.parent / naam)
-    b["vrijstaand"] = {"bestand": naam, "sha256": hashlib.sha256((pad.parent / naam).read_bytes()).hexdigest(), "van": hashlib.sha256(bron.read_bytes()).hexdigest()}
+    b["vrijstaand"] = {"bestand": naam, "sha256": hashlib.sha256((pad.parent / naam).read_bytes()).hexdigest(), "van": hashlib.sha256(bron.read_bytes()).hexdigest(),
+                       # Plek in de hele foto, zodat het effect uitknip de persoon precies op zijn plaats kan losmaken.
+                       "vak": [round((hoek[i % 2] + vak[i]) / heel[i % 2], 4) for i in range(4)]}
     schrijf(pad, lijst)
     print(f"Uitgeknipt: {pad.parent / naam}, {vak[2] - vak[0]} bij {vak[3] - vak[1]}. Bekijk de randen zelf. Zijn ze niet schoon, haal \"vrijstaand\" dan weg uit beeld.json, de foto komt dan in een kader.")
 

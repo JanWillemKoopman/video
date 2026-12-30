@@ -42,7 +42,7 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 
 ## Het tweede beeld
 
-Boven de kaart verschijnt een visual, zoals een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`.
+Boven de kaart verschijnt een visual, zoals een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`. Hoe je daarbinnen de aandacht stuurt, staat in `docs/effects.md`.
 
 - De kaart blijft altijd rondom zichtbaar. Er is nooit een vlak over de volle breedte of onderkant.
 - Tel nooit een selectie op tot een grafiek. Drie landen noemen betekent niet dat er drie tegen zijn.
@@ -67,7 +67,13 @@ Er staat geen kop boven een bericht. `kop` blijft wel verplicht voor de bronnenl
 ## Begin en eind
 
 - **Begin.** `opening` met een korte regel en één of twee grote woorden, zoals Attack on HAVANA. De handeling loopt dan al en de stem begint meteen. Met `"klok": true` loopt er een klok 24 uur terug.
-- **Tussen berichten** vliegt de camera in ruim een seconde door, dwars over de aarde als dat zo uitkomt.
+- **Tussen berichten** vliegt de camera in ruim een seconde door, dwars over de aarde als dat zo uitkomt. De volgorde ligt vast en gaat vanzelf goed in elke aflevering met `visuals`.
+  1. De laatste visual en alle effecten verdwijnen.
+  2. De camera vertrekt en alle gekleurde landen, namen, pijlen en voorwerpen van het oude bericht doven. Op het laatste frame van dat bericht is de kaart leeg.
+  3. Het land van het nieuwe bericht krijgt kleur en een naam.
+  4. Een derde seconde na de start van het nieuwe bericht mag de eerste visual komen, nooit eerder.
+
+  Er komt geen zwart of wit scherm tussen. Zo staat er nooit een foto bij een land waar ze niet bij hoort.
 - **Eind.** De laatste zin is `Follow … for more`, met `volg` op `Follow`. De naam staat in `config/merk.json`. Zolang die leeg is, blijft het scherm neutraal.
 
 ## De tekst

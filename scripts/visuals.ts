@@ -10,15 +10,13 @@
  *   node scripts/visuals.ts --lijst                      (waar elke visual voor is, wat hij nodig heeft en de terugval)
  *   node scripts/visuals.ts --theme default              (zonder waarde NOS)
  */
-import {execFileSync} from 'node:child_process';
-import {copyFileSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {copyFileSync, mkdirSync, rmSync} from 'node:fs';
 import {parseArgs} from 'node:util';
-import {bundle} from '@remotion/bundler';
-import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, type Beeld, type Tijdlijn, type Woord} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
 import {leesThema} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, SOORTEN, type Soort} from '../src/visuals/soorten.ts';
+import {blad, ff, openProefbank, zetKlaar} from './proefbank.ts';
 import {RANDGEVALLEN, VOORBEELDEN} from './visuals-voorbeelden.ts';
 import {golfVan} from './voorbereiden.ts';
 
@@ -42,7 +40,6 @@ const DUUR = 4.2;
 const map = `public/werk/${NAAM}`;
 rmSync(map, {recursive: true, force: true});
 mkdirSync(`${map}/clip`, {recursive: true});
-const ff = (...a: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 const haven = 'public/visuals/haven.jpg';
 copyFileSync(haven, `${map}/breed.jpg`);
 ff('-i', haven, '-vf', 'crop=ih*3/4:ih', `${map}/staand.jpg`);
@@ -98,33 +95,18 @@ const tijdlijn: Tijdlijn = {aflevering: NAAM, stem: 'geen', audio: `werk/${NAAM}
   return {id: s.id, begin, eind: klok, zinnen};
 })};
 ff('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', String(tijdlijn.duur), '-c:a', 'pcm_s16le', `${map}/stil.wav`);
-const zet = (naam: string, d: unknown) => writeFileSync(`${map}/${naam}.json`, JSON.stringify(d));
-zet('aflevering', aflevering);
-zet('tijdlijn', tijdlijn);
-zet('beeld', Object.fromEntries(aflevering.scenes.flatMap((s) => s.visuals.flatMap(beeldenVan)).filter((b) => beelden[b.beeld]).map((b) => [b.beeld, beelden[b.beeld]])));
+zetKlaar(NAAM, aflevering, tijdlijn, Object.fromEntries(aflevering.scenes.flatMap((s) => s.visuals.flatMap(beeldenVan)).filter((b) => beelden[b.beeld]).map((b) => [b.beeld, beelden[b.beeld]])));
 
-mkdirSync(values.uit, {recursive: true});
-const chromiumOptions = {gl: 'swangle' as const};
-const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const serveUrl = await bundle({entryPoint: 'src/index.ts'});
-const inputProps = {naam: NAAM, theme, zones: values.zones, proef: {grond: values.grond, ondertitel: values.ondertitel !== 'uit'}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
-const puppeteerInstance = await openBrowser('chrome', {chromiumOptions, browserExecutable});
-const gedeeld = {serveUrl, inputProps, puppeteerInstance, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000};
-const composition = await selectComposition({...gedeeld, id: 'Nieuwsaflevering'});
 const staart = [theme, values.rand && 'rand', values.grond !== 'kaart' && values.grond, values.ondertitel === 'uit' && 'zonder-ondertitel'].filter(Boolean).join('-');
+const bank = await openProefbank({naam: NAAM, theme, zones: values.zones, grond: values.grond, ondertitel: values.ondertitel !== 'uit'});
+mkdirSync(values.uit, {recursive: true});
 if (values.film) {
-  await renderMedia({...gedeeld, composition, codec: 'h264', crf: 20, concurrency: 4, outputLocation: `${values.uit}/film-${staart}.mp4`, frameRange: [0, Math.round(rij.length * DUUR * FPS) - 1]});
+  await bank.film(`${values.uit}/film-${staart}.mp4`, Math.round(rij.length * DUUR * FPS));
   console.log(`${values.uit}/film-${staart}.mp4`);
 } else {
   const bestanden = rij.map((v, i) => `${values.uit}/${staart}-${String(values.rand ? i + 1 : REGISTER[v.soort].nr).padStart(2, '0')}-${v.soort}.png`);
-  let volgende = 0;
-  await Promise.all(Array.from({length: 4}, async () => {
-    for (let i = volgende++; i < rij.length; i = volgende++) await renderStill({...gedeeld, composition, frame: Math.round((i + 0.78) * DUUR * FPS), output: bestanden[i], imageFormat: 'png'});
-  }));
-  const PER = Math.min(6, rij.length);
-  const plek = bestanden.map((_, i) => `${(i % PER) * 364}_${Math.floor(i / PER) * 644}`);
-  if (rij.length > 1) ff(...bestanden.flatMap((b) => ['-i', b]), '-filter_complex', `${bestanden.map((_, i) => `[${i}:v]scale=360:640,format=rgb24,pad=364:644[v${i}];`).join('')}${bestanden.map((_, i) => `[v${i}]`).join('')}xstack=inputs=${rij.length}:layout=${plek.join('|')}:fill=white`, '-frames:v', '1', '-q:v', '2', `${values.uit}/blad-${staart}.jpg`);
+  await bank.beelden(bestanden.map((uit, i) => ({uit, frame: Math.round((i + 0.78) * DUUR * FPS)})));
+  if (rij.length > 1) blad(bestanden, `${values.uit}/blad-${staart}.jpg`);
   console.log(`${rij.length} beelden in ${values.uit}/, blad in blad-${staart}.jpg`);
 }
-await puppeteerInstance.close({silent: true});
-rmSync(map, {recursive: true, force: true});
+await bank.sluit();

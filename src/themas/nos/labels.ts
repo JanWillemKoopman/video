@@ -24,7 +24,7 @@ export type Label = {
 };
 const STAP = 3;
 /** Hoe hoog een visual boven de gewone kaarten uitkomt, in pixels vanaf zijn onderkant. */
-const hoogteVan = ({v}: Getoond) => (['portret', 'duo', 'quote', 'object'].includes(v.soort) ? raster.hoogst : v.soort === 'video' || v.soort === 'foto' ? (v.groot ? 640 : 'bijschrift' in v && v.bijschrift ? 600 : 575) : 0);
+const hoogteVan = ({v}: Getoond) => (v.effecten.some((e) => e.soort === 'citaat') || ['portret', 'duo', 'quote', 'object'].includes(v.soort) ? raster.hoogst : v.soort === 'video' || v.soort === 'foto' ? (v.groot ? 640 : 'bijschrift' in v && v.bijschrift ? 600 : 575) : 0);
 const ONDER = raster.namen;
 /** Onderkant van de openingskop. */
 export const OPENING = 420;
@@ -150,7 +150,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   };
 
   for (const s of plan.scenes) {
-    const grens = Math.min(s.eind + 6, eind);
+    const grens = Math.min(s.geoTot, eind);
     for (const m of s.markeringen.filter((q) => !codeVan(atlas, q.naam) && q.klein)) onderwerp({
       id: `${s.id}-${m.naam}-${m.van}`, soort: 'stad', naam: m.naam, plaats: m.plaats, onderregel: m.onderregel, onderregelVan: m.onderregelVan,
       hoofdstad: atlas.plaatsen.some((p) => p.hoofdstad && (p.en === m.naam || p.nl === m.naam)),
@@ -174,7 +174,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     if (n.rol === 'eu') continue;
     const land = atlas.landen[n.code];
     if (!land) continue;
-    const al = plan.scenes.flatMap((s) => s.markeringen.filter((m) => codeVan(atlas, m.naam) === n.code).map((m): [number, number] => [m.van, Math.min(m.tot, s.eind + 6)]));
+    const al = plan.scenes.flatMap((s) => s.markeringen.filter((m) => codeVan(atlas, m.naam) === n.code).map((m): [number, number] => [m.van, Math.min(m.tot, s.geoTot)]));
     const tot = Math.min(n.tot, eind);
     let van = Math.max(0, n.van);
     for (const [a, b] of [...al.sort((p, q) => p[0] - q[0]), [tot, tot] as [number, number]]) {

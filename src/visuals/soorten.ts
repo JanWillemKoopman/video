@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {GEBOUWEN, VORMEN} from '../kaart/verhaalsoorten.ts';
+import {effectSchema, keurEffecten} from './effecten.ts';
 
 /**
  * De visualbibliotheek: 36 losse beelden die boven de doorlopende kaart verschijnen. Hier staan per soort de verplichte
@@ -35,6 +36,8 @@ const basis = {
   kant: z.enum(['links', 'midden', 'rechts']).optional().describe('voor een visual die smaller is dan het vak. Zonder waarde kiest de opmaak'),
   waarom: z.string().min(20).describe('wat de kijker hierdoor begrijpt en waarom deze vorm beter past dan de andere kandidaten bij deze zin'),
   steun: kort(34).optional().describe('één kort label boven de visual, bijvoorbeeld een plaats of datum'),
+  aard: z.enum(['Forecast', 'Estimate', 'Claim', 'Preliminary', 'Our summary']).optional().describe('staat als label boven de visual als de inhoud geen vastgesteld feit is: een prognose, schatting, bewering van één partij, voorlopig cijfer of eigen samenvatting'),
+  effecten: z.array(effectSchema).max(4).default([]).describe('hoe de aandacht binnen deze visual loopt, zie docs/effects.md. Leeg is een gewone keuze'),
   anker: plaats.optional().describe('plek op de kaart waar een lijn vanaf de visual naartoe loopt'),
 };
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();
@@ -44,10 +47,10 @@ export const visualSchema = z.discriminatedUnion('soort', [
   S('foto', {...media, bijschrift: kort(90).optional().describe('kaart die over de rand van een staande foto valt'), groot: z.boolean().default(false).describe('hooguit één keer per film')}),
   S('portret', persoon.shape),
   S('duo', {links: persoon, rechts: persoon}),
-  S('quote', {citaat: kort(130).describe('letterlijk, in het Engels zoals de bron het geeft'), spreker: kort(30), rol: kort(44).optional(), beeld: z.string().optional(), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('er zijn woorden weggelaten, het citaat toont dan zelf …'), ...bron, ...link}),
+  S('quote', {citaat: kort(130).describe('letterlijk, in het Engels zoals de bron het geeft'), vorm: z.enum(['letterlijk', 'vertaald', 'parafrase']).default('letterlijk').describe('vertaald: wij hebben het vertaald, dat staat erbij. parafrase: onze samenvatting van wat iemand zei, zonder aanhalingstekens'), uitTaal: kort(12).optional().describe('bij vertaald, bijvoorbeeld "Turkish"'), spreker: kort(30), rol: kort(44).optional(), beeld: z.string().optional(), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('er zijn woorden weggelaten, het citaat toont dan zelf …'), ...bron, ...link}),
   S('object', {titel: kort(40).optional(), vorm: z.enum([...VORMEN, ...GEBOUWEN]).optional(), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), beeld: z.string().optional().describe('uitgeknipt beeld in plaats van een vorm'), labels: z.array(z.object({tekst: kort(26), punt: punt.describe('[van links, van boven] in het vak van het object'), ...bijOp})).min(1).max(4)}),
   S('post', {platform: kort(14), auteur: kort(30), account: kort(24).optional(), bericht: kort(220).describe('letterlijk'), datum: z.iso.date(), tijd: kort(12).optional(), markeer: z.string().optional(), beeld: z.string().optional(), ingekort: z.boolean().default(false), ...link}),
-  S('artikel', {uitgever: kort(34), kop: kort(130).describe('letterlijk de kop'), datum: z.iso.date(), markeer: z.string().optional(), beeld: z.string().optional().describe('alleen de foto die bij dit artikel hoort'), beeldlabel: kort(30).optional(), ...link}),
+  S('artikel', {uitgever: kort(34), kop: kort(130).describe('letterlijk de kop. Een ingekorte kop toont met … waar iets is weggelaten'), datum: z.iso.date(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('alleen als de volledige kop te lang is om te lezen en de betekenis gelijk blijft'), beeld: z.string().optional().describe('alleen de foto die bij dit artikel hoort'), beeldlabel: kort(30).optional(), ...link}),
   S('document', {organisatie: kort(34), titel: kort(60).optional(), datum: z.iso.date(), passage: kort(170).describe('letterlijk'), pagina: kort(14).describe('bijvoorbeeld "p. 12"'), markeer: z.string().optional(), ingekort: z.boolean().default(false), ...link}),
   S('bronnen', {koppen: z.array(z.object({uitgever: kort(30), kop: kort(90), datum: z.iso.date(), url: z.url(), ...bijOp})).min(2).max(3), hoofd: z.number().int().min(0).default(0)}),
   S('kop', {onderwerp: kort(28), regels: z.array(kort(20)).min(1).max(2)}),
@@ -78,6 +81,8 @@ export const visualSchema = z.discriminatedUnion('soort', [
   S('scenario', {titel: kort(34), moment: kort(18), takken: z.tuple([z.object({voorwaarde: kort(16), gevolg: kort(22), ...bijOp}), z.object({voorwaarde: kort(16), gevolg: kort(22), ...bijOp})]), onzeker: kort(60).describe('wat nog niet vaststaat'), ...bron}),
 ]);
 export type Visual = z.infer<typeof visualSchema>;
+/** Zoals een visual in het afleveringsbestand staat, dus zonder de vanzelf ingevulde waarden. */
+export type VisualInvoer = z.input<typeof visualSchema>;
 export type Soort = Visual['soort'];
 export type Van<K extends Soort> = Extract<Visual, {soort: K}>;
 
@@ -157,7 +162,12 @@ export const keur = (v: Visual): string[] => {
   if (v.soort === 'artikel') letterlijk(v.kop, v.markeer);
   if (v.soort === 'document') letterlijk(v.passage, v.markeer);
   if (v.soort === 'feitencheck') letterlijk(v.bewering, v.markeer);
-  if ('ingekort' in v && v.ingekort) eis((v.soort === 'quote' ? v.citaat : v.soort === 'post' ? v.bericht : v.soort === 'document' ? v.passage : '').includes('…'), 'een ingekorte tekst toont met … waar iets is weggelaten');
+  if ('ingekort' in v && v.ingekort) eis((v.soort === 'quote' ? v.citaat : v.soort === 'post' ? v.bericht : v.soort === 'document' ? v.passage : v.soort === 'artikel' ? v.kop : '').includes('…'), 'een ingekorte tekst toont met … waar iets is weggelaten');
+  if (v.soort === 'quote') {
+    eis((v.vorm === 'vertaald') === !!v.uitTaal, 'een vertaald citaat noemt de oorspronkelijke taal, en alleen een vertaald citaat doet dat');
+    eis(v.vorm !== 'parafrase' || !/[“”"]/.test(v.citaat), 'een parafrase heeft geen aanhalingstekens');
+  }
+  uit.push(...keurEffecten(v));
   if (v.soort === 'object') eis(!v.vorm !== !v.beeld, 'geef een vorm of een beeld, niet allebei');
   if (v.soort === 'bronnen') eis(v.hoofd < v.koppen.length && new Set(v.koppen.map((k) => k.url)).size === v.koppen.length, 'elke kop heeft een eigen link en hoofd wijst er één aan');
   if (v.soort === 'tijdlijn') eis(v.nu < v.punten.length, 'het actuele punt bestaat niet');
@@ -223,11 +233,12 @@ export type Beeldgebruik = {beeld: string; uitsnedeVoor?: string; bronGeluid?: z
 export const beeldenVan = (v: Visual): Beeldgebruik[] => {
   if (v.soort === 'duo') return [v.links, v.rechts].map((p) => ({beeld: p.beeld, uitsnedeVoor: p.uitsnedeVoor, titel: p.naam}));
   if (!('beeld' in v) || !v.beeld) return [];
+  const tweede = (v.effecten ?? []).flatMap((e) => (e.soort === 'voorna' ? [{beeld: e.beeld, uitsnedeVoor: e.uitsnedeVoor, titel: e.na}] : []));
   return [{
     beeld: v.beeld, uitsnedeVoor: 'uitsnedeVoor' in v ? v.uitsnedeVoor : undefined, bronGeluid: 'bronGeluid' in v ? v.bronGeluid : undefined,
     titel: 'titel' in v && v.titel ? v.titel : 'naam' in v ? v.naam : 'spreker' in v ? v.spreker : 'auteur' in v ? v.auteur : 'uitgever' in v ? v.uitgever : v.soort,
     ...('label' in v && v.label ? {label: v.label} : {}), ...('uitleg' in v && v.uitleg ? {uitleg: v.uitleg} : {}),
-  }];
+  }, ...tweede];
 };
 /** Alle links die in beeld als bron staan. Ze horen ook in de bronnen van het bericht. */
 export const linksVan = (v: Visual): string[] => (v.soort === 'bronnen' ? v.koppen.map((k) => k.url) : 'url' in v ? [v.url] : []);
