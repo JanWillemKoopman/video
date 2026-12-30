@@ -64,10 +64,10 @@ Er is geen minimum en geen verplichte afwisseling. Kies liever een handeling dan
 ```json
 "gegevens": [{"id": "herstel", "titel": "Final EU recovery payments", "soort": "bedrag", "eenheid": "billion euros", "periode": "28 Dec 2026",
   "maat": {"voor": "€", "na": "bn", "decimalen": 1}, "totaal": 33.6,
-  "herkomst": {"bron": "European Commission", "url": "https://..", "aard": "gemeten", "peildatum": "28 Dec 2026"},
+  "herkomst": {"bron": "European Commission", "url": "https://...", "aard": "gemeten", "peildatum": "28 Dec 2026"},
   "waarden": [{"naam": "Italy", "gebied": "Italy", "waarde": 28.4}, {"naam": "Romania", "gebied": "Romania", "waarde": 4.2}, {"naam": "Slovakia", "gebied": "Slovakia", "waarde": 1}]}],
 "geo": [{"soort": "stromen", "gegevens": "herstel", "midden": [4.35, 50.85], "bij": "begin", "waarom": "De dikte laat zien dat bijna alles naar Italië gaat"}],
-"visuals": [{"soort": "geldstromen", "gegevens": "herstel", "bij": "begin", "waarom": ".."}]
+"visuals": [{"soort": "geldstromen", "gegevens": "herstel", "bij": "begin", "waarom": "..."}]
 ```
 
 Kaart, grafiek en labels lezen uit hetzelfde blok. Noemt een visual een ander getal, dan wordt het bestand geweigerd. Alle velden staan met uitleg in `src/geo/soorten.ts` en `src/geo/gegevens.ts`.
@@ -207,7 +207,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zonder track is het `schematisch`. Dan staat er Schematic route in beeld.
 - **Techniek.** Volgt de kortste weg over de bol, ook over de datumgrens.
 - **Voorbeeld.** `--soort G07`.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** Alleen technisch gedemonstreerd, met een berekende route.
 
 ### G08 Maritime route
 
@@ -252,7 +252,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Noem de lengte alleen als hij berekend of gemeld is.
 - **Techniek.** De oude weg blijft als dunne lijn staan.
 - **Voorbeeld.** `--soort G10`, Suez en om Afrika heen.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** Alleen technisch gedemonstreerd, met een berekende route. De afsluiting in het voorbeeld is geen nieuws.
 
 ### G11 Route interruption
 
@@ -267,7 +267,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zet de blokkade op de gemelde plek.
 - **Techniek.** Voertuigen stoppen ervoor, het stuk erachter wordt grijs.
 - **Voorbeeld.** `--soort G11`.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** Alleen technisch gedemonstreerd, met een berekende route. De afsluiting in het voorbeeld is geen nieuws.
 
 ### G12 Multiple connections
 

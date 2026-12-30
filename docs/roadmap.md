@@ -19,7 +19,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 7 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
-| 2B | Geografische effecten | Getest. 27 van de 29 met echte gegevens, waarvan 8 in een aflevering. Wacht op het oordeel van de gebruiker |
+| 2B | Geografische effecten | Getest. 24 van de 29 met echte gegevens, waarvan 8 in een aflevering. Wacht op het oordeel van de gebruiker |
 | 2C | Geavanceerde visuele effecten | Gepland |
 | 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
 | 4 | Sound design | Gepland. Drie vaste accenten bestaan al |
@@ -68,7 +68,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 | Werkpakket | Effecten | Gebouwd | Met echte gegevens | In een aflevering |
 | --- | --- | --- | --- | --- |
 | 2B.1 Cijfers | G01 tot en met G06 | 6 van 6 | 6 | G02, G04, G05 |
-| 2B.2 Routes | G07 tot en met G12 | 6 van 6 | 5, G12 alleen technisch | G08 |
+| 2B.2 Routes | G07 tot en met G12 | 6 van 6 | 2, G07, G10, G11 en G12 alleen technisch | G08 |
 | 2B.3 Tijd | G13 tot en met G18 | 6 van 6 | 6 | G16, G18 |
 | 2B.4 Grenzen | G19 tot en met G23 | 5 van 5 | 5 | G19 |
 | 2B.5 Natuur | G24 tot en met G29 | 6 van 6 | 5, G29 alleen technisch | G24 |
