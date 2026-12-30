@@ -3,9 +3,9 @@ import {cancelRender, interpolateColors, useCurrentFrame, useDelayRender} from '
 import {maakGrond, type Grond, type GrondLaag} from '../../kaart/grond.ts';
 import type {Lens} from '../../kaart/projectie.ts';
 import {BREED, HOOG} from '../../maten.ts';
-import type {Atlas} from './atlas.ts';
+import type {Atlas} from '../../kaart/atlas.ts';
 import {sterkte, type Nadruk} from './nadruk.ts';
-import {maakPen} from './pen.ts';
+import {maakPen} from '../../kaart/pen.ts';
 import {kaart, kleuren} from './tokens.ts';
 
 /** Loopt van 0 bij `ver` naar 1 bij `dicht`, op de schaal waarop zoomen gelijkmatig aanvoelt. */

@@ -1,5 +1,5 @@
 import {staticFile} from 'remotion';
-import type {V3} from '../../kaart/projectie.ts';
+import type {V3} from './projectie.ts';
 
 /** Leest public/kaart/atlas.json, gemaakt door scripts/atlas.py. */
 export type Lijnstuk = {ll: Int32Array; xyz: Float64Array; midden: V3; straal: number; niveau: number};
@@ -36,13 +36,16 @@ export const stuk = (rij: number[], schaal: number, niveau = 0): Lijnstuk => {
   return {ll, xyz, midden, straal: Math.acos(Math.max(-1, min)), niveau};
 };
 
-type Ruw = {schaal: number; landen: Atlas['landen']; plaatsen: [string, string, number, number, number, number, string][]} & Record<'grof' | 'fijn', {vlak: Record<string, number[][]>; grens: number[][]; kust: number[][]}> & Record<'meren' | 'stad' | 'rivieren' | 'regio' | 'wegen', Record<string, number[][]>>;
+export type Ruw = {schaal: number; landen: Atlas['landen']; plaatsen: [string, string, number, number, number, number, string][]} & Record<'grof' | 'fijn', {vlak: Record<string, number[][]>; grens: number[][]; kust: number[][]}> & Record<'meren' | 'stad' | 'rivieren' | 'regio' | 'wegen', Record<string, number[][]>>;
 let klaar: Promise<Atlas> | undefined;
 /** Eén keer ophalen en omrekenen per browser, daarna leest elk frame uit het geheugen. */
 export const laadAtlas = () => (klaar ??= (async () => {
   const antwoord = await fetch(staticFile('kaart/atlas.json'));
   if (!antwoord.ok) throw new Error('public/kaart/atlas.json ontbreekt. Maak hem met scripts/atlas.py.');
-  const r = (await antwoord.json()) as Ruw;
+  return maakAtlas((await antwoord.json()) as Ruw);
+})());
+/** Rekent het bestand om. Los van het ophalen, zodat de controles zonder browser dezelfde landen gebruiken. */
+export const maakAtlas = (r: Ruw): Atlas => {
   const net = (n: Ruw['fijn']): Net => ({
     vlak: Object.fromEntries(Object.entries(n.vlak).map(([k, v]) => [k, v.map((q) => stuk(q, r.schaal))])),
     grens: n.grens.map((q) => stuk(q, r.schaal)), kust: n.kust.map((q) => stuk(q, r.schaal)),
@@ -54,7 +57,7 @@ export const laadAtlas = () => (klaar ??= (async () => {
     rivieren: lijnen(r.rivieren), regio: lijnen(r.regio), wegen: lijnen(r.wegen),
     plaatsen: r.plaatsen.map(([en, nl, lon, lat, vanaf, h, land]) => ({en, nl, plek: [lon, lat], vanaf, hoofdstad: h === 1, land})),
   };
-})());
+};
 
 /** In welk land een punt ligt, of undefined op zee. */
 export const landVan = (atlas: Atlas, [lon, lat]: [number, number]): string | undefined => {

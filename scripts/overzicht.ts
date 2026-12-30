@@ -8,9 +8,11 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {FPS} from '../src/maten.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
+import {geoSchema, nummersVan} from '../src/geo/soorten.ts';
 import {kiesThema} from '../src/themas/namen.ts';
 import {aardVan, COMPOSITIES, VERPLAATS, zetOpRij} from '../src/visuals/composities.ts';
 import {EFFECTEN} from '../src/visuals/effecten.ts';
+import {keurKaart} from './geocontrole.ts';
 import {controleerCompositie, herhaling, mogelijkheden, type Beelden} from '../src/visuals/kaartruimte.ts';
 import {leesvenster, NA_WISSEL, RUST} from '../src/visuals/leesvenster.ts';
 import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
@@ -19,7 +21,7 @@ import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {werkwijze?: number; selectie?: {berichten?: number}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
-  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; visuals?: Record<string, unknown>[]; alleenKaart?: {bij: string; tot?: string; waarom: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
+  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; geo?: {soort: string}[]; visuals?: Record<string, unknown>[]; alleenKaart?: {bij: string; tot?: string; waarom: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
@@ -58,7 +60,7 @@ console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren, antwoorden));
 console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. De grens is ${MAXDUUR} s.\n`);
 
 /** De animaties op de kaart onder elkaar, zodat je ziet of ze het nieuws naspelen en onderling verschillen. */
-const acties = scenes.map((s) => [...new Set((s.objecten ?? []).filter((o) => ACTIES.includes(o.soort) || o.onthulBij).map((o) => o.soort))]);
+const acties = scenes.map((s) => [...new Set((s.objecten ?? []).filter((o) => ACTIES.includes(o.soort) || o.onthulBij).map((o) => o.soort).concat((s.geo ?? []).map((g) => `geo ${g.soort}`)))]);
 console.log('Animatie op de kaart');
 scenes.forEach((s, i) => {
   const h = s.handeling;
@@ -101,6 +103,11 @@ scenes.forEach((s, i) => {
     if (fouten.length) letOp.push(`${naamVan}: ${fouten.join('; ')}. Nodig is ${REGISTER[soort].nodig}. Zijn die gegevens er niet, neem dan ${terug === 'kaart' ? 'alleen de kaart' : `"${terug}" (${REGISTER[terug].nodig})`}.`);
     else for (const m of lees?.tekort ?? []) letOp.push(`${naamVan} ${m}. Kort in, begin eerder of kies een vorm die sneller leest.`);
   });
+  for (const ruw of s.geo ?? []) {
+    const g = geoSchema.safeParse(ruw);
+    if (g.success) console.log(`${i + 1}. ${seconde(i, g.data.bij).toFixed(1)} s op de kaart ${nummersVan(g.data).join(', ')} ${g.data.soort}. ${g.data.waarom}`);
+    else letOp.push(`Bericht ${i + 1}, geo-effect "${ruw.soort}": ${g.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}. Zie docs/map-effects.md.`);
+  }
   for (const k of s.alleenKaart ?? []) console.log(`${i + 1}. vanaf ${seconde(i, k.bij).toFixed(1)} s Alleen kaart. ${k.waarom}`);
   if (rij.length > 3) letOp.push(`Bericht ${i + 1} heeft ${rij.length} visuals. Wat kan de kaart zelf vertellen?`);
 });
@@ -132,7 +139,7 @@ antwoorden.forEach((t, i) => {
   if ((t ?? 0) > 6) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
 });
 /** Elk moment in het bestand moet een gesproken woord zijn. Anders stopt pas de render, na de stem en de beelden. */
-const MOMENT = new Set(['bij', 'op', 'tot', 'raakBij', 'onthulBij', 'breekBij', 'onderregelBij']);
+const MOMENT = new Set(['bij', 'op', 'tot', 'raakBij', 'onthulBij', 'breekBij', 'onderregelBij', 'aankomstBij', 'naschokkenBij', 'nuBij']);
 const kaal = (w: string) => w.toLowerCase().replace(/^[^\p{L}\p{N}€]+|[^\p{L}\p{N}%]+$/gu, '');
 const momenten = (x: unknown): string[] => !x || typeof x !== 'object' ? [] : Object.entries(x).flatMap(([k, w]) => (MOMENT.has(k) && typeof w === 'string' ? [w] : momenten(w)));
 scenes.forEach((s, i) => {
@@ -167,6 +174,9 @@ if (uitslag.success && gemeten && uitslag.data.werkwijze === 3 && uitslag.data.s
   console.log('\nWaar elke visual kan staan. Tussen haakjes wat hij op de kaart te lang zou bedekken.');
   uitslag.data.scenes.forEach((_, i) => mogelijkheden(uitslag.data, gemeten, i, vak, beelden).forEach(({v, vormen}) => console.log(`${i + 1}. ${v.soort} op "${v.bij}": ${vormen.map((x) => `${x.vorm}${x.bedekt.length ? ` (${[...new Set(x.bedekt)].join(', ')})` : ''}`).join(', ')}`)));
   for (const m of controleerCompositie(uitslag.data, gemeten, vak, beelden)) console.log(`LET OP ${m}`);
+  const kaart = keurKaart(naam, uitslag.data, gemeten, vak, beelden);
+  for (const m of kaart.fouten) console.log(`KAART ${m}`);
+  for (const m of kaart.vragen) console.log(`LET OP ${m}`);
 }
 if (uitslag.success) for (const m of herhaling(uitslag.data)) console.log(`LET OP ${m}`);
 if (!uitslag.success) console.log(`\nNog niet rond:\n${uitslag.error.issues.map((i) => `- ${i.path.join('.')}${i.path.length ? ': ' : ''}${i.message}`).join('\n')}`);

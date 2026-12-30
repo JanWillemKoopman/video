@@ -15,10 +15,11 @@ import {join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
-import {afleveringSchema, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {afleveringSchema, geobestanden, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
+import {keurKaart} from './geocontrole.ts';
 import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
@@ -61,6 +62,10 @@ if (aflevering.werkwijze === 3) {
   const fouten = controleerCompositie(aflevering, tijdlijn, VAKKEN[thema], beelden);
   for (const m of fouten) console.log(`COMPOSITIE ${m}`);
   if (fouten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Een visual staat niet goed ten opzichte van de kaart. Los eerst de regels met COMPOSITIE op.');
+  const kaart = keurKaart(naam, aflevering, tijdlijn, VAKKEN[thema], beelden);
+  for (const m of kaart.fouten) console.log(`KAART ${m}`);
+  for (const m of kaart.vragen) console.log(`LET OP ${m}`);
+  if (kaart.fouten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Een geo-effect klopt niet of is niet goed te zien. Los eerst de regels met KAART op.');
 }
 // Eén keer uitgerekend uit de woordtijden en frames van nu, zodat een verschoven beeld ook zijn geluid meeneemt.
 const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
@@ -135,7 +140,7 @@ if (values.beelden) {
   if (!proef) {
     writeFileSync(`${uit}/${bestand}.srt`, maakSrt(tijdlijn, vanS, totS));
     if (aflevering.regie) writeFileSync(`${uit}/${bestand}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
-    const ids = [...new Set(inBeeld(aflevering).flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
+    const ids = [...new Set(inBeeld(aflevering).flatMap(geobestanden))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
     writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema));
   }

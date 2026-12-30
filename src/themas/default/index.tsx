@@ -3,6 +3,8 @@ import {useMemo} from 'react';
 import {AbsoluteFill, interpolate, Easing, staticFile, useCurrentFrame} from 'remotion';
 import {Globe} from '../../kaart/Globe.tsx';
 import {Grenzen} from '../../kaart/Grenzen.tsx';
+import {GeoKaart, GeoTekst, heeftGeo} from '../../geo/GeoLaag.tsx';
+import {laadAtlas, type Atlas} from '../../kaart/atlas.ts';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {STANDAARD} from '../../kaart/penseel.ts';
 import {Geluid} from '../../lagen/Geluid.tsx';
@@ -31,9 +33,10 @@ const visualstijl: Stijl = {
 };
 
 /** De oorspronkelijke stijl: satellietbeeld, donkere ruimte en oranje accenten. De lagen staan in src/lagen/, de kleuren in src/thema.ts. */
-const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lagen, grond, objecten, uitgelicht, proef}) => {
+const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo, lagen, grond, objecten, uitgelicht, data, proef}) => {
   const kaal = proef && proef.grond !== 'kaart';
   const f = useCurrentFrame();
+  const metGeo = heeftGeo(plan.scenes);
   const visuals = useMemo(() => maakVisuals(plan, false), [plan]);
   const laatste = plan.scenes.length - 1;
   const volg = interpolate(f, [plan.volgVan, plan.volgVan + 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
@@ -44,6 +47,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lage
       <Volgtitel van={plan.volgVan + 6} />
       <Globe lens={lens} lagen={lagen} grond={grond} />
       <Grenzen lens={lens} uitgelicht={uitgelicht} wereld />
+      {metGeo && <GeoKaart scenes={plan.scenes} lens={lens} atlas={data as Atlas} geo={geo} stijl={visualstijl} penseel={STANDAARD} />}
       <Kaartobjecten lens={lens} objecten={objecten} />
       <AbsoluteFill style={{opacity: 1 - volg}}><Leesrand /></AbsoluteFill></>}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}
@@ -55,6 +59,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lage
       }))}
       {plan.scenes.flatMap((s) => s.vensters.map((v, i) => <Venster key={`${s.id}${i}`} {...v} />))}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
+      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={data as Atlas} geo={geo} stijl={visualstijl} vrijVan={plan.openingTot} />}
       {visuals.length > 0 && <><OpKaart rij={visuals} lens={lens} stijl={visualstijl} /><Visuals rij={visuals} stijl={visualstijl} /></>}
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {proef?.ondertitel !== false && <Woorden groepen={plan.woorden.filter((g) => g.tot > plan.openingTot)} tot={plan.volgVan} />}
@@ -72,5 +77,7 @@ export const standaard: Thema = {
   letters: [`600 50px ${letter.kop}`, `800 50px ${letter.kop}`, `600 50px ${letter.tekst}`, `700 50px ${letter.tekst}`],
   visualstijl,
   penseel: STANDAARD,
+  // De vectorlanden zijn alleen nodig voor geo-effecten. Zonder die effecten blijft alles precies zoals het was.
+  laad: async (a) => (heeftGeo(a.scenes) ? laadAtlas() : undefined),
   Verhaal,
 };

@@ -1,5 +1,5 @@
 import {Composition, staticFile, type CalculateMetadataFunction} from 'remotion';
-import {afleveringSchema, type Beeld, type Tijdlijn} from './aflevering.ts';
+import {afleveringSchema, geobestanden, type Beeld, type Tijdlijn} from './aflevering.ts';
 import type {Geo} from './kaart/geo.ts';
 import type {Jaarreeks} from './lagen/Infokaart.tsx';
 import {BREED, FPS, HOOG} from './thema.ts';
@@ -17,7 +17,7 @@ const metadata: CalculateMetadataFunction<VideoProps> = async ({props}) => {
   const kaarten = aflevering.scenes.flatMap((s) => [...s.kaartjes, ...s.vensters.flatMap((v) => v.alternatief ?? [])]);
   const bestanden = kaarten.flatMap((k) => (k.soort === 'klimaatstreepjes' ? [k.data] : []));
   const reeksen = Object.fromEntries(await Promise.all(bestanden.map(async (b) => [b, ((await haal(`data/${b}`)) as {jaren: Jaarreeks}).jaren])));
-  const ids = [...new Set(aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => ('data' in o ? [o.data] : []))))];
+  const ids = [...new Set(aflevering.scenes.flatMap(geobestanden))];
   const geo = Object.fromEntries(await Promise.all(ids.map(async (id) => {
     const eigen = await haal(`geo/${props.naam}/${id}.json`).catch((e) => (aflevering.basis ? null : Promise.reject(e)));
     const geomap = eigen ? props.naam : aflevering.basis;

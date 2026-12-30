@@ -64,7 +64,7 @@ export const COMPOSITIES: Record<Vorm, Regel> = {
 export const LIJST = [{vorm: 'kaart' as const, nr: 'C01', naam: 'Map only', gebruik: 'de kaart vertelt de zin helemaal zelf'}, ...VORMNAMEN.map((vorm) => ({vorm, ...COMPOSITIES[vorm]}))].sort((a, b) => a.nr.localeCompare(b.nr));
 
 /** Een vak om verhoudingen mee te rekenen, waar het thema er niet toe doet. */
-const PROEF: Vak = {links: 64, breed: 880, onder: 1450, hoogst: 640};
+const PROEF: Vak = {links: 64, breed: 880, onder: 1450, hoogst: 640, strook: 158};
 
 export type Stap = {van: number; vorm: Vorm; spiegel: boolean; /** Geschatte hoogte van de tweede visual, in ontwerpmaat. De hoofdvisual in een stapel maakt precies die ruimte. */ onder?: number};
 /** De weg die een visual tijdens zijn leven aflegt. */

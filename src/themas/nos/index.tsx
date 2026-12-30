@@ -2,6 +2,7 @@ import '@fontsource-variable/inter/index.css';
 import {Audio} from '@remotion/media';
 import {useMemo} from 'react';
 import {AbsoluteFill, staticFile} from 'remotion';
+import {GeoKaart, GeoTekst, heeftGeo} from '../../geo/GeoLaag.tsx';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {Geluid} from '../../lagen/Geluid.tsx';
 import {ENKEL, maakOndertitels} from '../../ondertitels.ts';
@@ -10,7 +11,7 @@ import {OpKaart} from '../../visuals/OpKaart.tsx';
 import {maakVisuals} from '../../visuals/plan.ts';
 import {Visuals} from '../../visuals/Visuals.tsx';
 import type {Thema, VerhaalProps} from '../types.ts';
-import {laadAtlas, type Atlas} from './atlas.ts';
+import {laadAtlas, type Atlas} from '../../kaart/atlas.ts';
 import {Grondlaag, Kaart} from './Kaart.tsx';
 import {Labels} from './Labels.tsx';
 import {planLabels} from './labels.ts';
@@ -19,26 +20,29 @@ import {maakNadruk} from './nadruk.ts';
 import {penseel} from './objecten.ts';
 import {kleuren, letter, visualstijl} from './tokens.ts';
 
-const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, lagen, grond, objecten, data, zones, proef}) => {
+const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo, lagen, grond, objecten, data, zones, proef}) => {
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
+  const metGeo = heeftGeo(plan.scenes);
   const {nadruk, visuals, labels, ondertitels, accent} = useMemo(() => {
     const visuals = maakVisuals(plan, true);
     const nadruk = maakNadruk(aflevering, plan, atlas, visuals);
     return {
-      nadruk, visuals, labels: planLabels(aflevering, plan, atlas, nadruk, visuals), ondertitels: maakOndertitels(tijdlijn, ENKEL),
+      nadruk, visuals, labels: planLabels(aflevering, plan, atlas, nadruk, visuals, geo), ondertitels: maakOndertitels(tijdlijn, ENKEL),
       accent: new Set(plan.woorden.flatMap((g) => g.woorden.filter((w) => w.accent).map((w) => w.van))),
     };
-  }, [aflevering, tijdlijn, plan, atlas]);
+  }, [aflevering, tijdlijn, plan, atlas, geo]);
   return (
     <AbsoluteFill style={{backgroundColor: proef?.grond === 'transparant' ? 'transparent' : kleuren.achtergrond}}>
       {!kaal && <><Kaart lens={lens} atlas={atlas} nadruk={nadruk} ringenVan={plan.volgVan + 6} />
       {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} />}
+      {metGeo && <GeoKaart scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={penseel} />}
       <Kaartobjecten lens={lens} objecten={objecten} stijl={penseel} />
       </>}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
       <OpKaart rij={visuals} lens={lens} stijl={visualstijl} />
       {!kaal && <Labels labels={labels} lens={lens} />}
+      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} vrijVan={plan.openingTot} />}
       <Visuals rij={visuals} stijl={visualstijl} />
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}

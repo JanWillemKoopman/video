@@ -1,4 +1,6 @@
 import {z} from 'zod';
+import {gegevensSchema, vulGegevens} from './geo/gegevens.ts';
+import {bestandenVan, geoSchema, keurGeo, woordenVan} from './geo/soorten.ts';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
 import {leesThema} from './themas/namen.ts';
@@ -229,13 +231,15 @@ const basisSchema = z.object({
     alleenKaart: z.array(z.object({bij: moment, tot: moment.optional(), waarom: z.string().min(20)})).default([]).describe('stukken waarin de kaart het hele verhaal vertelt en er bewust niets boven staat'),
     effecten: z.array(kaartEffectSchema).max(3).default([]).describe('werkwijze 3: een kring, pijl of spot op een plek op de kaart, zie docs/effects.md. Het effect volgt de plek terwijl de camera beweegt'),
     objecten: z.array(object).default([]),
+    gegevens: z.array(gegevensSchema).default([]).describe('werkwijze 3: de cijfers van dit bericht op één plek. Kaart, grafiek en kerncijfer lezen hieruit'),
+    geo: z.array(geoSchema).max(6).default([]).describe('werkwijze 3: wat er op en met de kaart gebeurt, zie docs/map-effects.md'),
     geluiden: z.array(geluid).default([]),
     accent: z.array(z.string()).default([]).describe('werkwijze 3: woorden die in de ondertitel een kleur krijgen, hooguit een paar per bericht'),
     tekens: z.array(z.object({teken: z.enum(TEKENS), verbod: z.boolean().default(false), tekst: z.string().max(4).optional().describe('alleen bij kalender, bijvoorbeeld JAN'), ...wanneer})).default([]).describe('werkwijze 3: rond pictogram bij een besluit, twijfel of termijn'),
   })).min(1),
 });
 
-export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
+const gekeurd = basisSchema.superRefine((a, ctx) => {
   const fout = (message: string) => ctx.addIssue({code: 'custom', message});
   if (a.theme) try {
     if (leesThema(a.theme) !== 'default' && a.werkwijze !== 3) fout(`Thema ${a.theme} hoort bij het verhaaltemplate, werkwijze 3.`);
@@ -254,7 +258,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
     for (const g of s.geluiden) if ('actie' in g && g.actie && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
   }
   if (a.werkwijze === 3) controleerVerhaal(a, fout);
-  else if (a.scenes.some((s) => s.accent.length || s.tekens.length || s.kaartjes.some((k) => k.soort === 'headline') || s.objecten.some((o) => (VERHAAL as readonly string[]).includes(o.soort)))) fout('Accentwoorden, tekens, headlines en de objecten uit het verhaaltemplate horen bij "werkwijze": 3.');
+  else if (a.scenes.some((s) => s.accent.length || s.tekens.length || s.kaartjes.some((k) => k.soort === 'headline') || s.geo.length || s.gegevens.length || s.objecten.some((o) => (VERHAAL as readonly string[]).includes(o.soort)))) fout('Accentwoorden, tekens, headlines, geo-effecten, gegevens en de objecten uit het verhaaltemplate horen bij "werkwijze": 3.');
   if (a.soort !== 'nieuws') return;
   if (!a.periode || !a.datum) return fout('Een nieuwsaflevering heeft een datum en een periode nodig.');
   const dagen = (Date.parse(a.periode.tot) - Date.parse(a.periode.van)) / 86400000;
@@ -303,7 +307,11 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
     }
   }
 });
+/** Vult eerst de visuals die naar `gegevens` verwijzen en controleert daarna alles, dus een grafiek kan nooit iets anders zeggen dan de kaart. */
+export const afleveringSchema = z.preprocess(vulGegevens, gekeurd);
 export type Aflevering = z.infer<typeof afleveringSchema>;
+/** Alle geobestanden van een bericht, uit objecten, geo-effecten en gegevens. */
+export const geobestanden = (s: Pick<Aflevering['scenes'][number], 'objecten' | 'geo' | 'gegevens'>): string[] => [...new Set([...s.objecten.flatMap((o) => ('data' in o ? [o.data] : [])), ...s.geo.flatMap(bestandenVan), ...s.gegevens.flatMap((g) => g.grenzen ?? [])])];
 /** Alle woorden waarop er met een object iets gebeurt. */
 export function objectMomenten(o: z.infer<typeof object>): string[] {
   const rij = o.soort === 'luchtfoto' ? [o.onthulBij] : [o.bij, ...(o.soort === 'controle' ? [o.stopBij, o.buitBij] : o.soort === 'val' ? [o.dichtBij] : o.soort === 'dartbord' ? o.pijlen.flatMap((p) => [p.raakBij, p.valtBij]) : o.soort === 'netwerk' ? [o.dooftBij] : o.soort === 'route' ? [o.stilBij, o.herstelBij] : o.soort === 'aanval' ? [o.raakBij] : o.soort === 'eenheden' ? [o.stilBij] : o.soort === 'boog' ? [o.breekBij] : o.soort === 'bouwsel' ? [o.brandBij, o.donkerBij] : [])];
@@ -321,6 +329,8 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
     return naar && {eerder: 0, later: naar.kring ? 0.55 * naar.duur : 0};
   }
   if (actie === 'cijfer') return op(s.kaartjes.find((k) => k.soort !== 'bronkaart' && k.bij === bij) ?? (s.kaartjes.some((k) => k.soort === 'grafiek' && k.punten.some((p) => p.bij === bij)) ? {} : undefined));
+  const g = s.geo.find((x) => woordenVan(x).includes(bij));
+  if (g) return {eerder: g.bij === bij ? g.eerder : 0, later: 0};
   const o = s.objecten.find((x) => objectMomenten(x).includes(bij));
   return o && {eerder: 'bij' in o && o.bij === bij ? o.eerder : 0, later: 0};
 }
@@ -345,9 +355,11 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
     for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
     const acties = s.objecten.filter((o) => ACTIES.includes(o.soort));
     // Een los voorbeeld uit de proefbank is een demo zonder verhaal en hoeft het nieuws niet na te spelen.
-    if (acties.length < 2 && (a.soort === 'nieuws' || s.verhaal)) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
+    const handelingen = acties.length + s.geo.length;
+    if (handelingen < 2 && (a.soort === 'nieuws' || s.verhaal)) fout(`Bericht "${s.id}" heeft ${handelingen} animatie${handelingen === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
     if (!s.vensters.length && !s.kaartjes.length && !s.visuals.length && !s.alleenKaart.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Kies een visual uit docs/visuals.md of leg in "alleenKaart" vast waarom de kaart genoeg vertelt.`);
     if (s.visuals.length && (s.vensters.length || s.kaartjes.length)) fout(`Bericht "${s.id}" gebruikt visuals en ook vensters of kaartjes. Kies alles uit de visuals.`);
+    for (const m of keurGeo(s, a.soort === 'nieuws')) fout(`Bericht "${s.id}", ${m}.`);
     for (const m of keurSamen(s.visuals)) fout(`Bericht "${s.id}": ${m}.`);
     for (const v of s.visuals) {
       for (const m of keur(v)) fout(`Visual "${v.soort}" in "${s.id}": ${m}.`);

@@ -3,6 +3,7 @@ import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from 
 import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
 import {aardVan, COMPOSITIES, VERPLAATS, WACHT, zetOpRij} from './visuals/composities.ts';
 import {momentenVan} from './visuals/soorten.ts';
+import {woordenVan} from './geo/soorten.ts';
 import {ACTIES, objectMomenten, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 
 /** Grenzen van het verhaaltemplate in seconden, afgeleid van de geanalyseerde voorbeelden. Zie docs/verhaal.md. */
@@ -58,6 +59,11 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     for (const o of s.objecten) if ('bij' in o && (ACTIES.includes(o.soort) || o.soort === 'vlag')) handeling.push(duur(o));
     // Een nieuwer luchtbeeld dat over het oude schuift, is ook een handeling op de kaart.
     for (const o of s.objecten) if (o.soort === 'luchtfoto' && o.onthulBij) handeling.push([op(o.onthulBij), o.tot ? op(o.tot) : tijd.eind]);
+    // Een geo-effect is altijd een handeling op de kaart, en elk woord waarop het iets doet is nieuw.
+    for (const g of s.geo) {
+      handeling.push(duur(g));
+      nieuw.push(...woordenVan(g).map(op));
+    }
     nieuw.push(...s.camera.map((c) => op(c.op)));
     for (const o of [...s.vensters, ...s.kaartjes, ...s.objecten, ...s.markeringen, ...s.tekens]) if ('bij' in o) nieuw.push(op(o.bij) - ('eerder' in o ? o.eerder : 0));
     nieuw.push(...s.markeringen.flatMap((m) => (m.onderregelBij ? [op(m.onderregelBij)] : [])));

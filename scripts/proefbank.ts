@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {rmSync, writeFileSync} from 'node:fs';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
-import type {Aflevering, Beeld, Tijdlijn} from '../src/aflevering.ts';
+import type {Aflevering, Beeld, Tijdlijn, Woord} from '../src/aflevering.ts';
 import type {Themanaam} from '../src/themas/namen.ts';
 
 export const ff = (...a: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
@@ -11,6 +11,29 @@ export const ff = (...a: string[]) => execFileSync('ffmpeg', ['-v', 'error', '-y
 /** Zet een gemaakte aflevering klaar in public/werk, zoals voorbereiden.ts dat voor een echte doet. */
 export const zetKlaar = (naam: string, aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeld>) => {
   for (const [soort, d] of Object.entries({aflevering, tijdlijn, beeld: beelden})) writeFileSync(`public/werk/${naam}/${soort}.json`, JSON.stringify(d));
+};
+
+/** Een klok zonder stem: elk woord duurt een derde seconde. De laatste scène eindigt met het volgscherm. */
+export const maakKlok = (naam: string, rij: {nr: string; zin: string; na?: number}[]): Tijdlijn => {
+  const WOORD = 0.33;
+  let klok = 0;
+  const scenes = rij.map((d, i) => {
+    const begin = klok;
+    const zeg = (tekst: string, na: number) => {
+      const van = klok + 0.5 * Number(klok === begin);
+      const w = tekst.split(' ');
+      klok = van + w.length * WOORD + na;
+      return {tekst, begin: van, eind: klok, woorden: w.map((woord, k): Woord => ({woord, begin: van + k * WOORD, eind: van + (k + 1) * WOORD - 0.04}))};
+    };
+    const zinnen = [zeg(d.zin, d.na ?? 0.8), ...(i === rij.length - 1 ? [zeg('Follow', 0.6)] : [])];
+    return {id: d.nr.toLowerCase(), begin, eind: klok, zinnen};
+  });
+  return {aflevering: naam, stem: 'geen', audio: `werk/${naam}/stil.wav`, duur: klok + 1, scenes};
+};
+/** Het opschrift hoort bij een demonstratie, dus het komt er pas achteraf op. */
+export const opschrift = (kop: string, onder = 'Technical demo', tijd = '') => {
+  const vlak = (tekst: string, y: number, maat: number, kleur: string) => `drawtext=text='${tekst.replaceAll("'", '’').replaceAll(':', '\\:').replaceAll(',', '\\,')}':x=60:y=${y}:fontsize=${maat}:fontcolor=white:box=1:boxcolor=${kleur}:boxborderw=14${tijd}`;
+  return [vlak(kop, 60, kop.length > 31 ? 36 : 44, '0x16202A'), ...(onder ? [vlak(onder, 136, 27, '0x4A5A68')] : [])].join(',');
 };
 
 export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart', ondertitel = true}: {naam: string; theme: Themanaam; zones?: boolean; grond?: string; ondertitel?: boolean}) => {

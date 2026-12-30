@@ -1,6 +1,6 @@
 import type {Aflevering, Tijdlijn} from '../aflevering.ts';
 import type {Grond, GrondLaag} from '../kaart/grond.ts';
-import type {Getimed} from '../kaart/Kaartobjecten.tsx';
+import type {GeoBestanden, Getimed} from '../kaart/Kaartobjecten.tsx';
 import type {Penseel} from '../kaart/penseel.ts';
 import type {Lens} from '../kaart/projectie.ts';
 import type {Plan} from '../plan.ts';
@@ -12,7 +12,7 @@ export type Proefgrond = {grond: 'kaart' | 'neutraal' | 'transparant'; ondertite
 /** Wat elk thema krijgt. Alles is al uitgerekend uit de aflevering en de woordtijden, een thema kiest alleen de vorm. */
 export type VerhaalProps = {
   aflevering: Aflevering; tijdlijn: Tijdlijn; plan: Plan;
-  lens: Lens; lagen: GrondLaag[]; grond: Grond; objecten: Getimed[]; uitgelicht: {gebied: string; sterkte: number}[];
+  lens: Lens; geo: GeoBestanden; lagen: GrondLaag[]; grond: Grond; objecten: Getimed[]; uitgelicht: {gebied: string; sterkte: number}[];
   /** Het resultaat van `laad`. */ data: unknown;
   zones: boolean;
   proef?: Proefgrond;

@@ -1,18 +1,10 @@
 import {interpolate, useCurrentFrame} from 'remotion';
+import {cirkel} from '../geo/rekenen.ts';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
 import {doosVan, standOp} from './composities.ts';
 import {vast, zacht} from './onderdelen.tsx';
 import type {Getoond} from './plan.ts';
 import type {Stijl} from './stijl.ts';
-
-const RAD = Math.PI / 180;
-const AARDE = 6371;
-/** Punten op een echte cirkel van zoveel kilometer om een plek, over de bol gemeten. */
-export const cirkel = ([lon, lat]: [number, number], km: number, n = 96): [number, number][] => Array.from({length: n}, (_, i) => {
-  const [r, hoek, b] = [km / AARDE, (i / n) * 2 * Math.PI, lat * RAD];
-  const breedte = Math.asin(Math.sin(b) * Math.cos(r) + Math.cos(b) * Math.sin(r) * Math.cos(hoek));
-  return [lon + Math.atan2(Math.sin(hoek) * Math.sin(r) * Math.cos(b), Math.cos(r) - Math.sin(b) * Math.sin(breedte)) / RAD, breedte / RAD];
-});
 
 /** Wat een visual op de kaart zelf tekent: de lijn naar zijn plek en de echte afstandscirkels. Ligt onder de visual. */
 export const OpKaart: React.FC<{rij: Getoond[]; lens: Lens; stijl: Stijl}> = ({rij, lens, stijl}) => {

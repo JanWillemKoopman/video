@@ -6,7 +6,10 @@ import {vlagVan} from './vlag.ts';
 import type {Getoond} from '../../visuals/plan.ts';
 import {FPS} from '../../maten.ts';
 import type {Plan} from '../../plan.ts';
-import {codeVan, type Atlas} from './atlas.ts';
+import {VAKKEN} from '../vakken.ts';
+import {alleLabels, strookDoos, strookVan} from '../../geo/labels.ts';
+import {maakKlaar, type Bestanden} from '../../geo/plan.ts';
+import {codeVan, type Atlas} from '../../kaart/atlas.ts';
 import type {Nadruk} from './nadruk.ts';
 import {doosVan as vlakVan, standOp} from '../../visuals/composities.ts';
 import {letter, maten, raster, visualstijl, zone} from './tokens.ts';
@@ -87,7 +90,8 @@ const kanten = (soort: Label['soort'], b: number, h: number): Punt[] => soort ==
   ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
   : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
 
-export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], visuals: Getoond[]): Label[] => {
+export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], visuals: Getoond[], geo: Bestanden = {}): Label[] => {
+  const effecten = plan.scenes.flatMap((s) => s.geo);
   const x = document.createElement('canvas').getContext('2d')!;
   const meet = (tekst: string, maat: number, dikte: number, spatie = 0) => {
     x.font = `${dikte} ${maat}px ${letter.familie}`;
@@ -103,6 +107,10 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const dicht: Doos[] = [];
     if (aflevering.opening && f < plan.openingTot) vast.push([0, 0, 1000, OPENING]);
     if (plan.tekens.some((t) => f >= t.van && f < t.tot)) vast.push([40, 140, 250, 350]);
+    // Getallen en de strook van een geo-effect gaan voor. Een naam wijkt daarvoor.
+    for (const l of alleLabels(effecten, f, lens, atlas, geo, VAKKEN.NOS.strook, plan.openingTot)) vast.push(l.doos);
+    const strook = strookVan(effecten, f, plan.openingTot);
+    if (strook) vast.push(strookDoos(strook, VAKKEN.NOS.strook));
     for (const h of visuals) if (f >= h.van - 6 && f < h.tot) {
       // De lijn van een visual naar zijn plek op de kaart.
       const p = h.anker && projecteer(lens, bol(...h.anker));
@@ -211,11 +219,15 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     label.beurten = rij;
     klaar.push({label, dozen: dozen.map((d, i) => (rij.some(([a, b]) => i * STAP >= a && i * STAP < b) ? d : null))});
   };
+  // Een land dat al een getal met zijn naam heeft, krijgt die naam niet nog een keer.
+  // In een kleurschaal staan alleen de namen die er met hun getal bij horen. Losse grijze namen zijn op die kleuren niet te lezen.
+  const inKleur = effecten.filter((q) => q.g.soort === 'waarden' && q.g.vorm === 'vlak');
+  const metGetal = effecten.filter((q) => q.d).flatMap((q) => maakKlaar(q, atlas, geo).posten.map((p) => ({code: p.code, van: q.van, tot: q.tot})));
   for (const [code, l] of Object.entries(atlas.landen).sort(([, a], [, b]) => b.maat - a.maat)) {
     const naam = l[taal];
     const breed = meet(naam, maten.context, letter.gewoon, 0.16);
     omgeving({id: `context-${code}`, soort: 'context', naam, plaats: l.plek, breed, hoog: 34, dx: 0, dy: 0, beurten: [], onder: ONDER},
-      (b) => b.lens.stand.breedte < 9000 && l.maat * 111 * (1080 / b.lens.stand.breedte) > Math.min(190, breed * 0.95) && !nadruk.some((n) => n.rol !== 'eu' && n.code === code && b.f >= n.van - 10 && b.f < n.tot));
+      (b) => b.lens.stand.breedte < 9000 && !inKleur.some((q) => b.f >= q.van - 6 && b.f < q.tot) && l.maat * 111 * (1080 / b.lens.stand.breedte) > Math.min(190, breed * 0.95) && !metGetal.some((q) => q.code === code && b.f >= q.van - 6 && b.f < q.tot) && !nadruk.some((n) => n.rol !== 'eu' && n.code === code && b.f >= n.van - 10 && b.f < n.tot));
   }
   const steden = atlas.plaatsen.filter((p) => (p.hoofdstad || p.vanaf < 6.7) && (atlas.landen[p.land]?.maat ?? 0) > 1.4);
   const bekend = new Set(plan.scenes.flatMap((s) => s.markeringen.map((m) => m.naam)));
@@ -225,7 +237,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const naam = p[taal];
     const breed = meet(naam, maten.context, letter.gewoon) + 8;
     omgeving({id: `stad-${p.en}-${p.plek[0]}`, soort: 'contextstad', naam, plaats: p.plek, hoofdstad: p.hoofdstad, breed, hoog: 36, dx: breed / 2 + 14, dy: 0, beurten: [], onder: ONDER},
-      (b) => b.lens.stand.breedte < (p.hoofdstad ? 2400 : p.vanaf < 4 ? 1300 : p.vanaf < 5.7 ? 800 : 420));
+      (b) => !inKleur.some((q) => b.f >= q.van - 6 && b.f < q.tot) && b.lens.stand.breedte < (p.hoofdstad ? 2400 : p.vanaf < 4 ? 1300 : p.vanaf < 5.7 ? 800 : 420));
   }
   return klaar.map((k) => k.label).filter((l) => l.beurten.length);
 };

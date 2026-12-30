@@ -1,5 +1,5 @@
-import {FOCUS, type Lens, type V3} from '../../kaart/projectie.ts';
-import {BREED, HOOG} from '../../maten.ts';
+import {FOCUS, type Lens, type V3} from './projectie.ts';
+import {BREED, HOOG} from '../maten.ts';
 import type {Lijnstuk} from './atlas.ts';
 
 /**

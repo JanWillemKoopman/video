@@ -7,7 +7,7 @@ import {afleveringSchema, type Tijdlijn} from '../src/aflevering.ts';
 import {STANDAARD} from '../src/kaart/penseel.ts';
 import {ENKEL, maakOndertitels} from '../src/ondertitels.ts';
 import {kiesThema, leesThema, THEMANAMEN, uitvoernaam} from '../src/themas/namen.ts';
-import {codeVan, landVan, stuk, type Atlas} from '../src/themas/nos/atlas.ts';
+import {codeVan, landVan, stuk, type Atlas} from '../src/kaart/atlas.ts';
 import {EU} from '../src/themas/nos/nadruk.ts';
 import {penseel} from '../src/themas/nos/objecten.ts';
 import {kaart, kleuren, letter, maten, raster, zone} from '../src/themas/nos/tokens.ts';

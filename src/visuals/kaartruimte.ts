@@ -75,6 +75,13 @@ const bedekking = (a: Aflevering, t: Tijdlijn, i: number, rij: Rij[], vak: Vak):
   });
 };
 
+/** Wat een visual op een frame bedekt, met de plekken die hij bewust mag bedekken. Voor de controle van lijnen, vlakken en labels in src/geo/controle.ts. */
+export const bezetting = (a: Aflevering, t: Tijdlijn, i: number, vak: Vak, beelden: Beelden) => {
+  const rij = opKlok(a, t, i, beelden);
+  return (f: number): {door: string; doos: Doos; mag: string[]}[] => rij.filter((r) => r.baan && f >= r.van && f < r.tot).map((r) => ({
+    door: r.v.soort, doos: doosVan(standOp({v: r.v, beelden: r.beelden, baan: r.baan!}, f, vak)), mag: [...(r.v.compositie?.magBedekken ?? []), ...(r.v.samen ? rij[r.gast ?? -1]?.v.compositie?.magBedekken ?? [] : [])]}));
+};
+
 /** Meldingen over de composities van een bericht. Leeg betekent dat alles past. */
 export const controleerCompositie = (a: Aflevering, t: Tijdlijn, vak: Vak, beelden: Beelden): string[] => a.scenes.flatMap((s, i) => {
   if (!s.visuals.some((v) => v.compositie)) return [];

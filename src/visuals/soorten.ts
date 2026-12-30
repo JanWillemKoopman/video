@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {GEBOUWEN, VORMEN} from '../kaart/verhaalsoorten.ts';
 import {compositieSchema, keurCompositie} from './composities.ts';
 import {effectSchema, keurEffecten} from './effecten.ts';
+import {toon} from './getal.ts';
 
 /**
  * De visualbibliotheek: 36 losse beelden die boven de doorlopende kaart verschijnen. Hier staan per soort de verplichte
@@ -15,7 +16,7 @@ const punt = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 const plaats = z.tuple([z.number(), z.number()]).describe('[lengtegraad, breedtegraad]');
 const maat = z.object({voor: z.string().max(4).default(''), na: z.string().max(12).default(''), decimalen: z.number().int().min(0).max(3).default(0)}).prefault({}).describe('hoe een getal eruitziet, bijvoorbeeld {"voor": "€", "na": " billion"}');
 export type Maat = z.infer<typeof maat>;
-export const toon = (n: number, m: Partial<Maat> = {}) => `${n < 0 ? '−' : ''}${m.voor ?? ''}${Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: m.decimalen ?? 0, maximumFractionDigits: m.decimalen ?? 0})}${m.na ?? ''}`;
+export {toon};
 
 const bron = {bron: kort(70).describe('in beeld, bijvoorbeeld "Source: European Commission"')};
 const link = {url: z.url().describe('dezelfde link als in bronnen van dit bericht')};
@@ -41,6 +42,8 @@ const basis = {
   effecten: z.array(effectSchema).max(4).default([]).describe('hoe de aandacht binnen deze visual loopt, zie docs/effects.md. Leeg is een gewone keuze'),
   anker: plaats.optional().describe('plek op de kaart waar een lijn vanaf de visual naartoe loopt'),
   compositie: compositieSchema.optional().describe('waar en hoe groot de visual staat, zie docs/compositions.md. Zonder waarde de vaste plek onderin'),
+  gegevens: z.string().optional().describe('id uit `gegevens` van dit bericht. Waarden, eenheid en bron komen dan vanzelf daaruit, dezelfde als op de kaart'),
+  gegevensDeel: z.string().optional().describe('bij kerncijfer: welke waarde. Zonder waarde het totaal'),
   samen: z.boolean().default(false).describe('staat naast of over de hoofdvisual die er dan is, in het tweede vak van diens compositie'),
 };
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();

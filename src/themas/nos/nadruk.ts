@@ -2,7 +2,7 @@ import grenzen from '../../../public/kaart/grenzen.json' with {type: 'json'};
 import type {Aflevering} from '../../aflevering.ts';
 import {klem} from '../../kaart/geo.ts';
 import type {Plan} from '../../plan.ts';
-import {codeVan, landVan, stuk, type Atlas, type Lijnstuk} from './atlas.ts';
+import {codeVan, landVan, stuk, type Atlas, type Lijnstuk} from '../../kaart/atlas.ts';
 import type {Getoond} from '../../visuals/plan.ts';
 import {beweging, type Rol} from './tokens.ts';
 
@@ -48,7 +48,8 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
     const eerste = s.markeringen[0];
     const brussel = eerste?.naam === 'Brussels' && /\b(EU|Europe|European|Europa|Europese)\b/.test(tekst);
     const sterren = s.objecten.filter((o) => o.soort === 'sterren');
-    if (!rij.some((n) => n.van <= begin + 45) && eerste?.klein && !brussel && !sterren.some((o) => o.van <= begin + 45)) {
+    // Een geo-effect wijst zelf al aan waar het om gaat. Dan hoeft niet ook nog het hele land rood te worden.
+    if (!s.geo.length && !rij.some((n) => n.van <= begin + 45) && eerste?.klein && !brussel && !sterren.some((o) => o.van <= begin + 45)) {
       voeg(landVan(atlas, eerste.plaats), begin, eind, {naam: true, vlag: true});
       rij.sort((a, b) => a.van - b.van);
     }
@@ -69,7 +70,13 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
       const deel: [number, number] = [(h.op[e.bij] ?? h.van) - Math.round(e.eerder * 30), Math.min(h.tot, e.tot ? h.op[e.tot] ?? h.tot : h.tot)];
       for (const n of rij) if (n.code !== code) n.rustig = [...(n.rustig ?? []), deel];
     }
-    uit.push(...rij);
+    // Een land met een kleur uit een schaal krijgt geen tweede kleur. Rood zou dan iets anders betekenen dan de legenda zegt.
+    const inSchaal = s.geo.filter((q) => q.g.soort === 'waarden' && q.g.vorm === 'vlak' && q.d);
+    for (const n of rij) for (const q of inSchaal) if (q.d!.waarden.some((w) => w.gebied && codeVan(atlas, w.gebied) === n.code) && n.van < q.tot && n.tot > q.van) {
+      if (n.van < q.van - 15) n.tot = q.van + 8;
+      else n.tot = n.van;
+    }
+    uit.push(...rij.filter((n) => n.tot > n.van));
     // Wat bij het eerste woord van de film hoort, staat er al op het eerste frame.
     if (i === 0) for (const n of rij) if (n.van <= 15) n.van = -30;
     begin = eind;

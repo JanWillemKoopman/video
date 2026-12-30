@@ -6,7 +6,7 @@ import {AARDSTRAAL, bol, FOCUS, type Lens, type V3} from './projectie.ts';
 
 export type GrondLaag = {id: string; geo: GeoVan<'luchtfoto'> | GeoVan<'gebouwen'>};
 /** Per laag: hoe ver een luchtfoto is onthuld, of hoe ver de gebouwen zijn opgekomen. */
-export type Grond = Record<string, {onthuld?: number; hoofd?: number; omgeving?: number}>;
+export type Grond = Record<string, {onthuld?: number; /** Dekking van een luchtfoto, voor een rustige wissel. */ zicht?: number; hoofd?: number; omgeving?: number}>;
 
 const RAD = Math.PI / 180;
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -191,7 +191,7 @@ export const maakGrond = async (gl: WebGL2RenderingContext, lagen: GrondLaag[]) 
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.activeTexture(gl.TEXTURE0);
     for (const l of fotos) {
-      const dekking = klem((l.km * 3.2 - stand.breedte) / (l.km * 1.7));
+      const dekking = klem((l.km * 3.2 - stand.breedte) / (l.km * 1.7)) * (grond[l.id]?.zicht ?? 1);
       const onthuld = grond[l.id]?.onthuld ?? 1;
       if (dekking <= 0 || onthuld <= 0 || !dichtbij([(l.vak[0] + l.vak[2]) / 2, (l.vak[1] + l.vak[3]) / 2], l.km)) continue;
       kijk(foto, l.nul);

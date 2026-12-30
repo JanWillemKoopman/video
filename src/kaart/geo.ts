@@ -5,6 +5,7 @@ export type Geo =
   | {soort: 'luchtfoto'; bestand: string; pad: string; vak: [number, number, number, number]; bron: string}
   | {soort: 'gebouwen'; adres: string; panden: Pand[]; bron: string}
   | {soort: 'gebieden'; gebieden: Gebied[]; bron: string}
+  | {soort: 'punten'; punten: [number, number][]; bron: string}
   | {soort: 'route'; punten: [number, number][]; stations: Record<string, [number, number]>; bron: string};
 export type GeoVan<S extends Geo['soort']> = Extract<Geo, {soort: S}>;
 

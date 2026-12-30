@@ -15,7 +15,7 @@ export type Stijl = {
   /** Het vak in beeldpixels: linkerkant, breedte en de vaste onderkant. Een visual groeit van daar naar boven. */
   vak: Vak;
 };
-export type Vak = {links: number; breed: number; onder: number; hoogst: number};
+export type Vak = {links: number; breed: number; onder: number; hoogst: number; /** Bovenkant van de strook bij een geo-effect. Default heeft de ondertitel bovenin staan. */ strook: number};
 export const StijlContext = createContext<Stijl | null>(null);
 export const useStijl = () => {
   const s = useContext(StijlContext);

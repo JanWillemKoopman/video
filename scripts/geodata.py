@@ -12,11 +12,18 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py verbinding <aflevering> <id> --van 4.764,52.309 --naar=-0.454,51.470
     python scripts/geodata.py spoor      <aflevering> <id> --via "Den Haag Centraal,Leiden Centraal"
     python scripts/geodata.py lijn       <aflevering> <id> --foto <id van luchtfoto> --pixels "412,300 430,355 ..."
+    python scripts/geodata.py zeeroute   <aflevering> <id> --via=-4.02,5.25;4.1,52.4 [--dicht suez]   (schematische vaarweg die alleen over water loopt)
+    python scripts/geodata.py vlak       <aflevering> <id> --vak west,zuid,oost,noord --scene S2C_... --meet water|land|brand [--raak lon,lat]   (gemeten omtrek uit een gedateerde opname, met oppervlakte)
+    python scripts/geodata.py geojson    <aflevering> <id> --bestand /pad/kaart.geojson --bron "..." [--naamveld name] [--grof 0.001]   (vlakken, lijnen of punten van een officiële bron)
+    python scripts/geodata.py betwist    <aflevering> <id> --namen "W. Sahara"   (omtrek van een betwist gebied uit Natural Earth, --namen ? toont de lijst)
+    python scripts/geodata.py bevingen   <aflevering> <id> --van 2026-01-01 --tot 2026-12-30 --kracht 5 [--vak ...]   (plekken uit de catalogus van de USGS)
     python scripts/geodata.py zoek       "Koninginnegracht 2 Den Haag"
 
 Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, satellietbeeld uit 2016 van Sentinel-2 cloudless door EOX, gedateerde
 opnamen van Copernicus Sentinel-2 via het open archief op AWS, gebouwen uit 3DBAG, gemeentegrenzen van
-CBS en Kadaster, spoorlijnen van ProRail. Alles is CC BY 4.0 of vrijer en vraagt geen sleutel.
+CBS en Kadaster, spoorlijnen van ProRail, aardbevingen van de USGS en betwiste gebieden van
+Natural Earth (publiek domein). Alles is CC BY 4.0 of vrijer en vraagt geen
+sleutel. Een zeeroute is berekend op onze eigen kaart en dus altijd schematisch.
 """
 import argparse
 import heapq
@@ -327,11 +334,259 @@ def lijn(a):
     bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": rond([midden], 5)[0], "ringen": [rond(punten, 5)], "open": True}], "bron": f"Lijn afgelezen op: {foto['bron']}"})
 
 
+# Nauwe doorgangen die op het raster dicht zouden lopen. Een kanaal kan dicht zijn, daarom staat elke doorgang apart.
+DOORGANGEN = {
+    "suez": [(32.6, 31.5), (32.31, 31.2), (32.35, 30.6), (32.56, 29.95), (32.6, 29.5)],
+    "panama": [(-79.95, 9.6), (-79.9, 9.3), (-79.6, 9.0), (-79.5, 8.7)],
+    "kiel": [(9.0, 53.95), (9.15, 53.89), (9.7, 54.3), (10.15, 54.4), (10.3, 54.6)],
+    "gibraltar": [(-6.3, 35.92), (-5.6, 35.95), (-5.0, 36.0)],
+    "bosporus": [(29.1, 41.4), (29.05, 41.1), (28.9, 40.85), (27.6, 40.75), (26.7, 40.4), (26.1, 40.0), (25.7, 39.9)],
+    "sont": [(12.4, 56.4), (12.65, 56.0), (12.75, 55.6), (12.5, 55.2)],
+    "malakka": [(100.3, 4.0), (101.5, 2.6), (103.4, 1.15), (104.2, 1.25), (104.8, 1.6)],
+    "hormuz": [(55.6, 26.3), (56.4, 26.6), (56.8, 26.2), (57.2, 25.5)],
+    "bab-el-mandeb": [(42.8, 13.6), (43.3, 12.7), (43.6, 12.2), (44.5, 12.0)],
+    "dover": [(2.5, 51.7), (1.5, 51.05), (0.6, 50.6)],
+}
+
+
+def zeeroute(a):
+    """Zoekt de kortste weg over water op de landvormen van onze eigen kaart. Dit is een aanname over de weg, nooit een gevaren route."""
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    from scipy import ndimage
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    from shapely.geometry import LineString, Polygon
+    atlas = json.loads((BASIS / "public" / "kaart" / "atlas.json").read_text(encoding="utf-8"))
+    S, VAK = atlas["schaal"], 0.1
+    bx, by = 3600, 1700
+    vorm = from_origin(-180, 85, VAK, VAK)
+    ringen = [np.cumsum(np.array(r, np.float64).reshape(-1, 2), 0) / S for land in atlas["fijn"]["vlak"].values() for r in land]
+    land = rasterize([(Polygon(r), 1) for r in ringen if len(r) > 3], out_shape=(by, bx), transform=vorm, all_touched=True, dtype="uint8") > 0
+    dicht = set(a.dicht.split(",")) if a.dicht else set()
+    if dicht - set(DOORGANGEN):
+        raise SystemExit(f"Onbekende doorgang. Kies uit {', '.join(DOORGANGEN)}.")
+    open_ = rasterize([(LineString(l), 1) for n, l in DOORGANGEN.items() if n not in dicht], out_shape=(by, bx), transform=vorm, all_touched=True, dtype="uint8") > 0
+    toe = rasterize([(LineString(DOORGANGEN[n]).buffer(0.25), 1) for n in dicht], out_shape=(by, bx), transform=vorm, all_touched=True, dtype="uint8") > 0 if dicht else np.zeros_like(land)
+    # De poolzee ligt het grootste deel van het jaar vol ijs. Alleen rond Noorwegen en de Barentszzee mag de lijn hoger.
+    B, L = np.meshgrid(85 - (np.arange(by) + 0.5) * VAK, -180 + (np.arange(bx) + 0.5) * VAK, indexing="ij")
+    ijs = ((B > 66.5) & ~((L > -10) & (L < 45) & (B < 74)) | (B < -62)) & (not a.poolzee)
+    water = (~land | open_) & ~toe & ~ijs
+    # Vlak langs de kust varen kost meer, zodat de lijn op een telefoon zichtbaar over zee loopt. Een doorgang houdt zijn gewone prijs.
+    ver = ndimage.distance_transform_edt(~land)
+    prijs = np.where(open_, 1.0, 1 + 1.6 * np.clip(1 - ver / a.ruim, 0, 1))
+    nr = np.arange(by * bx).reshape(by, bx)
+    lat = np.radians(85 - (np.arange(by) + 0.5) * VAK)
+    rij, kol, w = [], [], []
+    for dy, dx in [(0, 1), (1, 0), (1, 1), (1, -1), (1, 2), (1, -2), (2, 1), (2, -1)]:
+        boven, onder = slice(0, by - dy), slice(dy, by)
+        t = np.roll(water, -dx, 1)[onder]
+        goed = water[boven] & t
+        if abs(dx) == 2 or dy == 2:
+            # Een paardensprong mag niet over een hoek van het land heen.
+            for ty, tx in ((dy // 2, dx // 2 if abs(dx) == 2 else 0), (dy - dy // 2, dx - (dx // 2 if abs(dx) == 2 else 0))):
+                goed &= np.roll(water, -tx, 1)[ty:ty + by - dy]
+        km = np.hypot(dy * 11.12, dx * 11.12 * np.cos(lat[boven]))[:, None] * (prijs[boven] + np.roll(prijs, -dx, 1)[onder]) / 2
+        rij.append(nr[boven][goed]); kol.append(np.roll(nr, -dx, 1)[onder][goed]); w.append(km[goed])
+    net = coo_matrix((np.concatenate(w), (np.concatenate(rij), np.concatenate(kol))), shape=(by * bx, by * bx)).tocsr()
+
+    def cel(p):
+        x, y = int((p[0] + 180) / VAK) % bx, int((85 - p[1]) / VAK)
+        h = 25
+        ys, xs = np.mgrid[max(0, y - h):min(by, y + h), x - h:x + h]
+        d = np.where(water[ys, xs % bx], np.hypot(ys - y, (xs - x) * math.cos(math.radians(p[1]))), 1e9)
+        k = np.unravel_index(np.argmin(d), d.shape)
+        if d[k] > 1e8:
+            raise SystemExit(f"Er ligt geen zee binnen 2,5 graden van {p}.")
+        return int(nr[ys[k], xs[k] % bx])
+    via = [[float(v) for v in deel.split(",")] for deel in a.via.split(";")]
+    cellen = [cel(p) for p in via]
+    route = []
+    for van, naar in zip(cellen, cellen[1:]):
+        d, voor = dijkstra(net, directed=False, indices=van, return_predecessors=True)
+        if not np.isfinite(d[naar]):
+            raise SystemExit("Tussen deze plekken is geen weg over zee.")
+        stuk = [naar]
+        while stuk[-1] != van:
+            stuk.append(int(voor[stuk[-1]]))
+        route += stuk[::-1][1 if route else 0:]
+    p = np.array([[-180 + (c % bx + 0.5) * VAK, 85 - (c // bx + 0.5) * VAK] for c in route])
+    p[:, 0] = np.degrees(np.unwrap(np.radians(p[:, 0])))
+
+    def vrij(q, r):
+        n = max(2, int(np.hypot(*(r - q)) / VAK * 2.5))
+        s = q + (r - q) * np.linspace(0, 1, n)[:, None]
+        y, x = ((85 - s[:, 1]) / VAK).astype(int), np.floor((s[:, 0] + 180) / VAK).astype(int) % bx
+        return water[y, x].all() and (open_[y, x] | (ver[y, x] >= min(a.ruim * 0.6, ver[y[0], x[0]], ver[y[-1], x[-1]]))).all()
+    # Trek het touw strak: sla punten over zolang de rechte lijn over ruim water blijft. Daarna de hoeken licht afronden.
+    vast = {i for c in cellen for i, r in enumerate(route) if r == c}
+    recht, i = [0], 0
+    while i < len(p) - 1:
+        grens = min([v for v in vast if v > i] + [len(p) - 1])
+        k = next((k for k in range(min(grens, i + 260), i, -1) if vrij(p[i], p[k])), i + 1)
+        recht.append(k); i = k
+    q = p[recht]
+    for _ in range(3):
+        r = np.empty((2 * (len(q) - 1), 2))
+        r[0::2], r[1::2] = 0.8 * q[:-1] + 0.2 * q[1:], 0.2 * q[:-1] + 0.8 * q[1:]
+        r = np.vstack([q[:1], r, q[-1:]])
+        y, x = ((85 - r[:, 1]) / VAK).astype(int), np.floor((r[:, 0] + 180) / VAK).astype(int) % bx
+        if not water[y, x].all():
+            break
+        q = r
+    q[:, 0] = (q[:, 0] + 180) % 360 - 180
+    lengte = sum(math.hypot(((v[0] - u[0] + 180) % 360 - 180) * 111.2 * math.cos(math.radians((u[1] + v[1]) / 2)), (v[1] - u[1]) * 111.2) for u, v in zip(q, q[1:]))
+    print(f"{lengte:.0f} km over zee, {len(q)} punten")
+    bewaar(a, {"soort": "route", "punten": rond(q, 3), "stations": {}, "over": "zee", "km": round(lengte), "bron": f"Zeeroute: door ons berekend als kortste weg over water op Natural Earth, schematisch en geen gevaren route{', ' + a.dicht + ' dicht' if a.dicht else ''}"})
+
+
+def omtrek(masker, vorm, grof, minst):
+    """Vlakken uit een masker, zonder ruis en zonder kleine gaten."""
+    from rasterio.features import shapes
+    from shapely.geometry import shape
+    uit = []
+    for g, v in shapes(masker.astype(np.uint8), transform=vorm):
+        if v:
+            s = shape(g).simplify(grof)
+            if not s.is_empty:
+                uit.append(s if s.geom_type == "Polygon" else max(s.geoms, key=lambda x: x.area))
+    uit.sort(key=lambda s: -s.area)
+    return [s for s in uit if s.area >= uit[0].area * minst][:40] if uit else []
+
+
+def vierkante_km(ring):
+    k = np.radians(np.array(ring))
+    return abs(np.sum((np.roll(k[:, 0], -1) - k[:, 0]) * (2 + np.sin(k[:, 1]) + np.sin(np.roll(k[:, 1], -1)))) * 6371**2 / 2)
+
+
+def vlak(a):
+    """Meet water, land of verbrand gebied op een gedateerde opname en legt de omtrek vast. De maat komt dus uit het beeld zelf en niet uit een schatting."""
+    import os
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.vrt import WarpedVRT
+    from scipy import ndimage
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+    w, z, o, n = a.vak
+    hoog = round(a.pixels * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
+    vorm = rasterio.transform.from_bounds(w, z, o, n, a.pixels, hoog)
+    banden = {"water": ("B03", "B08"), "land": ("B03", "B08"), "brand": ("B08", "B12")}[a.meet]
+    som = np.zeros((hoog, a.pixels), np.float32)
+    gezien = np.zeros((hoog, a.pixels), bool)
+    data = []
+    for scene in a.scene.split(","):
+        m = re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", scene)
+        if not m:
+            raise SystemExit("Geef --scene als naam van een L2A-opname.")
+        zone, band, vierkant, jaar, maand, dag = m.groups()
+        data.append((int(jaar), int(maand), int(dag)))
+        def kanaal(naam):
+            with rasterio.open(f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{scene}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=a.pixels, height=hoog, resampling=Resampling.average) as v:
+                return v.read(1).astype(np.float32)
+        with ThreadPoolExecutor(2) as pool:
+            p, q = pool.map(kanaal, banden)
+        nieuw = (p > 0) & ~gezien
+        som[nieuw] = ((p - q) / np.maximum(p + q, 1))[nieuw]
+        gezien |= nieuw
+    # NDWI boven de drempel is water. Bij brand is het de NBR: lage waarden zijn verbrand.
+    masker = {"water": som > a.drempel, "land": som <= a.drempel, "brand": som < a.drempel}[a.meet] & gezien
+    masker = ndimage.binary_opening(ndimage.median_filter(masker.astype(np.uint8), 5) > 0, iterations=1)
+    if a.raak:
+        delen, _ = ndimage.label(masker, np.ones((3, 3)))
+        x, y = int((a.raak[0] - w) / (o - w) * a.pixels), int((n - a.raak[1]) / (n - z) * hoog)
+        buurt = delen[max(0, y - 12):y + 12, max(0, x - 12):x + 12]
+        if not buurt.any():
+            raise SystemExit(f"Rond {a.raak} is geen {a.meet} gemeten.")
+        masker = delen == np.bincount(buurt[buurt > 0]).argmax()
+    cel = (o - w) / a.pixels * 111.32 * math.cos(math.radians((n + z) / 2)) * (n - z) / hoog * 110.57
+    km2 = float(masker.sum() * cel)
+    vormen = omtrek(masker, vorm, (o - w) / a.pixels * a.glad, a.minst)
+    if not vormen:
+        raise SystemExit("Er is niets gemeten. Kijk naar de drempel.")
+    ringen = [rond(r.coords[:-1], 5) for v in vormen for r in (v.exterior, *[g for g in v.interiors if vierkante_km(np.array(g.coords)) > km2 * 0.004])]
+    datum = min(data)
+    if a.lijn:
+        # De buitenste rand aan één kant, gemeten per kolom of rij. Voor een kust of oever die verschuift.
+        lw, lz, lo, ln = a.lijn
+        x0, x1, y0, y1 = int((lw - w) / (o - w) * a.pixels), int((lo - w) / (o - w) * a.pixels), int((n - ln) / (n - z) * hoog), int((n - lz) / (n - z) * hoog)
+        deel = masker[y0:y1, x0:x1]
+        staand = a.kant in ("west", "oost")
+        deel = deel if staand else deel.T
+        rijen = [(i, (r.argmax() if a.kant in ("west", "noord") else len(r) - 1 - r[::-1].argmax())) for i, r in enumerate(deel) if r.any()]
+        if len(rijen) < len(deel) * 0.7:
+            raise SystemExit("De rand is te vaak onderbroken om er een lijn van te maken.")
+        plek = ndimage.median_filter(np.array([v for _, v in rijen], float), 15)
+        paren = [((x0 + q, y0 + i) if staand else (x0 + i, y0 + q)) for (i, _), q in list(zip(rijen, plek))[::max(1, len(rijen) // 90)]]
+        punten = rond([(w + (x + 0.5) / a.pixels * (o - w), n - (y + 0.5) / hoog * (n - z)) for x, y in paren], 5)
+        bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": punten[len(punten) // 2], "ringen": [punten], "open": True}], "bron": f"Oever door ons gemeten op Sentinel-2 van {datum[2]}-{datum[1]}-{datum[0]}: bevat bewerkte Copernicus Sentinel-gegevens {datum[0]}, opname {a.scene}, https://dataspace.copernicus.eu"})
+        return
+    print(f"{datum[2]}-{datum[1]}-{datum[0]}: {km2:.1f} km² {a.meet}, {len(ringen)} ringen, {sum(map(len, ringen))} punten")
+    groot = vormen[0].representative_point()
+    bewaar(a, {"soort": "gebieden", "gebieden": [{"naam": a.id, "midden": [round(groot.x, 4), round(groot.y, 4)], "ringen": ringen, "km2": round(km2, 1)}],
+               "bron": f"{a.meet.capitalize()} door ons gemeten op Sentinel-2 van {datum[2]}-{datum[1]}-{datum[0]}: bevat bewerkte Copernicus Sentinel-gegevens {datum[0]}, opname {a.scene}, https://dataspace.copernicus.eu"})
+
+
+def geojson(a):
+    from shapely.geometry import shape
+    d = json.loads(Path(a.bestand).read_text(encoding="utf-8"))
+    rij = d["features"] if d["type"] == "FeatureCollection" else [d]
+    if a.namen:
+        rij = [f for f in rij if str(f["properties"].get(a.naamveld)) in a.namen.split(",")]
+    if not rij:
+        raise SystemExit("Er staat niets in dit bestand dat past.")
+    soort = rij[0]["geometry"]["type"]
+    if soort == "Point":
+        return bewaar(a, {"soort": "punten", "punten": rond([f["geometry"]["coordinates"] for f in rij], 4), "bron": a.bron})
+    if "LineString" in soort:
+        lijnen = [l for f in rij for l in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "LineString" else f["geometry"]["coordinates"])]
+        return bewaar(a, {"soort": "route", "punten": rond(shape({"type": "LineString", "coordinates": max(lijnen, key=len)}).simplify(a.grof).coords, 5), "stations": {}, "bron": a.bron})
+    uit = []
+    for f in rij:
+        s = shape(f["geometry"]).simplify(a.grof)
+        delen = sorted(s.geoms if hasattr(s, "geoms") else [s], key=lambda x: -x.area)
+        delen = [x for x in delen if x.area > delen[0].area * a.minst]
+        m = delen[0].representative_point()
+        uit.append({"naam": str(f["properties"].get(a.naamveld, a.id)), "midden": [round(m.x, 4), round(m.y, 4)], "ringen": [rond(r.coords[:-1], 5) for x in delen for r in (x.exterior, *x.interiors)]})
+    bewaar(a, {"soort": "gebieden", "gebieden": uit, "bron": a.bron})
+
+
+def betwist(a):
+    """Een omtrek zegt nog niet wie er gelijk heeft. Zoek de partijen en de peildatum altijd zelf na bij een nieuwsbron."""
+    import zipfile
+    import shapefile
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    ruw = zipfile.ZipFile(io.BytesIO(haal("https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_disputed_areas.zip")))
+    r = shapefile.Reader(encoding="utf-8", **{e: io.BytesIO(ruw.read(f"ne_10m_admin_0_disputed_areas.{e}")) for e in ("shp", "dbf", "shx")})
+    rij = [(x.record.as_dict(), x.shape) for x in r.iterShapeRecords()]
+    if a.namen == "?":
+        return print("\n".join(sorted({f"{d['BRK_NAME']}: {d['NOTE_BRK']}" for d, _ in rij})))
+    uit = []
+    for naam in a.namen.split(","):
+        delen = [shape(s.__geo_interface__) for d, s in rij if d["BRK_NAME"] == naam]
+        if not delen:
+            raise SystemExit(f"{naam} staat niet in de lijst. Kijk met --namen ?")
+        s = unary_union([d.buffer(0.002) for d in delen]).simplify(a.grof)
+        vlakken = sorted(getattr(s, "geoms", [s]), key=lambda x: -x.area)
+        m = vlakken[0].representative_point()
+        uit.append({"naam": naam, "midden": [round(m.x, 4), round(m.y, 4)], "ringen": [rond(v.exterior.coords[:-1]) for v in vlakken if v.area > vlakken[0].area * 0.001]})
+    bewaar(a, {"soort": "gebieden", "gebieden": uit, "bron": "Omtrek betwist gebied: Natural Earth, publiek domein, https://www.naturalearthdata.com"})
+
+
+def bevingen(a):
+    vraag = {"format": "geojson", "starttime": a.van, "endtime": a.tot, "minmagnitude": a.kracht, "orderby": "time-asc", "limit": 20000}
+    if a.vak:
+        vraag |= dict(zip(("minlongitude", "minlatitude", "maxlongitude", "maxlatitude"), a.vak))
+    rij = json.loads(haal("https://earthquake.usgs.gov/fdsnws/event/1/query", **vraag))["features"]
+    print(f"{len(rij)} aardbevingen, de zwaarste {max(f['properties']['mag'] for f in rij)}")
+    bewaar(a, {"soort": "punten", "punten": rond([f["geometry"]["coordinates"] for f in rij], 3), "kracht": [round(f["properties"]["mag"], 1) for f in rij], "bron": f"Aardbevingen van {a.van} tot {a.tot}, magnitude {a.kracht:g} en hoger: USGS Earthquake Catalog, publiek domein, https://earthquake.usgs.gov"})
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
     vak = lambda t: [float(x) for x in t.split(",")]
-    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("opname", opname), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
+    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("opname", opname), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn), ("zeeroute", zeeroute), ("vlak", vlak), ("geojson", geojson), ("bevingen", bevingen), ("betwist", betwist)):
         o = s.add_parser(naam)
         o.set_defaults(doe=doe)
         o.add_argument("aflevering")
@@ -355,6 +610,37 @@ def main():
         if naam == "lijn":
             o.add_argument("--foto", required=True)
             o.add_argument("--pixels", required=True)
+        if naam == "zeeroute":
+            o.add_argument("--via", required=True, help="lon,lat;lon,lat;... van vertrek naar aankomst, met tussenpunten als de weg bekend is")
+            o.add_argument("--dicht", default="", help=f"doorgangen die dicht zijn, uit {', '.join(DOORGANGEN)}")
+            o.add_argument("--poolzee", action="store_true", help="ook door het poolijs, alleen als het nieuws daarover gaat")
+            o.add_argument("--ruim", type=float, default=9, help="zoveel vakken van 0,1 graad blijft de lijn liefst van de kust")
+        if naam == "vlak":
+            o.add_argument("--vak", type=vak, required=True)
+            o.add_argument("--scene", required=True, help="een of meer opnamen van dezelfde dag, met komma's")
+            o.add_argument("--meet", choices=("water", "land", "brand"), required=True)
+            o.add_argument("--drempel", type=float, default=0.0)
+            o.add_argument("--raak", type=vak, help="alleen het vlak dat bij deze plek hoort")
+            o.add_argument("--pixels", type=int, default=1200)
+            o.add_argument("--lijn", type=vak, help="bewaar alleen de rand binnen dit vak als open lijn")
+            o.add_argument("--kant", choices=("noord", "oost", "zuid", "west"), default="noord", help="welke buitenrand --lijn volgt")
+            o.add_argument("--glad", type=float, default=1.2)
+            o.add_argument("--minst", type=float, default=0.01, help="kleinste deel ten opzichte van het grootste")
+        if naam == "geojson":
+            o.add_argument("--bestand", required=True)
+            o.add_argument("--bron", required=True)
+            o.add_argument("--naamveld", default="name")
+            o.add_argument("--namen")
+            o.add_argument("--grof", type=float, default=0.001)
+            o.add_argument("--minst", type=float, default=0.002)
+        if naam == "betwist":
+            o.add_argument("--namen", required=True)
+            o.add_argument("--grof", type=float, default=0.004)
+        if naam == "bevingen":
+            o.add_argument("--van", required=True)
+            o.add_argument("--tot", required=True)
+            o.add_argument("--kracht", type=float, default=5)
+            o.add_argument("--vak", type=vak)
         if naam == "verbinding":
             o.add_argument("--van", type=vak, required=True)
             o.add_argument("--naar", type=vak, required=True)

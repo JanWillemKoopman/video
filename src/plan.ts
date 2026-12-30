@@ -1,5 +1,6 @@
 import {zoekMoment, type Aflevering, type Beeld as Beeldbestand, type Inhoud, type Tijdlijn, type Venster} from './aflevering.ts';
 import {planGeluid} from './geluid.ts';
+import {geoOpKlok} from './geo/klok.ts';
 import {isActie} from './kaart/acties.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import type {GeoBestanden, Getimed} from './kaart/Kaartobjecten.tsx';
@@ -70,6 +71,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
         return {v: toon, van: Math.max(opent(v, 8), schoon && i ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
       }),
       effecten: s.effecten.map((e) => ({...e, van: Math.max(op(e.bij) - frame(e.eerder), i ? eersteStart(tijdlijn, i) : 0), tot: binnen(e.tot ? op(e.tot) : eindVenster)})),
+      geo: geoOpKlok(aflevering, tijdlijn, i),
       // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
       objecten: s.objecten.flatMap((o): Getimed[] => {
         const g = 'data' in o ? geo[o.data] : undefined;

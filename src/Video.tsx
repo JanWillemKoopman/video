@@ -60,7 +60,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
   const verhaal = aflevering.werkwijze === 3;
   const plan = useMemo(() => maakPlan(aflevering, tijdlijn, beelden, geo), [aflevering, tijdlijn, beelden, geo]);
   const lagen = useMemo(() => {
-    const ids = aflevering.scenes.flatMap((s) => s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])));
+    const ids = aflevering.scenes.flatMap((s) => [...s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])), ...s.geo.flatMap((g) => (g.soort === 'satelliet' ? g.beelden.map((b) => b.data) : []))]);
     return [...new Set(ids)].map((id) => ({id, geo: geo[id]}) as GrondLaag);
   }, [aflevering, geo]);
   const objecten = useMemo(() => plan.scenes.flatMap((s) => s.objecten), [plan]);
@@ -74,8 +74,15 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
         uit[l.id] = {hoofd: t <= 0 ? 0 : Math.min(1, 1 - Math.exp(-4.6 * t) * Math.cos(2.2 * t)), omgeving: klem((f - o.omgevingVan) / 24)};
       }
     }
+    // Meer satellietbeelden van dezelfde plek liggen in volgorde op elkaar. Elk beeld komt op zijn eigen woord.
+    for (const s of plan.scenes) for (const t of s.geo) if (t.g.soort === 'satelliet') for (const [i, b] of t.g.beelden.entries()) {
+      // Komt hetzelfde beeld in twee berichten voor, dan telt het bericht dat nu te zien is.
+      if (uit[b.data] && (f < t.van || f >= t.tot + 30)) continue;
+      const p = verloop(f, i ? t.op[b.bij] : t.van, (i ? t.op[b.bij] : t.van) + t.g.duur * FPS);
+      uit[b.data] = t.g.overgang === 'schuif' && i ? {onthuld: p} : {zicht: p};
+    }
     return uit;
-  }, [f, lagen, objecten]);
+  }, [f, lagen, objecten, plan]);
   const lens = useMemo(() => maakLens(plan.camera.stand(f / FPS)), [plan, f]);
   const laatste = plan.scenes.length - 1;
 
@@ -95,7 +102,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
   ]);
   const afsluitVan = aflevering.afsluiting ? frame(zoekMoment(tijdlijn.scenes[laatste], aflevering.afsluiting.bij)) : NOOIT;
   const titel = aflevering.opening && <Openingstitel bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} onderregel={aflevering.opening.onderregel} tot={plan.openingTot} horizon={plan.horizon} />;
-  if (verhaal) return <Verhaal aflevering={aflevering} tijdlijn={tijdlijn} plan={plan} lens={lens} lagen={lagen} grond={grond} objecten={objecten} uitgelicht={uitgelicht} data={data} zones={zones} proef={proef} />;
+  if (verhaal) return <Verhaal aflevering={aflevering} tijdlijn={tijdlijn} plan={plan} lens={lens} geo={geo} lagen={lagen} grond={grond} objecten={objecten} uitgelicht={uitgelicht} data={data} zones={zones} proef={proef} />;
   const metKop = plan.scenes.filter((s) => s.kop);
 
   return (
