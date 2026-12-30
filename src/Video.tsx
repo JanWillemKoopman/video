@@ -24,16 +24,17 @@ import {Sterren} from './lagen/Sterren.tsx';
 import {frame, maakPlan, NOOIT} from './plan.ts';
 import {kiesThema} from './themas/namen.ts';
 import {THEMAS} from './themas/register.ts';
-import type {Thema} from './themas/types.ts';
+import type {Proefgrond, Thema} from './themas/types.ts';
 import './letters.ts';
 import {FPS, kleur, letter, schaduw, veilig} from './thema.ts';
 
 export type VideoProps = {naam: string; aflevering: Aflevering | null; tijdlijn: Tijdlijn | null; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden;
   /** Naam van het thema. Leeg volgt de aflevering, en die volgt anders default. */ theme?: string;
-  /** Alleen tijdens het ontwerpen: laat zien waar de knoppen en tekst van de apps komen. */ zones?: boolean};
+  /** Alleen tijdens het ontwerpen: laat zien waar de knoppen en tekst van de apps komen. */ zones?: boolean;
+  /** Alleen in de proefbank, scripts/visuals.ts: de ondergrond en of de ondertitel meedoet. */ proef?: Proefgrond};
 
 /** Eén compositie voor elke aflevering. Alles wat verschilt komt uit het invoerbestand. */
-export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden, geo, theme, zones = false}) => {
+export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden, geo, theme, zones = false, proef}) => {
   const thema = THEMAS[kiesThema(theme, aflevering)];
   // De titel meet zijn eigen breedte, dus de letters moeten eerst geladen zijn.
   const {delayRender, continueRender} = useDelayRender();
@@ -51,10 +52,10 @@ export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beel
   if (!aflevering || !tijdlijn) throw new Error('Geen invoer. Draai eerst scripts/spraak.py voor deze aflevering.');
   if (!klaar) return null;
   if (aflevering.werkwijze !== 3 && thema !== THEMAS.default) throw new Error(`Thema ${thema.naam} hoort bij het verhaaltemplate. Deze aflevering heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
-  return <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} geo={geo} Verhaal={thema.Verhaal} data={klaar.data} zones={zones} />;
+  return <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} geo={geo} Verhaal={thema.Verhaal} data={klaar.data} zones={zones} proef={proef} />;
 };
 
-const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden; Verhaal: Thema['Verhaal']; data: unknown; zones: boolean}> = ({aflevering, tijdlijn, reeksen, beelden, geo, Verhaal, data, zones}) => {
+const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden; Verhaal: Thema['Verhaal']; data: unknown; zones: boolean; proef?: Proefgrond}> = ({aflevering, tijdlijn, reeksen, beelden, geo, Verhaal, data, zones, proef}) => {
   const f = useCurrentFrame();
   const verhaal = aflevering.werkwijze === 3;
   const plan = useMemo(() => maakPlan(aflevering, tijdlijn, beelden, geo), [aflevering, tijdlijn, beelden, geo]);
@@ -94,7 +95,7 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
   ]);
   const afsluitVan = aflevering.afsluiting ? frame(zoekMoment(tijdlijn.scenes[laatste], aflevering.afsluiting.bij)) : NOOIT;
   const titel = aflevering.opening && <Openingstitel bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} onderregel={aflevering.opening.onderregel} tot={plan.openingTot} horizon={plan.horizon} />;
-  if (verhaal) return <Verhaal aflevering={aflevering} tijdlijn={tijdlijn} plan={plan} lens={lens} lagen={lagen} grond={grond} objecten={objecten} uitgelicht={uitgelicht} data={data} zones={zones} />;
+  if (verhaal) return <Verhaal aflevering={aflevering} tijdlijn={tijdlijn} plan={plan} lens={lens} lagen={lagen} grond={grond} objecten={objecten} uitgelicht={uitgelicht} data={data} zones={zones} proef={proef} />;
   const metKop = plan.scenes.filter((s) => s.kop);
 
   return (

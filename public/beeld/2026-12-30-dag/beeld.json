@@ -65,6 +65,11 @@
     "concept": {
       "bestand": "prive/stubb-concept.jpg",
       "sha256": "4ae5a466e1ee93e22a45d4f4b1ce9799cf77588f7b00628e2955f436ef5ea79f"
+    },
+    "vrijstaand": {
+      "bestand": "prive/stubb-vrij.png",
+      "sha256": "bab6c207d320852524413678a3c1e3ee48890eccbe11740d4004554e8deaa522",
+      "van": "4ae5a466e1ee93e22a45d4f4b1ce9799cf77588f7b00628e2955f436ef5ea79f"
     }
   },
   "boekarest": {

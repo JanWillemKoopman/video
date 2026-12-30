@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
 import {leesThema} from './themas/namen.ts';
+import {beeldenVan, keur, linksVan, visualSchema, type Beeldgebruik} from './visuals/soorten.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 const standpunt = z.object({
@@ -222,6 +223,8 @@ const basisSchema = z.object({
     })).default([]),
     kaartjes: z.array(kaartje).default([]),
     vensters: z.array(venster).default([]),
+    visuals: z.array(visualSchema).default([]).describe('werkwijze 3: de beelden boven de kaart, gekozen volgens docs/visuals.md. Vervangt vensters en kaartjes'),
+    alleenKaart: z.array(z.object({bij: moment, tot: moment.optional(), waarom: z.string().min(20)})).default([]).describe('stukken waarin de kaart het hele verhaal vertelt en er bewust niets boven staat'),
     objecten: z.array(object).default([]),
     geluiden: z.array(geluid).default([]),
     accent: z.array(z.string()).default([]).describe('werkwijze 3: woorden die in de ondertitel een kleur krijgen, hooguit een paar per bericht'),
@@ -259,6 +262,7 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   }
   // Alles van na de drie versies van 29 december volgt het vaste format, ook als iemand de werkwijze vergeet.
   if (a.datum > '2026-12-29' && (a.werkwijze < 2 || !a.regie)) fout('Een nieuwe aflevering heeft "regie": true en "werkwijze": 3 nodig.');
+  if (a.werkwijze === 3 && a.datum > '2026-12-30' && a.scenes.some((s) => s.vensters.length || s.kaartjes.length)) fout('Een nieuwe aflevering gebruikt "visuals" in plaats van vensters en kaartjes, zie docs/visuals.md.');
   // Vanaf 2027 is alles Engels en volgt het verhaaltemplate.
   if (a.datum > '2026-12-31' && a.werkwijze !== 3) fout('Een nieuwe aflevering volgt het Engelse verhaaltemplate met "werkwijze": 3.');
   if (a.datum > '2026-12-29' && a.scenes.some((s) => s.geluiden.some((g) => 'sterkte' in g))) fout('Een nieuwe aflevering kiest uit de vaste geluiden woosh, tik en puls.');
@@ -307,7 +311,7 @@ type Actie = NonNullable<z.infer<typeof accent>['actie']>;
 export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], actie: Actie, bij: string): {eerder: number; later: number} | undefined {
   const op = (o?: {eerder?: number}) => o && {eerder: o.eerder ?? 0, later: 0};
   if (actie === 'camera') return op(s.camera.find((c) => c.op === bij) && {});
-  if (actie === 'venster') return op([...s.vensters, ...s.kaartjes.filter((k) => k.soort === 'bronkaart')].find((v) => v.bij === bij));
+  if (actie === 'venster') return op([...s.vensters, ...s.visuals, ...s.kaartjes.filter((k) => k.soort === 'bronkaart')].find((v) => v.bij === bij));
   if (actie === 'detail') {
     const naar = s.vensters.find((v) => v.naar?.bij === bij)?.naar;
     // De kring verschijnt pas als het beeld er bijna is, en dat is het moment van de tik.
@@ -332,12 +336,18 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
   if (a.taal !== 'en') fout('Het verhaaltemplate is Engels. Zet "taal" op "en".');
   if (a.slot || a.afsluiting) fout('Het verhaaltemplate eindigt met "volg", zonder "slot" of "afsluiting".');
   if (!a.volg) fout('Leg in "volg" vast op welk woord het volgscherm begint.');
+  if (a.scenes.flatMap((s) => s.visuals).filter((v) => 'groot' in v && v.groot).length > 1) fout('Hooguit één foto of clip per film mag groot.');
   for (const s of a.scenes) {
     if (a.soort === 'nieuws' && (!s.verhaal || !s.handeling)) fout(`Bericht "${s.id}" mist verhaal of handeling. Schrijf op wat er eerst te zien is, wat er verandert en hoe het eindigt.`);
     for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);
     const acties = s.objecten.filter((o) => ACTIES.includes(o.soort));
     if (acties.length < 2) fout(`Bericht "${s.id}" heeft ${acties.length} animatie${acties.length === 1 ? '' : 's'} op de kaart. Een verhaal heeft er minstens twee: iets komt aan of gebeurt, en daarna het gevolg.`);
-    if (!s.vensters.length && !s.kaartjes.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Zet er een foto, clip, headline, getal of grafiek naast.`);
+    if (!s.vensters.length && !s.kaartjes.length && !s.visuals.length && !s.alleenKaart.length) fout(`Bericht "${s.id}" heeft geen tweede beeld. Kies een visual uit docs/visuals.md of leg in "alleenKaart" vast waarom de kaart genoeg vertelt.`);
+    if (s.visuals.length && (s.vensters.length || s.kaartjes.length)) fout(`Bericht "${s.id}" gebruikt visuals en ook vensters of kaartjes. Kies alles uit de visuals.`);
+    for (const v of s.visuals) {
+      for (const m of keur(v)) fout(`Visual "${v.soort}" in "${s.id}": ${m}.`);
+      if (a.soort === 'nieuws') for (const u of linksVan(v)) if (!s.bronnen.some((b) => b.url === u)) fout(`Visual "${v.soort}" in "${s.id}": ${u} staat niet bij de bronnen van dit bericht.`);
+    }
     for (const k of s.kaartjes) {
       if (!['headline', 'cijfer', 'grafiek'].includes(k.soort)) fout(`Kaart "${k.soort}" in "${s.id}" bestaat niet in het verhaaltemplate. Kies headline, cijfer of grafiek.`);
       if (k.soort === 'headline' && !k.kop.includes(k.markeer)) fout(`Headline in "${s.id}": "${k.markeer}" staat niet letterlijk in de kop.`);
@@ -379,9 +389,13 @@ export type Beeld = {soort: 'foto' | 'video' | 'proef'; breedte: number; hoogte:
   /** Het originele geluid van een clip, alleen als een venster daarom vraagt. */ geluid?: string;
   /** Eerste acht tekens van de sha256. Hoort gelijk te zijn aan uitsnedeVoor van het venster. */ versie?: string;
   /** Het echte beeld in een conceptversie, terwijl de vrijgave nog openstaat. */ concept?: string;
+  /** Het portret of voorwerp zonder achtergrond, als dat is uitgeknipt. */ vrij?: {pad: string};
+  /** Hoogte van de geluidsgolf, van 0 tot 1, uit het echte geluid van de clip. */ golf?: number[]; /** Lengte van dat geluid in seconden. */ duur?: number;
   /** Alleen bij een proefvenster: het gekozen beeld mag of kan nog niet getoond worden. */
   proef?: {status: string; toont: string; herkomst: string}};
 export type Kaartobject = z.infer<typeof object>;
+/** Alle beelden van een bericht, uit vensters én visuals, met wat er bij de voorbereiding over bekend moet zijn. */
+export const beeldgebruik = (s: Pick<Aflevering['scenes'][number], 'vensters' | 'visuals'>): (Beeldgebruik & Partial<Pick<Venster, 'gebruik' | 'gebruikReden'>>)[] => [...s.vensters, ...s.visuals.flatMap(beeldenVan)];
 export type Scene = Aflevering['scenes'][number];
 
 export type Woord = {woord: string; begin: number; eind: number};

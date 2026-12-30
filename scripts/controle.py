@@ -92,7 +92,8 @@ else:
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
-    gekozen = {v["beeld"] for s in aflevering["scenes"] for v in s.get("vensters", [])}
+    gebruikt = lambda s: {v["beeld"] for v in s.get("vensters", [])} | {x["beeld"] for v in s.get("visuals", []) for x in (v, v.get("links"), v.get("rechts")) if isinstance(x, dict) and x.get("beeld")}
+    gekozen = set().union(*(gebruikt(s) for s in aflevering["scenes"]))
     if gekozen:
         alles = json.loads((BASIS / "public" / "werk" / naam / "beeld.json").read_text(encoding="utf-8"))
         wacht = sorted(b for b in gekozen if alles.get(b, {}).get("soort") == "proef" or alles.get(b, {}).get("concept"))
@@ -113,7 +114,7 @@ else:
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
             toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or (6 if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
-        zonder = [s["id"] for s in nieuws if not any(v["beeld"] in klaar or v["beeld"] in wacht for v in s["vensters"])]
+        zonder = [s["id"] for s in nieuws if not any(b in klaar or b in wacht for b in gebruikt(s))]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film, band(naam, thema))
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))

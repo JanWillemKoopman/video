@@ -6,12 +6,13 @@
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {REGISTER, SOORTEN, keur, leestijd, visualSchema, type Soort, type Visual} from '../src/visuals/soorten.ts';
 import {maakOverzicht} from './bronnenlijst.ts';
 import {leesBeelden} from './voorbereiden.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {werkwijze?: number; selectie?: {berichten?: number}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
-  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
+  scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; visuals?: Record<string, unknown>[]; alleenKaart?: {bij: string; tot?: string; waarom: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
@@ -59,6 +60,47 @@ scenes.forEach((s, i) => {
 console.log('');
 
 const letOp: string[] = [];
+
+/** De gekozen visuals onder elkaar, met de reden en de leestijd. Mist er iets, dan staat de volgende stap uit het ontwerp erbij. */
+const seconde = (i: number, woord: string) => {
+  const s = scenes[i];
+  if (gemeten) return zoekMoment(gemeten.scenes[i], woord);
+  const alles = (s.zinnen ?? []).map((z) => z.tekst).join(' ');
+  const plek = woord === 'begin' ? 0 : woord === 'eind' ? alles.length : alles.toLowerCase().indexOf(woord.toLowerCase());
+  return plek < 0 ? NaN : duren.slice(0, i).reduce((t, d) => t + d, a.aanloop ?? 0.6) + (duren[i] * plek) / Math.max(1, alles.length);
+};
+const gekozen: {i: number; soort: Soort}[] = [];
+if (scenes.some((s) => s.visuals?.length)) console.log('Visuals boven de kaart');
+scenes.forEach((s, i) => {
+  const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(ruw), van: seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15)}));
+  rij.forEach(({ruw, uitslag, van}, k) => {
+    const soort = ruw.soort as Soort;
+    const naamVan = `Bericht ${i + 1}, visual "${ruw.soort}" op "${ruw.bij}"`;
+    if (!REGISTER[soort]) return void letOp.push(`${naamVan} bestaat niet. Kies uit ${SOORTEN.join(', ')}.`);
+    gekozen.push({i, soort});
+    const tot = Math.min(ruw.tot ? seconde(i, String(ruw.tot)) : Infinity, rij[k + 1]?.van ?? Infinity, seconde(i, 'eind'));
+    const fouten = uitslag.success ? keur(uitslag.data as Visual) : uitslag.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`);
+    const duur = tot - van;
+    const nodig = uitslag.success ? leestijd(uitslag.data as Visual) : NaN;
+    console.log(`${i + 1}. ${van.toFixed(1)}–${tot.toFixed(1)} s ${REGISTER[soort].naam}. ${ruw.waarom ?? 'WAAROM ONTBREEKT'}`);
+    if (Number.isNaN(duur)) letOp.push(`${naamVan} verwijst naar een woord dat niet in de tekst staat.`);
+    const terug = REGISTER[soort].terugval;
+    if (fouten.length) letOp.push(`${naamVan}: ${fouten.join('; ')}. Nodig is ${REGISTER[soort].nodig}. Zijn die gegevens er niet, neem dan ${terug === 'kaart' ? 'alleen de kaart' : `"${terug}" (${REGISTER[terug].nodig})`}.`);
+    else if (duur < nodig) letOp.push(`${naamVan} staat ${duur.toFixed(1)} s in beeld en vraagt ongeveer ${nodig.toFixed(1)} s. ${duur < nodig * 0.8 ? 'Dat is te kort. ' : ''}Kort in, begin eerder of kies een vorm die sneller leest.`);
+  });
+  for (const k of s.alleenKaart ?? []) console.log(`${i + 1}. vanaf ${seconde(i, k.bij).toFixed(1)} s Alleen kaart. ${k.waarom}`);
+  if (rij.length > 3) letOp.push(`Bericht ${i + 1} heeft ${rij.length} visuals. Wat kan de kaart zelf vertellen?`);
+});
+if (gekozen.length) {
+  console.log('');
+  gekozen.forEach((g, k) => { if (k && gekozen[k - 1].soort === g.soort) letOp.push(`Twee keer "${g.soort}" achter elkaar, in bericht ${gekozen[k - 1].i + 1} en ${g.i + 1}. Is dat bedoeld?`); });
+  const telling = new Map<Soort, number>();
+  for (const g of gekozen) telling.set(g.soort, (telling.get(g.soort) ?? 0) + 1);
+  for (const [soort, n] of telling) if (n > 2 && soort !== 'foto' && soort !== 'video') letOp.push(`"${soort}" komt ${n} keer voor. Vertelt een andere vorm een van die momenten beter?`);
+  const getallen = gekozen.filter((g) => REGISTER[g.soort].groep === 'cijfer').length;
+  if (getallen > 4) letOp.push(`Er staan ${getallen} getallen in de film. Welke onthoudt de kijker echt?`);
+  if (new Set(gekozen.map((g) => g.soort)).size < 4 && gekozen.length > 6) letOp.push('De film gebruikt minder dan vier verschillende vormen. Kijk met docs/visuals.md of de inhoud om iets anders vraagt.');
+}
 scenes.forEach((s, i) => {
   if (!acties[i].length) letOp.push(`Bericht ${i + 1} heeft geen animatie op de kaart. ${s.zonderKaartactie ? 'Is er echt geen plek of handeling om na te spelen?' : 'Kies of bouw er een, zie docs/regie.md.'}`);
   const zelfde = scenes.findIndex((_, j) => j < i && acties[j].length > 0 && acties[j].join() === acties[i].join());
@@ -83,7 +125,7 @@ scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {
 }));
 if (scenes.length > 2 && scenes[1].overgang?.soort && scenes.slice(1).every((s) => s.overgang?.soort === scenes[1].overgang!.soort)) letOp.push(`Elke overgang is "${scenes[1].overgang.soort}".`);
 // Een bron die al eerder is gebruikt, wijst op terugkerend nieuws. Dan moet er een nieuwe ontwikkeling zijn.
-for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.json') && b !== `${naam}.json`)) {
+for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.json') && b !== `${naam}.json` && b !== `${a.basis}.json`)) {
   const eerder = lees<Concept & {soort: string; proefscene?: unknown}>(`afleveringen/${bestand}`);
   if (eerder.soort !== 'nieuws' || eerder.proefscene) continue;
   for (const s of scenes) if (s.bronnen?.some((b) => eerder.scenes?.some((e) => e.bronnen?.some((x) => x.url === b.url)))) letOp.push(`"${s.id}" gebruikt een bron die ook in ${bestand.replace('.json', '')} stond. Wat is er sindsdien nieuw?`);

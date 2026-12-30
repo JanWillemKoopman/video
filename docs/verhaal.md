@@ -38,22 +38,18 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 - Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
 - De camera duwt en draait na aankomst vanzelf door. Geef alleen een `zweef` als het rustiger moet.
-- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie. Een aflevering die zakt, wordt niet gerenderd.
+- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie. Een aflevering die zakt, wordt niet gerenderd.
 
 ## Het tweede beeld
 
-Onder de kaart staat altijd iets extra's. Wissel de vormen af en verander op het woord waar het om gaat.
+Boven de kaart verschijnt een visual, zoals een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`.
 
-| Vorm | Wanneer | In het bestand |
-| --- | --- | --- |
-| Clip of foto | De echte plek, gebeurtenis of persoon | `vensters` |
-| Getal | Het getal wordt uitgesproken. Het telt op en vervangt het venster | `kaartjes` met `cijfer` |
-| Headline | Een bron zegt het. Letterlijk de gepubliceerde kop, alleen Engels of Nederlands | `kaartjes` met `headline` |
-| Grafiek | Een echte vergelijking met hooguit zes balken en volledige cijfers | `kaartjes` met `grafiek` |
-
-- De headline schuift boven het venster of het getal. Hij bedekt dan een deel van de kaart, dus zet hem niet op het hoogtepunt van de animatie.
+- De kaart blijft altijd rondom zichtbaar. Er is nooit een vlak over de volle breedte of onderkant.
 - Tel nooit een selectie op tot een grafiek. Drie landen noemen betekent niet dat er drie tegen zijn.
 - Archiefbeeld krijgt `"label": "File"` met zo mogelijk het jaar in `uitleg`. Beeld dat alleen het onderwerp toont, krijgt `"Illustrative image"`.
+- Een headline is letterlijk de gepubliceerde kop, alleen Engels of Nederlands.
+
+Afleveringen tot en met 30 december 2026 gebruiken nog `vensters` en `kaartjes`. Die blijven werken.
 
 ## Vaste indeling
 
@@ -63,7 +59,7 @@ Dit is de indeling van `default`. Het thema `NOS` heeft een eigen indeling, zie 
 | --- | --- |
 | Bovenaan | Ondertitel, hooguit drie woorden tegelijk. Het volgende woord is grijs, woorden uit `accent` zijn oranje |
 | Midden | De handeling op de kaart. De camera zet de plek vanzelf op 36 procent van de hoogte |
-| Onder het midden | Headline en venster, of getal of grafiek |
+| Onder het midden | De visual, los boven de kaart |
 | Onderaan | Leeg, daar staan de knoppen en tekst van de app |
 
 Er staat geen kop boven een bericht. `kop` blijft wel verplicht voor de bronnenlijst en het overzicht. Namen van landen en plaatsen staan in `markeringen`, een stad met `"klein": true`.

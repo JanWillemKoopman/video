@@ -1,5 +1,6 @@
-import {isStandaard, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
+import {beeldgebruik, isStandaard, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
 import type {Themanaam} from '../src/themas/namen.ts';
+import {beeldenVan, REGISTER, type Visual} from '../src/visuals/soorten.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
 const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
@@ -33,7 +34,7 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
     for (const b of s.bronnen) r.push(`- ${b.soort === 'primair' ? 'Primaire bron' : 'Nieuwsmedium'}, ${b.uitgever}: [${b.titel}](${b.url}), gepubliceerd ${datum(b.gepubliceerd)}${b.opmerking ? `. ${b.opmerking}` : ''}`);
     r.push('');
   }
-  const gebruikt = a.scenes.flatMap((s) => s.vensters.map((v) => ({scene: s.kop ?? s.id, label: v.label, id: v.beeld}))).filter((v, i, rij) => klaar[v.id] && !inConcept(klaar[v.id]) && lijst[v.id] && rij.findIndex((x) => x.id === v.id) === i);
+  const gebruikt = a.scenes.flatMap((s) => beeldgebruik(s).map((v) => ({scene: s.kop ?? s.id, label: v.label, id: v.beeld}))).filter((v, i, rij) => klaar[v.id] && !inConcept(klaar[v.id]) && lijst[v.id] && rij.findIndex((x) => x.id === v.id) === i);
   if (gebruikt.length) {
     r.push('## Foto en video', '');
     for (const {scene, label, id} of gebruikt) {
@@ -51,13 +52,13 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   return r.join('\n');
 };
 
-type Concept = {scenes?: {id?: string; kop?: string; keuze?: {door?: string}; zinnen?: {tekst: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; vensters?: {beeld: string}[]}[]};
+type Concept = {scenes?: {id?: string; kop?: string; keuze?: {door?: string}; zinnen?: {tekst: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; vensters?: {beeld: string}[]; visuals?: Partial<Visual>[]}[]};
 /** De aflevering als één geheel, één regel per bericht. Werkt ook als het bestand nog niet af is. */
 export const maakOverzicht = (a: Concept, lijst: Record<string, Beeldregel>, duren: number[], antwoorden: (number | undefined)[] = []) => {
   const cel = (t?: string) => (t ?? '').replace(/[|\n]/g, ' ').trim() || 'nog open';
   return ['| Nr | Gekozen door | Kop | Eerste zin | Eerste beeld | Verandering | Bronbeeld | Slotbeeld | Antwoord na | Duur |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
     ...(a.scenes ?? []).map((s, i) => {
-      const b = [...new Set((s.vensters ?? []).map((v) => v.beeld))].map((id) => (lijst[id] ? `${lijst[id].toont ?? lijst[id].titel}. ${statusTekst(lijst[id])}` : `${id}, nog niet vastgelegd`));
+      const b = [...new Set([...(s.vensters ?? []).map((v) => v.beeld), ...(s.visuals ?? []).flatMap((v) => beeldenVan(v as Visual).map((x) => x.beeld))])].map((id) => (lijst[id] ? `${lijst[id].toont ?? lijst[id].titel}. ${statusTekst(lijst[id])}` : `${id}, nog niet vastgelegd`));
       return `| ${[i + 1, s.keuze?.door === 'gebruiker' ? 'jou' : cel(s.keuze?.door), cel(s.kop), cel(s.zinnen?.[0]?.tekst), cel(s.handeling?.eerst), cel(s.handeling?.verandert), cel(b.join(' en ')), cel(s.handeling?.eind), antwoorden[i] === undefined ? 'nog open' : `${antwoorden[i]!.toFixed(1)} s`, `${duren[i].toFixed(1)} s`].join(' | ')} |`;
     })].join('\n');
 };
@@ -67,8 +68,9 @@ export const maakStoryboard = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<
   const tijd = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
   const r = [`# Storyboard bij ${a.titel}`, '', ...(isStandaard(a) ? [maakOverzicht(a, lijst, tijdlijn.scenes.map((t) => t.eind - t.begin), a.scenes.map((s, i) => s.verhaal?.antwoordBij && zoekMoment(tijdlijn.scenes[i], s.verhaal.antwoordBij) - tijdlijn.scenes[i].begin).map((x) => x || undefined)), ''] : [])];
   a.scenes.forEach((s, i) => {
-    if (!s.draaiboek.length || !inBeeld(a).includes(s)) return;
     const t = tijdlijn.scenes[i];
+    if (s.visuals.length && inBeeld(a).includes(s)) r.push(`## Visuals bij ${s.kop ?? s.id}`, '', '| Tijd | Visual | Waarom |', '| --- | --- | --- |', ...s.visuals.map((v) => `| ${tijd(zoekMoment(t, v.bij))} | ${REGISTER[v.soort].nr}. ${REGISTER[v.soort].naam} | ${v.waarom} |`), ...s.alleenKaart.map((k) => `| ${tijd(zoekMoment(t, k.bij))} | Alleen kaart | ${k.waarom} |`), '');
+    if (!s.draaiboek.length || !inBeeld(a).includes(s)) return;
     r.push(`## ${s.kop ?? s.id} (${tijd(t.begin)} tot ${tijd(t.eind)})`, '', ...(s.idee ? [s.idee, ''] : []),
       ...(s.verhaal ? [`- Mogelijke kijkersvraag: ${s.verhaal.vraag}`, `- Verrassend feit: ${s.verhaal.feit}`, `- Direct gevolg: ${s.verhaal.gevolg}`, `- De stem opent met: ${s.verhaal.opening}`,
         ...(s.verhaal.moment ? [`- Het moment: ${s.verhaal.moment}`] : []), ...(s.verhaal.antwoordBij ? [`- Antwoord bij "${s.verhaal.antwoordBij}" (${tijd(zoekMoment(t, s.verhaal.antwoordBij))})`] : []), ...(s.verhaal.speelrichting ? [`- Speelrichting: ${s.verhaal.speelrichting}. Gevoel: ${s.verhaal.gevoel}`] : [])] : []),
@@ -81,7 +83,7 @@ export const maakStoryboard = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<
 
 /** Eén compact blok per gekozen beeld: wat het toont, waar het staat, wie het maakte en welk stuk is gebruikt. */
 export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<string, Beeldregel>, klaar: Record<string, Beeld>, publicatie: boolean, weg: string[] = []) => {
-  const rijen = inBeeld(a).flatMap((s) => s.vensters.map((v) => ({s, v, b: lijst[v.beeld] as Beeldregel | undefined, tijd: tijdlijn.scenes[a.scenes.indexOf(s)]})));
+  const rijen = inBeeld(a).flatMap((s) => [...s.vensters, ...s.visuals.flatMap((x) => beeldenVan(x).map((b) => ({...b, bij: x.bij, tot: x.tot, eerder: x.eerder, gebruik: 'beeld' as const, gebruikReden: undefined})))].map((v) => ({s, v, b: lijst[v.beeld] as Beeldregel | undefined, tijd: tijdlijn.scenes[a.scenes.indexOf(s)]})));
   const maker = (b: Beeldregel) => [b.maker, b.persbureau].filter(Boolean).join(', ') || 'maker onbekend';
   const open = rijen.filter(({v, b}, i) => v.gebruik === 'beeld' && !(b && isVrij(b) && !inConcept(klaar[v.beeld])) && rijen.findIndex((x) => x.v.beeld === v.beeld) === i);
   const r = [`# Beeldverslag bij ${a.titel}`, '', publicatie ? 'Publicatieversie. Elk beeld is vrijgegeven of heeft een passende licentie.' : 'Conceptversie, niet bedoeld om te publiceren.', '', '## Toestemming die jij nog regelt', ''];
@@ -98,7 +100,7 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
       ...(b.artikel ? [`- Getoond door: ${b.artikel.uitgever}, ${datum(b.artikel.gepubliceerd)}`] : []),
       `- Maker: ${maker(b)}${b.vroegsteBron ? `. Vroegst gevonden bron: ${b.vroegsteBron}` : ''}`,
       ...(b.soort === 'video' ? [`- Fragment: ${b.fragment ? fragmentTekst(b.fragment) : b.bewerking}`] : []),
-      ...(b.archief || b.datumOpname || v.label === 'Archiefbeeld' ? [`- Opname: ${b.datumOpname || 'datum onbekend'}${b.archief ? `. ${b.archief}` : ''}`] : []),
+      ...(b.archief || b.datumOpname || v.label === 'Archiefbeeld' || v.label === 'File' ? [`- Opname: ${b.datumOpname || 'datum onbekend'}${b.archief ? `. ${b.archief}` : ''}`] : []),
       `- In de film: ${van.toFixed(1)} tot ${tot.toFixed(1)} s, ${v.gebruik === 'alternatief' ? `als alternatief. ${v.gebruikReden}` : klaar[v.beeld]?.soort === 'proef' ? 'als proefvenster' : klaar[v.beeld]?.concept ? 'als gemerkt concept' : 'het beeld zelf'}`,
       `- Waarom: ${b.reden}`, '');
   });

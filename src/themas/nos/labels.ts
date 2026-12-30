@@ -3,12 +3,12 @@ import {bol, maakLens, projecteer, type Lens} from '../../kaart/projectie.ts';
 import {tussenpunt} from '../../kaart/verhaal.ts';
 import {stempelHoogte, sterplekken} from './objecten.ts';
 import {vlagVan} from './vlag.ts';
-import type {Regie} from './regie.ts';
+import type {Getoond} from '../../visuals/plan.ts';
 import {FPS} from '../../maten.ts';
 import type {Plan} from '../../plan.ts';
 import {codeVan, type Atlas} from './atlas.ts';
 import type {Nadruk} from './nadruk.ts';
-import {letter, maten, zone} from './tokens.ts';
+import {letter, maten, raster, zone} from './tokens.ts';
 
 /**
  * Plaatst alle namen op de kaart, één keer vooraf voor de hele film. Een naam krijgt één vaste kant en vaste momenten
@@ -23,7 +23,9 @@ export type Label = {
   /** Midden van de naam, gerekend vanaf de plek op de kaart. */ dx: number; dy: number; beurten: [number, number][];
 };
 const STAP = 3;
-const ONDER = 930;
+/** Hoe hoog een visual boven de gewone kaarten uitkomt, in pixels vanaf zijn onderkant. */
+const hoogteVan = ({v}: Getoond) => (['portret', 'duo', 'quote', 'object'].includes(v.soort) ? raster.hoogst : v.soort === 'video' || v.soort === 'foto' ? (v.groot ? 640 : 'bijschrift' in v && v.bijschrift ? 600 : 575) : 0);
+const ONDER = raster.namen;
 /** Onderkant van de openingskop. */
 export const OPENING = 420;
 const raakt = (a: Doos, b: Doos, lucht = 8) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
@@ -47,7 +49,8 @@ const doosVan = (l: Label, lens: Lens): Doos | null => {
   const ruim = l.soort === 'land' ? 130 : 0;
   if (q.punt[0] < 24 - ruim || q.punt[0] > 1056 + ruim || q.punt[1] < zone.boven - 20 - ruim || q.punt[1] > ONDER + ruim) return null;
   if (l.soort !== 'land' && (x - w < 24 || x + w > 1056 || y - h < zone.boven - 20 || y + h > ONDER)) return null;
-  return [x - w, y - h, x + w, y + h];
+  // De stip links van een plaatsnaam hoort bij de ruimte die hij inneemt.
+  return [x - w - (l.soort === 'contextstad' ? 24 : 0), y - h, x + w, y + h];
 };
 
 /** Plaats van de voorwerpen op de kaart, zodat een naam er niet onder of overheen komt. */
@@ -78,7 +81,7 @@ const kanten = (soort: Label['soort'], b: number, h: number): Punt[] => soort ==
   ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
   : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
 
-export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], regie: Regie): Label[] => {
+export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], visuals: Getoond[]): Label[] => {
   const x = document.createElement('canvas').getContext('2d')!;
   const meet = (tekst: string, maat: number, dikte: number, spatie = 0) => {
     x.font = `${dikte} ${maat}px ${letter.familie}`;
@@ -90,14 +93,18 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const f = i * STAP;
     const lens = maakLens(plan.camera.stand(f / FPS));
     const vast: Doos[] = [];
+    const dicht: Doos[] = [];
     if (aflevering.opening && f < plan.openingTot) vast.push([0, 0, 1000, OPENING]);
     if (plan.tekens.some((t) => f >= t.van && f < t.tot)) vast.push([40, 140, 250, 350]);
-    // De lijn van een venster naar zijn plek op de kaart.
-    for (const h of regie.hoofd) if (h.soort === 'venster' && h.opzet === 'plek' && h.plek && f >= h.van && f < h.tot) {
-      const p = projecteer(lens, bol(...h.plek));
-      if (p) vast.push([p[0] - 5, p[1] + 14, p[0] + 5, 1000]);
+    for (const h of visuals) if (f >= h.van - 6 && f < h.tot) {
+      // De lijn van een visual naar zijn plek op de kaart.
+      const p = h.anker && projecteer(lens, bol(...h.anker));
+      if (p) vast.push([p[0] - 5, p[1] + 14, p[0] + 5, ONDER]);
+      // Een persoon of staande foto komt hoger dan de gewone kaarten.
+      const hoogte = hoogteVan(h);
+      if (raster.visual - hoogte < ONDER) dicht.push([raster.links, raster.visual - hoogte, raster.links + raster.breed, 1920]);
     }
-    return {f, lens, vast, zacht: voorwerpen(plan, f, lens)};
+    return {f, lens, vast: [...vast, ...dicht], dicht, zacht: voorwerpen(plan, f, lens)};
   });
   const klaar: {label: Label; dozen: (Doos | null)[]}[] = [];
 
@@ -113,7 +120,8 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
         if (b.f < van || b.f >= tot) return null;
         const d = doosVan(label, b.lens);
         telt++;
-        if (!d) {
+        // Een naam half achter een visual is erger dan even geen naam.
+        if (!d || b.dicht.some((v) => raakt(d, v, 0))) {
           som += 0.8;
           return null;
         }

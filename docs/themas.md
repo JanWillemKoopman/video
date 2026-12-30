@@ -62,16 +62,17 @@ Schrijf nooit `theme === 'NOS'` in gedeelde code. Is er een verschil nodig, geef
 | Snelheid van bewegingen | `beweging` |
 | Wanneer een land kleur krijgt | `nadruk.ts` |
 | Welke namen op de kaart staan en waar | `labels.ts` |
-| Wat er onderin staat en hoe groot | `regie.ts` |
+| Plaats, letter, kleur en schaduw van de visuals | `visualstijl` in `tokens.ts` |
+| De 36 visuals zelf | `src/visuals/`, gedeeld met `default`, zie `docs/visuals.md` |
 | Tekening van lijnen, zones, gebouwen, stempels en materialen | `objecten.ts` |
-| Ondertitel, vensters, artikel, getal, begin en slot | `Lagen.tsx` |
+| Ondertitel, begin, tekens en slot | `Lagen.tsx` |
 | De vectorkaart zelf | `Kaart.tsx` en `scripts/atlas.py` |
 
 ### Vaste keuzes van NOS
 
-- **Het scherm heeft twee helften.** Boven de kaart, onder het beeld of een effen wit vlak met een getal of artikel. De ondertitel staat op de naad en verspringt nooit.
-- **Eén hoofdbeeld tegelijk.** Het vorige is weg voordat het volgende komt. Bij een artikel maakt een foto ruimte.
-- **Vijf indelingen voor beeld**, vanzelf gekozen op vorm, aard en duur. Echt beeld van de gebeurtenis vult de onderste helft (`breed`). Archiefbeeld en illustraties staan altijd in een venster (`standaard`, `groot`). Staand beeld houdt zijn vorm (`staand`). Noemt de titel een stad die op de kaart staat, dan wijst een lijn ernaar (`plek`).
+- **De kaart vult altijd het hele scherm.** Een visual ligt er los bovenop, met kaart aan alle kanten. Links en rechts blijft minstens vijf procent vrij en een visual is hooguit een derde van de hoogte.
+- **De ondertitel staat onder de visual** en verspringt nooit, ook niet als er alleen kaart is.
+- **Eén visual tegelijk.** De vorige is weg voordat de volgende komt.
 - **Rood is het onderwerp**, geen schuld. Het eerste land van een bericht is rood, een tweede blauwgrijs en de Europese Unie lichtblauw. Twee landen die samen bij de Unie worden gevierd zijn allebei rood. Van dichtbij wordt de tint lichter.
 - **Een vlag** staat klein naast de landnaam en vult nooit het land.
 - **Namen** worden één keer vooraf voor de hele film geplaatst. Een naam houdt zijn kant en verdwijnt voordat hij iets raakt. Zo knippert er niets, ook als frames los van elkaar worden gerenderd.
@@ -109,4 +110,4 @@ Bekeken in december 2026, als beeld en niet alleen als tekst.
 | Instagram van NOS op 3 | Deels, alleen het openbare overzicht | |
 | youtube.com/@nosop3 | Leeg kanaal van iemand anders | |
 
-De letter van de NOS is commercieel. `Figtree` (SIL Open Font License) komt er na vergelijking het dichtst bij en wordt lokaal meegeleverd.
+De letter van de NOS is commercieel. De film gebruikt `Inter` (SIL Open Font License), de letter uit de 36 ontwerpen van de designer. Hij wordt lokaal meegeleverd. De twee helften van NOS Stories zijn op verzoek van de gebruiker losgelaten voor de doorlopende kaart.

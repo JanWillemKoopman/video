@@ -33,7 +33,7 @@ for s, t in zip(a["scenes"], tijdlijn["scenes"]):
     momenten = {round(moment(t, r["op"]) + 0.35, 2): r["kijker"] for r in s.get("draaiboek", [])}
     if not s.get("draaiboek"):
         # Het verhaaltemplate heeft geen los draaiboek. Elke handeling op de kaart is dan een moment.
-        for o in s.get("objecten", []) + s.get("kaartjes", []) + s.get("vensters", []):
+        for o in s.get("objecten", []) + s.get("kaartjes", []) + s.get("vensters", []) + s.get("visuals", []):
             tijd = round(moment(t, o.get("raakBij") or o["bij"]) + 0.6, 2)
             if all(abs(tijd - m) > 0.7 for m in momenten):
                 momenten[tijd] = o.get("vorm") or o.get("beeld") or o["soort"]
@@ -46,10 +46,13 @@ for s, t in zip(a["scenes"], tijdlijn["scenes"]):
         print(f"{s['id']}: antwoord na {moment(t, antwoord) - t['begin']:.1f} s")
     # Alles wat op een woord verandert telt mee, ook als het niet in het draaiboek staat.
     nieuw = {t["begin"], t["eind"]}
-    for lijst in ("camera", "markeringen", "uitlichten", "kaartjes", "vensters", "objecten"):
+    for lijst in ("camera", "markeringen", "uitlichten", "kaartjes", "vensters", "visuals", "objecten"):
         for o in s.get(lijst, []):
             velden = [v for k, v in o.items() if k in ("op", "bij", "onthulBij", "dooftBij", "stilBij", "herstelBij", "overzichtBij", "onderregelBij", "tot")]
-            velden += [x["bij"] for k in ("punten", "jaren") for x in o.get(k, []) if x.get("bij")] + ([o["naar"]["bij"]] if lijst == "vensters" and "naar" in o else [])
+            velden += [x["bij"] for k in ("punten", "jaren") for x in o.get(k, []) if x.get("bij")] + ([o["naar"]["bij"]] if lijst in ("vensters", "visuals") and "naar" in o else [])
+            if lijst == "visuals":
+                # Elk los onderdeel van een grafiek of tijdlijn kan op zijn eigen woord verschijnen.
+                velden += [x["bij"] for v in o.values() for x in (v if isinstance(v, list) else [v]) if isinstance(x, dict) and x.get("bij")]
             nieuw |= {moment(t, v) for v in velden}
     tijden = sorted(nieuw)
     for b, e in zip(tijden, tijden[1:]):

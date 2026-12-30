@@ -1,6 +1,6 @@
 # Voorstel: een bibliotheek van visuals boven één doorlopende kaart
 
-Status: ontwerp, nog niet gebouwd. Dit bestand beschrijft een keuze die nog moet worden goedgekeurd. Wat nu geldt, staat in `docs/verhaal.md` en `docs/themas.md`.
+Status: vervangen op 30 december 2026. De gebruiker leverde 36 ontwerpen van een designer aan. Die zijn gebouwd en staan in `docs/visuals.md`. De doorlopende kaart, de ondertitel onder het beeld en de leestijden uit dit voorstel zijn overgenomen. Dit bestand blijft staan als analyse van de oude situatie.
 
 Gemeten aan `2026-12-30-dag` in het thema NOS. Tijden komen uit de vastgelegde stem, vlakken uit `src/themas/nos/regie.ts`. In dit voorstel heet een template een **visual**, omdat verhaaltemplate en thema al iets anders betekenen.
 

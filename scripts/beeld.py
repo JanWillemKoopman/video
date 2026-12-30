@@ -13,6 +13,7 @@ post, YouTube-video of ooggetuigenbeeld gaat dus zo:
     python scripts/beeld.py kandidaat 2026-12-29 brand --artikel https://... --uitgever "..." --titel "..." \\
         --gepubliceerd 2026-12-27 --url https://...jpg --toont "..." --onderschrift "..." --maker "..." \\
         --persbureau "..." --credit "..." --breedte 1600 --hoogte 1067 --reden "..."
+    python scripts/beeld.py vrijstaand 2026-12-29 minister --vak 0.4,0,0.8,1  (knipt een persoon uit voor portret, duo en quote)
     Bij een clip hoort --soort video met --fragment 0:42-0:48, of --fragment onbekend als je de clip niet kon bekijken.
     python scripts/beeld.py toestemming 2026-12-29 brand gevraagd --datum 2026-12-29
     python scripts/beeld.py toestemming 2026-12-29 brand verleend --datum 2026-12-30 --door "..." --bewijs "..." --bestand foto.jpg
@@ -491,6 +492,54 @@ def toestemming(a):
     schrijf(pad, lijst)
 
 
+MODEL = ("https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx", "01eb6a29a5c4d8edb30b56adad9bb3a2a0535338e480724a213e0acfd2d1c73c")
+
+
+def vrijstaand(a):
+    """Knipt een persoon uit de vastgelegde foto, voor de visuals portret, duo en quote. Alleen de achtergrond verdwijnt, de persoon blijft zoals hij is."""
+    import urllib.request
+    import numpy as np
+    import onnxruntime
+    from PIL import Image, ImageFilter
+    pad = lijstpad(a.editie)
+    lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+    if a.id not in lijst or lijst[a.id].get("soort") == "video":
+        raise SystemExit(f"'{a.id}' is geen vastgelegde foto van deze editie.")
+    b = lijst[a.id]
+    vast = b if b.get("bestand") else b.get("concept")
+    if not vast or not (pad.parent / vast["bestand"]).exists():
+        raise SystemExit("Van deze foto is hier geen bestand. Leg hem eerst vast met --bestand.")
+    bron = pad.parent / vast["bestand"]
+    model = Path.home() / ".cache" / "nl60" / "u2net_human_seg.onnx"
+    if not model.exists():
+        model.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(MODEL[0], model)
+    if hashlib.sha256(model.read_bytes()).hexdigest() != MODEL[1]:
+        model.unlink()
+        raise SystemExit("Het uitknipmodel is niet het vastgelegde bestand. Probeer het opnieuw.")
+    foto = Image.open(bron).convert("RGB")
+    l, t, r, o = (float(x) for x in a.vak.split(","))
+    foto = foto.crop((round(l * foto.width), round(t * foto.height), round(r * foto.width), round(o * foto.height)))
+    x = np.asarray(foto.resize((320, 320), Image.LANCZOS), dtype=np.float32)
+    x = (x / max(x.max(), 1e-6) - np.array([0.485, 0.456, 0.406], dtype=np.float32)) / np.array([0.229, 0.224, 0.225], dtype=np.float32)
+    sessie = onnxruntime.InferenceSession(str(model), providers=["CPUExecutionProvider"])
+    m = sessie.run(None, {sessie.get_inputs()[0].name: x.transpose(2, 0, 1)[None]})[0][0, 0]
+    m = (m - m.min()) / max(m.max() - m.min(), 1e-6)
+    masker = Image.fromarray((m * 255).astype("uint8")).resize(foto.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(foto.width / 400))
+    # Halfdoorzichtige randen van het kleine masker worden strakker, zodat er geen waas van de achtergrond meekomt.
+    masker = masker.point(lambda v: max(0, min(255, round((v - 110) * 255 / 90))))
+    vak = masker.point(lambda v: 255 if v > 128 else 0).getbbox()
+    if not vak:
+        raise SystemExit("Er is geen persoon gevonden. Kies met --vak een kleiner deel van de foto.")
+    uit = foto.convert("RGBA")
+    uit.putalpha(masker)
+    naam = str(Path(vast["bestand"]).with_name(f"{a.id}-vrij.png"))
+    uit.crop(vak).save(pad.parent / naam)
+    b["vrijstaand"] = {"bestand": naam, "sha256": hashlib.sha256((pad.parent / naam).read_bytes()).hexdigest(), "van": hashlib.sha256(bron.read_bytes()).hexdigest()}
+    schrijf(pad, lijst)
+    print(f"Uitgeknipt: {pad.parent / naam}, {vak[2] - vak[0]} bij {vak[3] - vak[1]}. Bekijk de randen zelf. Zijn ze niet schoon, haal \"vrijstaand\" dan weg uit beeld.json, de foto komt dan in een kader.")
+
+
 def controleer(a):
     pad = lijstpad(a.editie)
     lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
@@ -564,6 +613,11 @@ t.add_argument("--start", help="begin in seconden, standaard het vastgelegde fra
 t.add_argument("--duur")
 t.add_argument("--repo-mag", action="store_true", help="de toestemming geldt ook voor plaatsing in deze openbare repository")
 t.set_defaults(doe=toestemming)
+v = s.add_parser("vrijstaand")
+v.add_argument("editie")
+v.add_argument("id")
+v.add_argument("--vak", default="0,0,1,1", help="deel van de foto als links,boven,rechts,onder tussen 0 en 1. Neem de persoon ruim, zonder andere mensen")
+v.set_defaults(doe=vrijstaand)
 c = s.add_parser("controleer")
 c.add_argument("editie")
 c.set_defaults(doe=controleer)

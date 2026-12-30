@@ -1,6 +1,7 @@
 import {zoekActie, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from './aflevering.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {FPS} from './maten.ts';
+import {beeldenVan, IS_GETAL} from './visuals/soorten.ts';
 
 /**
  * De vaste geluidseffecten. Zelf opgewekt met scripts/geluid.py en lokaal bewaard in public/geluid/, dus elke render heeft ze.
@@ -25,7 +26,7 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
   const klanken = a.scenes.map((s) => s.geluiden.flatMap((g) => ('sterkte' in g ? [] : [g])));
   const pad = klanken.some((k) => k.some((g) => g.actie === 'camera')) ? maakCamerapad(a, tijdlijn) : undefined;
   const praat = tijdlijn.scenes.flatMap((s) => s.zinnen.map((z): [number, number] => [frame(z.begin), frame(z.eind)]));
-  const bronnen = a.scenes.flatMap((s, i) => s.vensters.flatMap((v): Bronklank[] => {
+  const bronnen = a.scenes.flatMap((s, i) => [...s.vensters, ...s.visuals.flatMap((v) => beeldenVan(v).map((b) => ({...b, bij: v.bij, tot: v.tot, eerder: v.eerder})))].flatMap((v): Bronklank[] => {
     const geluid = beelden[v.beeld]?.geluid;
     if (!v.bronGeluid || !geluid) return [];
     const van = Math.max(0, frame(zoekMoment(tijdlijn.scenes[i], v.bij)) - frame(v.eerder));
@@ -59,6 +60,7 @@ const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Br
   for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) zet(a.scenes[v.scene].id, 'woosh', v.op, v.van);
   a.scenes.forEach((s, i) => {
     for (const k of s.kaartjes) zet(s.id, k.soort === 'headline' ? 'tik' : 'puls', k.bij, zoekMoment(tijdlijn.scenes[i], k.bij) - k.eerder);
+    for (const v of s.visuals) zet(s.id, IS_GETAL(v.soort) ? 'puls' : 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
     for (const v of s.vensters) zet(s.id, 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
   });
   // Nooit twee accenten binnen een halve seconde en nooit door het geluid van een clip heen.

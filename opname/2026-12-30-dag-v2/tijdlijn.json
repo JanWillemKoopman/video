@@ -1,0 +1,1205 @@
+{
+ "vingerafdruk": "5ca6a7f031f46877fb5282f7afd2e8ec48ebb2dbf5846a0dc27400f85f76a733",
+ "stem": "en_US-norman-medium",
+ "duur": 72.346,
+ "scenes": [
+  {
+   "id": "finland",
+   "begin": 0.25,
+   "eind": 13.98,
+   "zinnen": [
+    {
+     "tekst": "Last week, a Russian missile flew into Finland, until a fighter jet shot it down.",
+     "begin": 0.25,
+     "eind": 5.037,
+     "woorden": [
+      {
+       "woord": "Last",
+       "begin": 0.3,
+       "eind": 0.671
+      },
+      {
+       "woord": "week,",
+       "begin": 0.753,
+       "eind": 1.043
+      },
+      {
+       "woord": "a",
+       "begin": 1.415,
+       "eind": 1.461
+      },
+      {
+       "woord": "Russian",
+       "begin": 1.542,
+       "eind": 1.809
+      },
+      {
+       "woord": "missile",
+       "begin": 1.856,
+       "eind": 2.227
+      },
+      {
+       "woord": "flew",
+       "begin": 2.262,
+       "eind": 2.448
+      },
+      {
+       "woord": "into",
+       "begin": 2.483,
+       "eind": 2.622
+      },
+      {
+       "woord": "Finland,",
+       "begin": 2.657,
+       "eind": 3.063
+      },
+      {
+       "woord": "until",
+       "begin": 3.342,
+       "eind": 3.562
+      },
+      {
+       "woord": "a",
+       "begin": 3.609,
+       "eind": 3.644
+      },
+      {
+       "woord": "fighter",
+       "begin": 3.678,
+       "eind": 3.98
+      },
+      {
+       "woord": "jet",
+       "begin": 4.038,
+       "eind": 4.236
+      },
+      {
+       "woord": "shot",
+       "begin": 4.282,
+       "eind": 4.468
+      },
+      {
+       "woord": "it",
+       "begin": 4.503,
+       "eind": 4.572
+      },
+      {
+       "woord": "down.",
+       "begin": 4.596,
+       "eind": 4.921
+      }
+     ]
+    },
+    {
+     "tekst": "Now Putin says he regrets it, and blames a technical fault.",
+     "begin": 5.297,
+     "eind": 8.413,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 5.347,
+       "eind": 5.544
+      },
+      {
+       "woord": "Putin",
+       "begin": 5.579,
+       "eind": 5.834
+      },
+      {
+       "woord": "says",
+       "begin": 5.869,
+       "eind": 6.078
+      },
+      {
+       "woord": "he",
+       "begin": 6.113,
+       "eind": 6.206
+      },
+      {
+       "woord": "regrets",
+       "begin": 6.252,
+       "eind": 6.612
+      },
+      {
+       "woord": "it,",
+       "begin": 6.67,
+       "eind": 6.786
+      },
+      {
+       "woord": "and",
+       "begin": 7.007,
+       "eind": 7.112
+      },
+      {
+       "woord": "blames",
+       "begin": 7.146,
+       "eind": 7.425
+      },
+      {
+       "woord": "a",
+       "begin": 7.448,
+       "eind": 7.483
+      },
+      {
+       "woord": "technical",
+       "begin": 7.529,
+       "eind": 7.901
+      },
+      {
+       "woord": "fault.",
+       "begin": 7.947,
+       "eind": 8.273
+      }
+     ]
+    },
+    {
+     "tekst": "But one missile expert says the route looks planned.",
+     "begin": 8.673,
+     "eind": 11.297,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 8.707,
+       "eind": 8.835
+      },
+      {
+       "woord": "one",
+       "begin": 8.893,
+       "eind": 9.044
+      },
+      {
+       "woord": "missile",
+       "begin": 9.079,
+       "eind": 9.427
+      },
+      {
+       "woord": "expert",
+       "begin": 9.485,
+       "eind": 9.834
+      },
+      {
+       "woord": "says",
+       "begin": 9.868,
+       "eind": 10.089
+      },
+      {
+       "woord": "the",
+       "begin": 10.124,
+       "eind": 10.217
+      },
+      {
+       "woord": "route",
+       "begin": 10.24,
+       "eind": 10.46
+      },
+      {
+       "woord": "looks",
+       "begin": 10.507,
+       "eind": 10.693
+      },
+      {
+       "woord": "planned.",
+       "begin": 10.786,
+       "eind": 11.157
+      }
+     ]
+    },
+    {
+     "tekst": "So was it an accident, or a test?",
+     "begin": 11.557,
+     "eind": 13.72,
+     "woorden": [
+      {
+       "woord": "So",
+       "begin": 11.607,
+       "eind": 11.758
+      },
+      {
+       "woord": "was",
+       "begin": 11.793,
+       "eind": 11.897
+      },
+      {
+       "woord": "it",
+       "begin": 11.932,
+       "eind": 11.979
+      },
+      {
+       "woord": "an",
+       "begin": 12.037,
+       "eind": 12.118
+      },
+      {
+       "woord": "accident,",
+       "begin": 12.164,
+       "eind": 12.64
+      },
+      {
+       "woord": "or",
+       "begin": 12.977,
+       "eind": 13.058
+      },
+      {
+       "woord": "a",
+       "begin": 13.081,
+       "eind": 13.105
+      },
+      {
+       "woord": "test?",
+       "begin": 13.151,
+       "eind": 13.592
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eu20",
+   "begin": 13.98,
+   "eind": 26.157,
+   "zinnen": [
+    {
+     "tekst": "On Friday, Bulgaria and Romania celebrate twenty years in the European Union.",
+     "begin": 13.98,
+     "eind": 18.531,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 14.015,
+       "eind": 14.172
+      },
+      {
+       "woord": "Friday,",
+       "begin": 14.172,
+       "eind": 14.696
+      },
+      {
+       "woord": "Bulgaria",
+       "begin": 14.696,
+       "eind": 15.22
+      },
+      {
+       "woord": "and",
+       "begin": 15.22,
+       "eind": 15.377
+      },
+      {
+       "woord": "Romania",
+       "begin": 15.377,
+       "eind": 15.901
+      },
+      {
+       "woord": "celebrate",
+       "begin": 15.901,
+       "eind": 16.477
+      },
+      {
+       "woord": "twenty",
+       "begin": 16.477,
+       "eind": 16.844
+      },
+      {
+       "woord": "years",
+       "begin": 16.844,
+       "eind": 17.105
+      },
+      {
+       "woord": "in",
+       "begin": 17.105,
+       "eind": 17.263
+      },
+      {
+       "woord": "the",
+       "begin": 17.263,
+       "eind": 17.367
+      },
+      {
+       "woord": "European",
+       "begin": 17.367,
+       "eind": 17.944
+      },
+      {
+       "woord": "Union.",
+       "begin": 17.944,
+       "eind": 18.415
+      }
+     ]
+    },
+    {
+     "tekst": "Since they joined, their economies have grown by about half.",
+     "begin": 18.791,
+     "eind": 21.581,
+     "woorden": [
+      {
+       "woord": "Since",
+       "begin": 18.841,
+       "eind": 19.062
+      },
+      {
+       "woord": "they",
+       "begin": 19.097,
+       "eind": 19.201
+      },
+      {
+       "woord": "joined,",
+       "begin": 19.236,
+       "eind": 19.619
+      },
+      {
+       "woord": "their",
+       "begin": 19.677,
+       "eind": 19.874
+      },
+      {
+       "woord": "economies",
+       "begin": 19.898,
+       "eind": 20.292
+      },
+      {
+       "woord": "have",
+       "begin": 20.339,
+       "eind": 20.467
+      },
+      {
+       "woord": "grown",
+       "begin": 20.501,
+       "eind": 20.745
+      },
+      {
+       "woord": "by",
+       "begin": 20.768,
+       "eind": 20.873
+      },
+      {
+       "woord": "about",
+       "begin": 20.908,
+       "eind": 21.07
+      },
+      {
+       "woord": "half.",
+       "begin": 21.105,
+       "eind": 21.465
+      }
+     ]
+    },
+    {
+     "tekst": "Now others want in. Montenegro is closest. Ukraine is trying too.",
+     "begin": 21.841,
+     "eind": 25.897,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 21.891,
+       "eind": 22.088
+      },
+      {
+       "woord": "others",
+       "begin": 22.135,
+       "eind": 22.39
+      },
+      {
+       "woord": "want",
+       "begin": 22.437,
+       "eind": 22.657
+      },
+      {
+       "woord": "in.",
+       "begin": 22.715,
+       "eind": 22.971
+      },
+      {
+       "woord": "Montenegro",
+       "begin": 23.122,
+       "eind": 23.667
+      },
+      {
+       "woord": "is",
+       "begin": 23.714,
+       "eind": 23.783
+      },
+      {
+       "woord": "closest.",
+       "begin": 23.83,
+       "eind": 24.387
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 24.596,
+       "eind": 25.003
+      },
+      {
+       "woord": "is",
+       "begin": 25.026,
+       "eind": 25.107
+      },
+      {
+       "woord": "trying",
+       "begin": 25.153,
+       "eind": 25.42
+      },
+      {
+       "woord": "too.",
+       "begin": 25.444,
+       "eind": 25.78
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turkey",
+   "begin": 26.157,
+   "eind": 39.991,
+   "zinnen": [
+    {
+     "tekst": "The EU wants public money to go to cars made in Europe.",
+     "begin": 26.157,
+     "eind": 29.163,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 26.203,
+       "eind": 26.389
+      },
+      {
+       "woord": "EU",
+       "begin": 26.424,
+       "eind": 26.691
+      },
+      {
+       "woord": "wants",
+       "begin": 26.714,
+       "eind": 26.923
+      },
+      {
+       "woord": "public",
+       "begin": 26.981,
+       "eind": 27.306
+      },
+      {
+       "woord": "money",
+       "begin": 27.387,
+       "eind": 27.631
+      },
+      {
+       "woord": "to",
+       "begin": 27.677,
+       "eind": 27.747
+      },
+      {
+       "woord": "go",
+       "begin": 27.794,
+       "eind": 27.933
+      },
+      {
+       "woord": "to",
+       "begin": 27.968,
+       "eind": 28.037
+      },
+      {
+       "woord": "cars",
+       "begin": 28.084,
+       "eind": 28.351
+      },
+      {
+       "woord": "made",
+       "begin": 28.386,
+       "eind": 28.641
+      },
+      {
+       "woord": "in",
+       "begin": 28.676,
+       "eind": 28.746
+      },
+      {
+       "woord": "Europe.",
+       "begin": 28.78,
+       "eind": 29.117
+      }
+     ]
+    },
+    {
+     "tekst": "Turkey builds cars for Europe too, but could be left out.",
+     "begin": 29.423,
+     "eind": 32.721,
+     "woorden": [
+      {
+       "woord": "Turkey",
+       "begin": 29.447,
+       "eind": 29.714
+      },
+      {
+       "woord": "builds",
+       "begin": 29.749,
+       "eind": 30.062
+      },
+      {
+       "woord": "cars",
+       "begin": 30.108,
+       "eind": 30.41
+      },
+      {
+       "woord": "for",
+       "begin": 30.503,
+       "eind": 30.631
+      },
+      {
+       "woord": "Europe",
+       "begin": 30.666,
+       "eind": 30.875
+      },
+      {
+       "woord": "too,",
+       "begin": 30.91,
+       "eind": 31.223
+      },
+      {
+       "woord": "but",
+       "begin": 31.595,
+       "eind": 31.85
+      },
+      {
+       "woord": "could",
+       "begin": 31.873,
+       "eind": 31.966
+      },
+      {
+       "woord": "be",
+       "begin": 32.001,
+       "eind": 32.071
+      },
+      {
+       "woord": "left",
+       "begin": 32.105,
+       "eind": 32.303
+      },
+      {
+       "woord": "out.",
+       "begin": 32.361,
+       "eind": 32.593
+      }
+     ]
+    },
+    {
+     "tekst": "It fears car exports to the EU will drop by more than half.",
+     "begin": 32.981,
+     "eind": 36.452,
+     "woorden": [
+      {
+       "woord": "It",
+       "begin": 33.016,
+       "eind": 33.085
+      },
+      {
+       "woord": "fears",
+       "begin": 33.166,
+       "eind": 33.55
+      },
+      {
+       "woord": "car",
+       "begin": 33.596,
+       "eind": 33.805
+      },
+      {
+       "woord": "exports",
+       "begin": 33.828,
+       "eind": 34.293
+      },
+      {
+       "woord": "to",
+       "begin": 34.362,
+       "eind": 34.42
+      },
+      {
+       "woord": "the",
+       "begin": 34.455,
+       "eind": 34.606
+      },
+      {
+       "woord": "EU",
+       "begin": 34.629,
+       "eind": 34.943
+      },
+      {
+       "woord": "will",
+       "begin": 35.024,
+       "eind": 35.117
+      },
+      {
+       "woord": "drop",
+       "begin": 35.14,
+       "eind": 35.407
+      },
+      {
+       "woord": "by",
+       "begin": 35.442,
+       "eind": 35.57
+      },
+      {
+       "woord": "more",
+       "begin": 35.605,
+       "eind": 35.732
+      },
+      {
+       "woord": "than",
+       "begin": 35.767,
+       "eind": 35.86
+      },
+      {
+       "woord": "half.",
+       "begin": 35.895,
+       "eind": 36.359
+      }
+     ]
+    },
+    {
+     "tekst": "A business leader warns: then we may choose Made in Turkey.",
+     "begin": 36.712,
+     "eind": 39.731,
+     "woorden": [
+      {
+       "woord": "A",
+       "begin": 36.759,
+       "eind": 36.793
+      },
+      {
+       "woord": "business",
+       "begin": 36.863,
+       "eind": 37.269
+      },
+      {
+       "woord": "leader",
+       "begin": 37.374,
+       "eind": 37.594
+      },
+      {
+       "woord": "warns:",
+       "begin": 37.629,
+       "eind": 37.885
+      },
+      {
+       "woord": "then",
+       "begin": 37.954,
+       "eind": 38.129
+      },
+      {
+       "woord": "we",
+       "begin": 38.152,
+       "eind": 38.279
+      },
+      {
+       "woord": "may",
+       "begin": 38.314,
+       "eind": 38.419
+      },
+      {
+       "woord": "choose",
+       "begin": 38.454,
+       "eind": 38.732
+      },
+      {
+       "woord": "Made",
+       "begin": 38.755,
+       "eind": 39.034
+      },
+      {
+       "woord": "in",
+       "begin": 39.092,
+       "eind": 39.173
+      },
+      {
+       "woord": "Turkey.",
+       "begin": 39.197,
+       "eind": 39.591
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "begin": 39.991,
+   "eind": 54.895,
+   "zinnen": [
+    {
+     "tekst": "After the pandemic, EU countries borrowed money together.",
+     "begin": 39.991,
+     "eind": 43.185,
+     "woorden": [
+      {
+       "woord": "After",
+       "begin": 40.038,
+       "eind": 40.282
+      },
+      {
+       "woord": "the",
+       "begin": 40.316,
+       "eind": 40.398
+      },
+      {
+       "woord": "pandemic,",
+       "begin": 40.421,
+       "eind": 40.897
+      },
+      {
+       "woord": "EU",
+       "begin": 41.361,
+       "eind": 41.617
+      },
+      {
+       "woord": "countries",
+       "begin": 41.663,
+       "eind": 42.023
+      },
+      {
+       "woord": "borrowed",
+       "begin": 42.093,
+       "eind": 42.348
+      },
+      {
+       "woord": "money",
+       "begin": 42.418,
+       "eind": 42.592
+      },
+      {
+       "woord": "together.",
+       "begin": 42.627,
+       "eind": 43.045
+      }
+     ]
+    },
+    {
+     "tekst": "This week came the last big payout: thirty-three billion euros for Italy, Romania and Slovakia.",
+     "begin": 43.445,
+     "eind": 49.482,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 43.491,
+       "eind": 43.677
+      },
+      {
+       "woord": "week",
+       "begin": 43.735,
+       "eind": 43.898
+      },
+      {
+       "woord": "came",
+       "begin": 43.921,
+       "eind": 44.118
+      },
+      {
+       "woord": "the",
+       "begin": 44.153,
+       "eind": 44.223
+      },
+      {
+       "woord": "last",
+       "begin": 44.292,
+       "eind": 44.617
+      },
+      {
+       "woord": "big",
+       "begin": 44.826,
+       "eind": 45.012
+      },
+      {
+       "woord": "payout:",
+       "begin": 45.047,
+       "eind": 45.372
+      },
+      {
+       "woord": "thirty-three",
+       "begin": 45.453,
+       "eind": 45.941
+      },
+      {
+       "woord": "billion",
+       "begin": 45.987,
+       "eind": 46.312
+      },
+      {
+       "woord": "euros",
+       "begin": 46.336,
+       "eind": 46.963
+      },
+      {
+       "woord": "for",
+       "begin": 47.032,
+       "eind": 47.16
+      },
+      {
+       "woord": "Italy,",
+       "begin": 47.195,
+       "eind": 47.566
+      },
+      {
+       "woord": "Romania",
+       "begin": 47.938,
+       "eind": 48.484
+      },
+      {
+       "woord": "and",
+       "begin": 48.553,
+       "eind": 48.704
+      },
+      {
+       "woord": "Slovakia.",
+       "begin": 48.727,
+       "eind": 49.354
+      }
+     ]
+    },
+    {
+     "tekst": "In Italy, it helped build railways.",
+     "begin": 49.742,
+     "eind": 51.936,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 49.777,
+       "eind": 49.858
+      },
+      {
+       "woord": "Italy,",
+       "begin": 49.963,
+       "eind": 50.288
+      },
+      {
+       "woord": "it",
+       "begin": 50.624,
+       "eind": 50.671
+      },
+      {
+       "woord": "helped",
+       "begin": 50.694,
+       "eind": 50.938
+      },
+      {
+       "woord": "build",
+       "begin": 50.961,
+       "eind": 51.17
+      },
+      {
+       "woord": "railways.",
+       "begin": 51.216,
+       "eind": 51.809
+      }
+     ]
+    },
+    {
+     "tekst": "Paying it back takes until twenty fifty-eight.",
+     "begin": 52.196,
+     "eind": 54.635,
+     "woorden": [
+      {
+       "woord": "Paying",
+       "begin": 52.243,
+       "eind": 52.463
+      },
+      {
+       "woord": "it",
+       "begin": 52.498,
+       "eind": 52.603
+      },
+      {
+       "woord": "back",
+       "begin": 52.637,
+       "eind": 52.835
+      },
+      {
+       "woord": "takes",
+       "begin": 52.881,
+       "eind": 53.253
+      },
+      {
+       "woord": "until",
+       "begin": 53.288,
+       "eind": 53.531
+      },
+      {
+       "woord": "twenty",
+       "begin": 53.566,
+       "eind": 53.833
+      },
+      {
+       "woord": "fifty-eight.",
+       "begin": 53.891,
+       "eind": 54.495
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ukraine",
+   "begin": 54.895,
+   "eind": 70.746,
+   "zinnen": [
+    {
+     "tekst": "Russia hit Ukraine's power grid again. Kyiv says over four hundred thousand homes went dark.",
+     "begin": 54.895,
+     "eind": 59.763,
+     "woorden": [
+      {
+       "woord": "Russia",
+       "begin": 54.945,
+       "eind": 55.259
+      },
+      {
+       "woord": "hit",
+       "begin": 55.293,
+       "eind": 55.549
+      },
+      {
+       "woord": "Ukraine's",
+       "begin": 55.665,
+       "eind": 56.141
+      },
+      {
+       "woord": "power",
+       "begin": 56.245,
+       "eind": 56.489
+      },
+      {
+       "woord": "grid",
+       "begin": 56.547,
+       "eind": 56.698
+      },
+      {
+       "woord": "again.",
+       "begin": 56.745,
+       "eind": 57.139
+      },
+      {
+       "woord": "Kyiv",
+       "begin": 57.232,
+       "eind": 57.406
+      },
+      {
+       "woord": "says",
+       "begin": 57.441,
+       "eind": 57.673
+      },
+      {
+       "woord": "over",
+       "begin": 57.755,
+       "eind": 57.964
+      },
+      {
+       "woord": "four",
+       "begin": 57.987,
+       "eind": 58.231
+      },
+      {
+       "woord": "hundred",
+       "begin": 58.289,
+       "eind": 58.521
+      },
+      {
+       "woord": "thousand",
+       "begin": 58.567,
+       "eind": 58.869
+      },
+      {
+       "woord": "homes",
+       "begin": 58.904,
+       "eind": 59.136
+      },
+      {
+       "woord": "went",
+       "begin": 59.159,
+       "eind": 59.334
+      },
+      {
+       "woord": "dark.",
+       "begin": 59.368,
+       "eind": 59.682
+      }
+     ]
+    },
+    {
+     "tekst": "In one city, two hundred twenty-three miners got stuck underground. All of them made it out.",
+     "begin": 60.023,
+     "eind": 64.493,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 60.07,
+       "eind": 60.162
+      },
+      {
+       "woord": "one",
+       "begin": 60.186,
+       "eind": 60.325
+      },
+      {
+       "woord": "city,",
+       "begin": 60.383,
+       "eind": 60.72
+      },
+      {
+       "woord": "two",
+       "begin": 60.952,
+       "eind": 61.08
+      },
+      {
+       "woord": "hundred",
+       "begin": 61.103,
+       "eind": 61.323
+      },
+      {
+       "woord": "twenty-three",
+       "begin": 61.347,
+       "eind": 61.823
+      },
+      {
+       "woord": "miners",
+       "begin": 61.869,
+       "eind": 62.194
+      },
+      {
+       "woord": "got",
+       "begin": 62.229,
+       "eind": 62.392
+      },
+      {
+       "woord": "stuck",
+       "begin": 62.426,
+       "eind": 62.67
+      },
+      {
+       "woord": "underground.",
+       "begin": 62.693,
+       "eind": 63.274
+      },
+      {
+       "woord": "All",
+       "begin": 63.425,
+       "eind": 63.564
+      },
+      {
+       "woord": "of",
+       "begin": 63.599,
+       "eind": 63.657
+      },
+      {
+       "woord": "them",
+       "begin": 63.692,
+       "eind": 63.843
+      },
+      {
+       "woord": "made",
+       "begin": 63.878,
+       "eind": 64.017
+      },
+      {
+       "woord": "it",
+       "begin": 64.04,
+       "eind": 64.087
+      },
+      {
+       "woord": "out.",
+       "begin": 64.121,
+       "eind": 64.4
+      }
+     ]
+    },
+    {
+     "tekst": "Now a two-day truce should begin, and fourteen hundred prisoners are being swapped.",
+     "begin": 64.753,
+     "eind": 68.89,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 64.803,
+       "eind": 64.966
+      },
+      {
+       "woord": "a",
+       "begin": 64.989,
+       "eind": 65.035
+      },
+      {
+       "woord": "two-day",
+       "begin": 65.07,
+       "eind": 65.395
+      },
+      {
+       "woord": "truce",
+       "begin": 65.43,
+       "eind": 65.79
+      },
+      {
+       "woord": "should",
+       "begin": 65.825,
+       "eind": 66.022
+      },
+      {
+       "woord": "begin,",
+       "begin": 66.057,
+       "eind": 66.475
+      },
+      {
+       "woord": "and",
+       "begin": 66.637,
+       "eind": 66.742
+      },
+      {
+       "woord": "fourteen",
+       "begin": 66.777,
+       "eind": 67.16
+      },
+      {
+       "woord": "hundred",
+       "begin": 67.195,
+       "eind": 67.427
+      },
+      {
+       "woord": "prisoners",
+       "begin": 67.473,
+       "eind": 67.949
+      },
+      {
+       "woord": "are",
+       "begin": 67.984,
+       "eind": 68.077
+      },
+      {
+       "woord": "being",
+       "begin": 68.1,
+       "eind": 68.309
+      },
+      {
+       "woord": "swapped.",
+       "begin": 68.344,
+       "eind": 68.75
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for more.",
+     "begin": 69.15,
+     "eind": 70.486,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 69.185,
+       "eind": 69.626
+      },
+      {
+       "woord": "for",
+       "begin": 69.731,
+       "eind": 69.963
+      },
+      {
+       "woord": "more.",
+       "begin": 70.021,
+       "eind": 70.346
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

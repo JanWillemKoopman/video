@@ -1,7 +1,16 @@
+import {leestijd, momentenVan} from './visuals/soorten.ts';
 import {ACTIES, objectMomenten, zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 
 /** Grenzen van het verhaaltemplate in seconden, afgeleid van de geanalyseerde voorbeelden. Zie docs/verhaal.md. */
 export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling: 1.2};
+
+/** Hoe lang elke visual van een bericht echt te zien is, tot de volgende begint, en hoeveel leestijd hij vraagt. */
+export const leesduur = (a: Aflevering, t: Tijdlijn, i: number) => {
+  const tijd = t.scenes[i];
+  const einde = a.volg && i === a.scenes.length - 1 ? zoekMoment(tijd, a.volg.bij) : tijd.eind;
+  const rij = a.scenes[i].visuals.map((v) => ({v, van: Math.max(0, zoekMoment(tijd, v.bij) - v.eerder), tot: v.tot ? zoekMoment(tijd, v.tot) : einde})).sort((x, y) => x.van - y.van);
+  return rij.map(({v, van, tot}, k) => ({soort: v.soort, van, nodig: leestijd(v), duur: Math.min(tot, (rij[k + 1]?.van ?? Infinity) - 0.13) - van}));
+};
 
 /**
  * Rekent vóór de render na of het beeld nergens stilvalt. Drie dingen tellen: er staat bijna altijd een tweede beeld,
@@ -18,10 +27,13 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     const tijd = t.scenes[i];
     const op = (m: string) => zoekMoment(tijd, m);
     const duur = (o: {bij: string; eerder: number; tot?: string}): [number, number] => [op(o.bij) - o.eerder, o.tot ? op(o.tot) : tijd.eind];
-    for (const o of [...s.vensters, ...s.kaartjes]) tweede.push(duur(o));
+    for (const o of [...s.vensters, ...s.kaartjes, ...s.visuals]) tweede.push(duur(o));
+    for (const o of s.alleenKaart) tweede.push([op(o.bij), o.tot ? op(o.tot) : tijd.eind]);
+    for (const {soort, nodig, duur: d} of leesduur(a, t, i)) if (d < 0.8 * nodig) uit.push(`${s.id}: visual "${soort}" staat ${d.toFixed(1)} s in beeld en heeft ongeveer ${nodig.toFixed(1)} s nodig om te lezen.`);
     for (const o of s.objecten) if ('bij' in o && (ACTIES.includes(o.soort) || o.soort === 'vlag')) handeling.push(duur(o));
     nieuw.push(...s.camera.map((c) => op(c.op)));
     for (const o of [...s.vensters, ...s.kaartjes, ...s.objecten, ...s.markeringen, ...s.tekens]) if ('bij' in o) nieuw.push(op(o.bij) - ('eerder' in o ? o.eerder : 0));
+    nieuw.push(...s.visuals.map((v) => op(v.bij) - v.eerder), ...s.visuals.flatMap(momentenVan).map(op));
     nieuw.push(...s.objecten.flatMap(objectMomenten).map(op));
   });
   const waar = (s: number) => a.scenes[Math.max(0, t.scenes.findLastIndex((x) => x.begin <= s))].id;

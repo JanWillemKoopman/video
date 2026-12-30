@@ -1,0 +1,36 @@
+{
+  "mijnwerkers": {
+    "soort": "foto",
+    "breedte": 604,
+    "hoogte": 1000,
+    "titel": "Lachende mijnwerkers met helmlampen lopen de mijn in Kryvyi Rih uit",
+    "toont": "Lachende mijnwerkers met helmlampen lopen de mijn in Kryvyi Rih uit",
+    "bronpagina": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-miners-trapped-us-christmas-ceasefire-prisoner-swap-rcna617019",
+    "bestandsUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_fit-1500w,f_jpg,q_auto:best/rockcms/2026-12/261230-ukraine-miners-rs-8f1761.jpg",
+    "artikel": {
+      "url": "https://www.nbcnews.com/world/ukraine/ukraine-russia-war-miners-trapped-us-christmas-ceasefire-prisoner-swap-rcna617019",
+      "titel": "Massive prisoner swap begins as Russia batters Ukraine ahead of holiday truce",
+      "uitgever": "NBC News",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "Miners in Kryvyi Rih were evacuated, following strikes which caused a power blackout across the entire city.",
+    "maker": "",
+    "persbureau": "State Emergency Service of Ukraine",
+    "credit": "State Emergency Service of Ukraine",
+    "datumOpname": "",
+    "archief": "",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Dit is de redding zelf. Het vervangt in deze versie de archieffoto van een schachttoren uit 2010, waarvan de maker onbekend is en die niet per se de getroffen mijn toont. Alleen het linkerdeel van de collage is gebruikt",
+    "vastgelegd": "2026-12-30",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/mijnwerkers-concept.jpg",
+      "sha256": "b9cdd3aab29d1843b4cacbb744262b219097af4032c5b81fc5768aa91ce49054"
+    }
+  }
+}

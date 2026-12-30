@@ -42,6 +42,6 @@ De juiste regel staat ook onder in de bronnenlijst van elke aflevering.
 ## Overige onderdelen
 
 - Stem `nl_NL-pim-medium`: dataset CC0. Piper zelf valt onder GPL 3 en wordt alleen als gereedschap gebruikt.
-- Lettertypen Barlow, Barlow Condensed en Figtree: SIL Open Font License.
+- Lettertypen Barlow, Barlow Condensed en Inter: SIL Open Font License.
 - KNMI-meetgegevens: vrij te gebruiken met bronvermelding.
 - Remotion is gratis voor individuen en organisaties tot en met drie personen. Daarboven is een licentie nodig, zie https://www.remotion.dev/docs/license.

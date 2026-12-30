@@ -12,6 +12,7 @@ Voor Nederlandse jongeren van 14 tot en met 20 jaar op TikTok en Instagram Reels
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
+| `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/themas.md` | De ontwerpstijlen `default` en `NOS`: kiezen, renderen, aanpassen en een nieuwe toevoegen |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -27,7 +28,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - Internationaal nieuws past als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
-- De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. Er is bijna nooit stilstand en er staat altijd een tweede beeld bij, zoals een clip, foto, headline, getal of grafiek. `src/ritme.ts` controleert dat vóór de render.
+- De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand.
+- Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
 - De film opent met het eerste bericht en sluit met het volgscherm. De bronnen staan in de bronnenlijst voor de beschrijving.
 
@@ -63,6 +65,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
+- `src/visuals/` bevat de 36 visuals die beide thema's delen. `scripts/visuals.ts` toont ze los in de proefbank.
 - `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
 - `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
 - `src/kaart/vlag.ts` tekent de uitrollende vlag en het front, `src/kaart/vlaggen.ts` bevat de vlaggen zelf. Wanneer een vlag past, staat in `docs/regie.md`.
@@ -80,6 +83,7 @@ pip install -r requirements.txt
 npm test
 npx tsc --noEmit
 node scripts/overzicht.ts <naam>
+node scripts/visuals.ts --soort quote
 python scripts/spraak.py afleveringen/<naam>.json
 node scripts/geluid.ts <naam>
 python scripts/geluid.py --controle <naam>

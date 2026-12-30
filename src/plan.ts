@@ -9,6 +9,7 @@ import {isVerhaal} from './kaart/verhaal.ts';
 import {maakWoordgroepen} from './lagen/Verhaal.tsx';
 import {FPS, type Plek} from './maten.ts';
 import {maakOndertitels} from './ondertitels.ts';
+import {beeldenVan, momentenVan, type Visual} from './visuals/soorten.ts';
 
 /** Ruim voorbij het einde van elke aflevering. */
 export const NOOIT = 1e6;
@@ -52,6 +53,13 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
         ...s.vensters.filter((v) => !beelden[v.beeld]).map((v) => ({kaart: vervanger(v), plek: v.plek === 'vol' ? ('onder' as Plek) : v.plek, van: start(v), tot: v.tot ? op(v.tot) : eind})),
       ].map((k) => ({...k, jaren: k.kaart.soort === 'klimaatstreepjes' ? k.kaart.jaren.map((j) => ({...j, van: op(j.bij)})) : [], overzichtVan: k.kaart.soort === 'klimaatstreepjes' && k.kaart.overzichtBij ? op(k.kaart.overzichtBij) : undefined, punten: k.kaart.soort === 'grafiek' ? k.kaart.punten.map((p) => ({...p, van: p.bij ? op(p.bij) : undefined})) : []})),
       vensters: s.vensters.filter((v) => beelden[v.beeld]).map((v) => ({...v, bron: beelden[v.beeld], van: opent(v, 30), tot: v.tot ? op(v.tot) : eindVenster, naar: v.naar && {...v.naar, van: op(v.naar.bij), kring: beelden[v.beeld].versie && beelden[v.beeld].versie !== v.uitsnedeVoor ? undefined : v.naar.kring}})),
+      visuals: s.visuals.map((v) => {
+        const nodig = beeldenVan(v);
+        // De kring om een detail hoort bij één bestand en verdwijnt zodra dat bestand anders is dan nagekeken.
+        const nagekeken = nodig.every((b) => !beelden[b.beeld]?.versie || beelden[b.beeld].versie === b.uitsnedeVoor);
+        const toon: Visual = (v.soort === 'foto' || v.soort === 'video') && v.naar && !nagekeken ? {...v, naar: {...v.naar, kring: undefined}} : v;
+        return {v: toon, van: opent(v, 8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
+      }),
       // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
       objecten: s.objecten.flatMap((o): Getimed[] => {
         const g = 'data' in o ? geo[o.data] : undefined;

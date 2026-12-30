@@ -1,7 +1,8 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
-import type {Aflevering, Beeld} from '../src/aflevering.ts';
+import {beeldgebruik, type Aflevering, type Beeld} from '../src/aflevering.ts';
+import {leesWav} from './geluid.ts';
 
 /** Waar een nog niet vrijgegeven beeld staat in de toestemming. Alleen de gebruiker vraagt en krijgt die. */
 export type Toestemming = {status: 'nog te vragen' | 'gevraagd' | 'verleend' | 'geweigerd'; datum?: string; door?: string; bewijs?: string; opmerking?: string};
@@ -11,6 +12,7 @@ export type Beeldregel = {
   datumOpname?: string;
   /** Begin en eind van het gekozen stuk van een clip, of "onbekend". */ fragment?: string;
   /** Vroegst gevonden bron, als de maker onbekend is. */ vroegsteBron?: string;
+  /** Uitgeknipt portret of voorwerp, gemaakt met scripts/beeld.py vrijstaand. Hoort bij het bestand met die sha256. */ vrijstaand?: {bestand: string; sha256: string; van: string};
   /** Lokale kopie voor de conceptmontage. Staat in prive en dus nooit in git. */ concept?: {bestand: string; sha256: string};
   /** Alleen bij een gekozen beeld van een openbare bron, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
@@ -34,7 +36,7 @@ export const statusTekst = (b: Beeldregel) => {
 
 /** Voorkeursbeelden uit een publicatie die niet meer in beeld komen. Dat mag alleen bewust, dus elke versie meldt het. */
 export const verdrongen = (a: Aflevering, lijst: Record<string, Beeldregel>, naam: string): string[] => {
-  const vensters = inBeeld(a).flatMap((s) => s.vensters);
+  const vensters = inBeeld(a).flatMap(beeldgebruik);
   return Object.entries(lijst).flatMap(([id, b]) => {
     const eigen = vensters.filter((v) => v.beeld === id);
     if (b.vervangt && eigen.length) return [`${b.vervangt.titel ?? id} is vervangen door ${b.titel}. ${b.reden}`];
@@ -52,6 +54,19 @@ export const leesBeelden = (naam: string, basis?: string): Record<string, Beeldr
     return Object.fromEntries(Object.entries(JSON.parse(readFileSync(pad, 'utf8')) as Record<string, Beeldregel>).map(([id, b]) => [id, {...b, map: `public/beeld/${n}`}]));
   };
   return {...(basis ? lees(basis) : {}), ...lees(naam)};
+};
+
+/** De echte geluidsgolf van een clip, in zoveel staven. De hoogste staaf is 1. */
+export const golfVan = (wav: string, staven = 34) => {
+  const x = leesWav(wav);
+  const stuk = Math.max(1, Math.floor(x.length / staven));
+  const ruw = Array.from({length: staven}, (_, i) => {
+    let som = 0;
+    for (let j = i * stuk; j < (i + 1) * stuk && j < x.length; j++) som += x[j] ** 2;
+    return Math.sqrt(som / stuk);
+  });
+  const top = Math.max(...ruw) || 1;
+  return {golf: ruw.map((g) => Number((g / top).toFixed(3))), duur: Number((x.length / 48000).toFixed(2))};
 };
 
 /** De scènes die echt in de render komen. */
@@ -72,8 +87,9 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
   const doel = `public/werk/${naam}/beeld`;
   const streng = aflevering.werkwijze >= 2;
   rmSync(doel, {recursive: true, force: true});
-  const vensters = aflevering.scenes.flatMap((s) => s.vensters);
-  const zichtbaar = new Set(inBeeld(aflevering).flatMap((s) => s.vensters));
+  const perScene = new Map(aflevering.scenes.map((s) => [s, beeldgebruik(s)]));
+  const vensters = [...perScene.values()].flat();
+  const zichtbaar = new Set(inBeeld(aflevering).flatMap((s) => perScene.get(s)!));
   for (const id of new Set(vensters.map((v) => v.beeld))) {
     const eigen = vensters.filter((v) => v.beeld === id);
     const telt = eigen.some((v) => zichtbaar.has(v));
@@ -103,12 +119,20 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
           const sporen = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', bron]).toString().trim();
           if (sporen) execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', bron, '-vn', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', '-map_metadata', '-1', `${doel}/${id}.wav`]);
           else console.log(`LET OP, clip "${id}" is zonder geluid opgeslagen, dus bronGeluid is niet te horen. Leg de clip opnieuw vast met --bestand.`);
-          if (sporen) klaar[id].geluid = `werk/${naam}/beeld/${id}.wav`;
+          if (sporen) Object.assign(klaar[id], {geluid: `werk/${naam}/beeld/${id}.wav`, ...golfVan(`${doel}/${id}.wav`)});
         }
       } else {
         execFileSync('ffmpeg', ['-v', 'error', '-xerror', '-i', bron, '-f', 'null', '-'], {stdio: ['ignore', 'ignore', 'pipe']});
         copyFileSync(bron, `${doel}/${id}/foto.jpg`);
         klaar[id] = {...deel, pad: `werk/${naam}/beeld/${id}/foto.jpg`};
+        const vrij = b.vrijstaand;
+        if (vrij && vrij.van !== sha256) console.log(`LET OP, het uitknipsel van "${id}" hoort bij een ander bestand en blijft weg. Draai scripts/beeld.py vrijstaand opnieuw.`);
+        else if (vrij && !existsSync(`${b.map}/${vrij.bestand}`)) console.log(`LET OP, het uitknipsel van "${id}" ontbreekt. Het beeld staat in een kader. Draai scripts/beeld.py vrijstaand opnieuw.`);
+        else if (vrij) {
+          if (createHash('sha256').update(readFileSync(`${b.map}/${vrij.bestand}`)).digest('hex') !== vrij.sha256) throw new Error('het uitknipsel is veranderd');
+          copyFileSync(`${b.map}/${vrij.bestand}`, `${doel}/${id}/vrij.png`);
+          klaar[id].vrij = {pad: `werk/${naam}/beeld/${id}/vrij.png`};
+        }
       }
       // Uitsnede, timing, label en ring zijn voor één bestand gekozen. Na een vervanging moet iemand opnieuw kijken.
       if (streng && telt && eigen.some((v) => v.uitsnedeVoor !== deel.versie)) {

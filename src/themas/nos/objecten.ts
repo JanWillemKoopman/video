@@ -207,7 +207,7 @@ const bouwsel = ({x, lens, f}: Laag, o: Bouw) => {
 };
 
 /** Boven de ondertitel, ook als de plek zelf lager ligt. */
-export const stempelHoogte = (y: number) => Math.min(raster.naad - 100, y);
+export const stempelHoogte = (y: number) => Math.min(raster.namen - 40, y);
 /** Een uitkomst als tekstblok op de kaart. */
 const stempel = ({x, lens, f}: Laag, o: Stempel) => {
   const s = projecteer(lens, bol(...o.plaats));

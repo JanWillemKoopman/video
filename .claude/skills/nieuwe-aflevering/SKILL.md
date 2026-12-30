@@ -28,7 +28,7 @@ De hoofdsessie kiest de zes berichten en is de enige die het afleveringsbestand,
 | Nieuwsonderzoeker | Periode, peildatum en een deel van de kandidaten, met de wensen van de gebruiker | De nieuwsvelden van stap 2 per kandidaat, als tekst | Stap 2, hooguit drie tegelijk |
 | Beeldredacteur | Een kandidaat met gecontroleerde feiten | Het beste beeld en hooguit twee reserves, met link, credit, tijdcode en één zin motivatie. Rangschikt alleen op de vragen onder Het beeld kiezen in `docs/regie.md` en noemt geen licenties | Stap 2, naast de nieuwsonderzoeker |
 | Scriptredacteur | De zes gecontroleerde kandidaten | Engelse tekst en `verhaal` | Stap 4 |
-| Beeldregisseur | Dezelfde zes kandidaten en de tekst | Per zin de handeling op de kaart en het tweede beeld, met `handeling` | Stap 4, samen met de scriptredacteur |
+| Beeldregisseur | Dezelfde zes kandidaten en de tekst | Per zin de handeling op de kaart en de visual met `waarom`, volgens `docs/visuals.md` | Stap 4, samen met de scriptredacteur |
 | Eindredacteur | Alleen de film, het kijkblad, het afleveringsbestand, `redactie/<naam>.md`, `docs/verhaal.md` en `docs/regie.md` | Antwoord op de controlevragen en een lijst met fouten en tijdcodes, zonder zelf iets te wijzigen | Stap 8, met een frisse blik |
 
 Een feit dat niet in de gecontroleerde kandidaten staat, komt er bij script of beeld niet alsnog in. Ga dan terug naar de bron. Renderen gebeurt alleen met de bestaande scripts.
@@ -151,7 +151,7 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 
 Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin, volgens `docs/verhaal.md`.
 
-1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welk tweede beeld eronder staat. Zet die in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
+1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Kies die zelf per zin met de zes vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
 2. Kies per handeling iets uit de bibliotheek in `docs/verhaal.md`. Past er niets echt, bouw dan een nieuwe zoals daar staat. Kijk welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
    ```bash
@@ -208,10 +208,11 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 
 - **Woorden.** `bij`, `op`, `tot` en `raakBij` verwijzen naar een gesproken woord in hetzelfde bericht. Komt het woord vaker voor, dan telt het eerste. Een inslag of klap valt precies op het woord.
 - **Camera.** Elk bericht heeft twee of drie standen in `camera`. `hoogte` en `zweef` kun je weglaten.
-- **Tweede beeld.** `vensters` en `kaartjes` wisselen elkaar af. Laat een getal starten op het woord waar het venster sluit. De headline mag samen met een venster of getal.
+- **Visuals.** Er staat er hooguit één tegelijk in `visuals`, elk met `waarom`. Laat een getal starten op het woord zelf en geef onderdelen een eigen `bij`. Vertelt de kaart de zin alleen, gebruik dan `alleenKaart`. `vensters` en `kaartjes` zijn alleen voor oudere afleveringen.
+- **Personen.** Staat iemand in `portret`, `duo` of `quote`, knip de foto dan uit met `beeld.py vrijstaand` en bekijk de randen.
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
 - **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.
-- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, geef het venster dan `bronGeluid` en de zin ervoor een langere `pauze`. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
+- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, kies dan `video` of `audio` met `bronGeluid` en de zin ervoor een langere `pauze`. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
 - **Ritme.** `render.ts` meldt per tijdcode waar iets stilvalt. Los dat op met een sterkere handeling of een kortere zin, niet met versiering.
 
 ## 8. Controle en conceptversie
@@ -264,7 +265,7 @@ Meldt de gebruiker toestemming of een andere status, begin dan hier. Nieuwsselec
    Bij een clip wordt het vastgelegde fragment uit het bestand geknipt. Is het bestand al op dat stuk gesneden, geef dan `--start 0` en `--duur` mee. Zonder `--bestand` geldt de conceptkopie, als die er nog is.
 
 2. Draai `python scripts/spraak.py afleveringen/<naam>.json`. Er moet staan dat de vastgelegde stem is gebruikt.
-3. Kijk met stilstaande beelden uitsnede, timing, label en ring na. Zet daarna `uitsnedeVoor` bij elk venster met dit beeld op de acht tekens die de render noemt.
+3. Kijk met stilstaande beelden uitsnede, timing, label en ring na. Zet daarna `uitsnedeVoor` bij elke visual met dit beeld op de acht tekens die de render noemt.
 4. Kijk of het nieuws nog klopt. Is een feit achterhaald, meld dat dan en pas niets stilzwijgend aan.
 5. Is alles vrijgegeven, maak dan de publicatieversie. Beide opdrachten stoppen als er iets openstaat.
 

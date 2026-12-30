@@ -6,12 +6,10 @@ import {test} from 'node:test';
 import {afleveringSchema, type Tijdlijn} from '../src/aflevering.ts';
 import {STANDAARD} from '../src/kaart/penseel.ts';
 import {ENKEL, maakOndertitels} from '../src/ondertitels.ts';
-import type {Plan} from '../src/plan.ts';
 import {kiesThema, leesThema, THEMANAMEN, uitvoernaam} from '../src/themas/namen.ts';
 import {codeVan, landVan, stuk, type Atlas} from '../src/themas/nos/atlas.ts';
 import {EU} from '../src/themas/nos/nadruk.ts';
 import {penseel} from '../src/themas/nos/objecten.ts';
-import {kiesOpzet, maakRegie, ONDER_ARTIKEL, smalheid, vakVan} from '../src/themas/nos/regie.ts';
 import {kaart, kleuren, letter, maten, raster, zone} from '../src/themas/nos/tokens.ts';
 import {maakBronnenlijst} from '../scripts/bronnenlijst.ts';
 
@@ -66,42 +64,11 @@ test('elk thema staat in het register en heeft dezelfde velden in zijn penseel',
 test('de ontwerpwaarden zijn compleet en leesbaar', () => {
   for (const k of Object.values(kleuren)) assert.match(k, /^#[0-9A-F]{6}$/i);
   for (const r of ['hoofd', 'tweede', 'eu'] as const) for (const k of ['vlak', 'dicht', 'grens'] as const) assert.match(kaart[r][k], /^#/);
-  assert.ok(letter.familie.includes('Figtree') && maten.ondertitel >= 56 && maten.bron >= 26 && maten.context >= 26);
+  assert.ok(letter.familie.includes('Inter') && maten.ondertitel >= 56 && maten.context >= 26);
   assert.ok(zone.onder >= 320 && raster.links >= 64);
   const licht = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
   const contrast = (a: string, b: string) => (Math.max(licht(a), licht(b)) + 0.05) / (Math.min(licht(a), licht(b)) + 0.05);
   for (const [a, b] of [[kleuren.tekst, kleuren.wit], [kleuren.wit, kleuren.rood], [kleuren.tekst2, kleuren.wit], [kleuren.wit, kleuren.donker]]) assert.ok(contrast(a, b) >= 4.5, `${a} op ${b}`);
-});
-
-const venster = (van: number, tot: number, titel: string, label?: string) => ({van, tot, titel, label, bron: {breedte: 1600, hoogte: 900}});
-const kop = (van: number, tot: number) => ({van, tot, kaart: {soort: 'headline'}, punten: []});
-const cijfer = (van: number, tot: number) => ({van, tot, kaart: {soort: 'cijfer'}, punten: []});
-const plan = (vensters: unknown[], kaartjes: unknown[]) => ({volgVan: 900, scenes: [{id: 'a', eind: 900, vensters, kaartjes, markeringen: []}]}) as unknown as Plan;
-
-test('er staat nooit meer dan één hoofdbeeld tegelijk in beeld', () => {
-  const {hoofd} = maakRegie(plan([venster(0, 100, 'A'), venster(90, 200, 'B')], [cijfer(195, 300)]));
-  assert.equal(hoofd.length, 3);
-  hoofd.forEach((h, i) => { if (hoofd[i + 1]) assert.ok(h.tot <= hoofd[i + 1].van); });
-});
-
-test('een artikel krijgt een eigen plek onder het beeld en raakt het nooit', () => {
-  const {hoofd, artikelen, vlak} = maakRegie(plan([venster(0, 300, 'A')], [kop(100, 200)]));
-  assert.ok(artikelen[0].onder);
-  for (let f = 107; f < 200; f++) {
-    const v = vakVan(hoofd[0], f);
-    assert.ok(v.top + v.height <= ONDER_ARTIKEL);
-  }
-  assert.equal(smalheid(hoofd[0], 50), 0);
-  assert.deepEqual(vlak, [[100, 200]]);
-});
-
-test('de indeling volgt vorm en aard van het beeld, en archief vult nooit het scherm', () => {
-  const v = {breedte: 1600, hoogte: 900, duur: 120, artikel: false, plek: false};
-  assert.equal(kiesOpzet(v), 'breed');
-  assert.notEqual(kiesOpzet({...v, label: 'File'}), 'breed');
-  assert.equal(kiesOpzet({...v, breedte: 900, hoogte: 1600}), 'staand');
-  assert.equal(kiesOpzet({...v, label: 'File', plek: true}), 'plek');
-  assert.equal(kiesOpzet({...v, label: 'File', duur: 30}), 'standaard');
 });
 
 test('beide thema\'s gebruiken dezelfde woordtijden en laten geen woord weg', () => {
@@ -135,5 +102,5 @@ test('de bronnenlijst noemt de kaart die echt in beeld is', () => {
 });
 
 test('het thema gebruikt geen logo, naam of jingle van de NOS in beeld', () => {
-  for (const f of readdirSync('src/themas/nos').filter((x) => x.endsWith('.tsx'))) assert.doesNotMatch(readFileSync(`src/themas/nos/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace("naam: 'NOS'", ''), /\bNOS\b/);
+  for (const map of ['src/themas/nos', 'src/visuals']) for (const f of readdirSync(map).filter((x) => x.endsWith('.tsx'))) assert.doesNotMatch(readFileSync(`${map}/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace("naam: 'NOS'", ''), /\bNOS\b/);
 });

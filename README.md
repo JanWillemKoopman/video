@@ -98,8 +98,8 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 | Uitspraak in alle afleveringen | `config/uitspraak-en.json` |
 | Locatie | `plaats` als `[lengtegraad, breedtegraad]`. Pas hem aan bij `camera` én bij `markeringen` |
 | Hoe ver de camera inzoomt | `breedte`, het aantal zichtbare kilometers |
-| Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `vensters` in het afleveringsbestand |
-| Waarden in een grafiek | `punten` onder `kaartjes` in het afleveringsbestand |
+| Plek of uitsnede van een foto | `focus`, `zoom` en `naar` onder `visuals` in het afleveringsbestand, bij oudere onder `vensters` |
+| Waarden in een grafiek | De gegevens onder `visuals` in het afleveringsbestand, bij oudere `punten` onder `kaartjes` |
 | Gebouw, route, rook, sneeuw of luchtfoto | `objecten` in het afleveringsbestand |
 | Tempo van één aflevering | `stem` met `tempo` in het afleveringsbestand |
 | Stem en tempo | `stem` en `tempo` in `config/stem-en.json`. Een hoger getal bij tempo is langzamer |
