@@ -19,12 +19,13 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
-| 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest gedaan met een internationale weekaflevering. Wacht op het oordeel van de gebruiker |
-| 2C | Geavanceerde visuele effecten | Gepland |
-| 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
-| 4 | Sound design | Gepland. Drie vaste accenten bestaan al |
-| 5 | Automatische kwaliteitscontrole | Gepland. Losse controles bestaan al |
-| 6 | Volledig geautomatiseerde productie | Gepland |
+| 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
+| Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
+| 2C | Kaart, camera, geografische objecten en visuals in elkaar | Gepland, de volgende fase. Wacht op de start door de gebruiker |
+| 3 | Automatische visuele regie, camerakeuze en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
+| 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepland. Een lijst met klanken bestaat al |
+| 4B | Eigen muziek, geluidseffecten en mix | Gepland. Drie vaste accenten bestaan al |
+| 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepland. Losse controles bestaan al |
 
 Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij als een fase begint, verandert of klaar is. Noem iets pas gebouwd als het werkt.
 
@@ -92,38 +93,59 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 `2026-12-30-wereldweek-v2`, op 30 december 2026. De gebruiker veranderde de volgorde van 2C. Eerst de montage, daarna pas de automatische camera en nieuwe kaarteffecten. Verslag in `docs/praktijktest-montage-2026-12-30.md`.
 
 - **Gedaan.** Een vaste intro, een vaste wissel tussen berichten, een outro met de volgknop erin, en rustpunten. Vier berichten in 89 seconden. `NOS` is de enige actieve stijl.
-- **Status.** Gebouwd en bekeken in de volledige film. Het geluid is gemeten en niet beluisterd. Wacht op het oordeel van de gebruiker.
-- **Open.** Of 80 tot 90 seconden met vier berichten de vaste lengte wordt. Zolang de gebruiker dat niet zegt, blijft de gewone grens staan en is `selectie.duur` een uitzondering.
+- **Status.** Goedgekeurd door de gebruiker. De lengte en vorm zijn daarna vastgelegd in het basisformat.
 
-## Fase 2C. Geavanceerde visuele effecten
+## Het basisformat vóór fase 2C
 
-- **Volgorde.** Wacht op het oordeel over de montageproef. Begin niet uit jezelf met de automatische camera of nieuwe kaarteffecten.
-- **Doel.** Beeld, illustratie, 3D en kaart in elkaar laten overlopen.
-- **Mogelijkheden.** Een foto die op haar echte plek op de kaart landt. Een staaf die uit een land omhoogkomt. Een uitgeknipte persoon of voorwerp groot voor de kaart, met diepte. Een visual die overgaat in de volgende als ze over hetzelfde gaan. Een kring die een bewegend voorwerp in een clip volgt.
-- **Hangt af van.** Fase 2A en 2B. De kaart blijft ook dan het hele scherm vullen.
+`2026-12-30-wereldweek-v3`, op 30 december 2026. Verslag in `docs/basisformat-2026-12-30.md`.
 
-## Fase 3. Intelligente regie en montage
+- **Gedaan.** De serienaam The World This Week. Vier berichten in 80 tot 90 seconden. Naam en getallen in één bestand met versies, een script dat een nieuwe aflevering klaarzet, een vlucht die vanzelf de afstand volgt en een tabel die elke gemeten tijd naast de richtlijn zet.
+- **Keuzes.** De duur is een richtlijn en alleen het maximum stopt de render. Een oude aflevering houdt haar eigen naam en duur.
+- **Later te vereenvoudigen, nu nog niet doen.** Er is één actieve stijl. Deze onderdelen zijn er alleen nog voor oude films.
+  - `src/themas/default/`, `src/lagen/` op `Verhaal.tsx` en `uitsnede.ts` na, en `src/thema.ts`.
+  - `vensters`, `kaartjes`, `opening`, `afsluiting`, `draaiboek` en de grafieken van werkwijze 1 en 2 in `src/aflevering.ts`, `src/plan.ts`, `src/ritme.ts` en `src/geluid.ts`.
+  - De themakeuze in `src/themas/namen.ts` en `scripts/thema.py`, en de plekken per thema in `src/themas/vakken.ts`.
+  - De satellietachtergrond van `default`, die alleen daar het hele scherm vult.
+  - De eenvoudigste weg is de oude films als bestand bewaren en de code daarna in één keer weghalen. Dan zijn ze niet meer opnieuw te renderen. Dat is een keuze van de gebruiker.
+
+## Fase 2C. Kaart, camera en visuals in elkaar
+
+- **Doel.** De wereldkaart, de camera, de geografische objecten en de visuals erboven werken als één beeld.
+- **Mogelijkheden, in volgorde van het advies uit de praktijktest.**
+  1. Een camera die zelf een goede uitsnede voorstelt uit de plekken die een zin noemt.
+  2. Een foto of clip die uit haar echte plek op de kaart komt en ernaar terugkeert.
+  3. Een camera die een route of bewegend voorwerp volgt.
+  4. Een zichtbare lijn tussen een plek en de visual die erbij hoort.
+  5. Een staaf die uit een land omhoogkomt, een kaartvorm die overgaat in een grafiek en een persoon groot voor de kaart, met diepte.
+- **Klein punt met voorrang.** Getekende raketten en vliegtuigen krijgen nog geen label Schematic, routes wel.
+- **Hangt af van.** Fase 2A, 2B en het basisformat. De kaart blijft het hele scherm vullen en de intro, overgang en outro veranderen niet.
+
+## Fase 3. Automatische visuele regie en montage
 
 - **Doel.** Claude bepaalt zelf hoe elk verhaal het best wordt verteld en gemonteerd.
-- **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, cameraregie, afwisseling en de samenwerking tussen kaart, vormen en effecten.
+- **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, camerakeuze, afwisseling en de samenwerking tussen kaart, vormen en effecten.
 - **Geleerd.** De vaste plek onderin viel op als patroon. Dat is opgelost in fase 2A.5. Een beeld dat blijft staan en van rol verandert, bindt zinnen beter dan steeds een nieuw beeld.
-- **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, de ritmecontrole en de melding bij twee aandachtspunten.
+- **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, rustpunten, de ritmecontrole en de melding bij twee aandachtspunten.
 - **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` komen daar dan samen.
 
-## Fase 4. Sound design
+## Fase 4A. Stem
 
-- **Doel.** Subtiele geluiden die bij beeld en stem passen.
+- **Doel.** Een stem die natuurlijk klinkt, namen goed zegt en de intonatie van het verhaal volgt.
+- **Bestaat al.** Een vaste Piper-stem, woordtijden, een speelrichting per zin, een meting van de voordracht en klankschrift in `config/uitspraak-en.json`.
+- **Geleerd.** Met spraakherkenning is te meten of een woord verstaanbaar is. Zes woorden zijn daar beter van geworden, zie `docs/basisformat-2026-12-30.md`. Voor plaatsnamen die de herkenner niet kent, zegt die meting niets.
+- **Begin met.** Luisteren door de gebruiker, een vergelijking van stemmen en die meting als vaste stap.
+
+## Fase 4B. Muziek en geluid
+
+- **Doel.** Een eigen, originele tune, zachte achtergrondmuziek en geluiden die bij beeld en stem passen.
 - **Bestaat al.** `woosh`, `tik` en `puls`, gemengd onder de stem, met een meting van de afstand tot de stem. Regels in `docs/regie.md`.
 - **Beperking.** Claude kan geluid meten en niet beluisteren. De gebruiker blijft hier de beoordelaar. Document wordt `docs/audio.md`.
 
-## Fase 5. Automatische kwaliteitscontrole
+## Fase 5. Het hele productieproces automatisch
 
-- **Doel.** De video zelf beoordelen en waar mogelijk verbeteren vóór de oplevering.
-- **Bestaat al.** `npm test`, `src/ritme.ts`, `scripts/overzicht.ts`, `scripts/controle.py`, `scripts/beweging.py` en `scripts/kijkblad.py`.
-- **Mogelijkheden.** Overlap meten in echte beelden, kleinste letter per beeld, en afwijkingen tussen script en beeld. Document wordt `docs/quality-control.md`.
+- **Doel.** Van één opdracht tot een gemonteerde video die zichzelf controleert en waar mogelijk verbetert.
+- **Bestaat al.** De skill `nieuwe-aflevering`, `scripts/nieuw.ts`, de render op GitHub, `npm test`, `src/ritme.ts`, `scripts/overzicht.ts`, `scripts/controle.py`, `scripts/beweging.py` en `scripts/kijkblad.py`.
+- **Mogelijkheden.** Overlap meten in echte beelden, kleinste letter per beeld, afwijkingen tussen script en beeld, en een controle op flitsen en drukte.
+- **Blijft bij de gebruiker.** Toestemming voor beeld en het publiceren. Documenten worden `docs/quality-control.md` en `docs/production.md`. Tot die tijd is de skill de enige beschrijving van de productie.
 
-## Fase 6. Volledig geautomatiseerde productie
-
-- **Doel.** Van gekozen artikelen tot een gemonteerde video.
-- **Bestaat al.** De skill `nieuwe-aflevering` en de render op GitHub.
-- **Blijft bij de gebruiker.** Toestemming voor beeld en het publiceren. Document wordt `docs/production.md`. Tot die tijd is de skill de enige beschrijving van de productie.
+De indeling hierboven is op 30 december 2026 door de gebruiker vastgesteld. De eerdere fase 4 is gesplitst in 4A en 4B en de eerdere fasen 5 en 6 zijn samen fase 5. Oudere verslagen gebruiken nog de oude nummers.

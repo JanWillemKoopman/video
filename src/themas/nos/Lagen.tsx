@@ -124,13 +124,13 @@ const Volgknop: React.FC<{van: number; druk: number}> = ({van, druk}) => {
 };
 
 /** De outro onder de serietitel: waar de bronnen staan en de volgknop, die er pas komt als de stem erom vraagt. */
-export const Outro: React.FC<{van: number; knopVan: number; regel: string}> = ({van, knopVan, regel}) => {
+export const Outro: React.FC<{van: number; knopVan: number; regel?: string}> = ({van, knopVan, regel}) => {
   const f = useCurrentFrame();
   if (f < van) return null;
   const op = interpolate(f, [van + 26, van + 38], [0, 1], {...vast, easing: beweging.in});
   return (
     <>
-      <div style={{...basis, position: 'absolute', left: raster.links, top: 1330, background: kleuren.wit, padding: '8px 20px 12px', fontWeight: letter.sterk, fontSize: 42, lineHeight: 1.1, whiteSpace: 'nowrap', boxShadow: '0 2px 12px rgba(32,44,56,.16)', opacity: op, transform: `translateY(${18 * (1 - op)}px)`}}>{regel}</div>
+      {regel && <div style={{...basis, position: 'absolute', left: raster.links, top: 1330, background: kleuren.wit, padding: '8px 20px 12px', fontWeight: letter.sterk, fontSize: 42, lineHeight: 1.1, whiteSpace: 'nowrap', boxShadow: '0 2px 12px rgba(32,44,56,.16)', opacity: op, transform: `translateY(${18 * (1 - op)}px)`}}>{regel}</div>}
       {f >= knopVan && <Volgknop van={knopVan} druk={knopVan + 26} />}
     </>
   );

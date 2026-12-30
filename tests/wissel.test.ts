@@ -32,8 +32,8 @@ test('de film bestaat uit intro, om en om overgang en bericht, en een outro, zon
 test('elk bericht spreekt uit, rust en vliegt voordat de stem opnieuw begint', () => {
   t.scenes.forEach((s, i) => {
     const w = a.scenes[i].wissel!;
-    assert.ok(s.zinnen[0].begin - s.begin >= w.vlucht - 0.01, s.id);
-    if (i) assert.ok(s.begin - t.scenes[i - 1].zinnen.at(-1)!.eind >= w.rust - 0.01, s.id);
+    assert.ok(s.zinnen[0].begin - s.begin >= (w.vlucht ?? 1.5) - 0.01, s.id);
+    if (i) assert.ok(s.begin - t.scenes[i - 1].zinnen.at(-1)!.eind >= (w.rust ?? 0.6) - 0.01, s.id);
     // Het eerste beeld van een bericht komt nooit terwijl de camera nog bij het vorige is.
     assert.ok(eersteStart(t, i) / FPS >= s.zinnen[0].begin - 0.25, s.id);
   });

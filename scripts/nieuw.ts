@@ -1,0 +1,51 @@
+import {existsSync, writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {HUIDIG, type Formaat} from '../src/format.ts';
+
+/**
+ * Begint een nieuwe internationale weekaflevering in het vaste format. Naam, zinnen, duur en aantal komen uit config/format.json.
+ *
+ *   node scripts/nieuw.ts               (de week tot en met vandaag, in de tijd van Amsterdam)
+ *   node scripts/nieuw.ts 2027-01-06    (de week tot en met die dag)
+ */
+const MAAND = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** De periode op de rode strook. Over twee maanden heen met korte maandnamen, anders past ze niet naast de rand. */
+export const perioderegel = (van: string, tot: string): string => {
+  const [[j1, m1, d1], [j2, m2, d2]] = [van, tot].map((d) => d.split('-').map(Number));
+  const kort = (m: number) => MAAND[m - 1].slice(0, 3);
+  if (j1 === j2 && m1 === m2) return `${d1}–${d2} ${MAAND[m2 - 1]} ${j2}`;
+  return `${d1} ${kort(m1)}${j1 === j2 ? '' : ` ${j1}`} – ${d2} ${kort(m2)} ${j2}`;
+};
+
+export const raamwerk = (datum: string, f: Formaat = HUIDIG) => {
+  const begin = new Date(`${datum}T12:00:00Z`);
+  begin.setUTCDate(begin.getUTCDate() - 6);
+  const van = begin.toISOString().slice(0, 10);
+  return {
+    soort: 'nieuws', werkwijze: 3, formaat: f.versie, theme: 'NOS', regie: true, taal: 'en', titel: f.serie.join(' '), datum,
+    periode: {van, tot: datum},
+    selectie: {soort: 'week', peildatum: datum, opdracht: '', bereik: 'wereld'},
+    aanloop: f.titel.gewoon, uitloop: f.outro.uitloop,
+    intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, van: f.stand.van, camera: f.stand.intro},
+    outro: {regel: f.bronregel, knopBij: 'Follow', camera: f.stand.outro},
+    volg: {bij: f.slotzin.split(' ').slice(0, 3).join(' '), eerder: f.outro.eerder},
+    scenes: Array.from({length: f.berichten}, (_, i) => ({
+      id: `bericht-${i + 1}`, kop: '', kernclaim: '', keuze: {door: 'claude'}, wissel: {plek: '', kop: ''}, bronnen: [],
+      // De laatste gedachte krijgt een rust voordat de camera naar de outro vertrekt. Zet diezelfde pauze op de laatste nieuwszin.
+      zinnen: i === f.berichten - 1 ? [{tekst: f.slotzin, pauze: 0.3}, {tekst: f.volgzin}] : [],
+      camera: [], visuals: [],
+    })),
+  };
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const datum = process.argv[2] ?? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam'}).format(new Date());
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Error('Geef de laatste dag van de week als jjjj-mm-dd.');
+  const naam = `${datum}-wereldweek`;
+  const pad = `afleveringen/${naam}.json`;
+  if (existsSync(pad)) throw new Error(`${pad} bestaat al. Een nieuwe versie krijgt -v2 achter de naam.`);
+  writeFileSync(pad, `${JSON.stringify(raamwerk(datum), null, 2)}\n`);
+  const f = HUIDIG;
+  console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen ongeveer ${f.duur.doel} seconden, stijl NOS.`);
+  console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
+}

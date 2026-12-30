@@ -67,7 +67,7 @@ const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Br
   });
   // De serietitel klinkt aan het begin en aan het eind hetzelfde. Dat zachte accent gaat voor het geluid van de vlucht.
   if (a.intro) zet(a.scenes[0].id, 'puls', 'intro', 0);
-  if (a.outro) zet(a.scenes.at(-1)!.id, 'puls', 'outro', volgMoment(a, tijdlijn) + 0.5);
+  if (a.outro) zet(a.scenes.at(-1)!.id, 'puls', 'outro', volgMoment(a, tijdlijn) + Math.min(0.5, Math.max(0, a.volg!.eerder - 0.4)));
   // Nooit twee accenten binnen een halve seconde en nooit door het geluid van een clip heen.
   const vast = [...gekozen];
   return rij.toSorted((x, y) => x.frame - y.frame).filter((g) => {

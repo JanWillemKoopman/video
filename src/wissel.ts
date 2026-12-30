@@ -8,16 +8,19 @@ import {FPS} from './maten.ts';
  * De tijd zelf zit in de stem, zie scripts/spraak.py. Hier staat alleen wanneer de kop te zien is.
  */
 export type Kopkaart = {plek: string; kop: string; nummer: number; aantal: number; /** Iets vóór het vertrek van de camera, want een effect mag al voor zijn woord opkomen. Vanaf hier is de plek linksboven van de kop. */ begin: number; van: number; tot: number};
-/** Frames tussen het vertrek van de camera en de kop. Het oude beeld is dan weg. Na de intro moet eerst de serietitel achter de aarde zijn. */
-const NA_VERTREK = {intro: 27, wissel: 7};
+/** Wanneer de kop opkomt. Bij een wissel na zoveel frames, want dan is het oude beeld weg. Na de intro na dit deel van de vlucht, want dan is de serietitel achter de aarde. */
+const NA_VERTREK = {intro: 0.47, wissel: 7};
 /** Zoveel seconden blijft de kop nog staan nadat de stem is begonnen. */
 export const KOP_NA = 1.1;
+/** En nooit korter dan dit in beeld, ook niet na een korte vlucht. */
+const KOP_MINSTENS = 2;
 
 export const kopkaarten = (a: Aflevering, t: Tijdlijn): Kopkaart[] => a.scenes.flatMap((s, i) => {
   if (!s.wissel) return [];
   const tijd = t.scenes[i];
   const f = (sec: number) => Math.round(sec * FPS);
-  return [{plek: s.wissel.plek, kop: s.wissel.kop, nummer: i + 1, aantal: a.scenes.length, begin: f(tijd.begin) - 15, van: f(tijd.begin) + (i ? NA_VERTREK.wissel : NA_VERTREK.intro), tot: f(s.wissel.tot ? zoekMoment(tijd, s.wissel.tot) : tijd.zinnen[0].begin + KOP_NA)}];
+  const van = f(tijd.begin) + (i ? NA_VERTREK.wissel : f(NA_VERTREK.intro * (tijd.zinnen[0].begin - tijd.begin)));
+  return [{plek: s.wissel.plek, kop: s.wissel.kop, nummer: i + 1, aantal: a.scenes.length, begin: f(tijd.begin) - 15, van, tot: s.wissel.tot ? f(zoekMoment(tijd, s.wissel.tot)) : Math.max(f(tijd.zinnen[0].begin + KOP_NA), van + f(KOP_MINSTENS))}];
 });
 
 /** Tot welk frame de plek linksboven bezet is, gezien vanaf frame f. De strook van een geo-effect wacht daarop. */

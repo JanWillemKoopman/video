@@ -68,6 +68,9 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
       // In het verhaaltemplate vertrekt de vlucht naar het volgende bericht al in de laatste lettergreep van het vorige.
       // Met een wissel blijft het beeld juist staan tot het bericht af is.
       const op = zoekMoment(tijdlijn.scenes[i], c.op) - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
+      // In het vaste format duurt de vlucht precies tot de stem begint, dus de camera kan niet te vroeg of te laat zijn.
+      const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin';
+      if (vlucht) c = {...c, aankomst: false, duur: tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
       return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && !!scene.wissel && c.op === 'begin'};
     }),
   );

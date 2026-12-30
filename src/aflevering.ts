@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {formaatVan, HUIDIG, keurFormaat} from './format.ts';
 import {gegevensSchema, vulGegevens} from './geo/gegevens.ts';
 import {bestandenVan, geoSchema, keurGeo, woordenVan} from './geo/soorten.ts';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
@@ -8,8 +9,6 @@ import {kaartEffectSchema} from './visuals/effecten.ts';
 import {keurSamen} from './visuals/composities.ts';
 import {beeldenVan, keur, linksVan, visualSchema, type Beeldgebruik} from './visuals/soorten.ts';
 
-/** Zelfde waarden als WISSEL in scripts/spraak.py. */
-export const WISSEL = {rust: 0.6, vlucht: 1.5} as const;
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 const standpunt = z.object({
   plaats,
@@ -161,6 +160,7 @@ const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
+  formaat: z.number().int().optional().describe('versie van het vaste format in config/format.json. Zo houdt een oude film haar eigen naam en duur'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
   theme: z.string().optional().describe('ontwerpstijl, zie docs/themas.md. Een nieuwe aflevering is altijd NOS en hoeft hier niets te zetten. default staat alleen nog bij historische afleveringen'),
@@ -176,7 +176,7 @@ const basisSchema = z.object({
     opdracht: z.string().describe('de vraag van de gebruiker, zodat later te zien is waarom deze periode geldt'),
     bereik: z.enum(['wereld']).optional().describe('wereld: de internationale weekaflevering met de vier of vijf belangrijkste gebeurtenissen ter wereld. Vraagt een ranglijst in redactie/<naam>-longlist.json, zie docs/editorial.md'),
     berichten: z.number().int().min(3).max(5).optional().describe('alleen als de gebruiker voor deze ene editie zelf om minder berichten vroeg, zet die vraag ook in opdracht. Zonder waarde geldt het vaste aantal'),
-    duur: z.number().min(30).max(90).optional().describe('grootste duur in seconden, alleen als de gebruiker voor deze ene editie zelf om een langere film vroeg, zet die vraag ook in opdracht'),
+    duur: z.number().min(30).max(120).optional().describe('grootste duur in seconden, alleen als de gebruiker voor deze ene editie zelf om een langere film vroeg, zet die vraag ook in opdracht'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
   stem: z.record(z.string(), z.unknown()).optional(),
@@ -189,7 +189,7 @@ const basisSchema = z.object({
   /** De vaste opening en afsluiting van de serie, zie docs/verhaal.md. De intro duurt `aanloop` seconden, daarna vliegt de camera naar het eerste bericht. */
   intro: z.object({naam: z.string().max(40).describe('serienaam in beeld, met \n tussen de twee regels. De outro toont dezelfde naam'), regel: z.string().max(36).describe('periode van de editie, bijvoorbeeld 24\u201330 December 2026'),
     zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat')}).optional(),
-  outro: z.object({regel: z.string().max(60).describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
+  outro: z.object({regel: z.string().max(60).optional().describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan. Laat hem weg als de bronnen niet in de beschrijving komen'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
     id: z.string(),
@@ -219,7 +219,7 @@ const basisSchema = z.object({
     pauzeNa: z.number().optional(),
     wissel: z.object({
       plek: z.string().max(24).describe('waar het is, in het rode vlak'), kop: z.string().max(34).describe('het nieuws in twee tot vijf woorden'),
-      rust: z.number().min(0.3).max(2).default(WISSEL.rust).describe('zoveel seconden blijft het vorige beeld staan na de laatste zin'), vlucht: z.number().min(1).max(3).default(WISSEL.vlucht).describe('zoveel seconden vliegt de camera voordat de stem begint. Langer bij een grotere omschakeling'),
+      rust: z.number().min(0.3).max(2).optional().describe('zoveel seconden blijft het vorige beeld staan na de laatste zin. Zonder waarde die van het format'), vlucht: z.number().min(1).max(3).optional().describe('zoveel seconden vliegt de camera voordat de stem begint. Laat dit weg: scripts/formaat.py rekent het uit de afstand uit. Vul het alleen in bij een omschakeling die meer tijd vraagt'),
       tot: moment.optional().describe('de kop blijft staan tot dit woord. Zonder waarde ruim een seconde na het begin van de stem'),
     }).optional().describe('de vaste wissel naar dit bericht: rust, vlucht met kop, dan de stem. Hoort bij een aflevering met intro'),
     zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen')})).min(1),
@@ -356,11 +356,12 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
   const o = s.objecten.find((x) => objectMomenten(x).includes(bij));
   return o && {eerder: 'bij' in o && o.bij === bij ? o.eerder : 0, later: 0};
 }
-/** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/spraak.py en controle.py gebruiken dezelfde getallen. */
+/** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/formaat.py gebruikt dezelfde getallen. `wereld` geldt voor de eerste weekafleveringen, van vóór config/format.json. */
 export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}, wereld: {berichten: 5, duur: 75}} as const;
-/** Het vaste format. Een internationale weekaflevering heeft er vijf, of vier als er geen vijf groot genoeg zijn. Verder maakt alleen een uitdrukkelijke vraag van de gebruiker in `selectie.berichten` maakt het aantal voor één editie kleiner. */
-export const formatVan = (a: {werkwijze: number; selectie?: {berichten?: number; bereik?: string; duur?: number}}): {berichten: number; duur: number} => {
-  const vast = FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
+/** Het vaste format. Een internationale weekaflevering volgt de versie van config/format.json die ze in `formaat` noemt. Alleen een uitdrukkelijke vraag van de gebruiker in `selectie` verandert voor één editie het aantal of de duur. */
+export const formatVan = (a: {werkwijze: number; formaat?: number; selectie?: {berichten?: number; bereik?: string; duur?: number}}): {berichten: number; duur: number} => {
+  const eigen = formaatVan(a.formaat);
+  const vast = eigen ? {berichten: eigen.berichten, duur: eigen.duur.max} : FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
   return {berichten: a.selectie?.berichten ?? vast.berichten, duur: a.selectie?.duur ?? vast.duur};
 };
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};
@@ -403,7 +404,10 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
 /** Het vaste format: vier berichten, een vastgelegde periode en geen los begin- of eindscherm. */
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
   const {berichten} = formatVan(a);
-  if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || (a.selectie.berichten ?? 5) < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');
+  if (a.formaat !== undefined && a.selectie?.bereik !== 'wereld') fout('"formaat" hoort bij een internationale weekaflevering, met "selectie.bereik" op wereld.');
+  if (a.selectie?.bereik === 'wereld' && a.datum! > '2026-12-30' && a.formaat === undefined) fout(`Een nieuwe internationale weekaflevering noemt in "formaat" de versie uit config/format.json, nu ${HUIDIG.versie}. Begin met node scripts/nieuw.ts.`);
+  for (const m of keurFormaat(a)) fout(m);
+  if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || berichten < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');
   if (a.scenes.length !== berichten || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${berichten} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
   if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
   if (a.werkwijze === 2 && (a.slot || !a.afsluiting)) fout('De bronregel staat als "afsluiting" in het laatste bericht, zonder los "slot".');

@@ -12,7 +12,7 @@ on:
           - Proefshot Eindhoven
         default: Nieuwsaflevering
       aflevering:
-        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-30-wereldweek-v2. Leeg is de nieuwste."
+        description: "Alleen bij een nieuwsaflevering: de naam, bijvoorbeeld 2026-12-30-wereldweek-v3. Leeg is de nieuwste."
         type: string
         required: false
         default: ""

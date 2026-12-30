@@ -1,19 +1,17 @@
 # Redactie van de internationale weekaflevering
 
-Hoe het nieuws gekozen, gecontroleerd en verteld wordt in **The World in 60 Seconds**. Dit is de standaard zodra de gebruiker om een internationale weekaflevering of om wereldnieuws vraagt. De smaak en de keuze van beeld staan in `docs/regie.md`, het vertellen met de kaart in `docs/verhaal.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
+Hoe het nieuws gekozen, gecontroleerd en verteld wordt in **The World This Week**. Dit is de standaard zodra de gebruiker om een internationale weekaflevering of om wereldnieuws vraagt. Naam, duur, opbouw en oplevering staan in `docs/format.md`. De smaak en de keuze van beeld staan in `docs/regie.md`, het vertellen met de kaart in `docs/verhaal.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
 
 ## Het kanaal
 
-Wie de afgelopen zeven dagen geen nieuws zag, weet na één minuut wat er in de wereld is gebeurd. Serieus en controleerbaar in de inhoud, snel en beeldend in de vorm. De kijker is 14 tot en met 20 jaar.
+Wie de afgelopen zeven dagen geen nieuws zag, weet na anderhalve minuut wat er in de wereld is gebeurd. Serieus en controleerbaar in de inhoud, snel en beeldend in de vorm. De kijker is 14 tot en met 20 jaar.
 
 | | Internationale weekaflevering |
 | --- | --- |
 | Periode | Vandaag en de zes dagen ervoor, in de tijd van Amsterdam |
-| Berichten | Vijf. Vier als het vijfde duidelijk kleiner nieuws is |
-| Duur | 55 tot 70 seconden. Vraagt de gebruiker om een langere film, zet de grens dan in `selectie.duur`, hooguit 90 |
+| Berichten | Vier, de hoogste van de ranglijst |
 | Naam | `<datum>-wereldweek` |
-| In het bestand | `selectie.soort` is `week` en `selectie.bereik` is `wereld` |
-| Intro en outro | `intro.naam` is `The World\nin 60 seconds`, `intro.zegt` is de serienaam en `intro.regel` de periode |
+| In het bestand | `node scripts/nieuw.ts` maakt het aan, met `selectie.bereik` op `wereld` en de versie van het format in `formaat` |
 
 **Wat de gebruiker zelf opgeeft, gaat voor.** Bij eigen artikelen staan die onderwerpen vast en vult deze ranglijst de rest aan. Vraagt de gebruiker om een land, regio, thema of ander soort overzicht, dan geldt dat bereik en laat je `bereik` weg.
 
@@ -47,6 +45,9 @@ De nieuwswaarde bepaalt wat we vertellen. Het beeld bepaalt hoe. Kies nooit een 
 - Tien sites met hetzelfde persbericht zijn één bevestiging. Zet het persbureau in `herkomst`.
 - Heb je de oorspronkelijke bron niet zelf gelezen, schrijf dat dan bij die bron in `opmerking`. Schrijf in beeld via wie het cijfer komt.
 - Beweringen van een strijdende partij krijgen altijd een afzender, in de stem en op de kaart. Noem in de redactie ook wat de andere partij zegt.
+- Absolute woorden zoals `ever`, `first` en `biggest` krijgen erbij waarover ze gaan. `The strongest on record` klopt als de metingen in 1950 begonnen, `ever` niet. Een deel van een grotere ruil of reeks heet ook `part of`.
+- Een samenhang is geen bewezen oorzaak. Zonder onderzoek naar deze gebeurtenis zegt de stem `linked to` en niet `caused by`.
+- Een eigen berekening of meting staat in beeld afgerond, met `about` of `over`, en klopt ook als een andere bron iets anders rekent.
 - Spreken bronnen elkaar tegen, zoek dan welke het dichtst bij de meting staat. Een krant kan een verwachting als stand van nu opschrijven.
 
 **Voordat je twee gegevens naast elkaar zet**, in stem, grafiek of kaart, controleer je deze acht punten.

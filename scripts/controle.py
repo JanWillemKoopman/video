@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from beweging import band, stiltes
+from formaat import berichten, grens as grens_van
 from thema import lees
 
 BASIS = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ aflevering = json.loads((BASIS / "afleveringen" / f"{naam}.json").read_text(enco
 proef = aflevering["soort"] == "proefshot"
 # Zelfde regel als isStandaard in src/aflevering.ts: een vast aantal berichten met een grootste duur per werkwijze.
 standaard = aflevering["soort"] == "nieuws" and aflevering.get("werkwijze", 1) >= 2 and "proefscene" not in aflevering
-grens = (aflevering.get("selectie") or {}).get("duur") or (75 if aflevering.get("werkwijze") == 3 else 60)
+grens = grens_van(aflevering) if standaard else 75
 if fragment := aflevering.get("proefscene"):
     # Alleen deze scène staat in de film. Tijden tellen dan vanaf het begin van het fragment.
     scene = next(s for s in tijdlijn["scenes"] if s["id"] == fragment["scene"])
@@ -121,7 +122,7 @@ else:
     if aflevering.get("regie"):
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
-            toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or ((5 if (aflevering.get("selectie") or {}).get("bereik") == "wereld" else 6) if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
+            toets(len(nieuws) == berichten(aflevering) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
         # Twee gedateerde satellietbeelden van de plek zelf, met de maker in beeld, zijn ook echt beeld van het nieuws. Een gewone kaartondergrond telt niet.
         opname = lambda s: any(o["soort"] == "luchtfoto" and all(o.get(k) for k in ("onthulBij", "voor", "na", "credit")) for o in s.get("objecten", [])) or any(g["soort"] == "satelliet" and len({b["tijd"] for b in g["beelden"]}) >= 2 and g["herkomst"]["aard"] == "gemeten" and g["herkomst"].get("bron") for g in s.get("geo", []))
         zonder = [s["id"] for s in nieuws if not opname(s) and not any(b in klaar or b in wacht for b in gebruikt(s))]

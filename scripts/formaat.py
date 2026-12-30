@@ -1,0 +1,58 @@
+"""Het vaste format uit config/format.json, voor de Python-scripts. src/format.ts leest hetzelfde bestand."""
+import json
+import math
+from pathlib import Path
+
+TABEL = json.loads((Path(__file__).resolve().parent.parent / "config" / "format.json").read_text(encoding="utf-8"))
+# Per werkwijze, dezelfde getallen als FORMAT in src/aflevering.ts.
+MAXDUUR = {2: 60, 3: 75}
+# Rust en vlucht van een wissel zonder format, dezelfde getallen als WISSEL in src/aflevering.ts.
+WISSEL = {"rust": 0.6, "vlucht": 1.5}
+
+
+def formaat(aflevering: dict) -> dict | None:
+    versie = aflevering.get("formaat")
+    return None if versie is None else next(f for f in TABEL["wereld"] if f["versie"] == versie)
+
+
+def grens(aflevering: dict) -> float:
+    """Grootste duur in seconden. Een vraag van de gebruiker in selectie.duur gaat voor."""
+    f = formaat(aflevering)
+    return (aflevering.get("selectie") or {}).get("duur") or (f["duur"]["max"] if f else MAXDUUR[aflevering["werkwijze"]])
+
+
+def berichten(aflevering: dict) -> int:
+    """Aantal berichten, zelfde regel als formatVan in src/aflevering.ts."""
+    f, keuze = formaat(aflevering), aflevering.get("selectie") or {}
+    zonder = 4 if aflevering.get("werkwijze") != 3 else 5 if keuze.get("bereik") == "wereld" else 6
+    return keuze.get("berichten") or (f["berichten"] if f else zonder)
+
+
+def afstand(a: list, b: list) -> float:
+    """Kilometers over de aarde tussen twee plekken [lengte, breedte]."""
+    (x1, y1), (x2, y2) = [[math.radians(v) for v in p] for p in (a, b)]
+    h = math.sin((y2 - y1) / 2) ** 2 + math.cos(y1) * math.cos(y2) * math.sin((x2 - x1) / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+
+
+def plek(camera: dict) -> list:
+    """Waar een camerastand naar kijkt. De twee vaste standen hebben alleen een naam, zie src/kaart/camera.ts."""
+    naar = camera["naar"]
+    return {"nederland": [5.3, 52.1], "europa": [10, 50]}[naar] if isinstance(naar, str) else naar["plaats"]
+
+
+def wissel(aflevering: dict, nummer: int) -> dict:
+    """Rust vóór en vlucht naar bericht `nummer`. Zonder eigen waarde volgt de vlucht uit de afstand die de camera aflegt."""
+    scene = aflevering["scenes"][nummer]
+    f = formaat(aflevering)
+    if not f:
+        return {k: scene["wissel"].get(k, v) for k, v in WISSEL.items()}
+    o = f["overgang"]
+    if nummer == 0:
+        vlucht = o["eerste"]
+    elif not (aflevering["scenes"][nummer - 1].get("camera") and scene.get("camera")):
+        vlucht = o["min"]
+    else:
+        van, naar = plek(aflevering["scenes"][nummer - 1]["camera"][-1]), plek(scene["camera"][0])
+        vlucht = round(o["min"] + (o["max"] - o["min"]) * min(1, afstand(van, naar) / 12000), 1)
+    return {"rust": scene["wissel"].get("rust", o["rust"]), "vlucht": scene["wissel"].get("vlucht", vlucht)}

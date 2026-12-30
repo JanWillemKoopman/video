@@ -8,7 +8,7 @@ De gebruiker koos vier reels van DeSanta News als voorbeeld voor tempo en vertel
 
 | Gemeten | Voorbeelden | Dit template |
 | --- | --- | --- |
-| Duur en berichten | 98 tot 129 seconden, 8 tot 13 berichten | 6 berichten in hooguit 75 seconden |
+| Duur en berichten | 98 tot 129 seconden, 8 tot 13 berichten | 6 berichten in hooguit 75 seconden. De weekaflevering volgt `docs/format.md` |
 | Spreektempo met pauzes | 161 tot 170 woorden per minuut | Rond de 165 |
 | Kaart staat stil | 3 tot 8 procent van de tijd, nooit langer dan 1,6 seconde | In de proef onder 1 procent, nooit langer dan 0,8 seconde |
 | Wisseling van het tweede beeld | Om de 2 tot 4 seconden | Om de 2 tot 4 seconden |
@@ -69,14 +69,15 @@ Een kijker moet voelen dat dit een aflevering van de serie is, dat een verhaal a
 
 | Deel | Wat je ziet en hoort | Duur | In het bestand |
 | --- | --- | --- | --- |
-| Intro | De serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | 2 seconden (`aanloop`), daarna de eerste vlucht | `intro` |
-| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera over de hele bol naar de nieuwe plek. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | 0,6 seconde rust en 1,5 tot 2,2 seconden vlucht | `wissel` bij elk bericht |
-| Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Ongeveer 5 seconden | `outro` en `volg` |
+| Intro | De serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | Weekaflevering 1,7 seconde (`aanloop`), daarna een vlucht van 1,4 seconde | `intro` |
+| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera over de hele bol naar de nieuwe plek. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | Weekaflevering een halve seconde rust en 1,5 tot 2 seconden vlucht, vanzelf uit de afstand | `wissel` bij elk bericht |
+| Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Weekaflevering 3,5 tot 4,5 seconden | `outro` en `volg` |
 
-- **Verdeel de duur naar het verhaal.** `vlucht` is langer als de omschakeling groter is, zoals van de Stille Oceaan naar een man in Oekraïne, en `rust` langer na een zwaar beeld. Onder 1,5 seconde is de kop niet te lezen.
+- **De getallen van de weekaflevering** staan in `config/format.json`. De camera komt daar altijd aan als de stem begint, wat je ook als `duur` bij de eerste stand invult. Een andere aflevering gebruikt `aanloop` 2, `uitloop` 1.3 en een vlucht van 1,5 seconde of meer.
+- **Verdeel de duur naar het verhaal.** Vul `vlucht` zelf in als de omschakeling groter is, zoals van de Stille Oceaan naar een man in Oekraïne. Kies `rust` langer na een zwaar beeld. Onder 1,5 seconde is de kop niet te lezen.
 - **`wissel.kop`** heeft twee tot vijf woorden en vertelt het nieuws. Hij blijft ruim een seconde staan nadat de stem begint. Kijk of hij niet midden in een woordgroep afbreekt.
 - **De eerste woorden** wijzen iets aan wat al in beeld staat. Zegt de stem This man, dan staat zijn foto er op dat moment.
-- **De laatste zin** is `That's the world this week. Follow for the next one.` of iets met dezelfde twee stappen, eerst afsluiten en dan vragen. Alleen Follow is geen einde.
+- **De laatste zin** sluit eerst af en vraagt dan pas om te volgen. In de weekaflevering ligt hij vast. Alleen Follow is geen einde.
 - De volgorde van doven en opkomen gaat vanzelf goed. Er komt geen zwart of wit scherm tussen en er staat nooit een foto bij een land waar ze niet bij hoort.
 
 Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere wissel van ruim een seconde en het losse volgscherm. Die blijven werken. De intro en outro bouwen voort op de eerste aflevering van 29 december, waar de titel ook achter de horizon stond. Het verslag staat in `docs/praktijktest-montage-2026-12-30.md`.
@@ -85,8 +86,8 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 - Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Zo breekt de ondertitel een getal nooit in tweeën.
 - Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
-- 185 tot 205 woorden voor de hele film. Het grootste bericht staat eerst en is het langst, tot 45 woorden. De andere krijgen er 25 tot 40.
-- Eén tot drie korte zinnen per bericht. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
+- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 180 tot 200 woorden, 35 tot 60 per stuk.
+- Eén tot drie korte zinnen per bericht, en in de weekaflevering vier tot zes. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
 - Verbind berichten waar dat klopt, met And of The same group. Verzin geen verband.
 - Is iets niet bewezen, dan zegt de zin wie het beweert. Investigators say, allegedly, as a suspect.
 

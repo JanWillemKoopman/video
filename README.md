@@ -1,4 +1,4 @@
-# Nederland in 60 seconden en The World in 60 Seconds
+# The World This Week en Nederland in 60 seconden
 
 Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegende aardbol, een Engelse computerstem, ondertitels en een controleerbare bronnenlijst. Alles draait op GitHub. Je hebt geen sleutels, betaalde diensten of installatie op je eigen computer nodig.
 
@@ -9,7 +9,7 @@ Verticale nieuwsvideo's voor jongeren van 14 tot en met 20 jaar, met een bewegen
 3. Klik rechts op **Run workflow** en kies bij soort **Proefshot Eindhoven**.
 4. Klik op de groene knop **Run workflow** en ververs de pagina na een paar tellen.
 
-Voor een nieuwsaflevering laat je bij stap 3 **Nieuwsaflevering** staan. Vul de naam in, bijvoorbeeld `2026-12-30-wereldweek-v2`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
+Voor een nieuwsaflevering laat je bij stap 3 **Nieuwsaflevering** staan. Vul de naam in, bijvoorbeeld `2026-12-30-wereldweek-v3`, of laat het veld leeg voor de nieuwste. Bij **versie** staat Testversie klaar. Kies Publicatieversie als alle beelden zijn vrijgegeven. Is dat niet zo, dan stopt de run en noemt hij het beeld.
 
 Het proefshot is na ongeveer vijf minuten klaar. Reken voor een aflevering op ongeveer een half uur.
 
@@ -29,7 +29,7 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World in 60 Seconds heeft er vier of vijf en gaat over het grootste wereldnieuws. Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World This Week heeft er vier, duurt ongeveer 85 seconden en gaat over het grootste wereldnieuws. Zeg alleen dat je een nieuwe internationale weekaflevering wilt, de rest ligt vast in [docs/format.md](docs/format.md). Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
 
 ```text
 /nieuwe-aflevering internationale weekaflevering

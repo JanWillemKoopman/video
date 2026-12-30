@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 import geluid as montage
+from formaat import formaat, grens, wissel
 
 BASIS = Path(__file__).resolve().parent.parent
 # Tempo van een zin, als factor op de stem. De toon volgt uit de tekst. Gemeten bij deze stem: met een vraagteken stijgt
@@ -31,11 +32,7 @@ BASIS = Path(__file__).resolve().parent.parent
 VOORDRACHT = {"vlot": 0.94, "rustig": 1.05, "gevolg": 1.07}
 # Zoveel harder klinkt een woord met nadruk, in decibel.
 NADRUK = 2.5
-# Per werkwijze, dezelfde getallen als FORMAT in src/aflevering.ts.
-MAXDUUR = {2: 60, 3: 75}
 MODELLEN = BASIS / ".cache" / "piper"
-# Rust na de laatste zin van het vorige bericht en de vlucht naar het nieuwe, in seconden. Zelfde waarden als in src/aflevering.ts.
-WISSEL = {"rust": 0.6, "vlucht": 1.5}
 
 
 def lees(pad: Path):
@@ -172,10 +169,10 @@ def vingerafdruk(aflevering: dict) -> str:
     """Alles in de aflevering zelf wat je hoort van de stem. Beeld, camera en geluidseffecten tellen niet mee."""
     zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk") if k in z}
     # De tijd van een wissel zit in de stem zelf. Afleveringen zonder intro en wissels houden hun oude vingerafdruk.
-    wissel = lambda s: {"wissel": [s["wissel"].get(k, v) for k, v in WISSEL.items()]} if "wissel" in s else {}
+    tijd = lambda i, s: {"wissel": list(wissel(aflevering, i).values())} if "wissel" in s else {}
     deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
             **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}),
-            "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **wissel(s), "zinnen": [zin(z) for z in s["zinnen"]]} for s in aflevering["scenes"]]}
+            "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **tijd(i, s), "zinnen": [zin(z) for z in s["zinnen"]]} for i, s in enumerate(aflevering["scenes"])]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -208,9 +205,8 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
             raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
         return
     print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
-    grens = aflevering.get("selectie", {}).get("duur") or MAXDUUR[aflevering["werkwijze"]]
-    if duur > grens:
-        raise SystemExit(f"Te lang, hooguit {grens} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
+    if duur > grens(aflevering):
+        raise SystemExit(f"Te lang, hooguit {grens(aflevering)} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
     if vast and not hergebruikt:
         opname.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "flac", "-compression_level", "8", "-map_metadata", "-1", opname / "voice-over.flac"], check=True)
@@ -315,7 +311,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
         zinnen = []
         if "wissel" in scene:
             # De camera vliegt en de kop komt op. Pas daarna begint de stem aan het nieuwe bericht.
-            stukken.append(stil(scene["wissel"].get("vlucht", WISSEL["vlucht"])))
+            stukken.append(stil(wissel(aflevering, nummer)["vlucht"]))
             plek += len(stukken[-1])
         volgende = aflevering["scenes"][nummer + 1] if nummer + 1 < len(aflevering["scenes"]) else {}
         for nr, zin in enumerate(scene["zinnen"]):
@@ -325,7 +321,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
             plek += len(audio)
             pauze = zin.get("pauze", instelling["pauzeTussenZinnen"])
             if nr == len(scene["zinnen"]) - 1:
-                pauze = volgende["wissel"].get("rust", WISSEL["rust"]) if "wissel" in volgende else scene.get("pauzeNa", pauze)
+                pauze = wissel(aflevering, nummer + 1)["rust"] if "wissel" in volgende else scene.get("pauzeNa", pauze)
             stukken.append(stil(pauze))
             plek += len(stukken[-1])
         segmenten.append({"id": scene["id"], "begin": round(scene_begin, 3), "eind": round(plek / hz, 3), "zinnen": zinnen})

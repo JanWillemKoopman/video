@@ -1,11 +1,11 @@
 /**
  * Rendert een aflevering waarvan de voice-over al is gemaakt.
  *
- *   node scripts/render.ts 2026-12-30-wereldweek-v2           (altijd in de stijl NOS)
- *   node scripts/render.ts 2026-12-30-wereldweek-v2 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
- *   node scripts/render.ts 2026-12-30-wereldweek-v2 --van 10 --tot 21       (alleen een fragment)
- *   node scripts/render.ts 2026-12-30-wereldweek-v2 --publicatie            (stopt als een beeld niet is vrijgegeven)
- *   node scripts/render.ts 2026-12-30-wereldweek-v2 --beelden 5 --zones (toont waar de knoppen van de apps komen)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v3           (altijd in de stijl NOS)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v3 --beelden 1.0,3.4,5.8   (alleen stilstaande beelden)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v3 --van 10 --tot 21       (alleen een fragment)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v3 --publicatie            (stopt als een beeld niet is vrijgegeven)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v3 --beelden 5 --zones (toont waar de knoppen van de apps komen)
  */
 import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -15,6 +15,7 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, geobestanden, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
+import {meetFormaat} from '../src/format.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
@@ -58,6 +59,8 @@ if (aflevering.werkwijze === 3) {
   for (const g of gaten) console.log(`RITME ${g}`);
   if (gaten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Het beeld valt ergens stil. Los eerst de regels met RITME op.');
 }
+// Richtlijnen uit config/format.json. Het verhaal gaat voor, dus alleen de grootste duur stopt de render.
+for (const m of meetFormaat(aflevering, tijdlijn)) if (!m.goed) console.log(`LET OP ${m.deel} duurt ${m.waarde.toFixed(1)} s, de richtlijn is ${m.min} tot ${m.max} s. Is dat bewust?`);
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
 if (aflevering.werkwijze === 3) {
   const fouten = controleerCompositie(aflevering, tijdlijn, VAKKEN[thema], beelden);

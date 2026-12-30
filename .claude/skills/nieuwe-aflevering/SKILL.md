@@ -1,13 +1,13 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe aflevering van Nederland in 60 seconden (zes berichten) of de internationale weekaflevering The World in 60 Seconds (vier of vijf berichten met het grootste wereldnieuws), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws in ongeveer 85 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
 
 De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. De nieuwskeuze van een internationale weekaflevering en de controle op gegevens staan in `docs/editorial.md`. Lees ze alle eerst.
 
-Waar hieronder zes staat, is dat bij een internationale weekaflevering vier of vijf. De velden staan met uitleg in `src/aflevering.ts`.
+**Een internationale weekaflevering volgt `docs/format.md`.** Naam, duur, aantal, intro, overgang, outro en stijl liggen vast, dus vraag er niet naar. Begin met `node scripts/nieuw.ts`. Waar hieronder zes staat, is dat dan vier. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
@@ -16,7 +16,7 @@ Waar hieronder zes staat, is dat bij een internationale weekaflevering vier of v
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
 | 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat |
 | 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
-| 6. Stem | Gemeten woordtijden, hooguit 75 seconden |
+| 6. Stem | Gemeten woordtijden, hooguit 75 seconden, of 80 tot 90 bij de weekaflevering |
 | 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
@@ -130,7 +130,7 @@ Bij een internationale weekaflevering ligt de keuze al vast in de ranglijst. Ga 
 
 De onderwerpen van de gebruiker staan vast. Kies de rest op nieuwswaarde én op de aantrekkingskracht voor de doelgroep. Zijn berichten daarin vergelijkbaar, kijk dan naar de kracht van het beeld, naar wat je zichtbaar kunt maken en naar een ander gevoel dan de andere vijf. Vul in `redactie/<naam>.md` elk besluit in.
 
-Maak daarna `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `intro`, `outro`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
+Bij een internationale weekaflevering vul je het bestand van `scripts/nieuw.ts`. Maak anders `afleveringen/<naam>.json` met `"soort": "nieuws"`, `"regie": true`, `"werkwijze": 3`, `"taal": "en"`, `intro`, `outro`, `selectie`, `volg` en zes scènes met `keuze`, `kernclaim`, `gebeurtenisdatum` en `bronnen`.
 
 Leg per bericht het gekozen beeld vast, wat de licentie ook is.
 
@@ -184,7 +184,7 @@ Neem vier beslissingen en verwerk ze in het bestand.
 3. Waar mag de kijker zelf iets ontdekken, en is daar tijd voor?
 4. Speelt elke animatie op de kaart het nieuws na, en zijn de zes onderling echt anders? Het overzicht zet ze onder elkaar.
 
-Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de 75 seconden komt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
+Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de grens komt die het overzicht noemt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
 
 ## 6. Stem
 
@@ -192,11 +192,12 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevo
 python scripts/spraak.py afleveringen/<naam>.json
 ```
 
-- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Gebruik `aanloop` 2 en `uitloop` 1.3. De aanloop is de duur van de intro.
-- Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste zin van het laatste bericht `pauze` op ongeveer 1.5 en `volg.eerder` op ongeveer 0.9, zodat de gedachte af is voordat de outro komt.
+- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
+- Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
-- Het script noemt de duur per bericht en stopt boven 75 seconden. Schrap dan inhoud.
-- Klinkt een Nederlandse naam verkeerd, schrijf hem dan in `uitspraak` zoals een Engelstalige hem zou lezen.
+- Het script noemt de duur per bericht en stopt boven de grens. Schrap dan inhoud.
+- `node scripts/overzicht.ts <naam>` zet bij een weekaflevering elke gemeten tijd naast de richtlijn. Een LET OP mag blijven staan als het verhaal de tijd nodig heeft. Schrijf dan in de redactie waarom.
+- **Uitspraak.** Loop namen, plaatsen en vreemde woorden na tegen een woordenboek. Zet een verkeerde klank in `config/uitspraak-en.json` als het woord vaker terugkomt en anders in `uitspraak` van die zin. Schrijf hem zoals een Engelstalige hem zou lezen, of als klankschrift tussen dubbele haken, zoals `[[hˈuːθiːz]]` voor Houthis. Dat laatste is precies.
 - Meet daarna of de speelrichting terug te horen is, want je kunt zelf niet luisteren. Eindigt een vraag niet omhoog of hebben alle zinnen hetzelfde tempo, pas dan eerst de tekst aan.
 
    ```bash

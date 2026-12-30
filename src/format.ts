@@ -1,0 +1,43 @@
+import tabel from '../config/format.json' with {type: 'json'};
+import type {Aflevering, Tijdlijn} from './aflevering.ts';
+import {filmdelen} from './wissel.ts';
+
+/**
+ * Het vaste format van The World This Week, uit config/format.json. scripts/formaat.py leest hetzelfde bestand voor de stem.
+ * Een aflevering noemt in `formaat` met welke versie ze is gemaakt. Zo verandert een nieuwe naam of duur nooit een oude film.
+ */
+export type Formaat = (typeof tabel.wereld)[number];
+export const HUIDIG: Formaat = tabel.wereld.at(-1)!;
+export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : tabel.wereld.find((f) => f.versie === versie));
+
+type Vaste = {formaat?: number; aanloop?: number; intro?: {naam: string; zegt?: string}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
+/** Wat in elke aflevering van dit format hetzelfde moet zijn. Het schema stopt hierop. */
+export const keurFormaat = (a: Vaste): string[] => {
+  if (a.formaat === undefined) return [];
+  const f = formaatVan(a.formaat);
+  if (!f) return [`Formaat ${a.formaat} staat niet in config/format.json.`];
+  const uit: string[] = [];
+  if (a.intro?.naam !== f.serie.join('\n') || a.intro.zegt !== f.zegt) uit.push(`De serienaam in "intro" is niet die van config/format.json: "${f.serie.join(' ')}".`);
+  const slot = (a.scenes.at(-1)?.zinnen ?? []).slice(-2).map((z) => z.tekst);
+  if (slot[0] !== f.slotzin || slot[1] !== f.volgzin) uit.push(`De laatste twee zinnen zijn altijd "${f.slotzin}" en "${f.volgzin}".`);
+  if (a.outro?.regel && a.outro.regel !== f.bronregel) uit.push(`De regel in "outro" is "${f.bronregel}", of ontbreekt als er geen bronnen in de beschrijving komen.`);
+  if ((a.aanloop ?? 0) < f.titel.min || a.aanloop! > f.titel.max) uit.push(`De serietitel duurt ${f.titel.min} tot ${f.titel.max} seconden. Zet "aanloop" daarop.`);
+  return uit;
+};
+
+export type Meting = {deel: string; waarde: number; min: number; max: number; goed: boolean};
+/** De gemeten tijden naast de richtlijn. Dit zijn richtlijnen: alleen de grootste duur stopt de render, zie formatVan in src/aflevering.ts. */
+export const meetFormaat = (a: Aflevering, t: Tijdlijn): Meting[] => {
+  const f = formaatVan(a.formaat);
+  if (!f || !a.intro || !a.outro) return [];
+  const m = (deel: string, waarde: number, {min, max}: {min: number; max: number}): Meting => ({deel, waarde, min, max, goed: waarde >= min - 0.05 && waarde <= max + 0.05});
+  const uit = [m('Hele film', t.duur, f.duur)];
+  filmdelen(a, t).forEach((d, i) => {
+    const s = d.tot - d.van;
+    if (d.soort === 'intro') uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws));
+    // De eerste vlucht hoort bij het begin en wordt daar al gemeten.
+    else if (d.soort === 'overgang') { if (i > 1) uit.push(m(`Overgang ${d.naam}`, s, f.overgang)); }
+    else uit.push(m(d.soort === 'outro' ? 'Outro' : `Bericht ${d.naam}`, s, d.soort === 'outro' ? f.outro : f.bericht));
+  });
+  return uit;
+};

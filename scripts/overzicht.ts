@@ -19,17 +19,21 @@ import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '..
 import {maakOverzicht} from './bronnenlijst.ts';
 import {keuzefouten, leesBeelden} from './voorbereiden.ts';
 import {dagwoorden, satellietflits} from '../src/waakhond.ts';
+import {formaatVan, meetFormaat} from '../src/format.ts';
 import {filmdelen} from '../src/wissel.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
-type Concept = {werkwijze?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
+type Concept = {werkwijze?: number; formaat?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
   scenes?: {id?: string; kop?: string; kernclaim?: string; pauzeNa?: number; zinnen?: Zin[]; verhaal?: {opening?: string; gevoel?: string; antwoordBij?: string}; keuze?: {door?: string}; overgang?: {soort?: string}; draaiboek?: {vorm: string}[]; bronnen?: {url: string}[]; vensters?: {beeld: string}[]; geluiden?: unknown[]; objecten?: {soort: string; onthulBij?: string}[]; geo?: {soort: string}[]; visuals?: Record<string, unknown>[]; alleenKaart?: {bij: string; tot?: string; waarom: string}[]; handeling?: {eerst?: string; verandert?: string; eind?: string}; zonderKaartactie?: string}[]};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
 const a = lees<Concept>(`afleveringen/${naam}.json`);
 const scenes = a.scenes ?? [];
-const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, selectie: a.selectie});
+const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, formaat: a.formaat, selectie: a.selectie});
+const vast = formaatVan(a.formaat);
+/** Rust en vlucht vóór een bericht. De stem rekent de vlucht uit de afstand, hier volstaat het midden. */
+const wisselduur = (i: number) => (vast ? (i ? vast.overgang.rust + (vast.overgang.min + vast.overgang.max) / 2 : vast.overgang.eerste) : 0);
 const staart = a.taal === 'en' ? '-en' : '';
 const stem = {...lees<{tempo: number; pauzeTussenZinnen: number}>(`config/stem${staart}.json`), ...a.stem};
 const uitspraak = {...lees<Record<string, string>>(`config/uitspraak${staart}.json`), ...a.uitspraak};
@@ -40,13 +44,13 @@ const FACTOR: Record<string, number> = {vlot: 0.94, rustig: 1.05, gevolg: 1.07};
 const schat = (z: Zin) => {
   const lijst = {...uitspraak, ...z.uitspraak};
   const klank = z.tekst.split(/\s+/).map((w) => lijst[w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')] ?? w).join(' ');
-  return klank.length * PER_LETTER * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + (z.pauze ?? stem.pauzeTussenZinnen);
+  return klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * PER_LETTER * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + (z.pauze ?? stem.pauzeTussenZinnen);
 };
 const tekst = (s: {zinnen?: {tekst: string}[]}[]) => JSON.stringify(s.map((x) => (x.zinnen ?? []).map((z) => z.tekst)));
 const pad = `public/werk/${naam}/tijdlijn.json`;
 const gemaakt = existsSync(pad) ? lees<Tijdlijn>(pad) : null;
 const gemeten = gemaakt && tekst(gemaakt.scenes) === tekst(scenes) ? gemaakt : null;
-const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0));
+const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s, i) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0) + wisselduur(i));
 const totaal = gemeten?.duur ?? duren.reduce((t, d) => t + d, 0) + (a.aanloop ?? 0.6) + (a.uitloop ?? 1.5);
 
 /** Seconden tot de kijker het antwoord krijgt, gemeten of geschat naar de plek van het woord in de tekst. */
@@ -139,7 +143,8 @@ gelijk('openen met dezelfde beeldvorm', (s) => s.draaiboek?.[0]?.vorm);
 if (scenes.length > 2 && scenes[0].verhaal?.gevoel && scenes.every((s) => s.verhaal?.gevoel === scenes[0].verhaal!.gevoel)) letOp.push(`Elk bericht mikt op ${scenes[0].verhaal.gevoel}.`);
 antwoorden.forEach((t, i) => {
   if (t === undefined && scenes[i].verhaal?.antwoordBij) letOp.push(`Bericht ${i + 1}: "${scenes[i].verhaal!.antwoordBij}" komt niet voor in de tekst.`);
-  if ((t ?? 0) > 6) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
+  // Een bericht van het vaste weekformat legt eerst uit wie of waar. Daar mag het antwoord later komen.
+  if ((t ?? 0) > (vast ? vast.bericht.min : 6)) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
 });
 /** Elk moment in het bestand moet een gesproken woord zijn. Anders stopt pas de render, na de stem en de beelden. */
 const MOMENT = new Set(['bij', 'op', 'tot', 'raakBij', 'onthulBij', 'breekBij', 'onderregelBij', 'aankomstBij', 'naschokkenBij', 'nuBij']);
@@ -161,13 +166,14 @@ scenes.forEach((s, i) => {
 const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
 for (const s of scenes) for (const t of [s.kop, ...(s.zinnen ?? []).map((z) => z.tekst)]) if (t && CLICHE.test(t)) letOp.push(`"${t}" is een standaardkreet. Gebruik het feit dat verrast.`);
 scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {
-  if (s.bronnen?.some((b) => x.bronnen?.some((y) => y.url === b.url))) letOp.push(`Bericht ${i + 1} en ${i + j + 2} delen een bron. Gaat het om twee verschillende gebeurtenissen?`);
+  if (s.bronnen?.some((b) => new URL(b.url).pathname !== '/' && x.bronnen?.some((y) => y.url === b.url))) letOp.push(`Bericht ${i + 1} en ${i + j + 2} delen een bron. Gaat het om twee verschillende gebeurtenissen?`);
 }));
 if (scenes.length > 2 && scenes[1].overgang?.soort && scenes.slice(1).every((s) => s.overgang?.soort === scenes[1].overgang!.soort)) letOp.push(`Elke overgang is "${scenes[1].overgang.soort}".`);
 // Een bron die al eerder is gebruikt, wijst op terugkerend nieuws. Dan moet er een nieuwe ontwikkeling zijn.
 for (const bestand of readdirSync('afleveringen').filter((b) => b.endsWith('.json') && b !== `${naam}.json` && b !== `${a.basis}.json`)) {
   const eerder = lees<Concept & {soort: string; proefscene?: unknown}>(`afleveringen/${bestand}`);
-  if (eerder.soort !== 'nieuws' || eerder.proefscene) continue;
+  // Een andere montage van dezelfde editie is geen eerder nieuws.
+  if (eerder.soort !== 'nieuws' || eerder.proefscene || (a.basis && eerder.basis === a.basis)) continue;
   for (const s of scenes) if (s.bronnen?.some((b) => eerder.scenes?.some((e) => e.bronnen?.some((x) => x.url === b.url)))) letOp.push(`"${s.id}" gebruikt een bron die ook in ${bestand.replace('.json', '')} stond. Wat is er sindsdien nieuw?`);
 }
 scenes.forEach((s, i) => {
@@ -186,6 +192,8 @@ if (uitslag.success && gemeten && uitslag.data.werkwijze === 3 && uitslag.data.s
     const klok = (x: number) => `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`;
     console.log(['\nDe montage op de klok.', '| Deel | Van | Tot | Duur |', '| --- | --- | --- | --- |', ...filmdelen(uitslag.data, gemeten).map((d) => `| ${d.soort[0].toUpperCase()}${d.soort.slice(1)}, ${d.naam} | ${klok(d.van)} | ${klok(d.tot)} | ${(d.tot - d.van).toFixed(1)} s |`)].join('\n'));
   }
+  const metingen = meetFormaat(uitslag.data, gemeten);
+  if (metingen.length) console.log(['\nHet vaste format, uit config/format.json.', '| Deel | Gemeten | Richtlijn | |', '| --- | --- | --- | --- |', ...metingen.map((m) => `| ${m.deel} | ${m.waarde.toFixed(1)} s | ${m.min} tot ${m.max} s | ${m.goed ? 'goed' : 'LET OP'} |`)].join('\n'));
   console.log('\nWaar elke visual kan staan. Tussen haakjes wat hij op de kaart te lang zou bedekken.');
   uitslag.data.scenes.forEach((_, i) => mogelijkheden(uitslag.data, gemeten, i, vak, beelden).forEach(({v, vormen}) => console.log(`${i + 1}. ${v.soort} op "${v.bij}": ${vormen.map((x) => `${x.vorm}${x.bedekt.length ? ` (${[...new Set(x.bedekt)].join(', ')})` : ''}`).join(', ')}`)));
   for (const m of controleerCompositie(uitslag.data, gemeten, vak, beelden)) console.log(`LET OP ${m}`);

@@ -1,8 +1,8 @@
-# Nederland in 60 seconden en The World in 60 Seconds
+# The World This Week en Nederland in 60 seconden
 
 Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een Piper-stem.
 
-Er zijn twee soorten afleveringen. **The World in 60 Seconds** is de internationale weekaflevering met de vier of vijf belangrijkste gebeurtenissen ter wereld en hoort bij elke vraag om internationaal of wereldnieuws. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
+Er zijn twee soorten afleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld in ongeveer 85 seconden. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
 Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De documentatie, code en redactie blijven Nederlands. De naam voor in beeld is nog niet gekozen en komt in `config/merk.json`.
 
@@ -30,6 +30,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | Bestand | Bevat |
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
+| `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
@@ -37,10 +38,11 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
 | `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
 | `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
-| `docs/roadmap.md` | Het einddoel, de fasen 1 tot en met 6 met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
+| `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/praktijktest-2026-12-30.md` | De praktijktest na fase 2A.5, met het advies voor fase 2B |
 | `docs/praktijktest-2b-2026-12-30.md` | De praktijktest na fase 2B met een internationale weekaflevering, met het advies voor fase 2C |
 | `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
+| `docs/basisformat-2026-12-30.md` | Hoe het vaste format is vastgelegd, wat er veranderde, de meting van de uitspraak en het advies vóór fase 2C |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -49,7 +51,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 | Je gaat | Lees |
 | --- | --- |
-| Een aflevering maken | De skill, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` |
+| Een aflevering maken | De skill, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` |
 | Aan een visual, effect, compositie of geografisch effect werken | `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` of `docs/map-effects.md`, en de status in `docs/roadmap.md` |
 | Aan de stijl of kaart werken | `docs/themas.md` |
 | Aan een nieuwe fase beginnen | `docs/roadmap.md`. Bouw alleen wat de gebruiker voor die fase heeft vrijgegeven |
@@ -60,7 +62,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 ### Format
 
-- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) heeft er vijf, of vier, en duurt 55 tot 70 seconden. Vraagt de gebruiker voor één editie om een langere film, dan staat die grens in `selectie.duur`. Verder geldt: alleen als de gebruiker voor één editie zelf om minder berichten vraagt, staat dat aantal in `selectie.berichten`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
+- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) volgt `config/format.json`: vier berichten en 80 tot 90 seconden. Begin die met `node scripts/nieuw.ts` en vraag niet naar naam, duur of aantal. Alleen als de gebruiker voor één editie zelf iets anders vraagt, staat dat in `selectie.berichten` of `selectie.duur`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
 - Elke video is in de stijl `NOS`. Dat gaat vanzelf, dus vraag er niet naar en render, vergelijk of beoordeel nooit in `default`. Die eerste stijl blijft alleen in de code zodat historische afleveringen te renderen zijn.
 - Vraagt de gebruiker om een internationale weekaflevering, dan kiest Claude het belangrijkste wereldnieuws met een ranglijst volgens `docs/editorial.md`, vóór het zoeken naar beeld. Beeld en kaart tellen niet mee in die keuze. Eigen onderwerpen, een land, regio of thema van de gebruiker gaan voor.
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
@@ -99,6 +101,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `afleveringen/<naam>.json` bevat alle inhoud. Het schema met uitleg per veld staat in `src/aflevering.ts`.
 - `redactie/<naam>-longlist.json` en `-ranglijst.md` bevatten de gewogen nieuwskeuze van een internationale weekaflevering. `src/ranglijst.ts` rekent en controleert, `scripts/ranglijst.ts` maakt de tabel.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
+- `config/format.json` bevat het vaste format van de weekaflevering, per versie. `src/format.ts` en `scripts/formaat.py` lezen het. `scripts/nieuw.ts` begint er een aflevering mee.
 - `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
@@ -126,6 +129,7 @@ npm ci
 pip install -r requirements.txt
 npm test
 npx tsc --noEmit
+node scripts/nieuw.ts
 node scripts/ranglijst.ts <naam>
 node scripts/overzicht.ts <naam>
 node scripts/visuals.ts --soort quote
