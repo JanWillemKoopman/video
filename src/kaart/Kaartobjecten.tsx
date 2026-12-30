@@ -401,8 +401,8 @@ export const Kaartobjecten: React.FC<{lens: Lens; objecten: Getimed[]}> = ({lens
 /** Labels volgen een plek op de kaart, maar houden een vaste leesbare grootte. */
 const Kaartlabel: React.FC<{lens: Lens; o: Getimed; f: number}> = ({lens, o, f}) => {
   if (o.soort === 'onthulling') return <Voorna lens={lens} o={o} f={f} />;
-  if ((o.soort === 'route' || o.soort === 'rit') && o.bijschrift) {
-    return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: letter.tekst, fontWeight: 600, fontSize: 30, color: kleur.creme, textShadow: schaduw}}>{o.bijschrift}</div>;
+  if ((o.soort === 'route' || o.soort === 'rit' || o.soort === 'front') && o.bijschrift) {
+    return <div style={{position: 'absolute', left: veilig.links, top: 1232, opacity: verloop(f, o.van, o.van + 12) * (1 - verloop(f, o.tot - 8, o.tot)), fontFamily: letter.tekst, fontWeight: 600, fontSize: 30, color: kleur.creme, textShadow: schaduw, ...(o.soort === 'front' && {background: 'rgba(10,23,36,.85)', padding: '6px 18px 9px', borderRadius: 10})}}>{o.bijschrift}</div>;
   }
   if (o.soort !== 'gebouwen' && o.soort !== 'neerslag' && o.soort !== 'gebied') return null;
   const tekst = o.soort === 'neerslag' ? o.aard : o.label;

@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {metVlag} from './kaart/vlaggen.ts';
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 const standpunt = z.object({
@@ -88,9 +89,16 @@ const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('oordeel'), plaats, ...wanneer, naam: z.string().optional(), teken: z.enum(['kruis', 'vink']).describe('kruis is kritiek, vink is steun')}),
   z.object({soort: z.literal('dartbord'), plaats, ...wanneer, maat: z.number().positive().describe('straal van het bord'), pijlen: z.array(z.object({naam: z.string(), onderregel: z.string().optional(), kleur: z.enum(['oranje', 'groen']), raakBij: moment, valtBij: moment.optional(), plek: z.tuple([z.number().min(-0.8).max(0.8), z.number().min(-0.8).max(0.8)]).describe('vanaf het midden, als deel van de straal')})).min(1).max(3)}),
   z.object({soort: z.literal('sterretje'), plaats, ...wanneer}),
+  // Alleen met "vlaggen": true, dus als de gebruiker erom vraagt.
+  z.object({soort: z.literal('vlag'), land: z.string().describe('Nederlandse landnaam, met een vlag in src/kaart/vlaggen.ts'), ...wanneer, duur: z.number().positive().default(1.6).describe('seconden uitrollen'),
+    vak: z.tuple([z.number(), z.number(), z.number(), z.number()]).refine(([w, zuid, o, n]) => w < o && zuid < n, 'Een vak is [west, zuid, oost, noord].').optional().describe('[west, zuid, oost, noord] waarin de hele vlag past, voor een groot land dat maar deels in beeld is. Daarbuiten lopen de kleuren door'),
+    rol: z.enum(['oost', 'west']).default('oost').describe('kant waar de vlag naartoe rolt')}).describe('de vlag rolt uit over het hele land'),
+  z.object({soort: z.literal('front'), ...wanneer, tussen: z.tuple([z.string(), z.string()]).optional().describe('twee landen, de lijn is dan hun landgrens'),
+    punten: z.array(plaats).min(2).optional().describe('de echte frontlijn volgens een gedateerde bron, als die niet op de landgrens ligt'), bron: z.string().optional().describe('kaart en datum waar de punten vandaan komen'),
+    duur: z.number().positive().default(1.2), maat: z.number().positive().default(110).describe('hoe ver het vuur aan elke kant reikt'), bijschrift: z.string().describe('bijvoorbeeld "Schematische weergave", want de inslagen zijn geen echte plekken')}).describe('vuur over en weer langs een grens of frontlijn, zonder mensen'),
 ]);
 /** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
-export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord'];
+export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'front'];
 /** Het draaiboek. Elke regel hoort bij een onderdeel dat echt op dat moment in beeld komt. */
 const regel = z.object({
   op: moment, passage: z.string(), kijker: z.string().describe('wat op dit woord al herkenbaar in beeld is'),
@@ -124,6 +132,7 @@ const basisSchema = z.object({
   werkwijze: z.union([z.literal(1), z.literal(2)]).default(1).describe('2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
+  vlaggen: z.boolean().default(false).describe('true: de gebruiker vroeg om vlaggen over landen. Zonder deze keuze weigert het schema een vlag'),
   regie: z.boolean().default(false).describe('elk bericht heeft een eigen visueel idee, een eigen handeling en een echt beeld; scripts/controle.py controleert dat'),
   datum: z.iso.date().optional(),
   periode: z.object({van: z.iso.date(), tot: z.iso.date()}).optional(),
@@ -195,6 +204,12 @@ export const afleveringSchema = basisSchema.superRefine((a, ctx) => {
   if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   for (const s of a.scenes) {
+    for (const o of s.objecten) {
+      if (o.soort === 'vlag' && !a.vlaggen) fout(`Vlag "${o.land}" in "${s.id}": vlaggen staan standaard uit. Zet "vlaggen" alleen op true als de gebruiker erom vroeg.`);
+      if (o.soort === 'vlag' && !metVlag.includes(o.land)) fout(`Van "${o.land}" is nog geen vlag getekend. Voeg haar toe in src/kaart/vlaggen.ts. Er zijn er van ${metVlag.join(', ')}.`);
+      if (o.soort === 'front' && !o.tussen === !o.punten) fout(`Front in "${s.id}": geef "tussen" voor de landgrens of "punten" voor de echte frontlijn, niet allebei.`);
+      if (o.soort === 'front' && o.punten && !o.bron) fout(`Front in "${s.id}": bij "punten" hoort een "bron" met datum.`);
+    }
     for (const g of s.geluiden) if ('actie' in g && g.actie && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
   }
   if (a.soort !== 'nieuws') return;

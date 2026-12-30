@@ -61,6 +61,14 @@ https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 - Bij meer dan vier onderwerpen krijg je één korte vraag welke vier het worden.
 - In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
 
+### Met vlaggen over landen
+
+Zet `met vlaggen` achter de opdracht. Bij nieuws over twee landen rolt dan over elk land de vlag uit. Zonder die woorden blijven de vlaggen weg.
+
+```text
+/nieuwe-aflevering vandaag, met vlaggen
+```
+
 | Map | Inhoud |
 | --- | --- |
 | `afleveringen/` | De tekst, locaties, datums, bronnen en montage |

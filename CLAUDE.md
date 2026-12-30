@@ -55,6 +55,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
 - `src/kaart/acties.ts` bevat de animaties op de kaart, zoals de grenscontrole, de dozen en het dartbord. `docs/kaartanimaties.jpg` laat zien hoe ze eruit horen te zien.
+- `src/kaart/vlag.ts` tekent de uitrollende vlag en het front, `src/kaart/vlaggen.ts` bevat de vlaggen zelf. Vlaggen staan standaard uit.
 - `scripts/spraak.py` maakt de stem en meet de woordtijden.
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.

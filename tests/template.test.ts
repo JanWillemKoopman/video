@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {after, test} from 'node:test';
+import {gedeeldeGrens, metVlag} from '../src/kaart/vlaggen.ts';
 import {afleveringSchema, type Tijdlijn} from '../src/aflevering.ts';
 import {maakBeeldverslag} from '../scripts/bronnenlijst.ts';
 import {leesWav, mengGeluid, schrijfWav} from '../scripts/geluid.ts';
@@ -250,4 +251,29 @@ test('origineel clipgeluid krijgt ruimte, zakt onder de stem en verdraagt geen a
   assert.ok(Math.abs(clipVolume(b, 150) - 0.1) < 1e-9);
   assert.ok(Math.abs(clipVolume(b, 222) - 0.8) < 1e-9);
   assert.throws(() => planGeluid(afleveringSchema.parse(metGeluid([{soort: 'puls', bij: 'vier'}], venster)), lijn(), beelden), /originele geluid/);
+});
+
+test('vlaggen staan uit totdat de gebruiker erom vraagt', () => {
+  const met = (objecten: unknown[], extra: Record<string, unknown> = {}) => {
+    const a = maak(4, extra);
+    (a.scenes[0] as {objecten?: unknown[]}).objecten = [...((a.scenes[0] as {objecten?: unknown[]}).objecten ?? []), ...objecten];
+    return fouten(a);
+  };
+  const vlag = {soort: 'vlag', land: 'Oekraïne', bij: 'twee'};
+  assert.match(met([vlag]), /vlaggen staan standaard uit/);
+  assert.equal(met([vlag], {vlaggen: true}), '');
+  assert.match(met([{...vlag, land: 'Atlantis'}], {vlaggen: true}), /nog geen vlag getekend/);
+  const front = {soort: 'front', bij: 'twee', bijschrift: 'Schematisch'};
+  assert.match(met([front]), /niet allebei/);
+  assert.match(met([{...front, punten: [[37, 48], [36, 47]]}]), /"bron" met datum/);
+  assert.equal(met([{...front, tussen: ['Oekraïne', 'Rusland']}]), '');
+});
+
+test('elke vlag hoort bij een land op de kaart en de landgrens komt uit de kaart zelf', () => {
+  const {landen} = JSON.parse(readFileSync('public/kaart/wereld.json', 'utf8')) as {landen: Record<string, number[][][]>};
+  for (const land of metVlag) assert.ok(landen[land], land);
+  const grens = gedeeldeGrens(landen['Oekraïne'], landen['Rusland']);
+  assert.ok(grens.length > 50);
+  for (const [lon, lat] of grens) assert.ok(lon > 30 && lon < 41 && lat > 46 && lat < 53, `${lon}, ${lat}`);
+  assert.deepEqual(gedeeldeGrens(landen['Nederland'], landen['Rusland']), []);
 });

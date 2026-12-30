@@ -98,6 +98,8 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
           }
           if (o.soort === 'val') return [{...o, ...duur, dichtVan: op(o.dichtBij)}];
           if (o.soort === 'dartbord') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster, pijlen: o.pijlen.map((p) => ({...p, raakVan: op(p.raakBij), valtVan: na(p.valtBij)}))}];
+          // Vlag en front horen bij de conclusie en blijven in het laatste bericht staan tot het eind van de film.
+          if (o.soort === 'vlag' || o.soort === 'front') return [{...o, ...duur, tot: o.tot ? op(o.tot) : eindVenster}];
           if (isActie(o)) return [{...o, ...duur}];
           if (o.soort === 'rook') return [{...o, ...duur}];
           if (o.soort === 'route' && g?.soort === 'route') return [{...o, ...duur, geo: g, stilVan: na(o.stilBij), herstelVan: na(o.herstelBij)}];

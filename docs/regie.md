@@ -107,6 +107,8 @@ De tabel is een voorraad en geen grens. Voeg een nieuwe animatie hier toe zodra 
 | Een lokval of bedrog | Een klem om een voorwerp klapt dicht op het woord, zonder personen | `val`, zo nodig met `munten` en `cijfer` met `oploopt` |
 | Een aanval | Eén inslag met rook, zonder explosiegeluid en zonder slachtoffers | `inslag` met `rook` |
 | Landen die stelling nemen | Een stempel per land op het moment dat het wordt genoemd | `oordeel` |
+| Een conflict tussen landen, als de gebruiker om vlaggen vraagt | De vlag rolt uit over elk land | `vlag`, alleen met `"vlaggen": true` |
+| Gevechten langs een front | Vuur over en weer langs de lijn, zonder mensen en zonder geluid van geweld | `front` met `punten` uit een gedateerde bron, of `tussen` als er echt aan de landgrens wordt gevochten |
 | Darts, wie er verder komt | Dartbord op de stad van het toernooi, pijlen blijven steken of vallen | `dartbord` |
 | Verschil tussen gebieden | Inkleuring die iets betekent | `gebied` |
 | Een detail aan een product of plek | Close-up die naar het detail toe beweegt | `vensters` met `naar` en `kring` |
@@ -134,6 +136,15 @@ Gebouwen, treinen, vliegtuigen en lokale effecten zijn gestileerd en groter dan 
 - Een specifiek gebouw heeft zijn echte vorm en staat op zijn echte plek.
 - Alles op de kaart blijft bij pannen, zoomen en kantelen op zijn plek. Koppen, bronnen en ondertitels staan vast op het scherm.
 - Routes, aantallen en posities zijn zo precies als de bron. Een schematische weergave krijgt een `bijschrift`. Een luchtfoto die het effect overdrijft, bijvoorbeeld bij hoogwater, valt af.
+
+### Vlaggen over landen
+
+Vlaggen staan standaard uit. Ze komen er alleen als de gebruiker erom vraagt, met `"vlaggen": true` in het afleveringsbestand. De proef staat in `proef-vlaggen`.
+
+- Een vlag is decor en telt niet als de animatie op de kaart. Het front of een andere handeling vertelt het nieuws.
+- Geef een groot land een `vak` rond het deel dat in beeld is, anders zie je maar één kleur van de vlag.
+- De landgrens is niet vanzelf het front. In Oekraïne loopt het front grotendeels door het land zelf. Gebruik dan `punten` van een gedateerde kaart, en `tussen` alleen als het nieuws over de grens gaat.
+- De landvormen volgen Natural Earth met de Nederlandse kijk op betwiste grenzen. De Krim hoort dus bij Oekraïne.
 
 ## Beweging heeft een taak
 
