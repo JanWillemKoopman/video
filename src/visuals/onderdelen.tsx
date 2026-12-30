@@ -262,6 +262,8 @@ export const Persoon: React.FC<Mens & {breed: number; hoog: number; tint?: 'acce
   // Een groot portret krijgt een grotere naam, met dezelfde vloeiende overgang als het portret zelf.
   const groei = ruimte ? Math.min(1, Math.max(0, (hoog - 312) / 160)) : 0;
   const links = ruimte && h.v.soort !== 'duo' ? (ruimte.naam - ruimte.x) / ruimte.k + ruimte.ax * ruimte.w : 8;
+  // Een lange credit schuift naar links, zodat hij helemaal in beeld blijft.
+  const credit = ruimte && b && h.v.soort !== 'duo' ? Math.min(links, (s.vak.links + s.vak.breed + 56 - ruimte.x) / ruimte.k + ruimte.ax * ruimte.w - maker(b).length * 7.4 - (b.concept ? 90 : 12)) : links;
   const vrij = b?.vrij;
   const uit = vrij ? effect('uitknip') : undefined;
   const los = uit?.wijze === 'losmaken' && vrij?.vak ? uit : undefined;
@@ -279,7 +281,7 @@ export const Persoon: React.FC<Mens & {breed: number; hoog: number; tint?: 'acce
       {/* Het gezicht. Een tweede visual mag hier nooit overheen, dat meet de render. */}
       {ruimte && b && <div data-vrij="het gezicht" style={{position: 'absolute', left: '32%', width: '36%', top: '8%', height: '36%'}} />}
       <div style={{position: 'absolute', left: links, bottom: ruimte ? 20 : 16}}><Naamlabel naam={naam} onder={rol ? [{tekst: rol, toon: tint}] : []} breed={breed - 4} maat={18 + 8 * groei} klein={14 + 4 * groei} /></div>
-      {b && !b.proef && <div style={{position: 'absolute', left: links, bottom: -3, fontSize: ruimte ? 14.5 : 12.5, fontWeight: s.letter.gewoon, background: s.kleur.vlak, color: s.kleur.tekst2, padding: '1px 5px 2px', whiteSpace: 'nowrap', maxWidth: ruimte && h.v.soort !== 'duo' ? undefined : breed + (ruimte ? -14 : 20), ...(ruimte ? {overflow: 'hidden', textOverflow: 'ellipsis'} : {})}}>{ruimte && b.concept && <span style={{background: s.kleur.label, color: s.kleur.opLabel, fontWeight: s.letter.sterk, padding: '1px 6px 2px', margin: '0 6px 0 -5px'}}>CONCEPT</span>}{maker(b)}</div>}
+      {b && !b.proef && <div data-past={ruimte && h.v.soort !== 'duo' ? '' : undefined} style={{position: 'absolute', left: credit, bottom: -3, fontSize: ruimte ? 14.5 : 12.5, fontWeight: s.letter.gewoon, background: s.kleur.vlak, color: s.kleur.tekst2, padding: '1px 5px 2px', whiteSpace: 'nowrap', maxWidth: ruimte && h.v.soort !== 'duo' ? undefined : breed + (ruimte ? -14 : 20), ...(ruimte ? {overflow: 'hidden', textOverflow: 'ellipsis'} : {})}}>{ruimte && b.concept && <span style={{background: s.kleur.label, color: s.kleur.opLabel, fontWeight: s.letter.sterk, padding: '1px 6px 2px', margin: '0 6px 0 -5px'}}>CONCEPT</span>}{maker(b)}</div>}
     </div>
   );
 };

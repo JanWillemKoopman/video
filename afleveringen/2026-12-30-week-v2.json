@@ -381,7 +381,8 @@
             ],
             "breedte": 900,
             "kanteling": 34,
-            "draaiing": 0
+            "draaiing": 0,
+            "hoogte": 0.24
           },
           "duur": 1.5,
           "aankomst": false
