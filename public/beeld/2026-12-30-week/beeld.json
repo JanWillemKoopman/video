@@ -1,0 +1,150 @@
+{
+  "vulkaan": {
+    "soort": "video",
+    "breedte": 1280,
+    "hoogte": 720,
+    "titel": "De lavafontein van episode 59 in de krater Halemaʻumaʻu, gefilmd door een vaste camera van USGS",
+    "toont": "De lavafontein van episode 59 in de krater Halemaʻumaʻu, gefilmd door een vaste camera van USGS",
+    "bronpagina": "https://www.hawaiinewsnow.com/2026/12/28/episode-59-kilaueas-summit-eruption-begins/",
+    "bestandsUrl": "https://d1l66zlxaqpl1u.cloudfront.net/wp-gray/20261228/6b32a58d64a9e92467e58310/file_1920x1080-5400-v4/file_1280x720-2000-v3_1.mp4",
+    "artikel": {
+      "url": "https://www.hawaiinewsnow.com/2026/12/28/episode-59-kilaueas-summit-eruption-begins/",
+      "titel": "Episode 59 of Kilauea’s summit eruption ends after two hours",
+      "uitgever": "Hawaii News Now",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "USGS webcam",
+    "credit": "USGS webcam via Hawaii News Now",
+    "datumOpname": "2026-12-28, volgens Tijdcode van de webcam in het beeld, 28-12-2026 08:00 HST",
+    "archief": "",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Op dit moment spuit de hoogste lavastroom van deze uitbarsting uit de krater, zonder titelbalk in beeld",
+    "vastgelegd": "2026-12-30",
+    "fragment": "0:03.3-0:07.9",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/vulkaan-concept.mp4",
+      "sha256": "957818f5b4ac14b5dac66e573b40d9b135f1af8d14a7424896c0a7644972c7e7"
+    }
+  },
+  "wang": {
+    "soort": "foto",
+    "breedte": 1280,
+    "hoogte": 720,
+    "titel": "Alexandr Wang, hoofd AI van Meta, in pak",
+    "toont": "Alexandr Wang, hoofd AI van Meta, in pak",
+    "bronpagina": "https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces",
+    "bestandsUrl": "https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces",
+    "artikel": {
+      "url": "https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces",
+      "titel": "Meta AI chief apologizes for 'dumb and wrong' language after leaked audio surfaces",
+      "uitgever": "Fox Business",
+      "gepubliceerd": "2026-12-29"
+    },
+    "onderschrift": "",
+    "maker": "Ludovic Marin",
+    "persbureau": "AFP via Getty Images",
+    "credit": "Ludovic Marin/AFP via Getty Images",
+    "datumOpname": "",
+    "archief": "Archiefbeeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet meteen om wie het gaat, met een neutrale blik die niets over de uitspraak suggereert",
+    "vastgelegd": "2026-12-30",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/wang-concept.jpg",
+      "sha256": "e796d23904fd2bb18c942d58a934094d80ca1efa4b4560e1da2586c13eab522e"
+    },
+    "vrijstaand": {
+      "bestand": "prive/wang-vrij.png",
+      "sha256": "4c3e28cc3e848db70d6bdc63e4b1d271d7f5e367f176c318925865d0c2c2459c",
+      "van": "e796d23904fd2bb18c942d58a934094d80ca1efa4b4560e1da2586c13eab522e",
+      "vak": [
+        0.207,
+        0.0,
+        0.8703,
+        1.0
+      ]
+    }
+  },
+  "cacao": {
+    "soort": "foto",
+    "breedte": 1600,
+    "hoogte": 1068,
+    "titel": "Een arbeider vult een zak met cacaobonen in het magazijn van een cacaohandelaar in Fengolo, Ivoorkust",
+    "toont": "Een arbeider vult een zak met cacaobonen in het magazijn van een cacaohandelaar in Fengolo, Ivoorkust",
+    "bronpagina": "https://www.timeslive.co.za/news/2026-08-17-chocolate-could-get-pricier-as-eu-scrutinises-west-african-cocoa/",
+    "bestandsUrl": "https://www.timeslive.co.za/news/2026-08-17-chocolate-could-get-pricier-as-eu-scrutinises-west-african-cocoa/",
+    "artikel": {
+      "url": "https://www.timeslive.co.za/news/2026-08-17-chocolate-could-get-pricier-as-eu-scrutinises-west-african-cocoa/",
+      "titel": "Chocolate could get pricier as EU scrutinises West African cocoa",
+      "uitgever": "TimesLIVE",
+      "gepubliceerd": "2026-08-17"
+    },
+    "onderschrift": "A worker fills a sack with cocoa beans as he prepares to gather unsold stocks of cocoa at the warehouse of Sekou Dagnogo, an independent cocoa buyer, in Fengolo, Ivory Coast. File picture",
+    "maker": "Luc Gnago",
+    "persbureau": "Reuters",
+    "credit": "Luc Gnago/Reuters",
+    "datumOpname": "",
+    "archief": "Archiefbeeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Op dit moment stromen de bonen in de zak. Dat is precies het punt waarop de herkomst bewezen moet worden",
+    "vastgelegd": "2026-12-30",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/cacao-concept.jpg",
+      "sha256": "8b6160e057e3f6b133ba58abc42c462b5f6bf3327f6baf51fcbeb98384a14f3c"
+    }
+  },
+  "song": {
+    "soort": "foto",
+    "breedte": 1800,
+    "hoogte": 1200,
+    "titel": "Jonggeun Song, op zijn vierde in Nederland geadopteerd, protesteert in Seoul met een bord over vervalste papieren",
+    "toont": "Jonggeun Song, op zijn vierde in Nederland geadopteerd, protesteert in Seoul met een bord over vervalste papieren",
+    "bronpagina": "https://www.npr.org/2025/05/06/nx-s1-5387251/south-korea-adoption-fraud-investigation",
+    "bestandsUrl": "https://www.npr.org/2025/05/06/nx-s1-5387251/south-korea-adoption-fraud-investigation",
+    "artikel": {
+      "url": "https://www.npr.org/2025/05/06/nx-s1-5387251/south-korea-adoption-fraud-investigation",
+      "titel": "South Korea halted its adoption fraud investigation. Adoptees still demand the truth",
+      "uitgever": "NPR",
+      "gepubliceerd": "2025-05-06"
+    },
+    "onderschrift": "Jonggeun Song, born in 1979 and adopted in the Netherlands at age 4, stages a one-person protest in front of the Korea Child Rights Protection Agency in Seoul, South Korea, on April 1. He holds a sign that reads, ''Forged Documents, Broken Lives, Release the Records.''",
+    "maker": "Chris Jung",
+    "persbureau": "NurPhoto via Getty Images",
+    "credit": "Chris Jung/NurPhoto via Getty Images",
+    "datumOpname": "",
+    "archief": "Archiefbeeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Op het bord staat precies wat de stem zegt, en hij werd in Nederland geadopteerd",
+    "vastgelegd": "2026-12-30",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/song-concept.jpg",
+      "sha256": "d0f7f4ab0cd220e9fe65eae1f518796b440ddaf663798b95dbcde017791c4b6e"
+    }
+  }
+}

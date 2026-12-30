@@ -142,5 +142,5 @@ export const Grondlaag: React.FC<{lens: Lens; lagen: GrondLaag[]; grond: Grond}>
     teken.fn()(lens, grond);
     continueRender(wacht);
   }, [teken, lens, grond, wacht, continueRender]);
-  return <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0, filter: 'saturate(.62) brightness(1.14) contrast(.94)'}} />;
+  return <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0, filter: 'saturate(.86) brightness(1.3) contrast(1.02)'}} />;
 };

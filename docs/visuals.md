@@ -137,13 +137,13 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 
 | Nr | Soort | Minder geschikt als | Instellingen | Effecten | Getest |
 | --- | --- | --- | --- | --- | --- |
-| 1 | video | de clip niets van de gebeurtenis zelf laat zien | `groot`, `naar`, `bronGeluid` | foto, stil | demonstratie |
+| 1 | video | de clip niets van de gebeurtenis zelf laat zien | `groot`, `naar`, `bronGeluid` | foto, stil | aflevering |
 | 2 | foto | de foto alleen het onderwerp vult | `groot`, `bijschrift`, `naar` | foto, voorna | aflevering |
-| 3 | portret | de stem het over iemand anders heeft | `focus`, `zoom` | uitknip | demonstratie |
+| 3 | portret | de stem het over iemand anders heeft | `focus`, `zoom` | uitknip | aflevering |
 | 4 | duo | de twee niet echt tegenover elkaar staan | `focus`, `zoom` | geen | voorbeelddata |
 | 5 | quote | het citaat alleen herhaalt wat de stem zegt | `vorm`, `beeld`, `markeer` | tekst, uitknip | aflevering |
 | 6 | object | een foto het beter laat zien | `vorm`, `beeld`, `kleur` | deel | voorbeelddata |
-| 7 | post | de post alleen een aanleiding is | `beeld`, `account`, `tijd` | tekst, citaat | demonstratie |
+| 7 | post | de post alleen een aanleiding is | `beeld`, `account`, `tijd` | tekst, citaat | aflevering |
 | 8 | artikel | de kop niets toevoegt aan de stem | `beeld`, `markeer`, `ingekort` | tekst, citaat | aflevering |
 | 9 | document | de passage jargon is dat uitleg vraagt | `titel`, `markeer`, `ingekort` | tekst, citaat | demonstratie |
 | 10 | bronnen | alle koppen hetzelfde zeggen | `hoofd` | tekst | voorbeelddata |
@@ -153,7 +153,7 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 | 14 | groei | de twee momenten anders zijn gemeten | `begin` en `eind`, of `procent` | geen | aflevering |
 | 15 | trend | er minder dan drie meetpunten zijn | `maat`, `bij` per punt | deel | demonstratie |
 | 16 | versus | de eenheid of periode verschilt | `maat` | deel | voorbeelddata |
-| 17 | ranglijst | de lijst niet volledig is en dat niet erbij staat | `volgorde` | deel | voorbeelddata |
+| 17 | ranglijst | de lijst niet volledig is en dat niet erbij staat | `volgorde` | deel | aflevering |
 | 18 | aandeel | het niet om mensen of losse dingen gaat | geen | geen | voorbeelddata |
 | 19 | reisroute | de kaart de reis al laat zien | `nu` | geen | voorbeelddata |
 | 20 | omleiding | de reistijden niet uit een bron komen | `dicht` | geen | voorbeelddata |

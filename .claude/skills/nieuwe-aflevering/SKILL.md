@@ -168,6 +168,8 @@ Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin
    python scripts/geodata.py --help
    ```
 
+   Gaat het nieuws over een plek die zichtbaar is veranderd, kijk dan eerst of twee gedateerde satellietopnamen dat laten zien. `opname` haalt één dag op. Leg ze met `onthulBij`, `voor`, `na` en `credit` over elkaar. Vergelijk ze zelf met wat de bron beweert.
+
 ## 5. Het geheel beoordelen
 
 Zet de zes berichten naast elkaar voordat er een definitieve stem is.

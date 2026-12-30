@@ -107,6 +107,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |
 | Landen als partij | Vlag over het land. Alle landen kunnen | `vlag` |
 | Landen die voor of tegen zijn | Kruis of vinkje op het genoemde woord | `oordeel` |
+| Een plek die in de tijd is veranderd | Twee luchtfoto's van dezelfde plek, waarvan de nieuwe over de oude schuift. Zet datum en maker erbij met `voor`, `na` en `credit` | `luchtfoto` met `onthulBij` |
 | Lokval, darts, front, treinen, een echt gebouw | De eerdere animaties | `val`, `dartbord`, `front`, `route`, `gebouwen` |
 
 **Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, auto, politieauto, trein, doos, munt, chip en bal.
@@ -114,7 +115,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 - `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep.
 - **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.
 - Een nieuw voorwerp teken je in `src/kaart/vormen.ts`, een nieuwe handeling in `src/kaart/verhaal.ts`. Voeg de naam toe in `src/kaart/verhaalsoorten.ts` en de velden in `src/aflevering.ts`.
-- Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag.
+- Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag. Moet het dichterbij, haal dan een actuele opname van die plek op met `scripts/geodata.py opname`. Tien meter is daar het kleinste detail, dus een eiland of stad werkt en een gebouw niet. Neem het vak ruimer dan het camerabeeld, anders zie je de rand.
 - Zet namen, stempels en grote voorwerpen niet op dezelfde plek. Controleer dat met stilstaande beelden.
 
 ## Geluid

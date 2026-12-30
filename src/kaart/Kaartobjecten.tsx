@@ -20,7 +20,7 @@ export type Getimed =
   | (Duur & {soort: 'rook'; plaats: Punt; straal: number})
   | (Duur & {soort: 'neerslag'; geo: GeoVan<'gebieden'>; vorm: 'sneeuw' | 'regen'; aard: string; hoogte: number})
   | (Duur & {soort: 'gebouwen'; geo: GeoVan<'gebouwen'>; label: string; onderregel?: string; omgevingVan: number})
-  | (Duur & {soort: 'onthulling'; geo: GeoVan<'luchtfoto'>; duur: number; voor?: string; na?: string});
+  | (Duur & {soort: 'onthulling'; geo: GeoVan<'luchtfoto'>; duur: number; voor?: string; na?: string; credit?: string});
 
 type Doek = CanvasRenderingContext2D;
 type Teken = {x: Doek; lens: Lens; f: number};
@@ -454,12 +454,13 @@ const Voorna: React.FC<{lens: Lens; o: Extract<Getimed, {soort: 'onthulling'}>; 
   const op = verloop(f, o.van - 24, o.van - 14) * (1 - verloop(f, o.tot - 8, o.tot));
   if (op <= 0) return null;
   const chip = (tekst: string | undefined, stijl: React.CSSProperties, fel: boolean) => tekst ? (
-    <div style={{position: 'absolute', top: 1130, opacity: op, fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: penseel.kleur.inkt, background: fel ? penseel.kleur.oranje : penseel.kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
+    <div style={{position: 'absolute', top: 1130, opacity: op, fontFamily: penseel.letter.kop, fontWeight: 800, fontSize: 84, lineHeight: 1, padding: '6px 26px 14px', borderRadius: 14, whiteSpace: 'nowrap', color: fel ? penseel.kleur.opAccent : penseel.kleur.inkt, background: fel ? penseel.kleur.oranje : penseel.kleur.creme, boxShadow: '0 10px 34px rgba(3,9,16,.5)', ...stijl}}>{tekst}</div>
   ) : null;
   return (
     <>
-      <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${Math.max(0, rand)}px)`}}>{chip(o.voor, {right: 150}, false)}</div>
+      <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${Math.max(0, rand)}px)`}}>{p < 1 && chip(o.voor, {right: 150}, false)}</div>
       <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 ${Math.max(0, BREED - rand)}px 0 0)`}}>{chip(o.na, {left: 72}, true)}</div>
+      {o.credit && <div style={{position: 'absolute', left: 72, top: 1252, opacity: op, fontFamily: penseel.letter.tekst, fontWeight: 600, fontSize: 28, lineHeight: 1, padding: '7px 14px 9px', borderRadius: 6, whiteSpace: 'nowrap', color: penseel.kleur.inkt, background: penseel.kleur.creme}}>{o.credit}</div>}
     </>
   );
 };

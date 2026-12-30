@@ -32,6 +32,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
 | `docs/roadmap.md` | Het einddoel, de fasen 1 tot en met 6 met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
+| `docs/praktijktest-2026-12-30.md` | Wat het systeem goed en slecht deed in een echte aflevering, met het advies voor fase 2B |
 | `docs/themas.md` | De ontwerpstijlen `default` en `NOS`: kiezen, renderen, aanpassen en een nieuwe toevoegen |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |

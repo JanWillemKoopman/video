@@ -15,9 +15,9 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 
 | Fase | Onderwerp | Status op 30 december 2026 |
 | --- | --- | --- |
-| 1 | Visualisatiebibliotheek | Gebouwd. 13 van de 36 vormen getest |
+| 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
-| 2A | Algemene effecten | Getest. 5 van de 17 ook in een aflevering |
+| 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2B | Geografische effecten | Gepland. Veel bouwstenen bestaan al |
 | 2C | Geavanceerde visuele effecten | Gepland |
 | 3 | Intelligente regie en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
@@ -31,7 +31,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** Vaste vormen waarmee elk soort nieuws te vertellen is, los boven de kaart.
 - **Gerealiseerd.** 36 vormen naar ontwerp van een designer van de gebruiker, in `NOS` en `default`. Keuze per zin met reden, controle op rekenwerk en herhaling, en een proefbank.
-- **Open.** 23 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
+- **Open.** 22 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
 - **Keuzes.** De kaart vult altijd het hele scherm. Eén visual tegelijk. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
 
 ## Fase 1.5. Kwaliteit en optimalisatie
@@ -45,7 +45,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** De aandacht sturen in elk soort beeld, met effecten die losstaan van een onderwerp.
 - **Gerealiseerd.** Zeventien effecten, een demonstratie met echt materiaal en regels voor de keuze. Alles staat in `docs/effects.md`.
-- **Open.** Twaalf effecten wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
+- **Open.** E03, E04, E08, E11, E16 en E18 wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
 - **Beperkingen.** Een kring volgt de foto en niet een bewegend voorwerp in een clip. Zet de clip daarom stil. Een uitknipsel vraagt een foto met een duidelijke persoon.
 - **Keuzes.** Eén lijst `effecten` in plaats van losse velden per vorm. De opbouw van een grafiek is geen effect maar een woord per onderdeel. Oudere schrijfwijzen blijven werken.
 
@@ -55,6 +55,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Gewenst.** Kaartbewegingen, gebiedseffecten, routes, objecten, verspreiding, reconstructies en geografische datavisualisaties.
 - **Bestaat al.** Aankomst, stroom, rondjes, aanval, lichtboog, zone, storm, gebouwen, sterren, vlag en luchtfoto, zie De bibliotheek in `docs/verhaal.md`. Kring, pijl en spot werken ook op een plek op de kaart.
 - **Mogelijkheden.** Een gebied dat groeit of krimpt over de tijd, zoals een front, brand of overstroming. Landen gekleurd naar een cijfer, met legenda. Provincies en regio's in de NOS-kaart. Een route die de camera volgt. Een reconstructie in stappen met tijden. Afstand en schaal op de kaart zelf.
+- **Volgorde.** Uit de praktijktest van 30 december 2026 kwam deze volgorde. Cijfers op de kaart, een plek in de tijd, echte routes, gebieden met een claim en een vorm voor natuurgeweld. De onderbouwing met tijdcodes staat in `docs/praktijktest-2026-12-30.md`. De gebruiker heeft deze fase nog niet vrijgegeven.
 - **Hangt af van.** Betrouwbare geodata met datum en bron. Document wordt `docs/map-effects.md`.
 
 ## Fase 2C. Geavanceerde visuele effecten
@@ -67,6 +68,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** Claude bepaalt zelf hoe elk verhaal het best wordt verteld en gemonteerd.
 - **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, cameraregie, afwisseling en de samenwerking tussen kaart, vormen en effecten.
+- **Geleerd.** Visuals staan altijd op dezelfde plek onderin en dat patroon gaat opvallen. Een vrije plek en maat per visual is de grootste winst buiten de kaart.
 - **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, de ritmecontrole en de melding bij twee aandachtspunten.
 - **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md` en `docs/effects.md` komen daar dan samen.
 

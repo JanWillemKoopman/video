@@ -68,7 +68,7 @@ const geo = z.string().describe('bestand uit public/geo/<editie>/, gemaakt met s
 /** Alles wat op de kaart gebeurt. Deze onderdelen zitten vast aan de wereld en bewegen met de camera mee. */
 const object = z.discriminatedUnion('soort', [
   z.object({soort: z.literal('luchtfoto'), data: geo, onthulBij: moment.optional().describe('schuift op dit moment van links naar rechts over de vorige luchtfoto'), tot: moment.optional(), duur: z.number().positive().default(2),
-    voor: z.string().optional().describe('naam van het oude beeld'), na: z.string().optional().describe('naam van het nieuwe beeld')}),
+    voor: z.string().optional().describe('naam van het oude beeld'), na: z.string().optional().describe('naam van het nieuwe beeld'), credit: z.string().max(48).optional().describe('klein onder de namen, wie de beelden maakte')}),
   z.object({soort: z.literal('gebouwen'), data: geo, ...wanneer, omgevingBij: moment.default('begin'), label: z.string(), onderregel: z.string().optional()}),
   z.object({soort: z.literal('netwerk'), data: geo, van: plaats, ...wanneer, dooftBij: moment, dooftTot: moment}),
   z.object({soort: z.literal('route'), data: geo, ...wanneer, duur: z.number().positive().default(1), voertuig: z.enum(['trein', 'vliegtuig', 'schip']).optional(),

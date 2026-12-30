@@ -42,11 +42,11 @@ export const Labels: React.FC<{labels: Label[]; lens: Lens}> = ({labels, lens}) 
             <div style={{textAlign: l.dx > 8 ? 'left' : l.dx < -8 ? 'right' : 'center', textShadow: HALO, lineHeight: 1.08, ...(l.soort === 'context'
               ? {fontWeight: letter.gewoon, fontSize: maten.context, color: kaart.naam, letterSpacing: '0.16em', marginRight: '-0.16em'}
               : l.soort === 'contextstad' ? {fontWeight: letter.gewoon, fontSize: maten.context, color: kleuren.tekst2}
-                : {fontWeight: letter.kop, fontSize: maten.stad, color: kleuren.tekst, letterSpacing: letter.spatie, textShadow: 'none', background: kleuren.wit, padding: '4px 13px 7px', boxShadow: '0 2px 8px rgba(32,44,56,.16)'})}}>
+                : {fontWeight: letter.kop, fontSize: maten.stad, color: kleuren.tekst, letterSpacing: letter.spatie, textShadow: 'none', background: kleuren.wit, padding: '4px 13px 7px', width: 'fit-content', margin: l.dx > 8 ? 0 : l.dx < -8 ? '0 0 0 auto' : '0 auto', boxShadow: '0 2px 8px rgba(32,44,56,.16)'})}}>
               {l.naam}
             </div>
           )}
-          {l.onderregel && <div style={{fontWeight: letter.gewoon, fontSize: maten.context, color: kleuren.tekst2, textShadow: HALO, textAlign: 'center', opacity: interpolate(f, [l.onderregelVan!, l.onderregelVan! + 8], [0, 1], vast)}}>{l.onderregel}</div>}
+          {l.onderregel && <div style={{display: 'table', whiteSpace: 'nowrap', fontWeight: letter.gewoon, fontSize: maten.context, lineHeight: 1.1, color: kleuren.wit, background: kleuren.donker, padding: '4px 13px 6px', margin: l.dx > 8 ? 0 : l.dx < -8 ? '0 0 0 auto' : '0 auto', opacity: interpolate(f, [l.onderregelVan!, l.onderregelVan! + 8], [0, 1], vast)}}>{l.onderregel}</div>}
         </div>
       </div>
     );

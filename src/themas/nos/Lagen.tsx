@@ -45,13 +45,18 @@ export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; to
   if (f >= tot) return null;
   const weg = interpolate(f, [tot - 7, tot], [0, 1], {...vast, easing: beweging.wissel});
   const tekst = gewoon(kop);
-  const maat = passend(tekst, 820, maten.kop, maten.kopMin);
+  // Een kop die ook op de kleinste maat niet op één regel past, krijgt twee regels van ongeveer dezelfde lengte.
+  const heel = fitText({text: tekst, withinWidth: 820, fontFamily: letter.familie, fontWeight: letter.kop, letterSpacing: letter.spatie, validateFontIsLoaded: false}).fontSize;
+  const woorden = tekst.split(' ');
+  const knip = woorden.map((_, i) => Math.abs(woorden.slice(0, i).join(' ').length - tekst.length / 2)).reduce((beste, d, i, rij) => (i && (!beste || d < rij[beste]) ? i : beste), 0);
+  const regels = heel < maten.kopMin && knip ? [woorden.slice(0, knip).join(' '), woorden.slice(knip).join(' ')] : [tekst];
+  const maat = Math.min(...regels.map((t) => passend(t, 820, maten.kop, maten.kopMin)));
   const min = Math.round(24 * 60 * (1 - Math.min(1, f / Math.max(1, tot - 8))));
   return (
     <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 16, whiteSpace: 'nowrap', opacity: 1 - weg, transform: `translateX(${-30 * weg}px)`}}>
       <div style={{display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 50, lineHeight: 1, padding: '11px 24px 15px'}}>{bovenregel}</div>
       <div />
-      <div style={{display: 'inline-block', background: kleuren.wit, fontWeight: letter.kop + 50, fontSize: maat, lineHeight: 1, letterSpacing: '-0.03em', padding: '6px 26px 20px 20px', boxShadow: vorm.schaduw}}>{tekst}</div>
+      {regels.map((regel, i) => <div key={i} style={{display: 'table', background: kleuren.wit, fontWeight: letter.kop + 50, fontSize: maat, lineHeight: 1, letterSpacing: '-0.03em', padding: '6px 26px 20px 20px', boxShadow: vorm.schaduw}}>{regel}</div>)}
       {klok && <><div /><div style={{display: 'inline-block', background: kleuren.donker, color: kleuren.wit, fontWeight: letter.kop, fontSize: 76, lineHeight: 1, padding: '10px 24px 14px', fontVariantNumeric: 'tabular-nums'}}>{`${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`}</div></>}
     </div>
   );

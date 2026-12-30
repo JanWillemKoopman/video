@@ -123,6 +123,15 @@ antwoorden.forEach((t, i) => {
   if (t === undefined && scenes[i].verhaal?.antwoordBij) letOp.push(`Bericht ${i + 1}: "${scenes[i].verhaal!.antwoordBij}" komt niet voor in de tekst.`);
   if ((t ?? 0) > 6) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
 });
+/** Elk moment in het bestand moet een gesproken woord zijn. Anders stopt pas de render, na de stem en de beelden. */
+const MOMENT = new Set(['bij', 'op', 'tot', 'raakBij', 'onthulBij', 'breekBij', 'onderregelBij']);
+const kaal = (w: string) => w.toLowerCase().replace(/^[^\p{L}\p{N}€]+|[^\p{L}\p{N}%]+$/gu, '');
+const momenten = (x: unknown): string[] => !x || typeof x !== 'object' ? [] : Object.entries(x).flatMap(([k, w]) => (MOMENT.has(k) && typeof w === 'string' ? [w] : momenten(w)));
+scenes.forEach((s, i) => {
+  const gezegd = ` ${(s.zinnen ?? []).flatMap((z) => z.tekst.split(/\s+/)).map(kaal).join(' ')} `;
+  const {zinnen, periode, bronnen, ...rest} = s as Record<string, unknown>;
+  for (const w of new Set(momenten(rest))) if (w !== 'begin' && w !== 'eind' && !gezegd.includes(` ${w.split(/\s+/).map(kaal).join(' ')} `)) letOp.push(`Bericht ${i + 1}: het moment "${w}" komt niet voor in de tekst. De render stopt daarop.`);
+});
 const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
 for (const s of scenes) for (const t of [s.kop, ...(s.zinnen ?? []).map((z) => z.tekst)]) if (t && CLICHE.test(t)) letOp.push(`"${t}" is een standaardkreet. Gebruik het feit dat verrast.`);
 scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {

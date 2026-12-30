@@ -48,7 +48,7 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
     const eerste = s.markeringen[0];
     const brussel = eerste?.naam === 'Brussels' && /\b(EU|Europe|European|Europa|Europese)\b/.test(tekst);
     const sterren = s.objecten.filter((o) => o.soort === 'sterren');
-    if (!rij.some((n) => n.van <= begin + 45) && eerste?.klein && !brussel) {
+    if (!rij.some((n) => n.van <= begin + 45) && eerste?.klein && !brussel && !sterren.some((o) => o.van <= begin + 45)) {
       voeg(landVan(atlas, eerste.plaats), begin, eind, {naam: true, vlag: true});
       rij.sort((a, b) => a.van - b.van);
     }

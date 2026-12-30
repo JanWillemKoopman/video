@@ -1,0 +1,1447 @@
+{
+ "soort": "nieuws",
+ "werkwijze": 3,
+ "theme": "NOS",
+ "regie": true,
+ "taal": "en",
+ "titel": "This week in 60 seconds",
+ "datum": "2026-12-30",
+ "periode": {
+  "van": "2026-12-24",
+  "tot": "2026-12-30"
+ },
+ "selectie": {
+  "soort": "week",
+  "peildatum": "2026-12-30",
+  "opdracht": "Volledig nieuwe aflevering in de NOS-stijl als praktijktest van het hele systeem, met vier of vijf onderwerpen uit de afgelopen zeven dagen, andere dan op 30 december, van ongeveer 60 seconden",
+  "berichten": 5
+ },
+ "bronnenGeraadpleegd": "2026-12-30T16:10:00+01:00",
+ "aanloop": 0.25,
+ "uitloop": 1.6,
+ "volg": {
+  "bij": "Follow"
+ },
+ "opening": {
+  "bovenregel": "HAWAII",
+  "kop": "A volcano breaks its own record",
+  "tot": "Its fountain"
+ },
+ "scenes": [
+  {
+   "id": "vulkaan",
+   "kop": "Kīlauea breaks its own lava record",
+   "kernclaim": "Tijdens episode 59 op 28 december 2026 spuwde de Kīlauea op Hawaï op het hoogtepunt bijna 1.600 kubieke meter lava per seconde. Dat is volgens USGS het meeste tijdens de huidige uitbarsting, die op 23 december 2024 begon. De fontein werd ongeveer 270 meter hoog.",
+   "keuze": {
+    "door": "claude"
+   },
+   "verhaal": {
+    "vraag": "Hoeveel lava komt er uit een vulkaan die zijn eigen record breekt?",
+    "feit": "Bijna 1.600 kubieke meter per seconde, tegen 920 bij het vorige record",
+    "gevolg": "Een olympisch zwembad zou in minder dan twee seconden vol zijn",
+    "opening": "feit",
+    "moment": "De lavafontein stil in beeld met de hoogte ernaast",
+    "antwoordBij": "Sixteen",
+    "gevoel": "verbazing",
+    "speelrichting": "Verbaasd bij het record, precies bij de cijfers, luchtig bij het zwembad"
+   },
+   "handeling": {
+    "eerst": "De bol draait naar Hawaï en de krater gloeit op",
+    "verandert": "De camera zakt naar het eiland en er stijgt rook op uit de krater",
+    "eind": "De camera hangt dicht boven de gloeiende krater"
+   },
+   "gebeurtenisdatum": "2026-12-28",
+   "bronnen": [
+    {
+     "titel": "Kīlauea volcano daily update, 29 December 2026",
+     "uitgever": "USGS Hawaiian Volcano Observatory",
+     "url": "https://volcanoes.usgs.gov/hans2/view/volcano/332010",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-29",
+     "opmerking": "Corrigeert de hoogte naar ongeveer 270 meter. Eerdere berichten noemden circa 200 meter"
+    },
+    {
+     "titel": "Volcano Watch — Two years of episodic lava fountaining at Halemaʻumaʻu, Kīlauea",
+     "uitgever": "USGS Volcano Watch",
+     "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-two-years-episodic-lava-fountaining-halemaumau-kilauea",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-24",
+     "opmerking": "Vorige record van 920 kubieke meter per seconde bij episode 38. De hoogste fontein was 538 meter bij episode 43, dus de hoogte is geen record"
+    },
+    {
+     "titel": "Episode 59 of Kilauea’s summit eruption ends after two hours",
+     "uitgever": "Hawaii News Now",
+     "url": "https://www.hawaiinewsnow.com/2026/12/28/episode-59-kilaueas-summit-eruption-begins/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-28"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "A volcano in Hawaii just broke its own record."
+    },
+    {
+     "tekst": "Its fountain was two hundred seventy meters high."
+    },
+    {
+     "tekst": "But the record is how much came out. Sixteen hundred cubic meters, every second."
+    },
+    {
+     "tekst": "That fills an Olympic pool in under two seconds."
+    }
+   ],
+   "uitlichten": [],
+   "accent": [
+    "record",
+    "seventy",
+    "sixteen",
+    "hundred",
+    "two"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       -156.4,
+       20.4
+      ],
+      "breedte": 1500,
+      "kanteling": 20,
+      "draaiing": 0
+     },
+     "duur": 1.0,
+     "aankomst": false
+    },
+    {
+     "op": "Its fountain",
+     "naar": {
+      "plaats": [
+       -155.4,
+       19.45
+      ],
+      "breedte": 230,
+      "kanteling": 38,
+      "draaiing": 0
+     },
+     "duur": 1.6,
+     "aankomst": false
+    },
+    {
+     "op": "But the",
+     "naar": {
+      "plaats": [
+       -155.29,
+       19.36
+      ],
+      "breedte": 62,
+      "kanteling": 46,
+      "draaiing": 12
+     },
+     "duur": 1.8,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Hawaii",
+     "plaats": [
+      -157.0,
+      21.0
+     ],
+     "bij": "begin",
+     "tot": "Its fountain"
+    },
+    {
+     "naam": "Kīlauea",
+     "plaats": [
+      -155.284,
+      19.406
+     ],
+     "bij": "Its fountain",
+     "klein": true,
+     "tot": "eind"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "zone",
+     "plaats": [
+      -155.284,
+      19.406
+     ],
+     "straal": 4,
+     "bij": "begin",
+     "tint": "oranje",
+     "vulling": "puls"
+    },
+    {
+     "soort": "rook",
+     "plaats": [
+      -155.284,
+      19.406
+     ],
+     "straal": 5,
+     "bij": "Its fountain"
+    }
+   ],
+   "visuals": [
+    {
+     "soort": "video",
+     "beeld": "vulkaan",
+     "uitsnedeVoor": "957818f5",
+     "bij": "begin",
+     "tot": "how much",
+     "titel": "Kīlauea, Hawaii",
+     "uitleg": "28 Dec",
+     "groot": true,
+     "focus": [
+      0.56,
+      0.37
+     ],
+     "zoom": 1.36,
+     "waarom": "De fontein zelf is het nieuws en beweegt. Geen kaart of cijfer laat zien hoe groot dit is",
+     "effecten": [
+      {
+       "soort": "stil",
+       "bij": "two hundred",
+       "tot": "But the",
+       "waarom": "De fontein beweegt te snel om de hoogte af te lezen"
+      },
+      {
+       "soort": "pijl",
+       "bij": "two hundred",
+       "doel": {
+        "punt": [
+         0.56,
+         0.31
+        ],
+        "straal": 0.03
+       },
+       "tekst": "About 270 m high",
+       "vanuit": "rechts",
+       "waarom": "De hoogte hoort bij de top van de fontein en niet bij de rookwolk"
+      }
+     ]
+    },
+    {
+     "soort": "kerncijfer",
+     "bij": "how much",
+     "boven": "Lava per second, at the peak",
+     "waarde": "1,600 m³",
+     "eenheid": "the most since December 2024",
+     "bron": "Source: USGS",
+     "waarom": "Het record is één getal. Het oude record ernaast laat zien hoe groot de sprong is",
+     "effecten": [
+      {
+       "soort": "verandering",
+       "oud": "920 m³",
+       "label": "old record, Dec 2025",
+       "bij": "cubic",
+       "waarom": "Zonder het oude record zegt 1.600 niemand iets"
+      },
+      {
+       "soort": "deelgeheel",
+       "bij": "That fills",
+       "deel": 1600,
+       "geheel": 2500,
+       "tekst": "of an Olympic pool (2,500 m³)",
+       "waarom": "Bijna niemand kan zich 1.600 kubieke meter voorstellen. De balk laat zien dat één seconde al bijna twee derde van een zwembad vult"
+      }
+     ]
+    }
+   ],
+   "alleenKaart": []
+  },
+  {
+   "id": "meta",
+   "kop": "Meta's AI chief apologises for leaked remarks",
+   "kernclaim": "Alexandr Wang, hoofd AI van Meta, bood op 29 december 2026 op X excuses aan voor taal die hij op een besloten bijeenkomst gebruikte. The New York Times publiceerde delen van een opname van 45 minuten waarin hij onder meer zegt dat mensen zo dom zijn. Volgens Wang zijn de fragmenten uit hun context gehaald.",
+   "keuze": {
+    "door": "claude"
+   },
+   "verhaal": {
+    "vraag": "Wat zegt een AI-baas als hij denkt dat niemand meeluistert?",
+    "feit": "Hij zei tegen oprichters van bedrijven dat mensen zo dom zijn",
+    "gevolg": "Hij noemt zijn eigen woorden nu dom en fout",
+    "opening": "situatie",
+    "moment": "De uitspraak in grote letters naast het gezicht van Wang",
+    "antwoordBij": "stupid",
+    "gevoel": "herkenning",
+    "speelrichting": "Droog en feitelijk, met een korte stilte voor de uitspraak"
+   },
+   "handeling": {
+    "eerst": "De bol draait naar San Francisco, waar de bijeenkomst was",
+    "verandert": "De opname reist als lijn van San Francisco naar New York",
+    "eind": "De lijn verspreidt zich over de wereld"
+   },
+   "gebeurtenisdatum": "2026-12-29",
+   "bronnen": [
+    {
+     "titel": "'Humans are so stupid': Meta's AI chief Alexandr Wang apologizes as the industry's trust problem grows",
+     "uitgever": "Fortune",
+     "url": "https://fortune.com/2026/12/30/alexandr-wang-meta-apology-humans-so-stupid-leaked-audio/",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30",
+     "opmerking": "Toont het bericht op X zelf, dat na een aantal zinnen wordt afgekapt"
+    },
+    {
+     "titel": "Meta AI chief apologizes for 'dumb and wrong' language after leaked audio surfaces",
+     "uitgever": "Fox Business",
+     "url": "https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-29"
+    },
+    {
+     "titel": "Meta AI chief apologizes for using dehumanizing slur",
+     "uitgever": "The Korea Times",
+     "url": "https://www.koreatimes.co.kr/world/20261230/meta-ai-chief-apologizes-for-using-dehumanizing-slur",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30",
+     "opmerking": "Plaatst de bijeenkomst in San Francisco"
+    },
+    {
+     "titel": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Meta's AI boss is saying sorry."
+    },
+    {
+     "tekst": "At a private event, Alexandr Wang told founders that humans are so stupid.",
+     "pauze": 0.45
+    },
+    {
+     "tekst": "Then the audio leaked."
+    },
+    {
+     "tekst": "Now he calls his words dumb and wrong, but also taken out of context."
+    }
+   ],
+   "accent": [
+    "sorry",
+    "stupid",
+    "leaked",
+    "wrong",
+    "context"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       -122.3,
+       37.6
+      ],
+      "breedte": 620,
+      "kanteling": 34,
+      "draaiing": 0
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "Then the",
+     "naar": {
+      "plaats": [
+       -98,
+       38.5
+      ],
+      "breedte": 5200,
+      "kanteling": 22,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    },
+    {
+     "op": "Now he",
+     "naar": {
+      "plaats": [
+       -74.0,
+       40.4
+      ],
+      "breedte": 900,
+      "kanteling": 34,
+      "draaiing": 0
+     },
+     "duur": 1.5,
+     "aankomst": false
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Meta headquarters",
+     "plaats": [
+      -122.148,
+      37.485
+     ],
+     "bij": "begin",
+     "klein": true,
+     "tot": "private"
+    },
+    {
+     "naam": "San Francisco",
+     "plaats": [
+      -122.42,
+      37.77
+     ],
+     "bij": "private",
+     "klein": true,
+     "onderregel": "Private event, last summer",
+     "tot": "Then the"
+    },
+    {
+     "naam": "San Francisco",
+     "plaats": [
+      -122.42,
+      37.77
+     ],
+     "bij": "Then the",
+     "klein": true,
+     "tot": "Now he"
+    },
+    {
+     "naam": "New York",
+     "plaats": [
+      -74.0,
+      40.71
+     ],
+     "bij": "Then the",
+     "klein": true,
+     "tot": "eind"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "bouwsel",
+     "vorm": "stad",
+     "plaats": [
+      -122.0,
+      37.35
+     ],
+     "bij": "begin",
+     "maat": 0.2,
+     "tot": "Then the"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -122.42,
+      37.77
+     ],
+     "plaats": [
+      -74.0,
+      40.71
+     ],
+     "bij": "Then the",
+     "tint": "rood",
+     "duur": 0.9,
+     "tot": "Now he"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      -74.0,
+      40.71
+     ],
+     "straal": 90,
+     "bij": "leaked",
+     "tint": "rood",
+     "vulling": "radar"
+    }
+   ],
+   "visuals": [
+    {
+     "soort": "portret",
+     "uitsnedeVoor": "e796d239",
+     "beeld": "wang",
+     "bij": "begin",
+     "tot": "told",
+     "naam": "Alexandr Wang",
+     "rol": "Chief AI Officer, Meta",
+     "waarom": "Bijna niemand kent zijn gezicht. Eerst zien wie het is, dan pas wat hij zei",
+     "effecten": [
+      {
+       "soort": "uitknip",
+       "bij": "begin",
+       "wijze": "losmaken",
+       "waarom": "Hij staat los voor de kaart, zodat zijn gezicht de aandacht krijgt en niet de zaal"
+      }
+     ]
+    },
+    {
+     "soort": "quote",
+     "bij": "told",
+     "tot": "leaked",
+     "beeld": "wang",
+     "uitsnedeVoor": "e796d239",
+     "citaat": "Humans are so stupid.",
+     "spreker": "Alexandr Wang",
+     "rol": "Speaking last summer",
+     "bron": "Recording published by The New York Times",
+     "url": "https://fortune.com/2026/12/30/alexandr-wang-meta-apology-humans-so-stupid-leaked-audio/",
+     "waarom": "De letterlijke woorden zijn het nieuws en die moet je kunnen lezen",
+     "effecten": [
+      {
+       "soort": "zinsdelen",
+       "bij": "told",
+       "delen": [
+        {
+         "tekst": "so stupid.",
+         "bij": "so stupid"
+        }
+       ],
+       "waarom": "Het venijn zit in de laatste twee woorden, dus die komen pas als de stem ze zegt"
+      }
+     ]
+    },
+    {
+     "soort": "post",
+     "bij": "Now he",
+     "platform": "X",
+     "auteur": "Alexandr Wang",
+     "account": "@alexandr_wang",
+     "bericht": "… It was totally dumb and wrong and that's on me. …",
+     "ingekort": true,
+     "datum": "2026-12-29",
+     "url": "https://fortune.com/2026/12/30/alexandr-wang-meta-apology-humans-so-stupid-leaked-audio/",
+     "waarom": "Zijn excuses staan in een bericht op X. Dat bericht zelf is eerlijker dan onze samenvatting ervan",
+     "effecten": [
+      {
+       "soort": "stift",
+       "bij": "dumb",
+       "doel": {
+        "tekst": "totally dumb and wrong"
+       },
+       "waarom": "De stem zegt deze woorden, de markering laat zien dat hij ze echt schreef"
+      }
+     ]
+    }
+   ],
+   "alleenKaart": [
+    {
+     "bij": "leaked",
+     "tot": "Now he",
+     "waarom": "Het lekken is een beweging van de besloten bijeenkomst naar de krant. Dat vertelt de lijn op de kaart"
+    }
+   ]
+  },
+  {
+   "id": "rif",
+   "kop": "China builds an island in disputed waters",
+   "kernclaim": "Antelope Reef in de Paraceleilanden was begin 2025 bijna helemaal rif. China spoot er sinds oktober 2025 een eiland op en de landingsbaan van ongeveer drie kilometer is volgens The Guardian bijna af. Vietnam claimt het gebied ook. China noemt de bouw vooral civiel.",
+   "keuze": {
+    "door": "claude"
+   },
+   "verhaal": {
+    "vraag": "Wat is dit voor plek en waarom ziet hij er nu zo anders uit?",
+    "feit": "Een rif werd in minder dan twee jaar een eiland met een landingsbaan",
+    "gevolg": "Vietnam claimt dezelfde plek",
+    "opening": "situatie",
+    "moment": "De satellietfoto van nu schuift over die van begin 2025",
+    "antwoordBij": "China built",
+    "gevoel": "nieuwsgierigheid",
+    "speelrichting": "Rustig en geheimzinnig, met een korte stilte voor het nieuwe beeld"
+   },
+   "handeling": {
+    "eerst": "De camera duikt naar een rif in open zee",
+    "verandert": "Het satellietbeeld van nu schuift eroverheen en er ligt een eiland met een landingsbaan",
+    "eind": "De camera trekt omhoog en laat zien hoe dicht China en Vietnam erbij liggen"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "China nearing completion of new military runway in disputed South China Sea",
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30",
+     "opmerking": "Dateert een van de satellietbeelden op maart 2016, maar daarop is het opgespoten eiland al te zien. Dat beeld is niet gebruikt"
+    },
+    {
+     "titel": "Is a New Chinese Runway Taking Flight at Antelope Reef?",
+     "uitgever": "CSIS Asia Maritime Transparency Initiative",
+     "url": "https://amti.csis.org/is-a-new-chinese-runway-taking-flight-at-antelope-reef/",
+     "soort": "primair",
+     "gepubliceerd": "2026-08-14"
+    },
+    {
+     "titel": "Antelope Reef Could Now Be the Largest Island in the South China Sea",
+     "uitgever": "CSIS Asia Maritime Transparency Initiative",
+     "url": "https://amti.csis.org/antelope-reef-could-now-be-the-largest-island-in-the-south-china-sea/",
+     "soort": "primair",
+     "gepubliceerd": "2026-03-19"
+    },
+    {
+     "titel": "Sentinel-2-opnamen van 4 maart 2025 en 24 december 2026",
+     "uitgever": "Copernicus",
+     "url": "https://dataspace.copernicus.eu",
+     "soort": "primair",
+     "gepubliceerd": "2026-12-24"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "Early last year, this was just a reef in the South China Sea.",
+     "pauze": 0.35
+    },
+    {
+     "tekst": "This is it today."
+    },
+    {
+     "tekst": "China built an island here, and its three-kilometer runway is almost finished."
+    },
+    {
+     "tekst": "But Vietnam claims it too."
+    }
+   ],
+   "accent": [
+    "reef",
+    "today",
+    "island",
+    "runway",
+    "Vietnam"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       111.8,
+       15.6
+      ],
+      "breedte": 2300,
+      "kanteling": 14,
+      "draaiing": 0
+     },
+     "duur": 0.9,
+     "aankomst": false
+    },
+    {
+     "op": "year",
+     "naar": {
+      "plaats": [
+       111.598,
+       16.46
+      ],
+      "breedte": 8.4,
+      "kanteling": 0,
+      "draaiing": 0
+     },
+     "duur": 1.1,
+     "aankomst": false
+    },
+    {
+     "op": "China built",
+     "naar": {
+      "plaats": [
+       111.586,
+       16.47
+      ],
+      "breedte": 6.2,
+      "kanteling": 24,
+      "draaiing": 12
+     },
+     "duur": 2.0,
+     "aankomst": false
+    },
+    {
+     "op": "But",
+     "naar": {
+      "plaats": [
+       110.4,
+       17.6
+      ],
+      "breedte": 1750,
+      "kanteling": 12,
+      "draaiing": 0
+     },
+     "duur": 1.3,
+     "aankomst": false
+    }
+   ],
+   "uitlichten": [
+    {
+     "gebied": "Vietnam",
+     "bij": "Vietnam"
+    },
+    {
+     "gebied": "Volksrepubliek China",
+     "bij": "Vietnam"
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Antelope Reef",
+     "plaats": [
+      111.6,
+      16.46
+     ],
+     "bij": "begin",
+     "klein": true,
+     "tot": "was"
+    },
+    {
+     "naam": "Antelope Reef",
+     "plaats": [
+      111.6,
+      16.46
+     ],
+     "bij": "Vietnam",
+     "klein": true,
+     "tot": "eind"
+    },
+    {
+     "naam": "Vietnam",
+     "plaats": [
+      107.9,
+      14.6
+     ],
+     "bij": "Vietnam",
+     "tot": "eind"
+    },
+    {
+     "naam": "China",
+     "plaats": [
+      110.6,
+      22.6
+     ],
+     "bij": "Vietnam",
+     "tot": "eind"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "zone",
+     "plaats": [
+      111.6,
+      16.46
+     ],
+     "straal": 120,
+     "bij": "begin",
+     "tint": "blauw",
+     "vulling": "radar",
+     "tot": "was"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "rif-2025"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      111.607,
+      16.447
+     ],
+     "straal": 0.42,
+     "bij": "just",
+     "tint": "blauw",
+     "vulling": "puls",
+     "tot": "This is"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "rif-2026",
+     "onthulBij": "This is",
+     "duur": 1.1,
+     "voor": "4 Mar 2025",
+     "na": "24 Dec 2026",
+     "credit": "Copernicus Sentinel-2",
+     "tot": "But"
+    },
+    {
+     "soort": "zone",
+     "plaats": [
+      111.6,
+      16.46
+     ],
+     "straal": 95,
+     "bij": "Vietnam",
+     "tint": "rood",
+     "vulling": "radar"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      108.22,
+      16.07
+     ],
+     "plaats": [
+      111.6,
+      16.46
+     ],
+     "bij": "claims",
+     "tint": "rood",
+     "duur": 0.8
+    }
+   ],
+   "effecten": [
+    {
+     "soort": "pijl",
+     "bij": "just",
+     "tot": "This is",
+     "doel": {
+      "plaats": [
+       111.607,
+       16.447
+      ],
+      "km": 0.42
+     },
+     "kleur": "tweede",
+     "tekst": "Small Chinese outpost",
+     "vanuit": "links",
+     "waarom": "China had hier al een kleine post. Zonder die uitleg lijkt het alsof er in 2025 helemaal niets was"
+    },
+    {
+     "soort": "pijl",
+     "bij": "its",
+     "tot": "But",
+     "doel": {
+      "plaats": [
+       111.5755,
+       16.476
+      ],
+      "km": 0.12
+     },
+     "tekst": "Runway, about 3 km",
+     "vanuit": "rechts",
+     "waarom": "De landingsbaan is een dunne streep die je zonder aanwijzing niet herkent"
+    }
+   ],
+   "visuals": [],
+   "alleenKaart": [
+    {
+     "bij": "begin",
+     "waarom": "De twee satellietbeelden liggen op de kaart zelf. De verandering van de plek is het hele verhaal en elk venster zou haar bedekken"
+    }
+   ]
+  },
+  {
+   "id": "korea",
+   "kop": "South Korea's foreign adoptions drop to zero",
+   "kernclaim": "Zuid-Korea sluit 2026 naar verwachting af zonder één adoptie naar het buitenland, voor het eerst in ruim zeventig jaar. In 1985 waren het er nog 8.837. Een onderzoekscommissie vond vervalste gegevens. De officiële cijfers over 2026 volgen in 2027.",
+   "keuze": {
+    "door": "claude"
+   },
+   "verhaal": {
+    "vraag": "Waarom stopt Zuid-Korea na zeventig jaar met adopties naar het buitenland?",
+    "feit": "In één jaar vertrokken er bijna negenduizend kinderen",
+    "gevolg": "Dit jaar komt het aantal naar verwachting op nul uit",
+    "opening": "situatie",
+    "moment": "De staven zakken van bijna negenduizend naar nul",
+    "antwoordBij": "faked",
+    "gevoel": "ernst",
+    "speelrichting": "Ingetogen, zonder versnelling, met rust voor het laatste woord"
+   },
+   "handeling": {
+    "eerst": "Lijnen en vliegtuigen vertrekken vanuit Seoul naar de Verenigde Staten en Europa",
+    "verandert": "Bij de lijnen verschijnt dat gegevens vervalst waren",
+    "eind": "De lijnen vanuit Seoul breken als het aantal op nul uitkomt"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "An Average of 300 Children Wait for Adoption Each Year... The Solution for 'Zero Overseas Adoptions'",
+     "uitgever": "The Asia Business Daily",
+     "url": "https://www.asiae.co.kr/en/article/in-depth/2026033117234959395",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-04-03",
+     "opmerking": "232 in 2020 en 24 in 2025"
+    },
+    {
+     "titel": "South Korean commission exposes history of fraud and abuse in overseas adoptions",
+     "uitgever": "The Week",
+     "url": "https://theweek.com/world-news/south-korea-overseas-adoption-fraud",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2025-03-26",
+     "opmerking": "8.837 in 1985, aangehaald uit The New York Times"
+    },
+    {
+     "titel": "South Korea halted its adoption fraud investigation. Adoptees still demand the truth",
+     "uitgever": "NPR",
+     "url": "https://www.npr.org/2025/05/06/nx-s1-5387251/south-korea-adoption-fraud-investigation",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2025-05-06",
+     "opmerking": "Foto en onderschrift van Jonggeun Song"
+    },
+    {
+     "titel": "South Korea plans to end foreign adoptions as UN urges Seoul to address past abuses",
+     "uitgever": "AP via PBS News",
+     "url": "https://www.pbs.org/newshour/world/south-korea-plans-to-end-foreign-adoptions-as-un-urges-seoul-to-address-past-abuses",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2025-12-26"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "For seventy years, South Korea sent children abroad for adoption."
+    },
+    {
+     "tekst": "Investigators found that records were faked."
+    },
+    {
+     "tekst": "At the peak, almost nine thousand left in one year.",
+     "pauze": 0.25
+    },
+    {
+     "tekst": "This year, it is expected to be zero."
+    }
+   ],
+   "accent": [
+    "children",
+    "faked",
+    "nine",
+    "thousand",
+    "zero"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       128.0,
+       36.6
+      ],
+      "breedte": 1500,
+      "kanteling": 24,
+      "draaiing": 0
+     },
+     "duur": 1.5,
+     "aankomst": false
+    },
+    {
+     "op": "children",
+     "naar": {
+      "plaats": [
+       165,
+       46
+      ],
+      "breedte": 10500,
+      "kanteling": 10,
+      "draaiing": 0
+     },
+     "duur": 1.6,
+     "aankomst": false
+    }
+   ],
+   "uitlichten": [
+    {
+     "gebied": "Zuid-Korea",
+     "bij": "begin"
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "South Korea",
+     "plaats": [
+      127.9,
+      36.4
+     ],
+     "bij": "begin",
+     "tot": "children"
+    },
+    {
+     "naam": "Seoul",
+     "plaats": [
+      126.98,
+      37.57
+     ],
+     "bij": "children",
+     "klein": true,
+     "onderregel": "Truth commission report, 2025",
+     "onderregelBij": "Investigators",
+     "tot": "eind"
+    },
+    {
+     "naam": "United States",
+     "plaats": [
+      -104,
+      40.5
+     ],
+     "bij": "abroad",
+     "tot": "eind"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "zone",
+     "plaats": [
+      126.98,
+      37.57
+     ],
+     "straal": 60,
+     "bij": "begin",
+     "tint": "rood",
+     "vulling": "puls",
+     "tot": "children"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      126.98,
+      37.57
+     ],
+     "plaats": [
+      -118.2,
+      34.05
+     ],
+     "bij": "children",
+     "tint": "licht",
+     "duur": 1.0,
+     "breekBij": "expected"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      126.98,
+      37.57
+     ],
+     "plaats": [
+      -93.2,
+      44.9
+     ],
+     "bij": "abroad",
+     "tint": "licht",
+     "duur": 1.0,
+     "breekBij": "expected"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "vliegtuig",
+     "aantal": 4,
+     "beweging": "stroom",
+     "vanaf": [
+      126.98,
+      37.57
+     ],
+     "plaats": [
+      -118.2,
+      34.05
+     ],
+     "bij": "abroad",
+     "duur": 3.4,
+     "maat": 0.085,
+     "tot": "This year"
+    }
+   ],
+   "visuals": [
+    {
+     "soort": "foto",
+     "beeld": "song",
+     "bij": "Investigators",
+     "tot": "almost",
+     "titel": "Jonggeun Song, adopted to the Netherlands",
+     "label": "File",
+     "uitleg": "1 Apr 2025",
+     "focus": [
+      0.52,
+      0.5
+     ],
+     "uitsnedeVoor": "d0f7f4ab",
+     "waarom": "Op zijn bord staat wat de stem zegt, en hij werd zelf op zijn vierde in Nederland geadopteerd. Dat maakt een onderzoek iets van een mens",
+     "effecten": [
+      {
+       "soort": "pijl",
+       "bij": "records",
+       "doel": {
+        "punt": [
+         0.33,
+         0.6
+        ],
+        "straal": 0.03
+       },
+       "tekst": "“Forged documents”",
+       "vanuit": "links",
+       "waarom": "Het bord is in het Koreaans. De pijl vertaalt de regel die de stem bevestigt"
+      }
+     ]
+    },
+    {
+     "soort": "ranglijst",
+     "bij": "almost",
+     "boven": "Children adopted abroad",
+     "eenheid": "children per year",
+     "volgorde": "vast",
+     "bron": "Source: BBC, The Week, Asia Business Daily",
+     "rijen": [
+      {
+       "naam": "1985",
+       "waarde": 8837,
+       "bij": "almost",
+       "hoofd": true
+      },
+      {
+       "naam": "2020",
+       "waarde": 232,
+       "bij": "one year"
+      },
+      {
+       "naam": "2025",
+       "waarde": 24,
+       "bij": "This year"
+      },
+      {
+       "naam": "2026, expected",
+       "waarde": 0,
+       "bij": "expected"
+      }
+     ],
+     "waarom": "Van bijna negenduizend naar nul is een verschil dat je moet zien. De staven maken dat zichtbaar en één getal niet",
+     "effecten": [
+      {
+       "soort": "focus",
+       "doel": {
+        "deel": "2026, expected"
+       },
+       "bij": "zero",
+       "waarom": "Aan het eind telt alleen de nul. Die balk heeft geen lengte en valt zonder accent niet op"
+      }
+     ]
+    }
+   ],
+   "alleenKaart": [
+    {
+     "bij": "begin",
+     "tot": "almost",
+     "waarom": "De kaart laat zien waar de kinderen heen gingen. Een foto van een kind zou iemand herkenbaar maken die hier niet om vroeg"
+    }
+   ]
+  },
+  {
+   "id": "cacao",
+   "kop": "Chocolate must now be proven forest-free",
+   "kernclaim": "Vanaf 30 december 2026 moeten grote en middelgrote bedrijven in de EU aantonen dat onder meer cacao niet van land komt dat na 2020 is ontbost. Ze moeten de herkomst tot op het perceel kunnen aanwijzen. Ongeveer 70 procent van de cacao komt uit West-Afrika en Nederland is de grootste importeur van cacaobonen ter wereld.",
+   "keuze": {
+    "door": "claude"
+   },
+   "verhaal": {
+    "vraag": "Hoe weet je of er voor jouw reep bos is gekapt?",
+    "feit": "Bedrijven moeten de cacao terugvolgen tot het stuk land",
+    "gevolg": "Dat raakt vooral Nederland, dat de meeste cacaobonen ter wereld invoert",
+    "opening": "gevolg",
+    "moment": "De camera duikt van Europa naar het land rond Soubré in Ivoorkust",
+    "antwoordBij": "exact",
+    "gevoel": "herkenning",
+    "speelrichting": "Licht en nieuwsgierig, met energie naar het slot"
+   },
+   "handeling": {
+    "eerst": "Een kring van sterren sluit zich om Europa",
+    "verandert": "De camera duikt naar het land in Ivoorkust waar cacao groeit",
+    "eind": "Schepen varen van West-Afrika naar Amsterdam"
+   },
+   "gebeurtenisdatum": "2026-12-30",
+   "bronnen": [
+    {
+     "titel": "Europa treedt vanaf vandaag op tegen ontbossing: geen bomen om voor chocola",
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645868",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-30"
+    },
+    {
+     "titel": "What is Europe's anti-deforestation law and how will it affect coffee and cocoa?",
+     "uitgever": "Reuters via bdnews24",
+     "url": "https://bdnews24.com/world/lwf4q4plmd",
+     "soort": "nieuwsmedium",
+     "gepubliceerd": "2026-12-14"
+    },
+    {
+     "titel": "The Netherlands is the world’s leading exporter of cocoa products",
+     "uitgever": "CBS",
+     "url": "https://www.cbs.nl/en-gb/news/2026/14/the-netherlands-is-the-world-s-leading-exporter-of-cocoa-products",
+     "soort": "primair",
+     "gepubliceerd": "2026-04-03"
+    }
+   ],
+   "zinnen": [
+    {
+     "tekst": "From today, big companies in Europe must prove their chocolate cost no forest."
+    },
+    {
+     "tekst": "They must trace the cocoa to the exact piece of land."
+    },
+    {
+     "tekst": "Most of it grows in West Africa, and no country imports more than the Netherlands."
+    },
+    {
+     "tekst": "Follow for more."
+    }
+   ],
+   "accent": [
+    "chocolate",
+    "forest",
+    "exact",
+    "Africa",
+    "Netherlands"
+   ],
+   "camera": [
+    {
+     "op": "begin",
+     "naar": {
+      "plaats": [
+       8,
+       49
+      ],
+      "breedte": 3600,
+      "kanteling": 26,
+      "draaiing": 0
+     },
+     "duur": 1.6,
+     "aankomst": false
+    },
+    {
+     "op": "They must",
+     "naar": {
+      "plaats": [
+       -6.592,
+       5.778
+      ],
+      "breedte": 13,
+      "kanteling": 0,
+      "draaiing": 0
+     },
+     "duur": 1.9,
+     "aankomst": false
+    },
+    {
+     "op": "Most of",
+     "naar": {
+      "plaats": [
+       -3,
+       8
+      ],
+      "breedte": 4200,
+      "kanteling": 14,
+      "draaiing": 0
+     },
+     "duur": 1.4,
+     "aankomst": false
+    },
+    {
+     "op": "no country",
+     "naar": {
+      "plaats": [
+       -2,
+       31
+      ],
+      "breedte": 6200,
+      "kanteling": 12,
+      "draaiing": 0
+     },
+     "duur": 1.5,
+     "aankomst": false
+    },
+    {
+     "op": "Follow",
+     "naar": {
+      "plaats": [
+       10,
+       28
+      ],
+      "breedte": 15500,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.5
+     },
+     "duur": 1.0,
+     "aankomst": false
+    }
+   ],
+   "uitlichten": [
+    {
+     "gebied": "Ivoorkust",
+     "bij": "West",
+     "tot": "Follow"
+    },
+    {
+     "gebied": "Ghana",
+     "bij": "West",
+     "tot": "Follow"
+    },
+    {
+     "gebied": "Nederland",
+     "bij": "Netherlands",
+     "tot": "Follow"
+    }
+   ],
+   "markeringen": [
+    {
+     "naam": "Soubré, Ivory Coast",
+     "plaats": [
+      -6.6,
+      5.785
+     ],
+     "bij": "cocoa",
+     "klein": true,
+     "onderregel": "Sentinel-2, 2 Dec 2026",
+     "tot": "Most of"
+    },
+    {
+     "naam": "West Africa",
+     "plaats": [
+      -5.6,
+      7.6
+     ],
+     "bij": "Most of",
+     "tot": "imports"
+    },
+    {
+     "naam": "Amsterdam",
+     "plaats": [
+      4.8,
+      52.4
+     ],
+     "bij": "imports",
+     "klein": true,
+     "onderregel": "Leading cocoa trading hub",
+     "tot": "Follow"
+    }
+   ],
+   "objecten": [
+    {
+     "soort": "sterren",
+     "plaats": [
+      9,
+      49.5
+     ],
+     "straal": 1250,
+     "bij": "begin",
+     "tot": "They must"
+    },
+    {
+     "soort": "luchtfoto",
+     "data": "soubre"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      4.8,
+      52.4
+     ],
+     "plaats": [
+      -6.6,
+      5.785
+     ],
+     "bij": "They must",
+     "tint": "rood",
+     "duur": 1.1,
+     "tot": "Most of"
+    },
+    {
+     "soort": "boog",
+     "vanaf": [
+      -4.0,
+      5.3
+     ],
+     "plaats": [
+      4.8,
+      52.4
+     ],
+     "bij": "West",
+     "tint": "licht",
+     "duur": 1.0,
+     "tot": "Follow"
+    },
+    {
+     "soort": "eenheden",
+     "vorm": "schip",
+     "aantal": 4,
+     "beweging": "stroom",
+     "vanaf": [
+      -12.5,
+      6
+     ],
+     "plaats": [
+      -9,
+      44
+     ],
+     "bij": "West",
+     "duur": 2.8,
+     "maat": 0.1,
+     "tot": "Follow"
+    }
+   ],
+   "effecten": [
+    {
+     "soort": "kring",
+     "bij": "exact",
+     "tot": "Most of",
+     "doel": {
+      "plaats": [
+       -6.549,
+       5.814
+      ],
+      "km": 0.9
+     },
+     "waarom": "Niet een land of streek maar één stuk grond telt. De kring laat zien hoe klein dat is"
+    }
+   ],
+   "visuals": [
+    {
+     "soort": "foto",
+     "beeld": "cacao",
+     "bij": "chocolate",
+     "tot": "They must",
+     "titel": "Cocoa beans in Fengolo, Ivory Coast",
+     "label": "File",
+     "focus": [
+      0.45,
+      0.45
+     ],
+     "uitsnedeVoor": "8b6160e0",
+     "waarom": "De bonen stromen in de zak. Vanaf dit moment moet de herkomst te bewijzen zijn, en zo wordt een regel uit Brussel iets wat je kunt zien"
+    },
+    {
+     "soort": "kerncijfer",
+     "bij": "Most of",
+     "tot": "imports",
+     "boven": "Grown in West Africa",
+     "waarde": "70%",
+     "eenheid": "of the world's cocoa",
+     "bron": "Source: Reuters",
+     "aard": "Estimate",
+     "waarom": "De stem zegt alleen de meeste. Het aandeel laat zien hoe scheef dat ligt",
+     "effecten": [
+      {
+       "soort": "deelgeheel",
+       "deel": 70,
+       "geheel": 100,
+       "tekst": "of all cocoa grown",
+       "bij": "grows",
+       "waarom": "Een balk laat in één blik zien hoeveel 70 van de 100 is"
+      }
+     ]
+    }
+   ],
+   "alleenKaart": [
+    {
+     "bij": "begin",
+     "tot": "chocolate",
+     "waarom": "De sterren sluiten zich om Europa, want daar geldt de regel. De cacao komt pas in beeld als de stem over chocola begint"
+    },
+    {
+     "bij": "They must",
+     "tot": "Most of",
+     "waarom": "De wet gaat over de plek zelf. De camera die van een heel werelddeel naar één stuk land zakt, legt dat uit zonder venster"
+    },
+    {
+     "bij": "imports",
+     "waarom": "De schepen komen aan in Amsterdam en dat is het punt van de zin"
+    }
+   ]
+  }
+ ]
+}

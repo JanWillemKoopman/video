@@ -114,7 +114,9 @@ else:
         nieuws = [s for s in aflevering["scenes"] if s.get("kop")]
         if not fragment:
             toets(len(nieuws) == ((aflevering.get("selectie") or {}).get("berichten") or (6 if aflevering.get("werkwijze") == 3 else 4)) if standaard or aflevering.get("werkwijze") == 3 else 4 <= len(nieuws) <= 5, f"{len(nieuws)} berichten")
-        zonder = [s["id"] for s in nieuws if not any(b in klaar or b in wacht for b in gebruikt(s))]
+        # Twee gedateerde satellietbeelden van de plek zelf, met de maker in beeld, zijn ook echt beeld van het nieuws. Een gewone kaartondergrond telt niet.
+        opname = lambda s: any(o["soort"] == "luchtfoto" and all(o.get(k) for k in ("onthulBij", "voor", "na", "credit")) for o in s.get("objecten", []))
+        zonder = [s["id"] for s in nieuws if not opname(s) and not any(b in klaar or b in wacht for b in gebruikt(s))]
         toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film, band(naam, thema))
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))

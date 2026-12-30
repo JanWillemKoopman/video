@@ -5,6 +5,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     pip install -r requirements-kaart.txt
     python scripts/geodata.py luchtfoto  <aflevering> <id> --vak west,zuid,oost,noord [--laag 2016_ortho25] [--pixels 2048]
     python scripts/geodata.py satelliet  <aflevering> <id> --vak west,zuid,oost,noord   (scherper beeld van een plek in het buitenland)
+    python scripts/geodata.py opname     <aflevering> <id> --vak west,zuid,oost,noord --scene S2C_49QEU_20261224_0_L2A [--zonder-zee]   (één gedateerde dag, voor een plek die zelf verandert)
     python scripts/geodata.py gebouwen   <aflevering> <id> --vak west,zuid,oost,noord --adres "Parnassusweg 280, Amsterdam"
     python scripts/geodata.py gemeenten  <aflevering> <id> --namen "Oss,Raalte,Almelo"
     python scripts/geodata.py provincies <aflevering> <id> --namen "Drenthe,Overijssel"
@@ -13,7 +14,8 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py lijn       <aflevering> <id> --foto <id van luchtfoto> --pixels "412,300 430,355 ..."
     python scripts/geodata.py zoek       "Koninginnegracht 2 Den Haag"
 
-Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, satellietbeeld uit 2016 van Sentinel-2 cloudless door EOX, gebouwen uit 3DBAG, gemeentegrenzen van
+Bronnen: luchtfoto's van Beeldmateriaal Nederland via PDOK, satellietbeeld uit 2016 van Sentinel-2 cloudless door EOX, gedateerde
+opnamen van Copernicus Sentinel-2 via het open archief op AWS, gebouwen uit 3DBAG, gemeentegrenzen van
 CBS en Kadaster, spoorlijnen van ProRail. Alles is CC BY 4.0 of vrijer en vraagt geen sleutel.
 """
 import argparse
@@ -34,6 +36,7 @@ BASIS = Path(__file__).resolve().parent.parent
 KOPPEN = {"User-Agent": "NederlandIn60Seconden/1.0 (geodata)"}
 LUCHTFOTO = "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0"
 SENTINEL = "https://tiles.maps.eox.at/wms"
+OPNAMES = "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs"
 SPOOR = "https://service.pdok.nl/prorail/spoorwegen/wfs/v1_0"
 CBS = "https://service.pdok.nl/cbs/gebiedsindelingen/2025/wfs/v1_0"
 BAG3D = "https://api.3dbag.nl/collections/pand/items"
@@ -120,6 +123,44 @@ def luchtfoto(a, dienst=LUCHTFOTO, laag=None, bron=None):
     pad.parent.mkdir(parents=True, exist_ok=True)
     doek.save(pad, quality=84, method=4)
     bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": bron or f"Luchtfoto {re.sub('_.*', '', a.laag).replace('Actueel', 'meest recente opname')}: Beeldmateriaal Nederland via PDOK, CC BY 4.0, https://www.pdok.nl"})
+
+
+def opname(a):
+    """Eén gedateerde Sentinel-2-opname, voor nieuws waarbij de plek zelf verandert. Twee dagen met dezelfde --licht zijn eerlijk te vergelijken."""
+    import os
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.vrt import WarpedVRT
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
+    w, z, o, n = a.vak
+    m = re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", a.scene)
+    if not m:
+        raise SystemExit("Geef --scene als naam van een L2A-opname, bijvoorbeeld S2C_49QEU_20261224_0_L2A. Zoek met https://earth-search.aws.element84.com/v1.")
+    zone, band, vierkant, jaar, maand, dag = m.groups()
+    basis = f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{a.scene}"
+    hoog = round(a.pixels * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
+    vorm = rasterio.transform.from_bounds(w, z, o, n, a.pixels, hoog)
+
+    def kanaal(naam):
+        with rasterio.open(f"{basis}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=a.pixels, height=hoog, resampling=Resampling.cubic) as v:
+            return v.read(1).astype(np.float32)
+
+    with ThreadPoolExecutor(3) as pool:
+        k = np.stack(list(pool.map(kanaal, ("B04", "B03", "B02"))), -1)
+    doek = Image.fromarray((np.clip((k - 40) / a.licht, 0, 1) ** 0.52 * 255).astype(np.uint8))
+    if a.zonder_zee:
+        # Alleen het grootste lichte vlak blijft over, met een lagune erin. Open zee en losse wolken worden doorzichtig, het vlak zelf verandert niet.
+        from rasterio.features import rasterize, shapes
+        from shapely.geometry import Polygon, shape
+        licht = Image.fromarray(np.where(np.asarray(doek).max(-1) > 92, 255, 0).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+        grootst = max((shape(g) for g, v in shapes(np.asarray(licht)) if v == 255), key=lambda g: g.area)
+        vlak = rasterize([Polygon(grootst.exterior).buffer(a.pixels / 150)], out_shape=(hoog, a.pixels), fill=0, default_value=255, dtype="uint8")
+        dekking = Image.fromarray(vlak).filter(ImageFilter.GaussianBlur(a.pixels / 260))
+        doek.putalpha(dekking)
+    pad = BASIS / "public" / "geo" / a.aflevering / f"{a.id}.webp"
+    pad.parent.mkdir(parents=True, exist_ok=True)
+    doek.save(pad, quality=88, method=4)
+    bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": f"Satellietbeeld {int(dag)}-{int(maand)}-{jaar}: bevat bewerkte Copernicus Sentinel-gegevens {jaar}, opname {a.scene}, https://dataspace.copernicus.eu"})
 
 
 def zoek_adres(tekst: str) -> list[dict]:
@@ -290,17 +331,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
     vak = lambda t: [float(x) for x in t.split(",")]
-    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
+    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("opname", opname), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn)):
         o = s.add_parser(naam)
         o.set_defaults(doe=doe)
         o.add_argument("aflevering")
         o.add_argument("id")
-        if naam in ("luchtfoto", "satelliet", "gebouwen"):
+        if naam in ("luchtfoto", "satelliet", "opname", "gebouwen"):
             o.add_argument("--vak", type=vak, required=True)
         if naam == "luchtfoto":
             o.add_argument("--laag", default="Actueel_orthoHR")
-        if naam in ("luchtfoto", "satelliet"):
+        if naam in ("luchtfoto", "satelliet", "opname"):
             o.add_argument("--pixels", type=int, default=2048)
+        if naam == "opname":
+            o.add_argument("--scene", required=True)
+            o.add_argument("--licht", type=float, default=5960, help="helderheid die wit wordt, houd hem gelijk bij twee dagen die je vergelijkt")
+            o.add_argument("--zonder-zee", action="store_true", help="open zee wordt doorzichtig, voor een eiland of rif")
         if naam == "gebouwen":
             o.add_argument("--adres", required=True)
         if naam in ("gemeenten", "provincies"):

@@ -18,6 +18,7 @@ Alle kaartbestanden staan in `public/kaart`. Tijdens het renderen is geen kaarts
 | `grenzen.json`, andere landen, en `wereld.json` | Natural Earth, bij `wereld.json` de Nederlandse kijk op betwiste grenzen | Publiek domein |
 | `atlas.json`, de vectorkaart van het thema NOS | Natural Earth 1:10m, met de Nederlandse kijk op betwiste grenzen | Publiek domein |
 | `public/geo`, luchtfoto's | Beeldmateriaal Nederland via PDOK | CC BY 4.0, naamsvermelding **verplicht** |
+| `public/geo`, opname van één dag | Copernicus Sentinel-2 L2A, via het open archief op AWS (`scripts/geodata.py opname`) | Vrij te gebruiken, naamsvermelding **verplicht**. Bevat bewerkte Copernicus Sentinel-gegevens van het jaar van de opname |
 | `public/geo`, satellietbeeld buitenland | Sentinel-2 cloudless 2016, EOX IT Services GmbH | CC BY 4.0, naamsvermelding **verplicht** |
 | `public/geo`, 3D-gebouwen | 3DBAG van TU Delft en 3DGI | CC BY 4.0, naamsvermelding **verplicht** |
 | `public/geo`, spoorlijnen | ProRail via PDOK | CC BY 4.0, naamsvermelding **verplicht** |

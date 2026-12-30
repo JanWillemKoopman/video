@@ -63,6 +63,7 @@ const Quote: V<'quote'> = ({v}) => {
   const {h, s} = useKlok();
   const b = v.beeld ? h.beelden[v.beeld] : undefined;
   const n = v.citaat.length;
+  // Een functie van twee regels duwt de naam omhoog. De kaart schuift dan mee, anders ligt ze over de naam.
   // Alleen een letterlijk of vertaald citaat krijgt een aanhalingsteken. Een samenvatting van ons zegt dat ook.
   const teken = v.vorm === 'parafrase' ? <Strook toon="label" stijl={{marginBottom: 9}}>In our words</Strook> : <div style={{fontSize: 68, height: 34, lineHeight: 1, color: s.kleur.accent, fontWeight: s.letter.kop}}>“</div>;
   const herkomst = v.vorm === 'vertaald' ? `Translated from ${v.uitTaal} · ${v.bron}` : v.bron;
@@ -77,9 +78,9 @@ const Quote: V<'quote'> = ({v}) => {
   return (
     <div style={{position: 'relative', width: KAART, height: 300}}>
       <div style={{position: 'absolute', right: 0, bottom: 0}}><Persoon b={b} naam={v.spreker} rol={v.rol} focus={v.focus} zoom={v.zoom} breed={228} hoog={300} /></div>
-      <Kaart breed={262} stijl={{position: 'absolute', left: 0, bottom: 74, padding: '16px 17px 14px'}}>
+      <Kaart breed={262} stijl={{position: 'absolute', left: 0, bottom: (v.rol?.length ?? 0) > 26 ? 98 : 74, padding: '16px 17px 14px'}}>
         {teken}
-        <Kop maat={n > 100 ? 18.5 : n > 64 ? 21 : 25}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
+        <Kop maat={n > 100 ? 18.5 : n > 64 ? 21 : n > 32 ? 25 : 33}><Stift tekst={v.citaat} deel={v.markeer} /></Kop>
         <Klein stijl={{marginTop: 9}}>{herkomst}</Klein>
       </Kaart>
     </div>
