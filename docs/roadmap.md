@@ -66,7 +66,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Gewenst.** Kaartbewegingen, gebiedseffecten, routes, objecten, verspreiding, reconstructies en geografische datavisualisaties.
 - **Bestaat al.** Aankomst, stroom, rondjes, aanval, lichtboog, zone, storm, gebouwen, sterren, vlag en luchtfoto, zie De bibliotheek in `docs/verhaal.md`. Kring, pijl en spot werken ook op een plek op de kaart.
 - **Mogelijkheden.** Een gebied dat groeit of krimpt over de tijd, zoals een front, brand of overstroming. Landen gekleurd naar een cijfer, met legenda. Provincies en regio's in de NOS-kaart. Een route die de camera volgt. Een reconstructie in stappen met tijden. Afstand en schaal op de kaart zelf.
-- **Volgorde.** Uit de praktijktest van 30 december 2026 kwam deze volgorde. Cijfers op de kaart, een plek in de tijd, echte routes, gebieden met een claim en een vorm voor natuurgeweld. De onderbouwing met tijdcodes staat in `docs/praktijktest-2026-12-30.md`. De gebruiker heeft deze fase nog niet vrijgegeven.
+- **Volgorde.** Uit de praktijktest van 30 december 2026 kwam deze volgorde. Cijfers op de kaart, een plek in de tijd, echte routes, gebieden met een claim en een vorm voor natuurgeweld. De onderbouwing met tijdcodes staat in `docs/praktijktest-2026-12-30.md`. Na fase 2A.5 is het advies om echte routes naar de tweede plek te halen, vóór een plek in de tijd. De rechte lijn over de Sahara valt nu meer op, omdat hij vlak boven de visual loopt. Laat cijfers op de kaart meteen dezelfde gegevens gebruiken als de visual ernaast. De gebruiker heeft deze fase nog niet vrijgegeven.
 - **Hangt af van.** Betrouwbare geodata met datum en bron. Document wordt `docs/map-effects.md`.
 
 ## Fase 2C. Geavanceerde visuele effecten
