@@ -53,3 +53,13 @@ Tijden zijn seconden in de film. Verwacht gebruik is een schatting van de redact
 5. **Een vorm voor natuurgeweld.** Uitbarsting eerst, daarna aardbeving en overstroming.
 
 Bouw per onderdeel eerst één werkend voorbeeld met echt nieuws en pas daarna varianten. De grootste zichtbare winst buiten 2B is een vrije plek en maat voor visuals. Dat is geen kaarteffect en hoort bij de regie van fase 3, maar zou eerder mogen.
+
+## Oordeel
+
+**Goed genoeg om te herhalen.** Kaart en camera, wissel tussen berichten, ondertitel, leestijd, grafieken met woorden als klok, bronnen en toestemming, en de stem.
+
+**Nog voorspelbaar.** Elke visual staat op dezelfde plek onderin. De ring als kaartanimatie zit in alle vijf berichten behalve cacao. Een los getal of bericht op een witte kaart blijft statisch.
+
+**Leesbaarheid op 360 bij 640.** Ondertitel, koppen, namen en getallen zijn goed te lezen. De credit bij een vrijstaand portret en de onderste bronregel zijn klein en vragen moeite. Ze blijven wel zichtbaar.
+
+**De drie verbeteringen met de meeste zichtbare winst.** Een vrije plek en maat voor visuals, cijfers die op de kaart en in de visual tegelijk lopen, en plekken die in meer dan twee stappen in de tijd veranderen.
