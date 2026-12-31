@@ -188,7 +188,7 @@ const basisSchema = z.object({
     duur: z.number().min(30).max(120).optional().describe('grootste duur in seconden, alleen als de gebruiker voor deze ene editie zelf om een langere film vroeg, zet die vraag ook in opdracht'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
-  stem: z.record(z.string(), z.unknown()).optional(),
+  stem: z.record(z.string(), z.unknown()).optional().describe('de stem van deze aflevering, uit config/stemmen.json. Wisselen gaat met scripts/stem.ts. Zonder waarde de oude stem uit config/stem-en.json'),
   uitspraak: z.record(z.string(), z.string()).optional(),
   aanloop: z.number().optional(),
   uitloop: z.number().optional(),
@@ -198,7 +198,7 @@ const basisSchema = z.object({
   /** De vaste opening en afsluiting van de serie, zie docs/verhaal.md. De intro duurt `aanloop` seconden, daarna vliegt de camera naar het eerste bericht. */
   intro: z.object({naam: z.string().max(40).describe('serienaam in beeld, met \n tussen de twee regels. De outro toont dezelfde naam'), regel: z.string().max(36).describe('periode van de editie, bijvoorbeeld 24\u201330 December 2026'),
     zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat'),
-    direct: z.number().min(0.3).max(1.5).optional().describe('de film begint meteen met het eerste nieuwsbeeld en zoveel seconden origineel geluid, daarna de stem. De serietitel staat er bovenin bij. Nog te beoordelen door de gebruiker, dus niet de standaard')}).optional(),
+    direct: z.number().min(0.3).max(1.5).optional().describe('de film begint meteen met het eerste nieuwsbeeld en zoveel seconden origineel geluid, daarna de stem. De serietitel staat er bovenin bij. Dit is de standaard vanaf versie 2 van config/format.json')}).optional(),
   outro: z.object({regel: z.string().max(60).optional().describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan. Laat hem weg als de bronnen niet in de beschrijving komen'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({

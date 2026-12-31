@@ -13,6 +13,13 @@ Wie de afgelopen zeven dagen geen nieuws zag, weet na anderhalve minuut wat er i
 | Naam | `<datum>-wereldweek` |
 | In het bestand | `node scripts/nieuw.ts` maakt het aan, met `selectie.bereik` op `wereld` en de versie van het format in `formaat` |
 
+**Een week die al voorbij is.** Vraagt de gebruiker om een eerdere week, werk dan alsof het de laatste avond van die week is.
+
+- Gebruik alleen wat toen bekend was. Kijk bij elke bron naar de publicatiedatum en bij een bijgewerkt artikel naar de versie van toen. Kan dat niet, neem dan een andere bron.
+- Weeg de berichten met de kennis van toen. Wat later groot bleek, telt niet mee.
+- `peildatum` is de laatste dag van de week en `bronnenGeraadpleegd` het echte moment waarop je zocht. De laatste nieuwscontrole gaat dan over fouten en rectificaties binnen die week. Een latere rectificatie van een feit meld je in de redactie en in de oplevering.
+- Beeld van na de week gebruik je niet.
+
 **Wat de gebruiker zelf opgeeft, gaat voor.** Bij eigen artikelen staan die onderwerpen vast en vult deze ranglijst de rest aan. Vraagt de gebruiker om een land, regio, thema of ander soort overzicht, dan geldt dat bereik en laat je `bereik` weg.
 
 ## Eerst het nieuws, dan het beeld

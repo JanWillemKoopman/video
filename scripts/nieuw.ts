@@ -1,13 +1,16 @@
 import {existsSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
 import {CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {HUIDIG, type Formaat} from '../src/format.ts';
+import {kiesStem, STEMMEN, type Stemkeuze} from '../src/stemmen.ts';
 
 /**
  * Begint een nieuwe internationale weekaflevering in het vaste format. Naam, zinnen, duur en aantal komen uit config/format.json.
  *
  *   node scripts/nieuw.ts               (de week tot en met vandaag, in de tijd van Amsterdam)
  *   node scripts/nieuw.ts 2027-01-06    (de week tot en met die dag)
+ *   node scripts/nieuw.ts --stem vrouw  (alleen als de gebruiker om een vrouwenstem vraagt, anders de standaard uit config/stemmen.json)
  */
 const MAAND = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** De periode op de rode strook. Over twee maanden heen met korte maandnamen, anders past ze niet naast de rand. */
@@ -18,18 +21,19 @@ export const perioderegel = (van: string, tot: string): string => {
   return `${d1} ${kort(m1)}${j1 === j2 ? '' : ` ${j1}`} – ${d2} ${kort(m2)} ${j2}`;
 };
 
-export const raamwerk = (datum: string, f: Formaat = HUIDIG) => {
+export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = kiesStem()) => {
   const begin = new Date(`${datum}T12:00:00Z`);
   begin.setUTCDate(begin.getUTCDate() - 6);
   const van = begin.toISOString().slice(0, 10);
   return {
     soort: 'nieuws', werkwijze: 3, formaat: f.versie, theme: 'NOS', regie: true, taal: 'en', titel: f.serie.join(' '), datum,
     periode: {van, tot: datum},
+    stem: {...STEMMEN[stem].instelling},
     selectie: {soort: 'week', peildatum: datum, opdracht: '', bereik: 'wereld'},
     // De camera volgt uit de inhoud. scripts/camera.ts rekent hem uit en vult hem in.
     cameravoering: {versie: CAMERAVERSIE},
     aanloop: f.titel.gewoon, uitloop: f.outro.uitloop,
-    intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, van: f.stand.van, camera: f.stand.intro},
+    intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, ...(f.direct ? {direct: f.direct.gewoon} : {}), van: f.stand.van, camera: f.stand.intro},
     outro: {regel: f.bronregel, knopBij: 'Follow', camera: f.stand.outro},
     volg: {bij: f.slotzin.split(' ').slice(0, 3).join(' '), eerder: f.outro.eerder},
     scenes: Array.from({length: f.berichten}, (_, i) => ({
@@ -42,13 +46,17 @@ export const raamwerk = (datum: string, f: Formaat = HUIDIG) => {
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const datum = process.argv[2] ?? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam'}).format(new Date());
+  const {values, positionals} = parseArgs({allowPositionals: true, options: {stem: {type: 'string'}}});
+  const datum = positionals[0] ?? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam'}).format(new Date());
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Error('Geef de laatste dag van de week als jjjj-mm-dd.');
-  const naam = `${datum}-wereldweek`;
+  const stem = kiesStem(values.stem);
+  // Een bestaande aflevering blijft staan. Dezelfde week opnieuw krijgt het volgende nummer.
+  const vrij = (n: number): string => { const x = `${datum}-wereldweek${n > 1 ? `-v${n}` : ''}`; return existsSync(`afleveringen/${x}.json`) ? vrij(n + 1) : x; };
+  const naam = vrij(1);
   const pad = `afleveringen/${naam}.json`;
-  if (existsSync(pad)) throw new Error(`${pad} bestaat al. Een nieuwe versie krijgt -v2 achter de naam.`);
-  writeFileSync(pad, `${JSON.stringify(raamwerk(datum), null, 2)}\n`);
+  writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem), null, 2)}\n`);
   const f = HUIDIG;
   console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen ongeveer ${f.duur.doel} seconden, stijl NOS.`);
+  console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent direct met het sterkste nieuwsbeeld, zie De eerste seconden in docs/format.md.`);
   console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
 }

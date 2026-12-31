@@ -1,0 +1,4 @@
+# Alleen voor de beeldresearch: clips openen en het gesproken geluid ervan nalezen. De render heeft dit niet nodig.
+yt-dlp==2026.12.12
+faster-whisper==1.2.1
+av==19.1.0

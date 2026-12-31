@@ -1,6 +1,6 @@
 # The World This Week en Nederland in 60 seconden
 
-Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een Piper-stem.
+Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een lokale computerstem.
 
 Er zijn twee soorten afleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld in ongeveer 85 seconden. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
@@ -8,7 +8,7 @@ Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De docu
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
-**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 is af. MVP 4, drie proefafleveringen in nieuwe sessies, begint als de gebruiker daarom vraagt. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
 
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
@@ -77,7 +77,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
 - **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, in 55 tot 70 procent van de nieuwstijd en binnen drie seconden. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
 - **Nieuwsbeeld mag ook klinken.** Beoordeel van elke clip het eigen geluid en zoek per bericht naar een korte uitspraak van een betrokkene. Gebruik ze alleen als ze echt zijn en iets toevoegen. Zie `docs/video-first.md`.
-- **Wat de gebruiker nog moet kiezen** staat bij MVP 3 in `docs/roadmap.md`, nu de stem en de opening. Tot die keuze houdt een nieuwe aflevering de standaard.
+- **De stem ligt vast, dus vraag er nooit naar.** Zonder wens spreekt Kokoro Fenrir, een man. Vraagt de gebruiker om een vrouwenstem, dan is het Kokoro Heart, alleen voor die aflevering. `config/stemmen.json` is de bron, de werkwijze staat bij De stem in `docs/regie.md`.
+- **De weekaflevering opent direct met nieuwsbeeld**, elke week met een andere zin en een vorm die bij het grootste bericht past. Zie De eerste seconden in `docs/format.md`.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand. Een lopende nieuwsclip telt als beweging, een foto niet.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
 - Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera. Ook de plek van namen en getallen en de overgang van satellietbeeld naar kaart gaan vanzelf, zie `docs/camera.md`.
@@ -113,7 +114,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `redactie/<naam>-longlist.json` en `-ranglijst.md` bevatten de gewogen nieuwskeuze van een internationale weekaflevering. `src/ranglijst.ts` rekent en controleert, `scripts/ranglijst.ts` maakt de tabel.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
 - `config/format.json` bevat het vaste format van de weekaflevering, per versie. `src/format.ts` en `scripts/formaat.py` lezen het. `scripts/nieuw.ts` begint er een aflevering mee.
-- `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. `config/stem-en-kokoro.json` is de tweede stem, met `scripts/kokoro.py`. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
+- `config/stemmen.json` bevat de twee stemmen voor nieuwe afleveringen en welke de standaard is. `src/stemmen.ts` leest dat. `scripts/stem.ts` maakt de stem en stemt de camera en alle tijden erop af, ook bij een andere stem voor dezelfde aflevering. `config/stem-en-kokoro.json` en `scripts/kokoro.py` horen bij Kokoro. `config/stem-en.json` is Piper, voor eerdere afleveringen en als terugval. `config/uitspraak-en.json` geldt voor alle Engelse stemmen. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
@@ -141,9 +142,12 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 ```bash
 npm ci
 pip install -r requirements.txt
+pip install -r requirements-redactie.txt
 npm test
 npx tsc --noEmit
 node scripts/nieuw.ts
+node scripts/nieuw.ts 2026-12-24 --stem vrouw
+node scripts/stem.ts <naam>
 node scripts/ranglijst.ts <naam>
 node scripts/overzicht.ts <naam>
 node scripts/beeldverdeling.ts <naam>
@@ -170,4 +174,4 @@ python scripts/kijkblad.py <naam>
 - `--diagnose` bij `render.ts`, samen met `--beelden`, laat zien waarom de camera daar staat. `--controle` bij `camera.ts` meet ook een oude film na.
 - `--publicatie` hoort achter `render.ts` én `controle.py`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
-- In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.
+- In de cloudomgeving van Claude Code is al een browser aanwezig. Zet in elke opdracht die rendert `export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)`.

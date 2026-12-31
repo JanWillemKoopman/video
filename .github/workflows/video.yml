@@ -70,8 +70,10 @@ jobs:
       - name: Stemmodel uit de cache
         uses: actions/cache@v6
         with:
-          path: .cache/piper
-          key: piper-${{ hashFiles('config/stem.json', 'config/stem-en.json') }}
+          path: |
+            .cache/piper
+            .cache/kokoro
+          key: stem-${{ hashFiles('config/stem.json', 'config/stem-en.json', 'config/stem-en-kokoro.json') }}
 
       - name: Pakketten installeren
         run: |

@@ -10,6 +10,7 @@ post, YouTube-video of ooggetuigenbeeld gaat dus zo:
 
     python scripts/beeld.py artikel https://... [--tekst]  (toont beelden, video, onderschriften, credits en datum, ook van YouTube, TikTok en X)
     python scripts/beeld.py bekijk https://...m3u8 [--van 0:40 --tot 0:50 --stap 0.5]  (blad met tijdcodes, de clip wordt niet bewaard)
+    python scripts/beeld.py luister https://...m3u8 [--van 0:30 --tot 0:40 --taal es]  (leest drie keer na wat er wordt gezegd, vraagt requirements-redactie.txt)
     python scripts/beeld.py kandidaat 2026-12-29 brand --artikel https://... --uitgever "..." --titel "..." \\
         --gepubliceerd 2026-12-27 --url https://...jpg --toont "..." --onderschrift "..." --maker "..." \\
         --persbureau "..." --credit "..." --breedte 1600 --hoogte 1067 --reden "..."
@@ -387,6 +388,32 @@ def bekijk(a):
     print(f"Clip van {tot:.1f} s, elke {stap:.1f} s een beeld: {uit}\nLees de tijdcode af en controleer het gekozen stuk met --van, --tot en een kleine --stap.")
 
 
+def luister(a):
+    """Leest drie keer wat er in een clip wordt gezegd, elke keer met een iets andere knip. Alleen wat steeds terugkomt, mag je gebruiken."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        raise SystemExit("Installeer eerst pip install -r requirements-redactie.txt.")
+    import numpy as np
+    kop = ["-user_agent", KOP["User-Agent"]] if a.bron.startswith("http") else []
+    van = seconden(a.van)
+    duur = ["-t", str(seconden(a.tot) - van)] if a.tot else ["-t", "60"]
+    r = subprocess.run(["ffmpeg", "-v", "error", *kop, "-ss", str(van), *duur, "-i", a.bron, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True, timeout=120)
+    klank = np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+    if len(klank) < 8000:
+        raise SystemExit(f"Deze clip gaf geen geluid. {r.stderr.decode()[-200:].strip()}")
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    taal = a.taal
+    for weg in (0, 0.15, 0.3):
+        stukken, info = model.transcribe(klank[int(weg * 16000):], language=taal, word_timestamps=True)
+        woorden = [w for s in stukken for w in s.words]
+        taal = taal or info.language
+        print(f"\nLezing vanaf {van + weg:.2f} s, taal {info.language}: " + "".join(w.word for w in woorden).strip())
+        if not weg:
+            print("  " + "  ".join(f"{van + w.start:.2f} {w.word.strip()}" for w in woorden))
+    print("\nGebruik alleen woorden die in alle drie de lezingen staan. Muziek of een nieuwslezer herkent dit niet altijd, kijk daarvoor ook naar het beeld.")
+
+
 def seconden(tekst: str) -> float:
     return sum(float(x) * 60**i for i, x in enumerate(reversed(tekst.strip().split(":"))))
 
@@ -596,6 +623,12 @@ w.add_argument("--tot")
 w.add_argument("--stap", type=float, help="seconden tussen de beelden")
 w.add_argument("--uit", default="uitvoer/clip.jpg")
 w.set_defaults(doe=bekijk)
+l = s.add_parser("luister")
+l.add_argument("bron")
+l.add_argument("--van", default="0")
+l.add_argument("--tot", help="zonder waarde de eerste minuut")
+l.add_argument("--taal", help="tweeletterige taalcode, bijvoorbeeld es of uk. Zonder waarde herkent het script de taal")
+l.set_defaults(doe=luister)
 k = s.add_parser("kandidaat")
 k.add_argument("editie")
 k.add_argument("id")

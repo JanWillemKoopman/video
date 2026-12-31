@@ -32,10 +32,11 @@
       "duur": {"min": 80, "doel": 85, "max": 90},
       "bericht": {"min": 16, "max": 22},
       "titel": {"min": 1.5, "max": 2, "gewoon": 1.7},
+      "direct": {"min": 0.3, "max": 1.5, "gewoon": 0.95},
       "nieuws": {"min": 2.5, "max": 3.3},
       "overgang": {"min": 1.5, "max": 2, "eerste": 1.4, "rust": 0.5},
-      "outro": {"min": 3.5, "max": 4.5, "eerder": 0.5, "uitloop": 0.9},
-      "beeld": {"videoAandeel": [0.55, 0.7], "berichtenMetVideo": 4, "fragmenten": 2, "eersteBeeld": 3},
+      "outro": {"min": 3, "max": 4.5, "eerder": 0.5, "uitloop": 0.9},
+      "beeld": {"videoAandeel": [0.55, 0.7], "berichtenMetVideo": 4, "fragmenten": 2, "eersteBeeld": 3, "uitspraken": [1, 3]},
       "stand": {
         "van": {"plaats": [0, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.67},
         "intro": {"plaats": [-55, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69},

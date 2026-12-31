@@ -61,7 +61,7 @@ Bekijk elke clip met `bekijk --stap 0.5` en kies het stuk waarin het gebeurt.
 - **Kijk het eerste en laatste halve seconde per frame na.** Clips van omroepen lopen vaak over in het volgende beeld of eindigen in zwart.
 - **Spaar mensen.** Geen gruwelijke details. Geen herkenbare privépersoon in een kwetsbaar moment, zoals iemand die huilt of gered wordt. De kijkers zijn vanaf 14 jaar.
 - **Een datum is geen bijzaak.** Is de opnamedatum onbekend, schrijf dan `Published 27 Dec`. Zegt de stem iets over vandaag, laat dan geen ouder beeld lopen alsof het van vandaag is.
-- **Monteer eerlijk.** Een snede zegt dat twee dingen bij elkaar horen. Zet nooit een oorzaak naast een gevolg dat ergens anders vandaan komt.
+- **Monteer eerlijk.** Een snede zegt dat twee dingen bij elkaar horen. Zet nooit een oorzaak naast een gevolg dat ergens anders vandaan komt. Loop daarom elke snede na met de vraag welk verband de kijker legt, en of een bron dat bevestigt. Staat dat niet vast, zet er dan de kaart tussen, praat in het meervoud of zeg het in beeld. In `2026-12-31-wereldweek-mvp3-def` volgt een kapitein op een brandend schip dat misschien niet van hem is. De stem zegt daar `Ships are burning` en bij hem staat `May be another ship`.
 
 Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen.
 
@@ -76,6 +76,8 @@ Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie h
 
 - De kaart blijft rondom zichtbaar en de ondertitel blijft op zijn plek. Een video vult nooit het hele scherm en wordt geen vast vlak.
 - Zet `focus` op waar het gebeurt en bekijk of niemand wordt afgesneden.
+- **Geef beeld dat het nieuws draagt de ruimte.** Kies dan `groot`, `laag` of `staand`, en haal met `zoom` en `focus` het onderwerp dichterbij. `compact` is er voor het moment dat de kaart zelf iets belangrijks laat zien.
+- **Laat de kaart meedoen met wat het venster toont.** Een schip in beeld en zijn route op de kaart, een politicus en de landen die hij noemt, een overstroming en het gebied, een prijs en de weg van de goederen. Alleen een rood land achter een venster is te weinig als dat twee berichten na elkaar gebeurt. Kies uit `docs/map-effects.md` en `docs/verhaal.md`.
 - Een video mag met `dan` van plaats en maat veranderen en loopt dan door.
 - **Geef elk venster zijn eigen vorm.** Zet voor de stem alle vensters van de film onder elkaar. Staan er twee dezelfde na elkaar, of heeft één vorm meer dan een derde, kies dan opnieuw. De reden blijft inhoudelijk: groot voor het moment zelf en voor een gezicht, compact of naast de kaart als de plek het verhaal is, staand voor telefoonbeeld, `detail` en `kerncijfer` als één gegeven telt.
 
@@ -103,7 +105,7 @@ Hooguit drie sneden per venster. Elk fragment heeft zijn eigen titel, datum, `fo
 
 Beeld met zijn eigen geluid voelt echt. Beoordeel daarom de geluidsband van elk fragment en leg met `--hoorbaar` vast wat erop staat.
 
-1. **Wat staat erop.** Haal het geluid eruit, bekijk het spectrum en laat spraakherkenning meelezen. Claude kan niet luisteren, dus schrijf op wat is gemeten en wat een mens nog moet horen.
+1. **Wat staat erop.** Laat spraakherkenning meelezen met `python scripts/beeld.py luister <adres> --van 0:30 --tot 0:40`, na `pip install -r requirements-redactie.txt`. Kijk ook naar het spectrum, want muziek herkent dat niet. Claude kan niet luisteren, dus schrijf op wat is gemeten en wat een mens nog moet horen.
 2. **Geschikt.** Water, vuur, wind, een motor, een menigte, hulpverleners, een omhelzing. Het hoort bij precies dit beeld.
 3. **Niet geschikt.** Een nieuwslezer of verslaggever, muziek, bijna stilte. Dan blijft de clip stil. Twijfel is ook nee.
 
@@ -117,15 +119,16 @@ Gebruik `bronGeluid` op een van deze manieren.
 
 - Voeg nooit een geluid van een gebeurtenis toe dat niet bij de clip hoort. Bij een knal gaat het volume omlaag, niet omhoog.
 - `python scripts/geluid.py --controle <naam>` meet of de stem overal ruim erboven blijft en hoelang elk geluid vrij te horen is. De render stopt als de mix vervormt.
+- **Geen achtergrondmuziek.** De gebruiker wil voorlopig alleen het echte geluid en de vaste accenten bij de overgangen. Zit er al muziek onder een clip, laat hem dan stil of schrijf bij `--hoorbaar` hoe zacht ze is.
 - De toestemming moet ook het geluid dekken.
 
 ## Uitspraken van betrokkenen
 
-Zoek bij elk bericht naar één zin van iemand die erbij was. Eén of twee per film is genoeg, drie is het meeste, en geen is beter dan een zwakke. Wat je zoekt duurt één tot vier seconden en vertelt iets wat de nieuwslezer niet kan, zoals angst, opluchting of wat iemand deed.
+Zoek bij elk bericht naar één zin van iemand die erbij was. Bij voorkeur één tot drie per film, en geen is beter dan een zwakke. Wat je zoekt duurt één tot vier seconden en vertelt iets wat de nieuwslezer niet kan, zoals angst, opluchting of wat iemand deed.
 
 - **Wie.** Een ooggetuige, hulpverlener, bemanningslid of woordvoerder. Liever niet een politicus die een bewering herhaalt. Geen kind en geen slachtoffer op een kwetsbaar moment.
 - **In context.** Lees wat ervoor en erna wordt gezegd. Verandert de betekenis door te knippen, gebruik de zin dan niet. Schrijf dat in `context` en de woorden in de eigen taal in `letterlijk`.
-- **Alleen wat vaststaat.** Laat spraakherkenning een vreemde taal minstens drie keer lezen, met een andere knip. Gebruik alleen de woorden die steeds terugkomen en vertaal niets wat er maar één keer uitkwam. In `2026-12-31-wereldweek-mvp3` viel zo het woord `right` weg.
+- **Alleen wat vaststaat.** `beeld.py luister` leest een stuk drie keer, met een andere knip. Doe dat altijd bij een vreemde taal. Gebruik alleen de woorden die steeds terugkomen en vertaal niets wat er maar één keer uitkwam. In `2026-12-31-wereldweek-mvp3` viel zo het woord `right` weg.
 - **Vertaling.** Zet de taal in `taal`. In beeld staat dan `Translated from Spanish`. Engels krijgt `Original voice`. Laat een vertaling uit spraakherkenning nakijken door iemand die de taal spreekt, en zet dat bij de open punten.
 - **Naam en functie** staan in `titel` en `uitleg` van de clip. Is de naam onbekend, schrijf dan wat iemand is, zoals `Eyewitness in Havana`.
 
@@ -138,7 +141,7 @@ De nieuwslezer zwijgt dan, de clip klinkt op het niveau van de stem en de ondert
 
 ## Teststatus
 
-Gebruikt in `2026-12-31-wereldweek`, met twaalf fragmenten in vier berichten. `knippen`, `compact` en `staand` zijn daar getest in NOS. De cijfers staan in `redactie/2026-12-31-wereldweek.md`.
+Gebruikt in `2026-12-31-wereldweek`, met twaalf fragmenten in vier berichten. `knippen`, `compact` en `staand` zijn daar getest in NOS. De cijfers staan in `redactie/2026-12-31-wereldweek.md`. Origineel geluid, uitspraken, de directe opening en de vaste stem zijn getest in `2026-12-31-wereldweek-mvp3-def`.
 
 Origineel geluid en drie uitspraken zijn getest in `2026-12-31-wereldweek-mvp3`, met metingen en stilstaande beelden. Of het goed klinkt, moet een mens beoordelen.
 

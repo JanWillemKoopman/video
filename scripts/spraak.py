@@ -388,8 +388,10 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
         kaal_wav.unlink()
     lufs = meet_lufs(ruw)
     winst = instelling["doelLufs"] - lufs
+    # Kokoro spreekt op 24 kHz. Omzetten na het begrenzen geeft nieuwe pieken, bij Heart tot 0,98. Piper houdt de oude volgorde, zodat eerdere films gelijk blijven.
+    omzetten = "aresample=48000," if kokoro else ""
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruw, "-af",
-                    f"volume={winst:.2f}dB,alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "pcm_s16le", wav], check=True)
+                    f"volume={winst:.2f}dB,{omzetten}alimiter=limit=0.84:level=false", "-ar", "48000", "-c:a", "pcm_s16le", wav], check=True)
     ruw.unlink()
 
     for zin in waarschuwing:

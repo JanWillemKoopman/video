@@ -1,0 +1,7 @@
+{
+  "standaard": "man",
+  "stemmen": {
+    "man": {"naam": "Kokoro Fenrir", "instelling": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}},
+    "vrouw": {"naam": "Kokoro Heart", "instelling": {"motor": "kokoro", "stem": "af_heart", "tempo": 0.94}}
+  }
+}

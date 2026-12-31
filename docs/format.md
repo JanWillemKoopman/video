@@ -14,22 +14,23 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Berichten | 4 |
 | Duur | 80 tot 90 seconden, met 85 als doel |
 | Per bericht | 16 tot 22 seconden, naar wat het verhaal vraagt |
-| Serietitel | 1.5 tot 2 seconden |
-| Eerste nieuwszin | Tussen 2.5 en 3.3 seconden |
+| Opening | Direct met nieuwsbeeld. De stem begint na 0.3 tot 1.5 seconden |
 | Overgang | 1.5 tot 2 seconden, langer bij een verdere vlucht |
-| Outro | 3.5 tot 4.5 seconden |
+| Outro | 3 tot 4.5 seconden |
 | Beeld | Verticaal 9:16, 1080 bij 1920, 30 beelden per seconde |
 | Stijl | NOS, de enige actieve stijl |
-| Taal | Engels in stem en beeld, met de vaste stem en de dynamische ondertitel |
+| Taal | Engels in stem en beeld, met de dynamische ondertitel |
+| Stem | Kokoro Fenrir, een man. Alleen op verzoek Kokoro Heart, een vrouw. Zie De stem in `docs/regie.md` |
+| Uitspraken | Bij voorkeur 1 tot 3 betrokkenen aan het woord, als er goed materiaal is |
 
-**De duur is een richtlijn en het verhaal gaat voor.** Alleen meer dan 90 seconden stopt de render. De rest geeft een regel met LET OP. Is een afwijking bewust, schrijf dan in de redactie waarom. Past het niet, schrap dan eerst tekst en informatie. Versnel nooit de stem.
+**De duur is een richtlijn en het verhaal gaat voor.** Het liefst 82 tot 86 seconden. Alleen meer dan 90 seconden stopt de render. De rest geeft een regel met LET OP. Is een afwijking bewust, schrijf dan in de redactie waarom. Past het niet, schrap dan eerst tekst en informatie. Versnel nooit de stem.
 
 ## De opbouw
 
-1. **Intro.** De rode strook met de periode, de serienaam in grote zwarte letters en daaronder de draaiende wereldbol. De stem zegt "The world this week." Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel. De bol is dus zelf de overgang.
+1. **Opening.** Het sterkste nieuwsbeeld van het grootste bericht staat er vanaf het eerste frame, met zijn eigen geluid. Bovenin staan de periode in een rode strook en de serienaam. Eronder draait de bol en vliegt de camera naar de plek. Na ongeveer een seconde begint de stem, meteen met nieuws.
 2. **Vier berichten.** Het belangrijkste nieuws opent. Daarna telt afwisseling en begrijpelijkheid.
 3. **Drie overgangen.** De laatste zin is af en het beeld blijft een halve seconde staan. Dan doven de namen en beelden, zoomt de camera uit naar de hele bol en vliegt hij naar de nieuwe plek. Een balk toont het hoeveelste bericht het is, met de plek in rood en een korte kop. De stem begint als de camera er is.
-4. **Outro.** De bol en de serienaam komen terug. De stem zegt "That's the world this week. Follow for the next one." Op Follow komt de volgknop.
+4. **Outro.** De bol en de serienaam in grote letters komen terug. De stem zegt "That's the world this week. Follow for the next one." Op Follow komt de volgknop.
 
 De regel "Sources in the description" staat er alleen als de bronnenlijst bij het plaatsen echt in de beschrijving komt. Komt die er niet, haal dan `regel` uit `outro`.
 
@@ -65,14 +66,30 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 
 ## De eerste seconden
 
-Beoordeel de opening als een kijker die doorveegt. Staat er binnen één seconde iets wat je wilt zien, en weet je na drie seconden waar het over gaat?
+De film begint midden in het belangrijkste nieuws. De gebruiker koos dit op 31 december 2026 uit twee proeven. Beoordeel de opening als een kijker die doorveegt. Staat er binnen één seconde iets wat je wilt zien, en weet je na drie seconden waar het over gaat?
 
-| Opening | Wat je ziet | Stand |
-| --- | --- | --- |
-| Gewoon | Serietitel met de bol, dan de vlucht. Eerste nieuwsbeeld na ongeveer 3 seconden | De standaard |
-| Direct | Nieuwsbeeld met eigen geluid vanaf het eerste frame, serienaam bovenin, de bol vliegt eronderdoor naar de plek. De stem begint na ongeveer een seconde | Proef van tien seconden. **De gebruiker moet nog kiezen** |
+**Kies elke week opnieuw waarmee je opent**, bij het grootste bericht. Schrijf in de redactie wat je koos en wat afviel.
 
-De directe opening zet je aan met `"direct": 0.95` in `intro`. Dat is de stilte vóór de stem. De eerste visual krijgt dan `"bij": "begin"`. Hij werkt alleen als het eerste bericht een clip heeft die ook zonder uitleg spanning heeft. Verander de standaard pas als de gebruiker dat zegt.
+| Opening | Past als |
+| --- | --- |
+| Een gebeurtenis | Er is beeld van het moment zelf, liefst met geluid |
+| Een uitspraak | Iemand zegt in één zin waar het om draait |
+| Een menselijke reactie | Opluchting, schrik of verbazing die je zonder uitleg begrijpt |
+| Een uitzonderlijk cijfer | Het getal is zelf het nieuws, met beeld eronder dat het voelbaar maakt |
+| Een verandering op de kaart of een satellietbeeld | Je ziet het verschil in één blik |
+| Een sterke zin | Er is geen beeld dat het alleen kan. De stem begint dan na 0.3 seconde |
+
+- **Nooit twee weken dezelfde openingszin of dezelfde vorm.** Lees de eerste zin van de vorige drie afleveringen terug. `This is the moment` is al gebruikt.
+- De zin zegt iets wat klopt en wat je ziet. Geen vraag die het nieuws verstopt en geen belofte die de film niet waarmaakt.
+- `scripts/nieuw.ts` zet `"direct": 0.95` in `intro`, de stilte vóór de stem. De eerste visual krijgt `"bij": "begin"`.
+- Is er bij het grootste bericht geen bewegend beeld, open dan met foto, kaart of cijfer. Kies geen ander nieuws om de opening.
+
+**De klassieke opening** begint met de serietitel en de bol, en de stem zegt "The world this week." Hij hoort bij de eerdere afleveringen en blijft een alternatief als de gebruiker erom vraagt. Haal dan `direct` weg uit `intro`.
+
+| Klassieke opening | |
+| --- | --- |
+| Serietitel | 1.5 tot 2 seconden |
+| Eerste nieuwszin | Tussen 2.5 en 3.3 seconden |
 
 ## Een nieuwe aflevering beginnen
 
@@ -80,9 +97,9 @@ De directe opening zet je aan met `"direct": 0.95` in `intro`. Dat is de stilte 
 node scripts/nieuw.ts
 ```
 
-Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de intro, de outro, de slotzinnen en vier lege berichten. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
+Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de directe opening, de stem, de outro, de slotzinnen en vier lege berichten. Een eerdere week krijg je met de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Vraagt de gebruiker om een vrouwenstem, zet er dan `--stem vrouw` bij. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
 
-Laat `camera` leeg. `node scripts/camera.ts <naam>` kiest de standen uit de inhoud en de ruimte die de visuals laten, zie `docs/camera.md`. De intro, de overgang en de outro houden hun vaste beweging uit `config/format.json`.
+Laat `camera` leeg. `node scripts/camera.ts <naam>` kiest de standen uit de inhoud en de ruimte die de visuals laten, zie `docs/camera.md`. De opening, de overgang en de outro houden hun vaste beweging uit `config/format.json`.
 
 Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust van het format en rekent de vlucht uit de afstand die de camera aflegt. Vul ze alleen in als een omschakeling meer tijd vraagt.
 

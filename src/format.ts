@@ -6,11 +6,13 @@ import {filmdelen} from './wissel.ts';
  * Het vaste format van The World This Week, uit config/format.json. scripts/formaat.py leest hetzelfde bestand voor de stem.
  * Een aflevering noemt in `formaat` met welke versie ze is gemaakt. Zo verandert een nieuwe naam of duur nooit een oude film.
  */
-export type Formaat = (typeof tabel.wereld)[number];
+type Rij = (typeof tabel.wereld)[number];
+/** `direct` is de stilte vóór de stem bij de directe opening. Staat het er, dan is dat de standaardopening van die versie. */
+export type Formaat = Omit<Rij, 'direct'> & {direct?: {min: number; max: number; gewoon: number}};
 export const HUIDIG: Formaat = tabel.wereld.at(-1)!;
 export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : tabel.wereld.find((f) => f.versie === versie));
 
-type Vaste = {formaat?: number; aanloop?: number; intro?: {naam: string; zegt?: string}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
+type Vaste = {formaat?: number; aanloop?: number; stem?: Record<string, unknown>; intro?: {naam: string; zegt?: string}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
 /** Wat in elke aflevering van dit format hetzelfde moet zijn. Het schema stopt hierop. */
 export const keurFormaat = (a: Vaste): string[] => {
   if (a.formaat === undefined) return [];
@@ -22,6 +24,8 @@ export const keurFormaat = (a: Vaste): string[] => {
   if (slot[0] !== f.slotzin || slot[1] !== f.volgzin) uit.push(`De laatste twee zinnen zijn altijd "${f.slotzin}" en "${f.volgzin}".`);
   if (a.outro?.regel && a.outro.regel !== f.bronregel) uit.push(`De regel in "outro" is "${f.bronregel}", of ontbreekt als er geen bronnen in de beschrijving komen.`);
   if ((a.aanloop ?? 0) < f.titel.min || a.aanloop! > f.titel.max) uit.push(`De serietitel duurt ${f.titel.min} tot ${f.titel.max} seconden. Zet "aanloop" daarop.`);
+  // Zonder `stem` zou de oude stem van vóór versie 2 spreken.
+  if (f.direct && !a.stem) uit.push('Een nieuwe aflevering noemt haar stem in "stem". Draai node scripts/stem.ts <naam>, dan komt de standaard uit config/stemmen.json erin.');
   return uit;
 };
 
@@ -34,7 +38,7 @@ export const meetFormaat = (a: Aflevering, t: Tijdlijn): Meting[] => {
   const uit = [m('Hele film', t.duur, f.duur)];
   filmdelen(a, t).forEach((d, i) => {
     const s = d.tot - d.van;
-    if (d.soort === 'intro') { if (!a.intro!.direct) uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws)); }
+    if (d.soort === 'intro') { if (a.intro!.direct) { if (f.direct) uit.push(m('Stilte voor de eerste zin', t.scenes[0].zinnen[0].begin, f.direct)); } else uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws)); }
     // De eerste vlucht hoort bij het begin en wordt daar al gemeten.
     else if (d.soort === 'overgang') { if (i > 1) uit.push(m(`Overgang ${d.naam}`, s, f.overgang)); }
     else uit.push(m(d.soort === 'outro' ? 'Outro' : `Bericht ${d.naam}`, s, d.soort === 'outro' ? f.outro : f.bericht));

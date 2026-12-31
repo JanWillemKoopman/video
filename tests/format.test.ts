@@ -89,6 +89,6 @@ test('docs/format.md noemt dezelfde getallen als config/format.json', () => {
   const f = HUIDIG;
   for (const rij of [`| Serienaam | ${f.serie.join(' ')},`, `| Berichten | ${f.berichten} |`, `| Duur | ${f.duur.min} tot ${f.duur.max} seconden, met ${f.duur.doel} als doel |`,
     `| Per bericht | ${f.bericht.min} tot ${f.bericht.max} seconden`, `| Serietitel | ${f.titel.min} tot ${f.titel.max} seconden |`, `| Eerste nieuwszin | Tussen ${f.nieuws.min} en ${f.nieuws.max} seconden |`,
-    `| Overgang | ${f.overgang.min} tot ${f.overgang.max} seconden`, `| Outro | ${f.outro.min} tot ${f.outro.max} seconden |`]) assert.ok(uitleg.includes(rij), rij);
+    `| Overgang | ${f.overgang.min} tot ${f.overgang.max} seconden`, `| Outro | ${f.outro.min} tot ${f.outro.max} seconden |`, `| Opening | Direct met nieuwsbeeld. De stem begint na ${f.direct!.min} tot ${f.direct!.max} seconden |`]) assert.ok(uitleg.includes(rij), rij);
   for (const zin of [f.zegt, f.bronregel, `${f.slotzin} ${f.volgzin}`]) assert.ok(uitleg.includes(zin), zin);
 });

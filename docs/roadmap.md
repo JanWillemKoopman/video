@@ -23,7 +23,8 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
 | 2C.1 | Automatische camera en uitsnede | Architectuur en richting goedgekeurd door de gebruiker op 31 december 2026. Afgerond met een ronde voor labels, satellietovergangen en een controle op het scherm, getest met `2026-12-30-wereldweek-v5` |
-| **MVP** | **Eerste productieversie. Zo goed mogelijke video's met de techniek die er is, `docs/video-first.md`** | **Loopt sinds 31 december 2026. Deel 3, stem, geluid en regie, is gebouwd en wacht op het oordeel van de gebruiker** |
+| **MVP** | **Eerste productieversie. Zo goed mogelijke video's met de techniek die er is, `docs/video-first.md`** | **Loopt sinds 31 december 2026. MVP 3, stem, geluid en regie, is af en inhoudelijk goedgekeurd door de gebruiker** |
+| MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Nog niet begonnen. Wacht op de gebruiker |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepauzeerd |
@@ -32,7 +33,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2C.7 | Cinematografische 3D-camera, om een gebouw heen | Gepauzeerd, `docs/3d-wereld.md` |
 | 2C.8 | Visuele regie die camera, compositie en kaart samen kiest | Gepauzeerd. Heette tot 31 december 2026 fase 2C.5 |
 | 3 | Automatische regie en montage van de hele film | Gepauzeerd. De keuze per zin en de controle op één aandachtspunt bestaan al |
-| 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepauzeerd. Een lijst met klanken en een tweede stemgenerator bestaan al, zie MVP 3 |
+| 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepauzeerd. De stemmen voor nu zijn gekozen, zie `docs/regie.md`. Betaalde stemmen zoals ElevenLabs, andere externe generatoren en een koppeling via MCP of API blijven een mogelijkheid voor later |
 | 4B | Eigen muziek, geluidseffecten en mix | Gepauzeerd. Drie vaste accenten en origineel geluid met ducking bestaan al |
 | 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepauzeerd. Losse controles bestaan al |
 
@@ -123,10 +124,13 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Waarom.** De gebruiker vond op 31 december 2026 dat we te diep de techniek ingingen en dat er veel te weinig echt videomateriaal in de films zat. In `2026-12-30-wereldweek-v5` was dat 9 procent van de nieuwstijd.
 - **Wat er verandert.** VIDEO FIRST is de vaste richtlijn, zie `docs/video-first.md`. Nieuwswaarde blijft bepalen wat we brengen.
 - **Wat er is gebouwd.** Alleen wat de montage direct nodig had: sneden binnen één videovenster (`knippen`), de vormen `compact` en `staand`, de meting `scripts/beeldverdeling.ts` en een ritmecontrole die een lopende clip als beweging telt.
-- **MVP 3, stem, origineel geluid en regie.** Gestart op 31 december 2026, op dezelfde vier berichten zodat het verschil eerlijk te horen en te zien is.
-  - **Vast voor elke aflevering.** Origineel geluid per clip beoordelen, zoeken naar een uitspraak van een betrokkene, variatie in vensters, 55 tot 70 procent video, tijdcodes in het beeldverslag uit de film zelf en de rechthebbende naast de omroep.
-  - **Wacht op de keuze van de gebruiker.** De stem Kokoro in plaats van Piper en de directe opening. Tot dan blijft de standaard zoals hij was.
-  - **Niet gedaan.** Muziek. Betaalde stemmen zijn alleen vergeleken op prijs.
+- **MVP 3, stem, origineel geluid en regie. Af op 31 december 2026.** Gemaakt op dezelfde vier berichten, zodat het verschil eerlijk te horen en te zien is. De definitieve conceptversie is `2026-12-31-wereldweek-mvp3-def`.
+  - **Gekozen door de gebruiker.** Kokoro Fenrir als standaardstem en Kokoro Heart op verzoek. De directe opening, elke week anders ingevuld. Geen achtergrondmuziek. De outro met de grote serietitel blijft.
+  - **Vast voor elke aflevering.** Origineel geluid per clip beoordelen, zoeken naar een uitspraak van een betrokkene, variatie in vensters, 55 tot 70 procent video, geen onbedoeld verband tussen twee beelden, tijdcodes in het beeldverslag uit de film zelf en de rechthebbende naast de omroep.
+  - **Voor later, geen eigen fase.** Meer variatie in de overgangen, zoals hoe ver de camera uitzoomt en wanneer kop, beeld en geluid beginnen.
+- **MVP 4, onafhankelijke praktijktests. Nog niet begonnen.** Drie nieuwe afleveringen, elk in een eigen nieuwe sessie met alleen een korte opdracht. Zo blijkt of alle kennis in deze repository staat.
+  - **Voorstel voor de weken.** 18 tot en met 24, 11 tot en met 17 en 4 tot en met 10 december 2026. De regels voor een eerdere week staan in `docs/editorial.md`.
+  - **Wat we meten.** Nieuwsselectie, kwaliteit en vindbaarheid van video, vertelwijze, keuze van visuals, samenspel van video en kaart, stem, afwisseling, betrouwbaarheid van de montage, hoeveelheid handwerk, productietijd en of de sessie zonder hulp verder kwam. Elke sessie schrijft dat in haar redactieverslag, ook wat er misging.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.
 

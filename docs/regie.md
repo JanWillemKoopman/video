@@ -92,12 +92,19 @@ Schrijf voor het oor, dat scheelt meer dan elke instelling.
 - Een pauze staat vóór een onthulling of na een zwaar beeld. Niet na elke zin.
 - Controleer elke naam, plaats, afkorting en elk getal. Laat spraakherkenning de stem teruglezen. Wat die verkeerd hoort, is verdacht. Wat die goed hoort, klinkt daarmee nog niet prettig.
 
-| Stem | Waar | Stand |
-| --- | --- | --- |
-| Piper | `config/stem-en.json`, de standaard | Gebruikt in alle afleveringen tot en met `2026-12-31-wereldweek` |
-| Kokoro, stem `am_fenrir` | `config/stem-en-kokoro.json`, kiezen door dat bestand in `stem` van de aflevering te zetten | Alleen in `2026-12-31-wereldweek-mvp3`. **De gebruiker moet nog kiezen** |
+De gebruiker heeft de stemmen op 31 december 2026 gekozen. **Vraag er nooit naar.** De tabel staat ook in `config/stemmen.json`.
 
-Kokoro is gratis, draait lokaal en spreekt meer zinnen achter elkaar in, waardoor de toon meer varieert. De woordtijden zijn iets minder precies, 90 procent binnen 0,26 seconde tegen 0,15 bij Piper. Verander de standaard pas als de gebruiker dat zegt.
+| De gebruiker zegt | Stem | Naam in het model |
+| --- | --- | --- |
+| Niets over de stem, of een mannenstem | Kokoro Fenrir, de standaard | `am_fenrir`, Amerikaans |
+| Een vrouwenstem | Kokoro Heart | `af_heart`, Amerikaans |
+
+- **Een andere stem geldt voor die ene aflevering.** De volgende is weer Fenrir. Alleen als de gebruiker zegt dat de standaard verandert, wijzig je `standaard` in `config/stemmen.json`.
+- **Een nieuwe aflevering** krijgt de stem vanzelf van `scripts/nieuw.ts`, met `--stem vrouw` op verzoek.
+- **Dezelfde aflevering met een andere stem** maak je met `node scripts/stem.ts <naam> vrouw`. Is de eerste stem al vastgelegd, dan komt er een nieuwe aflevering `<naam>-vrouw` met dezelfde tekst, beelden en regie. Het script maakt de stem, meet de woordtijden en rekent de vluchten en de camera opnieuw uit tot alles past. Een clip kan dan onder andere woorden vallen. Is hij daar te hard, dan zet het script `onderStem` lager tot elk woord 9 decibel boven het geluid blijft, en meldt dat. Loop daarna de gewone controles door en kijk of de duur onder de grens blijft.
+- **Piper** uit `config/stem-en.json` blijft voor afleveringen zonder `stem` en als terugval wanneer Kokoro niet te downloaden is. Meld het als je die terugval gebruikt.
+- Kokoro is gratis en draait lokaal. De woordtijden kloppen in 90 procent van de gevallen binnen 0,26 seconde, bij Piper binnen 0,15.
+- Aan de stemmen wordt niet verder gewerkt. Betaalde stemmen staan als mogelijkheid voor later in `docs/roadmap.md`.
 
 ## Controlevragen
 

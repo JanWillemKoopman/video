@@ -107,11 +107,11 @@ Open het bestand op GitHub, klik op het potlood, pas de tekst aan en klik op **C
 | Waarden in een grafiek | De gegevens onder `visuals` in het afleveringsbestand, bij oudere `punten` onder `kaartjes` |
 | Gebouw, route, rook, sneeuw of luchtfoto | `objecten` in het afleveringsbestand |
 | Tempo van één aflevering | `stem` met `tempo` in het afleveringsbestand |
-| Stem en tempo | `stem` en `tempo` in `config/stem-en.json`. Een hoger getal bij tempo is langzamer |
+| Een man of vrouw als stem | `node scripts/stem.ts <naam> vrouw`. De standaard staat in `config/stemmen.json`. Een hoger getal bij `tempo` is langzamer |
 
 Bij `bij`, `op` en `tot` staat een woord uit de gesproken tekst. Op dat woord verschijnt het beeld. Haal je dat woord uit de tekst, dan stopt de render met een melding welk woord ontbreekt.
 
-Andere Engelse stemmen staan op de [lijst met Piper-stemmen](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US). Kijk daar ook naar de licentie, want niet elke stem mag je vrij gebruiken.
+Nieuwe afleveringen spreken met Kokoro Fenrir, een man, of op verzoek met Kokoro Heart, een vrouw. Piper hoort bij de oudere afleveringen.
 
 ## 5. Toestemming voor een beeld
 

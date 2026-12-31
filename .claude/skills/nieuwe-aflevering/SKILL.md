@@ -7,7 +7,7 @@ description: Maakt een nieuwe internationale weekaflevering van The World This W
 
 De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. De nieuwskeuze van een internationale weekaflevering en de controle op gegevens staan in `docs/editorial.md`. Lees ze alle eerst.
 
-**Een internationale weekaflevering volgt `docs/format.md`.** Naam, duur, aantal, intro, overgang, outro en stijl liggen vast, dus vraag er niet naar. Begin met `node scripts/nieuw.ts`. Waar hieronder zes staat, is dat dan vier. De velden staan met uitleg in `src/aflevering.ts`.
+**Een internationale weekaflevering volgt `docs/format.md`.** Naam, duur, aantal, opening, overgang, outro, stijl en stem liggen vast, dus vraag er niet naar. Begin met `node scripts/nieuw.ts`, met de laatste dag erachter bij een eerdere week en met `--stem vrouw` alleen als de gebruiker om een vrouwenstem vraagt. Waar hieronder zes staat, is dat dan vier. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
@@ -20,6 +20,16 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
+
+**Een nieuwe omgeving** heeft eerst dit nodig. Clips en stemmodel staan niet in git. Het stemmodel komt vanzelf binnen bij de eerste stem.
+
+```bash
+npm ci
+pip install -r requirements.txt -r requirements-redactie.txt
+export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
+```
+
+**Dezelfde aflevering met een andere stem** is geen nieuwe productie. Draai `node scripts/stem.ts <naam> vrouw` of `man` en ga door bij stap 8. Tekst, beeld en regie blijven gelijk.
 
 ## Wie doet wat
 
@@ -191,10 +201,11 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevo
 ## 6. Stem
 
 ```bash
-python scripts/spraak.py afleveringen/<naam>.json
+node scripts/stem.ts <naam>
 ```
 
-- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Er is een tweede stem waar de gebruiker nog over beslist, zie De stem in `docs/regie.md`. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
+- Dit maakt de stem, legt hem vast en rekent de vluchten en de camera uit tot de duur niet meer verandert. Draai het opnieuw na elke wijziging in de tekst. Losse stappen kunnen ook, met `scripts/spraak.py` en `scripts/camera.ts`.
+- De stem staat al in het bestand. Verander hem alleen als de gebruiker daarom vraagt, zie De stem in `docs/regie.md`. In een gewone dag- of weekaflevering zet dit script de standaard erin. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
 - Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
 - Het script noemt de duur per bericht en stopt boven de grens. Schrap dan inhoud.
@@ -207,7 +218,7 @@ python scripts/spraak.py afleveringen/<naam>.json
    ```
 
 - Open `public/werk/<naam>/tijdlijn.json` en leg elke handeling op haar woord.
-- Draai daarna `node scripts/camera.ts <naam>` opnieuw. Nu rekent de camera met de echte woordtijden.
+- Verander je daarna kaart, beeld of compositie, draai dan `node scripts/camera.ts <naam>` opnieuw.
 
 ## 7. Montage
 
@@ -234,7 +245,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
   2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.
-  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`, staand beeld `staand` en beeld naast een kaartverhaal `compact`. Houd lange tekst en grafieken op `laag`.
+  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`, staand beeld `staand` en beeld naast een kaartverhaal `compact`. Draagt het beeld het nieuws, dan is `compact` te klein. Houd lange tekst en grafieken op `laag`.
   4. Draai `node scripts/camera.ts <naam>` na elke andere compositie. De camera zet het onderwerp zelf in de vrije ruimte.
   5. Bekijk stilstaande beelden vlak voor, tijdens en na elke verplaatsing.
 - **Luchtfoto's.** Zet `heel` aan als er datums bij staan.
@@ -244,7 +255,8 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
 - **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.
 - **Origineel geluid en uitspraken.** Volg `docs/video-first.md`. Een clip krijgt geluid met `bronGeluid` en een betrokkene spreekt met `origineel` op een zin. De clip moet met `--bestand` zijn vastgelegd.
-- **Opening.** Bekijk de eerste drie seconden apart, volgens De eerste seconden in `docs/format.md`.
+- **Opening.** Kies met de tabel onder De eerste seconden in `docs/format.md` waarmee de film begint en bekijk de eerste drie seconden apart.
+- **Verband tussen beelden.** Loop elke snede na volgens Monteer eerlijk in `docs/video-first.md`.
 - **Echte video.** Draai na de stem `node scripts/beeldverdeling.ts <naam>` en los elke LET OP op, of schrijf in de redactie waarom het niet kan. Wissel fragmenten op een woord met `knippen`. Alles staat in `docs/video-first.md`.
 - **Ritme.** `render.ts` meldt per tijdcode waar iets stilvalt. Los dat op met een sterkere handeling of een kortere zin, niet met versiering.
 
@@ -276,11 +288,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 
    Kun je niet luisteren, zeg dat dan bij de oplevering en noem de tijdcodes van de accenten, zodat de gebruiker ze kan beoordelen.
 4. Laat de eindredacteur de echte film en het kijkblad beoordelen met de controlevragen uit `docs/regie.md` en zet de antwoorden met tijdcodes in `redactie/<naam>.md`. Eerst zonder geluid met afgedekte kop en ondertitels, daarna met de woordtijden ernaast. Verbeter wat klopt.
-5. Leg de stem vast zodra de tekst definitief is.
-
-   ```bash
-   python scripts/spraak.py afleveringen/<naam>.json --vast
-   ```
+5. Verandert de tekst nog, draai dan `node scripts/stem.ts <naam>` opnieuw. Dat legt de nieuwe stem meteen vast.
 
 6. Werk de teststatus bij in `docs/visuals.md` en `docs/effects.md` als een vorm of effect voor het eerst in een aflevering zit. Leg een nieuwe afspraak met de gebruiker vast in het bestand waar die regel thuishoort.
 7. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
