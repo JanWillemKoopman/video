@@ -7,3 +7,6 @@ public/beeld/*/prive/
 __pycache__/
 .venv/
 public/geo/geoeffecten-*/
+
+# Tijdelijke geobestanden van scripts/camerademo.ts, die ruimt ze zelf weer op
+public/geo/camerademo-*/
