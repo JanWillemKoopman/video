@@ -47,7 +47,9 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
     begin = Math.max(0, begin);
     const clip = bronnen.find((b) => begin >= b.frame - 6 && begin < b.tot);
     if (clip) throw new Error(`Geluid "${g.soort}" in "${s.id}" valt in het originele geluid van "${clip.beeld}". Laat dat accent weg.`);
-    return {scene: s.id, soort: g.soort, bij: g.bij, actie: g.actie, frame: begin, volume: g.volume ?? EFFECTEN[g.soort].volume, pad: EFFECTEN[g.soort].pad};
+    // De automatische camera vertrekt vlak voor het woord. Zijn geluid valt dus samen met de stem en moet zachter.
+    const zachter = g.actie === 'camera' && a.cameravoering ? 0.7 : 1;
+    return {scene: s.id, soort: g.soort, bij: g.bij, actie: g.actie, frame: begin, volume: g.volume ?? EFFECTEN[g.soort].volume * zachter, pad: EFFECTEN[g.soort].pad};
   }));
   if (a.werkwijze === 3) accenten.push(...vanzelf(a, tijdlijn, accenten, bronnen));
   return {accenten, bronnen};

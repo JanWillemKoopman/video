@@ -14,7 +14,7 @@ type Props = {scenes: Plan['scenes']; lens: Lens; atlas: Atlas; geo: Bestanden; 
 export const heeftGeo = (scenes: {geo: unknown[]}[]) => scenes.some((s) => s.geo.length > 0);
 
 /** Wat op de grond ligt: vlakken, lijnen, stromen en tekens. Eén doek voor alle effecten, onder de losse voorwerpen. */
-export const GeoKaart: React.FC<Props & {penseel: Penseel}> = ({scenes, lens, atlas, geo, stijl, penseel}) => {
+export const GeoKaart: React.FC<Props & {penseel: Penseel; levend?: boolean}> = ({scenes, lens, atlas, geo, stijl, penseel, levend}) => {
   const f = useCurrentFrame();
   const doek = useRef<HTMLCanvasElement>(null);
   const rij = useMemo(() => scenes.flatMap((s) => s.geo), [scenes]);
@@ -22,8 +22,8 @@ export const GeoKaart: React.FC<Props & {penseel: Penseel}> = ({scenes, lens, at
     pakPenseel(penseel);
     const x = doek.current!.getContext('2d')!;
     x.clearRect(0, 0, BREED, HOOG);
-    tekenGeo({x, lens, f, atlas, geo, stijl}, rij);
-  }, [f, lens, rij, atlas, geo, stijl, penseel]);
+    tekenGeo({x, lens, f, atlas, geo, stijl, levend}, rij);
+  }, [f, lens, rij, atlas, geo, stijl, penseel, levend]);
   return <canvas ref={doek} width={BREED} height={HOOG} style={{position: 'absolute', inset: 0}} />;
 };
 

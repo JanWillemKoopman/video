@@ -8,7 +8,7 @@ import {FPS} from '../../maten.ts';
 import type {Plan} from '../../plan.ts';
 import {bezetTot} from '../../wissel.ts';
 import {VAKKEN} from '../vakken.ts';
-import {alleLabels, strookDoos, strookVan} from '../../geo/labels.ts';
+import {alleLabels, naamkanten as kanten, strookDoos, strookVan} from '../../geo/labels.ts';
 import {maakKlaar, type Bestanden} from '../../geo/plan.ts';
 import {codeVan, type Atlas} from '../../kaart/atlas.ts';
 import type {Nadruk} from './nadruk.ts';
@@ -86,11 +86,6 @@ const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.fl
 });
 
 const VLAG_BREED = 62;
-/** Kanten waar een naam mag staan, met de voorkeur vooraan. */
-const kanten = (soort: Label['soort'], b: number, h: number): Punt[] => soort === 'land'
-  ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
-  : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
-
 export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], visuals: Getoond[], geo: Bestanden = {}): Label[] => {
   const effecten = plan.scenes.flatMap((s) => s.geo);
   const x = document.createElement('canvas').getContext('2d')!;

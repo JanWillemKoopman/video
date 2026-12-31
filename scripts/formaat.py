@@ -50,7 +50,8 @@ def wissel(aflevering: dict, nummer: int) -> dict:
     o = f["overgang"]
     if nummer == 0:
         vlucht = o["eerste"]
-    elif not (aflevering["scenes"][nummer - 1].get("camera") and scene.get("camera")):
+    elif not all(c and "naar" in c[0] and "naar" in c[-1] for c in (aflevering["scenes"][nummer - 1].get("camera"), scene.get("camera"))):
+        # De camera is nog niet uitgerekend. Draai eerst scripts/camera.ts, dan weet de stem hoe ver de vlucht is.
         vlucht = o["min"]
     else:
         van, naar = plek(aflevering["scenes"][nummer - 1]["camera"][-1]), plek(scene["camera"][0])

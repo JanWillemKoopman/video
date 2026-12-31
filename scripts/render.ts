@@ -6,6 +6,7 @@
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --van 10 --tot 21       (alleen een fragment)
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --publicatie            (stopt als een beeld niet is vrijgegeven)
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --beelden 5 --zones (toont waar de knoppen van de apps komen)
+ *   node scripts/render.ts 2026-12-30-wereldweek-v4 --beelden 5 --diagnose (toont waarom de camera zo staat)
  */
 import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
@@ -19,7 +20,9 @@ import {meetFormaat} from '../src/format.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
-import {keurKaart} from './geocontrole.ts';
+import {controleerCamera} from '../src/camera/controle.ts';
+import {maatVan, sleutelVan} from './camerasleutel.ts';
+import {keurKaart, leesAtlas, leesGeo} from './geocontrole.ts';
 import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
@@ -28,7 +31,7 @@ import {bereidBeeldenVoor, inBeeld, keuzefouten, leesBeelden, verdrongen} from '
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}, theme: {type: 'string'}, episode: {type: 'string'}, zones: {type: 'boolean', default: false}},
+  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}, theme: {type: 'string'}, episode: {type: 'string'}, zones: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}},
 });
 const naam = positionals[0] ?? values.episode;
 if (!naam || !/^[\w-]+$/.test(naam)) throw new Error('Geef de naam van een aflevering, bijvoorbeeld proefshot-eindhoven.');
@@ -38,6 +41,8 @@ const proef = aflevering.soort === 'proefshot';
 const thema = kiesThema(values.theme, aflevering);
 if (thema !== 'default' && aflevering.werkwijze !== 3) throw new Error(`Thema ${thema} hoort bij het verhaaltemplate. ${naam} heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
 if (values.zones && !values.beelden) throw new Error('--zones is een hulpmiddel bij het ontwerpen en werkt alleen samen met --beelden.');
+if (values.diagnose && (!values.beelden || values.publicatie)) throw new Error('--diagnose is een technische weergave en werkt alleen samen met --beelden. De film zelf blijft schoon.');
+if (aflevering.cameravoering && !aflevering.cameravoering.sleutel) throw new Error(`De camera is nog niet uitgerekend. Draai node scripts/camera.ts ${naam}.`);
 const bestand = uitvoernaam(naam, thema);
 const uit = values.uit ?? `uitvoer/${bestand}`;
 mkdirSync(uit, {recursive: true});
@@ -66,6 +71,19 @@ if (aflevering.werkwijze === 3) {
   const fouten = controleerCompositie(aflevering, tijdlijn, VAKKEN[thema], beelden);
   for (const m of fouten) console.log(`COMPOSITIE ${m}`);
   if (fouten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Een visual staat niet goed ten opzichte van de kaart. Los eerst de regels met COMPOSITIE op.');
+  if (aflevering.cameravoering) {
+    const [maten, vormen] = [maatVan(naam, aflevering), leesGeo(naam, aflevering)];
+    if (sleutelVan(aflevering, tijdlijn, maten, vormen) !== aflevering.cameravoering.sleutel) {
+      const m = `De tekst, de stem of een beeld is veranderd sinds de camera is uitgerekend. Draai node scripts/camera.ts ${naam} opnieuw.`;
+      if (!values.beelden) throw new Error(m);
+      console.log(`CAMERA ${m}`);
+    }
+    const {uitslag} = controleerCamera({a: aflevering, t: tijdlijn, atlas: leesAtlas(), geo: vormen, vak: VAKKEN[thema], beelden: maten});
+    for (const m of uitslag.fouten) console.log(`CAMERA ${m}`);
+    for (const m of uitslag.waarschuwingen) console.log(`LET OP ${m}`);
+    for (const m of uitslag.suggesties) console.log(`SUGGESTIE ${m}`);
+    if (uitslag.fouten.length && !values.beelden) throw new Error('De camera laat het onderwerp niet goed zien. Los eerst de regels met CAMERA op, zie docs/camera.md.');
+  }
   const kaart = keurKaart(naam, aflevering, tijdlijn, VAKKEN[thema], beelden);
   for (const m of kaart.fouten) console.log(`KAART ${m}`);
   for (const m of kaart.vragen) console.log(`LET OP ${m}`);
@@ -88,7 +106,7 @@ const serveUrl = await bundle({entryPoint: 'src/index.ts'});
 process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const inputProps = {naam, theme: thema, zones: values.zones, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+const inputProps = {naam, theme: thema, zones: values.zones, diagnose: values.diagnose, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
 const browser = await openBrowser('chrome', {chromiumOptions, browserExecutable});
 const composition = await selectComposition({serveUrl, id: proef ? 'ProefshotEindhoven' : 'Nieuwsaflevering', inputProps, puppeteerInstance: browser, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000});
 console.log(`Bundel klaar na ${seconden()} s, thema ${thema}, ${composition.durationInFrames} frames`);

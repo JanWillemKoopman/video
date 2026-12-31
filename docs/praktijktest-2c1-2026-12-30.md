@@ -1,0 +1,110 @@
+# Praktijktest van de automatische camera, 31 december 2026
+
+`2026-12-30-wereldweek-v4` tegenover `2026-12-30-wereldweek-v3`. Tekst, stem, woordtijden, ondertitels, beelden, bronnen en volgorde zijn gelijk. Een test bewaakt dat. Alleen de camera verschilt, met twee gevolgen daarvan: het geluid van een vlucht is zachter en het water bij Asunción golft duidelijker. Hoe de camera werkt, staat in `docs/camera.md`.
+
+## Uitkomst
+
+| Gemeten over de hele film | v3, met de hand | v4, automatisch |
+| --- | --- | --- |
+| Standen in het bestand | 17 met de hand | 13 uitgerekend, 0 met de hand |
+| Onderwerp vrij en groot genoeg, van de tijd dat de camera stilstaat | 88% | 98% |
+| Langste tijd dat het onderwerp niet goed te zien is | 3,7 s | 0,9 s |
+| Camerabewegingen binnen de berichten | 14 | 10 |
+| Fouten | 2 | 0 |
+| Waarschuwingen | 4 | 1 |
+
+De maatstaf is van hetzelfde systeem dat de camera kiest. De score van v4 is dus geen onafhankelijk oordeel. De twee fouten van v3 zijn wel met het blote oog te zien: Kyiv stond anderhalve seconde achter de foto, en de camera bewoog terwijl het satellietbeeld van november naar december ging.
+
+## Per shot
+
+| Bericht | Vanaf | Mogelijkheden | Breedte | Handwerk |
+| --- | --- | --- | --- | --- |
+| Cuba | begin | CAM06, CAM11, CAM12 | 1.383 km | Geen |
+| Cuba | "Fighter" | CAM07, CAM12, CAM14 | 6,4 km | Geen |
+| Cuba | "Cuba calls" | CAM06, CAM09, CAM11, CAM15 | 1.941 km | Geen |
+| Paraguay | begin | CAM07, CAM12 | 16,3 km | Geen |
+| Paraguay | "This was" | CAM08, CAM12, CAM13 | 27,9 km | Geen |
+| Paraguay | "It's linked" | CAM01, CAM05, CAM08, CAM15 | 14.200 km | Geen |
+| Oekraïne | begin | CAM03, CAM12 | 2.112 km | Geen |
+| Oekraïne | "Russia and" | CAM06, CAM10, CAM12 | 1.075 km | Geen |
+| Oekraïne | "But" | CAM05, CAM11, CAM16 | 1.579 km | Geen |
+| Jemen | begin | CAM04, CAM09, CAM11, CAM12 | 3.065 km | Geen |
+| Jemen | "that controls" | CAM05, CAM11, CAM12, CAM14 | 470 km | Geen |
+| Jemen | "They've again" | CAM05, CAM10, CAM11, CAM15 | 1.850 km | Geen |
+| Jemen | "That's the short" | CAM01, CAM06, CAM10, CAM15 | 11.779 km | Geen |
+
+Geen handwerk betekent geen enkele stand en geen `toon`. Er zijn tijdens de proef wel regels in het systeem zelf verbeterd, zie Wat er onderweg misging. Die regels gelden voor elke film.
+
+## Per verhaal
+
+| Verhaal | Beter dan v3 | Niet beter of slechter |
+| --- | --- | --- |
+| Cuba | Florida blijft bij de eerste zin in beeld. De werf en de foto staan elk vrij. Drie rustige standen in plaats van vier | De zoom van land naar werf is groot en gaat snel, net als in v3 |
+| Paraguay | Eén kader voor november en december, muurvast | De film opent meteen op Asunción. Zuid-Amerika is alleen tijdens de vlucht te zien |
+| Oekraïne | Kyiv is te zien bij de gevangenenruil. Bij de raketten staat het hele land in beeld | De eerste seconde valt een deel van Oekraïne achter de kop, en het land staat daar kleiner dan in v3. Bij 0:47 en 0:50 raken "350 Ukrainians" en "Belarus" elkaar net. In v3 stonden ze los. Dat is de prijs voor een zichtbaar Kyiv |
+| Jemen | De havens staan samen groot in beeld, waar v3 bijna anderhalf keer zo ver weg stond. De bol draait door terwijl de route verschijnt | Het verschil met v3 is hier het kleinst |
+
+## Nieuwe situaties
+
+`scripts/camerademo.ts` toont twaalf situaties die in geen aflevering voorkomen, zonder één coördinaat voor de camera. Er waren geen fouten.
+
+| Situatie | Uitslag |
+| --- | --- |
+| Klein eiland, Malta | Goed. Sicilië staat erbij, zodat je ziet waar het ligt |
+| Groot land, Rusland, over de datumgrens | Goed |
+| Lang en smal land, Chili | Goed |
+| Benelux | Goed |
+| Moskou naast een groot portret | Goed. De stad schuift naar de vrije kant |
+| Route van Johannesburg naar São Paulo | Goed |
+| Griekenland achter een visual die krimpt en verhuist | Goed, de camera beweegt één keer mee |
+| Twee satellietbeelden van de Maas | Goed. Buiten Nederland heeft het beeld een wit stuk, want de opname houdt daar op |
+| Fiji en Samoa, aan weerszijden van de datumgrens | Goed |
+| Van detail naar bol, Rotterdam | Redelijk, oordeel 0,63. Een stad op een hele bol blijft een stip |
+| Van werelddeel naar land naar stad, Nairobi | Beschreven met `toon`. Het middelste shot staat maar 1,1 seconde stil, want de zin is kort |
+| Longyearbyen, bij de pool | Goed |
+
+Getest en bewust onmogelijk: Madrid en Wellington samen op één bol. Het systeem meldt dat als fout.
+
+## Wat er onderweg misging
+
+| Gezien | Oorzaak | Oplossing |
+| --- | --- | --- |
+| De namen rond Belarus lagen over elkaar | De camera kende alleen de punten en niet de ruimte van hun namen | De namen tellen mee, op dezelfde plek als in de film |
+| De camera kwam nauwelijks dichterbij van Kenia naar Nairobi | Beide standen waren los van elkaar goed | Na een land komt een stad minstens 2,2 keer dichterbij |
+| Moskou verdween in heel Rusland | Het land telde altijd mee als omgeving | Alleen landen tot 1.300 kilometer straal zijn omgeving |
+| Kreta en Sardinië vielen buiten hun land | Alles op afstand gold als ver weg | Flinke eilanden mogen verder weg liggen |
+| De filmcontrole vond drie momenten waarop alleen de ondertitel bewoog | De nieuwe camera stond rustiger dan de oude | Een bol draait door en het water golft duidelijker. De controle zelf is niet aangepast |
+| Het geluid van een vlucht zat 7 dB van een woord, de grens is 9 | De camera vertrekt nu vlak voor het woord | Dat geluid is bij de automatische camera 30 procent zachter |
+
+## Controles
+
+| Controle | Uitslag |
+| --- | --- |
+| `npm test` en `npx tsc --noEmit` | 123 tests geslaagd, geen typefouten |
+| `controle.py` op v4 | 23 keer OK, geen fouten |
+| `beweging.py` | Geen passage waarin alleen de ondertitel beweegt |
+| `geluid.py --controle` | Elk woord minstens 9 dB boven de geluiden |
+| Oude afleveringen | De camerapaden van alle 17 zijn gelijk gebleven. Negen ervan bewaakt een vaste test |
+| Referentie v3 | Bestand onveranderd, zelfde sha256 als voor deze fase |
+| Rendertijd | 349 s, v3 deed 352 s |
+| Geheugen, hoogste stand | 8,5 GB, v3 9,4 GB |
+| Herhaalbaarheid | Nog te meten |
+| Telefoonformaat | De film is per seconde bekeken op 180 pixels breed en zestien momenten op 360 |
+| Publiceren | Niet gedaan. Alle foto's en clips zijn nog concept en wachten op vrijgave |
+
+Beide renders zijn één keer gemeten, dus een verschil van enkele seconden zegt niets. Bewegend beeld is beoordeeld met reeksen stilstaande beelden en metingen, niet door naar de film met geluid te kijken.
+
+## Antwoord op de vragen
+
+1. **Is de video beter geworden?** Ja, op Oekraïne en Paraguay duidelijk, want daar zijn twee echte fouten weg. Cuba is rustiger. Jemen was al goed en is ongeveer gelijk. De eindindruk van de film verandert minder dan de cijfers doen vermoeden.
+2. **Welke bewegingen leveren het meest op?** Uitzoomen van detail naar geheel (CAM15), het vaste kader bij satellietbeelden (CAM13) en de uitsnede die rekent met de foto (CAM12).
+3. **Welke voegen weinig toe?** CAM02 kwam in de aflevering niet voor en alleen in de demonstratie. CAM05 en CAM08 zijn technisch hetzelfde, net als CAM09 en CAM10. CAM16 werd één keer gebruikt.
+4. **Hoeveel instellingen waren er nodig?** Zeventien standen met vijf of meer getallen in v3. Nu nul.
+5. **Hoeveel shots zijn automatisch bruikbaar?** Alle dertien, waarvan één met een waarschuwing.
+6. **Welke vragen nog handwerk?** Geen in deze film. Een aanloop van werelddeel naar stad moet je beschrijven, omdat de tekst dat niet zegt.
+7. **Werkt het bij nieuwe situaties?** Bij tien van de twaalf goed zonder iets te beschrijven. Rotterdam op de bol is matig en Nairobi vroeg om `toon`.
+8. **Blijven de belangrijkste locaties zichtbaar?** Bijna altijd. Oekraïne ligt één seconde deels achter de kop.
+9. **Werken camera en composities samen?** Ja, de camera volgt elke compositie. Andersom nog niet: hij noemt een betere plek voor een visual en verandert hem niet.
+10. **Past de opbouw bij 2C.2 tot en met 2C.5?** Ja. 2C.3 vraagt het meeste, want een shot heeft nu één stand en moet dan een rij standen krijgen.
+11. **Wat moet eerst?** Namen die elkaar raken. In 2C.2 komen er lijnen en beelden bij, dus dan wordt het drukker. Los dat op in de plaatsing van namen, voordat er meer op de kaart komt.
+12. **Volgende stap?** Eerst deze film op een telefoon beoordelen, met Oekraïne vanaf 0:41 en de draaiende bol vanaf 0:34 en 1:18. Daarna 2C.2, te beginnen met één vorm: een foto die uit zijn plek komt en ernaar terugkeert.

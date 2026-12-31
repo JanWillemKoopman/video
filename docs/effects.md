@@ -36,7 +36,7 @@ Ga dit per zin na, nadat de visual en zijn compositie zijn gekozen. Een effect b
 - Hooguit één effect dat zelf de blik vraagt. Dat zijn `kring`, `pijl`, `spot`, `detail`, `voorna`, `citaat` en `focus`. Twee mogen alleen samen als ze hetzelfde aanwijzen. `src/ritme.ts` meldt het als het misgaat.
 - Heeft in een grafiek één land de focus, dan stappen de andere gekleurde landen op de NOS-kaart vanzelf even terug. Zo wijzen kaart en grafiek hetzelfde aan.
 - Zodra een effect iets in een foto aanwijst, schuift die foto niet meer vanzelf door.
-- Moet de kaart rustiger terwijl er gelezen wordt, geef de camera dan een kleine `zweef`.
+- Moet de kaart rustiger terwijl er gelezen wordt, dan regelt de automatische camera dat zelf. In een film zonder die camera geef je een kleine `zweef`.
 - De ondertitel loopt altijd door en krijgt nooit een effect.
 
 Voorbeeld uit `2026-12-30-dag-v2`. De stem noemt Italië, Roemenië en Slowakije. Op elk woord groeit de stroom naar dat land, staat het bedrag er meteen goed, krijgt het land kleur en worden de andere twee rustiger.

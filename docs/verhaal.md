@@ -37,7 +37,7 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 
 - Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
-- De camera duwt en draait na aankomst vanzelf door. Geef alleen een `zweef` als het rustiger moet.
+- De camera duwt na aankomst vanzelf licht door. De automatische camera regelt dat zelf, zie `docs/camera.md`. Bij een stand met de hand maakt een kleine `zweef` het rustiger.
 - `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie, behalve in een gekozen rustpunt.
 - **Een rustpunt** geeft een sterk beeld of een belangrijke uitspraak even de tijd om te landen. Zet het in `rustpunten` met `bij`, `tot` en de reden. Er moet een visual staan, het duurt hooguit drie seconden en een bericht heeft er hooguit twee. Een aflevering die zakt, wordt niet gerenderd.
 
@@ -57,7 +57,7 @@ Afleveringen tot en met 30 december 2026 gebruiken nog `vensters` en `kaartjes`.
 | Hoogte | Wat |
 | --- | --- |
 | Bovenaan | De kop tijdens een wissel, en daarna de strook met datum en bron van een geografisch effect. Nooit allebei |
-| Midden | De handeling op de kaart. De camera zet de plek vanzelf op 36 procent van de hoogte |
+| Midden | De handeling op de kaart. De automatische camera zet de plek in de vrije ruimte naast de visuals. Zonder die camera staat de plek op 36 procent van de hoogte |
 | Onder het midden | De visual, los boven de kaart, met de ondertitel eronder. Woorden uit `accent` zijn rood |
 | Onderaan | Leeg, daar staan de knoppen en tekst van de app |
 
@@ -124,7 +124,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 - `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep.
 - **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.
 - Een nieuw voorwerp teken je in `src/kaart/vormen.ts`, een nieuwe handeling in `src/kaart/verhaal.ts`. Voeg de naam toe in `src/kaart/verhaalsoorten.ts` en de velden in `src/aflevering.ts`.
-- Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag. Moet het dichterbij, haal dan een actuele opname van die plek op met `scripts/geodata.py opname`. Tien meter is daar het kleinste detail, dus een eiland of stad werkt en een gebouw niet. Neem het vak ruimer dan het camerabeeld, anders zie je de rand.
+- De automatische camera bewaakt de kleinste afstand zelf, zie `docs/camera.md`. Voor een stand met de hand geldt het volgende. Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag. Moet het dichterbij, haal dan een actuele opname van die plek op met `scripts/geodata.py opname`. Tien meter is daar het kleinste detail, dus een eiland of stad werkt en een gebouw niet. Neem het vak ruimer dan het camerabeeld, anders zie je de rand.
 - Zet namen, stempels en grote voorwerpen niet op dezelfde plek. Controleer dat met stilstaande beelden.
 
 ## Geluid

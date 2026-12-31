@@ -2,6 +2,7 @@ import '@fontsource-variable/inter/index.css';
 import {Audio} from '@remotion/media';
 import {useMemo} from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {Diagnose} from '../../camera/Diagnose.tsx';
 import {GeoKaart, GeoTekst, heeftGeo} from '../../geo/GeoLaag.tsx';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {Geluid} from '../../lagen/Geluid.tsx';
@@ -22,7 +23,7 @@ import {maakNadruk} from './nadruk.ts';
 import {penseel} from './objecten.ts';
 import {kleuren, letter, visualstijl} from './tokens.ts';
 
-const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo, lagen, grond, objecten, data, zones, proef}) => {
+const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo, lagen, grond, objecten, data, zones, diagnose, proef}) => {
   const f = useCurrentFrame();
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
@@ -44,7 +45,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {titel && <Serietitel naam={intro.naam} regel={intro.regel} van={f < introWeg ? 0 : plan.volgVan} tot={f < introWeg ? introWeg : Infinity} />}
       {!kaal && <><Kaart lens={lens} atlas={atlas} nadruk={nadruk} ringenVan={outro ? Infinity : plan.volgVan + 6} open={titel} />
       {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} />}
-      {metGeo && <GeoKaart scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={penseel} />}
+      {metGeo && <GeoKaart levend={!!aflevering.cameravoering} scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={penseel} />}
       <Kaartobjecten lens={lens} objecten={objecten} stijl={penseel} />
       </>}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
@@ -59,6 +60,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {outro ? <Outro van={plan.volgVan} knopVan={plan.knopVan} regel={outro.regel} /> : <Slot van={plan.volgVan} volgnaam={aflevering.volg?.naam} />}
       {aflevering.soort === 'demo' && !proef && <div style={{position: 'absolute', top: 96, right: 40, background: kleuren.donker, color: kleuren.wit, fontFamily: letter.familie, fontWeight: letter.kop, fontSize: 30, padding: '4px 16px 7px'}}>STYLE TEST</div>}
       {zones && <Zones />}
+      {diagnose && <Diagnose aflevering={aflevering} tijdlijn={tijdlijn} atlas={atlas} geo={geo} beelden={diagnose} lens={lens} camera={plan.camera} />}
       <Audio src={staticFile(tijdlijn.mix ?? tijdlijn.audio)} />
       <Geluid {...plan.geluid} />
     </AbsoluteFill>

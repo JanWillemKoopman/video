@@ -1,4 +1,4 @@
-import type {Aflevering, Tijdlijn} from '../aflevering.ts';
+import type {Aflevering, Beeld, Tijdlijn} from '../aflevering.ts';
 import type {Grond, GrondLaag} from '../kaart/grond.ts';
 import type {GeoBestanden, Getimed} from '../kaart/Kaartobjecten.tsx';
 import type {Penseel} from '../kaart/penseel.ts';
@@ -15,6 +15,7 @@ export type VerhaalProps = {
   lens: Lens; geo: GeoBestanden; lagen: GrondLaag[]; grond: Grond; objecten: Getimed[]; uitgelicht: {gebied: string; sterkte: number}[];
   /** Het resultaat van `laad`. */ data: unknown;
   zones: boolean;
+  /** Alleen in technische proefbeelden: waarom de camera staat waar hij staat, met de beelden die daarvoor nodig zijn. */ diagnose?: Record<string, Beeld>;
   proef?: Proefgrond;
 };
 export type Thema = {

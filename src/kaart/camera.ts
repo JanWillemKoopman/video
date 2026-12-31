@@ -2,6 +2,7 @@ import {interpolateZoom} from 'd3-interpolate';
 import {Easing} from 'remotion';
 import type {Aflevering, Standpunt, Tijdlijn} from '../aflevering.ts';
 import {volgMoment, zoekMoment} from '../aflevering.ts';
+import {afstand, tussen} from '../geo/rekenen.ts';
 
 export type Stand = {lon: number; lat: number; breedte: number; kanteling: number; hoogte: number; draaiing: number};
 const VAST: Record<'europa' | 'nederland', Stand> = {
@@ -31,13 +32,27 @@ const beweging = (a: Stand, doel: Stand) => {
   };
 };
 
+/** Dezelfde weg, maar over de bol zelf in plaats van over een platte kaart. Zo klopt hij ook bij de polen en over een halve aarde. */
+const overDeAarde = (a: Stand, b: Stand) => {
+  const [p, q]: [number, number][] = [[a.lon, a.lat], [b.lon, b.lat]];
+  const ver = afstand(p, q);
+  const pad = interpolateZoom([0, 0, a.breedte], [ver, 0, b.breedte]);
+  return (deel: number): Stand => {
+    const [x, , breedte] = pad(deel);
+    const [lon, lat] = ver < 1e-6 ? q : tussen(p, q, x / ver);
+    return {lon, lat, breedte, kanteling: a.kanteling + (b.kanteling - a.kanteling) * deel, hoogte: a.hoogte + (b.hoogte - a.hoogte) * deel, draaiing: a.draaiing + (b.draaiing - a.draaiing) * deel};
+  };
+};
+/** Lengte van een beweging zoals een kijker die ervaart: verplaatsen en zoomen samen, los van de schaal (Van Wijk en Nuij). */
+export const weglengte = (a: Stand, b: Stand) => interpolateZoom([0, 0, a.breedte], [afstand([a.lon, a.lat], [b.lon, b.lat]), 0, b.breedte]).duration / 1000;
+
 /** De bol draait en komt gelijkmatig dichterbij, zonder tussendoor uit te zoomen. Alleen voor de intro. */
 const draai = (a: Stand, b: Stand) => (p: number): Stand => Object.fromEntries((Object.keys(a) as (keyof Stand)[]).map((k) => [k, a[k] + (b[k] - a[k]) * p])) as Stand;
 /** Zo breed is het beeld als de hele aardbol erin past, met wat lucht eromheen. */
 const HELE_BOL = 14200;
 /** De vlucht tussen twee berichten gaat altijd via de hele aardbol, ook als de plekken dicht bij elkaar liggen. Zo voelt elke wissel hetzelfde. */
-const overDeBol = (a: Stand, b: Stand) => {
-  const recht = beweging(a, b);
+const overDeBol = (a: Stand, b: Stand, weg = beweging) => {
+  const recht = weg(a, b);
   const hoogst = Math.max(...Array.from({length: 41}, (_, i) => recht(i / 40).breedte * Math.sin((Math.PI * i) / 40) ** 2));
   return (p: number): Stand => {
     const s = recht(p);
@@ -46,34 +61,48 @@ const overDeBol = (a: Stand, b: Stand) => {
   };
 };
 
-type Zweef = {zoom: number; draai: number};
+type Zweef = {zoom: number; draai: number; /** Graden per seconde naar het oosten. */ oost?: number};
 const RUSTIG: Zweef = {zoom: 0.007, draai: 0};
 /** Het verhaaltemplate staat nooit stil: na aankomst duwt en draait de camera zichtbaar door. */
 const LEVENDIG: Zweef = {zoom: 0.024, draai: 0.9};
+/** Zoveel seconden vóór het vertrek komt de camera tot stilstand, alleen bij de automatische camera. */
+const REM = 0.7;
 /**
  * In rust blijft de camera heel licht bewegen, zodat het beeld niet bevriest.
  * `zoom` is het deel van de breedte per seconde, `draai` het aantal graden per seconde.
  */
-const rust = (s: Stand, t: number, z: Zweef): Stand => {
-  const weg = t - 1.2 * (1 - Math.exp(-t / 1.2));
-  return {...s, breedte: s.breedte * Math.exp(-z.zoom * weg), draaiing: s.draaiing + z.draai * weg};
+const rust = (s: Stand, t: number, z: Zweef, tot = Infinity): Stand => {
+  // Met een bekend vertrek remt hij eerst af. De volgende beweging begint vanuit stilstand, dus anders hapert het beeld daar.
+  const rem = Math.max(0, tot - REM);
+  const na = Math.min(REM, t - rem);
+  const afgelegd = (aanloop: number) => {
+    const loop = (q: number) => q - aanloop * (1 - Math.exp(-q / aanloop));
+    return t <= rem ? loop(t) : loop(rem) + (1 - Math.exp(-rem / aanloop)) * (na - na ** 2 / (2 * REM));
+  };
+  const weg = afgelegd(1.2);
+  return {...s, ...(z.oost ? {lon: s.lon + z.oost * afgelegd(0.4)} : {}), breedte: s.breedte * Math.exp(-z.zoom * weg), draaiing: s.draaiing + z.draai * weg};
 };
 
 export type Camerapad = {stand: (t: number) => Stand; /** Moment waarop de camera na t weer vertrekt. */ vertrekNa: (t: number) => number;
-  /** Vertrek van elke beweging, per scène en woord. Het eerste standpunt is geen beweging. */ vertrek: {scene: number; op: string; van: number}[]};
+  /** Vertrek van elke beweging, per scène en woord. Het eerste standpunt is geen beweging. */ vertrek: {scene: number; op: string; van: number}[];
+  /** Elke beweging met haar begin en aankomst, ook de intro en de outro. */ delen: {van: number; tot: number}[]};
 export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camerapad => {
   const verhaal = aflevering.werkwijze === 3;
+  const zelf = !!aflevering.cameravoering;
+  const weg = zelf ? overDeAarde : beweging;
   const stappen = aflevering.scenes.flatMap((scene, i) =>
     scene.camera.map((c) => {
       // In het verhaaltemplate vertrekt de vlucht naar het volgende bericht al in de laatste lettergreep van het vorige.
       // Met een wissel blijft het beeld juist staan tot het bericht af is.
-      const op = zoekMoment(tijdlijn.scenes[i], c.op) - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
+      if (!c.naar) throw new Error(`De camera op "${c.op}" in "${scene.id}" is nog niet berekend. Draai node scripts/camera.ts.`);
+      const op = zoekMoment(tijdlijn.scenes[i], c.op) - c.eerder - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
       // In het vaste format duurt de vlucht precies tot de stem begint, dus de camera kan niet te vroeg of te laat zijn.
       const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin';
       if (vlucht) c = {...c, aankomst: false, duur: tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
-      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && !!scene.wissel && c.op === 'begin'};
+      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && !!scene.wissel && c.op === 'begin'};
     }),
   );
+  if (zelf) for (const [i, s] of aflevering.scenes.entries()) if (!s.camera.length) throw new Error(`Bericht ${i + 1} heeft nog geen camera. Draai node scripts/camera.ts.`);
   if (!stappen.length) throw new Error('De aflevering heeft geen camerastandpunten.');
   // De outro gaat terug naar de stand van de intro, dus de film eindigt met hetzelfde beeld als waarmee hij begon.
   if (aflevering.outro) {
@@ -93,13 +122,14 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
     const van = Math.max(stap.van, vorig.tot);
     if (stap.tot - van < 0.8) throw new Error(`Te weinig tijd voor de camerabeweging rond ${stap.tot.toFixed(1)} s. Kort de vorige beweging in.`);
     vertrek.push({scene: stap.scene, op: stap.op, van});
-    delen.push({van, tot: stap.tot, volg: (stap.bol ? overDeBol : beweging)(rust(vorig.eind, van - vorig.tot, vorig.zweef), stap.naar), eind: stap.naar, zweef: stap.zweef});
+    delen.push({van, tot: stap.tot, volg: (stap.bol ? (a: Stand, b: Stand) => overDeBol(a, b, weg) : weg)(rust(vorig.eind, van - vorig.tot, vorig.zweef, zelf ? van - vorig.tot : undefined), stap.naar), eind: stap.naar, zweef: stap.zweef});
   }
   return {
-    vertrek,
+    vertrek, delen: delen.map(({van, tot}) => ({van, tot})),
     stand: (t) => {
-      const deel = delen.findLast((d) => t >= d.van) ?? delen[0];
-      return t >= deel.tot ? rust(deel.eind, t - deel.tot, deel.zweef) : deel.volg((deel.tempo ?? rustig)((t - deel.van) / (deel.tot - deel.van)));
+      const nr = Math.max(0, delen.findLastIndex((d) => t >= d.van));
+      const deel = delen[nr];
+      return t >= deel.tot ? rust(deel.eind, t - deel.tot, deel.zweef, zelf ? (delen[nr + 1]?.van ?? Infinity) - deel.tot : undefined) : deel.volg((deel.tempo ?? rustig)((t - deel.van) / (deel.tot - deel.van)));
     },
     vertrekNa: (t) => delen.find((d) => d.van > t)?.van ?? Infinity,
   };

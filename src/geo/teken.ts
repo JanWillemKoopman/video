@@ -15,7 +15,8 @@ import type {GeoSoort, GeoVan} from './soorten.ts';
  * Tekent de geografische effecten. Eén laag voor elk thema: de kleuren komen uit de stijl van de visuals, dus een getal op de
  * kaart en een staaf in een grafiek hebben altijd dezelfde kleur. Elk frame volgt alleen uit het framenummer.
  */
-export type Geolaag = {x: Doek; lens: Lens; f: number; atlas: Atlas; geo: Bestanden; stijl: Stijl};
+export type Geolaag = {x: Doek; lens: Lens; f: number; atlas: Atlas; geo: Bestanden; stijl: Stijl;
+  /** Bij de automatische camera staat het beeld stil tijdens een vergelijking. Dan moet het water zelf duidelijk bewegen. */ levend?: boolean};
 type Getimed<K extends GeoSoort> = GeoGetimed & {g: GeoVan<K>};
 
 const getallen = (k: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(k.slice(i, i + 2), 16)) as [number, number, number];
@@ -377,7 +378,7 @@ const vuurrand = ({x, lens, f, stijl}: Geolaag, v: Vorm, aan: number) => {
   void stijl;
 };
 const ontwikkeling = (l: Geolaag, t: Getimed<'ontwikkeling'>) => {
-  const {x, lens, f, atlas, geo, stijl} = l;
+  const {x, lens, f, atlas, geo, stijl, levend} = l;
   const {g} = t;
   const {vormen, lijnen, stap} = maakKlaar(t, atlas, geo);
   const pen = maakPen(lens);
@@ -424,7 +425,7 @@ const ontwikkeling = (l: Geolaag, t: Getimed<'ontwikkeling'>) => {
         x.lineWidth = 3;
         for (let r = -45; r < 45; r++) {
           x.beginPath();
-          for (let u = -30; u <= 30; u++) x[u === -30 ? 'moveTo' : 'lineTo'](m[0] + u * 24, m[1] + r * 26 + 5 * Math.sin(u * 0.9 + r + f / 9));
+          for (let u = -30; u <= 30; u++) x[u === -30 ? 'moveTo' : 'lineTo'](m[0] + u * 24, m[1] + r * 26 + (levend ? 10 * Math.sin(u * 0.9 + r + f / 5) : 5 * Math.sin(u * 0.9 + r + f / 9)));
           x.stroke();
         }
         x.restore();

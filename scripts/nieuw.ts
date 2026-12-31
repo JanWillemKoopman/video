@@ -1,5 +1,6 @@
 import {existsSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {HUIDIG, type Formaat} from '../src/format.ts';
 
 /**
@@ -25,6 +26,8 @@ export const raamwerk = (datum: string, f: Formaat = HUIDIG) => {
     soort: 'nieuws', werkwijze: 3, formaat: f.versie, theme: 'NOS', regie: true, taal: 'en', titel: f.serie.join(' '), datum,
     periode: {van, tot: datum},
     selectie: {soort: 'week', peildatum: datum, opdracht: '', bereik: 'wereld'},
+    // De camera volgt uit de inhoud. scripts/camera.ts rekent hem uit en vult hem in.
+    cameravoering: {versie: CAMERAVERSIE},
     aanloop: f.titel.gewoon, uitloop: f.outro.uitloop,
     intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, van: f.stand.van, camera: f.stand.intro},
     outro: {regel: f.bronregel, knopBij: 'Follow', camera: f.stand.outro},

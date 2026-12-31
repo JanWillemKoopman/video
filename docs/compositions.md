@@ -56,6 +56,8 @@ Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combi
 | `magBedekken` | Namen op de kaart die bewust achter de visual verdwijnen |
 | `samen` | Op de tweede visual. Hij schuift aan in het tweede vak van de hoofdvisual en beweegt daarna mee |
 
+Bij de automatische camera heeft elke hoofdvisual een `compositie`, want de camera rekent met die plek. Kies de compositie bij het verhaal en laat de camera volgen, zie `docs/camera.md`.
+
 ## Regels voor maat en beweging
 
 - **Beeld en portretten groeien, tekst niet.** Tekst houdt in elke compositie dezelfde lettergrootte en krijgt alleen een andere breedte. Grafieken schalen hooguit vijftien procent.
@@ -76,7 +78,7 @@ Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combi
 
 Zit een compositie in de weg, probeer dan in deze volgorde:
 
-1. Zet het onderwerp hoger in beeld met `hoogte` bij de camera, bijvoorbeeld 0.17 bij `held` en 0.24 bij `groot` of `stapel`.
+1. Draai `node scripts/camera.ts <naam>` opnieuw. De automatische camera kent de plek en maat van elke compositie over de hele tijd en zet het onderwerp in de vrije ruimte. Lukt dat niet, dan noemt hij de compositie die het beter doet. In een oudere film zonder automatische camera zet je het onderwerp hoger met `hoogte`, bijvoorbeeld 0.17 bij `held` en 0.24 bij `groot` of `stapel`.
 2. Spiegel de compositie.
 3. Kies een kleinere compositie.
 4. Zet de naam in `magBedekken`, alleen als de kijker hem op dat moment echt niet nodig heeft.

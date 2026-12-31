@@ -14,13 +14,13 @@ export const zetKlaar = (naam: string, aflevering: Aflevering, tijdlijn: Tijdlij
 };
 
 /** Een klok zonder stem: elk woord duurt een derde seconde. De laatste scène eindigt met het volgscherm. */
-export const maakKlok = (naam: string, rij: {nr: string; zin: string; na?: number}[]): Tijdlijn => {
+export const maakKlok = (naam: string, rij: {nr: string; zin: string; na?: number}[], /** Seconden voor de vlucht naar het volgende voorbeeld. */ aanloop = 0.5): Tijdlijn => {
   const WOORD = 0.33;
   let klok = 0;
   const scenes = rij.map((d, i) => {
     const begin = klok;
     const zeg = (tekst: string, na: number) => {
-      const van = klok + 0.5 * Number(klok === begin);
+      const van = klok + aanloop * Number(klok === begin);
       const w = tekst.split(' ');
       klok = van + w.length * WOORD + na;
       return {tekst, begin: van, eind: klok, woorden: w.map((woord, k): Woord => ({woord, begin: van + k * WOORD, eind: van + (k + 1) * WOORD - 0.04}))};
@@ -36,13 +36,13 @@ export const opschrift = (kop: string, onder = 'Technical demo', tijd = '') => {
   return [vlak(kop, 60, kop.length > 31 ? 36 : 44, '0x16202A'), ...(onder ? [vlak(onder, 136, 27, '0x4A5A68')] : [])].join(',');
 };
 
-export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart', ondertitel = true}: {naam: string; theme: Themanaam; zones?: boolean; grond?: string; ondertitel?: boolean}) => {
+export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart', ondertitel = true, diagnose = false}: {naam: string; theme: Themanaam; zones?: boolean; grond?: string; ondertitel?: boolean; diagnose?: boolean}) => {
   const chromiumOptions = {gl: 'swangle' as const};
   const browserExecutable = process.env.REMOTION_BROWSER ?? null;
   const serveUrl = await bundle({entryPoint: 'src/index.ts'});
   // De bundel is een kopie van heel public/. Zonder opruimen loopt de schijf vol.
   process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
-  const inputProps = {naam, theme, zones, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+  const inputProps = {naam, theme, zones, diagnose, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
   const puppeteerInstance = await openBrowser('chrome', {chromiumOptions, browserExecutable});
   const gedeeld = {serveUrl, inputProps, puppeteerInstance, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000};
   const composition = await selectComposition({...gedeeld, id: 'Nieuwsaflevering'});

@@ -53,7 +53,7 @@ Loop deze vragen per bericht langs, vóór de tekst vaststaat.
 7. Kan de kaart de zin alleen vertellen? Dan komt er geen visual bij.
 8. Welk effect laat iets zien wat de stem niet zegt?
 9. Welke compositie houdt de plek, lijn of het gebied vrij?
-10. Van welke stand moet de camera komen? Begin en eind van een route horen samen in beeld.
+10. Wat moet er samen in beeld? De automatische camera kiest de stand, met begin en eind van een route samen.
 11. Op welk woord begint het, en op welk woord is het klaar?
 12. Vertelt een gewone markering het ook? Dan is dat genoeg.
 
@@ -222,7 +222,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ### G09 Ground route
 
@@ -237,7 +237,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `werkelijk` mag alleen met een vastgelegde weg.
 - **Techniek.** De controle weigert meer dan 60 kilometer over zee. Controleer de lengte van een spoorlijn, het net bevat soms omwegen.
 - **Voorbeeld.** `--soort G09`, spoor van Amsterdam naar Utrecht.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ### G10 Route diversion
 
@@ -282,7 +282,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ## Ontwikkelingen in de tijd
 
@@ -299,7 +299,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Tussen twee metingen teken je geen verloop, tenzij `schematisch` met label.
 - **Techniek.** De vorige rand blijft dun staan. De controle vergelijkt km² met de vorm.
 - **Voorbeeld.** `--soort G13`, Antelope Reef in vier metingen.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ### G14 Area reduction
 
@@ -344,7 +344,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
 - **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ### G17 Geographic reconstruction
 
@@ -498,7 +498,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Water op beeld kan ook een rijstveld of meer zijn. Laat de gewone stand zien.
 - **Techniek.** Een beeld heeft een rand. Noem het een deel van de streek als de overstroming doorloopt.
 - **Voorbeeld.** `--soort G26`, een deel van Sindh.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2` en `2026-12-30-wereldweek-v3`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3` en `2026-12-30-wereldweek-v4`.
 
 ### G27 Earthquake
 

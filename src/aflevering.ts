@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {formaatVan, HUIDIG, keurFormaat} from './format.ts';
+import {berekendSchema, CAMERAVERSIE, toonSchema} from './camera/soorten.ts';
 import {gegevensSchema, vulGegevens} from './geo/gegevens.ts';
 import {bestandenVan, geoSchema, keurGeo, woordenVan} from './geo/soorten.ts';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
@@ -161,6 +162,7 @@ const basisSchema = z.object({
   titel: z.string(),
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   formaat: z.number().int().optional().describe('versie van het vaste format in config/format.json. Zo houdt een oude film haar eigen naam en duur'),
+  cameravoering: z.object({versie: z.number().int().min(1).max(CAMERAVERSIE), sleutel: z.string().optional().describe('ingevuld door scripts/camera.ts. Verandert er daarna iets wat de camera raakt, dan vraagt de render om een nieuwe berekening')}).strict().optional().describe('de automatische camera uit docs/camera.md. Zonder dit veld is elke stand handwerk, zoals in alle films tot en met 30 december 2026'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),
   theme: z.string().optional().describe('ontwerpstijl, zie docs/themas.md. Een nieuwe aflevering is altijd NOS en hoeft hier niets te zetten. default staat alleen nog bij historische afleveringen'),
@@ -225,11 +227,15 @@ const basisSchema = z.object({
     zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen')})).min(1),
     camera: z.array(z.object({
       op: moment,
-      naar: z.union([z.enum(['europa', 'nederland']), standpunt]),
+      toon: toonSchema.optional().describe('wat de kijker moet zien. scripts/camera.ts rekent daaruit "naar" en "duur" uit, zie docs/camera.md'),
+      naar: z.union([z.enum(['europa', 'nederland']), standpunt]).optional().describe('de camerastand zelf. Met "cameravoering" vult scripts/camera.ts hem in. Zet je hem daar zelf neer, dan hoort er "handmatig" bij'),
       duur: z.number().positive().default(3),
-      zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0)}).optional().describe('beweging na aankomst. Zonder waarde rustig, en in werkwijze 3 duidelijk zichtbaar'),
+      eerder: z.number().min(0).max(0.6).default(0).describe('de camera vertrekt zoveel seconden vóór het woord, in de stilte tussen twee zinnen'),
+      zweef: z.object({zoom: z.number().default(0.007), draai: z.number().default(0), oost: z.number().optional().describe('graden per seconde dat de bol zelf doordraait, positief naar het oosten')}).optional().describe('beweging na aankomst. Zonder waarde rustig, en in werkwijze 3 duidelijk zichtbaar'),
       aankomst: z.boolean().default(false).describe('true: de camera komt op dit moment aan in plaats van te vertrekken'),
-    })).default([]),
+      handmatig: z.string().min(20).optional().describe('reden waarom deze stand met de hand is gekozen. Het systeem blijft er dan vanaf, maar de controle kijkt gewoon mee'),
+      berekend: berekendSchema.optional().describe('ingevuld door scripts/camera.ts'),
+    })).default([]).describe('leeg bij een film met "cameravoering": het systeem kiest dan zelf de shots en de momenten'),
     zonderKaartactie: z.string().optional().describe('reden waarom dit bericht geen animatie op de kaart heeft'),
     uitlichten: z.array(z.object({gebied: z.string(), bij: moment, tot: moment.optional().describe('vanaf hier licht het gebied niet meer op, anders blijft het tot het eind van het bericht')})).default([]),
     markeringen: z.array(z.object({
@@ -277,8 +283,17 @@ const gekeurd = basisSchema.superRefine((a, ctx) => {
       if (o.soort === 'front' && !o.tussen === !o.punten) fout(`Front in "${s.id}": geef "tussen" voor de landgrens of "punten" voor de echte frontlijn, niet allebei.`);
       if (o.soort === 'front' && o.punten && !o.bron) fout(`Front in "${s.id}": bij "punten" hoort een "bron" met datum.`);
     }
-    for (const g of s.geluiden) if ('actie' in g && g.actie && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
+    // Bij de automatische camera verhuist scripts/camera.ts een woosh naar de beweging die er het dichtst bij ligt.
+    for (const g of s.geluiden) if ('actie' in g && g.actie && !(a.cameravoering && g.actie === 'camera' && !s.camera.some((c) => c.naar)) && !zoekActie(s, g.actie, g.bij)) fout(`Geluid "${g.soort}" in "${s.id}": bij "${g.bij}" begint geen ${g.actie}. Koppel het aan een beeldactie die daar echt begint, of laat "actie" weg.`);
   }
+  for (const s of a.scenes) for (const c of s.camera) {
+    if (!a.cameravoering && (c.toon || c.berekend || c.handmatig || !c.naar)) fout(`Camera op "${c.op}" in "${s.id}": ${c.naar ? '"toon", "berekend" en "handmatig" horen' : 'een stap zonder "naar" hoort'} bij "cameravoering".`);
+    if (a.cameravoering && c.naar && !c.berekend && !c.handmatig) fout(`Camera op "${c.op}" in "${s.id}" is met de hand gezet. Leg in "handmatig" uit waarom, of beschrijf met "toon" wat de kijker moet zien.`);
+    if (a.cameravoering && !c.naar && !c.toon) fout(`Camera op "${c.op}" in "${s.id}" heeft "toon" nodig. Laat "camera" leeg als het systeem alles mag kiezen.`);
+  }
+  // De camera rekent met de plek en maat van elke visual. Zonder compositie weet hij niet welke ruimte er vrij is.
+  if (a.cameravoering) for (const s of a.scenes) for (const v of s.visuals) if (!v.compositie && !v.samen) fout(`Visual "${v.soort}" op "${v.bij}" in "${s.id}" heeft een "compositie" nodig, want de automatische camera rekent met zijn plek. Zie docs/compositions.md.`);
+  if (a.cameravoering && a.werkwijze !== 3) fout('"cameravoering" hoort bij werkwijze 3.');
   if (a.werkwijze === 3) controleerVerhaal(a, fout);
   else if (a.scenes.some((s) => s.accent.length || s.tekens.length || s.kaartjes.some((k) => k.soort === 'headline') || s.geo.length || s.gegevens.length || s.objecten.some((o) => (VERHAAL as readonly string[]).includes(o.soort)))) fout('Accentwoorden, tekens, headlines, geo-effecten, gegevens en de objecten uit het verhaaltemplate horen bij "werkwijze": 3.');
   if (a.soort !== 'nieuws') return;
@@ -405,6 +420,7 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
   const {berichten} = formatVan(a);
   if (a.formaat !== undefined && a.selectie?.bereik !== 'wereld') fout('"formaat" hoort bij een internationale weekaflevering, met "selectie.bereik" op wereld.');
+  if (a.datum! > '2026-12-30' && a.werkwijze === 3 && !a.cameravoering) fout('Een nieuwe aflevering gebruikt de automatische camera. Zet "cameravoering": {"versie": 1} erin en draai node scripts/camera.ts, zie docs/camera.md.');
   if (a.selectie?.bereik === 'wereld' && a.datum! > '2026-12-30' && a.formaat === undefined) fout(`Een nieuwe internationale weekaflevering noemt in "formaat" de versie uit config/format.json, nu ${HUIDIG.versie}. Begin met node scripts/nieuw.ts.`);
   for (const m of keurFormaat(a)) fout(m);
   if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || berichten < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');

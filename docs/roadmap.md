@@ -13,7 +13,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | Gebouwd | Alles werkt en de automatische tests slagen |
 | Getest | Ook bekeken met echt nieuws of echt materiaal |
 
-| Fase | Onderwerp | Status op 30 december 2026 |
+| Fase | Onderwerp | Status op 31 december 2026 |
 | --- | --- | --- |
 | 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
@@ -21,8 +21,12 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
 | 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
-| 2C | Kaart, camera, geografische objecten en visuals in elkaar | Gepland, de volgende fase. Wacht op de start door de gebruiker |
-| 3 | Automatische visuele regie, camerakeuze en montage | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
+| 2C.1 | Automatische camera en uitsnede | Getest met `2026-12-30-wereldweek-v4`. Wacht op het oordeel van de gebruiker |
+| 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepland. Wacht op de start door de gebruiker |
+| 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepland |
+| 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepland |
+| 2C.5 | Visuele regie die camera, compositie en kaart samen kiest | Gepland |
+| 3 | Automatische regie en montage van de hele film | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
 | 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepland. Een lijst met klanken bestaat al |
 | 4B | Eigen muziek, geluidseffecten en mix | Gepland. Drie vaste accenten bestaan al |
 | 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepland. Losse controles bestaan al |
@@ -111,19 +115,33 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 ## Fase 2C. Kaart, camera en visuals in elkaar
 
 - **Doel.** De wereldkaart, de camera, de geografische objecten en de visuals erboven werken als één beeld.
-- **Mogelijkheden, in volgorde van het advies uit de praktijktest.**
-  1. Een camera die zelf een goede uitsnede voorstelt uit de plekken die een zin noemt.
-  2. Een foto of clip die uit haar echte plek op de kaart komt en ernaar terugkeert.
-  3. Een camera die een route of bewegend voorwerp volgt.
-  4. Een zichtbare lijn tussen een plek en de visual die erbij hoort.
-  5. Een staaf die uit een land omhoogkomt, een kaartvorm die overgaat in een grafiek en een persoon groot voor de kaart, met diepte.
+- **De indeling is op 30 december 2026 door de gebruiker gemaakt.** De vijf eerdere wensen zitten er allemaal in.
+
+| Onderdeel | Wat | Heeft nodig |
+| --- | --- | --- |
+| 2C.1 | De aflevering zegt wat er te zien moet zijn, het systeem kiest de uitsnede, de shots en de beweging | Fase 2B en het basisformat |
+| 2C.2 | Een foto of clip die uit haar echte plek komt en ernaar terugkeert, met een zichtbare lijn tussen plek en visual | De plek van een onderwerp per frame en de vrije ruimte, uit 2C.1 |
+| 2C.3 | Een camera die een route, schip of front volgt | Het shotplan uit 2C.1, met een rij standen per shot. Een controle dat begin en eind van de route bekend blijven |
+| 2C.4 | Een staaf die uit een land omhoogkomt en een kaartvorm die een grafiek wordt | Eén bron voor cijfers uit 2B, een stilstaande camera uit 2C.1 en de verankering uit 2C.2 |
+| 2C.5 | Per zin de beste combinatie van camera, compositie, kaartanimatie en visual | Alles hierboven, en het cijfer per shot uit 2C.1 |
+
+- **Volgorde.** 2C.2 en 2C.3 kunnen los van elkaar, 2C.4 heeft 2C.2 nodig en 2C.5 komt als laatste.
+- **De grens met fase 3.** 2C.5 kiest hoe één zin in beeld komt. Fase 3 gaat over de hele film: verhaallijn, tempo, afwisseling en beeldkeuze.
+- **Nog een plek zoeken.** Een persoon groot voor de kaart, met diepte. Dat hoort bij 2C.2 als het beeld aan een plek vastzit.
+
+### Fase 2C.1. Automatische camera
+
+- **Gerealiseerd.** Zestien mogelijkheden met drie technieken, een camera die rekent met de echte plek en maat van elke visual, vier niveaus van belang, een controle over de hele film, een technische weergave en een demonstratie met twaalf nieuwe situaties. Alles staat in `docs/camera.md`, het verslag in `docs/praktijktest-2c1-2026-12-30.md`.
+- **Keuzes.** De camera wordt vooraf uitgerekend en in de aflevering vastgelegd, zodat de render niets kiest. Oude films houden tot op het frame hun eigen camera, bewaakt door een test. Een beweging kost punten, zodat stilstaan de gewone keuze is.
+- **Beperkingen.** De camera volgt geen bewegend voorwerp en kiest zelf geen andere compositie, hij noemt er alleen een. Of een beweging mooi is, blijft een oordeel van de kijker.
+
 - **Klein punt met voorrang.** Getekende raketten en vliegtuigen krijgen nog geen label Schematic, routes wel.
-- **Hangt af van.** Fase 2A, 2B en het basisformat. De kaart blijft het hele scherm vullen en de intro, overgang en outro veranderen niet.
+- **Blijft gelden.** De kaart blijft het hele scherm vullen en de intro, overgang en outro veranderen niet.
 
 ## Fase 3. Automatische visuele regie en montage
 
 - **Doel.** Claude bepaalt zelf hoe elk verhaal het best wordt verteld en gemonteerd.
-- **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, camerakeuze, afwisseling en de samenwerking tussen kaart, vormen en effecten.
+- **Gewenst.** Verhaallijn, tempo, visuele hiërarchie, beeldselectie, afwisseling en de samenwerking tussen kaart, vormen en effecten.
 - **Geleerd.** De vaste plek onderin viel op als patroon. Dat is opgelost in fase 2A.5. Een beeld dat blijft staan en van rol verandert, bindt zinnen beter dan steeds een nieuw beeld.
 - **Bestaat al.** De vragen per zin, `waarom`, `alleenKaart`, rustpunten, de ritmecontrole en de melding bij twee aandachtspunten.
 - **Hangt af van.** Genoeg afleveringen om te zien wat werkt. Document wordt `docs/direction.md`. De regels uit `docs/regie.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` komen daar dan samen.

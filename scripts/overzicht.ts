@@ -21,6 +21,7 @@ import {keuzefouten, leesBeelden} from './voorbereiden.ts';
 import {dagwoorden, satellietflits} from '../src/waakhond.ts';
 import {formaatVan, meetFormaat} from '../src/format.ts';
 import {filmdelen} from '../src/wissel.ts';
+import {maakSchat, wisselduur} from './schatting.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {werkwijze?: number; formaat?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
@@ -32,25 +33,12 @@ const a = lees<Concept>(`afleveringen/${naam}.json`);
 const scenes = a.scenes ?? [];
 const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, formaat: a.formaat, selectie: a.selectie});
 const vast = formaatVan(a.formaat);
-/** Rust en vlucht vóór een bericht. De stem rekent de vlucht uit de afstand, hier volstaat het midden. */
-const wisselduur = (i: number) => (vast ? (i ? vast.overgang.rust + (vast.overgang.min + vast.overgang.max) / 2 : vast.overgang.eerste) : 0);
-const staart = a.taal === 'en' ? '-en' : '';
-const stem = {...lees<{tempo: number; pauzeTussenZinnen: number}>(`config/stem${staart}.json`), ...a.stem};
-const uitspraak = {...lees<Record<string, string>>(`config/uitspraak${staart}.json`), ...a.uitspraak};
-
-/** Gemeten op de tweede en derde versie van 29 december: seconden spraak per uitgesproken letter bij tempo 1. */
-const PER_LETTER = a.taal === 'en' ? 0.0585 : 0.0685;
-const FACTOR: Record<string, number> = {vlot: 0.94, rustig: 1.05, gevolg: 1.07};
-const schat = (z: Zin) => {
-  const lijst = {...uitspraak, ...z.uitspraak};
-  const klank = z.tekst.split(/\s+/).map((w) => lijst[w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')] ?? w).join(' ');
-  return klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * PER_LETTER * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + (z.pauze ?? stem.pauzeTussenZinnen);
-};
+const schat = maakSchat(a);
 const tekst = (s: {zinnen?: {tekst: string}[]}[]) => JSON.stringify(s.map((x) => (x.zinnen ?? []).map((z) => z.tekst)));
 const pad = `public/werk/${naam}/tijdlijn.json`;
 const gemaakt = existsSync(pad) ? lees<Tijdlijn>(pad) : null;
 const gemeten = gemaakt && tekst(gemaakt.scenes) === tekst(scenes) ? gemaakt : null;
-const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s, i) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0) + wisselduur(i));
+const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s, i) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0) + wisselduur(a, i));
 const totaal = gemeten?.duur ?? duren.reduce((t, d) => t + d, 0) + (a.aanloop ?? 0.6) + (a.uitloop ?? 1.5);
 
 /** Seconden tot de kijker het antwoord krijgt, gemeten of geschat naar de plek van het woord in de tekst. */
@@ -203,4 +191,4 @@ if (uitslag.success && gemeten && uitslag.data.werkwijze === 3 && uitslag.data.s
 }
 if (uitslag.success) for (const m of herhaling(uitslag.data)) console.log(`LET OP ${m}`);
 if (!uitslag.success) console.log(`\nNog niet rond:\n${uitslag.error.issues.map((i) => `- ${i.path.join('.')}${i.path.length ? ': ' : ''}${i.message}`).join('\n')}`);
-else console.log('\nHet afleveringsbestand is volledig.');
+else console.log(uitslag.data.cameravoering && uitslag.data.scenes.some((s) => !s.camera.some((c) => c.naar)) ? `\nDe camera is nog niet uitgerekend. Draai node scripts/camera.ts ${naam}.` : '\nHet afleveringsbestand is volledig.');

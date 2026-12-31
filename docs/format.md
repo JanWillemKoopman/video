@@ -70,6 +70,8 @@ node scripts/nieuw.ts
 
 Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de intro, de outro, de slotzinnen en vier lege berichten. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
 
+Laat `camera` leeg. `node scripts/camera.ts <naam>` kiest de standen uit de inhoud en de ruimte die de visuals laten, zie `docs/camera.md`. De intro, de overgang en de outro houden hun vaste beweging uit `config/format.json`.
+
 Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust van het format en rekent de vlucht uit de afstand die de camera aflegt. Vul ze alleen in als een omschakeling meer tijd vraagt.
 
 ## Wat je oplevert

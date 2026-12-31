@@ -17,6 +17,10 @@ export type Geolabel = {id: string; boven?: string; tekst: string; klein?: strin
 /** Kleinste letters in beeld, in pixels van 1080 breed. Op een telefoon van 360 breed is dat een derde. */
 export const LETTER = {waarde: 36, naam: 27, titel: 33, regel: 27, tijd: 46};
 export const STROOK = {links: 64, breed: 640};
+/** Kanten waar een plaatsnaam mag staan, met de voorkeur vooraan. Het midden van de naam, gerekend vanaf de plek. De camera telt hier ook mee. */
+export const naamkanten = (soort: string, b: number, h: number): [number, number][] => soort === 'land'
+  ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
+  : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
 const breedte = (t: string, maat: number) => t.length * maat * 0.56;
 
 const maak = (id: string, plaats: Plek, s: [number, number], dekking: number, q: Partial<Geolabel> & {tekst: string}, dy = 0): Geolabel => {

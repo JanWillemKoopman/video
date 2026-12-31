@@ -171,9 +171,10 @@ Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin
 
 ## 5. Het geheel beoordelen
 
-Zet de zes berichten naast elkaar voordat er een definitieve stem is.
+Zet de zes berichten naast elkaar voordat er een definitieve stem is. Laat eerst de camera uitrekenen, met een geschatte klok, want de stem moet weten hoe ver hij vliegt.
 
 ```bash
+node scripts/camera.ts <naam>
 node scripts/overzicht.ts <naam>
 ```
 
@@ -205,13 +206,19 @@ python scripts/spraak.py afleveringen/<naam>.json
    ```
 
 - Open `public/werk/<naam>/tijdlijn.json` en leg elke handeling op haar woord.
+- Draai daarna `node scripts/camera.ts <naam>` opnieuw. Nu rekent de camera met de echte woordtijden.
 
 ## 7. Montage
 
 De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier staat alleen wat je in het bestand moet weten.
 
 - **Woorden.** `bij`, `op`, `tot` en `raakBij` verwijzen naar een gesproken woord in hetzelfde bericht. Komt het woord vaker voor, dan telt het eerste. Een inslag of klap valt precies op het woord.
-- **Camera.** Elk bericht heeft twee of drie standen in `camera`. `hoogte` en `zweef` kun je weglaten.
+- **Camera.** Laat `camera` leeg en zet er zelf geen coördinaten of zoom in. Alles staat in `docs/camera.md`. Zo werk je:
+  1. Leg eerst vast wat er op de kaart en erboven staat. De camera volgt daaruit.
+  2. Draai `node scripts/camera.ts <naam>` na elke wijziging aan tekst, stem, kaart, beeld of compositie. Vergeet je dat, dan stopt de render.
+  3. Los elke FOUT op. Neem eerst de andere compositie die er staat, of toon iets op een ander moment. Bekijk bij elke WAARSCHUWING het beeld op die tijd.
+  4. Klopt een shot inhoudelijk niet, beschrijf dan met `toon` wat er te zien moet zijn. Een stand met de hand is het laatste middel, met de reden in `handmatig` en in de redactie.
+  5. Wil je weten waarom de camera ergens staat, render dan een beeld met `--diagnose`.
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
 - **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
@@ -219,13 +226,13 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
   1. Zoek eerst de gegevens: de bron, de link, de peildatum en of het gemeten is. Zonder betrouwbare gegevens komt er geen effect.
   2. Zet cijfers één keer in `gegevens` en verwijs er vanuit `geo` en de visual naar.
   3. Haal vormen en routes op met `scripts/geodata.py`. Kijk elk satellietbeeld zelf na op bewolking en datum.
-  4. Los elke regel met KAART uit `node scripts/overzicht.ts <naam>` op. Meestal helpt een ruimere camera, een hogere `hoogte` of een langere periode.
+  4. Los elke regel met KAART uit `node scripts/overzicht.ts <naam>` op. Meestal helpt een andere compositie of een langere periode. Draai daarna de camera opnieuw.
   5. Zet een markering, kring of puls alleen nog waar geen geografisch effect het verhaal al vertelt.
 - **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
   2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.
   3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`. Houd lange tekst en grafieken op `laag`.
-  4. Zet de camera hoger met `hoogte` als het onderwerp achter de visual verdwijnt.
+  4. Draai `node scripts/camera.ts <naam>` na elke andere compositie. De camera zet het onderwerp zelf in de vrije ruimte.
   5. Bekijk stilstaande beelden vlak voor, tijdens en na elke verplaatsing.
 - **Luchtfoto's.** Zet `heel` aan als er datums bij staan.
 - **Prognose in een ranglijst.** Zet `verwacht` bij die rij, dan staat er een lijn en een label tussen het gemeten en het verwachte cijfer.

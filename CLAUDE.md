@@ -15,7 +15,7 @@ Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig ee
 | Laag | Wat | Waar geregeld |
 | --- | --- | --- |
 | 1 | Wereldkaart, altijd over het hele scherm | `src/kaart/`, `src/themas/nos/Kaart.tsx` |
-| 2 | Camera | `camera` per bericht |
+| 2 | Camera, automatisch uit de inhoud | `cameravoering`, `scripts/camera.ts`, `docs/camera.md` |
 | 3 | Landen, namen, vlaggen, cijfers, routes en gebieden | `markeringen`, `geo`, `gegevens`, `docs/map-effects.md` |
 | 4 | Voorwerpen en gebeurtenissen op de kaart | `geo`, `objecten`, `docs/verhaal.md` |
 | 5 | Grote losse beelden, zoals een uitgeknipte persoon | `visuals`, `beeld.py vrijstaand` |
@@ -38,11 +38,13 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
 | `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
 | `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
+| `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose |
 | `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/praktijktest-2026-12-30.md` | De praktijktest na fase 2A.5, met het advies voor fase 2B |
 | `docs/praktijktest-2b-2026-12-30.md` | De praktijktest na fase 2B met een internationale weekaflevering, met het advies voor fase 2C |
 | `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
 | `docs/basisformat-2026-12-30.md` | Hoe het vaste format is vastgelegd, wat er veranderde, de meting van de uitspraak en het advies vóór fase 2C |
+| `docs/praktijktest-2c1-2026-12-30.md` | De praktijktest van de automatische camera, met de vergelijking met de handcamera en het advies voor fase 2C.2 |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -51,8 +53,9 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 | Je gaat | Lees |
 | --- | --- |
-| Een aflevering maken | De skill, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md` en `docs/compositions.md` |
+| Een aflevering maken | De skill, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` en `docs/camera.md` |
 | Aan een visual, effect, compositie of geografisch effect werken | `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` of `docs/map-effects.md`, en de status in `docs/roadmap.md` |
+| Aan de camera werken | `docs/camera.md` |
 | Aan de stijl of kaart werken | `docs/themas.md` |
 | Aan een nieuwe fase beginnen | `docs/roadmap.md`. Bouw alleen wat de gebruiker voor die fase heeft vrijgegeven |
 
@@ -70,6 +73,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
+- Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera.
 - Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
 - Elke film opent met de serietitel (`intro`), heeft vóór elk bericht dezelfde herkenbare vlucht met kop (`wissel`) en sluit met de serietitel en de volgknop (`outro`). De stem begint nooit aan een nieuw onderwerp terwijl het vorige beeld er nog staat. De bronnen staan in de bronnenlijst voor de beschrijving.
@@ -108,6 +112,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
+- `src/camera/` bevat de automatische camera: het schema, register en de grenswaarden in `soorten.ts`, wat er te zien moet zijn in `onderwerpen.ts`, de uitsnede in `kader.ts`, de shots in `plan.ts`, de controle in `controle.ts` en de technische weergave in `Diagnose.tsx`. `scripts/camera.ts` rekent en schrijft, `scripts/camerademo.ts` toont nieuwe situaties en `src/kaart/camera.ts` beweegt.
 - `scripts/geodata.py` legt luchtfoto's, satellietbeeld, 3D-gebouwen, spoorlijnen en gebieden vast in `public/geo/<naam>/`. `src/kaart/` tekent ze.
 - `src/wissel.ts` bevat de kop bij de wissel en de delen van de film op de klok. De stilte zit in de stem, zie `WISSEL` in `scripts/spraak.py`.
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
@@ -136,6 +141,8 @@ node scripts/visuals.ts --soort quote
 node scripts/effecten.ts --soort E09
 node scripts/composities.ts --soort C08
 node scripts/geoeffecten.ts --soort G08
+node scripts/camera.ts <naam>
+node scripts/camerademo.ts --soort eiland
 python scripts/spraak.py afleveringen/<naam>.json
 node scripts/geluid.ts <naam>
 python scripts/geluid.py --controle <naam>
@@ -147,6 +154,7 @@ python scripts/kijkblad.py <naam>
 
 - `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
 - `--van` en `--tot` bij `render.ts` renderen een fragment.
+- `--diagnose` bij `render.ts`, samen met `--beelden`, laat zien waarom de camera daar staat. `--controle` bij `camera.ts` meet ook een oude film na.
 - `--publicatie` hoort achter `render.ts` én `controle.py`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
 - In de cloudomgeving van Claude Code is al een browser aanwezig. Zet `REMOTION_BROWSER` op het pad van `chrome-headless-shell` onder `/opt/pw-browsers`.

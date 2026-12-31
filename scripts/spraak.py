@@ -214,12 +214,25 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
         print(f"Stem en woordtijden vastgelegd in {opname.relative_to(BASIS)}/. Zet die map in git.")
 
 
+def met_vaste_vlucht(aflevering: dict, bewaard: dict) -> dict:
+    """Bij de automatische camera is de stem de baas over de vlucht: een iets andere aankomst mag de opname niet verouderen."""
+    if "cameravoering" not in aflevering or len(aflevering["scenes"]) != len(bewaard["scenes"]):
+        return aflevering
+    scenes = []
+    for nummer, (scene, oud) in enumerate(zip(aflevering["scenes"], bewaard["scenes"])):
+        if "wissel" in scene and "vlucht" not in scene["wissel"]:
+            gemeten = round(oud["zinnen"][0]["begin"] - oud["begin"], 1)
+            scene = {**scene, "wissel": {"rust": wissel(aflevering, nummer)["rust"], **scene["wissel"], "vlucht": gemeten}}
+        scenes.append(scene)
+    return {**aflevering, "scenes": scenes}
+
+
 def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
     aflevering = lees(invoer)
     opname = BASIS / "opname" / invoer.stem
     if (opname / "tijdlijn.json").exists() and not opnieuw:
         bewaard = lees(opname / "tijdlijn.json")
-        if bewaard["vingerafdruk"] == vingerafdruk(aflevering):
+        if bewaard["vingerafdruk"] in (vingerafdruk(aflevering), vingerafdruk(met_vaste_vlucht(aflevering, bewaard))):
             wav = BASIS / "public" / "werk" / invoer.stem / "voice-over.wav"
             wav.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", opname / "voice-over.flac", "-c:a", "pcm_s16le", wav], check=True)
