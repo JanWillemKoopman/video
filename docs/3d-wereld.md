@@ -16,12 +16,21 @@ De camera vliegt in één doorlopende beweging van de hele bol naar een wereldde
 | --- | --- | --- |
 | Echte 3D-gebouwen in WebGL, met diepte, gevelstijlen, slagschaduw en een hoofdgebouw in een eigen kleur | `src/kaart/grond.ts`, voorwerp `gebouwen` | Gebruikt in `2026-12-29-v3`, met 595 gebouwen en 58.995 driehoeken op de Zuidas |
 | Gebouwen ophalen op adres, met dakvorm en hoogte | `geodata.py gebouwen`, uit 3DBAG | Werkt, alleen in Nederland |
-| Een camera die kantelt tot 60 graden en om zijn doel draait | `kanteling` en `draaiing` in `src/kaart/camera.ts` | Werkt met de hand, tot 270 meter breed. De automatische camera gebruikt het niet |
+| Een camera die kantelt tot 60 graden en om zijn doel draait | `kanteling` en `draaiing` in `src/kaart/camera.ts` | Werkt met de hand, gebruikt tot 270 meter breed. De automatische camera gebruikt het niet |
 | Rekenen met hoogte boven de grond | `bolHoog` in `src/kaart/projectie.ts` | Werkt |
 | Geen trilling op straatniveau | Elk stuk grond heeft een eigen nulpunt in kilometers | Werkt |
 | Luchtfoto's in stappen van ruim naar scherp | `geodata.py luchtfoto`, uit PDOK | Werkt, alleen in Nederland |
 | Satellietbeeld dat op tijd in de kaart oplost | `src/kaart/satellietzicht.ts` | Werkt overal, scherp tot ongeveer 4 kilometer breed |
 | Schematische gebouwen, zoals een fabriek, stadion, parlement en ambassade | `gebouwVlakken` in `src/kaart/vormen.ts` | Werkt, getekend op een canvas en zonder echte diepte |
+
+Gemeten op 31 december 2026 in de stijl NOS, 120 frames van 1080 bij 1920 in één browser, met een draai van 70 graden om de rechtbank op de Zuidas.
+
+| | Zonder gebouwen | Met 595 gebouwen |
+| --- | --- | --- |
+| Rendertijd | 5,5 s | 22,4 s |
+| Geheugen, hoogste stand | 1,8 GB | 3,1 GB |
+
+De gebouwen, de kanteling en de draai werken dus al in de huidige stijl. Een frame kost wel vier keer zoveel tijd. Wat opvalt in beeld is dat straten, water en groen ontbreken, dat de gebouwen blauwgrijs zijn in plaats van lichtgrijs en dat de schaduw hard is. Het label is nog dat van de oude voorwerpen.
 
 Het grootste gat zit tussen 4 kilometer en 300 meter buiten Nederland. Daar is nu geen kaart, geen scherp beeld en geen gebouw.
 
@@ -66,7 +75,7 @@ Een model van een recent gebouw kan zelf auteursrecht raken. In Frankrijk geldt 
 **7. Hoe blijven rendertijd en geheugen beheersbaar?**
 
 - Vooraf uitsnijden en verkleinen, niet tijdens de render. Een straal van ongeveer 800 meter met details, daarbuiten alleen blokken en daarna niets.
-- Een grens per aflevering, om te beginnen 150.000 driehoeken en 10 MB aan geodata per plek. De Zuidas zit op 58.995 driehoeken en 2,3 MB. De juiste grens volgt uit een meting.
+- Een grens per plek, om te beginnen 60.000 driehoeken en 5 MB aan geodata. De Zuidas zit met 58.995 driehoeken en 2,3 MB net op die grens.
 - Alles op één WebGL-doek, met samengevoegde gebouwen per laag. Alleen laden in het bericht waar de plek voorkomt.
 - Elke nieuwe stap wordt gemeten naast de vorige versie, met tijd en geheugen in het verslag. De render gebruikt nu al bijna 10 GB met vier browsers tegelijk op een machine van 16 GB. Daar zit dus de echte grens.
 
