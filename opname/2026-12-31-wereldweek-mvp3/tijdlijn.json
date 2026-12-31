@@ -1,0 +1,1251 @@
+{
+ "vingerafdruk": "8231e4d999c26947ae0ec697fa23116a3723d7aac571d514028db176581ddf82",
+ "stem": "Kokoro am_fenrir",
+ "duur": 89.23,
+ "intro": {
+  "begin": 0,
+  "eind": 1.7,
+  "zinnen": [
+   {
+    "tekst": "The world this week.",
+    "begin": 0.15,
+    "eind": 1.44,
+    "woorden": [
+     {
+      "woord": "The",
+      "begin": 0.2,
+      "eind": 0.25
+     },
+     {
+      "woord": "world",
+      "begin": 0.3,
+      "eind": 0.55
+     },
+     {
+      "woord": "this",
+      "begin": 0.575,
+      "eind": 0.725
+     },
+     {
+      "woord": "week.",
+      "begin": 0.775,
+      "eind": 1.3
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "cuba",
+   "begin": 1.7,
+   "eind": 21.905,
+   "zinnen": [
+    {
+     "tekst": "This is the moment American bombs hit Havana.",
+     "begin": 3.1,
+     "eind": 5.815,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 3.15,
+       "eind": 3.3
+      },
+      {
+       "woord": "is",
+       "begin": 3.35,
+       "eind": 3.45
+      },
+      {
+       "woord": "the",
+       "begin": 3.475,
+       "eind": 3.525
+      },
+      {
+       "woord": "moment",
+       "begin": 3.575,
+       "eind": 3.825
+      },
+      {
+       "woord": "American",
+       "begin": 3.875,
+       "eind": 4.325
+      },
+      {
+       "woord": "bombs",
+       "begin": 4.375,
+       "eind": 4.725
+      },
+      {
+       "woord": "hit",
+       "begin": 4.775,
+       "eind": 4.9
+      },
+      {
+       "woord": "Havana.",
+       "begin": 4.95,
+       "eind": 5.675
+      }
+     ]
+    },
+    {
+     "tekst": "They're bombs.",
+     "begin": 6.815,
+     "eind": 7.765,
+     "woorden": [
+      {
+       "woord": "They're",
+       "begin": 6.815,
+       "eind": 7.115
+      },
+      {
+       "woord": "bombs.",
+       "begin": 7.115,
+       "eind": 7.765
+      }
+     ],
+     "origineel": {
+      "beeld": "bom",
+      "taal": "Spanish"
+     }
+    },
+    {
+     "tekst": "The target was a naval shipyard.",
+     "begin": 8.115,
+     "eind": 10.09,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 8.165,
+       "eind": 8.215
+      },
+      {
+       "woord": "target",
+       "begin": 8.29,
+       "eind": 8.64
+      },
+      {
+       "woord": "was",
+       "begin": 8.69,
+       "eind": 8.84
+      },
+      {
+       "woord": "a",
+       "begin": 8.84,
+       "eind": 8.89
+      },
+      {
+       "woord": "naval",
+       "begin": 8.965,
+       "eind": 9.315
+      },
+      {
+       "woord": "shipyard.",
+       "begin": 9.39,
+       "eind": 10.015
+      }
+     ]
+    },
+    {
+     "tekst": "Trump says Cuba had a secret missile programme.",
+     "begin": 10.34,
+     "eind": 13.24,
+     "woorden": [
+      {
+       "woord": "Trump",
+       "begin": 10.39,
+       "eind": 10.665
+      },
+      {
+       "woord": "says",
+       "begin": 10.715,
+       "eind": 10.99
+      },
+      {
+       "woord": "Cuba",
+       "begin": 11.065,
+       "eind": 11.415
+      },
+      {
+       "woord": "had",
+       "begin": 11.465,
+       "eind": 11.59
+      },
+      {
+       "woord": "a",
+       "begin": 11.64,
+       "eind": 11.69
+      },
+      {
+       "woord": "secret",
+       "begin": 11.815,
+       "eind": 12.19
+      },
+      {
+       "woord": "missile",
+       "begin": 12.24,
+       "eind": 12.49
+      },
+      {
+       "woord": "programme.",
+       "begin": 12.54,
+       "eind": 13.19
+      }
+     ]
+    },
+    {
+     "tekst": "But U.S. intelligence has not confirmed that, sources told Reuters.",
+     "begin": 13.49,
+     "eind": 17.74,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 13.54,
+       "eind": 13.64
+      },
+      {
+       "woord": "U.S.",
+       "begin": 13.715,
+       "eind": 14.165
+      },
+      {
+       "woord": "intelligence",
+       "begin": 14.215,
+       "eind": 14.84
+      },
+      {
+       "woord": "has",
+       "begin": 14.89,
+       "eind": 15.053
+      },
+      {
+       "woord": "not",
+       "begin": 15.053,
+       "eind": 15.215
+      },
+      {
+       "woord": "confirmed",
+       "begin": 15.265,
+       "eind": 15.765
+      },
+      {
+       "woord": "that,",
+       "begin": 15.815,
+       "eind": 16.04
+      },
+      {
+       "woord": "sources",
+       "begin": 16.165,
+       "eind": 16.59
+      },
+      {
+       "woord": "told",
+       "begin": 16.665,
+       "eind": 16.94
+      },
+      {
+       "woord": "Reuters.",
+       "begin": 16.99,
+       "eind": 17.665
+      }
+     ]
+    },
+    {
+     "tekst": "Cuba denies it, and thousands marched in protest.",
+     "begin": 18.04,
+     "eind": 21.405,
+     "woorden": [
+      {
+       "woord": "Cuba",
+       "begin": 18.09,
+       "eind": 18.34
+      },
+      {
+       "woord": "denies",
+       "begin": 18.39,
+       "eind": 18.815
+      },
+      {
+       "woord": "it,",
+       "begin": 18.865,
+       "eind": 18.965
+      },
+      {
+       "woord": "and",
+       "begin": 19.04,
+       "eind": 19.115
+      },
+      {
+       "woord": "thousands",
+       "begin": 19.19,
+       "eind": 19.715
+      },
+      {
+       "woord": "marched",
+       "begin": 19.79,
+       "eind": 20.115
+      },
+      {
+       "woord": "in",
+       "begin": 20.165,
+       "eind": 20.265
+      },
+      {
+       "woord": "protest.",
+       "begin": 20.315,
+       "eind": 21.265
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oekraine",
+   "begin": 21.905,
+   "eind": 43.035,
+   "zinnen": [
+    {
+     "tekst": "One day before a ceasefire, Ukraine was on fire.",
+     "begin": 23.805,
+     "eind": 26.83,
+     "woorden": [
+      {
+       "woord": "One",
+       "begin": 23.855,
+       "eind": 24.005
+      },
+      {
+       "woord": "day",
+       "begin": 24.03,
+       "eind": 24.155
+      },
+      {
+       "woord": "before",
+       "begin": 24.205,
+       "eind": 24.455
+      },
+      {
+       "woord": "a",
+       "begin": 24.505,
+       "eind": 24.555
+      },
+      {
+       "woord": "ceasefire,",
+       "begin": 24.63,
+       "eind": 25.13
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 25.205,
+       "eind": 25.705
+      },
+      {
+       "woord": "was",
+       "begin": 25.755,
+       "eind": 25.88
+      },
+      {
+       "woord": "on",
+       "begin": 25.93,
+       "eind": 26.105
+      },
+      {
+       "woord": "fire.",
+       "begin": 26.18,
+       "eind": 26.755
+      }
+     ]
+    },
+    {
+     "tekst": "Russian strikes hit this kindergarten in Kyiv.",
+     "begin": 27.53,
+     "eind": 30.293,
+     "woorden": [
+      {
+       "woord": "Russian",
+       "begin": 27.58,
+       "eind": 27.93
+      },
+      {
+       "woord": "strikes",
+       "begin": 28.005,
+       "eind": 28.38
+      },
+      {
+       "woord": "hit",
+       "begin": 28.43,
+       "eind": 28.605
+      },
+      {
+       "woord": "this",
+       "begin": 28.655,
+       "eind": 28.805
+      },
+      {
+       "woord": "kindergarten",
+       "begin": 28.855,
+       "eind": 29.48
+      },
+      {
+       "woord": "in",
+       "begin": 29.53,
+       "eind": 29.63
+      },
+      {
+       "woord": "Kyiv.",
+       "begin": 29.705,
+       "eind": 30.23
+      }
+     ]
+    },
+    {
+     "tekst": "And Ukrainian drones killed 18 people in Russia.",
+     "begin": 30.543,
+     "eind": 33.705,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 30.593,
+       "eind": 30.668
+      },
+      {
+       "woord": "Ukrainian",
+       "begin": 30.692,
+       "eind": 31.267
+      },
+      {
+       "woord": "drones",
+       "begin": 31.317,
+       "eind": 31.767
+      },
+      {
+       "woord": "killed",
+       "begin": 31.843,
+       "eind": 32.117
+      },
+      {
+       "woord": "18",
+       "begin": 32.193,
+       "eind": 32.517
+      },
+      {
+       "woord": "people",
+       "begin": 32.568,
+       "eind": 32.892
+      },
+      {
+       "woord": "in",
+       "begin": 32.943,
+       "eind": 33.042
+      },
+      {
+       "woord": "Russia.",
+       "begin": 33.093,
+       "eind": 33.617
+      }
+     ]
+    },
+    {
+     "tekst": "Now there's a truce, for forty-eight hours.",
+     "begin": 34.055,
+     "eind": 36.97,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 34.105,
+       "eind": 34.33
+      },
+      {
+       "woord": "there's",
+       "begin": 34.38,
+       "eind": 34.555
+      },
+      {
+       "woord": "a",
+       "begin": 34.605,
+       "eind": 34.655
+      },
+      {
+       "woord": "truce,",
+       "begin": 34.73,
+       "eind": 35.08
+      },
+      {
+       "woord": "for",
+       "begin": 35.155,
+       "eind": 35.255
+      },
+      {
+       "woord": "forty-eight",
+       "begin": 35.355,
+       "eind": 35.88
+      },
+      {
+       "woord": "hours.",
+       "begin": 35.955,
+       "eind": 36.83
+      }
+     ]
+    },
+    {
+     "tekst": "It's just euphoria.",
+     "begin": 37.32,
+     "eind": 39.02,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 37.32,
+       "eind": 37.62
+      },
+      {
+       "woord": "just",
+       "begin": 37.62,
+       "eind": 38.07
+      },
+      {
+       "woord": "euphoria.",
+       "begin": 38.07,
+       "eind": 39.02
+      }
+     ],
+     "origineel": {
+      "beeld": "euforie",
+      "taal": "Ukrainian"
+     }
+    },
+    {
+     "tekst": "Both sides freed 1,400 prisoners in two days.",
+     "begin": 39.22,
+     "eind": 42.535,
+     "woorden": [
+      {
+       "woord": "Both",
+       "begin": 39.27,
+       "eind": 39.52
+      },
+      {
+       "woord": "sides",
+       "begin": 39.57,
+       "eind": 39.92
+      },
+      {
+       "woord": "freed",
+       "begin": 39.97,
+       "eind": 40.17
+      },
+      {
+       "woord": "1,400",
+       "begin": 40.245,
+       "eind": 40.845
+      },
+      {
+       "woord": "prisoners",
+       "begin": 40.895,
+       "eind": 41.345
+      },
+      {
+       "woord": "in",
+       "begin": 41.395,
+       "eind": 41.495
+      },
+      {
+       "woord": "two",
+       "begin": 41.545,
+       "eind": 41.695
+      },
+      {
+       "woord": "days.",
+       "begin": 41.745,
+       "eind": 42.395
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "begin": 43.035,
+   "eind": 64.89,
+   "zinnen": [
+    {
+     "tekst": "This ship caught fire near the Strait of Hormuz.",
+     "begin": 44.635,
+     "eind": 47.05,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 44.685,
+       "eind": 44.81
+      },
+      {
+       "woord": "ship",
+       "begin": 44.86,
+       "eind": 45.01
+      },
+      {
+       "woord": "caught",
+       "begin": 45.06,
+       "eind": 45.285
+      },
+      {
+       "woord": "fire",
+       "begin": 45.335,
+       "eind": 45.585
+      },
+      {
+       "woord": "near",
+       "begin": 45.61,
+       "eind": 45.71
+      },
+      {
+       "woord": "the",
+       "begin": 45.735,
+       "eind": 45.785
+      },
+      {
+       "woord": "Strait",
+       "begin": 45.835,
+       "eind": 46.085
+      },
+      {
+       "woord": "of",
+       "begin": 46.11,
+       "eind": 46.16
+      },
+      {
+       "woord": "Hormuz.",
+       "begin": 46.21,
+       "eind": 46.91
+      }
+     ]
+    },
+    {
+     "tekst": "There was a lot of fire. I told my man to go overboard.",
+     "begin": 47.35,
+     "eind": 50.7,
+     "woorden": [
+      {
+       "woord": "There",
+       "begin": 47.35,
+       "eind": 47.47
+      },
+      {
+       "woord": "was",
+       "begin": 47.47,
+       "eind": 47.57
+      },
+      {
+       "woord": "a",
+       "begin": 47.57,
+       "eind": 47.71
+      },
+      {
+       "woord": "lot",
+       "begin": 47.71,
+       "eind": 47.87
+      },
+      {
+       "woord": "of",
+       "begin": 47.87,
+       "eind": 48.09
+      },
+      {
+       "woord": "fire.",
+       "begin": 48.09,
+       "eind": 48.87
+      },
+      {
+       "woord": "I",
+       "begin": 48.87,
+       "eind": 48.97
+      },
+      {
+       "woord": "told",
+       "begin": 48.97,
+       "eind": 49.2
+      },
+      {
+       "woord": "my",
+       "begin": 49.2,
+       "eind": 49.4
+      },
+      {
+       "woord": "man",
+       "begin": 49.4,
+       "eind": 49.77
+      },
+      {
+       "woord": "to",
+       "begin": 49.77,
+       "eind": 49.97
+      },
+      {
+       "woord": "go",
+       "begin": 49.97,
+       "eind": 50.15
+      },
+      {
+       "woord": "overboard.",
+       "begin": 50.15,
+       "eind": 50.7
+      }
+     ],
+     "origineel": {
+      "beeld": "kapitein"
+     }
+    },
+    {
+     "tekst": "Iran says 13 ships hit sea mines in two nights.",
+     "begin": 50.9,
+     "eind": 54.325,
+     "woorden": [
+      {
+       "woord": "Iran",
+       "begin": 50.95,
+       "eind": 51.325
+      },
+      {
+       "woord": "says",
+       "begin": 51.375,
+       "eind": 51.6
+      },
+      {
+       "woord": "13",
+       "begin": 51.675,
+       "eind": 52.075
+      },
+      {
+       "woord": "ships",
+       "begin": 52.15,
+       "eind": 52.4
+      },
+      {
+       "woord": "hit",
+       "begin": 52.45,
+       "eind": 52.625
+      },
+      {
+       "woord": "sea",
+       "begin": 52.725,
+       "eind": 52.925
+      },
+      {
+       "woord": "mines",
+       "begin": 52.975,
+       "eind": 53.375
+      },
+      {
+       "woord": "in",
+       "begin": 53.425,
+       "eind": 53.525
+      },
+      {
+       "woord": "two",
+       "begin": 53.6,
+       "eind": 53.75
+      },
+      {
+       "woord": "nights.",
+       "begin": 53.8,
+       "eind": 54.275
+      }
+     ]
+    },
+    {
+     "tekst": "That's not confirmed, and experts suspect Iran itself.",
+     "begin": 54.625,
+     "eind": 58.1,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 54.675,
+       "eind": 54.9
+      },
+      {
+       "woord": "not",
+       "begin": 54.95,
+       "eind": 55.125
+      },
+      {
+       "woord": "confirmed,",
+       "begin": 55.175,
+       "eind": 55.75
+      },
+      {
+       "woord": "and",
+       "begin": 55.825,
+       "eind": 55.925
+      },
+      {
+       "woord": "experts",
+       "begin": 56.0,
+       "eind": 56.45
+      },
+      {
+       "woord": "suspect",
+       "begin": 56.525,
+       "eind": 56.975
+      },
+      {
+       "woord": "Iran",
+       "begin": 57.025,
+       "eind": 57.325
+      },
+      {
+       "woord": "itself.",
+       "begin": 57.375,
+       "eind": 58.025
+      }
+     ]
+    },
+    {
+     "tekst": "A fifth of the world's oil used to pass here.",
+     "begin": 58.45,
+     "eind": 60.95,
+     "woorden": [
+      {
+       "woord": "A",
+       "begin": 58.5,
+       "eind": 58.55
+      },
+      {
+       "woord": "fifth",
+       "begin": 58.625,
+       "eind": 58.825
+      },
+      {
+       "woord": "of",
+       "begin": 58.85,
+       "eind": 58.938
+      },
+      {
+       "woord": "the",
+       "begin": 58.938,
+       "eind": 59.025
+      },
+      {
+       "woord": "world's",
+       "begin": 59.075,
+       "eind": 59.425
+      },
+      {
+       "woord": "oil",
+       "begin": 59.5,
+       "eind": 59.8
+      },
+      {
+       "woord": "used",
+       "begin": 59.85,
+       "eind": 60.05
+      },
+      {
+       "woord": "to",
+       "begin": 60.075,
+       "eind": 60.125
+      },
+      {
+       "woord": "pass",
+       "begin": 60.175,
+       "eind": 60.45
+      },
+      {
+       "woord": "here.",
+       "begin": 60.5,
+       "eind": 60.875
+      }
+     ]
+    },
+    {
+     "tekst": "This year, its price rose 43 percent.",
+     "begin": 61.2,
+     "eind": 64.39,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 61.25,
+       "eind": 61.425
+      },
+      {
+       "woord": "year,",
+       "begin": 61.5,
+       "eind": 61.775
+      },
+      {
+       "woord": "its",
+       "begin": 61.85,
+       "eind": 62.0
+      },
+      {
+       "woord": "price",
+       "begin": 62.075,
+       "eind": 62.375
+      },
+      {
+       "woord": "rose",
+       "begin": 62.45,
+       "eind": 62.775
+      },
+      {
+       "woord": "43",
+       "begin": 62.875,
+       "eind": 63.375
+      },
+      {
+       "woord": "percent.",
+       "begin": 63.425,
+       "eind": 64.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elnino",
+   "begin": 64.89,
+   "eind": 88.63,
+   "zinnen": [
+    {
+     "tekst": "This isn't a lake.",
+     "begin": 66.89,
+     "eind": 67.74,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 66.94,
+       "eind": 67.09
+      },
+      {
+       "woord": "isn't",
+       "begin": 67.115,
+       "eind": 67.315
+      },
+      {
+       "woord": "a",
+       "begin": 67.34,
+       "eind": 67.39
+      },
+      {
+       "woord": "lake.",
+       "begin": 67.44,
+       "eind": 67.69
+      }
+     ]
+    },
+    {
+     "tekst": "It's a neighbourhood in Paraguay's capital.",
+     "begin": 68.09,
+     "eind": 70.29,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 68.14,
+       "eind": 68.265
+      },
+      {
+       "woord": "a",
+       "begin": 68.29,
+       "eind": 68.34
+      },
+      {
+       "woord": "neighbourhood",
+       "begin": 68.415,
+       "eind": 68.915
+      },
+      {
+       "woord": "in",
+       "begin": 68.94,
+       "eind": 69.04
+      },
+      {
+       "woord": "Paraguay's",
+       "begin": 69.09,
+       "eind": 69.64
+      },
+      {
+       "woord": "capital.",
+       "begin": 69.69,
+       "eind": 70.24
+      }
+     ]
+    },
+    {
+     "tekst": "The river is at a record high, affecting over 50,000 families.",
+     "begin": 70.64,
+     "eind": 74.653,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 70.69,
+       "eind": 70.765
+      },
+      {
+       "woord": "river",
+       "begin": 70.84,
+       "eind": 71.19
+      },
+      {
+       "woord": "is",
+       "begin": 71.24,
+       "eind": 71.34
+      },
+      {
+       "woord": "at",
+       "begin": 71.415,
+       "eind": 71.548
+      },
+      {
+       "woord": "a",
+       "begin": 71.548,
+       "eind": 71.615
+      },
+      {
+       "woord": "record",
+       "begin": 71.69,
+       "eind": 72.04
+      },
+      {
+       "woord": "high,",
+       "begin": 72.09,
+       "eind": 72.34
+      },
+      {
+       "woord": "affecting",
+       "begin": 72.415,
+       "eind": 72.815
+      },
+      {
+       "woord": "over",
+       "begin": 72.84,
+       "eind": 73.04
+      },
+      {
+       "woord": "50,000",
+       "begin": 73.115,
+       "eind": 73.79
+      },
+      {
+       "woord": "families.",
+       "begin": 73.84,
+       "eind": 74.59
+      }
+     ]
+    },
+    {
+     "tekst": "El Niño made it worse: warm Pacific water that shifts rain worldwide.",
+     "begin": 75.002,
+     "eind": 79.203,
+     "woorden": [
+      {
+       "woord": "El",
+       "begin": 75.052,
+       "eind": 75.203
+      },
+      {
+       "woord": "Niño",
+       "begin": 75.252,
+       "eind": 75.552
+      },
+      {
+       "woord": "made",
+       "begin": 75.603,
+       "eind": 75.752
+      },
+      {
+       "woord": "it",
+       "begin": 75.778,
+       "eind": 75.828
+      },
+      {
+       "woord": "worse:",
+       "begin": 75.877,
+       "eind": 76.177
+      },
+      {
+       "woord": "warm",
+       "begin": 76.302,
+       "eind": 76.603
+      },
+      {
+       "woord": "Pacific",
+       "begin": 76.653,
+       "eind": 77.052
+      },
+      {
+       "woord": "water",
+       "begin": 77.127,
+       "eind": 77.427
+      },
+      {
+       "woord": "that",
+       "begin": 77.478,
+       "eind": 77.627
+      },
+      {
+       "woord": "shifts",
+       "begin": 77.703,
+       "eind": 78.002
+      },
+      {
+       "woord": "rain",
+       "begin": 78.052,
+       "eind": 78.302
+      },
+      {
+       "woord": "worldwide.",
+       "begin": 78.353,
+       "eind": 79.127
+      }
+     ]
+    },
+    {
+     "tekst": "California is flooding too.",
+     "begin": 79.552,
+     "eind": 81.377,
+     "woorden": [
+      {
+       "woord": "California",
+       "begin": 79.603,
+       "eind": 80.302
+      },
+      {
+       "woord": "is",
+       "begin": 80.353,
+       "eind": 80.453
+      },
+      {
+       "woord": "flooding",
+       "begin": 80.528,
+       "eind": 80.853
+      },
+      {
+       "woord": "too.",
+       "begin": 80.927,
+       "eind": 81.302
+      }
+     ]
+    },
+    {
+     "tekst": "For the first time, weather has postponed the Rose Parade.",
+     "begin": 81.828,
+     "eind": 84.64,
+     "woorden": [
+      {
+       "woord": "For",
+       "begin": 81.877,
+       "eind": 81.953
+      },
+      {
+       "woord": "the",
+       "begin": 81.953,
+       "eind": 82.002
+      },
+      {
+       "woord": "first",
+       "begin": 82.052,
+       "eind": 82.302
+      },
+      {
+       "woord": "time,",
+       "begin": 82.353,
+       "eind": 82.627
+      },
+      {
+       "woord": "weather",
+       "begin": 82.703,
+       "eind": 82.927
+      },
+      {
+       "woord": "has",
+       "begin": 82.953,
+       "eind": 83.078
+      },
+      {
+       "woord": "postponed",
+       "begin": 83.153,
+       "eind": 83.677
+      },
+      {
+       "woord": "the",
+       "begin": 83.703,
+       "eind": 83.752
+      },
+      {
+       "woord": "Rose",
+       "begin": 83.802,
+       "eind": 84.078
+      },
+      {
+       "woord": "Parade.",
+       "begin": 84.127,
+       "eind": 84.603
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 85.24,
+     "eind": 86.565,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 85.278,
+       "eind": 85.478
+      },
+      {
+       "woord": "the",
+       "begin": 85.528,
+       "eind": 85.578
+      },
+      {
+       "woord": "world",
+       "begin": 85.627,
+       "eind": 85.903
+      },
+      {
+       "woord": "this",
+       "begin": 85.953,
+       "eind": 86.127
+      },
+      {
+       "woord": "week.",
+       "begin": 86.177,
+       "eind": 86.502
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 86.765,
+     "eind": 88.33,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 86.815,
+       "eind": 87.065
+      },
+      {
+       "woord": "for",
+       "begin": 87.115,
+       "eind": 87.205
+      },
+      {
+       "woord": "the",
+       "begin": 87.205,
+       "eind": 87.265
+      },
+      {
+       "woord": "next",
+       "begin": 87.315,
+       "eind": 87.565
+      },
+      {
+       "woord": "one.",
+       "begin": 87.615,
+       "eind": 88.19
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
