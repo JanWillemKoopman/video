@@ -1,0 +1,574 @@
+{
+ "van": "2026-12-25",
+ "tot": "2026-12-31",
+ "vastgelegd": "2026-12-31T10:58:00+01:00",
+ "prominentie": "telling van 544 koppen in 17 feeds op 31 december om 10.55 uur, waaronder BBC, The Guardian, Al Jazeera, The New York Times, DW, France 24, CBC, CNA, The Hindu, Africanews, CBS, NOS en UN News. Cuba 101 koppen in 15 feeds, Oekraïne en Rusland 44 in 13, Iran en Hormuz 20 in 10, Sudan 18 in 7, El Niño en de storm in Californië 15 in 9, Kasjmir 10 in 8, Jemen 6 in 4, Gaza 5 in 3, ebola 3 in 2. Feeds tonen vooral de laatste twee dagen. De dagen ervoor zijn aangevuld met Wikipedia Current events.",
+ "gekozen": [
+  "cuba",
+  "oekraine",
+  "iran",
+  "elnino"
+ ],
+ "kandidaten": [
+  {
+   "id": "cuba",
+   "onderwerp": "Verenigde Staten bombarderen de haven van Havana",
+   "datum": "2026-12-28",
+   "nieuw": "Amerikaanse F-35's bombardeerden op 28 december een marinewerf in de haven van Havana. Cuba verbrak de diplomatieke banden. Op 30 december zei president Díaz-Canel dat Cuba nooit buigt en riep de Amerikaanse ambassade Amerikanen op na te denken over vertrek.",
+   "relevantie": "Eerste rechtstreekse Amerikaanse aanval van deze omvang op Cuba in tientallen jaren. Rusland, China en ook bondgenoten van de VS plaatsen vraagtekens bij de rechtmatigheid.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike"
+    },
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko"
+    },
+    {
+     "uitgever": "UN News",
+     "url": "https://news.un.org/en/story/2026/12/1169081"
+    },
+    {
+     "uitgever": "Straits Times",
+     "url": "https://www.straitstimes.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say",
+     "herkomst": "Reuters"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 10,
+    "impact": 6,
+    "prominentie": 10,
+    "gevolgen": 10,
+    "nieuw": 10,
+    "publiek": 10
+   },
+   "reden": "Verreweg het grootste nieuws van de week, met 101 van 544 koppen in 15 van de 17 feeds."
+  },
+  {
+   "id": "elnino",
+   "onderwerp": "Sterkste El Niño in de metingen zet Paraguay onder water en bereikt Californië",
+   "datum": "2026-12-30",
+   "nieuw": "De rivier de Paraguay brak in Asunción op 25 december het record uit 1983 en steeg door tot 9,33 meter op 30 december. In heel Paraguay zijn ruim 50.000 gezinnen getroffen en 32 mensen omgekomen. In Californië is de Rose Parade voor het eerst in 137 jaar verzet vanwege het weer.",
+   "relevantie": "El Niño raakt tegelijk Zuid-Amerika, de Stille Oceaan, Zuidoost-Azië en Californië en jaagt de wereldtemperatuur op.",
+   "bronnen": [
+    {
+     "uitgever": "El Universal",
+     "url": "https://eluniversal.com.mx/mundo/paraguay-y-argentina-enfrentan-graves-inundaciones-por-el-nino-miles-de-familias-abandonan-sus-hogares",
+     "herkomst": "EFE"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific"
+    },
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo"
+    },
+    {
+     "uitgever": "HNGN",
+     "url": "https://www.hngn.com/articles/274274/20261229/paraguay-river-hits-record-floods-kill-least-28.htm"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 6,
+    "impact": 9,
+    "prominentie": 7,
+    "gevolgen": 9,
+    "nieuw": 8,
+    "publiek": 9
+   },
+   "reden": "Raakt de meeste landen tegelijk, met een gemeten record in deze week. 15 koppen in 9 feeds."
+  },
+  {
+   "id": "oekraine",
+   "onderwerp": "Nieuwjaarsbestand in Oekraïne begint na zware aanvallen en een grote gevangenenruil",
+   "datum": "2026-12-31",
+   "nieuw": "Op 30 december om 23.00 uur begon een bestand van 48 uur. De eerste nacht bleef het volgens de BBC stil. Uren eerder waren er zware aanvallen over en weer. Beide landen ruilen in twee dagen 1.400 gevangenen.",
+   "relevantie": "De grootste oorlog in Europa sinds 1945 en een proef of het door de VS bemiddelde bestand houdt.",
+   "bronnen": [
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire"
+    },
+    {
+     "uitgever": "CBC",
+     "url": "https://www.cbc.ca/news/world/ukraine-russia-ceasefire-bombardment-9.7477093"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 9,
+    "prominentie": 8,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 9
+   },
+   "reden": "Grootste oorlog in Europa sinds 1945, met een bestand dat nu loopt en de grootste ruil tot nu toe. 44 koppen in 13 feeds."
+  },
+  {
+   "id": "jemen",
+   "onderwerp": "Oorlog tussen de Houthi's en Saudi-Arabië bereikt de Rode Zee-havens",
+   "datum": "2026-12-31",
+   "nieuw": "Op 27 en 28 december vielen bij Taiz en Mocha samen tientallen doden. Op 30 en 31 december zeiden de Houthi's havens, een vliegveld en een centrale in Saudi-Arabië te hebben geraakt. Riyad kreeg opnieuw luchtalarm.",
+   "relevantie": "De Rode Zee en Saudische olie raken de wereldhandel en de energieprijs. Meer dan 450.000 mensen vluchtten sinds augustus.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station"
+    },
+    {
+     "uitgever": "UN News",
+     "url": "https://news.un.org/en/story/2026/12/1169087"
+    },
+    {
+     "uitgever": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 8,
+    "prominentie": 4,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 7
+   },
+   "reden": "Net niet. Zwaar conflict, maar met 6 koppen in 4 feeds kleiner in het wereldnieuws en volgens The Guardian een uitloper van de oorlog om Iran, die al in de selectie zit."
+  },
+  {
+   "id": "ebola",
+   "onderwerp": "Ebola in Congo passeert 14.000 besmettingen en 7.000 doden",
+   "datum": "2026-12-29",
+   "nieuw": "Op 26 december passeerde het aantal doden 7.000, op 28 december stond de teller op 14.195 bevestigde gevallen. Vier van de acht getroffen provincies halen de grens van 42 dagen zonder nieuw geval.",
+   "relevantie": "Na West-Afrika de grootste ebola-uitbraak ooit. Oorlog in het oosten houdt hem in stand en buurlanden lopen risico.",
+   "bronnen": [
+    {
+     "uitgever": "UN News",
+     "url": "https://news.un.org/en/story/2026/12/1169090"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+    },
+    {
+     "uitgever": "Ministerie van Volksgezondheid van Congo, SitRep 228",
+     "url": "https://ebola-tracker.org/reports/SITREP_MVE_228.pdf"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 10,
+    "prominentie": 4,
+    "gevolgen": 8,
+    "nieuw": 7,
+    "publiek": 8
+   },
+   "reden": "Vijfde plek. In deze montage staan op verzoek van de gebruiker de vier hoogste, zodat elk bericht meer tijd krijgt. De eerste montage bevat dit bericht wel."
+  },
+  {
+   "id": "gaza",
+   "onderwerp": "Dodental in Gaza passeert 75.000",
+   "datum": "2026-12-28",
+   "nieuw": "Het ministerie van Volksgezondheid in Gaza meldde op 28 december meer dan 75.000 doden sinds oktober 2023. Er vallen nog steeds doden.",
+   "relevantie": "Een van de meest gevolgde conflicten ter wereld, met grote gevolgen voor de verhoudingen in het Midden-Oosten.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/29/death-toll-rising-gaza-despite-change-israel-change-of-government"
+    },
+    {
+     "uitgever": "AFP via Gulf Times",
+     "url": "https://www.gulf-times.com/article/741062/region/gaza-war-death-toll-reaches-75000-health-ministry",
+     "herkomst": "AFP"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 9,
+    "prominentie": 5,
+    "gevolgen": 7,
+    "nieuw": 4,
+    "publiek": 8
+   },
+   "reden": "Net niet. De mijlpaal is groot, maar er was deze week geen omslag in de oorlog zelf."
+  },
+  {
+   "id": "sudan",
+   "onderwerp": "Sudan noemt Ethiopië een agressor en sluit de grens",
+   "datum": "2026-12-27",
+   "nieuw": "Sudan riep zijn ambassadeur terug en sloot de grens. Duizenden mensen vluchtten uit Gallabat. Ethiopië ontkent steun aan de RSF.",
+   "relevantie": "De grootste humanitaire crisis ter wereld dreigt een oorlog tussen twee landen te worden.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-cross-border-attacks"
+    },
+    {
+     "uitgever": "UN News",
+     "url": "https://news.un.org/en/story/2026/12/1169076"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 8,
+    "prominentie": 4,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 6
+   },
+   "reden": "Net niet. De beschuldiging is zwaar, maar een oorlog tussen beide staten is er nog niet. Eerste kandidaat voor volgende week."
+  },
+  {
+   "id": "servie",
+   "onderwerp": "Kandidaat van de studentenbeweging wint presidentsverkiezing in Servië",
+   "datum": "2026-12-27",
+   "nieuw": "Radomir Saičić won op 27 december met ongeveer 85 procent. De partij van Vučić boycotte de stembus en de opkomst was ongeveer een derde.",
+   "relevantie": "Eind van een tijdperk in een land tussen de EU en Rusland, gedragen door jongeren.",
+   "bronnen": [
+    {
+     "uitgever": "Deutsche Welle",
+     "url": "https://www.dw.com/en/after-sweeping-victories-serbia-s-student-list-must-now-get-to-work/a-80317128"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 5,
+    "prominentie": 4,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 7
+   },
+   "reden": "Sterk voor deze doelgroep, maar in de wereldpers klein vergeleken met de eerste vijf."
+  },
+  {
+   "id": "hasina",
+   "onderwerp": "Sheikh Hasina bij de grens van Bangladesh tegengehouden",
+   "datum": "2026-12-28",
+   "nieuw": "De afgezette premier probeerde op 28 december terug te keren en werd geweigerd. In Bangladesh wacht haar een doodvonnis.",
+   "relevantie": "Zet de verhouding tussen India en Bangladesh onder druk, samen ruim anderhalf miljard inwoners.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/28/ousted-prime-minister-sheikh-hasina-denied-entry-into-bangladesh"
+    },
+    {
+     "uitgever": "Deutsche Welle",
+     "url": "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 6,
+    "impact": 4,
+    "prominentie": 6,
+    "gevolgen": 6,
+    "nieuw": 8,
+    "publiek": 6
+   },
+   "reden": "Opvallend, maar de situatie is na de mislukte terugkeer dezelfde als ervoor."
+  },
+  {
+   "id": "iran",
+   "onderwerp": "Tankers in brand bij de Straat van Hormuz, Trump overweegt nieuwe aanvallen op Iran",
+   "datum": "2026-12-31",
+   "nieuw": "Iran meldde op 31 december dat in twee nachten dertien schepen op mijnen liepen. Een maritiem centrum spreekt van projectielen. Op 28 december kwam een Indiase zeeman om. Trump overlegde op 30 december over nieuwe aanvallen op Iran en de olieprijs steeg ruim 4 procent.",
+   "relevantie": "Voor de oorlog ging ongeveer een vijfde van de olie in de wereld door deze zeestraat. Nieuwe aanvallen raken de hele regio en de brandstofprijs overal.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports"
+    },
+    {
+     "uitgever": "Straits Times",
+     "url": "https://www.straitstimes.com/world/middle-east/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-hormuz",
+     "herkomst": "Reuters"
+    },
+    {
+     "uitgever": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 10,
+    "impact": 7,
+    "prominentie": 8,
+    "gevolgen": 9,
+    "nieuw": 9,
+    "publiek": 10
+   },
+   "reden": "Sinds gisteren veel groter geworden. Eén ontwikkeling draagt nu de week, met gevolgen voor de olieprijs op dezelfde dag. 20 koppen in 10 feeds."
+  },
+  {
+   "id": "libanon",
+   "onderwerp": "Israël valt Hezbollah in Libanon weer zwaar aan",
+   "datum": "2026-12-27",
+   "nieuw": "Israël richtte aanvallen op de militaire leiding van Hezbollah, terwijl de VN-missie zich klaarmaakt om te vertrekken.",
+   "relevantie": "Bedreigt het bestand in Libanon op het moment dat de blauwhelmen weggaan.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah"
+    },
+    {
+     "uitgever": "UN News",
+     "url": "https://news.un.org/en/story/2026/12/1169088"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 6,
+    "prominentie": 5,
+    "gevolgen": 6,
+    "nieuw": 6,
+    "publiek": 6
+   },
+   "reden": "Belangrijk, maar in de week kleiner dan Jemen en Oekraïne."
+  },
+  {
+   "id": "turkije",
+   "onderwerp": "Turkije doet Russische S-400-raketten weg voor F-35's",
+   "datum": "2026-12-30",
+   "nieuw": "Turkije zegt de Russische luchtafweer kwijt te zijn, waarmee de weg vrijkomt naar Amerikaanse F-35's.",
+   "relevantie": "Verschuift de verhouding tussen Turkije, Rusland en de NAVO.",
+   "bronnen": [
+    {
+     "uitgever": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 3,
+    "prominentie": 5,
+    "gevolgen": 7,
+    "nieuw": 7,
+    "publiek": 5
+   },
+   "reden": "Strategisch van belang, maar het gevolg voor de levering is nog niet zeker."
+  },
+  {
+   "id": "noordkorea",
+   "onderwerp": "Noord-Korea stal volgens Seoul 7 miljard dollar aan crypto",
+   "datum": "2026-12-30",
+   "nieuw": "De Zuid-Koreaanse geheime dienst noemt ongeveer 7 miljard dollar in 2026, een record. Noord-Korea ontkent.",
+   "relevantie": "Geld dat volgens de VN en Seoul naar het wapenprogramma gaat, gestolen van gebruikers over de hele wereld.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 6,
+    "impact": 4,
+    "prominentie": 5,
+    "gevolgen": 6,
+    "nieuw": 7,
+    "publiek": 8
+   },
+   "reden": "Rust op één inlichtingendienst en is geen gebeurtenis van deze week."
+  },
+  {
+   "id": "drukte",
+   "onderwerp": "Dodelijk gedrang in Nigeria en Kameroen rond Kerst",
+   "datum": "2026-12-27",
+   "nieuw": "Bij meerdere incidenten met voedseluitdeling en een concert vielen samen meer dan zeventig doden.",
+   "relevantie": "Armoede en slechte organisatie, met jongeren onder de slachtoffers.",
+   "bronnen": [
+    {
+     "uitgever": "Reuters",
+     "url": "https://www.reuters.com/world/africa/least-21-killed-cameroon-stadium-crush-ahead-concert-2026-12-27/"
+    },
+    {
+     "uitgever": "Premium Times",
+     "url": "https://www.premiumtimesng.com/news/headlines/935099-12-killed-during-stampede-as-ebonyi-residents-struggle-for-christmas-rice.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 3,
+    "impact": 7,
+    "prominentie": 4,
+    "gevolgen": 4,
+    "nieuw": 6,
+    "publiek": 5
+   },
+   "reden": "Groot leed, met vooral gevolgen in eigen land."
+  },
+  {
+   "id": "snap",
+   "onderwerp": "Snap betaalt tot 500 miljoen dollar om veiligheid van tieners",
+   "datum": "2026-12-30",
+   "nieuw": "Snap schikt met Amerikaanse staten en belooft grenzen aan het gebruik door tieners.",
+   "relevantie": "De app wordt door honderden miljoenen jongeren gebruikt.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/30/snap-agrees-to-pay-up-to-500m-over-teen-safety-and-usage-limits"
+    },
+    {
+     "uitgever": "Snap",
+     "url": "https://newsroom.snap.com/snap-attorneys-general-new-protections-for-teens-on-snapchat"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 3,
+    "impact": 5,
+    "prominentie": 5,
+    "gevolgen": 5,
+    "nieuw": 7,
+    "publiek": 9
+   },
+   "reden": "Raakt de doelgroep, maar geldt voorlopig alleen in de Verenigde Staten."
+  },
+  {
+   "id": "kasjmir",
+   "onderwerp": "Lawine bedelft een dorp in Kasjmir",
+   "datum": "2026-12-31",
+   "nieuw": "Een lawine trof op 31 december het dorp Gund Gul Sheikh in de Gurezvallei. De regeringsleider van de regio vreest ongeveer 60 doden. Lokale media melden 28 geborgen doden en 63 vermisten. Eerder deze week vielen al minstens 23 doden door de sneeuw.",
+   "relevantie": "Een van de zwaarste lawinerampen van de laatste jaren, in een betwist grensgebied tussen India en Pakistan.",
+   "bronnen": [
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir"
+    },
+    {
+     "uitgever": "Kashmir Observer",
+     "url": "https://kashmirobserver.net/2026/12/31/avalanche-wipes-out-gurez-village-63-missing/"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 2,
+    "impact": 7,
+    "prominentie": 8,
+    "gevolgen": 4,
+    "nieuw": 10,
+    "publiek": 6
+   },
+   "reden": "Breekt vandaag en staat bovenaan bij de BBC. De gevolgen blijven vooral regionaal en de aantallen veranderen nog per uur."
+  },
+  {
+   "id": "chinaauto",
+   "onderwerp": "Trump tekent een wet die Chinese auto's van de Amerikaanse markt weert",
+   "datum": "2026-12-31",
+   "nieuw": "De wet verbiedt de verkoop van Chinese auto's in de Verenigde Staten tot minstens 2042.",
+   "relevantie": "Raakt de handel tussen de twee grootste economieën en autofabrikanten over de hele wereld.",
+   "bronnen": [
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o"
+    },
+    {
+     "uitgever": "ABC News Australia",
+     "url": "https://www.abc.net.au/news/2026-12-31/trump-signs-law-banning-chinese-cars-until-2042/107548260"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 4,
+    "prominentie": 5,
+    "gevolgen": 7,
+    "nieuw": 7,
+    "publiek": 7
+   },
+   "reden": "Belangrijk voor de handel, maar er reden al bijna geen Chinese auto's in Amerika."
+  },
+  {
+   "id": "mozambique",
+   "onderwerp": "Tientallen christenen vermoord bij aanval in Mozambique",
+   "datum": "2026-12-29",
+   "nieuw": "Bij een aanval op een kerk werden volgens een bisschop en een hulporganisatie meer dan dertig mannen onthoofd. De regering bevestigde de aanvallen.",
+   "relevantie": "De opstand in Cabo Delgado is gelieerd aan IS en raakt grote gasprojecten.",
+   "bronnen": [
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o"
+    },
+    {
+     "uitgever": "CBS News",
+     "url": "https://www.cbsnews.com/news/mozambique-confirms-attacks-reported-beheadings-christians/"
+    },
+    {
+     "uitgever": "Africanews",
+     "url": "http://www.africanews.com/2026/12/30/mozambique-condemns-jihadist-attacks-following-reports-of-deadly-massacre/"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 5,
+    "impact": 7,
+    "prominentie": 3,
+    "gevolgen": 5,
+    "nieuw": 7,
+    "publiek": 5
+   },
+   "reden": "Ernstig, maar het aantal rust nog op een bisschop en een hulporganisatie en de gevolgen buiten de regio zijn beperkt."
+  },
+  {
+   "id": "bus",
+   "onderwerp": "Toeristenbus stort in ravijn in Turkije, 23 doden",
+   "datum": "2026-12-31",
+   "nieuw": "Een bus met toeristen viel bij Erzurum van een helling. 23 mensen kwamen om en 25 raakten gewond.",
+   "relevantie": "Veel slachtoffers bij een ongeluk in de vakantietijd, met nieuws in veel landen.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25"
+    },
+    {
+     "uitgever": "BBC News",
+     "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 1,
+    "impact": 5,
+    "prominentie": 6,
+    "gevolgen": 2,
+    "nieuw": 9,
+    "publiek": 4
+   },
+   "reden": "Een ongeluk zonder gevolgen buiten de streek."
+  },
+  {
+   "id": "hongarije",
+   "onderwerp": "Man schiet negenjarig Romameisje dood in Hongarije",
+   "datum": "2026-12-31",
+   "nieuw": "De politie onderzoekt of er een racistisch motief was.",
+   "relevantie": "Raakt aan geweld tegen Roma in heel Europa.",
+   "bronnen": [
+    {
+     "uitgever": "NOS",
+     "url": "https://nos.nl/l/2645966"
+    },
+    {
+     "uitgever": "Straits Times",
+     "url": "https://www.straitstimes.com/world/europe/man-shoots-dead-a-nine-year-old-roma-girl-in-hungary"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 3,
+    "impact": 4,
+    "prominentie": 2,
+    "gevolgen": 4,
+    "nieuw": 7,
+    "publiek": 5
+   },
+   "reden": "Het motief staat nog niet vast."
+  }
+ ]
+}
