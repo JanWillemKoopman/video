@@ -26,12 +26,14 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 
 | | Streven |
 | --- | --- |
-| Berichten met echte video | 4 van 4, minstens 3 |
-| Verschillende fragmenten per bericht | 2 of 3, als ze er zijn |
-| Echte video als belangrijkste beeld | 50 tot 60 procent van de nieuwstijd |
+| Berichten met echte video | 4 van 4 |
+| Verschillende fragmenten per bericht | 2 tot 4, als ze er zijn |
+| Echte video als belangrijkste beeld | 55 tot 70 procent van de nieuwstijd |
 | Eerste nieuwsbeeld van een bericht | Binnen 3 seconden |
 
 `node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Een clip kleiner dan 13 procent van het scherm telt als zichtbaar, maar niet als belangrijkste beeld.
+
+De gebruiker heeft deze waarden op 31 december 2026 bijgesteld, na de eerste aflevering met VIDEO FIRST. Het blijven richtlijnen. Een sterk bericht kan met minder video beter zijn.
 
 Haal je een waarde niet, schrijf dan in de redactie waarom. Vul het percentage nooit met beeld dat misleidt, niet klopt of niets toevoegt. Zit je erboven, controleer dan of de kaart nog genoeg uitlegt.
 
@@ -61,7 +63,7 @@ Bekijk elke clip met `bekijk --stap 0.5` en kies het stuk waarin het gebeurt.
 - **Een datum is geen bijzaak.** Is de opnamedatum onbekend, schrijf dan `Published 27 Dec`. Zegt de stem iets over vandaag, laat dan geen ouder beeld lopen alsof het van vandaag is.
 - **Monteer eerlijk.** Een snede zegt dat twee dingen bij elkaar horen. Zet nooit een oorzaak naast een gevolg dat ergens anders vandaan komt.
 
-Leg elk fragment vast met `beeld.py kandidaat`: het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen.
+Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen.
 
 ## In beeld
 
@@ -75,6 +77,7 @@ Leg elk fragment vast met `beeld.py kandidaat`: het adres, de maker, de publicat
 - De kaart blijft rondom zichtbaar en de ondertitel blijft op zijn plek. Een video vult nooit het hele scherm en wordt geen vast vlak.
 - Zet `focus` op waar het gebeurt en bekijk of niemand wordt afgesneden.
 - Een video mag met `dan` van plaats en maat veranderen en loopt dan door.
+- **Geef elk venster zijn eigen vorm.** Zet voor de stem alle vensters van de film onder elkaar. Staan er twee dezelfde na elkaar, of heeft één vorm meer dan een derde, kies dan opnieuw. De reden blijft inhoudelijk: groot voor het moment zelf en voor een gezicht, compact of naast de kaart als de plek het verhaal is, staand voor telefoonbeeld, `detail` en `kerncijfer` als één gegeven telt.
 
 **Snijden binnen één venster.** Met `knippen` op een `video` wisselt het beeld op een woord, zonder dat het venster weggaat. Zo voelt het als montage.
 
@@ -96,16 +99,47 @@ Hooguit drie sneden per venster. Elk fragment heeft zijn eigen titel, datum, `fo
 - Wissel af op inhoud: beeld, kaart, een tweede beeld, uitleg, een cijfer, terug naar beeld. Geef de vier berichten elk een andere opbouw. Drie sneden achter elkaar in het ene bericht vragen om één lang beeld in het andere.
 - Gun een gezicht rust met een `rustpunt`.
 
-## Geluid
+## Origineel geluid
 
-Een clip staat zonder geluid, tenzij het geluid zelf iets vertelt, zoals water, vuur of een menigte. Gebruik dan `bronGeluid` en geef het minstens een halve seconde zonder stem.
+Beeld met zijn eigen geluid voelt echt. Beoordeel daarom de geluidsband van elk fragment en leg met `--hoorbaar` vast wat erop staat.
 
-- Luister of lees na of er geen muziek of verslaggever in zit. Bij twijfel blijft de clip stil.
-- Houd `onderStem` rond 0.13. `python scripts/geluid.py --controle <naam>` meet of de stem overal ruim erboven blijft.
+1. **Wat staat erop.** Haal het geluid eruit, bekijk het spectrum en laat spraakherkenning meelezen. Claude kan niet luisteren, dus schrijf op wat is gemeten en wat een mens nog moet horen.
+2. **Geschikt.** Water, vuur, wind, een motor, een menigte, hulpverleners, een omhelzing. Het hoort bij precies dit beeld.
+3. **Niet geschikt.** Een nieuwslezer of verslaggever, muziek, bijna stilte. Dan blijft de clip stil. Twijfel is ook nee.
+
+Gebruik `bronGeluid` op een van deze manieren.
+
+| Manier | Hoe |
+| --- | --- |
+| Het beeld begint zelf | Laat de clip starten in de stilte vóór de zin, met een `pauze` van 0.5 tot 1 seconde in de zin ervoor |
+| Eronder | `onderStem` rond 0.13. De stem drukt het geluid vanzelf weg en het komt terug als ze zwijgt |
+| De stem zwijgt | Een `rustpunt`, of een uitspraak van een betrokkene |
+
+- Voeg nooit een geluid van een gebeurtenis toe dat niet bij de clip hoort. Bij een knal gaat het volume omlaag, niet omhoog.
+- `python scripts/geluid.py --controle <naam>` meet of de stem overal ruim erboven blijft en hoelang elk geluid vrij te horen is. De render stopt als de mix vervormt.
 - De toestemming moet ook het geluid dekken.
+
+## Uitspraken van betrokkenen
+
+Zoek bij elk bericht naar één zin van iemand die erbij was. Eén of twee per film is genoeg, drie is het meeste, en geen is beter dan een zwakke. Wat je zoekt duurt één tot vier seconden en vertelt iets wat de nieuwslezer niet kan, zoals angst, opluchting of wat iemand deed.
+
+- **Wie.** Een ooggetuige, hulpverlener, bemanningslid of woordvoerder. Liever niet een politicus die een bewering herhaalt. Geen kind en geen slachtoffer op een kwetsbaar moment.
+- **In context.** Lees wat ervoor en erna wordt gezegd. Verandert de betekenis door te knippen, gebruik de zin dan niet. Schrijf dat in `context` en de woorden in de eigen taal in `letterlijk`.
+- **Alleen wat vaststaat.** Laat spraakherkenning een vreemde taal minstens drie keer lezen, met een andere knip. Gebruik alleen de woorden die steeds terugkomen en vertaal niets wat er maar één keer uitkwam. In `2026-12-31-wereldweek-mvp3` viel zo het woord `right` weg.
+- **Vertaling.** Zet de taal in `taal`. In beeld staat dan `Translated from Spanish`. Engels krijgt `Original voice`. Laat een vertaling uit spraakherkenning nakijken door iemand die de taal spreekt, en zet dat bij de open punten.
+- **Naam en functie** staan in `titel` en `uitleg` van de clip. Is de naam onbekend, schrijf dan wat iemand is, zoals `Eyewitness in Havana`.
+
+```json
+{"tekst": "It's just euphoria.", "origineel": {"beeld": "euforie", "van": 0.6, "duur": 1.2, "taal": "Ukrainian",
+ "letterlijk": "Просто ейфорія така.", "context": "Antwoord op de vraag hoe hij zich voelt na zijn vrijlating, zin is heel gebruikt."}}
+```
+
+De nieuwslezer zwijgt dan, de clip klinkt op het niveau van de stem en de ondertitel krijgt een donkere balk met aanhalingstekens. De render stopt als de clip geen geluid heeft, te vroeg stopt of meer dan 0,12 seconde naast de ondertitel loopt.
 
 ## Teststatus
 
 Gebruikt in `2026-12-31-wereldweek`, met twaalf fragmenten in vier berichten. `knippen`, `compact` en `staand` zijn daar getest in NOS. De cijfers staan in `redactie/2026-12-31-wereldweek.md`.
 
-`npm test` bewaakt de meting, de sneden en de ritmegrens in `tests/video.test.ts`.
+Origineel geluid en drie uitspraken zijn getest in `2026-12-31-wereldweek-mvp3`, met metingen en stilstaande beelden. Of het goed klinkt, moet een mens beoordelen.
+
+`npm test` bewaakt de meting, de sneden en de ritmegrens in `tests/video.test.ts`, en de uitspraken en tijden in `tests/geluid.test.ts`.

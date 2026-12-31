@@ -60,7 +60,10 @@ if standaard:
     if "intro" in aflevering:
         # Een korte serietitel, dan de vlucht. Het nieuws zelf moet er voor de vijfde seconde zijn.
         gesproken = tijdlijn["intro"]["zinnen"]
-        toets(gesproken and gesproken[0]["begin"] <= 0.6 and eerste <= 4.5, f"de stem noemt de serie na {gesproken[0]['begin'] if gesproken else 0:.2f} s en begint na {eerste:.2f} s met het nieuws")
+        if aflevering["intro"].get("direct"):
+            toets(eerste <= 1.5, f"de film opent meteen met nieuwsbeeld en de stem begint na {eerste:.2f} s")
+        else:
+            toets(gesproken and gesproken[0]["begin"] <= 0.6 and eerste <= 4.5, f"de stem noemt de serie na {gesproken[0]['begin'] if gesproken else 0:.2f} s en begint na {eerste:.2f} s met het nieuws")
         krap = [f"{b['id']} {b['zinnen'][0]['begin'] - a['zinnen'][-1]['eind']:.2f} s" for a, b in zip(tijdlijn["scenes"], tijdlijn["scenes"][1:]) if b["zinnen"][0]["begin"] - a["zinnen"][-1]["eind"] < 1.4]
         toets(not krap, "tussen twee berichten zit steeds rust en een vlucht zonder stem" if not krap else f"te weinig ruimte voor de wissel naar {', '.join(krap)}")
     else:

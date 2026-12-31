@@ -1,6 +1,8 @@
 import {beeldgebruik, isStandaard, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
 import {kiesThema, type Themanaam} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, type Visual} from '../src/visuals/soorten.ts';
+import {meetBeeld} from '../src/beeldverdeling.ts';
+import {FPS} from '../src/maten.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
 const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
@@ -20,7 +22,7 @@ const KAART: Record<Themanaam, {regel: string; lijst: string[]}> = {
   },
 };
 
-export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = kiesThema(undefined, a)) => {
+export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = kiesThema(undefined, a), stem = '') => {
   const kaart = KAART[thema];
   const r = [`# Bronnen bij ${a.titel}`, ''];
   if (a.soort === 'demo') r.push('**Dit is een demo en geen nieuws.**', '');
@@ -48,7 +50,7 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   r.push('## Vermelding voor de beschrijving', '', 'Neem deze regels over in de beschrijving van de video.', '', '```text',
     ...gebruikt.map(({id}) => `Beeld: ${lijst[id].titel.replace(/^File:|\.\w+$/g, '')}, ${lijst[id].credit}, bewerkt. ${lijst[id].licentieUrl} ${lijst[id].bronpagina}`),
     kaart.regel, ...(geobronnen.length ? [`Detailkaart: ${geobronnen.join('. ')}.`] : []), 'Voice-over met computerstem.', '```', '');
-  r.push('## Kaart en stem', '', ...kaart.lijst, ...geobronnen.map((g) => `- ${g}`), '- Stem: Piper, computerstem', '');
+  r.push('## Kaart en stem', '', ...kaart.lijst, ...geobronnen.map((g) => `- ${g}`), `- Stem: ${stem.startsWith('Kokoro') ? `${stem}, computerstem, Apache 2.0` : 'Piper, computerstem'}`, '');
   return r.join('\n');
 };
 
@@ -83,6 +85,8 @@ export const maakStoryboard = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<
 
 /** Eén compact blok per gekozen beeld: wat het toont, waar het staat, wie het maakte en welk stuk is gebruikt. */
 export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<string, Beeldregel>, klaar: Record<string, Beeld>, publicatie: boolean, weg: string[] = []) => {
+  // De tijden komen uit dezelfde berekening als het beeld zelf, op het frame nauwkeurig. Zo klopt het verslag met wat de kijker ziet.
+  const klok = new Map(a.werkwijze === 3 ? meetBeeld(a, tijdlijn, klaar).beeldtijden.map((x) => [`${x.scene}|${x.beeld}`, x] as const) : []);
   const rijen = inBeeld(a).flatMap((s) => [...s.vensters, ...s.visuals.flatMap((x) => beeldenVan(x).map((b) => ({bij: x.bij, tot: x.tot, eerder: x.eerder, ...b, gebruik: 'beeld' as const, gebruikReden: undefined})))].map((v) => ({s, v, b: lijst[v.beeld] as Beeldregel | undefined, tijd: tijdlijn.scenes[a.scenes.indexOf(s)]})));
   const maker = (b: Beeldregel) => [b.maker, b.persbureau].filter(Boolean).join(', ') || 'maker onbekend';
   const open = rijen.filter(({v, b}, i) => v.gebruik === 'beeld' && !(b && isVrij(b) && !inConcept(klaar[v.beeld])) && rijen.findIndex((x) => x.v.beeld === v.beeld) === i);
@@ -93,17 +97,23 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
   if (weg.length) r.push('## Voorkeursbeelden die niet in beeld komen', '', ...weg.map((w) => `- ${w}`), '');
   rijen.forEach(({s, v, b, tijd}, i) => {
     if (!b || rijen.findIndex((x) => x.v.beeld === v.beeld && x.s === s) !== i) return;
-    const van = zoekMoment(tijd, v.bij) - v.eerder;
-    const tot = v.tot ? zoekMoment(tijd, v.tot) : tijd.eind;
+    const echt = klok.get(`${s.id}|${v.beeld}`);
+    const van = echt ? echt.van / FPS : zoekMoment(tijd, v.bij) - v.eerder;
+    const tot = echt ? echt.tot / FPS : v.tot ? zoekMoment(tijd, v.tot) : tijd.eind;
+    const zegt = s.zinnen.filter((z) => z.origineel?.beeld === v.beeld);
+    const klank = 'bronGeluid' in v && v.bronGeluid ? v.bronGeluid : undefined;
     r.push(`## ${s.kop ?? s.id}`, '', `- Te zien: ${b.toont ?? b.titel}`,
       `- Link: [${b.artikel ? `${b.artikel.titel}` : b.titel.replace(/^File:/, '')}](${b.bronpagina})${b.bestandsUrl && b.bestandsUrl !== b.bronpagina ? `, [direct naar het bestand](${b.bestandsUrl})` : ''}`,
       ...(b.artikel ? [`- Getoond door: ${b.artikel.uitgever}, ${datum(b.artikel.gepubliceerd)}`] : []),
+      ...(b.rechthebbende ? [`- Rechthebbende: ${b.rechthebbende}`] : []),
+      ...(b.voorwaarden ? [`- Bekende voorwaarden: ${b.voorwaarden}`] : []),
       `- Maker: ${maker(b)}${b.vroegsteBron ? `. Vroegst gevonden bron: ${b.vroegsteBron}` : ''}`,
       ...(b.soort === 'video' ? [`- Fragment: ${b.fragment ? fragmentTekst(b.fragment) : b.bewerking}`] : []),
       ...(b.locatie ? [`- Plek: ${b.locatie}`] : []),
       ...(b.verificatie ? [`- Verificatie: ${b.verificatie}`] : []),
       ...(b.archief || b.datumOpname || v.label === 'Archiefbeeld' || v.label === 'File' ? [`- Opname: ${b.datumOpname || 'datum onbekend'}${b.archief ? `. ${b.archief}` : ''}`] : []),
       `- In de film: ${van.toFixed(1)} tot ${tot.toFixed(1)} s, ${v.gebruik === 'alternatief' ? `als alternatief. ${v.gebruikReden}` : klaar[v.beeld]?.soort === 'proef' ? 'als proefvenster' : klaar[v.beeld]?.concept ? 'als gemerkt concept' : 'het beeld zelf'}`,
+      ...(b.soort === 'video' ? [`- Geluid: ${zegt.length ? `je hoort de betrokkene zelf. ${zegt.map((z) => `"${z.origineel!.letterlijk}"${z.origineel!.taal ? `, in beeld vertaald als "${z.tekst}"` : ''}. ${z.origineel!.context}`).join(' ')}` : klank ? `origineel geluid. ${b.hoorbaar ?? ''}` : `uit. ${b.hoorbaar ?? ''}`}`] : []),
       `- Waarom: ${b.reden}`, '');
   });
   return r.join('\n');

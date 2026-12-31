@@ -1,6 +1,6 @@
 import type {Tijdlijn, Woord} from './aflevering.ts';
 
-export type Ondertitel = {begin: number; eind: number; regels: Woord[][]};
+export type Ondertitel = {begin: number; eind: number; regels: Woord[][]; /** Een betrokkene zegt dit zelf. Alleen het eerste en laatste blok krijgen een aanhalingsteken. */ zelf?: {taal?: string; eerste: boolean; laatste: boolean}};
 const PER_REGEL = 27;
 type Knip = {perRegel: number; regels: 1 | 2; zwak: RegExp};
 const ZWAK = /^(de|het|een|in|van|op|en|of|te|bij|om|door|voor|met|dat|die|naar|aan|per|dan|zoals|is|zijn)$/i;
@@ -65,6 +65,7 @@ export const maakOndertitels = (tijdlijn: Tijdlijn, knip: Knip = GEWOON): Ondert
         begin: blok[0].begin,
         eind: tot < n ? w[tot].begin : zin.eind + 0.25,
         regels: inRegels(blok, knip)!,
+        ...(zin.origineel ? {zelf: {taal: zin.origineel.taal, eerste: van === 0, laatste: tot === n}} : {}),
       });
       van = tot;
     }

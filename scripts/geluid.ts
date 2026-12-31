@@ -7,7 +7,7 @@
 import {existsSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {afleveringSchema, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
-import {clipVolume, planGeluid} from '../src/geluid.ts';
+import {clipVolume, keurUitspraken, planGeluid} from '../src/geluid.ts';
 import {FPS} from '../src/maten.ts';
 
 const HZ = 48000;
@@ -42,9 +42,30 @@ export const schrijfWav = (pad: string, x: Float32Array) => {
   writeFileSync(pad, b);
 };
 
+/** Een uitspraak van een betrokkene krijgt dit niveau in dB, net onder de nieuwslezer. */
+const UITSPRAAK = -15;
+/**
+ * Brengt een uitspraak op het niveau van de stem. Alleen de uitspraak zelf, met een aanloop van een kwart seconde,
+ * want anders wordt een knal in dezelfde clip ook harder. Pieken worden zacht afgevlakt en er wordt niets toegevoegd.
+ */
+export const opStem = (x: Float32Array, van: number, duur: number): Float32Array => {
+  const [a, b, rand] = [Math.round(van * HZ), Math.min(x.length, Math.round((van + duur) * HZ)), HZ / 4];
+  let som = 0;
+  for (let i = a; i < b; i++) som += x[i] ** 2;
+  if (b <= a || !som) return x;
+  const factor = Math.min(4, 10 ** (UITSPRAAK / 20) / Math.sqrt(som / (b - a)));
+  return x.map((v, i) => {
+    const y = v * (1 + (factor - 1) * Math.max(0, Math.min(1, 1 - (a - i) / rand, 1 - (i - b) / rand)));
+    const hard = Math.abs(y);
+    return hard <= 0.6 ? y : Math.sign(y) * (0.6 + 0.25 * Math.tanh((hard - 0.6) / 0.25));
+  });
+};
+
 /** Geeft het geluidsspoor voor de film, als pad binnen public/. Zonder accenten blijft dat het spoor van scripts/spraak.py. */
 export const mengGeluid = (naam: string, a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeld> = {}): string => {
   const [plan, wav, lijst] = [planGeluid(a, tijdlijn, beelden), `werk/${naam}/montage.wav`, `public/werk/${naam}/geluid.json`];
+  const los = keurUitspraken(a, tijdlijn, plan.bronnen, beelden);
+  if (los.length) throw new Error(los.join('\n'));
   const basis = tijdlijn.mix ?? tijdlijn.audio;
   rmSync(lijst, {force: true});
   rmSync(`public/${wav}`, {force: true});

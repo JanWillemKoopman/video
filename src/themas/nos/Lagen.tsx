@@ -25,13 +25,18 @@ export const Ondertitels: React.FC<{blokken: Ondertitel[]; accent: Set<number>; 
   const nu = blokken.find((o) => f >= Math.round(o.begin * FPS) - 2 && f < Math.round(o.eind * FPS) - 2);
   if (!nu) return null;
   const woorden = nu.regels.flat();
+  const {zelf} = nu;
   return (
     <div style={{...basis, position: 'absolute', left: raster.links, width: raster.breed, top: raster.ondertitel, height: 86, display: 'flex', justifyContent: 'center'}}>
-      <div data-meet="ondertitel|ondertitel" style={{background: kleuren.wit, height: 86, padding: '0 26px', display: 'flex', alignItems: 'center', fontWeight: letter.kop, fontSize: maten.ondertitel, whiteSpace: 'pre', boxShadow: '0 2px 12px rgba(32,44,56,.16)'}}>
+      {/* Wie zelf aan het woord is, krijgt een donker vlak met aanhalingstekens. Zo is ook zonder geluid duidelijk dat de nieuwslezer zwijgt. */}
+      {zelf && <div style={{position: 'absolute', top: -34, background: kleuren.rood, color: kleuren.wit, height: 38, padding: '0 16px', display: 'flex', alignItems: 'center', fontWeight: letter.sterk, fontSize: 28, whiteSpace: 'nowrap', zIndex: 1}}>{zelf.taal ? `Translated from ${zelf.taal}` : 'Original voice'}</div>}
+      <div data-meet="ondertitel|ondertitel" style={{background: zelf ? kleuren.donker : kleuren.wit, height: 86, padding: '0 26px', display: 'flex', alignItems: 'center', fontWeight: letter.kop, fontSize: maten.ondertitel, whiteSpace: 'pre', boxShadow: '0 2px 12px rgba(32,44,56,.16)'}}>
+        {zelf?.eerste && <span style={{color: kleuren.wit}}>“</span>}
         {woorden.map((w, i) => {
           const begin = Math.round(w.begin * FPS);
-          return <span key={i} style={{color: f < begin - 1 ? '#9AA3AB' : accent.has(begin) ? kleuren.rood : kleuren.tekst}}>{i ? ' ' : ''}{w.woord}</span>;
+          return <span key={i} style={{color: zelf ? (f < begin - 1 ? '#A9B2BA' : kleuren.wit) : f < begin - 1 ? '#9AA3AB' : accent.has(begin) ? kleuren.rood : kleuren.tekst}}>{i ? ' ' : ''}{w.woord}</span>;
         })}
+        {zelf?.laatste && <span style={{color: kleuren.wit}}>”</span>}
       </div>
     </div>
   );

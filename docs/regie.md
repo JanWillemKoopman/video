@@ -80,7 +80,24 @@ Zoek eerst bewegend beeld, volgens `docs/video-first.md`. Kies het moment waarop
 - **Accenten komen vanzelf** bij een vlucht, een nieuw beeld en een getal, zie Geluid in `docs/verhaal.md`.
 - **De stem staat vooraan.** Een accent ligt duidelijk onder de stem en mag een zacht woord ernaast niet opslokken. Zet het liever iets zachter dan net hoorbaar te hard. Er is geen muziek.
 - **Een accent is vormgeving en geen bewijs.** Maak nooit een knal, brand, trein, sirene of menigte na. Bij geweld, rampen en slachtoffers blijft het moment zelf zonder accent. Een woosh voor de reis ernaartoe kan wel.
-- **Origineel geluid krijgt de ruimte.** Een clip staat normaal zonder geluid in de film. Vertelt het geluid zelf iets, zoals een uitspraak of een reactie uit de zaal, laat de stem dan even zwijgen en laat accenten daar weg. Zo houdt niemand een montagegeluid voor een opname.
+- **Origineel geluid krijgt de ruimte** en vervangt een accent. Hoe je het beoordeelt en gebruikt en hoe je een uitspraak van een betrokkene kiest, staat in `docs/video-first.md`.
+- **Muziek zit er niet in.** Echt geluid en stilte doen meer, zeker bij oorlog en slachtoffers. Wil de gebruiker het proberen, lever dan altijd ook de versie zonder.
+
+### De stem
+
+Schrijf voor het oor, dat scheelt meer dan elke instelling.
+
+- Zinnen van vijf tot twaalf woorden met één gedachte. Laat een zin aansluiten op de vorige met but, now of and, zodat de toon doorloopt.
+- Zet het nieuwe woord achteraan. Daar valt de klemtoon vanzelf.
+- Een pauze staat vóór een onthulling of na een zwaar beeld. Niet na elke zin.
+- Controleer elke naam, plaats, afkorting en elk getal. Laat spraakherkenning de stem teruglezen. Wat die verkeerd hoort, is verdacht. Wat die goed hoort, klinkt daarmee nog niet prettig.
+
+| Stem | Waar | Stand |
+| --- | --- | --- |
+| Piper | `config/stem-en.json`, de standaard | Gebruikt in alle afleveringen tot en met `2026-12-31-wereldweek` |
+| Kokoro, stem `am_fenrir` | `config/stem-en-kokoro.json`, kiezen door dat bestand in `stem` van de aflevering te zetten | Alleen in `2026-12-31-wereldweek-mvp3`. **De gebruiker moet nog kiezen** |
+
+Kokoro is gratis, draait lokaal en spreekt meer zinnen achter elkaar in, waardoor de toon meer varieert. De woordtijden zijn iets minder precies, 90 procent binnen 0,26 seconde tegen 0,15 bij Piper. Verander de standaard pas als de gebruiker dat zegt.
 
 ## Controlevragen
 

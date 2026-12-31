@@ -58,10 +58,21 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 ## Wat we altijd zien
 
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
-- Echt bewegend nieuwsbeeld is het belangrijkste beeld in ongeveer de helft van de nieuwstijd of meer. De streefwaarden staan in `docs/video-first.md`.
+- Echt bewegend nieuwsbeeld is het belangrijkste beeld in 55 tot 70 procent van de nieuwstijd. De streefwaarden staan in `docs/video-first.md`.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
 - Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
+
+## De eerste seconden
+
+Beoordeel de opening als een kijker die doorveegt. Staat er binnen één seconde iets wat je wilt zien, en weet je na drie seconden waar het over gaat?
+
+| Opening | Wat je ziet | Stand |
+| --- | --- | --- |
+| Gewoon | Serietitel met de bol, dan de vlucht. Eerste nieuwsbeeld na ongeveer 3 seconden | De standaard |
+| Direct | Nieuwsbeeld met eigen geluid vanaf het eerste frame, serienaam bovenin, de bol vliegt eronderdoor naar de plek. De stem begint na ongeveer een seconde | Proef van tien seconden. **De gebruiker moet nog kiezen** |
+
+De directe opening zet je aan met `"direct": 0.95` in `intro`. Dat is de stilte vóór de stem. De eerste visual krijgt dan `"bij": "begin"`. Hij werkt alleen als het eerste bericht een clip heeft die ook zonder uitleg spanning heeft. Verander de standaard pas als de gebruiker dat zegt.
 
 ## Een nieuwe aflevering beginnen
 
@@ -84,6 +95,7 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 5. De bronnenlijst en het beeldverslag, met wat nog toestemming vraagt.
 6. De ranglijst van het nieuws.
 7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.
+   Noem daarbij het originele geluid en de uitspraken, met tijdcode en duur.
 8. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.

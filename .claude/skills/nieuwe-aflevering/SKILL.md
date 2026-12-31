@@ -84,7 +84,7 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
 ## 2. Kandidaten met hun beeld
 
-**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. **Begin met bewegend beeld, volgens `docs/video-first.md`.** Zoek per bericht twee of drie verschillende fragmenten bij minstens vier soorten bronnen. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
+**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. **Begin met bewegend beeld, volgens `docs/video-first.md`.** Zoek per bericht twee tot vier verschillende fragmenten bij minstens vier soorten bronnen. Beoordeel van elk fragment ook het geluid en zoek naar een korte uitspraak van een betrokkene. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
 
 **Elke andere aflevering.** Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
 
@@ -142,7 +142,7 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 - Neem het onderschrift letterlijk over. Laat `--opname` weg als de opnamedatum er niet staat.
 - Kon je een clip niet bekijken, dan is het `--fragment onbekend`, of de tijdcode van de gebruiker. Hij blijft het voorkeursbeeld met een proefvenster op de geplande tijd. Zoek geen ander beeld omdat dit niet te openen of niet vrij is.
 - Heb je het bestand openbaar kunnen ophalen, zonder inlog, betaalmuur of andere blokkade te omzeilen, dan zet `--bestand` een gemerkte kopie in het concept. Die blijft in `prive/`.
-- Geef bij een clip ook `--locatie` en `--verificatie` mee, en `--geknipt` als het bestand al op maat is gesneden.
+- Geef bij een clip ook `--locatie`, `--verificatie`, `--hoorbaar` en waar bekend `--rechthebbende` en `--voorwaarden` mee, en `--geknipt` als het bestand al op maat is gesneden.
 - De status is vanzelf nog te vragen. Doe geen licentieonderzoek en vraag niets aan makers.
 - Staat het beste beeld toevallig op Wikimedia Commons of Open Beelden, gebruik dan `zoek` en `haal`. Het komt dan direct in de aflevering. Wikimedia vraagt soms minuten rust, het script wacht die af.
 - Klopt onderwerp, plaats of productversie niet aantoonbaar, kies dan een ander beeld. Een headline of getal vervangt het echte beeld niet. Bestaat er nergens passend beeld, kies dan een andere kandidaat. Bij een onderwerp van de gebruiker overleg je eerst.
@@ -194,7 +194,7 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevo
 python scripts/spraak.py afleveringen/<naam>.json
 ```
 
-- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
+- Laat `stem` weg, de instellingen in `config/stem-en.json` zijn afgestemd op dit tempo. Er is een tweede stem waar de gebruiker nog over beslist, zie De stem in `docs/regie.md`. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
 - Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
 - Het script noemt de duur per bericht en stopt boven de grens. Schrap dan inhoud.
@@ -243,7 +243,8 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Personen.** Staat iemand in `portret`, `duo` of `quote`, knip de foto dan uit met `beeld.py vrijstaand` en bekijk de randen.
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
 - **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.
-- **Origineel geluid van een clip.** Vertelt het geluid zelf iets, kies dan `video` of `audio` met `bronGeluid` en de zin ervoor een langere `pauze`. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
+- **Origineel geluid en uitspraken.** Volg `docs/video-first.md`. Een clip krijgt geluid met `bronGeluid` en een betrokkene spreekt met `origineel` op een zin. De clip moet met `--bestand` zijn vastgelegd.
+- **Opening.** Bekijk de eerste drie seconden apart, volgens De eerste seconden in `docs/format.md`.
 - **Echte video.** Draai na de stem `node scripts/beeldverdeling.ts <naam>` en los elke LET OP op, of schrijf in de redactie waarom het niet kan. Wissel fragmenten op een woord met `knippen`. Alles staat in `docs/video-first.md`.
 - **Ritme.** `render.ts` meldt per tijdcode waar iets stilvalt. Los dat op met een sterkere handeling of een kortere zin, niet met versiering.
 
@@ -284,7 +285,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 6. Werk de teststatus bij in `docs/visuals.md` en `docs/effects.md` als een vorm of effect voor het eerst in een aflevering zit. Leg een nieuwe afspraak met de gebruiker vast in het bestand waar die regel thuishoort.
 7. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
 
-Lever de film, ondertitels, bronnenlijst en het beeldverslag op. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
+Lever de film, ondertitels, bronnenlijst en het beeldverslag op. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Vergelijk drie tijden uit het beeldverslag met de film zelf. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
 
 ## 9. Beeld vrijgeven in dezelfde editie
 

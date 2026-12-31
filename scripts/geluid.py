@@ -20,6 +20,8 @@ BASIS = Path(__file__).resolve().parent.parent
 OUD = ("overgang", "detail", "onthulling", "stilval", "herstart")
 # Zoveel decibel blijft elk woord boven een accent, over het hele geluid en in het gebied waar medeklinkers zitten.
 MARGE = 9
+# Zoveel decibel mag een uitspraak van een betrokkene zachter of harder zijn dan de stem.
+ZACHTER, HARDER = 8, 5
 # Zoveel decibel blijft een effect onder de stem op hetzelfde moment.
 AFSTAND = 14
 # Hoogste piek van stem en effecten samen, zodat er niets vervormt.
@@ -180,7 +182,7 @@ def controle(naam: str) -> tuple[bool, list[str]]:
     laag = spoor - stem
     helder = _helder(stem), _helder(laag)
     # De gesproken serienaam in de intro hoort er ook bij.
-    woorden = [w for s in [lijn.get("intro", {"zinnen": []}), *lijn["scenes"]] for z in s["zinnen"] for w in z["woorden"]]
+    woorden = [w for s in [lijn.get("intro", {"zinnen": []}), *lijn["scenes"]] for z in s["zinnen"] if "origineel" not in z for w in z["woorden"]]
     norm = np.median([niveau(stem[int(w["begin"] * HZ):int(w["eind"] * HZ)]) for w in woorden])
     goed, regels = True, []
 
@@ -208,6 +210,12 @@ def controle(naam: str) -> tuple[bool, list[str]]:
         goed &= not krap
         vrij = (b["tot"] - b["frame"]) / 30 - sum(e - s for s, e in ((max(s, b["frame"]) / 30, min(e, b["tot"]) / 30) for s, e in b["stem"]))
         regels.append(f"{b['frame'] / 30:6.2f} s origineel geluid van {b['beeld']}, {vrij:.1f} s vrij van de stem{f', te hard onder {chr(44).join(krap)}' if krap else ''}")
+    # Een uitspraak van een betrokkene hoort ongeveer even hard te klinken als de nieuwslezer.
+    for z in (z for s in lijn["scenes"] for z in s["zinnen"] if "origineel" in z):
+        d = niveau(spoor[int(z["begin"] * HZ):int(z["eind"] * HZ)]) - norm
+        mis = not -ZACHTER < d < HARDER
+        goed &= not mis
+        regels.append(f"{z['begin']:6.2f} s uitspraak \"{z['tekst']}\", {d:+.0f} dB ten opzichte van de stem{', TE VER VAN DE STEM' if mis else ''}")
     return goed, regels
 
 

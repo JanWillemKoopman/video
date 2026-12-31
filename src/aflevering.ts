@@ -157,6 +157,13 @@ const geluid = z.discriminatedUnion('soort', [accent, oudGeluid]);
 const voordracht = z.union([z.enum(['vlot', 'rustig', 'gevolg']), z.number().min(0.8).max(1.25)]);
 
 export const TEKENS = ['vraag', 'klok', 'hamer', 'stem', 'vliegtuig', 'huis', 'slot', 'vink', 'kalender', 'telefoon', 'geld', 'ambassade'] as const;
+/** Een korte uitspraak van een betrokkene. `tekst` van de zin is wat er in de ondertitel staat, dus bij een andere taal de Engelse vertaling. */
+export const origineelSchema = z.object({
+  beeld: z.string().describe('de clip waarin de uitspraak te horen is'), van: z.number().min(0).default(0.15).describe('seconden in de clip waarop de uitspraak begint'),
+  duur: z.number().min(0.5).max(6).describe('seconden van de eerste tot en met de laatste klank'), taal: z.string().optional().describe('taal van de spreker, in het Engels geschreven. Alleen als de ondertitel een vertaling is'),
+  woorden: z.array(z.number().min(0)).optional().describe('begin van elk woord van de ondertitel, in seconden vanaf het begin van de uitspraak. Zonder waarde gelijk verdeeld'),
+  letterlijk: z.string().describe('wat er in de eigen taal wordt gezegd'), context: z.string().min(20).describe('waar de uitspraak vandaan komt en waarom de betekenis door het knippen niet verandert'),
+}).strict();
 const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
@@ -190,7 +197,8 @@ const basisSchema = z.object({
   slot: z.object({kop: z.string(), regel: z.string()}).optional(),
   /** De vaste opening en afsluiting van de serie, zie docs/verhaal.md. De intro duurt `aanloop` seconden, daarna vliegt de camera naar het eerste bericht. */
   intro: z.object({naam: z.string().max(40).describe('serienaam in beeld, met \n tussen de twee regels. De outro toont dezelfde naam'), regel: z.string().max(36).describe('periode van de editie, bijvoorbeeld 24\u201330 December 2026'),
-    zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat')}).optional(),
+    zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat'),
+    direct: z.number().min(0.3).max(1.5).optional().describe('de film begint meteen met het eerste nieuwsbeeld en zoveel seconden origineel geluid, daarna de stem. De serietitel staat er bovenin bij. Nog te beoordelen door de gebruiker, dus niet de standaard')}).optional(),
   outro: z.object({regel: z.string().max(60).optional().describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan. Laat hem weg als de bronnen niet in de beschrijving komen'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
@@ -224,7 +232,8 @@ const basisSchema = z.object({
       rust: z.number().min(0.3).max(2).optional().describe('zoveel seconden blijft het vorige beeld staan na de laatste zin. Zonder waarde die van het format'), vlucht: z.number().min(1).max(3).optional().describe('zoveel seconden vliegt de camera voordat de stem begint. Laat dit weg: scripts/formaat.py rekent het uit de afstand uit. Vul het alleen in bij een omschakeling die meer tijd vraagt'),
       tot: moment.optional().describe('de kop blijft staan tot dit woord. Zonder waarde ruim een seconde na het begin van de stem'),
     }).optional().describe('de vaste wissel naar dit bericht: rust, vlucht met kop, dan de stem. Hoort bij een aflevering met intro'),
-    zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen')})).min(1),
+    zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen'),
+      origineel: origineelSchema.optional().describe('deze zin zegt een betrokkene zelf. De nieuwslezer zwijgt en je hoort het geluid van de clip, zie docs/regie.md')})).min(1),
     camera: z.array(z.object({
       op: moment,
       toon: toonSchema.optional().describe('wat de kijker moet zien. scripts/camera.ts rekent daaruit "naar" en "duur" uit, zie docs/camera.md'),
@@ -463,7 +472,7 @@ export const beeldgebruik = (s: Pick<Aflevering['scenes'][number], 'vensters' | 
 export type Scene = Aflevering['scenes'][number];
 
 export type Woord = {woord: string; begin: number; eind: number};
-export type Zin = {tekst: string; begin: number; eind: number; woorden: Woord[]};
+export type Zin = {tekst: string; begin: number; eind: number; woorden: Woord[]; /** Een betrokkene zegt dit zelf. */ origineel?: {beeld: string; taal?: string}};
 export type TijdlijnScene = {id: string; begin: number; eind: number; zinnen: Zin[]};
 export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; /** De serietitel voor het eerste bericht, met de gesproken serienaam. */ intro?: {begin: number; eind: number; zinnen: Zin[]}; scenes: TijdlijnScene[]};
 

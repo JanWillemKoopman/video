@@ -26,7 +26,8 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
   const frame = (s: number) => Math.round(s * FPS);
   const klanken = a.scenes.map((s) => s.geluiden.flatMap((g) => ('sterkte' in g ? [] : [g])));
   const pad = klanken.some((k) => k.some((g) => g.actie === 'camera')) ? maakCamerapad(a, tijdlijn) : undefined;
-  const praat = tijdlijn.scenes.flatMap((s) => s.zinnen.map((z): [number, number] => [frame(z.begin), frame(z.eind)]));
+  // Bij een uitspraak van een betrokkene zwijgt de nieuwslezer, dus dan blijft de clip op volle sterkte.
+  const praat = tijdlijn.scenes.flatMap((s) => s.zinnen.filter((z) => !z.origineel).map((z): [number, number] => [frame(z.begin), frame(z.eind)]));
   const bronnen = a.scenes.flatMap((s, i) => [...s.vensters, ...s.visuals.flatMap((v) => beeldenVan(v).map((b) => ({bij: v.bij, tot: v.tot, eerder: v.eerder, ...b, visual: true})))].flatMap((v): Bronklank[] => {
     const geluid = beelden[v.beeld]?.geluid;
     if (!v.bronGeluid || !geluid) return [];
@@ -54,6 +55,21 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
   if (a.werkwijze === 3) accenten.push(...vanzelf(a, tijdlijn, accenten, bronnen));
   return {accenten, bronnen};
 };
+
+/** Zoveel seconden mag de ondertitel van een uitspraak naast het geluid lopen. */
+const NAAST = 0.12;
+/** Een uitspraak van een betrokkene klopt pas als zijn clip dan echt klinkt, op de plek waar de ondertitel hem verwacht. */
+export const keurUitspraken = (a: Aflevering, t: Tijdlijn, bronnen: Bronklank[], beelden: Record<string, Pick<Beeld, 'soort' | 'geluid'>>): string[] => a.scenes.flatMap((s, i) => s.zinnen.flatMap((z, k) => {
+  const o = z.origineel;
+  if (!o || !beelden[o.beeld] || beelden[o.beeld].soort === 'proef') return [];
+  const {begin, eind} = t.scenes[i].zinnen[k];
+  const waar = `Uitspraak "${z.tekst}" in "${s.id}"`;
+  const b = bronnen.find((x) => x.scene === s.id && x.beeld === o.beeld);
+  if (!b) return [`${waar}: clip "${o.beeld}" heeft geen geluid of geen "bronGeluid", dus er valt een stilte.`];
+  if (b.tot / FPS < eind - 0.05) return [`${waar}: clip "${o.beeld}" stopt ${(eind - b.tot / FPS).toFixed(1)} s te vroeg.`];
+  const naast = begin - b.frame / FPS - o.van;
+  return Math.abs(naast) > NAAST ? [`${waar}: de ondertitel loopt ${Math.abs(naast).toFixed(2)} s ${naast > 0 ? 'achter op' : 'voor op'} het geluid. De clip begint op ${(b.frame / FPS).toFixed(2)} s en de uitspraak ${o.van} s later. Pas "van" of de knip aan.`] : [];
+}));
 
 /** In het verhaaltemplate horen vluchten, nieuwe beelden en getallen vanzelf een zacht accent. Zelf gekozen accenten gaan voor. */
 const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[]): Accent[] => {

@@ -35,7 +35,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
-| `docs/video-first.md` | VIDEO FIRST: echt nieuwsbeeld draagt de film. Voorkeur, streefwaarden, waar je clips vindt, het fragment kiezen, maten, sneden, geluid en meting |
+| `docs/video-first.md` | VIDEO FIRST: echt nieuwsbeeld draagt de film. Voorkeur, streefwaarden, waar je clips vindt, het fragment kiezen, maten, sneden, origineel geluid, uitspraken van betrokkenen en meting |
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
@@ -75,7 +75,9 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
-- **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, in ongeveer de helft of meer van de nieuwstijd en binnen drie seconden. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
+- **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, in 55 tot 70 procent van de nieuwstijd en binnen drie seconden. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
+- **Nieuwsbeeld mag ook klinken.** Beoordeel van elke clip het eigen geluid en zoek per bericht naar een korte uitspraak van een betrokkene. Gebruik ze alleen als ze echt zijn en iets toevoegen. Zie `docs/video-first.md`.
+- **Wat de gebruiker nog moet kiezen** staat bij MVP 3 in `docs/roadmap.md`, nu de stem en de opening. Tot die keuze houdt een nieuwe aflevering de standaard.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand. Een lopende nieuwsclip telt als beweging, een foto niet.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
 - Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera. Ook de plek van namen en getallen en de overgang van satellietbeeld naar kaart gaan vanzelf, zie `docs/camera.md`.
@@ -111,7 +113,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `redactie/<naam>-longlist.json` en `-ranglijst.md` bevatten de gewogen nieuwskeuze van een internationale weekaflevering. `src/ranglijst.ts` rekent en controleert, `scripts/ranglijst.ts` maakt de tabel.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
 - `config/format.json` bevat het vaste format van de weekaflevering, per versie. `src/format.ts` en `scripts/formaat.py` lezen het. `scripts/nieuw.ts` begint er een aflevering mee.
-- `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
+- `config/stem-en.json` en `config/uitspraak-en.json` kiezen de Engelse stem en uitspraak. `config/stem-en-kokoro.json` is de tweede stem, met `scripts/kokoro.py`. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
@@ -128,7 +130,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
 - `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
 - `src/kaart/vlag.ts` tekent de uitrollende vlag en het front, `src/kaart/vlaggen.ts` bevat de vlaggen zelf. Wanneer een vlag past, staat in `docs/regie.md`.
-- `scripts/spraak.py` maakt de stem en meet de woordtijden.
+- `scripts/spraak.py` maakt de stem en meet de woordtijden. Een zin met `origineel` blijft stil, want die komt uit de clip.
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.
 - `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/schermcontrole.py` hoort daarbij en beoordeelt wat er echt op het scherm stond, met de metingen van `src/Meting.tsx`. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.

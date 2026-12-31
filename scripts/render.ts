@@ -179,7 +179,7 @@ if (values.beelden) {
     if (aflevering.regie) writeFileSync(`${uit}/${bestand}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
     const ids = [...new Set(inBeeld(aflevering).flatMap(geobestanden))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
-    writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema));
+    writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema, tijdlijn.stem));
   }
   const bewust = aflevering.scenes.flatMap((s) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie, ...v.compositie.dan].flatMap((c) => ('magBedekken' in c ? c.magBedekken : [])) : [])));
   if (meet) writeFileSync(`${uit}/${bestand}-meting.json`, JSON.stringify({naam, van: eerste, tot: eerste + totaal, fps: composition.fps, bewust: [...new Set(bewust)], frames: metingen}));

@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {beeldgebruik, type Aflevering, type Beeld} from '../src/aflevering.ts';
 import {keurRanglijst, ranglijstSchema} from '../src/ranglijst.ts';
-import {leesWav} from './geluid.ts';
+import {leesWav, opStem, schrijfWav} from './geluid.ts';
 
 /** Waar een nog niet vrijgegeven beeld staat in de toestemming. Alleen de gebruiker vraagt en krijgt die. */
 export type Toestemming = {status: 'nog te vragen' | 'gevraagd' | 'verleend' | 'geweigerd'; datum?: string; door?: string; bewijs?: string; opmerking?: string};
@@ -18,6 +18,7 @@ export type Beeldregel = {
   /** Alleen bij een gekozen beeld van een openbare bron, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
   /** Het voorkeursbeeld dat bewust plaatsmaakte voor dit beeld. */ vervangt?: {titel?: string; bronpagina?: string; credit?: string; toestemming?: Toestemming};
+  /** Wie waarschijnlijk over het beeld gaat, wat de publicatie over gebruik zegt en wat er te horen is. */ rechthebbende?: string; voorwaarden?: string; hoorbaar?: string;
   /** Waar het is opgenomen, en hoe zeker plek, datum en maker zijn. */ locatie?: string; verificatie?: string;
   toont?: string; onderschrift?: string; persbureau?: string; archief?: string; toestemming?: Toestemming;
   /** Map waarin het bestand staat, gevuld bij het lezen. */
@@ -130,6 +131,7 @@ export const bereidBeeldenVoor = (naam: string, aflevering: Aflevering, publicat
           const sporen = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', bron]).toString().trim();
           if (sporen) execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', bron, '-vn', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', '-map_metadata', '-1', `${doel}/${id}.wav`]);
           else console.log(`LET OP, clip "${id}" is zonder geluid opgeslagen, dus bronGeluid is niet te horen. Leg de clip opnieuw vast met --bestand.`);
+          for (const o of aflevering.scenes.flatMap((sc) => sc.zinnen.flatMap((z) => (z.origineel?.beeld === id ? [z.origineel] : [])))) if (sporen) schrijfWav(`${doel}/${id}.wav`, opStem(leesWav(`${doel}/${id}.wav`), o.van, o.duur));
           if (sporen) Object.assign(klaar[id], {geluid: `werk/${naam}/beeld/${id}.wav`, ...golfVan(`${doel}/${id}.wav`)});
         }
       } else {

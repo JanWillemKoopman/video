@@ -3,6 +3,7 @@ import {Easing} from 'remotion';
 import type {Aflevering, Standpunt, Tijdlijn} from '../aflevering.ts';
 import {volgMoment, zoekMoment} from '../aflevering.ts';
 import {afstand, tussen} from '../geo/rekenen.ts';
+import {DIRECT} from '../wissel.ts';
 
 export type Stand = {lon: number; lat: number; breedte: number; kanteling: number; hoogte: number; draaiing: number};
 const VAST: Record<'europa' | 'nederland', Stand> = {
@@ -98,7 +99,7 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
       const op = zoekMoment(tijdlijn.scenes[i], c.op) - c.eerder - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
       // In het vaste format duurt de vlucht precies tot de stem begint, dus de camera kan niet te vroeg of te laat zijn.
       const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin';
-      if (vlucht) c = {...c, aankomst: false, duur: tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
+      if (vlucht) c = {...c, aankomst: false, duur: !i && aflevering.intro?.direct ? DIRECT.vlucht : tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
       return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && !!scene.wissel && c.op === 'begin'};
     }),
   );

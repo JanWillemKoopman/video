@@ -19,7 +19,7 @@ import {Grondlaag, Kaart} from './Kaart.tsx';
 import {Labels} from './Labels.tsx';
 import {planLabels, samenGeplaatst} from './labels.ts';
 import {Begin, Ondertitels, Outro, Serietitel, Slot, Teken, Zones} from './Lagen.tsx';
-import {bezetTot} from '../../wissel.ts';
+import {bezetTot, DIRECT} from '../../wissel.ts';
 import {maakNadruk} from './nadruk.ts';
 import {penseel} from './objecten.ts';
 import {kleuren, letter, visualstijl} from './tokens.ts';
@@ -40,7 +40,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
   const {intro, outro} = aflevering;
   // Tot de stem aan het eerste bericht begint, is de duik naar beneden klaar en ligt de aarde voor de titel.
   const introWeg = intro ? Math.round(tijdlijn.scenes[0].zinnen[0].begin * FPS) : 0;
-  const titel = !kaal && !!intro && (f < introWeg || f >= plan.volgVan);
+  const titel = !kaal && !!intro && ((f < introWeg && !intro.direct) || f >= plan.volgVan);
   return (
     <AbsoluteFill style={{backgroundColor: proef?.grond === 'transparant' ? 'transparent' : kleuren.achtergrond}}>
       {titel && <Serietitel naam={intro.naam} regel={intro.regel} van={f < introWeg ? 0 : plan.volgVan} tot={f < introWeg ? introWeg : Infinity} />}
@@ -56,6 +56,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       <Visuals rij={visuals} stijl={visualstijl} />
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}
+      {intro?.direct && <Begin bovenregel={intro.regel} kop={intro.naam.replace('\n', ' ')} klok={false} tot={Math.round(DIRECT.titel * FPS)} />}
       {plan.koppen.map((k) => <Begin key={k.nummer} bovenregel={k.plek} kop={k.kop} klok={false} van={k.van} tot={k.tot} voortgang={k} />)}
       {proef?.ondertitel !== false && <Ondertitels blokken={ondertitels} accent={accent} van={plan.openingTot - 4} tot={plan.volgVan} />}
       {outro ? <Outro van={plan.volgVan} knopVan={plan.knopVan} regel={outro.regel} /> : <Slot van={plan.volgVan} volgnaam={aflevering.volg?.naam} />}

@@ -143,10 +143,24 @@ def blokken(beeld):
     return ~rood & ((v.mean(-1) < 90) | ((v.mean(-1) < 165) & (v.std(-1) > 5)))
 
 
+def strook(sat, vrij):
+    """
+    Een stempel op de kaart is een vlakke strook van hooguit twee blokken hoog met gewone kaart erboven en eronder. Dat is
+    vormgeving en geen satellietbeeld. Ligt er een visual tegenaan, dan kan het wel de rand van een beeld zijn en telt het mee.
+    """
+    kaart = np.pad(vrij & ~sat, ((1, 1), (0, 0)))
+    weg = np.zeros_like(sat)
+    for hoog in (1, 2):
+        for y in range(sat.shape[0] - hoog + 1):
+            weg[y:y + hoog] |= sat[y:y + hoog].all(0) & kaart[y] & kaart[y + hoog + 1]
+    return weg
+
+
 def zwevend(sat, vrij):
     """Ligt er in het midden satellietbeeld terwijl een buitenrand van het scherm kaart is? Dan is de rand van het beeld te zien."""
     if vrij.sum() < 0.25 * vrij.size:
         return False
+    sat = sat & ~strook(sat, vrij)
     midden = np.zeros_like(vrij)
     midden[10:38, 6:21] = True
     m = midden & vrij

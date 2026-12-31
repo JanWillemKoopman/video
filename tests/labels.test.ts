@@ -152,7 +152,7 @@ test('de controle op het scherm vindt fouten in metingen die niet van ons eigen 
   assert.ok(keur((f) => [['naam', 'A', 100 + f * f * 0.2, 700, 300 + f * f * 0.2, 750, 1]]).goed);
 });
 
-test('de schermcontrole herkent de rand van een satellietbeeld en laat een rood land met rust', () => {
+test('de schermcontrole herkent de rand van een satellietbeeld en laat een rood land en een stempel met rust', () => {
   const code = `
 import sys; sys.path.insert(0, 'scripts')
 import numpy as np
@@ -164,6 +164,11 @@ def met(vul):
     b = kaart.copy(); b[90:390, 50:220] = vul; return bool(zwevend(blokken(b), vrij))
 ruis = rng.normal(0, 12, (300, 170, 1))
 grens = np.zeros((300, 170, 1)); grens[::12] = -70
-print(met(np.array([70, 85, 60]) + ruis), met(np.array([165, 125, 95]) + ruis), met(np.array([243, 124, 115]) + grens), met(kaart[0, 0]))`;
-  assert.equal(spawnSync('python3', ['-c', code], {encoding: 'utf8'}).stdout.trim(), 'True True False False');
+print(met(np.array([70, 85, 60]) + ruis), met(np.array([165, 125, 95]) + ruis), met(np.array([243, 124, 115]) + grens), met(kaart[0, 0]))
+# Een groen stempel van twee blokken hoog, met een visual die bijna het hele midden bedekt.
+dicht = vrij.copy(); dicht[14:, 3:24] = False
+def strook(tot):
+    b = kaart.copy(); b[100:tot, 50:220] = (81, 155, 121); b[100:tot:4, 50:220] -= 40; return bool(zwevend(blokken(b), dicht))
+print(strook(120), strook(140))`;
+  assert.equal(spawnSync('python3', ['-c', code], {encoding: 'utf8'}).stdout.trim(), 'True True False False\nFalse True');
 });

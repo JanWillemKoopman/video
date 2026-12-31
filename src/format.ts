@@ -34,7 +34,7 @@ export const meetFormaat = (a: Aflevering, t: Tijdlijn): Meting[] => {
   const uit = [m('Hele film', t.duur, f.duur)];
   filmdelen(a, t).forEach((d, i) => {
     const s = d.tot - d.van;
-    if (d.soort === 'intro') uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws));
+    if (d.soort === 'intro') { if (!a.intro!.direct) uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws)); }
     // De eerste vlucht hoort bij het begin en wordt daar al gemeten.
     else if (d.soort === 'overgang') { if (i > 1) uit.push(m(`Overgang ${d.naam}`, s, f.overgang)); }
     else uit.push(m(d.soort === 'outro' ? 'Outro' : `Bericht ${d.naam}`, s, d.soort === 'outro' ? f.outro : f.bericht));

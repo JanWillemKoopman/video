@@ -19,7 +19,7 @@ export const DOMINANT = 0.13;
 type Fragment = {beeld: string; van: number; tot: number; label?: string};
 export type Verdeling = {
   duur: number; nieuws: number; seconden: Record<Wat, number>; /** Video die ergens staat, ook klein. */ videoZichtbaar: number; archief: number; /** Tijd dat een clip op zijn laatste frame stilstaat. */ stil: number;
-  aandeelFilm: number; aandeelNieuws: number; eerste: number; langsteZonder: {duur: number; van: number}; fragmenten: Fragment[];
+  aandeelFilm: number; aandeelNieuws: number; eerste: number; langsteZonder: {duur: number; van: number}; fragmenten: Fragment[]; /** Wanneer elk beeld echt te zien is, in frames van de film. Ook foto's. */ beeldtijden: {scene: string; beeld: string; van: number; tot: number}[];
   berichten: {id: string; video: number; duur: number; fragmenten: string[]; /** Seconden na de eerste gesproken letter tot er video staat. */ na: number | undefined}[];
 };
 
@@ -33,6 +33,10 @@ export const meetBeeld = (a: Aflevering, t: Tijdlijn, beelden: Beelden, lengtes:
   const fragmenten = rijen.flatMap((rij, i) => rij.flatMap((r) => r.v.soort !== 'video' ? [] : beeldenVan(r.v).map((b, k): Fragment => ({
     beeld: b.beeld, label: b.label, van: k ? Math.round((zoekMoment(t.scenes[i], b.bij!) - KNIP_EERDER) * FPS) : r.van, tot: Math.min(r.tot, b.tot && k < beeldenVan(r.v).length - 1 ? Math.round((zoekMoment(t.scenes[i], b.tot) - KNIP_EERDER) * FPS) : r.tot),
   }))));
+  const beeldtijden = rijen.flatMap((rij, i) => rij.flatMap((r) => beeldenVan(r.v).map(({beeld}) => {
+    const {van, tot} = fragmenten.find((x) => x.beeld === beeld && x.van >= r.van && x.van < r.tot) ?? r;
+    return {scene: a.scenes[i].id, beeld, van, tot};
+  })));
   const per: Wat[] = [];
   let zichtbaar = 0;
   for (let f = 0; f < eind; f++) {
@@ -49,7 +53,7 @@ export const meetBeeld = (a: Aflevering, t: Tijdlijn, beelden: Beelden, lengtes:
   let langste = {duur: 0, van: 0};
   for (let f = begin, start = begin; f <= slot; f++) if (f === slot || per[f] === 'video') { if (f - start > langste.duur * FPS) langste = {duur: (f - start) / FPS, van: start / FPS}; start = f + 1; }
   return {
-    duur: eind / FPS, nieuws: (slot - begin) / FPS, videoZichtbaar: zichtbaar / FPS, fragmenten, langsteZonder: langste,
+    duur: eind / FPS, nieuws: (slot - begin) / FPS, videoZichtbaar: zichtbaar / FPS, fragmenten, beeldtijden, langsteZonder: langste,
     seconden: {video: tel('video'), foto: tel('foto'), 'grafiek en tekst': tel('grafiek en tekst'), kaart: tel('kaart'), titel: tel('titel')},
     archief: fragmenten.filter((x) => x.label === 'File').reduce((n, x) => n + (x.tot - x.van) / FPS, 0),
     stil: fragmenten.reduce((n, x) => n + Math.max(0, x.tot - x.van - (lengtes[x.beeld] ?? Infinity)) / FPS, 0),
@@ -68,8 +72,9 @@ export const beeldvragen = (a: Aflevering, m: Verdeling): string[] => {
   if (!doel) return [];
   const uit: string[] = [];
   const met = m.berichten.filter((b) => b.video > 0).length;
-  if (m.aandeelNieuws < doel.videoAandeel[0]) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Het streven is ${100 * doel.videoAandeel[0]} tot ${100 * doel.videoAandeel[1]}%. Is er per bericht in de lokale taal gezocht?`);
-  if (met < doel.berichtenMetVideo) uit.push(`Maar ${met} berichten hebben echt nieuwsbeeld. Het streven is alle ${m.berichten.length} en minstens ${doel.berichtenMetVideo}.`);
+  if (m.aandeelNieuws < doel.videoAandeel[0]) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Het streven is ${Math.round(100 * doel.videoAandeel[0])} tot ${Math.round(100 * doel.videoAandeel[1])}%. Is er per bericht in de lokale taal gezocht?`);
+  if (m.aandeelNieuws > doel.videoAandeel[1] + 0.05) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Legt de kaart nog genoeg uit?`);
+  if (met < doel.berichtenMetVideo) uit.push(`Maar ${met} van de ${m.berichten.length} berichten hebben echt nieuwsbeeld. Het streven is ${doel.berichtenMetVideo}.`);
   for (const b of m.berichten) {
     if (b.na === undefined) uit.push(`"${b.id}" heeft geen echt nieuwsbeeld. Leg in de redactie vast waar er is gezocht.`);
     else {

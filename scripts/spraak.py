@@ -1,4 +1,4 @@
-"""Maakt met Piper de voice-over en meet per woord wanneer het klinkt.
+"""Maakt met Piper of Kokoro de voice-over en meet per woord wanneer het klinkt.
 
     python scripts/spraak.py afleveringen/<naam>.json
 
@@ -65,7 +65,11 @@ def kaal(woord: str) -> str:
 def spreekvorm(woord: str, lijst: dict) -> str:
     """Vervangt een woord door de uitgesproken vorm, leestekens blijven staan."""
     kern = kaal(woord)
-    return woord.replace(kern, lijst[kern], 1) if kern in lijst else woord
+    if kern not in lijst:
+        return woord
+    vorm = woord.replace(kern, lijst[kern], 1)
+    # Een losse dubbele punt na een eigen uitspraak leest espeak voor als "colon". Een komma geeft dezelfde adem.
+    return re.sub(r"\]\][:;]$", "]],", vorm)
 
 
 def foneemgroepen(uitlijning):
@@ -167,11 +171,11 @@ def verdeel(woorden: list[str], groepen, stem, vormen: list[str]):
 
 def vingerafdruk(aflevering: dict) -> str:
     """Alles in de aflevering zelf wat je hoort van de stem. Beeld, camera en geluidseffecten tellen niet mee."""
-    zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk") if k in z}
+    zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk", "origineel") if k in z}
     # De tijd van een wissel zit in de stem zelf. Afleveringen zonder intro en wissels houden hun oude vingerafdruk.
     tijd = lambda i, s: {"wissel": list(wissel(aflevering, i).values())} if "wissel" in s else {}
     deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
-            **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}),
+            **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}), **({"direct": aflevering["intro"]["direct"]} if aflevering.get("intro", {}).get("direct") else {}),
             "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **tijd(i, s), "zinnen": [zin(z) for z in s["zinnen"]]} for i, s in enumerate(aflevering["scenes"])]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -239,82 +243,110 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
             return rond_af(invoer, aflevering, bewaard["stem"], bewaard["scenes"], bewaard["duur"], vast, True, bewaard.get("intro"))
         print("LET OP, de gesproken tekst is veranderd sinds de stem is vastgelegd. Er komt een nieuwe stem. Leg die met --vast opnieuw vast.")
 
-    import onnxruntime
-    from piper_tts import PiperVoice
-    from piper_tts.config import SynthesisConfig
-
     staart = "-en" if aflevering.get("taal") == "en" else ""
-    instelling = {**lees(BASIS / "config" / f"stem{staart}.json"), **aflevering.get("stem", {})}
-    uitspraak = {**lees(BASIS / "config" / f"uitspraak{staart}.json"), **aflevering.get("uitspraak", {})}
+    eigen_stem = aflevering.get("stem", {})
+    # Welke stem standaard spreekt, staat in config/stem-en.json. Een aflevering die "motor" noemt, begint bij het bestand van die motor.
+    bestand = f"stem{staart}-{eigen_stem['motor']}.json" if eigen_stem.get("motor", "piper") != "piper" else f"stem{staart}.json"
+    instelling = {**lees(BASIS / "config" / bestand), **eigen_stem}
+    uitspraak = {**lees(BASIS / "config" / f"uitspraak{staart}.json"), **instelling.get("uitspraak", {}), **aflevering.get("uitspraak", {})}
     werk = BASIS / "public" / "werk" / invoer.stem
     werk.mkdir(parents=True, exist_ok=True)
 
-    model = haal_stem(instelling)
-    # Vaste toevalsreeks vóór het laden, zodat dezelfde tekst steeds dezelfde audio geeft.
-    onnxruntime.set_seed(instelling["toevalsgetal"])
-    stem = PiperVoice.load(str(model), include_alignments=True)
-    opties = SynthesisConfig(
-        length_scale=instelling["tempo"],
-        noise_scale=instelling["variatie"],
-        noise_w_scale=instelling["ritmevariatie"],
-        normalize_audio=False,
-    )
-    hz = stem.config.sample_rate
-    stil = lambda s: np.zeros(int(s * hz), np.float32)
-
     segmenten, waarschuwing = [], []
+    kokoro = instelling.get("motor", "piper") == "kokoro"
+    tempo = lambda zin: instelling["tempo"] * (1 if (z := zin.get("voordracht")) is None else VOORDRACHT[z] if isinstance(z, str) else z)
+    if kokoro:
+        from kokoro import HZ as hz, Kokoro, blokken
+        stem = Kokoro(instelling)
+    else:
+        import onnxruntime
+        from piper_tts import PiperVoice
+        from piper_tts.config import SynthesisConfig
+        model = haal_stem(instelling)
+        # Vaste toevalsreeks vóór het laden, zodat dezelfde tekst steeds dezelfde audio geeft.
+        onnxruntime.set_seed(instelling["toevalsgetal"])
+        stem = PiperVoice.load(str(model), include_alignments=True)
+        hz = stem.config.sample_rate
+    stil = lambda s: np.zeros(int(s * hz), np.float32)
+    vormen_van = lambda zin: [spreekvorm(w, {**uitspraak, **zin.get("uitspraak", {})}) for w in zin["tekst"].split()]
 
-    def spreek(zin: dict) -> tuple[np.ndarray, list]:
-        """Spreekt één zin in. Geeft het geluid en per woord het begin en eind in samples."""
-        tekst = zin["tekst"]
-        woorden = tekst.split()
-        lijst = {**uitspraak, **zin.get("uitspraak", {})}
-        vormen = [spreekvorm(w, lijst) for w in woorden]
-        zegwijze = zin.get("voordracht")
-        eigen = opties if zegwijze is None else SynthesisConfig(
-            length_scale=instelling["tempo"] * (VOORDRACHT[zegwijze] if isinstance(zegwijze, str) else zegwijze),
-            noise_scale=instelling["variatie"],
-            noise_w_scale=instelling["ritmevariatie"],
-            normalize_audio=False,
-        )
-        delen = list(stem.synthesize(" ".join(vormen), eigen, include_alignments=True))
-        uitlijning = [u for d in delen for u in d.phoneme_alignments]
-        audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
-        groepen, schuif = [], 0
-        for d in delen:
-            groepen += [(a + schuif, b + schuif, k) for a, b, k in foneemgroepen(d.phoneme_alignments)]
-            schuif += len(d.audio_float_array)
-        tijden, exact = verdeel(woorden, groepen, stem, vormen)
+    def werk_af(zin: dict, audio: np.ndarray, groepen: list, voor_grens: int = 0, na_grens: int | None = None) -> tuple[np.ndarray, list]:
+        """Zet de woorden op de klok, geeft nadruk en knipt de stilte van het model weg. Geeft het geluid en per woord het begin en eind in samples."""
+        woorden = zin["tekst"].split()
+        tijden, exact = verdeel(woorden, groepen, stem, vormen_van(zin))
         if not exact:
-            waarschuwing.append(tekst)
+            waarschuwing.append(zin["tekst"])
         for w, (a, b) in zip(woorden, tijden):
             if kaal(w) in zin.get("nadruk", []):
                 zacht = int(0.03 * hz)
                 bult = np.interp(np.arange(len(audio)), [a - zacht, a + zacht, b - zacht, b + zacht], [0, NADRUK, NADRUK, 0])
                 audio = audio * (10 ** (bult / 20)).astype(np.float32)
         # Stilte die het model zelf voor en na de zin zet inkorten; wij bepalen de pauze.
-        voor, na = max(0, tijden[0][0] - int(0.05 * hz)), min(len(audio), tijden[-1][1] + int(0.14 * hz))
+        voor, na = max(voor_grens, tijden[0][0] - int(0.05 * hz)), min(len(audio) if na_grens is None else na_grens, tijden[-1][1] + int(0.14 * hz))
         audio = audio[voor:na].copy()
         rand = int(0.012 * hz)
         audio[:rand] *= np.linspace(0, 1, rand)
         audio[-rand:] *= np.linspace(1, 0, rand)
         return audio, [(w, a - voor, b - voor) for w, (a, b) in zip(woorden, tijden)]
 
-    def op_klok(tekst: str, audio: np.ndarray, woorden: list, plek: int) -> dict:
+    def spreek(zin: dict) -> tuple[np.ndarray, list]:
+        """Eén zin met Piper."""
+        opties = SynthesisConfig(length_scale=tempo(zin), noise_scale=instelling["variatie"], noise_w_scale=instelling["ritmevariatie"], normalize_audio=False)
+        delen = list(stem.synthesize(" ".join(vormen_van(zin)), opties, include_alignments=True))
+        audio = np.concatenate([d.audio_float_array for d in delen]).astype(np.float32)
+        groepen, schuif = [], 0
+        for d in delen:
+            groepen += [(a + schuif, b + schuif, k) for a, b, k in foneemgroepen(d.phoneme_alignments)]
+            schuif += len(d.audio_float_array)
+        return werk_af(zin, audio, groepen)
+
+    def origineel(zin: dict) -> tuple[np.ndarray, list]:
+        """Een uitspraak van een betrokkene. De nieuwslezer zwijgt, het geluid komt uit de clip zelf, zie src/geluid.ts."""
+        o = zin["origineel"]
+        woorden = zin["tekst"].split()
+        begin = o.get("woorden") or list(np.linspace(0, o["duur"], len(woorden), endpoint=False))
+        if len(begin) != len(woorden):
+            raise SystemExit(f"Uitspraak \"{zin['tekst']}\": {len(begin)} woordtijden bij {len(woorden)} woorden.")
+        tijden = [*begin, o["duur"]]
+        return stil(o["duur"]), [(w, int(tijden[i] * hz), int(tijden[i + 1] * hz)) for i, w in enumerate(woorden)]
+
+    def spreek_alles(zinnen: list[dict]) -> list[tuple[np.ndarray, list]]:
+        """Alle zinnen van een bericht. Piper doet ze los, Kokoro zoveel mogelijk achter elkaar zodat de toon doorloopt."""
+        if not kokoro:
+            return [origineel(z) if "origineel" in z else spreek(z) for z in zinnen]
+        uit: list = [origineel(z) if "origineel" in z else None for z in zinnen]
+        teksten = [" ".join(vormen_van(z)) for z in zinnen]
+        lengtes = [10 ** 6 if "origineel" in z else len("".join("".join(x) for x in stem.phonemize(t))) for z, t in zip(zinnen, teksten)]
+        for blok in blokken(lengtes, [tempo(z) for z in zinnen]):
+            if uit[blok[0]] is not None:
+                continue
+            audio, groepen = stem.spreek([teksten[i] for i in blok], tempo(zinnen[blok[0]]))
+            # Tussen twee zinnen ligt de knip halverwege de adem van het model.
+            knip = [0, *((groepen[k][-1][1] + groepen[k + 1][0][0]) // 2 for k in range(len(blok) - 1)), len(audio)]
+            for k, i in enumerate(blok):
+                uit[i] = werk_af(zinnen[i], audio, groepen[k], knip[k], knip[k + 1])
+        return uit
+
+    def op_klok(tekst: str, audio: np.ndarray, woorden: list, plek: int, bite: dict | None = None) -> dict:
         return {
             "tekst": tekst,
             "begin": round(plek / hz, 3),
             "eind": round(plek / hz + len(audio) / hz, 3),
             "woorden": [{"woord": w, "begin": round((plek + a) / hz, 3), "eind": round((plek + b) / hz, 3)} for w, a, b in woorden],
+            **({"origineel": {k: bite[k] for k in ("beeld", "taal") if k in bite}} if bite else {}),
         }
 
     stukken, intro = [stil(aflevering.get("aanloop", 0.6))], None
     if "intro" in aflevering:
         # De intro duurt zo lang als "aanloop" en nooit korter dan de gesproken serienaam.
         intro = {"begin": 0, "eind": 0, "zinnen": []}
-        if zegt := aflevering["intro"].get("zegt"):
+        direct = aflevering["intro"].get("direct")
+        if direct:
+            # Het eerste nieuwsbeeld staat er meteen. De serienaam wordt niet uitgesproken.
+            stukken = []
+        elif zegt := aflevering["intro"].get("zegt"):
             voor = stil(0.15)
-            audio, woorden = spreek({"tekst": zegt})
+            audio, woorden = spreek_alles([{"tekst": zegt}])[0]
             stukken = [voor, audio, stil(max(0.25, aflevering.get("aanloop", 0.6) - (len(voor) + len(audio)) / hz))]
             intro["zinnen"].append(op_klok(zegt, audio, woorden, len(voor)))
         intro["eind"] = round(sum(map(len, stukken)) / hz, 3)
@@ -324,13 +356,12 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
         zinnen = []
         if "wissel" in scene:
             # De camera vliegt en de kop komt op. Pas daarna begint de stem aan het nieuwe bericht.
-            stukken.append(stil(wissel(aflevering, nummer)["vlucht"]))
+            stukken.append(stil((aflevering["intro"].get("direct") if nummer == 0 else None) or wissel(aflevering, nummer)["vlucht"]))
             plek += len(stukken[-1])
         volgende = aflevering["scenes"][nummer + 1] if nummer + 1 < len(aflevering["scenes"]) else {}
-        for nr, zin in enumerate(scene["zinnen"]):
-            audio, woorden = spreek(zin)
+        for nr, (zin, (audio, woorden)) in enumerate(zip(scene["zinnen"], spreek_alles(scene["zinnen"]))):
             stukken.append(audio)
-            zinnen.append(op_klok(zin["tekst"], audio, woorden, plek))
+            zinnen.append(op_klok(zin["tekst"], audio, woorden, plek, zin.get("origineel")))
             plek += len(audio)
             pauze = zin.get("pauze", instelling["pauzeTussenZinnen"])
             if nr == len(scene["zinnen"]) - 1:
@@ -349,6 +380,12 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
         f.setframerate(hz)
         f.writeframes((geluid * 32767).astype(np.int16).tobytes())
     # Vaste versterking naar het doelniveau, zonder vervorming van de dynamiek.
+    # "klank" is een lichte afwerking, bijvoorbeeld een laagafkap en een zachte compressor. Zonder die regel verandert er niets.
+    if klank := instelling.get("klank"):
+        kaal_wav = ruw.with_name("kaal.wav")
+        ruw.rename(kaal_wav)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", kaal_wav, "-af", klank, "-c:a", "pcm_s16le", ruw], check=True)
+        kaal_wav.unlink()
     lufs = meet_lufs(ruw)
     winst = instelling["doelLufs"] - lufs
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruw, "-af",
@@ -357,7 +394,7 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
 
     for zin in waarschuwing:
         print(f"Let op, woordtijden geschat in plaats van gemeten: {zin}")
-    rond_af(invoer, aflevering, instelling["stem"], segmenten, round(len(geluid) / hz, 3), vast, False, intro)
+    rond_af(invoer, aflevering, f"Kokoro {instelling['stem']}" if kokoro else instelling["stem"], segmenten, round(len(geluid) / hz, 3), vast, False, intro)
 
 
 def meet_lufs(pad: Path) -> float:

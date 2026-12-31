@@ -20,6 +20,27 @@
         "intro": {"plaats": [-55, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69},
         "outro": {"plaats": [18, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69}
       }
+    },
+    {
+      "versie": 2,
+      "serie": ["The World", "This Week"],
+      "zegt": "The world this week.",
+      "slotzin": "That's the world this week.",
+      "volgzin": "Follow for the next one.",
+      "bronregel": "Sources in the description",
+      "berichten": 4,
+      "duur": {"min": 80, "doel": 85, "max": 90},
+      "bericht": {"min": 16, "max": 22},
+      "titel": {"min": 1.5, "max": 2, "gewoon": 1.7},
+      "nieuws": {"min": 2.5, "max": 3.3},
+      "overgang": {"min": 1.5, "max": 2, "eerste": 1.4, "rust": 0.5},
+      "outro": {"min": 3.5, "max": 4.5, "eerder": 0.5, "uitloop": 0.9},
+      "beeld": {"videoAandeel": [0.55, 0.7], "berichtenMetVideo": 4, "fragmenten": 2, "eersteBeeld": 3},
+      "stand": {
+        "van": {"plaats": [0, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.67},
+        "intro": {"plaats": [-55, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69},
+        "outro": {"plaats": [18, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69}
+      }
     }
   ]
 }
