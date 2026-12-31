@@ -30,7 +30,7 @@ export const Labels: React.FC<{labels: Label[]; lens: Lens}> = ({labels, lens}) 
     return (
       <div key={l.id} style={{position: 'absolute', left: 0, top: 0, opacity: op, fontFamily: letter.familie, whiteSpace: 'nowrap'}}>
         {(actief || l.soort === 'contextstad') && <div style={{position: 'absolute', transform: `translate(${q.punt[0]}px, ${q.punt[1]}px)`}}>{actief && <div data-meet={`stip|${l.naam}`} style={{position: 'absolute', left: -9, top: -9, width: 18, height: 18}} />}<Stip hoofdstad={l.hoofdstad} actief={actief} ring={(f - van) / 26} /></div>}
-        {(l.lijn || (l.soort === 'land' && Math.hypot(mx - q.punt[0], my - q.punt[1]) > (l.klein ? 60 : 170))) && (
+        {!l.eigen && (l.lijn || (l.soort === 'land' && Math.hypot(mx - q.punt[0], my - q.punt[1]) > (l.klein ? 60 : 170))) && (
           <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><line x1={q.punt[0]} y1={q.punt[1]} x2={mx} y2={my} stroke={kleuren.tekst} strokeWidth={2.5} /><circle cx={q.punt[0]} cy={q.punt[1]} r={5} fill={kleuren.tekst} /></svg>
         )}
         <div style={{position: 'absolute', left: 0, top: 0, transform: `translate(${mx}px, ${my + (1 - p) * 14}px) translate(-50%, -50%)`}}>

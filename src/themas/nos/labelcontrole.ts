@@ -10,7 +10,7 @@ import {maakNadruk} from './nadruk.ts';
 
 /**
  * Kijkt vóór de render of elke naam en elk getal een plek heeft gekregen. Dit is dezelfde plaatsing als in de film. Of het er op het
- * scherm ook echt zo uitziet, meet scripts/schermcontrole.ts daarna los hiervan in de gerenderde film.
+ * scherm ook echt zo uitziet, meet scripts/schermcontrole.py daarna los hiervan in de gerenderde film.
  */
 export type Labeluitslag = {fouten: string[]; waarschuwingen: string[]; plan: Labelplan};
 export const controleerLabels = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bestanden, beelden: Beelden): Labeluitslag | null => {

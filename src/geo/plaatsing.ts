@@ -16,8 +16,11 @@ export type Rang = 0 | 1 | 2 | 3;
 const GEWICHT = [6, 3, 1.2, 0.4];
 /** Zoveel frames geldt een label als net genoemd. Dan is het verlies groter als het wegvalt. */
 const NET_GENOEMD = 75;
+/** Wat het kost om een stip of het eind van een lijn te bedekken, en om van kant te wisselen als dezelfde naam opnieuw begint. */
+const STIP = 1.4;
+const WISSEL = 12;
 
-export type Moment = {f: number; /** Hier mag nooit een label over. */ hard: Doos[]; /** Liever niet, zoals een lijn of voorwerp. */ zacht: Doos[]};
+export type Moment = {f: number; /** Hier mag nooit een label over. */ hard: Doos[]; /** Liever niet, zoals een lijn of voorwerp. */ zacht: Doos[]; /** Waar een lijn begint en eindigt. Bedek je dat, dan is niet te zien waar hij heen gaat. */ einden?: [number, number][]};
 export type Stuk = {
   id: string; naam: string; rang: Rang; van: number; tot: number; kanten: Kant[];
   /** Waar het label op moment i staat. Null als zijn plek dan niet in beeld is. */ doos: (i: number, kant: Kant, nr: number) => Doos | null;
@@ -31,6 +34,8 @@ export type Geplaatst = {stuk: Stuk; kant: Kant; nr: number; beurten: [number, n
 export const raakt = (a: Doos, b: Doos, lucht = LUCHT) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
 const deel = (a: Doos, b: Doos) => (Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))) / Math.max(1, (a[2] - a[0]) * (a[3] - a[1]));
 
+/** Ligt een label over een stip op de kaart? */
+const opStip = (d: Doos, [x, y]: [number, number]) => raakt(d, [x - 12, y - 12, x + 12, y + 12], 4);
 /** Loopt de lijn van een label naar zijn plek door een ander label heen? */
 const door = ({d: [dx, dy], lijn}: Kant, d: Doos, ander: Doos): boolean => {
   if (!lijn) return false;
@@ -78,6 +83,8 @@ export const plaats = (stukken: Stuk[], momenten: Moment[]): Geplaatst[] => {
       if (!d || m.hard.some((h) => raakt(d, h, KRAP))) { som += r.weegt(r.a + j); return; }
       if (r.s.klein && Math.abs(r.s.kanten[k].d[0]) < d[2] - d[0] && Math.abs(r.s.kanten[k].d[1]) < 60) som += 0.7;
       for (const z of m.zacht) som += 0.6 * deel(d, z);
+      const p = r.punten[j];
+      for (const e of m.einden ?? []) if (!(p && Math.hypot(p[0] - e[0], p[1] - e[1]) < 20) && opStip(d, e)) som += STIP;
     });
     r.eigen.set(k, som);
     return som;
@@ -91,21 +98,24 @@ export const plaats = (stukken: Stuk[], momenten: Moment[]): Geplaatst[] => {
       // Een lijn die achter een ander label verdwijnt, wijst naar het verkeerde.
       if (d && e && (door(r.s.kanten[k], d, e) || door(o.s.kanten[o.kies], e, d))) som += 2;
       // Ook de stip van een andere plaats moet te zien blijven.
-      if (d && q && raakt(d, [q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], 4)) som += 1.4;
-      if (e && p && raakt(e, [p[0] - 12, p[1] - 12, p[0] + 12, p[1] + 12], 4)) som += 1.4;
+      if (d && q && opStip(d, q)) som += STIP;
+      if (e && p && opStip(e, p)) som += STIP;
     }
     return som;
   };
+  /** Dezelfde naam die meteen opnieuw begint, bijvoorbeeld met een ander bijschrift. Die hoort aan dezelfde kant te blijven. */
+  const vervolg = (r: R, o: R) => r.s.naam === o.s.naam && Math.min(Math.abs(r.s.van - o.s.tot), Math.abs(o.s.van - r.s.tot)) <= 15;
+  const zelfdeKant = (p: Kant, q: Kant) => Math.sign(p.d[0]) === Math.sign(q.d[0]) && Math.sign(p.d[1]) === Math.sign(q.d[1]) && !p.lijn === !q.lijn;
   const volgorde = [...rij].sort((x, y) => x.s.rang - y.s.rang || x.s.van - y.s.van || x.nr - y.nr);
   // Eerst om de beurt, daarna mag iedereen nog een paar keer verhuizen als het geheel er beter van wordt.
   for (let ronde = 0; ronde < 5; ronde++) {
     let anders = false;
     for (const r of volgorde) {
-      const buren = rij.filter((o) => o !== r && o.kies >= 0 && o.a < r.b && o.b > r.a);
+      const buren = rij.filter((o) => o !== r && o.kies >= 0 && ((o.a < r.b && o.b > r.a) || vervolg(r, o)));
       let beste = {k: 0, som: Infinity};
       r.s.kanten.forEach((_, k) => {
         let som = eigen(r, k);
-        for (const o of buren) if (som < beste.som) som += samen(r, k, o);
+        for (const o of buren) if (som < beste.som) som += samen(r, k, o) + (vervolg(r, o) && !zelfdeKant(r.s.kanten[k], o.s.kanten[o.kies]) ? WISSEL : 0);
         if (som < beste.som - 1e-9) beste = {k, som};
       });
       if (beste.k !== r.kies) { r.kies = beste.k; anders = true; }

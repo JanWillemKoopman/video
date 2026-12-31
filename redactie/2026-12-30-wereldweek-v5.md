@@ -10,6 +10,7 @@ Vijfde montage van de wereldweek, `2026-12-30-wereldweek-v5`. De gebruiker keurd
 | Satellietbeeld bij in- en uitzoomen | Een vak met wazige randen boven de kaart | Lost op voordat er een rand in beeld komt |
 | Havana van boven | 17 kilometer breed | Daaronder 60 kilometer uit dezelfde opname van 8 december |
 | Camera bij Belarus | 1075 kilometer breed | Ruimer, zodat namen en getallen naast elkaar passen |
+| Begin en eind van de lijnen bij Belarus | Deels achter een getal | Vrij te zien |
 | Standen met de hand | Geen | Geen |
 
 ## Bewuste keuzes

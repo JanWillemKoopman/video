@@ -114,9 +114,11 @@ Elk label houdt één vaste kant van zijn plek, zolang het te zien is. Het versp
 Is er te weinig ruimte, dan gebeurt dit in deze volgorde.
 
 1. Het label gaat naar een andere kant van zijn plek.
-2. Het staat iets verderop, met een dunne lijn naar zijn plek. Die lijn loopt nooit achter een ander label door.
+2. Het staat iets verderop, met een dunne lijn naar zijn plek. Die lijn loopt nooit achter een ander label door. Ligt een landnaam nog op zijn eigen land, dan is er geen lijn nodig.
 3. Het minst belangrijke label wijkt voor de tijd dat het botst. Bij gelijk belang blijft staan wat het laatst genoemd is.
 4. De camera telt de ruimte voor de namen mee in zijn uitsnede. Hij zoomt er nooit verder voor uit dan de grenswaarden toestaan.
+
+Een label blijft liever van stippen en van het begin en eind van een lijn af. Begint dezelfde naam meteen opnieuw, bijvoorbeeld met een ander bijschrift, dan houdt hij dezelfde kant.
 
 Koppen, stroken, ondertitels en visuals gaan altijd voor. Tussen twee labels zit 14 pixels, bijna 5 op een telefoon van 360 breed. Als ze elkaar tijdens een beweging even naderen, mag dat 6 worden, anders gaat er iets knipperen.
 
@@ -204,8 +206,9 @@ Een plek die later wel goed staat, maakt een eerdere fout niet goed. De controle
 | 2C.2 Beeld vast aan een plek | De plek van elk onderwerp per frame, en de vrije ruimte ernaast |
 | 2C.3 Camera die volgt | Een onderwerp dat beweegt. Het shotplan krijgt dan een rij standen in plaats van één |
 | 2C.4 Kaart wordt grafiek | De maat en plek van een gebied op het moment van de overgang |
-| 2C.5 Visuele regie | Het cijfer per shot. Daarmee zijn composities te vergelijken voordat er een beeld is gerenderd |
+| 2C.5 tot en met 2C.7 De 3D-wereld | Dezelfde lens, de kanteling en draaiing van een stand en de regel dat een laag verdwijnt voordat zijn rand in beeld komt. Zie `docs/3d-wereld.md` |
+| 2C.8 Visuele regie | Het cijfer per shot. Daarmee zijn composities te vergelijken voordat er een beeld is gerenderd |
 
 ## Teststatus
 
-Getest op 31 december 2026 met `2026-12-30-wereldweek-v4` en met `scripts/camerademo.ts`. Verslag in `docs/praktijktest-2c1-2026-12-30.md`. Automatische tests in `tests/camera.test.ts`.
+Getest op 31 december 2026 met `2026-12-30-wereldweek-v4` en `-v5` en met `scripts/camerademo.ts`, ook met de tien moeilijke labelsituaties van `--set labels`. Verslag in `docs/praktijktest-2c1-2026-12-30.md`. Automatische tests in `tests/camera.test.ts` en `tests/labels.test.ts`.

@@ -38,9 +38,16 @@ export const Meting: React.FC = () => {
   const {delayRender, continueRender} = useDelayRender();
   useEffect(() => {
     const wacht = delayRender('Het scherm nameten');
-    const nr = requestAnimationFrame(() => {
+    let nr = 0;
+    let keer = 0;
+    const meet = () => {
       const vel = ik.current!.parentElement!;
       const nul = vel.getBoundingClientRect();
+      // Heel soms heeft de pagina op dit moment nog geen breedte. Een meting is dan onzin, dus kijk een tel later opnieuw.
+      if (nul.width < 100) {
+        if (++keer < 120) nr = requestAnimationFrame(meet); else continueRender(wacht);
+        return;
+      }
       const k = 1080 / nul.width;
       const rij = [...vel.querySelectorAll<HTMLElement>('[data-meet], [data-visual]')].flatMap((e): Gemeten[] => {
         const [soort, naam] = e.dataset.meet?.split('|') ?? ['visual', e.dataset.visual!];
@@ -54,7 +61,8 @@ export const Meting: React.FC = () => {
       });
       console.log(`${MEET}${JSON.stringify([f, rij])}`);
       continueRender(wacht);
-    });
+    };
+    nr = requestAnimationFrame(meet);
     return () => { cancelAnimationFrame(nr); continueRender(wacht); };
   }, [f, delayRender, continueRender]);
   return <div ref={ik} style={{position: 'absolute', width: 0, height: 0}} />;

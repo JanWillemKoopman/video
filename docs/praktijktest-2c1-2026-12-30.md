@@ -105,6 +105,86 @@ v3 is één keer gemeten, dus het kleine verschil in tijd zegt niets. De camera 
 7. **Werkt het bij nieuwe situaties?** Bij tien van de twaalf goed zonder iets te beschrijven. Rotterdam op de bol is matig en Nairobi vroeg om `toon`.
 8. **Blijven de belangrijkste locaties zichtbaar?** Bijna altijd. Oekraïne ligt één seconde deels achter de kop.
 9. **Werken camera en composities samen?** Ja, de camera volgt elke compositie. Andersom nog niet: hij noemt een betere plek voor een visual en verandert hem niet.
-10. **Past de opbouw bij 2C.2 tot en met 2C.5?** Ja. 2C.3 vraagt het meeste, want een shot heeft nu één stand en moet dan een rij standen krijgen.
+10. **Past de opbouw bij 2C.2 tot en met 2C.5?** (Nummering van voor 31 december, de visuele regie heet nu 2C.8.) Ja. 2C.3 vraagt het meeste, want een shot heeft nu één stand en moet dan een rij standen krijgen.
 11. **Wat moet eerst?** Namen die elkaar raken. In 2C.2 komen er lijnen en beelden bij, dus dan wordt het drukker. Los dat op in de plaatsing van namen, voordat er meer op de kaart komt.
 12. **Volgende stap?** Eerst deze film op een telefoon beoordelen, met Oekraïne vanaf 0:41 en de draaiende bol vanaf 0:34 en 1:18. Daarna 2C.2, te beginnen met één vorm: een foto die uit zijn plek komt en ernaar terugkeert.
+
+# De afronding van fase 2C.1
+
+Op 31 december 2026 keurde de gebruiker de architectuur en de richting goed en vroeg om één laatste ronde. Nulmeting is v4, het resultaat is `2026-12-30-wereldweek-v5`. Stem, tekst, beelden, bronnen en lengte zijn gelijk, een test bewaakt dat.
+
+## Wat er structureel is veranderd
+
+| Probleem in v4 | Oorzaak | Oplossing voor elke aflevering |
+| --- | --- | --- |
+| "350 Ukrainians" lag 5,4 seconde over "Belarus" | Namen en getallen werden apart geplaatst en de camera schatte hun maat | Eén plaatsing vooraf voor de hele film, met de letterbreedtes uit de browser. Elk label houdt één kant |
+| Een satellietbeeld zweefde als wazig vak boven de kaart | Het beeld verdween pas op een vaste afstand | Het lost op voordat een rand in beeld komt. Waar de opname verder reikt, ligt er een ruimer beeld van dezelfde dag onder |
+| Het cijfer van 98% kwam van het systeem zelf | De controle rekende met dezelfde formules | Tijdens de render meet de browser waar alles staat. Een los script keurt dat en de beeldpunten |
+
+De regels, de grenzen en wat een mens moet beoordelen staan in `docs/camera.md`.
+
+## Gemeten op het scherm
+
+| Controle van `schermcontrole.py` over de hele film | v4 | v5 |
+| --- | --- | --- |
+| Fouten | 7 | 0 |
+| Waarvan labels over iets anders heen | 2 | 0 |
+| Waarvan de rand van een satellietbeeld | 5 | 0 |
+| Waarschuwingen | 6 | 1 |
+
+## De automatische camera nog eens bekeken
+
+| Moment | Oordeel |
+| --- | --- |
+| Cuba, 13 tot 15 s | Beter. Van de haven via een ruimer beeld naar de kaart, zonder vak |
+| Paraguay, 25 tot 30 s | Goed. De camera staat stil tijdens de vergelijking en het beeld wordt niet anders geschaald |
+| De bol, 34 tot 39 s | Goed. Asunción ligt dicht bij de rand van de bol maar blijft te lezen |
+| Oekraïne, 41 tot 51 s | Beter. Vanaf 45 seconden ruimer, zodat elk label los staat en het begin en eind van elke lijn te zien is |
+| Jemen, 78 tot 83 s | Goed. Beide routes en hun eindpunten zijn helemaal te zien |
+
+Rond 0:42 staat Oekraïne nog één seconde deels achter de kop. Dat is zo gelaten. De kop zegt zelf "Ukraine", het rode land steekt eronder uit en staat daarna helemaal vrij. Het land kleiner maken of een extra beweging toevoegen kost meer rust dan het oplevert.
+
+## Tien moeilijke situaties
+
+Gerenderd met `node scripts/camerademo.ts --set labels --film` en daarna los gekeurd. Nul fouten, twee waarschuwingen.
+
+| Situatie | Uitslag |
+| --- | --- |
+| Zeven Balkanlanden | Alle namen los van elkaar |
+| Vijf steden in de Randstad | Goed |
+| Lange namen, zoals Sri Jayawardenepura Kotte | Goed |
+| Drie cijfers bij Port Sudan | Goed, een ervan met een lijn |
+| Malta | Goed |
+| Een foto over een deel van Italië | Goed |
+| Drie routes met cijfers naar Algiers | Goed |
+| Satellietbeeld van de Maas naar de kaart en terug | Goed. De kaart zelf is van zo dichtbij wel leeg |
+| Namen tijdens een beweging van Lissabon naar Wenen | Goed. Na Barcelona staat de camera maar 0,8 seconde stil |
+| Twaalf steden in het Ruhrgebied | Elf blijven staan. Gelsenkirchen wijkt na 1,8 seconde en de stip van Mülheim ligt achter de naam Essen |
+
+## Controles
+
+| Controle | Uitslag |
+| --- | --- |
+| `npm test` en `npx tsc --noEmit` | 134 tests geslaagd, waarvan 11 nieuw voor deze ronde, geen typefouten |
+| `controle.py`, `beweging.py`, `geluid.py --controle` op v5 | Geen fouten |
+| Oude afleveringen | De camerapaden van alle 17 films van voor fase 2C.1 zijn gelijk |
+| v4 opnieuw gerenderd | Zelfde film. Laagste overeenkomst 40,8 dB, dat is compressieruis |
+| Standen met de hand in v5 | 0 van 13 |
+
+| Kosten, zelfde machine en zelfde dag | v4 | v5 |
+| --- | --- | --- |
+| Rendertijd | 255 s | 260 tot 275 s |
+| Geheugen, hoogste stand | 9,2 GB | 9,6 tot 9,8 GB |
+
+Het meten van het scherm zit in beide tijden. De eerdere 349 en 332 seconden van v4 komen van een andere dag en zijn dus niet te vergelijken.
+
+## Wat er onderweg misging
+
+De losse controle vond ook fouten in dit werk zelf. Het vlak van "Belarus" was te hoog, omdat de hoogte van een later bijschrift meetelde. De spatie tussen letters werd verkeerd gerekend. En op 3 van de 2649 frames mat de browser voordat de pagina een breedte had, waardoor hij sprongen meldde die er niet waren. Alle drie zijn hersteld.
+
+## Wat overblijft
+
+- Pijlen, schepen, gekleurde landen en lijnen op de kaart ziet de losse controle niet. Of het prettig kijkt ook niet. Dat blijft kijken door een mens.
+- "about 90 km²" staat er 1,6 seconde en maakt dan plaats voor de video.
+- Houdt een satellietopname vlak naast de plek op, dan neemt de kaart het vroeg over. Van dichtbij is die kaart leeg. Fase 2C.5 vult dat gat.
+- De film is beoordeeld met reeksen stilstaande beelden en metingen, niet door naar bewegend beeld met geluid te kijken.

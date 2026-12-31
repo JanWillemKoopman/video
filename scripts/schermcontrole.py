@@ -113,6 +113,10 @@ def keur_meting(meting):
     meld(buiten, lambda k: f"{wat(k)} valt deels buiten beeld", lambda k, d: "FOUT")
     meld(snij, lambda k: f"tekst in {wat(k)} is afgesneden", lambda k, d: "FOUT")
     meld(stip, lambda k: f'de plek van "{k[0]}" ligt achter {wat(k[1:])}', lambda k, d: "BEWUST" if k[0] in bewust else "WAARSCHUWING", LANG)
+    # Zonder meting is een frame niet gekeurd. Een enkel gat kan, meer niet.
+    leeg = [f for f in range(meting["van"], meting["tot"]) if str(f) not in meting["frames"]]
+    if leeg:
+        uit.append(("FOUT" if len(leeg) > 0.01 * (meting["tot"] - meting["van"]) else "WAARSCHUWING", leeg[0] / fps, len(leeg) / fps, f"{len(leeg)} frames zijn niet gemeten"))
     for f, n in sprong:
         uit.append(("FOUT", f / fps, 1 / fps, f'"{n}" verspringt'))
     for (s, n), frames in gezien.items():

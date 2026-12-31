@@ -72,6 +72,20 @@ test('een lijn loopt nooit achter een ander label door', () => {
   assert.equal(plaats([alleenLijn, boven], leeg()).find((p) => p.stuk.id === 'ver')!.nr, 1);
 });
 
+test('een label houdt stippen en de einden van een lijn vrij', () => {
+  const m = leeg().map((x) => ({...x, einden: [[500, 700]] as [number, number][]}));
+  const [p] = plaats([blok('a', 500, 700)], m);
+  assert.ok(!raakt(p.dozen[5]!, [490, 690, 510, 710], 0));
+});
+
+test('dezelfde naam die meteen opnieuw begint, houdt zijn kant', () => {
+  // Alleen zou de tweede liever op zijn eerste kant staan.
+  const naam = {naam: 'Kyiv'} as Partial<Stuk>;
+  const uit = plaats([blok('een', 500, 700, 1, {...naam, tot: 45}), blok('twee', 500, 700, 1, {...naam, van: 45})], leeg(15, [[480, 640, 700, 720]]).concat(leeg(30).slice(15)));
+  assert.equal(uit[0].nr, 1);
+  assert.equal(uit[1].nr, 1);
+});
+
 test('in tien moeilijke situaties raakt geen enkel label een ander', () => {
   assert.equal(LABELVOORBEELDEN.length, 10);
   assert.deepEqual(demo.controle.uitslag.fouten, []);
@@ -131,6 +145,9 @@ test('de controle op het scherm vindt fouten in metingen die niet van ons eigen 
   assert.match(keur((f) => [f < 30 ? a : ['naam', 'A', 100, 780, 300, 830, 1]]).uit, /FOUT.*verspringt/);
   assert.match(keur((f) => (f > 20 && f < 28 ? [] : [a])).uit, /WAARSCHUWING.*knippert/);
   assert.match(keur(() => [a, ['stip', 'A', 90, 1000, 108, 1018, 1], ['visual', 'foto', 60, 900, 900, 1200, 1]]).uit, /WAARSCHUWING.*de plek van "A" ligt achter/);
+  const gat = join(map, 'gat.json');
+  writeFileSync(gat, JSON.stringify({naam: 'x', van: 0, tot: 60, fps: 30, bewust: [], frames: {0: [a]}}));
+  assert.match(spawnSync('python3', ['scripts/schermcontrole.py', '--meting', gat], {encoding: 'utf8'}).stdout, /FOUT.*59 frames zijn niet gemeten/);
   // Een vloeiende beweging is geen sprong.
   assert.ok(keur((f) => [['naam', 'A', 100 + f * f * 0.2, 700, 300 + f * f * 0.2, 750, 1]]).goed);
 });

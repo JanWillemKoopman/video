@@ -30,6 +30,7 @@ export type Label = {
   /** Midden van de naam, gerekend vanaf de plek op de kaart. */ dx: number; dy: number; beurten: [number, number][];
   /** Laagste plek voor een naam in deze film. */ onder: number;
   /** Staat verderop, met een dunne lijn naar zijn plek. */ lijn?: boolean;
+  /** Ligt de hele tijd op zijn eigen land. Dan is een lijn naar het midden overbodig. */ eigen?: boolean;
   /** Hoogte zonder de onderregel. Die komt vaak pas later op. */ kaal?: number;
 };
 const STAP = 3;
@@ -89,6 +90,15 @@ const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.fl
   return [[p[0] - r, p[1] - r, p[0] + r, p[1] + r * 0.6]];
 });
 
+/** Ligt dit punt van het scherm op het land met deze code? */
+const opLand = (atlas: Atlas, code: string, lens: Lens, [x, y]: Punt): boolean => {
+  let binnen = false;
+  for (const {ll} of atlas.grof.vlak[code] ?? []) {
+    const rij = Array.from({length: ll.length / 2}, (_, i) => projecteer(lens, bol(ll[2 * i], ll[2 * i + 1]))).filter((p) => !!p);
+    rij.forEach((p, i) => { const q = rij.at(i - 1)!; if (p[1] > y !== q[1] > y && x < ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) + p[0]) binnen = !binnen; });
+  }
+  return binnen;
+};
 const VLAG_BREED = 62;
 /** Zoveel hoger wordt een naam met een onderregel. */
 const ONDERREGEL = maten.context * 1.1 + 10;
@@ -134,8 +144,10 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
       const hoogte = hoogteVan(h);
       if (raster.visual - hoogte < ONDER) dicht.push([raster.links, raster.visual - hoogte, raster.links + raster.breed, 1920]);
     }
-    const lijnen = samen ? effecten.flatMap((t) => (t.g.soort === 'reis' && f >= t.van && f < t.tot ? maakKlaar(t, atlas, geo) : null) ?? []).flatMap((k) => [...k.lijnen, ...(k.omleiding ? [k.omleiding] : [])]).flatMap((l) => lijnvakken(l.punten as Punt[], lens)) : [];
-    return {f, lens, vast: [...vast, ...dicht], dicht, zacht: [...voorwerpen(plan, f, lens), ...lijnen]};
+    const banen = samen ? effecten.flatMap((t) => (t.g.soort === 'reis' && f >= t.van && f < t.tot ? maakKlaar(t, atlas, geo) : null) ?? []).flatMap((k) => [...k.lijnen, ...(k.omleiding ? [k.omleiding] : [])]).map((l) => l.punten as Punt[]) : [];
+    const lijnen = banen.flatMap((l) => lijnvakken(l, lens));
+    const einden = banen.flatMap((l) => [l[0], l.at(-1)!]).flatMap((q) => { const s = projecteer(lens, bol(...q)); return s ? [[s[0], s[1]] as Punt] : []; });
+    return {einden, f, lens, vast: [...vast, ...dicht], dicht, zacht: [...voorwerpen(plan, f, lens), ...lijnen]};
   });
   const klaar: {label: Label; dozen: (Doos | null)[]}[] = [];
   const stukken: Stuk[] = [];
@@ -251,10 +263,13 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
           return d && d[1] > zone.boven - 20 && d[3] < Math.max(ONDER, raster.visual - 20) ? d : null;
         }});
     }
-    for (const p of plaats(stukken, beeld.map((b) => ({f: b.f, hard: b.vast, zacht: b.zacht})))) {
+    for (const p of plaats(stukken, beeld.map((b) => ({f: b.f, hard: b.vast, zacht: b.zacht, einden: b.einden})))) {
       verslag.push(p);
       const label = bijStuk.get(p.stuk.id);
-      if (label) klaar.push({label: {...label, dx: p.kant.d[0], dy: p.kant.d[1], lijn: p.kant.lijn, beurten: p.beurten}, dozen: p.dozen});
+      const code = label?.soort === 'land' && codeVan(atlas, label.naam);
+      const gezien = p.dozen.flatMap((d, i) => (d ? [{d, lens: beeld[i].lens}] : []));
+      const eigen = !!code && [0, 0.5, 1].every((k) => { const g = gezien[Math.round((gezien.length - 1) * k)]; return !!g && opLand(atlas, code, g.lens, [(g.d[0] + g.d[2]) / 2, (g.d[1] + g.d[3]) / 2]); });
+      if (label) klaar.push({label: {...label, dx: p.kant.d[0], dy: p.kant.d[1], lijn: p.kant.lijn, eigen, beurten: p.beurten}, dozen: p.dozen});
       else {
         geoplan.set(p.stuk.id, p);
         klaar.push({label: {beurten: []} as unknown as Label, dozen: p.dozen});
