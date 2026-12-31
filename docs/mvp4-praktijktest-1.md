@@ -98,3 +98,16 @@ Dit zijn voorstellen. Er is niets van gebouwd.
 - **Minder sterk.** Het slot van Oekraïne heeft 3,8 seconden alleen een kaart. In Israël zit veel in weinig tijd en komt het antwoord pas na 17 seconden. Bericht 1 en 2 openen allebei met een feit. Video zit met 74 procent boven het streven van 55 tot 70, waardoor de kaart in Israël weinig doet.
 - **Kwetsbaar.** Dertien van de 23 fragmenten komen uit uitzendingen van ARD. Dat maakt de toestemming overzichtelijk, maar de oorspronkelijke makers zijn daar vaak niet genoemd.
 - **Niet zelf te beoordelen.** Of de stem prettig klinkt, of het geluid op een telefoon in balans is, en of de vertalingen precies zijn.
+
+## Openstaande punten na de vergelijking
+
+Gevonden bij het naast elkaar leggen van de drie praktijktests op 31 december 2026. Nog niet hersteld. Doe dat vóór deze aflevering wordt gebruikt.
+
+| Moment | Wat er niet klopt | Wat er moet gebeuren |
+| --- | --- | --- |
+| Rond 0:28, zeven tankers | Ze staan bij elkaar in de Golf van Oman, zonder label dat het schematisch is. De aanvallen waren verspreid, van Basra tot Fujairah | Op de gemelde plekken zetten, of een label geven |
+| Dezelfde zin | 16 december valt buiten de week van 18 tot en met 24 december. De datum wordt wel genoemd | Kiezen of dit cijfer in deze week thuishoort |
+| "Paraguay declared a climate emergency." | Paraguay riep officieel een "climate catastrophe" uit | De zin en de stem aanpassen |
+| De 26 geredde mijnwerkers in Bolivia | De film noemt niet dat er ook één mijnwerker omkwam | Toevoegen in de stem of in beeld |
+
+Aflevering `2026-12-17-wereldweek` noemt voor dezelfde recorddag minstens acht tankers. Beide getallen hebben een eigen bron.

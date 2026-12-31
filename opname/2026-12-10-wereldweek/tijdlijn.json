@@ -1,0 +1,1141 @@
+{
+ "vingerafdruk": "e40bc4b6b2233fc8c0a8ce1c3aceab17561452db492c67bbbf1a3caa0d2a645c",
+ "stem": "Kokoro am_fenrir",
+ "duur": 86.29,
+ "intro": {
+  "begin": 0,
+  "eind": 0.0,
+  "zinnen": []
+ },
+ "scenes": [
+  {
+   "id": "israel",
+   "begin": 0.0,
+   "eind": 19.705,
+   "zinnen": [
+    {
+     "tekst": "Netanyahu is out.",
+     "begin": 0.95,
+     "eind": 2.462,
+     "woorden": [
+      {
+       "woord": "Netanyahu",
+       "begin": 1.0,
+       "eind": 1.725
+      },
+      {
+       "woord": "is",
+       "begin": 1.8,
+       "eind": 1.9
+      },
+      {
+       "woord": "out.",
+       "begin": 1.975,
+       "eind": 2.4
+      }
+     ]
+    },
+    {
+     "tekst": "Israel's parliament voted him out, 58 to 50.",
+     "begin": 3.212,
+     "eind": 6.6,
+     "woorden": [
+      {
+       "woord": "Israel's",
+       "begin": 3.263,
+       "eind": 3.763
+      },
+      {
+       "woord": "parliament",
+       "begin": 3.837,
+       "eind": 4.312
+      },
+      {
+       "woord": "voted",
+       "begin": 4.388,
+       "eind": 4.688
+      },
+      {
+       "woord": "him",
+       "begin": 4.713,
+       "eind": 4.838
+      },
+      {
+       "woord": "out,",
+       "begin": 4.888,
+       "eind": 5.088
+      },
+      {
+       "woord": "58",
+       "begin": 5.188,
+       "eind": 5.763
+      },
+      {
+       "woord": "to",
+       "begin": 5.812,
+       "eind": 5.888
+      },
+      {
+       "woord": "50.",
+       "begin": 5.963,
+       "eind": 6.513
+      }
+     ]
+    },
+    {
+     "tekst": "Former army chief Gadi Eisenkot takes over.",
+     "begin": 6.9,
+     "eind": 10.365,
+     "woorden": [
+      {
+       "woord": "Former",
+       "begin": 6.95,
+       "eind": 7.325
+      },
+      {
+       "woord": "army",
+       "begin": 7.4,
+       "eind": 7.7
+      },
+      {
+       "woord": "chief",
+       "begin": 7.8,
+       "eind": 8.075
+      },
+      {
+       "woord": "Gadi",
+       "begin": 8.15,
+       "eind": 8.525
+      },
+      {
+       "woord": "Eisenkot",
+       "begin": 8.6,
+       "eind": 9.175
+      },
+      {
+       "woord": "takes",
+       "begin": 9.225,
+       "eind": 9.475
+      },
+      {
+       "woord": "over.",
+       "begin": 9.525,
+       "eind": 10.225
+      }
+     ]
+    },
+    {
+     "tekst": "We can write the future.",
+     "begin": 10.665,
+     "eind": 13.065,
+     "woorden": [
+      {
+       "woord": "We",
+       "begin": 10.815,
+       "eind": 11.295
+      },
+      {
+       "woord": "can",
+       "begin": 11.295,
+       "eind": 11.975
+      },
+      {
+       "woord": "write",
+       "begin": 11.975,
+       "eind": 12.395
+      },
+      {
+       "woord": "the",
+       "begin": 12.395,
+       "eind": 12.535
+      },
+      {
+       "woord": "future.",
+       "begin": 12.535,
+       "eind": 13.065
+      }
+     ],
+     "origineel": {
+      "beeld": "toekomst",
+      "taal": "Hebrew"
+     }
+    },
+    {
+     "tekst": "But he has no majority. An Arab party helped him win.",
+     "begin": 13.365,
+     "eind": 16.815,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 13.415,
+       "eind": 13.515
+      },
+      {
+       "woord": "he",
+       "begin": 13.54,
+       "eind": 13.64
+      },
+      {
+       "woord": "has",
+       "begin": 13.69,
+       "eind": 13.865
+      },
+      {
+       "woord": "no",
+       "begin": 13.94,
+       "eind": 14.09
+      },
+      {
+       "woord": "majority.",
+       "begin": 14.14,
+       "eind": 14.79
+      },
+      {
+       "woord": "An",
+       "begin": 14.89,
+       "eind": 14.99
+      },
+      {
+       "woord": "Arab",
+       "begin": 15.065,
+       "eind": 15.34
+      },
+      {
+       "woord": "party",
+       "begin": 15.415,
+       "eind": 15.74
+      },
+      {
+       "woord": "helped",
+       "begin": 15.79,
+       "eind": 16.04
+      },
+      {
+       "woord": "him",
+       "begin": 16.065,
+       "eind": 16.215
+      },
+      {
+       "woord": "win.",
+       "begin": 16.29,
+       "eind": 16.74
+      }
+     ]
+    },
+    {
+     "tekst": "Netanyahu vows to return.",
+     "begin": 17.065,
+     "eind": 19.205,
+     "woorden": [
+      {
+       "woord": "Netanyahu",
+       "begin": 17.115,
+       "eind": 17.765
+      },
+      {
+       "woord": "vows",
+       "begin": 17.84,
+       "eind": 18.115
+      },
+      {
+       "woord": "to",
+       "begin": 18.165,
+       "eind": 18.215
+      },
+      {
+       "woord": "return.",
+       "begin": 18.265,
+       "eind": 19.065
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oekraine",
+   "begin": 19.705,
+   "eind": 39.608,
+   "zinnen": [
+    {
+     "tekst": "Chernihiv, Ukraine, on Wednesday evening.",
+     "begin": 21.305,
+     "eind": 24.105,
+     "woorden": [
+      {
+       "woord": "Chernihiv,",
+       "begin": 21.355,
+       "eind": 21.855
+      },
+      {
+       "woord": "Ukraine,",
+       "begin": 21.955,
+       "eind": 22.555
+      },
+      {
+       "woord": "on",
+       "begin": 22.655,
+       "eind": 22.805
+      },
+      {
+       "woord": "Wednesday",
+       "begin": 22.88,
+       "eind": 23.355
+      },
+      {
+       "woord": "evening.",
+       "begin": 23.43,
+       "eind": 24.03
+      }
+     ]
+    },
+    {
+     "tekst": "A Russian drone hits a shopping centre beside a bus stop.",
+     "begin": 25.205,
+     "eind": 28.63,
+     "woorden": [
+      {
+       "woord": "A",
+       "begin": 25.255,
+       "eind": 25.305
+      },
+      {
+       "woord": "Russian",
+       "begin": 25.38,
+       "eind": 25.73
+      },
+      {
+       "woord": "drone",
+       "begin": 25.805,
+       "eind": 26.18
+      },
+      {
+       "woord": "hits",
+       "begin": 26.23,
+       "eind": 26.43
+      },
+      {
+       "woord": "a",
+       "begin": 26.48,
+       "eind": 26.53
+      },
+      {
+       "woord": "shopping",
+       "begin": 26.63,
+       "eind": 27.005
+      },
+      {
+       "woord": "centre",
+       "begin": 27.055,
+       "eind": 27.355
+      },
+      {
+       "woord": "beside",
+       "begin": 27.405,
+       "eind": 27.73
+      },
+      {
+       "woord": "a",
+       "begin": 27.755,
+       "eind": 27.805
+      },
+      {
+       "woord": "bus",
+       "begin": 27.88,
+       "eind": 28.055
+      },
+      {
+       "woord": "stop.",
+       "begin": 28.105,
+       "eind": 28.555
+      }
+     ]
+    },
+    {
+     "tekst": "It killed a woman and hurt more than 30 people.",
+     "begin": 28.88,
+     "eind": 31.73,
+     "woorden": [
+      {
+       "woord": "It",
+       "begin": 28.93,
+       "eind": 29.03
+      },
+      {
+       "woord": "killed",
+       "begin": 29.105,
+       "eind": 29.38
+      },
+      {
+       "woord": "a",
+       "begin": 29.43,
+       "eind": 29.48
+      },
+      {
+       "woord": "woman",
+       "begin": 29.555,
+       "eind": 29.855
+      },
+      {
+       "woord": "and",
+       "begin": 29.905,
+       "eind": 29.98
+      },
+      {
+       "woord": "hurt",
+       "begin": 30.03,
+       "eind": 30.255
+      },
+      {
+       "woord": "more",
+       "begin": 30.305,
+       "eind": 30.48
+      },
+      {
+       "woord": "than",
+       "begin": 30.53,
+       "eind": 30.655
+      },
+      {
+       "woord": "30",
+       "begin": 30.755,
+       "eind": 31.03
+      },
+      {
+       "woord": "people.",
+       "begin": 31.08,
+       "eind": 31.655
+      }
+     ]
+    },
+    {
+     "tekst": "Zelensky says Trump doesn't want Ukraine to win.",
+     "begin": 32.08,
+     "eind": 35.117,
+     "woorden": [
+      {
+       "woord": "Zelensky",
+       "begin": 32.13,
+       "eind": 32.73
+      },
+      {
+       "woord": "says",
+       "begin": 32.805,
+       "eind": 33.055
+      },
+      {
+       "woord": "Trump",
+       "begin": 33.13,
+       "eind": 33.405
+      },
+      {
+       "woord": "doesn't",
+       "begin": 33.455,
+       "eind": 33.68
+      },
+      {
+       "woord": "want",
+       "begin": 33.73,
+       "eind": 33.88
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 33.93,
+       "eind": 34.405
+      },
+      {
+       "woord": "to",
+       "begin": 34.455,
+       "eind": 34.53
+      },
+      {
+       "woord": "win.",
+       "begin": 34.58,
+       "eind": 35.03
+      }
+     ]
+    },
+    {
+     "tekst": "Washington hit back.",
+     "begin": 35.318,
+     "eind": 37.008,
+     "woorden": [
+      {
+       "woord": "Washington",
+       "begin": 35.367,
+       "eind": 35.892
+      },
+      {
+       "woord": "hit",
+       "begin": 35.943,
+       "eind": 36.117
+      },
+      {
+       "woord": "back.",
+       "begin": 36.167,
+       "eind": 36.867
+      }
+     ]
+    },
+    {
+     "tekst": "I think it's an ungrateful statement.",
+     "begin": 37.258,
+     "eind": 39.108,
+     "woorden": [
+      {
+       "woord": "I",
+       "begin": 37.358,
+       "eind": 37.498
+      },
+      {
+       "woord": "think",
+       "begin": 37.498,
+       "eind": 37.638
+      },
+      {
+       "woord": "it's",
+       "begin": 37.638,
+       "eind": 37.837
+      },
+      {
+       "woord": "an",
+       "begin": 37.837,
+       "eind": 37.938
+      },
+      {
+       "woord": "ungrateful",
+       "begin": 37.938,
+       "eind": 38.278
+      },
+      {
+       "woord": "statement.",
+       "begin": 38.278,
+       "eind": 39.108
+      }
+     ],
+     "origineel": {
+      "beeld": "rubio"
+     }
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "begin": 39.608,
+   "eind": 60.66,
+   "zinnen": [
+    {
+     "tekst": "Iran says tankers exploded here after breaking its rules.",
+     "begin": 41.508,
+     "eind": 45.17,
+     "woorden": [
+      {
+       "woord": "Iran",
+       "begin": 41.557,
+       "eind": 41.907
+      },
+      {
+       "woord": "says",
+       "begin": 41.983,
+       "eind": 42.208
+      },
+      {
+       "woord": "tankers",
+       "begin": 42.282,
+       "eind": 42.733
+      },
+      {
+       "woord": "exploded",
+       "begin": 42.782,
+       "eind": 43.307
+      },
+      {
+       "woord": "here",
+       "begin": 43.358,
+       "eind": 43.557
+      },
+      {
+       "woord": "after",
+       "begin": 43.608,
+       "eind": 43.858
+      },
+      {
+       "woord": "breaking",
+       "begin": 43.907,
+       "eind": 44.208
+      },
+      {
+       "woord": "its",
+       "begin": 44.258,
+       "eind": 44.407
+      },
+      {
+       "woord": "rules.",
+       "begin": 44.483,
+       "eind": 45.108
+      }
+     ]
+    },
+    {
+     "tekst": "On Monday a Qatari gas ship was hit. Qatar blames Iran.",
+     "begin": 45.47,
+     "eind": 49.795,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 45.52,
+       "eind": 45.67
+      },
+      {
+       "woord": "Monday",
+       "begin": 45.72,
+       "eind": 46.095
+      },
+      {
+       "woord": "a",
+       "begin": 46.145,
+       "eind": 46.195
+      },
+      {
+       "woord": "Qatari",
+       "begin": 46.27,
+       "eind": 46.795
+      },
+      {
+       "woord": "gas",
+       "begin": 46.845,
+       "eind": 47.095
+      },
+      {
+       "woord": "ship",
+       "begin": 47.17,
+       "eind": 47.37
+      },
+      {
+       "woord": "was",
+       "begin": 47.42,
+       "eind": 47.545
+      },
+      {
+       "woord": "hit.",
+       "begin": 47.595,
+       "eind": 48.07
+      },
+      {
+       "woord": "Qatar",
+       "begin": 48.22,
+       "eind": 48.57
+      },
+      {
+       "woord": "blames",
+       "begin": 48.645,
+       "eind": 49.07
+      },
+      {
+       "woord": "Iran.",
+       "begin": 49.12,
+       "eind": 49.72
+      }
+     ]
+    },
+    {
+     "tekst": "America fired on a tanker too, to enforce its blockade.",
+     "begin": 50.095,
+     "eind": 53.57,
+     "woorden": [
+      {
+       "woord": "America",
+       "begin": 50.145,
+       "eind": 50.645
+      },
+      {
+       "woord": "fired",
+       "begin": 50.72,
+       "eind": 51.07
+      },
+      {
+       "woord": "on",
+       "begin": 51.095,
+       "eind": 51.17
+      },
+      {
+       "woord": "a",
+       "begin": 51.195,
+       "eind": 51.22
+      },
+      {
+       "woord": "tanker",
+       "begin": 51.27,
+       "eind": 51.595
+      },
+      {
+       "woord": "too,",
+       "begin": 51.67,
+       "eind": 51.895
+      },
+      {
+       "woord": "to",
+       "begin": 51.97,
+       "eind": 52.07
+      },
+      {
+       "woord": "enforce",
+       "begin": 52.12,
+       "eind": 52.52
+      },
+      {
+       "woord": "its",
+       "begin": 52.545,
+       "eind": 52.67
+      },
+      {
+       "woord": "blockade.",
+       "begin": 52.72,
+       "eind": 53.495
+      }
+     ]
+    },
+    {
+     "tekst": "A fifth of the world's oil and gas used to pass here.",
+     "begin": 53.92,
+     "eind": 56.82,
+     "woorden": [
+      {
+       "woord": "A",
+       "begin": 53.97,
+       "eind": 54.02
+      },
+      {
+       "woord": "fifth",
+       "begin": 54.095,
+       "eind": 54.295
+      },
+      {
+       "woord": "of",
+       "begin": 54.32,
+       "eind": 54.407
+      },
+      {
+       "woord": "the",
+       "begin": 54.407,
+       "eind": 54.495
+      },
+      {
+       "woord": "world's",
+       "begin": 54.545,
+       "eind": 54.87
+      },
+      {
+       "woord": "oil",
+       "begin": 54.945,
+       "eind": 55.22
+      },
+      {
+       "woord": "and",
+       "begin": 55.27,
+       "eind": 55.345
+      },
+      {
+       "woord": "gas",
+       "begin": 55.42,
+       "eind": 55.72
+      },
+      {
+       "woord": "used",
+       "begin": 55.77,
+       "eind": 55.945
+      },
+      {
+       "woord": "to",
+       "begin": 55.97,
+       "eind": 56.02
+      },
+      {
+       "woord": "pass",
+       "begin": 56.07,
+       "eind": 56.345
+      },
+      {
+       "woord": "here.",
+       "begin": 56.395,
+       "eind": 56.745
+      }
+     ]
+    },
+    {
+     "tekst": "Now Iran vows to control this strait forever.",
+     "begin": 57.12,
+     "eind": 60.16,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 57.17,
+       "eind": 57.37
+      },
+      {
+       "woord": "Iran",
+       "begin": 57.42,
+       "eind": 57.77
+      },
+      {
+       "woord": "vows",
+       "begin": 57.82,
+       "eind": 58.095
+      },
+      {
+       "woord": "to",
+       "begin": 58.145,
+       "eind": 58.195
+      },
+      {
+       "woord": "control",
+       "begin": 58.245,
+       "eind": 58.67
+      },
+      {
+       "woord": "this",
+       "begin": 58.72,
+       "eind": 58.82
+      },
+      {
+       "woord": "strait",
+       "begin": 58.87,
+       "eind": 59.145
+      },
+      {
+       "woord": "forever.",
+       "begin": 59.195,
+       "eind": 60.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afd",
+   "begin": 60.66,
+   "eind": 85.39,
+   "zinnen": [
+    {
+     "tekst": "The fire alarm goes off.",
+     "begin": 62.36,
+     "eind": 64.085,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 62.41,
+       "eind": 62.485
+      },
+      {
+       "woord": "fire",
+       "begin": 62.56,
+       "eind": 62.935
+      },
+      {
+       "woord": "alarm",
+       "begin": 62.985,
+       "eind": 63.335
+      },
+      {
+       "woord": "goes",
+       "begin": 63.385,
+       "eind": 63.585
+      },
+      {
+       "woord": "off.",
+       "begin": 63.635,
+       "eind": 64.035
+      }
+     ]
+    },
+    {
+     "tekst": "He is sworn in anyway.",
+     "begin": 64.885,
+     "eind": 66.623,
+     "woorden": [
+      {
+       "woord": "He",
+       "begin": 64.935,
+       "eind": 65.085
+      },
+      {
+       "woord": "is",
+       "begin": 65.135,
+       "eind": 65.235
+      },
+      {
+       "woord": "sworn",
+       "begin": 65.335,
+       "eind": 65.76
+      },
+      {
+       "woord": "in",
+       "begin": 65.81,
+       "eind": 65.91
+      },
+      {
+       "woord": "anyway.",
+       "begin": 65.96,
+       "eind": 66.535
+      }
+     ]
+    },
+    {
+     "tekst": "Ulrich Siegmund of the far-right AfD now leads Saxony-Anhalt.",
+     "begin": 66.922,
+     "eind": 71.198,
+     "woorden": [
+      {
+       "woord": "Ulrich",
+       "begin": 66.972,
+       "eind": 67.347
+      },
+      {
+       "woord": "Siegmund",
+       "begin": 67.448,
+       "eind": 67.922
+      },
+      {
+       "woord": "of",
+       "begin": 67.948,
+       "eind": 68.035
+      },
+      {
+       "woord": "the",
+       "begin": 68.035,
+       "eind": 68.123
+      },
+      {
+       "woord": "far-right",
+       "begin": 68.198,
+       "eind": 68.698
+      },
+      {
+       "woord": "AfD",
+       "begin": 68.772,
+       "eind": 69.373
+      },
+      {
+       "woord": "now",
+       "begin": 69.448,
+       "eind": 69.698
+      },
+      {
+       "woord": "leads",
+       "begin": 69.748,
+       "eind": 69.972
+      },
+      {
+       "woord": "Saxony-Anhalt.",
+       "begin": 70.047,
+       "eind": 71.147
+      }
+     ]
+    },
+    {
+     "tekst": "That is a first since the Second World War.",
+     "begin": 71.448,
+     "eind": 73.873,
+     "woorden": [
+      {
+       "woord": "That",
+       "begin": 71.498,
+       "eind": 71.647
+      },
+      {
+       "woord": "is",
+       "begin": 71.698,
+       "eind": 71.772
+      },
+      {
+       "woord": "a",
+       "begin": 71.797,
+       "eind": 71.847
+      },
+      {
+       "woord": "first",
+       "begin": 71.922,
+       "eind": 72.222
+      },
+      {
+       "woord": "since",
+       "begin": 72.272,
+       "eind": 72.448
+      },
+      {
+       "woord": "the",
+       "begin": 72.498,
+       "eind": 72.573
+      },
+      {
+       "woord": "Second",
+       "begin": 72.647,
+       "eind": 72.948
+      },
+      {
+       "woord": "World",
+       "begin": 72.998,
+       "eind": 73.272
+      },
+      {
+       "woord": "War.",
+       "begin": 73.347,
+       "eind": 73.797
+      }
+     ]
+    },
+    {
+     "tekst": "Thousands protested across Germany.",
+     "begin": 74.123,
+     "eind": 76.638,
+     "woorden": [
+      {
+       "woord": "Thousands",
+       "begin": 74.172,
+       "eind": 74.647
+      },
+      {
+       "woord": "protested",
+       "begin": 74.698,
+       "eind": 75.147
+      },
+      {
+       "woord": "across",
+       "begin": 75.198,
+       "eind": 75.522
+      },
+      {
+       "woord": "Germany.",
+       "begin": 75.597,
+       "eind": 76.498
+      }
+     ]
+    },
+    {
+     "tekst": "This day marks a deep turning point for our country.",
+     "begin": 77.138,
+     "eind": 81.588,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 77.278,
+       "eind": 78.058
+      },
+      {
+       "woord": "day",
+       "begin": 78.058,
+       "eind": 78.338
+      },
+      {
+       "woord": "marks",
+       "begin": 78.338,
+       "eind": 78.677
+      },
+      {
+       "woord": "a",
+       "begin": 78.677,
+       "eind": 79.037
+      },
+      {
+       "woord": "deep",
+       "begin": 79.037,
+       "eind": 79.698
+      },
+      {
+       "woord": "turning",
+       "begin": 79.698,
+       "eind": 79.938
+      },
+      {
+       "woord": "point",
+       "begin": 79.938,
+       "eind": 80.138
+      },
+      {
+       "woord": "for",
+       "begin": 80.138,
+       "eind": 80.517
+      },
+      {
+       "woord": "our",
+       "begin": 80.517,
+       "eind": 80.757
+      },
+      {
+       "woord": "country.",
+       "begin": 80.757,
+       "eind": 81.588
+      }
+     ],
+     "origineel": {
+      "beeld": "merz",
+      "taal": "German"
+     }
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 82.088,
+     "eind": 83.375,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 82.138,
+       "eind": 82.362
+      },
+      {
+       "woord": "the",
+       "begin": 82.412,
+       "eind": 82.463
+      },
+      {
+       "woord": "world",
+       "begin": 82.513,
+       "eind": 82.787
+      },
+      {
+       "woord": "this",
+       "begin": 82.838,
+       "eind": 82.987
+      },
+      {
+       "woord": "week.",
+       "begin": 83.037,
+       "eind": 83.312
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 83.675,
+     "eind": 85.14,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 83.725,
+       "eind": 84.0
+      },
+      {
+       "woord": "for",
+       "begin": 84.05,
+       "eind": 84.125
+      },
+      {
+       "woord": "the",
+       "begin": 84.125,
+       "eind": 84.175
+      },
+      {
+       "woord": "next",
+       "begin": 84.225,
+       "eind": 84.475
+      },
+      {
+       "woord": "one.",
+       "begin": 84.5,
+       "eind": 85.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

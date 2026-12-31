@@ -1,0 +1,634 @@
+{
+  "feest": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Een menigte in Tel Aviv viert het vertrek van Netanyahu met een reuzenhand en trommels",
+    "toont": "Een menigte in Tel Aviv viert het vertrek van Netanyahu met een reuzenhand en trommels",
+    "bronpagina": "https://www.ynetnews.com/article/sjceouolqg",
+    "bestandsUrl": "https://vod-progressive.ynethd.com/1226/101226_hafgana_shinuy_1_1_1080p.mp4",
+    "artikel": {
+      "url": "https://www.ynetnews.com/article/sjceouolqg",
+      "titel": "From protests to celebrations: Tel Aviv welcomes Eisenkot's government",
+      "uitgever": "Ynet",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Ido Erez",
+    "persbureau": "Ynet",
+    "credit": "Ido Erez / Ynet",
+    "rechthebbende": "Ynet, maker Ido Erez",
+    "hoorbaar": "Trommels, megafoon en gejuich",
+    "datumOpname": "2026-12-10, volgens Ynet, gepubliceerd op de avond zelf",
+    "archief": "",
+    "locatie": "Tel Aviv, straat, exacte plek niet genoemd",
+    "verificatie": "Plek, maker en gelegenheid volgens Ynet. Op het rode bord staat in het Hebreeuws dank je wel",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet en hoort meteen hoe groot dit voor een deel van Israël is. De eerdere keuze van Euronews ging pas op 11 december online en valt daarmee buiten de peildatum van 10 december",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00-0:04",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "vervangt": {
+      "titel": "Een menigte danst tussen roze rook en fakkels in Tel Aviv",
+      "bronpagina": "https://www.euronews.com/video/2026/12/11/israel-champagne-dancing-and-flares-as-tel-aviv-celebrates-netanyahus-exit",
+      "credit": "Euronews No Comment",
+      "toestemming": {
+        "status": "nog te vragen"
+      }
+    },
+    "concept": {
+      "bestand": "prive/feest-concept.mp4",
+      "sha256": "d70a40b0a0dc7355a1e4edf54549b00bfa99e696efb643e8d0ea3244bbfe6183"
+    }
+  },
+  "stemming": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Parlementsleden omhelzen elkaar in de Knesset na de stemming",
+    "toont": "Parlementsleden omhelzen elkaar in de Knesset na de stemming",
+    "bronpagina": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+    "bestandsUrl": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+    "artikel": {
+      "url": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+      "titel": "Eisenkot viert overwinning als nieuwe premier, oppositie is woedend",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "EVN",
+    "persbureau": "EVN",
+    "credit": "EVN via NOS",
+    "rechthebbende": "EVN, volgens NOS",
+    "hoorbaar": "Geroezemoes in de zaal",
+    "datumOpname": "2026-12-10, volgens NOS",
+    "archief": "",
+    "locatie": "Knesset, Jeruzalem",
+    "verificatie": "Plek en datum volgens NOS, zelfde beeld bij Al Jazeera",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het moment vlak na de uitslag",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:19.75-0:24.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/stemming-concept.mp4",
+      "sha256": "c613300bcd6332637d9b5d8237af332278b2d275aab9bec2eaaa4519c5efa054"
+    }
+  },
+  "eisenkot": {
+    "soort": "video",
+    "breedte": 1240,
+    "hoogte": 900,
+    "titel": "Gadi Eisenkot wordt in zijn stoel omhelsd na de stemming",
+    "toont": "Gadi Eisenkot wordt in zijn stoel omhelsd na de stemming",
+    "bronpagina": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+    "bestandsUrl": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+    "artikel": {
+      "url": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+      "titel": "Eisenkot viert overwinning als nieuwe premier, oppositie is woedend",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "EVN",
+    "persbureau": "EVN",
+    "credit": "EVN via NOS",
+    "rechthebbende": "EVN, volgens NOS",
+    "hoorbaar": "Geroezemoes in de zaal",
+    "datumOpname": "2026-12-10, volgens NOS",
+    "archief": "",
+    "locatie": "Knesset, Jeruzalem",
+    "verificatie": "Persoon, plek en datum volgens NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je leert het gezicht van de nieuwe premier kennen op het moment dat hij wint",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00.05-0:05.35",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/eisenkot-concept.mp4",
+      "sha256": "385b63abe4aec8d4ade0b2e3adc98f462776beca5502ef11a52d5db1be89f0cf"
+    }
+  },
+  "toekomst": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 820,
+    "titel": "Gadi Eisenkot spreekt de Knesset toe voor de stemming",
+    "toont": "Gadi Eisenkot spreekt de Knesset toe voor de stemming",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/10/eisenkot-addresses-knesset-ahead-of-confidence-vote-to-unseat-netanyahu",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/10/eisenkot-addresses-knesset-ahead-of-confidence-vote-to-unseat-netanyahu",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/eisenkot-addresses-knesset-ahead-of-confidence-vote-to-unseat-netanyahu",
+      "titel": "Eisenkot addresses Knesset ahead of confidence vote to unseat Netanyahu",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "niet vermeld",
+    "credit": "Knesset / Al Jazeera",
+    "rechthebbende": "Waarschijnlijk het Knesset-kanaal. Al Jazeera toont het",
+    "hoorbaar": "Zijn eigen stem in het Hebreeuws",
+    "datumOpname": "2026-12-10, volgens Al Jazeera",
+    "archief": "",
+    "locatie": "Knesset, Jeruzalem",
+    "verificatie": "Persoon, plek en datum volgens Al Jazeera. De zin is drie keer automatisch uitgeschreven met dezelfde uitkomst en past bij de ondertitel van Al Jazeera",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De nieuwe premier in zijn eigen woorden",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:33.6-0:36.8",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/toekomst-concept.mp4",
+      "sha256": "40d401bd5bbb8c6c7568076aed0121c5237bbc23c725e8e9be463fb6b2178911"
+    }
+  },
+  "zwart": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 800,
+    "titel": "Parlementsleden van de verliezende kant houden zwarte doeken omhoog",
+    "toont": "Parlementsleden van de verliezende kant houden zwarte doeken omhoog",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-wins-vote-to-become-new-prime-minister-of-israel",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-wins-vote-to-become-new-prime-minister-of-israel",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-wins-vote-to-become-new-prime-minister-of-israel",
+      "titel": "Gadi Eisenkot wins vote to become new prime minister of Israel",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "niet vermeld",
+    "credit": "Al Jazeera",
+    "rechthebbende": "Waarschijnlijk het Knesset-kanaal. Al Jazeera toont het",
+    "hoorbaar": "Geroep in de zaal",
+    "datumOpname": "2026-12-10, volgens plaats en datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "Knesset, Jeruzalem",
+    "verificatie": "Plek en datum staan in beeld bij Al Jazeera, zelfde moment bij NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het protest van de verliezers in één beeld",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:09.7-0:13",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/zwart-concept.mp4",
+      "sha256": "14c2dd583951a7dbc41527b262a97529bc85d375cfcfb3275639a5f7627f541f"
+    }
+  },
+  "inslag": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 750,
+    "titel": "Een beveiligingscamera bij een bushalte in Tsjernihiv op het moment van de inslag",
+    "toont": "Een beveiligingscamera bij een bushalte in Tsjernihiv op het moment van de inslag",
+    "bronpagina": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/63/59/51/09/FHD_PYR_6359519_20261210075049.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+      "titel": "Ukraine: Woman found dead under rubble of Chernihiv shopping centre",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Oekraïens ministerie van Binnenlandse Zaken",
+    "persbureau": "niet vermeld",
+    "credit": "Ukrainian Interior Ministry via Euronews",
+    "rechthebbende": "Oekraïens ministerie van Binnenlandse Zaken, logo in beeld",
+    "hoorbaar": "De echte klap van de opname",
+    "datumOpname": "2026-12-09, volgens datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Bushalte naast winkelcentrum, Tsjernihiv",
+    "verificatie": "Plek en datum volgens Euronews en The Guardian, die dezelfde camera toont",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het moment van de inslag zelf. Bij de halte staan mensen die niet te herkennen zijn, en na de klap zie je alleen schimmen",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00-0:04.05",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/inslag-concept.mp4",
+      "sha256": "cdd2363460414740aa87c586097cb1bda45260f479beb37900c27f0a1f2da4f5"
+    }
+  },
+  "brand": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 776,
+    "titel": "Het winkelcentrum in Tsjernihiv brandt en de gevel is weggeslagen",
+    "toont": "Het winkelcentrum in Tsjernihiv brandt en de gevel is weggeslagen",
+    "bronpagina": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+      "titel": "Ukraine: Woman found dead under rubble of Chernihiv shopping centre",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Oekraïense hulpdiensten",
+    "persbureau": "niet vermeld",
+    "credit": "Ukrainian emergency services via Euronews",
+    "rechthebbende": "Oekraïens ministerie van Binnenlandse Zaken en hulpdiensten",
+    "hoorbaar": "Echt geluid van de straat en de brand",
+    "datumOpname": "2026-12-09, volgens datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Winkelcentrum, Tsjernihiv",
+    "verificatie": "Plek en datum volgens Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet wat de drone met het gebouw deed",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:15.2-0:23.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/brand-concept.mp4",
+      "sha256": "9ed3958616d0eb7959bbd2a5a5b0c9d548b242b5db95f7778db2d518830ab55d"
+    }
+  },
+  "redders": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 776,
+    "titel": "Brandweerlieden zoeken in het puin van het winkelcentrum",
+    "toont": "Brandweerlieden zoeken in het puin van het winkelcentrum",
+    "bronpagina": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+      "titel": "Ukraine: Woman found dead under rubble of Chernihiv shopping centre",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-10"
+    },
+    "onderschrift": "",
+    "maker": "Oekraïense hulpdiensten",
+    "persbureau": "niet vermeld",
+    "credit": "Ukrainian emergency services via Euronews",
+    "rechthebbende": "Oekraïens ministerie van Binnenlandse Zaken en hulpdiensten",
+    "hoorbaar": "Zacht geluid van de reddingsactie",
+    "datumOpname": "2026-12-09, volgens datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Winkelcentrum, Tsjernihiv",
+    "verificatie": "Plek en datum volgens Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De zoektocht vertelt de gevolgen zonder een slachtoffer te tonen",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:29.3-0:34.5",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/redders-concept.mp4",
+      "sha256": "6e926617cce855ee95e63ce3720502cd9e13256e18278d812f5b6bb7e164261d"
+    }
+  },
+  "rubio": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 552,
+    "titel": "Marco Rubio reageert op de kritiek van Zelensky op Trump",
+    "toont": "Marco Rubio reageert op de kritiek van Zelensky op Trump",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks",
+      "titel": "Rubio urges Zelenskyy to show US ‘gratitude’ after Trump remarks",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-09"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "niet vermeld",
+    "credit": "US State Department / Al Jazeera",
+    "rechthebbende": "Amerikaans ministerie van Buitenlandse Zaken. Al Jazeera toont het",
+    "hoorbaar": "Zijn eigen stem in het Engels",
+    "datumOpname": "2026-12-09, volgens plaats en datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "Ministerie van Buitenlandse Zaken, Washington",
+    "verificatie": "Persoon, plek en datum staan in beeld bij Al Jazeera. De woorden zijn gelijk aan de ondertitel daar",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De Amerikaanse minister in zijn eigen woorden",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:05-0:07.9",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/rubio-concept.mp4",
+      "sha256": "0d6d2d9c4cfa93ffaf3bde6020dd4c86a628a18ec143de1682498e66e830df24"
+    }
+  },
+  "tanker": {
+    "soort": "video",
+    "breedte": 1280,
+    "hoogte": 720,
+    "titel": "Rook boven een olietanker, op beeld dat Iran vrijgaf",
+    "toont": "Rook boven een olietanker, op beeld dat Iran vrijgaf",
+    "bronpagina": "https://t.me/mehrnews/438133",
+    "bestandsUrl": "https://t.me/mehrnews/438133",
+    "artikel": {
+      "url": "https://t.me/mehrnews/438133",
+      "titel": "Video van tankers bij de Straat van Hormuz, vrijgegeven door de marine van de Revolutionaire Garde",
+      "uitgever": "Mehr News, Telegram",
+      "gepubliceerd": "2026-12-05"
+    },
+    "onderschrift": "",
+    "maker": "Marine van de Iraanse Revolutionaire Garde",
+    "persbureau": "Mehr News",
+    "credit": "IRGC Navy via Mehr News",
+    "rechthebbende": "Marine van de Revolutionaire Garde",
+    "hoorbaar": "Motorgeluid van de boot",
+    "datumOpname": "2026-12-05, volgens de datum van de vrijgave. De opnamedag is alleen volgens de Revolutionaire Garde bekend",
+    "archief": "",
+    "locatie": "Straat van Hormuz, volgens de Revolutionaire Garde",
+    "verificatie": "Alleen van de strijdende partij zelf. Al Jazeera meldt de vrijgave en de aantallen als bewering. In beeld staat dat Iran het vrijgaf",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het enige bewegende beeld van deze dag dat aan een publicatie te koppelen is",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:07-0:24",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/tanker-concept.mp4",
+      "sha256": "127c5db6d1e516de4b7da6e7ef12a5d19d36ca724d3fb868a15254a04b72a2bc"
+    }
+  },
+  "centcom": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 360,
+    "titel": "Een Amerikaans projectiel raakt een gastanker in de Golf van Oman",
+    "toont": "Een Amerikaans projectiel raakt een gastanker in de Golf van Oman",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman",
+      "titel": "US military attacks LPG tanker in Gulf of Oman",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-07"
+    },
+    "onderschrift": "",
+    "maker": "CENTCOM",
+    "persbureau": "niet vermeld",
+    "credit": "CENTCOM via Al Jazeera",
+    "rechthebbende": "Publiek domein als werk van de Amerikaanse overheid, na te gaan",
+    "hoorbaar": "Geen echt geluid, dus stil gebruikt",
+    "datumOpname": "2026-12-06, volgens Stars and Stripes en CENTCOM, de datum van de aanval",
+    "archief": "",
+    "locatie": "Golf van Oman",
+    "verificatie": "Vrijgegeven door het Amerikaanse leger zelf. Al Jazeera en Stars and Stripes noemen het schip M/T Fogas",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het Amerikaanse leger laat zelf zien hoe het een tanker uitschakelt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:01.55-0:08.1",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/centcom-concept.mp4",
+      "sha256": "445147912464a2f13b8eabb4d75500e3c9d389ea5c55f24c753286ed8573bb05"
+    }
+  },
+  "mohebbi": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 760,
+    "titel": "Hossein Mohebbi, woordvoerder van de Revolutionaire Garde, spreekt journalisten toe",
+    "toont": "Hossein Mohebbi, woordvoerder van de Revolutionaire Garde, spreekt journalisten toe",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/9/iran-declares-strait-of-hormuz-will-remain-under-its-control",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/9/iran-declares-strait-of-hormuz-will-remain-under-its-control",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/iran-declares-strait-of-hormuz-will-remain-under-its-control",
+      "titel": "Iran declares Strait of Hormuz will remain under its control ‘forever’",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-09"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "niet vermeld",
+    "credit": "Al Jazeera",
+    "rechthebbende": "Onbekend persbureau. Al Jazeera toont het",
+    "hoorbaar": "Zijn stem in het Perzisch, zacht onder de stem",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Teheran",
+    "verificatie": "Persoon volgens de naambalk van Al Jazeera, gepubliceerd op 9 december",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De man die zegt dat Iran de zeestraat voor altijd houdt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:13.4-0:19.4",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/mohebbi-concept.mp4",
+      "sha256": "b2db8db7bf121574a4037593dbf877d111e15de495198bdb57f72895f5f8f31f"
+    }
+  },
+  "alarm": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Ulrich Siegmund wacht terwijl het brandalarm afgaat",
+    "toont": "Ulrich Siegmund wacht terwijl het brandalarm afgaat",
+    "bronpagina": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+    "bestandsUrl": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+    "artikel": {
+      "url": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+      "titel": "Beëdiging AfD-leider tot deelstaatpremier gaat door ondanks brandalarm",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-08"
+    },
+    "onderschrift": "",
+    "maker": "ZDF",
+    "persbureau": "ZDF",
+    "credit": "ZDF via NOS",
+    "rechthebbende": "ZDF",
+    "hoorbaar": "Het echte brandalarm in de zaal",
+    "datumOpname": "2026-12-08, volgens NOS",
+    "archief": "",
+    "locatie": "Landdag van Saksen-Anhalt, Maagdenburg",
+    "verificatie": "Persoon, plek en datum volgens NOS. Het alarm is in het geluid te horen en in de tonen te meten",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het vreemdste moment van de week in de politiek, met echt geluid",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:04.95-0:09.65",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/alarm-concept.mp4",
+      "sha256": "b5ce046957084e44630e6efe693fb90dd81e1a57fdc83cae04efbb671960a5e4"
+    }
+  },
+  "eed": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 670,
+    "titel": "Ulrich Siegmund legt de eed af",
+    "toont": "Ulrich Siegmund legt de eed af",
+    "bronpagina": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+    "bestandsUrl": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+    "artikel": {
+      "url": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+      "titel": "Beëdiging AfD-leider tot deelstaatpremier gaat door ondanks brandalarm",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-08"
+    },
+    "onderschrift": "",
+    "maker": "ZDF",
+    "persbureau": "ZDF",
+    "credit": "ZDF via NOS",
+    "rechthebbende": "ZDF",
+    "hoorbaar": "Zijn eed in het Duits en het alarm",
+    "datumOpname": "2026-12-08, volgens NOS",
+    "archief": "",
+    "locatie": "Landdag van Saksen-Anhalt, Maagdenburg",
+    "verificatie": "Persoon, plek en datum volgens NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het moment waarop hij premier van de deelstaat wordt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:54.7-1:00.9",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/eed-concept.mp4",
+      "sha256": "22ba35d0d6fd59402e3e0f0cfa53a4969700f4df3de3d7e57d14af0c05ac3c5e"
+    }
+  },
+  "merz": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 730,
+    "titel": "Bondskanselier Friedrich Merz reageert op de verkiezing",
+    "toont": "Bondskanselier Friedrich Merz reageert op de verkiezing",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/8/germanys-far-right-afd-takes-power-in-a-state-a-first-since-wwii",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/8/germanys-far-right-afd-takes-power-in-a-state-a-first-since-wwii",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/8/germanys-far-right-afd-takes-power-in-a-state-a-first-since-wwii",
+      "titel": "Germany’s far-right AfD takes power in a state, a first since WWII",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-08"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "niet vermeld",
+    "credit": "Al Jazeera",
+    "rechthebbende": "Waarschijnlijk het Duitse kanseliersbureau of een omroep. Al Jazeera toont het",
+    "hoorbaar": "Zijn eigen stem in het Duits",
+    "datumOpname": "2026-12-08, volgens Al Jazeera",
+    "archief": "",
+    "locatie": "Berlijn, volgens de achtergrond",
+    "verificatie": "Persoon volgens de naambalk van Al Jazeera. De zin is drie keer automatisch uitgeschreven met dezelfde uitkomst",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De bondskanselier noemt het zelf een breuk",
+    "vastgelegd": "2026-12-31",
+    "fragment": "1:01.9-1:07.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/merz-concept.mp4",
+      "sha256": "ad0a41da3493a4d632a9697a1d1a0b3af3eb585bb4f6313eacb7b88bcf35e0eb"
+    }
+  },
+  "mars": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 776,
+    "titel": "Demonstranten met vlaggen en borden in Maagdenburg",
+    "toont": "Demonstranten met vlaggen en borden in Maagdenburg",
+    "bronpagina": "https://www.euronews.com/video/2026/12/08/germany-hundreds-rally-against-prospect-of-first-afd-led-state-government",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/08/germany-hundreds-rally-against-prospect-of-first-afd-led-state-government",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/08/germany-hundreds-rally-against-prospect-of-first-afd-led-state-government",
+      "titel": "Germany: Hundreds rally against prospect of first AfD-led state government",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-08"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "niet vermeld",
+    "credit": "Euronews",
+    "rechthebbende": "Euronews of het persbureau erachter",
+    "hoorbaar": "Echt geroep en trommels",
+    "datumOpname": "2026-12-08, volgens datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Maagdenburg",
+    "verificatie": "Plek en datum volgens Euronews. De clip kwam online op de ochtend van 8 december, dus de mars was vóór de stemming",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De tegenstanders op straat in dezelfde stad",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:47.6-0:53",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/mars-concept.mp4",
+      "sha256": "44c3c5580ad3c933ac83dc1e77be47ce850e19ffabd5db85a5514cee1fd83a46"
+    }
+  }
+}

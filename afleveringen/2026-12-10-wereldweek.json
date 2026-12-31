@@ -1,0 +1,1870 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 2,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2026-12-10",
+  "periode": {
+    "van": "2026-12-04",
+    "tot": "2026-12-10"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2026-12-10",
+    "opdracht": "Internationale weekaflevering over 4 tot en met 10 december 2026, praktijktest 3 van MVP 4. Claude kiest de vier belangrijkste gebeurtenissen zelf",
+    "bereik": "wereld"
+  },
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "dbf26676efd33505"
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.9,
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "4–10 December 2026",
+    "zegt": "The world this week.",
+    "direct": 0.95,
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "israel",
+      "kop": "Netanyahu voted out",
+      "kernclaim": "Het Israëlische parlement koos op 10 december met 58 tegen 50 voor een nieuwe regering onder Gadi Eisenkot. Daarmee is Benjamin Netanyahu geen premier meer.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Is Netanyahu echt weg, en hoe stevig staat zijn opvolger?",
+        "feit": "Het parlement stemde 58 tegen 50 voor een regering zonder Netanyahu",
+        "gevolg": "De nieuwe premier heeft geen meerderheid en Netanyahu wil terugkomen",
+        "opening": "feit",
+        "moment": "De feestende menigte in Tel Aviv, met haar eigen geluid",
+        "antwoordBij": "no majority",
+        "gevoel": "verbazing",
+        "speelrichting": "Drie korte woorden en dan ruimte voor de menigte. Daarna rustig uitleggen hoe wankel het is"
+      },
+      "handeling": {
+        "eerst": "Tel Aviv viert feest aan de kust",
+        "verandert": "In Jeruzalem verschijnt het parlement met de uitslag",
+        "eind": "Jeruzalem blijft staan met de verliezers ernaast"
+      },
+      "gebeurtenisdatum": "2026-12-10",
+      "bronnen": [
+        {
+          "titel": "Israel's Gadi Eisenkot wins confidence vote, ousting Netanyahu as PM",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "58 voor, 50 tegen, 11 onthoudingen en 1 afwezig. Netanyahu zwoer terug te keren"
+        },
+        {
+          "titel": "Knesset approves Eisenkot government, ousting Netanyahu",
+          "uitgever": "JNS",
+          "url": "https://www.jns.org/news/israel-news/knesset-approves-eisenkot-government-ousting-netanyahu",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "Minderheidsregering die leunt op steun van buiten door de Arabische partij Ra’am, met acht stemmen vóór"
+        },
+        {
+          "titel": "From protests to celebrations: Tel Aviv welcomes Eisenkot's government",
+          "uitgever": "Ynet",
+          "url": "https://www.ynetnews.com/article/sjceouolqg",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "Beeld van Tel Aviv, avond van 10 december"
+        },
+        {
+          "titel": "Eisenkot viert overwinning als nieuwe premier, oppositie is woedend",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2643243-eisenkot-viert-overwinning-als-nieuwe-premier-oppositie-is-woedend",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "Beeld uit de Knesset"
+        },
+        {
+          "titel": "Eisenkot addresses Knesset ahead of confidence vote to unseat Netanyahu",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/eisenkot-addresses-knesset-ahead-of-confidence-vote-to-unseat-netanyahu",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "De toespraak en de uitspraak"
+        },
+        {
+          "titel": "Gadi Eisenkot wins vote to become new prime minister of Israel",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-wins-vote-to-become-new-prime-minister-of-israel",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "De zwarte doeken"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Netanyahu is out.",
+          "pauze": 0.75
+        },
+        {
+          "tekst": "Israel's parliament voted him out, 58 to 50.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "50": "fifty",
+            "58": "fifty-eight"
+          }
+        },
+        {
+          "tekst": "Former army chief Gadi Eisenkot takes over.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "We can write the future.",
+          "pauze": 0.3,
+          "origineel": {
+            "beeld": "toekomst",
+            "van": 0.35,
+            "duur": 2.4,
+            "taal": "Hebrew",
+            "woorden": [
+              0.15,
+              0.63,
+              1.31,
+              1.73,
+              1.87
+            ],
+            "letterlijk": "אנחנו יכולים לכתוב את העתיד",
+            "context": "Uit zijn toespraak vóór de stemming. Voluit zegt hij dat het verleden en de pijn van de oorlog niet weg te nemen zijn, maar dat ze de toekomst wel kunnen schrijven"
+          }
+        },
+        {
+          "tekst": "But he has no majority. An Arab party helped him win.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Netanyahu vows to return.",
+          "pauze": 0.35
+        }
+      ],
+      "accent": [
+        "out",
+        "58",
+        "Eisenkot",
+        "future",
+        "majority",
+        "Arab",
+        "return"
+      ],
+      "markeringen": [
+        {
+          "naam": "Tel Aviv",
+          "plaats": [
+            34.78,
+            32.08
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "Israel's"
+        },
+        {
+          "naam": "Jerusalem",
+          "plaats": [
+            35.21,
+            31.77
+          ],
+          "bij": "Israel's",
+          "klein": false
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "plaats": [
+            34.78,
+            32.08
+          ],
+          "straal": 14,
+          "bij": "begin",
+          "tint": "licht",
+          "vulling": "puls",
+          "tot": "Israel's"
+        },
+        {
+          "soort": "bouwsel",
+          "vorm": "parlement",
+          "plaats": [
+            35.21,
+            31.77
+          ],
+          "bij": "Israel's",
+          "maat": 0.18
+        },
+        {
+          "soort": "stempel",
+          "plaats": [
+            35.21,
+            31.77
+          ],
+          "bij": "voted him",
+          "tekst": "VOTED OUT",
+          "tint": "rood",
+          "dy": 14,
+          "tot": "We can"
+        },
+        {
+          "soort": "oordeel",
+          "plaats": [
+            35.21,
+            31.2
+          ],
+          "bij": "Arab party",
+          "naam": "Ra'am backs him",
+          "teken": "vink",
+          "tot": "Netanyahu vows"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Israël",
+          "bij": "begin"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "feest",
+          "bij": "begin",
+          "titel": "Tel Aviv, Israel",
+          "uitleg": "10 Dec",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "De menigte laat in één oogopslag zien dat er iets groots is gebeurd",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De eerste seconde van de film. De reuzenhand en de trommels vullen het beeld"
+          },
+          "uitsnedeVoor": "d70a40b0",
+          "tot": "Former",
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.13
+          },
+          "knippen": [
+            {
+              "bij": "Israel's",
+              "beeld": "stemming",
+              "titel": "Inside the Knesset",
+              "uitleg": "10 Dec",
+              "focus": [
+                0.4,
+                0.5
+              ],
+              "uitsnedeVoor": "c613300b",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "eisenkot",
+          "bij": "Former",
+          "titel": "Gadi Eisenkot",
+          "uitleg": "10 Dec",
+          "focus": [
+            0.45,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Je ziet wie hij is op het moment dat hij wint. Een portret zou dezelfde man stil tonen",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Het gezicht van de opvolger, met Jeruzalem er nog boven"
+          },
+          "uitsnedeVoor": "385b63ab",
+          "tot": "We can"
+        },
+        {
+          "soort": "video",
+          "beeld": "toekomst",
+          "bij": "We can",
+          "titel": "Gadi Eisenkot, new prime minister",
+          "uitleg": "10 Dec",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "zoom": 1,
+          "waarom": "Zijn eigen woorden in zijn eigen stem",
+          "compositie": {
+            "vorm": "staand",
+            "waarom": "Hij spreekt zelf, dus zijn gezicht krijgt de ruimte"
+          },
+          "uitsnedeVoor": "40d401bd",
+          "tot": "But he",
+          "bronGeluid": {
+            "volume": 0.95,
+            "onderStem": 0.1
+          },
+          "eerder": 0.5
+        },
+        {
+          "soort": "ring",
+          "titel": "Knesset vote, 10 December",
+          "eenheid": "seats",
+          "totaal": 120,
+          "delen": [
+            {
+              "naam": "For",
+              "waarde": 58
+            },
+            {
+              "naam": "Against",
+              "waarde": 50,
+              "bij": "has no"
+            },
+            {
+              "naam": "Did not choose",
+              "waarde": 12,
+              "bij": "majority"
+            }
+          ],
+          "bron": "Source: Al Jazeera, 11 abstained and 1 absent",
+          "bij": "But he",
+          "tot": "Netanyahu vows",
+          "waarom": "De ring laat zien dat 58 van de 120 minder dan de helft is. Een los getal of een vergelijking met 50 verbergt dat",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Het parlement in Jeruzalem blijft erboven staan"
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "zwart",
+          "bij": "Netanyahu vows",
+          "titel": "Protest by his allies",
+          "uitleg": "10 Dec",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Het doek is het protest zelf. Een quote van Netanyahu zou minder tonen",
+          "compositie": {
+            "vorm": "rechts",
+            "waarom": "Eén man met een zwart doek is genoeg, en Jeruzalem blijft links zichtbaar"
+          },
+          "uitsnedeVoor": "14c2dd58",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          }
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "We can",
+          "tot": "But he",
+          "waarom": "Hij spreekt zelf. De kaart houdt zich stil zodat je naar hem kijkt"
+        }
+      ],
+      "wissel": {
+        "plek": "JERUSALEM, ISRAEL",
+        "kop": "Netanyahu voted out"
+      },
+      "alleenKaart": [],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              35.072,
+              31.252
+            ],
+            "breedte": 377,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 2.2,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0061,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Tel Aviv",
+              "Jerusalem",
+              "bouwsel parlement",
+              "VOTED OUT"
+            ],
+            "erbij": [
+              "Israel",
+              "zone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.91,
+            "reden": "Tel Aviv, Jerusalem, bouwsel parlement, VOTED OUT in de vrije ruimte naast video, 380 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "We can",
+          "naar": {
+            "plaats": [
+              35.351,
+              31.329
+            ],
+            "breedte": 956,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.225
+          },
+          "duur": 0.95,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.006,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Jerusalem",
+              "bouwsel parlement",
+              "oordeel"
+            ],
+            "erbij": [
+              "Israel"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              877
+            ],
+            "oordeel": 0.97,
+            "reden": "Jerusalem, bouwsel parlement, oordeel in de vrije ruimte naast video en ring, 960 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "oekraine",
+      "kop": "Drone hits shopping centre",
+      "kernclaim": "Een Russische drone raakte op 9 december een winkelcentrum naast een bushalte in Tsjernihiv. Eén vrouw kwam om en ruim dertig mensen raakten gewond.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wat raakte de drone, en krijgt Oekraïne steun van Amerika?",
+        "feit": "Een Russische drone raakte een winkelcentrum in Tsjernihiv",
+        "gevolg": "Oekraïne krijgt tegelijk ruzie met Washington, zijn belangrijkste wapenleverancier",
+        "opening": "situatie",
+        "moment": "De camera bij de bushalte wordt wit en je hoort de klap",
+        "antwoordBij": "killed",
+        "gevoel": "ernst",
+        "speelrichting": "Plek en tijd, dan zwijgen voor de klap. Zakelijk verder en het laatste woord aan Rubio laten"
+      },
+      "handeling": {
+        "eerst": "Een drone vliegt uit Rusland naar Tsjernihiv en slaat in",
+        "verandert": "De twee landen krijgen hun vlag en lijnen tussen Kyiv en Washington tonen de ruzie",
+        "eind": "De rode lijn uit Washington staat op Kyiv"
+      },
+      "gebeurtenisdatum": "2026-12-09",
+      "bronnen": [
+        {
+          "titel": "Ukraine: Woman found dead under rubble of Chernihiv shopping centre",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/10/ukraine-woman-found-dead-under-rubble-of-chernihiv-shopping-centre",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "Eén vrouw dood, minstens 33 gewonden in de stad, volgens Euronews"
+        },
+        {
+          "titel": "CCTV captures moment of Russian strike on Ukrainian shopping centre",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/video/2026/dec/10/cctv-captures-moment-of-russian-strike-on-ukrainian-shopping-centre-video",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-10",
+          "opmerking": "Bushalte bij een winkelcentrum, één dode en minstens 30 gewonden volgens de autoriteiten"
+        },
+        {
+          "titel": "Rubio urges Zelenskyy to show US ‘gratitude’ after Trump remarks",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/rubio-urges-zelenskyy-to-show-us-gratitude-after-trump-remarks",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-09",
+          "opmerking": "Rubio noemt de kritiek ondankbaar. Zelensky zei dat Trump niet wil dat Oekraïne wint"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Chernihiv, Ukraine, on Wednesday evening.",
+          "pauze": 1.1
+        },
+        {
+          "tekst": "A Russian drone hits a shopping centre beside a bus stop.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "It killed a woman and hurt more than 30 people.",
+          "pauze": 0.35,
+          "uitspraak": {
+            "30": "thirty"
+          }
+        },
+        {
+          "tekst": "Zelensky says Trump doesn't want Ukraine to win.",
+          "pauze": 0.2
+        },
+        {
+          "tekst": "Washington hit back.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "I think it's an ungrateful statement.",
+          "pauze": 0.3,
+          "origineel": {
+            "beeld": "rubio",
+            "van": 0.3,
+            "duur": 1.85,
+            "woorden": [
+              0.1,
+              0.24,
+              0.38,
+              0.58,
+              0.68,
+              1.02
+            ],
+            "letterlijk": "I think it's an ungrateful statement",
+            "context": "Antwoord van Marco Rubio op een vraag over de kritiek van Zelensky op Trump. Hij zegt erbij dat dit geldt als Zelensky dat echt zo gezegd heeft"
+          }
+        }
+      ],
+      "accent": [
+        "Chernihiv",
+        "drone",
+        "killed",
+        "Zelensky",
+        "ungrateful"
+      ],
+      "markeringen": [
+        {
+          "naam": "Chernihiv",
+          "plaats": [
+            31.29,
+            51.49
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "Zelensky"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "aanval",
+          "vorm": "drone",
+          "bij": "begin",
+          "vanaf": [
+            34.6,
+            53.3
+          ],
+          "plaats": [
+            31.29,
+            51.49
+          ],
+          "raakBij": "evening",
+          "aantal": 1,
+          "maat": 0.13,
+          "tot": "It killed"
+        },
+        {
+          "soort": "vlag",
+          "land": "Oekraïne",
+          "bij": "Zelensky",
+          "duur": 1.2
+        },
+        {
+          "soort": "vlag",
+          "land": "Verenigde Staten van Amerika",
+          "bij": "says Trump",
+          "duur": 2.6,
+          "rol": "west",
+          "vak": [
+            -125,
+            25,
+            -67,
+            49
+          ]
+        },
+        {
+          "soort": "boog",
+          "vanaf": [
+            30.52,
+            50.45
+          ],
+          "plaats": [
+            -77.04,
+            38.9
+          ],
+          "bij": "says Trump",
+          "duur": 3,
+          "tint": "licht"
+        },
+        {
+          "soort": "boog",
+          "vanaf": [
+            -77.04,
+            38.9
+          ],
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "Washington hit",
+          "duur": 1,
+          "tint": "rood"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Oekraïne",
+          "bij": "begin"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "inslag",
+          "bij": "Wednesday",
+          "titel": "Security camera, Chernihiv",
+          "uitleg": "9 Dec",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "waarom": "Je ziet en hoort de klap waar het bericht over gaat. Mensen zijn alleen als schim te zien en niet te herkennen",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Het moment van de inslag zelf, dus het grootste venster"
+          },
+          "uitsnedeVoor": "cdd23634",
+          "tot": "It killed",
+          "bronGeluid": {
+            "volume": 0.7,
+            "onderStem": 0.12
+          },
+          "knippen": [
+            {
+              "bij": "shopping",
+              "beeld": "brand",
+              "titel": "Shopping centre, Chernihiv",
+              "uitleg": "9 Dec",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitsnedeVoor": "9ed39586",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "redders",
+          "bij": "It killed",
+          "titel": "Rescue workers, Chernihiv",
+          "uitleg": "9 Dec",
+          "focus": [
+            0.6,
+            0.5
+          ],
+          "zoom": 1,
+          "waarom": "De zoektocht in het puin vertelt de gevolgen zonder een slachtoffer te tonen",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Rustiger dan de klap, met de stad er nog boven"
+          },
+          "uitsnedeVoor": "6e926617",
+          "tot": "Zelensky"
+        },
+        {
+          "soort": "video",
+          "beeld": "rubio",
+          "bij": "I think",
+          "titel": "Marco Rubio, US Secretary of State",
+          "uitleg": "9 Dec",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "zoom": 1,
+          "waarom": "Zijn eigen woorden zijn sterker dan onze samenvatting ervan",
+          "compositie": {
+            "vorm": "compact",
+            "waarom": "De lijn tussen Washington en Kyiv blijft zichtbaar terwijl hij spreekt"
+          },
+          "uitsnedeVoor": "0d6d2d9c",
+          "bronGeluid": {
+            "volume": 0.95,
+            "onderStem": 0.1
+          },
+          "eerder": 0.4
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "I think",
+          "tot": "eind",
+          "waarom": "Rubio spreekt zelf, verder gebeurt er niets"
+        }
+      ],
+      "wissel": {
+        "plek": "CHERNIHIV, UKRAINE",
+        "kop": "Drone hits shopping centre"
+      },
+      "alleenKaart": [
+        {
+          "bij": "begin",
+          "tot": "Wednesday",
+          "waarom": "De drone vliegt naar de stad en de kijker weet waar hij is voordat de camera begint"
+        },
+        {
+          "bij": "Zelensky",
+          "tot": "I think",
+          "waarom": "Een ruzie tussen twee hoofdsteden is een lijn heen en een lijn terug. Dat zie je op de kaart beter dan in beeld van een van de twee"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              31.487,
+              49.115
+            ],
+            "breedte": 1445,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.6,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0048,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Chernihiv"
+            ],
+            "erbij": [
+              "Ukraine",
+              "aanval drone",
+              "baan van aanval drone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.85,
+            "reden": "Chernihiv in de vrije ruimte naast video, 1440 kilometer breed",
+            "meldingen": [
+              "\"Chernihiv\" is 1.0 s niet genoeg te zien door "
+            ]
+          }
+        },
+        {
+          "op": "Zelensky",
+          "naar": {
+            "plaats": [
+              -47.983,
+              56.12
+            ],
+            "breedte": 10280,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2693
+          },
+          "duur": 1.32,
+          "eerder": 0.33,
+          "zweef": {
+            "zoom": 0.0077,
+            "draai": 0,
+            "oost": -1.08
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM01",
+              "CAM09",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "boog"
+            ],
+            "erbij": [
+              "Ukraine",
+              "United States"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.83,
+            "reden": "boog in de vrije ruimte naast video, 10280 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kop": "Tankers burn near Hormuz",
+      "kernclaim": "In één week werden bij de Straat van Hormuz meerdere tankers geraakt. Iran zegt dat vijf schepen zijn regels overtraden, Qatar geeft Iran de schuld van een aanval op een gasschip en Amerika schoot zelf op een tanker.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wie raakt de schepen bij Hormuz?",
+        "feit": "Olietankers ontploften en een gasschip uit Qatar werd geraakt",
+        "gevolg": "Een van de belangrijkste zeeroutes blijft gevaarlijk",
+        "opening": "situatie",
+        "moment": "De inslag op de gastanker, gefilmd door het Amerikaanse leger",
+        "antwoordBij": "blames",
+        "gevoel": "spanning",
+        "speelrichting": "Koel en duidelijk wie wat zegt. Bij de laatste zin iets trager"
+      },
+      "handeling": {
+        "eerst": "Explosies in de zeestraat",
+        "verandert": "Een gasschip wordt geraakt en Amerika schiet verderop",
+        "eind": "De vaarroute loopt door de smalle doorgang die Iran houdt"
+      },
+      "gebeurtenisdatum": "2026-12-07",
+      "bronnen": [
+        {
+          "titel": "Five oil tankers catch fire in Strait of Hormuz, IRGC Navy says",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-05",
+          "opmerking": "Bewering van de Revolutionaire Garde dat de schepen regels overtraden"
+        },
+        {
+          "titel": "Qatar strongly condemns Iran’s attacks on gas carrier",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/qatar-strongly-condemns-irans-attacks-on-gas-carrier-umm",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-08",
+          "opmerking": "De Umm Slal werd op 7 december geraakt bij Khasab. Niemand gewond"
+        },
+        {
+          "titel": "US military disables commercial tanker",
+          "uitgever": "Stars and Stripes",
+          "url": "https://www.stripes.com/theaters/middle_east/2026-12-06/us-military-disables-commercial-tanker-23681995.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-06",
+          "opmerking": "De tanker Fogas, wegens de blokkade"
+        },
+        {
+          "titel": "US military attacks LPG tanker in Gulf of Oman",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/7/us-military-attacks-lpg-tanker-in-gulf-of-oman",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-07",
+          "opmerking": "Het beeld van CENTCOM"
+        },
+        {
+          "titel": "Iran declares Strait of Hormuz will remain under its control ‘forever’",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/iran-declares-strait-of-hormuz-will-remain-under-its-control",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-09",
+          "opmerking": "Woordvoerder Mohebbi over controle voor altijd"
+        },
+        {
+          "titel": "Video van tankers bij de Straat van Hormuz, vrijgegeven door de marine van de Revolutionaire Garde",
+          "uitgever": "Mehr News, Telegram",
+          "url": "https://t.me/mehrnews/438133",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-05",
+          "opmerking": "Beeld vrijgegeven door de Revolutionaire Garde"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Iran says tankers exploded here after breaking its rules.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "On Monday a Qatari gas ship was hit. Qatar blames Iran.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "America fired on a tanker too, to enforce its blockade.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "A fifth of the world's oil and gas used to pass here.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Now Iran vows to control this strait forever.",
+          "pauze": 0.3
+        }
+      ],
+      "accent": [
+        "exploded",
+        "Qatar",
+        "America",
+        "fifth",
+        "forever"
+      ],
+      "markeringen": [
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.5
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "On Monday"
+        },
+        {
+          "naam": "Umm Slal, gas ship",
+          "plaats": [
+            56.37,
+            26.29
+          ],
+          "bij": "gas ship",
+          "klein": true,
+          "tot": "America"
+        },
+        {
+          "naam": "Gulf of Oman",
+          "plaats": [
+            58.6,
+            25.0
+          ],
+          "bij": "America",
+          "klein": true,
+          "tot": "A fifth"
+        },
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.5
+          ],
+          "bij": "A fifth",
+          "klein": false
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "plaats": [
+            56.45,
+            26.5
+          ],
+          "straal": 60,
+          "bij": "begin",
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "On Monday"
+        },
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 1,
+          "plaats": [
+            56.37,
+            26.29
+          ],
+          "vanaf": [
+            54.6,
+            26.0
+          ],
+          "beweging": "aankomst",
+          "bij": "On Monday",
+          "duur": 2.4,
+          "maat": 0.25,
+          "tot": "America"
+        },
+        {
+          "soort": "knal",
+          "plaats": [
+            56.37,
+            26.29
+          ],
+          "bij": "was hit",
+          "maat": 0.15,
+          "tot": "America"
+        },
+        {
+          "soort": "knal",
+          "plaats": [
+            58.6,
+            25.0
+          ],
+          "bij": "fired",
+          "maat": 0.12,
+          "tot": "A fifth"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Oil route through Hormuz",
+          "wijze": "zee",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "data": "hormuz"
+            }
+          ],
+          "voertuig": "tanker",
+          "maat": 0.15,
+          "aantal": 4,
+          "rit": 3.6,
+          "duur": 1.8,
+          "bij": "A fifth",
+          "herkomst": {
+            "bron": "Natural Earth, own calculation",
+            "aard": "berekend",
+            "peildatum": "2026",
+            "maker": "scripts/geodata.py zeeroute",
+            "onzeker": "Kortste weg over water. Geen gevaren route",
+            "voorwaarden": "Publiek domein",
+            "url": "https://www.naturalearthdata.com"
+          },
+          "waarom": "Je ziet dat alle olie en gas uit de Golf door één smalle doorgang moet"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Iran",
+          "bij": "Now Iran"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "tanker",
+          "bij": "begin",
+          "titel": "Tanker, released by Iran",
+          "uitleg": "5 Dec",
+          "focus": [
+            0.55,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Rook boven een tanker maakt de bewering zichtbaar. Het label zegt dat Iran het vrijgaf",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Het enige beeld van deze dag, dus groot. De zeestraat staat erboven"
+          },
+          "uitsnedeVoor": "127c5db6",
+          "tot": "On Monday",
+          "bronGeluid": {
+            "volume": 0.45,
+            "onderStem": 0.08
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "centcom",
+          "bij": "America",
+          "titel": "US military video",
+          "uitleg": "6 Dec",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "waarom": "De inslag zelf, vrijgegeven door het leger dat schoot",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De plek in de Golf van Oman blijft erboven zichtbaar"
+          },
+          "uitsnedeVoor": "44514791",
+          "tot": "A fifth"
+        },
+        {
+          "soort": "video",
+          "beeld": "mohebbi",
+          "bij": "Now Iran",
+          "titel": "Hossein Mohebbi, IRGC spokesman",
+          "uitleg": "Published 9 Dec",
+          "focus": [
+            0.45,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Hij is degene die het zegt. Zo blijft duidelijk dat het een claim van Iran is",
+          "compositie": {
+            "vorm": "rechts",
+            "waarom": "Eén man die een claim doet. De route blijft links doorlopen"
+          },
+          "uitsnedeVoor": "b2db8db7",
+          "bronGeluid": {
+            "volume": 0.35,
+            "onderStem": 0.08
+          }
+        }
+      ],
+      "wissel": {
+        "plek": "STRAIT OF HORMUZ",
+        "kop": "Tankers burn near Hormuz"
+      },
+      "alleenKaart": [
+        {
+          "bij": "On Monday",
+          "tot": "America",
+          "waarom": "Van deze aanval is geen gecontroleerd beeld. De kaart laat zien waar het schip voer en wie wie beschuldigt"
+        },
+        {
+          "bij": "A fifth",
+          "tot": "Now Iran",
+          "waarom": "De route door de smalle doorgang legt in één beeld uit waarom dit iedereen raakt"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              55.949,
+              21.457
+            ],
+            "breedte": 1019,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Strait of Hormuz"
+            ],
+            "erbij": [
+              "zone",
+              "Oman"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.56,
+            "reden": "Strait of Hormuz in de vrije ruimte naast video, 1020 kilometer breed",
+            "meldingen": [
+              "\"Strait of Hormuz\" is 1.0 s niet genoeg te zien door kop",
+              "video in tweetal geeft de kern meer ruimte (56 naar 89 van 100)"
+            ]
+          }
+        },
+        {
+          "op": "On Monday",
+          "naar": {
+            "plaats": [
+              57.248,
+              25.838
+            ],
+            "breedte": 495,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2794
+          },
+          "duur": 1.06,
+          "eerder": 0.26,
+          "zweef": {
+            "zoom": 0.0068,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM09",
+              "CAM11",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Umm Slal, gas ship",
+              "Gulf of Oman",
+              "eenheden tanker",
+              "baan van eenheden tanker",
+              "knal"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.99,
+            "reden": "Umm Slal, gas ship, Gulf of Oman, eenheden tanker, baan van eenheden tanker in de vrije ruimte naast video, 500 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "A fifth",
+          "naar": {
+            "plaats": [
+              55.294,
+              25.849
+            ],
+            "breedte": 1135,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2586
+          },
+          "duur": 0.95,
+          "eerder": 0.33,
+          "zweef": {
+            "zoom": 0.0082,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM10",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Strait of Hormuz",
+              "Oil route through Hormuz"
+            ],
+            "erbij": [
+              "Iran"
+            ],
+            "kader": [
+              44,
+              289,
+              1000,
+              704
+            ],
+            "oordeel": 0.9,
+            "reden": "Strait of Hormuz, Oil route through Hormuz in de vrije ruimte naast video, 1130 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Iran telt niet mee in de uitsnede"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "afd",
+      "kop": "Far right leads a state",
+      "kernclaim": "Ulrich Siegmund van de AfD werd op 8 december premier van Saksen-Anhalt. Het is de eerste radicaal-rechtse deelstaatregering sinds de Tweede Wereldoorlog.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wie krijgt hier de macht, en waarom is dat zo bijzonder?",
+        "feit": "Ulrich Siegmund van de AfD leidt nu Saksen-Anhalt",
+        "gevolg": "Duizenden protesteren en de bondskanselier noemt het een breuk",
+        "opening": "situatie",
+        "moment": "Het echte brandalarm in de zaal tijdens de beëdiging",
+        "antwoordBij": "far-right",
+        "gevoel": "verbazing",
+        "speelrichting": "Droog bij het alarm, zakelijk bij de geschiedenis en stil bij Merz"
+      },
+      "handeling": {
+        "eerst": "De camera landt in Maagdenburg",
+        "verandert": "De deelstaat kleurt in en steden lichten op waar mensen protesteren",
+        "eind": "De steden blijven oplichten terwijl de bondskanselier spreekt"
+      },
+      "gebeurtenisdatum": "2026-12-08",
+      "bronnen": [
+        {
+          "titel": "Germany’s far-right AfD takes power in a state, a first since WWII",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/8/germanys-far-right-afd-takes-power-in-a-state-a-first-since-wwii",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-08",
+          "opmerking": "De verkiezing, 44 van 83 stemmen, en de reactie van Merz"
+        },
+        {
+          "titel": "Beëdiging AfD-leider tot deelstaatpremier gaat door ondanks brandalarm",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2642882-beediging-afd-leider-tot-deelstaatpremier-gaat-door-ondanks-brandalarm",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-08",
+          "opmerking": "Het brandalarm tijdens de beëdiging"
+        },
+        {
+          "titel": "Thousands protest AfD’s historic rise to power in German state",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/9/thousands-protest-afds-historic-rise-to-power-in-german-state",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-09",
+          "opmerking": "Protesten in heel Duitsland, met beeld uit Frankfurt, Berlijn en München"
+        },
+        {
+          "titel": "Germany: Hundreds rally against prospect of first AfD-led state government",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/08/germany-hundreds-rally-against-prospect-of-first-afd-led-state-government",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-08",
+          "opmerking": "Mars in Maagdenburg"
+        },
+        {
+          "titel": "Saksen-Anhalt krijgt AfD-premier",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2642957-saksen-anhalt-krijgt-afd-premier",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-08",
+          "opmerking": "Eerste deelstaatregering onder een partij die als extreemrechts is bestempeld"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "The fire alarm goes off.",
+          "pauze": 0.8
+        },
+        {
+          "tekst": "He is sworn in anyway.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Ulrich Siegmund of the far-right AfD now leads Saxony-Anhalt.",
+          "pauze": 0.25,
+          "uitspraak": {
+            "AfD": "A F D"
+          }
+        },
+        {
+          "tekst": "That is a first since the Second World War.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Thousands protested across Germany.",
+          "pauze": 0.5
+        },
+        {
+          "tekst": "This day marks a deep turning point for our country.",
+          "pauze": 0.5,
+          "origineel": {
+            "beeld": "merz",
+            "van": 0.3,
+            "duur": 4.45,
+            "taal": "German",
+            "woorden": [
+              0.14,
+              0.92,
+              1.2,
+              1.54,
+              1.9,
+              2.56,
+              2.8,
+              3.0,
+              3.38,
+              3.62
+            ],
+            "letterlijk": "so stellt der heutige Tag doch eine tiefe Zäsur für unser Land dar",
+            "context": "Bondskanselier Friedrich Merz op de dag van de verkiezing. Vlak ervoor zegt hij dat de verkiezing democratisch en volgens de regels is verlopen"
+          }
+        },
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Follow for the next one.",
+          "pauze": 0.25
+        }
+      ],
+      "accent": [
+        "alarm",
+        "sworn",
+        "far-right",
+        "first",
+        "Thousands",
+        "turning"
+      ],
+      "markeringen": [
+        {
+          "naam": "Magdeburg",
+          "plaats": [
+            11.63,
+            52.13
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "Ulrich"
+        },
+        {
+          "naam": "Saxony-Anhalt",
+          "plaats": [
+            11.7,
+            52.0
+          ],
+          "bij": "Ulrich",
+          "klein": false,
+          "tot": "Thousands"
+        },
+        {
+          "naam": "Berlin",
+          "plaats": [
+            13.4,
+            52.52
+          ],
+          "bij": "Thousands",
+          "klein": true,
+          "tot": "That's the world"
+        },
+        {
+          "naam": "Frankfurt",
+          "plaats": [
+            8.68,
+            50.11
+          ],
+          "bij": "Thousands",
+          "klein": true,
+          "tot": "That's the world"
+        },
+        {
+          "naam": "Munich",
+          "plaats": [
+            11.58,
+            48.14
+          ],
+          "bij": "Thousands",
+          "klein": true,
+          "tot": "That's the world"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "bouwsel",
+          "vorm": "parlement",
+          "plaats": [
+            11.63,
+            52.13
+          ],
+          "bij": "alarm",
+          "maat": 0.2,
+          "tot": "Ulrich"
+        },
+        {
+          "soort": "gebied",
+          "data": "saksen-anhalt",
+          "bij": "Ulrich",
+          "tot": "Thousands"
+        },
+        {
+          "soort": "gebied",
+          "data": "saksen-anhalt",
+          "bij": "Thousands",
+          "tot": "That's the world"
+        },
+        {
+          "soort": "stempel",
+          "plaats": [
+            11.7,
+            52.0
+          ],
+          "bij": "Saxony-Anhalt",
+          "tekst": "FIRST AfD-LED STATE",
+          "tint": "rood",
+          "dy": 80,
+          "tot": "Thousands"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            13.4,
+            52.52
+          ],
+          "straal": 45,
+          "bij": "Thousands",
+          "tint": "oranje",
+          "vulling": "puls",
+          "tot": "That's the world"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            8.68,
+            50.11
+          ],
+          "straal": 45,
+          "bij": "Thousands",
+          "tint": "oranje",
+          "vulling": "puls",
+          "tot": "That's the world"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            11.58,
+            48.14
+          ],
+          "straal": 45,
+          "bij": "Thousands",
+          "tint": "oranje",
+          "vulling": "puls",
+          "tot": "That's the world"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Duitsland",
+          "bij": "begin"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "alarm",
+          "bij": "begin",
+          "titel": "State parliament, Magdeburg",
+          "uitleg": "8 Dec",
+          "focus": [
+            0.3,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Je hoort het alarm terwijl hij wacht. Dat trekt je het bericht in",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Het vreemdste moment van het bericht, met het echte alarm"
+          },
+          "uitsnedeVoor": "b5ce0469",
+          "tot": "He is sworn",
+          "bronGeluid": {
+            "volume": 0.75,
+            "onderStem": 0.16
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "eed",
+          "bij": "He is sworn",
+          "titel": "Ulrich Siegmund, AfD",
+          "uitleg": "8 Dec",
+          "focus": [
+            0.12,
+            0.5
+          ],
+          "zoom": 1,
+          "waarom": "De opgestoken hand is het moment waarop hij de macht krijgt",
+          "compositie": {
+            "vorm": "compact",
+            "waarom": "De kaart kleurt de deelstaat in terwijl de eed doorloopt"
+          },
+          "uitsnedeVoor": "22ba35d0",
+          "tot": "Saxony-Anhalt",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          }
+        },
+        {
+          "soort": "tijdlijn",
+          "punten": [
+            {
+              "tijd": "1945",
+              "tekst": "Nazi rule ends"
+            },
+            {
+              "tijd": "2026",
+              "tekst": "Far right leads a German state again",
+              "bij": "first"
+            }
+          ],
+          "nu": 1,
+          "aard": "Our summary",
+          "eerder": 0.35,
+          "bij": "Saxony-Anhalt",
+          "tot": "Thousands",
+          "waarom": "Twee jaartallen laten zien hoe lang dit niet is voorgekomen. Een los getal mist wat er toen eindigde",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De ingekleurde deelstaat blijft erboven staan"
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "mars",
+          "bij": "Thousands",
+          "titel": "Protest in Magdeburg",
+          "uitleg": "8 Dec",
+          "focus": [
+            0.45,
+            0.4
+          ],
+          "zoom": 1,
+          "waarom": "De borden en het geroep laten zien hoe boos de tegenstanders zijn",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Een volle straat vraagt ruimte"
+          },
+          "uitsnedeVoor": "44c3c558",
+          "tot": "This day",
+          "bronGeluid": {
+            "volume": 0.7,
+            "onderStem": 0.12
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "merz",
+          "bij": "This day",
+          "titel": "Friedrich Merz, German chancellor",
+          "uitleg": "8 Dec",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "zoom": 1,
+          "waarom": "De bondskanselier noemt het zelf een breuk. Dat weegt zwaarder dan onze woorden",
+          "compositie": {
+            "vorm": "staand",
+            "waarom": "Hij spreekt zelf, in een staand beeld"
+          },
+          "uitsnedeVoor": "ad0a41da",
+          "tot": "That's the world",
+          "bronGeluid": {
+            "volume": 0.95,
+            "onderStem": 0.1
+          },
+          "eerder": 0.44
+        }
+      ],
+      "wissel": {
+        "plek": "MAGDEBURG, GERMANY",
+        "kop": "Far right leads a state"
+      },
+      "alleenKaart": [],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              10.742,
+              50.877
+            ],
+            "breedte": 789,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.7,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0044,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM08",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Magdeburg",
+              "Saxony-Anhalt",
+              "bouwsel parlement",
+              "saksen-anhalt",
+              "FIRST AfD-LED STATE"
+            ],
+            "erbij": [
+              "Germany"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              926
+            ],
+            "oordeel": 0.95,
+            "reden": "Magdeburg, Saxony-Anhalt, bouwsel parlement, saksen-anhalt in de vrije ruimte naast video en tijdlijn, 790 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Thousands",
+          "naar": {
+            "plaats": [
+              11.072,
+              50.604
+            ],
+            "breedte": 2218,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.1837
+          },
+          "duur": 0.97,
+          "eerder": 0.23,
+          "zweef": {
+            "zoom": 0.0074,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM05",
+              "CAM08",
+              "CAM11",
+              "CAM12",
+              "CAM15",
+              "CAM16"
+            ],
+            "kern": [
+              "Berlin",
+              "Frankfurt",
+              "Munich",
+              "saksen-anhalt"
+            ],
+            "erbij": [
+              "Germany",
+              "zone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              546
+            ],
+            "oordeel": 0.84,
+            "reden": "Berlin, Frankfurt, Munich, saksen-anhalt in de vrije ruimte naast video, 2220 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Germany, zone telt niet mee in de uitsnede"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bronnenGeraadpleegd": "2026-12-31T16:20:00+01:00"
+}

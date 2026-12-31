@@ -8,7 +8,7 @@ Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De docu
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
-**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 is af. MVP 4, drie proefafleveringen in nieuwe sessies, loopt. Test 1 is gemaakt, de volgende begint als de gebruiker daarom vraagt. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 is af. MVP 4, drie proefafleveringen in nieuwe sessies, is gemaakt en wacht op het oordeel van de gebruiker. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
 
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
@@ -51,6 +51,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/praktijktest-2c1-2026-12-30.md` | De praktijktest van de automatische camera, met de vergelijking met de handcamera, de afronding met labels en satellietovergangen en het advies voor fase 2C.2 |
 | `docs/mvp4-praktijktest-1.md` | Het verslag van praktijktest 1 van MVP 4, met de tijdmeting, de beperkingen en het oordeel |
 | `docs/mvp4-praktijktest-2.md` | Praktijktest 2 van MVP 4, met de productietijd, het tokenverbruik, de beperkingen en drie verbeteringen |
+| `docs/mvp4-praktijktest-3.md` | Praktijktest 3 van MVP 4: een weekaflevering uit een nieuwe sessie, met productietijd, tokens, controles, beperkingen en drie voorstellen |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
