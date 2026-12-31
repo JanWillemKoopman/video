@@ -4,7 +4,7 @@ Een visual bepaalt wat je ziet, een effect waar je naar kijkt en een compositie 
 
 Claude kiest de compositie zelf en legt de keuze met een reden vast in het afleveringsbestand. De render kiest nooit iets. Een visual zonder `compositie` staat op de vaste plek van vóór fase 2A.5, zodat eerdere afleveringen gelijk blijven.
 
-## De twaalf composities
+## De veertien composities
 
 `node scripts/composities.ts` zet ze op één blad en met `--film` achter elkaar. `--lijst` toont per compositie welke van de 36 visuals erin kunnen.
 
@@ -22,6 +22,8 @@ Claude kiest de compositie zelf en legt de keuze met een reden vast in het aflev
 | C10 | Media and detail | `detail` | beeld één kort gegeven nodig heeft | het gegeven over iets anders gaat | Foto, video | Korte tekst, foto |
 | C11 | Stacked information | `stapel` | een bron of beeld hoort bij wat je moet onthouden | de kaart op dat moment het verhaal vertelt | Foto, video, tekst, grafiek | Tekst, grafiek |
 | C12 | Hero object | `voorwerp` | het nieuws om een voorwerp of toestel draait | hetzelfde voorwerp al op de kaart staat | Object | Geen |
+| C13 | Compact video | `compact` | de kaart nu het verhaal vertelt en het nieuwsbeeld door mag lopen | het beeld zelf het nieuws is | Foto, video | Geen |
+| C14 | Vertical video | `staand` | je telefoonbeeld of ander staand beeld van de gebeurtenis hebt | het beeld liggend is | Foto, video | Geen |
 
 Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combinatie die niet kan, wordt al bij het lezen van het bestand geweigerd, met een lijst van composities die wel kunnen.
 

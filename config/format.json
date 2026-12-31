@@ -14,6 +14,7 @@
       "nieuws": {"min": 2.5, "max": 3.3},
       "overgang": {"min": 1.5, "max": 2, "eerste": 1.4, "rust": 0.5},
       "outro": {"min": 3.5, "max": 4.5, "eerder": 0.5, "uitloop": 0.9},
+      "beeld": {"videoAandeel": [0.5, 0.6], "berichtenMetVideo": 3, "fragmenten": 2, "eersteBeeld": 3},
       "stand": {
         "van": {"plaats": [0, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.67},
         "intro": {"plaats": [-55, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69},

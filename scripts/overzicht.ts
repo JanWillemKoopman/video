@@ -103,17 +103,19 @@ scenes.forEach((s, i) => {
     else letOp.push(`Bericht ${i + 1}, geo-effect "${ruw.soort}": ${g.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}. Zie docs/map-effects.md.`);
   }
   for (const k of s.alleenKaart ?? []) console.log(`${i + 1}. vanaf ${seconde(i, k.bij).toFixed(1)} s Alleen kaart. ${k.waarom}`);
-  if (rij.length > 3) letOp.push(`Bericht ${i + 1} heeft ${rij.length} visuals. Wat kan de kaart zelf vertellen?`);
+  // Echt nieuwsbeeld telt hier niet mee: VIDEO FIRST vraagt juist om meer fragmenten, zie docs/editorial.md.
+  const stil = rij.filter((v) => v.ruw.soort !== 'video').length;
+  if (stil > 3) letOp.push(`Bericht ${i + 1} heeft ${stil} visuals naast de video. Wat kan de kaart zelf vertellen?`);
 });
 if (gekozen.length) {
   console.log('');
-  gekozen.forEach((g, k) => { if (k && gekozen[k - 1].soort === g.soort) letOp.push(`Twee keer "${g.soort}" achter elkaar, in bericht ${gekozen[k - 1].i + 1} en ${g.i + 1}. Is dat bedoeld?`); });
+  gekozen.forEach((g, k) => { if (k && gekozen[k - 1].soort === g.soort && g.soort !== 'video') letOp.push(`Twee keer "${g.soort}" achter elkaar, in bericht ${gekozen[k - 1].i + 1} en ${g.i + 1}. Is dat bedoeld?`); });
   const telling = new Map<Soort, number>();
   for (const g of gekozen) telling.set(g.soort, (telling.get(g.soort) ?? 0) + 1);
   for (const [soort, n] of telling) if (n > 2 && soort !== 'foto' && soort !== 'video') letOp.push(`"${soort}" komt ${n} keer voor. Vertelt een andere vorm een van die momenten beter?`);
   const getallen = gekozen.filter((g) => REGISTER[g.soort].groep === 'cijfer').length;
   if (getallen > 4) letOp.push(`Er staan ${getallen} getallen in de film. Welke onthoudt de kijker echt?`);
-  if (new Set(gekozen.map((g) => g.soort)).size < 4 && gekozen.length > 6) letOp.push('De film gebruikt minder dan vier verschillende vormen. Kijk met docs/visuals.md of de inhoud om iets anders vraagt.');
+  if (new Set(gekozen.map((g) => g.soort)).size < 4 && gekozen.filter((g) => g.soort !== 'video').length > 6) letOp.push('De film gebruikt minder dan vier verschillende vormen. Kijk met docs/visuals.md of de inhoud om iets anders vraagt.');
 }
 scenes.forEach((s, i) => {
   if (!acties[i].length) letOp.push(`Bericht ${i + 1} heeft geen animatie op de kaart. ${s.zonderKaartactie ? 'Is er echt geen plek of handeling om na te spelen?' : 'Kies of bouw er een, zie docs/regie.md.'}`);

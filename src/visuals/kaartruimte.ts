@@ -41,9 +41,9 @@ const punten = (a: Aflevering, t: Tijdlijn, i: number, camera: ReturnType<typeof
   return uit;
 };
 
-type Rij = {v: Visual; van: number; tot: number; gast?: number; baan?: Baan; beelden: Beelden};
+export type Rij = {v: Visual; van: number; tot: number; gast?: number; baan?: Baan; beelden: Beelden};
 /** De visuals van een bericht op de klok van de film, met hun weg. Dezelfde regels als in plan.ts. */
-const opKlok = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, anders?: Map<Visual, Vorm>): Rij[] => {
+export const opKlok = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, anders?: Map<Visual, Vorm>): Rij[] => {
   const tijd = t.scenes[i];
   const op = (m: string) => Math.round(zoekMoment(tijd, m) * FPS);
   const einde = a.volg && i === a.scenes.length - 1 ? Math.round(volgMoment(a, t) * FPS) : Math.round(tijd.eind * FPS);

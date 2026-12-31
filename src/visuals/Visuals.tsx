@@ -8,7 +8,8 @@ import {GEBOUWEN} from '../kaart/verhaalsoorten.ts';
 import {Blokje, Bron, Fotokader, Grafiek, Groot, Kaart, Klein, Kop, Lijn, maker, Naamlabel, pas, Persoon, Rij, Stift, Strook, Titel, Txt, useKlok, Vak, vast, zacht} from './onderdelen.tsx';
 import {VOLGORDE} from './leesvenster.ts';
 import {datumEn, type Getoond} from './plan.ts';
-import {procentVan, resterend, toon, type Soort, type Van} from './soorten.ts';
+import {FPS} from '../maten.ts';
+import {KNIP_EERDER, procentVan, resterend, toon, type Soort, type Van} from './soorten.ts';
 import {KAART, StijlContext, type Stijl} from './stijl.ts';
 
 /** De 36 visuals. De nummers verwijzen naar het ontwerp, de tabel met de koppeling staat in docs/visuals.md. */
@@ -16,8 +17,11 @@ type V<K extends Soort> = React.FC<{v: Van<K>}>;
 const JAAR = /^(19|20)\d\d$/;
 
 /** 01 en 02. Eén mediacomponent voor breed, vierkant en staand beeld. */
-const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
-  const {h, s, na, effect, ruimte} = useKlok();
+const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v: heel}) => {
+  const {f, h, s, na, effect, ruimte} = useKlok();
+  // Na een montagesnede toont hetzelfde venster een ander fragment, dat vooraan begint.
+  const knip = heel.soort === 'video' ? (heel.knippen ?? []).map((k) => ({...k, van: h.op[k.bij] - Math.round(KNIP_EERDER * FPS)})).findLast((k) => f >= k.van) : undefined;
+  const v = knip ? {...heel, beeld: knip.beeld, titel: knip.titel, label: knip.label, uitleg: knip.uitleg, focus: knip.focus, zoom: knip.zoom, naar: undefined} : heel;
   const b = h.beelden[v.beeld];
   const vorm = b.breedte / b.hoogte;
   const aard = [v.label === 'File' ? 'File' : v.label ? 'Illustrative' : null, v.uitleg].filter(Boolean).join(' ');
@@ -45,7 +49,7 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v}) => {
   const deel = vn ? 1 - (1 - vn.eind) * vn.p : 1;
   return (
     <div style={{position: 'relative', alignSelf: 'flex-start'}}>
-      <Fotokader hoofd b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
+      <Fotokader hoofd={!knip} start={knip?.van} b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
       {vn && h.beelden[vn.beeld] && <>
         <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${100 * deel}%)`}}><Fotokader hoofd b={h.beelden[vn.beeld]} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} merk={false} /></div>
         {vn.p > 0 && deel > 0.01 && <div style={{position: 'absolute', top: 0, bottom: 0, left: `calc(${100 * deel}% - 2px)`, width: 4, background: s.kleur.kader, boxShadow: s.schaduw}} />}

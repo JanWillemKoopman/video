@@ -429,12 +429,12 @@ def kandidaat(a):
         raise SystemExit("Gebruik voor de naam van het beeld alleen kleine letters, cijfers en streepjes.")
     lijst = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
     vorige = lijst.get(a.id, {})
+    a.url = a.url or a.artikel
     zelfde = vorige.get("bestandsUrl") == a.url
     if vorige and not zelfde and not a.vervang:
         raise SystemExit(f"'{a.id}' is al vastgelegd als een ander beeld ({vorige.get('credit')}). Vervangen kan alleen bewust, met --vervang en een --reden die dat uitlegt.")
     if not (a.maker or a.persbureau or a.vroegste):
         raise SystemExit("Noem met --maker of --persbureau wie er in de credit staat. Staat er niemand, geef dan met --vroegste de vroegst verifieerbare bron.")
-    a.url = a.url or a.artikel
     a.credit = a.credit or "/".join(x for x in (a.maker, a.persbureau) if x) or "maker onbekend"
     a.breedte, a.hoogte = a.breedte or 1600, a.hoogte or (900 if a.soort == "video" else 1067)
     if a.opname == a.gepubliceerd and not a.opnamebron:
@@ -446,7 +446,7 @@ def kandidaat(a):
         "bronpagina": a.artikel, "bestandsUrl": a.url,
         "artikel": {"url": a.artikel, "titel": a.titel, "uitgever": a.uitgever, "gepubliceerd": a.gepubliceerd},
         "onderschrift": a.onderschrift, "maker": a.maker, "persbureau": a.persbureau, "credit": a.credit, **({"vroegsteBron": a.vroegste} if a.vroegste else {}),
-        "datumOpname": f"{a.opname}{f', volgens {a.opnamebron}' if a.opnamebron else ''}" if a.opname else "", "archief": a.archief,
+        "datumOpname": f"{a.opname}{f', volgens {a.opnamebron}' if a.opnamebron else ''}" if a.opname else "", "archief": a.archief, "locatie": a.locatie, "verificatie": a.verificatie,
         "licentie": "", "licentieUrl": "", "bewerking": "In de video bijgesneden tot het venster", "passage": a.passage, "reden": a.reden,
         "vastgelegd": date.today().isoformat(), **({"fragment": a.fragment} if a.soort == "video" else {}), "toestemming": {"status": "nog te vragen"},
     }
@@ -457,7 +457,7 @@ def kandidaat(a):
         lijst[a.id]["vervangt"] = {k: vorige.get(k) for k in ("titel", "bronpagina", "credit", "toestemming")}
     if a.bestand:
         b = lijst[a.id]
-        naam, maat, sha = bewaar_bestand(pad, f"prive/{a.id}-concept", a.bestand, *stuk(a.fragment))
+        naam, maat, sha = bewaar_bestand(pad, f"prive/{a.id}-concept", a.bestand, *(("0", "60") if a.geknipt else stuk(a.fragment)))
         b.update({"concept": {"bestand": naam, "sha256": sha}, "breedte": maat["breedte"], "hoogte": maat["hoogte"]})
     schrijf(pad, lijst)
     print(f"Vastgelegd als voorkeursbeeld: {a.id}. Toestemming: {lijst[a.id]['toestemming']['status']}. {'Het concept toont het beeld met een duidelijk merk.' if lijst[a.id].get('concept') else 'Het concept toont een proefvenster.'}")
@@ -600,13 +600,14 @@ k.add_argument("editie")
 k.add_argument("id")
 for naam, uitleg in (("artikel", "de pagina, foto, video of post waar het beeld staat"), ("uitgever", "de site of het kanaal dat het toont, dus niet de maker"), ("titel", ""), ("gepubliceerd", "datum van die publicatie"), ("toont", ""), ("reden", "één concrete zin: wat zie je op dit moment gebeuren")):
     k.add_argument(f"--{naam}", required=True, help=uitleg)
-for naam, uitleg in (("passage", "mag later, zonder passage noemt het beeldverslag de zin bij het venster"), ("onderschrift", "letterlijk, zoals het bij de publicatie staat"), ("url", "direct adres van het bestand, als dat er is"), ("credit", "letterlijk zoals vermeld, anders maker en persbureau"), ("maker", ""), ("persbureau", ""), ("vroegste", "vroegst verifieerbare bron, verplicht als de maker onbekend is"), ("bestand", "lokaal bestand voor de conceptmontage, komt niet in git"), ("opname", "alleen als de datum van de opname echt bekend is"), ("opnamebron", "waar die opnamedatum staat"), ("archief", "bijvoorbeeld Archiefbeeld 2021 of Illustratief beeld")):
+for naam, uitleg in (("passage", "mag later, zonder passage noemt het beeldverslag de zin bij het venster"), ("onderschrift", "letterlijk, zoals het bij de publicatie staat"), ("url", "direct adres van het bestand, als dat er is"), ("credit", "letterlijk zoals vermeld, anders maker en persbureau"), ("maker", ""), ("persbureau", ""), ("vroegste", "vroegst verifieerbare bron, verplicht als de maker onbekend is"), ("bestand", "lokaal bestand voor de conceptmontage, komt niet in git"), ("opname", "alleen als de datum van de opname echt bekend is"), ("opnamebron", "waar die opnamedatum staat"), ("archief", "bijvoorbeeld Archiefbeeld 2021 of Illustratief beeld"), ("locatie", "waar het is opgenomen, zo precies als de bron het noemt"), ("verificatie", "hoe zeker plek, datum en maker zijn, en wie dat heeft gecontroleerd")):
     k.add_argument(f"--{naam}", default="", help=uitleg)
 k.add_argument("--soort", choices=["foto", "video"], default="foto")
 k.add_argument("--fragment", default="", help="begin en eind van het bruikbare stuk van een clip, bijvoorbeeld 0:42-0:48, of onbekend")
 k.add_argument("--breedte", type=int)
 k.add_argument("--hoogte", type=int)
 k.add_argument("--vervang", action="store_true")
+k.add_argument("--geknipt", action="store_true", help="het bestand is al op het fragment geknipt en bijgesneden, de tijden van --fragment gelden in de bron")
 k.set_defaults(doe=kandidaat)
 t = s.add_parser("toestemming")
 t.add_argument("editie")

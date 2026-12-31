@@ -1,0 +1,446 @@
+{
+  "klap": {
+    "soort": "video",
+    "breedte": 960,
+    "hoogte": 480,
+    "titel": "Een beveiligingscamera in Havana wordt wit op het moment van een inslag",
+    "toont": "Een beveiligingscamera in Havana wordt wit op het moment van een inslag",
+    "bronpagina": "https://www.local10.com/news/local/2026/12/30/we-are-not-willing-to-be-labeled-cowards-says-cuban-president-miguel-diaz-canel/",
+    "bestandsUrl": "https://www.local10.com/news/local/2026/12/30/we-are-not-willing-to-be-labeled-cowards-says-cuban-president-miguel-diaz-canel/",
+    "artikel": {
+      "url": "https://www.local10.com/news/local/2026/12/30/we-are-not-willing-to-be-labeled-cowards-says-cuban-president-miguel-diaz-canel/",
+      "titel": "“We are not willing to be labeled cowards,” says Cuban president Miguel Díaz-Canel",
+      "uitgever": "WPLG Local 10",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "WPLG Local 10",
+    "persbureau": "WPLG Local 10",
+    "credit": "Casa Blanca Gym / WPLG",
+    "datumOpname": "2026-12-28, volgens de tijd in het camerabeeld, 02:55 uur",
+    "archief": "",
+    "locatie": "Sportschool in Casa Blanca, Havana, aan de overkant van de haven",
+    "verificatie": "Plek volgens WPLG. Datum en tijd staan in het beeld zelf en passen bij de aanval van 28 december rond 02.57 uur",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "This is the moment American bombs hit Havana.",
+    "reden": "Dit is het moment van de aanval zelf, met datum en tijd in beeld",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:41.95-0:44.55",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/klap-concept.mp4",
+      "sha256": "f776dbedc9d8818b664cffec9af7c3fd9bef563e62c72122f04372a42a3bbb10"
+    }
+  },
+  "puin": {
+    "soort": "video",
+    "breedte": 1200,
+    "hoogte": 780,
+    "titel": "Militairen staan op het puin van een ingestort gebouw in Havana",
+    "toont": "Militairen staan op het puin van een ingestort gebouw in Havana",
+    "bronpagina": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "bestandsUrl": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "artikel": {
+      "url": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+      "titel": "Beschadigde militaire gebouwen in Havana",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "NOS",
+    "persbureau": "APTN / Reuters",
+    "credit": "APTN / Reuters via NOS",
+    "datumOpname": "2026-12-28, volgens NOS",
+    "archief": "",
+    "locatie": "Havana, haventerrein",
+    "verificatie": "Plek en datum volgens NOS, dat beeld van APTN en Reuters gebruikt",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "Fighter jets struck a naval shipyard in the capital.",
+    "reden": "Je ziet de schade en de militairen die erop staan, veel dichterbij dan op een satellietbeeld",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00-0:07",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/puin-concept.mp4",
+      "sha256": "613d0ed1000f0089bdd7a1dc785bf47da231e53a070540903a3e97a2d6e21287"
+    }
+  },
+  "mars": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 864,
+    "titel": "Een mensenmassa met Cubaanse vlaggen trekt door Havana, eerst van boven en dan tussen de mensen",
+    "toont": "Een mensenmassa met Cubaanse vlaggen trekt door Havana, eerst van boven en dan tussen de mensen",
+    "bronpagina": "https://nos.nl/video/2645683-duizenden-cubanen-op-de-been-tegen-de-amerikaanse-aanval",
+    "bestandsUrl": "https://nos.nl/video/2645683-duizenden-cubanen-op-de-been-tegen-de-amerikaanse-aanval",
+    "artikel": {
+      "url": "https://nos.nl/video/2645683-duizenden-cubanen-op-de-been-tegen-de-amerikaanse-aanval",
+      "titel": "Duizenden Cubanen op de been tegen de Amerikaanse aanval",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "Cubaanse staatstelevisie",
+    "persbureau": "",
+    "credit": "Cuban state TV via NOS",
+    "datumOpname": "2026-12-28, volgens NOS",
+    "archief": "",
+    "locatie": "Havana, de Malecón",
+    "verificatie": "Plek en datum volgens NOS. De beelden komen van de Cubaanse staatstelevisie en tonen dus wat de overheid wil laten zien. Dat staat in beeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "Within hours, crowds filled the streets.",
+    "reden": "Mensen en emotie, en het laat zien hoe groot de reactie was",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:18.85-0:26.8",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/mars-concept.mp4",
+      "sha256": "297257b89345efb09f771f93ebaf9b45978c835036d4eeace18e927fb6d0da51"
+    }
+  },
+  "vuur": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 882,
+    "titel": "Brandweerlieden blussen een vuurzee achter een grote tank in Zaporizja",
+    "toont": "Brandweerlieden blussen een vuurzee achter een grote tank in Zaporizja",
+    "bronpagina": "https://www.euronews.com/video/2026/12/30/rubble-flames-and-smoke-the-aftermath-of-deadly-russian-strikes-on-zaporizhzhia",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/30/rubble-flames-and-smoke-the-aftermath-of-deadly-russian-strikes-on-zaporizhzhia",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/30/rubble-flames-and-smoke-the-aftermath-of-deadly-russian-strikes-on-zaporizhzhia",
+      "titel": "Rubble, flames and smoke: the aftermath of deadly Russian strikes on Zaporizhzhia",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "Oekraïense hulpdienst",
+    "persbureau": "",
+    "credit": "State Emergency Service of Ukraine / Euronews",
+    "datumOpname": "2026-12-29, volgens het label in de video",
+    "archief": "",
+    "locatie": "Zaporizja, Oekraïne",
+    "verificatie": "Plek en datum staan in de video. De naam van de hulpdienst staat ook in beeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "One day before the ceasefire, Ukraine was on fire.",
+    "reden": "Het sterkste actiebeeld van de week uit Oekraïne, met echt geluid zonder commentaar",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:24.9-0:32.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/vuur-concept.mp4",
+      "sha256": "e95903a0e5c8e7b5ca731c7769b6f217e2045c5ecb48be4de9493cbe2fbfe688"
+    }
+  },
+  "kleuter": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 876,
+    "titel": "Speelgoed ligt tussen kapotte kozijnen in een kleuterschool in Kyiv",
+    "toont": "Speelgoed ligt tussen kapotte kozijnen in een kleuterschool in Kyiv",
+    "bronpagina": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "bestandsUrl": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "artikel": {
+      "url": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+      "titel": "Verwoesting na Russische luchtaanval op Kyiv",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "NOS",
+    "persbureau": "",
+    "credit": "NOS",
+    "datumOpname": "2026-12-30, volgens NOS",
+    "archief": "",
+    "locatie": "Kyiv, Oekraïne",
+    "verificatie": "Plek en datum volgens NOS. Al Jazeera noemt dezelfde aanval op een kleuterschool in Kyiv",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "This is what is left of a kindergarten in Kyiv.",
+    "reden": "Eén kleurig detail zegt meer over de gevolgen dan een getal, zonder iemand herkenbaar te tonen",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:39.6-0:43.4",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/kleuter-concept.mp4",
+      "sha256": "50b883809999fac8d301c7da455412a36769653dd6fca485e31f13f303b68f64"
+    }
+  },
+  "lgov": {
+    "soort": "video",
+    "breedte": 720,
+    "hoogte": 530,
+    "titel": "Een beschadigde bus in het Russische Lgov",
+    "toont": "Een beschadigde bus in het Russische Lgov",
+    "bronpagina": "https://www.euronews.com/video/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce",
+      "titel": "Russia and Ukraine exchange 700 prisoners of war ahead of New Year truce",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "datumOpname": "2026-12-30, volgens het label in de video",
+    "archief": "",
+    "locatie": "Lgov, regio Koersk, Rusland",
+    "verificatie": "Plek en datum staan in de video",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "And a Ukrainian drone attack killed 18 people in Russia.",
+    "reden": "De aanval aan Russische kant hoort ook in beeld, anders zie je maar één kant",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:41.7-0:47.5",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/lgov-concept.mp4",
+      "sha256": "32e51d82e4672e2807911e80bd439c9c7792d8e8d1b53cbee9f50c3f42c8fc96"
+    }
+  },
+  "thuis": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 688,
+    "titel": "Vrijgelaten Oekraïense gevangenen lachen en omhelzen elkaar met vlaggen om",
+    "toont": "Vrijgelaten Oekraïense gevangenen lachen en omhelzen elkaar met vlaggen om",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap",
+      "titel": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Oekraïne. Bij beelden van dezelfde thuiskomst in deze video staat regio Tsjernihiv, 30 december",
+    "verificatie": "Publicatie van 31 december over de ruil. Bij dit stuk zelf staat geen plek of datum, dus die staan niet als feit in beeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "Russia and Ukraine are freeing 1,400 prisoners.",
+    "reden": "Echte blijdschap op gezichten, het menselijke deel van dit bericht",
+    "vastgelegd": "2026-12-31",
+    "fragment": "1:24.9-1:32.7",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/thuis-concept.mp4",
+      "sha256": "96c1e6497b21d7b6dddc12c3757748fccd797e46778f39909f8f109bfd36e1bd"
+    }
+  },
+  "schepen": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 590,
+    "titel": "Een schip brandt op zee bij de Straat van Hormuz, eerst van ver en dan dichtbij",
+    "toont": "Een schip brandt op zee bij de Straat van Hormuz, eerst van ver en dan dichtbij",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz",
+      "titel": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-27"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Voor de kust van Oman, bij de Straat van Hormuz",
+    "verificatie": "Een verslaggever van Al Jazeera staat er zelf bij in dezelfde video. De opnamedatum staat er niet bij, de publicatie is van 27 december. Twee stukken, 0:19.95 tot 0:23.15 en 1:06.1 tot 1:09.4",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "This ship is burning near the Strait of Hormuz.",
+    "reden": "Je ziet meteen wat er in deze zee gebeurt, gefilmd vanaf een boot",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:19.95-1:09.4",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/schepen-concept.mp4",
+      "sha256": "1cf358d1151e4d71a52fcfa904c980873b32f226313d1abeb4ce03f500be6bc3"
+    }
+  },
+  "kijk": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 800,
+    "titel": "Een zeeman kijkt vanaf zijn boot naar een brandend schip voor de kust van Oman",
+    "toont": "Een zeeman kijkt vanaf zijn boot naar een brandend schip voor de kust van Oman",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/india-says-sailors-missing-after-attack-on-uae-boat-near-oman",
+      "titel": "India says sailors missing after attack on UAE boat near Oman",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-14"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "datumOpname": "2026-12-13, volgens het label in de video",
+    "archief": "",
+    "locatie": "Voor de kust van Oman",
+    "verificatie": "Plek en datum staan in de video. Het beeld is ouder dan deze week en staat als File met datum in beeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "A fifth of the world's oil normally passes here.",
+    "reden": "Het perspectief van iemand die daar vaart, van achteren gefilmd en dus niet herkenbaar",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:12.4-0:21.9",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/kijk-concept.mp4",
+      "sha256": "a100ad07b56a5802184ab5716c8ac4b9e8e81b8bcb3eb6e3125e521dc47eb8ed"
+    }
+  },
+  "drone": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 440,
+    "titel": "Een wijk van Asunción staat tot de daken onder water, gefilmd met een drone",
+    "toont": "Een wijk van Asunción staat tot de daken onder water, gefilmd met een drone",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/28/residents-flee-flooded-homes-in-paraguay-as-river-rises-to-a-record-level",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/28/residents-flee-flooded-homes-in-paraguay-as-river-rises-to-a-record-level",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/residents-flee-flooded-homes-in-paraguay-as-river-rises-to-a-record-level",
+      "titel": "Residents flee flooded homes in Paraguay as river rises to a record level",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "datumOpname": "2026-12-27, volgens het label in de video",
+    "archief": "",
+    "locatie": "Asunción, Paraguay",
+    "verificatie": "Plek en datum staan in de video",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "This isn't a lake. It's a neighbourhood.",
+    "reden": "In één blik zie je hoe groot de ramp is",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00.2-0:07.6",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/drone-concept.mp4",
+      "sha256": "349cd1fb0c6061faa69774254cbdedf089851216d09f7185b043de62ea3a418a"
+    }
+  },
+  "boot": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 882,
+    "titel": "Mensen varen in een boot langs huizen die onder water staan",
+    "toont": "Mensen varen in een boot langs huizen die onder water staan",
+    "bronpagina": "https://www.euronews.com/video/2026/12/29/paraguay-river-hits-record-levels-forcing-evacuations",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/29/paraguay-river-hits-record-levels-forcing-evacuations",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/29/paraguay-river-hits-record-levels-forcing-evacuations",
+      "titel": "Paraguay River hits record levels, forcing evacuations",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-29"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Paraguay",
+    "verificatie": "Het land staat in de video, de precieze plaats en opnamedag niet",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "Around 50,000 families are affected.",
+    "reden": "Mensen in actie op dezelfde overstroming, op afstand en niet herkenbaar",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:42.9-0:48",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/boot-concept.mp4",
+      "sha256": "2f91c435908a53c2b037c2e0b8ac8aeaf0b722bdebb792d6754000a2e698b177"
+    }
+  },
+  "redding": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 882,
+    "titel": "Een reddingsteam trekt een boot door een ondergelopen winkelstraat in San Anselmo",
+    "toont": "Een reddingsteam trekt een boot door een ondergelopen winkelstraat in San Anselmo",
+    "bronpagina": "https://www.euronews.com/video/2026/12/30/powerful-winter-storm-unleashes-floods-across-northern-california",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/30/powerful-winter-storm-unleashes-floods-across-northern-california",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/30/powerful-winter-storm-unleashes-floods-across-northern-california",
+      "titel": "Powerful winter storm unleashes floods across Northern California",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "datumOpname": "2026-12-29, volgens het label in de video",
+    "archief": "",
+    "locatie": "San Anselmo, Californië",
+    "verificatie": "Plek en datum staan in de video. De BBC toont hetzelfde reddingsteam",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "California is flooding too.",
+    "reden": "Actie, met reddingswerkers in rood tegen een donkere straat",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:11.4-0:18.4",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/redding-concept.mp4",
+      "sha256": "29760da394b30beb1cccfcd712903b76cdc1297f7c805aec11366c5a0a5ec3fc"
+    }
+  }
+}

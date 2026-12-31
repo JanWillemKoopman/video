@@ -10,7 +10,7 @@ import {KAART, type Vak} from './stijl.ts';
  * de compositie. Een visual met `samen` schuift aan in het tweede vak van diezelfde compositie.
  * Wanneer welke compositie past, staat in docs/compositions.md.
  */
-export const VORMNAMEN = ['laag', 'groot', 'midden', 'links', 'rechts', 'held', 'portretcitaat', 'tweetal', 'detail', 'stapel', 'voorwerp'] as const;
+export const VORMNAMEN = ['laag', 'groot', 'midden', 'links', 'rechts', 'held', 'portretcitaat', 'tweetal', 'detail', 'stapel', 'voorwerp', 'compact', 'staand'] as const;
 export type Vorm = (typeof VORMNAMEN)[number];
 const moment = z.string().min(1).describe('gesproken woord of woordgroep');
 const spiegel = z.boolean().default(false).describe('links en rechts omgedraaid, bijvoorbeeld als het onderwerp op de kaart aan de andere kant ligt');
@@ -59,6 +59,10 @@ export const COMPOSITIES: Record<Vorm, Regel> = {
     plek: (v) => ({x: v.links, ax: 0, y: v.onder, ay: 1, breed: v.breed, hoog: STAPEL, boven: true}), bij: (v) => ({x: v.links, ax: 0, y: v.onder, ay: 1, breed: v.breed, hoog: 480})},
   voorwerp: {nr: 'C12', naam: 'Hero object', gebruik: 'een voorwerp of toestel waar het nieuws om draait', mijd: 'het voorwerp op de kaart al hetzelfde vertelt', hoofd: ['voorwerp'], tweede: [], terugval: 'laag',
     plek: (v) => ({x: 540, ax: 0.5, y: v.onder - 70, ay: 1, breed: 1000, hoog: 800})},
+  compact: {nr: 'C13', naam: 'Compact video', gebruik: 'de kaart vertelt nu het verhaal en het nieuwsbeeld loopt door', mijd: 'het beeld zelf het nieuws is', hoofd: ['beeld'], tweede: [], terugval: 'laag',
+    plek: (v) => ({x: rechts(v) + RAND, ax: 1, y: v.onder, ay: 1, breed: 660, hoog: 560})},
+  staand: {nr: 'C14', naam: 'Vertical video', gebruik: 'telefoonbeeld of een ander staand beeld van de gebeurtenis', mijd: 'het beeld liggend is, want dan verlies je de zijkanten', hoofd: ['beeld'], tweede: [], terugval: 'groot',
+    plek: (v) => ({x: 540, ax: 0.5, y: v.onder, ay: 1, breed: 740, hoog: 1000})},
 };
 /** Alle namen met C01, waarin er geen visual is. Die passage staat in de aflevering als `alleenKaart`. */
 export const LIJST = [{vorm: 'kaart' as const, nr: 'C01', naam: 'Map only', gebruik: 'de kaart vertelt de zin helemaal zelf'}, ...VORMNAMEN.map((vorm) => ({vorm, ...COMPOSITIES[vorm]}))].sort((a, b) => a.nr.localeCompare(b.nr));
@@ -94,6 +98,7 @@ export const standIn = (t: Te, {vorm, spiegel: omgedraaid, onder = 230}: Omit<St
     // Een smal vak krijgt een bijna vierkante uitsnede, anders wordt een liggende foto een strookje.
     if (vorm === 'laag') h = Math.min(h, w / Math.max(1.5, Math.min(1.78, r)));
     else if (vorm === 'stapel') h = Math.min(w / Math.min(1.78, r), Math.max(300, STAPEL - ruimte) / k0);
+    else if (vorm === 'compact' || vorm === 'staand') h = Math.min(h, w / Math.min(1.3, r));
     else if (vorm === 'groot') { if (r < 0.9) w = h * Math.max(r, 0.68); else h = Math.min(h, w / Math.min(1.3, r)); }
     else if (r < 0.9 && p.breed > 600) w = h * Math.max(r, 0.68);
     else h = Math.min(h, Math.max(p.breed > 600 ? 0 : 0.94 * w, w / Math.max(0.7, Math.min(1.78, r))));

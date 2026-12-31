@@ -27,7 +27,7 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
   const klanken = a.scenes.map((s) => s.geluiden.flatMap((g) => ('sterkte' in g ? [] : [g])));
   const pad = klanken.some((k) => k.some((g) => g.actie === 'camera')) ? maakCamerapad(a, tijdlijn) : undefined;
   const praat = tijdlijn.scenes.flatMap((s) => s.zinnen.map((z): [number, number] => [frame(z.begin), frame(z.eind)]));
-  const bronnen = a.scenes.flatMap((s, i) => [...s.vensters, ...s.visuals.flatMap((v) => beeldenVan(v).map((b) => ({...b, bij: v.bij, tot: v.tot, eerder: v.eerder, visual: true})))].flatMap((v): Bronklank[] => {
+  const bronnen = a.scenes.flatMap((s, i) => [...s.vensters, ...s.visuals.flatMap((v) => beeldenVan(v).map((b) => ({bij: v.bij, tot: v.tot, eerder: v.eerder, ...b, visual: true})))].flatMap((v): Bronklank[] => {
     const geluid = beelden[v.beeld]?.geluid;
     if (!v.bronGeluid || !geluid) return [];
     const van = Math.max(0, frame(zoekMoment(tijdlijn.scenes[i], v.bij)) - frame(v.eerder), 'visual' in v ? eersteStart(tijdlijn, i) : 0);

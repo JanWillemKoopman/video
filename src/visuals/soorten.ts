@@ -29,6 +29,13 @@ const media = {
   beeld: z.string(), titel: kort(48), label: z.enum(['File', 'Illustrative image']).optional(), uitleg: kort(24).optional(), ...uitsnede,
 };
 const bronGeluid = z.object({volume: z.number().min(0).max(1).default(0.8), onderStem: z.number().min(0).max(1).default(0.15)});
+/** Een harde montagesnede: hetzelfde venster toont vanaf dit woord een ander fragment, met zijn eigen titel, credit en geluid. */
+const knip = z.object({
+  bij: moment, beeld: z.string(), titel: kort(48), label: z.enum(['File', 'Illustrative image']).optional(), uitleg: kort(24).optional(),
+  focus: punt.default([0.5, 0.5]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), bronGeluid: bronGeluid.optional(),
+}).strict();
+/** Seconden dat de snede voor het woord valt. Beeld dat net eerder wisselt dan de stem, voelt gelijk. */
+export const KNIP_EERDER = 0.1;
 const persoon = z.object({beeld: z.string(), naam: kort(30), rol: kort(44), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional()});
 const reeks = z.object({naam: kort(26), waarde: z.number(), ...bijOp});
 const tijdstip = z.iso.datetime({offset: true});
@@ -49,7 +56,7 @@ const basis = {
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();
 
 export const visualSchema = z.discriminatedUnion('soort', [
-  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional()}),
+  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional(), knippen: z.array(knip).min(1).max(3).optional().describe('volgende fragmenten in hetzelfde venster, elk vanaf een gesproken woord')}),
   S('foto', {...media, bijschrift: kort(90).optional().describe('kaart die over de rand van een staande foto valt'), groot: z.boolean().default(false).describe('hooguit één keer per film')}),
   S('portret', persoon.shape),
   S('duo', {links: persoon, rechts: persoon}),
@@ -174,6 +181,7 @@ export const keur = (v: Visual): string[] => {
     eis(v.vorm !== 'parafrase' || !/[“”"]/.test(v.citaat), 'een parafrase heeft geen aanhalingstekens');
   }
   uit.push(...keurEffecten(v), ...keurCompositie(v));
+  if (v.soort === 'video' && v.knippen?.length) eis(!v.effecten.length && !v.naar, 'een clip met montagesneden heeft geen effect en geen beweging naar een detail, want die horen bij één fragment');
   if (v.soort === 'object') eis(!v.vorm !== !v.beeld, 'geef een vorm of een beeld, niet allebei');
   if (v.soort === 'bronnen') eis(v.hoofd < v.koppen.length && new Set(v.koppen.map((k) => k.url)).size === v.koppen.length, 'elke kop heeft een eigen link en hoofd wijst er één aan');
   if (v.soort === 'tijdlijn') eis(v.nu < v.punten.length, 'het actuele punt bestaat niet');
@@ -235,7 +243,7 @@ export const leestijd = (v: Visual): number => {
 };
 
 /** De beelden die een visual nodig heeft, met de uitsnede waarvoor ze zijn nagekeken. */
-export type Beeldgebruik = {beeld: string; uitsnedeVoor?: string; bronGeluid?: z.infer<typeof bronGeluid>; titel: string; label?: string; uitleg?: string};
+export type Beeldgebruik = {/** Alleen bij een fragment na een montagesnede of het fragment ervoor: het eigen stuk van de visual. */ bij?: string; tot?: string; eerder?: number; beeld: string; uitsnedeVoor?: string; bronGeluid?: z.infer<typeof bronGeluid>; titel: string; label?: string; uitleg?: string};
 export const beeldenVan = (v: Visual): Beeldgebruik[] => {
   if (v.soort === 'duo') return [v.links, v.rechts].map((p) => ({beeld: p.beeld, uitsnedeVoor: p.uitsnedeVoor, titel: p.naam}));
   if (!('beeld' in v) || !v.beeld) return [];
@@ -244,7 +252,8 @@ export const beeldenVan = (v: Visual): Beeldgebruik[] => {
     beeld: v.beeld, uitsnedeVoor: 'uitsnedeVoor' in v ? v.uitsnedeVoor : undefined, bronGeluid: 'bronGeluid' in v ? v.bronGeluid : undefined,
     titel: 'titel' in v && v.titel ? v.titel : 'naam' in v ? v.naam : 'spreker' in v ? v.spreker : 'auteur' in v ? v.auteur : 'uitgever' in v ? v.uitgever : v.soort,
     ...('label' in v && v.label ? {label: v.label} : {}), ...('uitleg' in v && v.uitleg ? {uitleg: v.uitleg} : {}),
-  }, ...tweede];
+    ...(v.soort === 'video' && v.knippen?.length ? {tot: v.knippen[0].bij} : {}),
+  }, ...tweede, ...(v.soort === 'video' ? v.knippen ?? [] : []).map(({focus: _f, zoom: _z, ...k}, i, rij) => ({...k, tot: rij[i + 1]?.bij ?? v.tot, eerder: KNIP_EERDER}))];
 };
 /** Alle links die in beeld als bron staan. Ze horen ook in de bronnen van het bericht. */
 export const linksVan = (v: Visual): string[] => (v.soort === 'bronnen' ? v.koppen.map((k) => k.url) : 'url' in v ? [v.url] : []);

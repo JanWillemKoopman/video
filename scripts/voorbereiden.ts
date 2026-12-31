@@ -18,6 +18,7 @@ export type Beeldregel = {
   /** Alleen bij een gekozen beeld van een openbare bron, vastgelegd met scripts/beeld.py kandidaat. */
   artikel?: {url: string; titel: string; uitgever: string; gepubliceerd: string};
   /** Het voorkeursbeeld dat bewust plaatsmaakte voor dit beeld. */ vervangt?: {titel?: string; bronpagina?: string; credit?: string; toestemming?: Toestemming};
+  /** Waar het is opgenomen, en hoe zeker plek, datum en maker zijn. */ locatie?: string; verificatie?: string;
   toont?: string; onderschrift?: string; persbureau?: string; archief?: string; toestemming?: Toestemming;
   /** Map waarin het bestand staat, gevuld bij het lezen. */
   map: string;

@@ -165,7 +165,7 @@ type Beeldvak = {focus?: [number, number]; zoom?: number; naar?: {bij: string; f
  * Foto of clip met witte rand, op elke maat. Zonder toestemming of bestand staat hier een proefvenster.
  * Het hoofdbeeld van een visual volgt de effecten duw, stil en detail. `naar` is de korte schrijfwijze voor een duw met kring.
  */
-export const Fotokader: React.FC<Beeldvak & {b: Beeld; breed: number; hoog: number; rand?: number; merk?: boolean; hoofd?: boolean}> = ({b, breed, hoog, focus = [0.5, 0.5], zoom = 1, naar, rand = 3, merk = true, hoofd = false}) => {
+export const Fotokader: React.FC<Beeldvak & {b: Beeld; breed: number; hoog: number; rand?: number; merk?: boolean; hoofd?: boolean; /** Eerste frame van dit fragment, als dat later is dan de visual zelf. */ start?: number}> = ({b, breed, hoog, focus = [0.5, 0.5], zoom = 1, naar, rand = 3, merk = true, hoofd = false, start}) => {
   const {f, h, s, effect, effecten, ruimte} = useKlok();
   const {letter, kleur} = s;
   const duw = hoofd ? effect('duw') : undefined;
@@ -175,7 +175,7 @@ export const Fotokader: React.FC<Beeldvak & {b: Beeld; breed: number; hoog: numb
   const doel = duw ? {van: duw.van, duur: duw.duur, focus: duw.doel.punt, zoom: duw.zoom} : naar && {...naar, van: h.op[naar.bij] ?? h.van};
   // Wijst een effect iets aan in het beeld, dan schuift de foto niet ook nog vanzelf door.
   const rust = hoofd && effecten.some((e) => ['kring', 'pijl', 'spot', 'detail', 'voorna'].includes(e.soort));
-  const u = uitsnede({bron: b, titel: '', focus, zoom, naar: doel, van: h.van, tot: h.tot, stil: stil && [stil.van, stil.einde], rust}, breed, hoog, f);
+  const u = uitsnede({bron: b, titel: '', focus, zoom, naar: doel, van: start ?? h.van, tot: h.tot, stil: stil && [stil.van, stil.einde], rust}, breed, hoog, f);
   // De kring is in beeldpixels opgegeven.
   const straal = (naar?.kring && !duw ? naar.kring : 0) * (KAART / s.vak.breed);
   return (

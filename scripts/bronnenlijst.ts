@@ -83,7 +83,7 @@ export const maakStoryboard = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<
 
 /** Eén compact blok per gekozen beeld: wat het toont, waar het staat, wie het maakte en welk stuk is gebruikt. */
 export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<string, Beeldregel>, klaar: Record<string, Beeld>, publicatie: boolean, weg: string[] = []) => {
-  const rijen = inBeeld(a).flatMap((s) => [...s.vensters, ...s.visuals.flatMap((x) => beeldenVan(x).map((b) => ({...b, bij: x.bij, tot: x.tot, eerder: x.eerder, gebruik: 'beeld' as const, gebruikReden: undefined})))].map((v) => ({s, v, b: lijst[v.beeld] as Beeldregel | undefined, tijd: tijdlijn.scenes[a.scenes.indexOf(s)]})));
+  const rijen = inBeeld(a).flatMap((s) => [...s.vensters, ...s.visuals.flatMap((x) => beeldenVan(x).map((b) => ({bij: x.bij, tot: x.tot, eerder: x.eerder, ...b, gebruik: 'beeld' as const, gebruikReden: undefined})))].map((v) => ({s, v, b: lijst[v.beeld] as Beeldregel | undefined, tijd: tijdlijn.scenes[a.scenes.indexOf(s)]})));
   const maker = (b: Beeldregel) => [b.maker, b.persbureau].filter(Boolean).join(', ') || 'maker onbekend';
   const open = rijen.filter(({v, b}, i) => v.gebruik === 'beeld' && !(b && isVrij(b) && !inConcept(klaar[v.beeld])) && rijen.findIndex((x) => x.v.beeld === v.beeld) === i);
   const r = [`# Beeldverslag bij ${a.titel}`, '', publicatie ? 'Publicatieversie. Elk beeld is vrijgegeven of heeft een passende licentie.' : 'Conceptversie, niet bedoeld om te publiceren.', '', '## Toestemming die jij nog regelt', ''];
@@ -100,6 +100,8 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
       ...(b.artikel ? [`- Getoond door: ${b.artikel.uitgever}, ${datum(b.artikel.gepubliceerd)}`] : []),
       `- Maker: ${maker(b)}${b.vroegsteBron ? `. Vroegst gevonden bron: ${b.vroegsteBron}` : ''}`,
       ...(b.soort === 'video' ? [`- Fragment: ${b.fragment ? fragmentTekst(b.fragment) : b.bewerking}`] : []),
+      ...(b.locatie ? [`- Plek: ${b.locatie}`] : []),
+      ...(b.verificatie ? [`- Verificatie: ${b.verificatie}`] : []),
       ...(b.archief || b.datumOpname || v.label === 'Archiefbeeld' || v.label === 'File' ? [`- Opname: ${b.datumOpname || 'datum onbekend'}${b.archief ? `. ${b.archief}` : ''}`] : []),
       `- In de film: ${van.toFixed(1)} tot ${tot.toFixed(1)} s, ${v.gebruik === 'alternatief' ? `als alternatief. ${v.gebruikReden}` : klaar[v.beeld]?.soort === 'proef' ? 'als proefvenster' : klaar[v.beeld]?.concept ? 'als gemerkt concept' : 'het beeld zelf'}`,
       `- Waarom: ${b.reden}`, '');
