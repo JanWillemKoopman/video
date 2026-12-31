@@ -8,6 +8,8 @@ Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De docu
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
 ## Hoe een video is opgebouwd
@@ -33,11 +35,12 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
+| `docs/video-first.md` | VIDEO FIRST: echt nieuwsbeeld draagt de film. Voorkeur, streefwaarden, waar je clips vindt, het fragment kiezen, maten, sneden, geluid en meting |
 | `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
 | `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
-| `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
+| `docs/compositions.md` | De 14 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
 | `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose. Ook de plaatsing van namen en getallen, de overgang van satellietbeeld naar kaart en de controle op het scherm |
 | `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/3d-wereld.md` | Het plan voor 3D-steden, herkenbare gebouwen en een camera eromheen: wat er al is, bronnen, keuzes die nu al gelden. Nog niet vrijgegeven om te bouwen |
@@ -54,7 +57,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 | Je gaat | Lees |
 | --- | --- |
-| Een aflevering maken | De skill, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` en `docs/camera.md` |
+| Een aflevering maken | De skill, `docs/video-first.md`, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` en `docs/camera.md` |
 | Aan een visual, effect, compositie of geografisch effect werken | `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` of `docs/map-effects.md`, en de status in `docs/roadmap.md` |
 | Aan de camera werken | `docs/camera.md` |
 | Aan de stijl of kaart werken | `docs/themas.md` |
@@ -72,7 +75,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
-- De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand.
+- **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, in ongeveer de helft of meer van de nieuwstijd en binnen drie seconden. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
+- De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand. Een lopende nieuwsclip telt als beweging, een foto niet.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
 - Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera. Ook de plek van namen en getallen en de overgang van satellietbeeld naar kaart gaan vanzelf, zie `docs/camera.md`.
 - Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
@@ -111,6 +115,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
+- `src/beeldverdeling.ts` meet per frame hoeveel echte video, foto, kaart en grafiek de kijker ziet. `scripts/beeldverdeling.ts` toont het.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.
 - `src/camera/` bevat de automatische camera: het schema, register en de grenswaarden in `soorten.ts`, wat er te zien moet zijn in `onderwerpen.ts`, de uitsnede in `kader.ts`, de shots in `plan.ts`, de controle in `controle.ts` en de technische weergave in `Diagnose.tsx`. `scripts/camera.ts` rekent en schrijft, `scripts/camerademo.ts` toont nieuwe situaties en `src/kaart/camera.ts` beweegt.
@@ -139,6 +144,7 @@ npx tsc --noEmit
 node scripts/nieuw.ts
 node scripts/ranglijst.ts <naam>
 node scripts/overzicht.ts <naam>
+node scripts/beeldverdeling.ts <naam>
 node scripts/visuals.ts --soort quote
 node scripts/effecten.ts --soort E09
 node scripts/composities.ts --soort C08

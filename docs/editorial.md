@@ -75,7 +75,7 @@ Schrijf per bericht één storyboard voordat de tekst vaststaat, in `redactie/<n
 
 1. Wat is er deze week veranderd, in één zin?
 2. Wat onthoudt de kijker?
-3. Met welk beeld begint het?
+3. Met welk beeld begint het, en welk echt bewegend beeld is er? Zie `docs/video-first.md`
 4. Waar is het, en welke plekken moet je zien?
 5. Wat vertelt de kaart, wat de visual en wat alleen de stem?
 6. Op welk woord valt de onthulling?
@@ -92,4 +92,5 @@ Nieuws verandert terwijl je werkt. Doe dit na de laatste stilstaande beelden en 
 1. Haal de feeds opnieuw op en zoek elk gekozen bericht nog eens op.
 2. Kijk extra naar alles met een tijdstip, zoals een bestand, een verkiezing of een dodental dat oploopt.
 3. Zet het tijdstip in `bronnenGeraadpleegd` en schrijf in de redactie wat je nakeek.
-4. Schrijf bij de oplevering welke zinnen verlopen als de film later wordt geplaatst.
+4. Kijk bij een prijs of koers waardoor hij vandaag bewoog. Noem geen sprong die door ander nieuws komt dan het bericht vertelt.
+5. Schrijf bij de oplevering welke zinnen verlopen als de film later wordt geplaatst.

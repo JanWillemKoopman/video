@@ -132,10 +132,15 @@ W, H, BLOK = 270, 480, 10
 
 
 def blokken(beeld):
-    """Waar lijkt het beeld op satellietbeeld? Donker, of niet al te licht en vol kleine verschillen. De kaart zelf is licht en vlak."""
+    """
+    Waar lijkt het beeld op satellietbeeld? Donker, of niet al te licht en vol kleine verschillen. De kaart zelf is licht en vlak.
+    Een rood gekleurd land is even donker als een satellietbeeld en kreeg daarom vals alarm. Dat rood is veel feller dan wat een
+    satelliet van de aarde ziet, dus een blok dat voor het grootste deel zo rood is, telt als kaart.
+    """
+    rood = (beeld[..., 0] - np.maximum(beeld[..., 1], beeld[..., 2]) > 70).reshape(H // BLOK, BLOK, W // BLOK, BLOK).mean((1, 3)) > 0.5
     licht = beeld @ np.array([0.299, 0.587, 0.114], np.float32)
     v = licht.reshape(H // BLOK, BLOK, W // BLOK, BLOK).transpose(0, 2, 1, 3).reshape(H // BLOK, W // BLOK, -1)
-    return (v.mean(-1) < 90) | ((v.mean(-1) < 165) & (v.std(-1) > 5))
+    return ~rood & ((v.mean(-1) < 90) | ((v.mean(-1) < 165) & (v.std(-1) > 5)))
 
 
 def zwevend(sat, vrij):

@@ -25,7 +25,7 @@ De kaart speelt het nieuws na op de echte plek. Hoe spannender dat eruitziet, ho
 
 - **De stem vertelt.** Kort, met wie het deed en een sterk werkwoord. Gebruik alleen spanning die de bronnen dragen.
 - **De kaart laat het gebeuren.** Zie Zo vertel je met de kaart in `docs/verhaal.md`.
-- **Het tweede beeld bewijst.** Een echte foto, clip, kop of een echt getal.
+- **Het tweede beeld bewijst.** Bij voorkeur echt bewegend nieuwsbeeld, zie `docs/video-first.md`. Anders een echte foto, kop of een echt getal.
 
 ### Zo klinkt het
 
@@ -59,7 +59,7 @@ Kies een vlag als ze echt iets toevoegt. De proef in `proef-vlaggen` is door de 
 
 ## Het beeld kiezen
 
-Kies het moment waarop iets gebeurt. Zoek op het hele openbare internet, van nieuwssites en persbureaus tot YouTube, sociale media en ooggetuigen, en rangschik op deze vragen.
+Zoek eerst bewegend beeld, volgens `docs/video-first.md`. Kies het moment waarop iets gebeurt. Zoek op het hele openbare internet, van nieuwssites en persbureaus tot YouTube, sociale media en ooggetuigen, en rangschik op deze vragen.
 
 1. Toont dit de echte gebeurtenis en klopt de context?
 2. Is het actueel?
@@ -89,7 +89,7 @@ De eindredacteur beantwoordt deze zeven vragen aan de hand van de echte film.
 1. Welk concreet beeld of welke zin maakt de eerste twee seconden interessant?
 2. Kun je elk bericht navertellen met het geluid uit en de ondertitels afgedekt?
 3. Bouwt elke stap op de kaart voort op de vorige, en blijft het gevolg zichtbaar?
-4. Staat er altijd een tweede beeld, en is de kaart nergens langer dan een seconde stil?
+4. Draagt echt nieuwsbeeld de film, en is er nergens langer dan een seconde niets in beweging?
 5. Kloppen de aantallen, bronbeelden, voorbehouden, labels en beeldstatus?
 6. Zijn de zes berichten onderling echt anders en wisselt het gevoel?
 7. Welke passage zou een kijker overslaan? Kort die in of verbeter de regie.

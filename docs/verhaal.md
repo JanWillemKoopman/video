@@ -38,12 +38,12 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 - Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
 - De camera duwt na aankomst vanzelf licht door. De automatische camera regelt dat zelf, zie `docs/camera.md`. Bij een stand met de hand maakt een kleine `zweef` het rustiger.
-- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie, behalve in een gekozen rustpunt.
+- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie op de kaart of een echte clip, behalve in een gekozen rustpunt. Een clip mag hooguit 5 seconden doorlopen zonder snede of iets nieuws op de kaart. Tot 31 december 2026 telde een clip niet mee, omdat er toen bijna geen video in de films zat. Een foto telt nog steeds niet.
 - **Een rustpunt** geeft een sterk beeld of een belangrijke uitspraak even de tijd om te landen. Zet het in `rustpunten` met `bij`, `tot` en de reden. Er moet een visual staan, het duurt hooguit drie seconden en een bericht heeft er hooguit twee. Een aflevering die zakt, wordt niet gerenderd.
 
 ## Het tweede beeld
 
-Boven de kaart verschijnt een visual, zoals een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`. Hoe je daarbinnen de aandacht stuurt, staat in `docs/effects.md`.
+Boven de kaart verschijnt een visual, het liefst echte video en anders een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`. Hoe je daarbinnen de aandacht stuurt, staat in `docs/effects.md`.
 
 - De kaart blijft altijd rondom zichtbaar. Er is nooit een vlak over de volle breedte of onderkant.
 - Tel nooit een selectie op tot een grafiek. Drie landen noemen betekent niet dat er drie tegen zijn.

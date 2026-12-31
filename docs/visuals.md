@@ -45,9 +45,9 @@ Vraag je bij elke zin eerst af of de kaart het zelf kan. Dat kan sinds fase 2B v
 
 ### Ritme
 
-- Een bericht heeft meestal twee of drie visuals. Vier kan als de zinnen echt verschillende dingen vertellen.
+- Echt nieuwsbeeld gaat voor, zie `docs/video-first.md`. Een bericht heeft meestal twee of drie visuals naast zijn video. Meer kan als de zinnen echt verschillende dingen vertellen. Sneden met `knippen` tellen als één visual.
 - Hooguit vier getallen in de hele film. De kijker onthoudt er één of twee.
-- `groot` mag één keer per film, op het beeld waar de film om draait.
+- `groot` mag één keer per bericht, op het sterkste nieuwsbeeld.
 - Wissel op het woord waar de inhoud wisselt. Geef onderdelen een eigen `bij`, zoals elk land in `geldstromen` op zijn naam. Dan bouwt de visual mee met de stem.
 - Tussen twee visuals is er altijd even alleen kaart. Dat regelt `src/visuals/plan.ts`.
 
@@ -89,7 +89,7 @@ De kolom Nodig is verplicht, het schema in `src/visuals/soorten.ts` dwingt het a
 
 | Nr | Soort | Naam | Voor | Nodig | Terugval | Herkomst en varianten |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `video` | Video | actie in beschikbaar beeld | clip en credit | `foto` | Variant van het venster, met `bronGeluid` en `groot` |
+| 1 | `video` | Video | actie in beschikbaar beeld | clip en credit | `foto` | Variant van het venster, met `bronGeluid`, `groot` en montagesneden met `knippen` |
 | 2 | `foto` | Foto | één duidelijk fotomoment | foto en credit | alleen kaart | Variant van het venster. Liggend, vierkant, staand met bijschrift, `groot` |
 | 3 | `portret` | Portret | iemand introduceren | portret, naam en rol | `kop` | Nieuw, met uitknipsel uit `beeld.py vrijstaand` |
 | 4 | `duo` | Twee personen | twee hoofdpersonen tegenover elkaar | twee portretten met naam en rol | `versus` | Nieuw, twee keer portret |

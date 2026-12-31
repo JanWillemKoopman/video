@@ -101,7 +101,7 @@ else:
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:
         toets(duur <= 60, f"hooguit 60 seconden, namelijk {duur:.2f} s")
-    gebruikt = lambda s: {v["beeld"] for v in s.get("vensters", [])} | {x["beeld"] for v in s.get("visuals", []) for x in (v, v.get("links"), v.get("rechts")) if isinstance(x, dict) and x.get("beeld")}
+    gebruikt = lambda s: {v["beeld"] for v in s.get("vensters", [])} | {x["beeld"] for v in s.get("visuals", []) for x in (v, v.get("links"), v.get("rechts"), *v.get("knippen", [])) if isinstance(x, dict) and x.get("beeld")}
     gekozen = set().union(*(gebruikt(s) for s in aflevering["scenes"]))
     if gekozen:
         alles = json.loads((BASIS / "public" / "werk" / naam / "beeld.json").read_text(encoding="utf-8"))

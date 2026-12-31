@@ -58,6 +58,7 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 ## Wat we altijd zien
 
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
+- Echt bewegend nieuwsbeeld is het belangrijkste beeld in ongeveer de helft van de nieuwstijd of meer. De streefwaarden staan in `docs/video-first.md`.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
 - Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
@@ -82,7 +83,8 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 4. De tabel met de montage op de klok en de richtlijnen, uit `scripts/overzicht.ts`.
 5. De bronnenlijst en het beeldverslag, met wat nog toestemming vraagt.
 6. De ranglijst van het nieuws.
-7. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
+7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.
+8. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 

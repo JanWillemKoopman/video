@@ -151,3 +151,19 @@ test('de controle op het scherm vindt fouten in metingen die niet van ons eigen 
   // Een vloeiende beweging is geen sprong.
   assert.ok(keur((f) => [['naam', 'A', 100 + f * f * 0.2, 700, 300 + f * f * 0.2, 750, 1]]).goed);
 });
+
+test('de schermcontrole herkent de rand van een satellietbeeld en laat een rood land met rust', () => {
+  const code = `
+import sys; sys.path.insert(0, 'scripts')
+import numpy as np
+from schermcontrole import blokken, zwevend, W, H, BLOK
+kaart = np.full((H, W, 3), (250, 250, 249), np.float32)
+vrij = np.ones((H // BLOK, W // BLOK), bool)
+rng = np.random.default_rng(1)
+def met(vul):
+    b = kaart.copy(); b[90:390, 50:220] = vul; return bool(zwevend(blokken(b), vrij))
+ruis = rng.normal(0, 12, (300, 170, 1))
+grens = np.zeros((300, 170, 1)); grens[::12] = -70
+print(met(np.array([70, 85, 60]) + ruis), met(np.array([165, 125, 95]) + ruis), met(np.array([243, 124, 115]) + grens), met(kaart[0, 0]))`;
+  assert.equal(spawnSync('python3', ['-c', code], {encoding: 'utf8'}).stdout.trim(), 'True True False False');
+});

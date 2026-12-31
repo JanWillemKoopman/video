@@ -84,7 +84,7 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
 ## 2. Kandidaten met hun beeld
 
-**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
+**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. **Begin met bewegend beeld, volgens `docs/video-first.md`.** Zoek per bericht twee of drie verschillende fragmenten bij minstens vier soorten bronnen. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
 
 **Elke andere aflevering.** Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
 
@@ -99,7 +99,7 @@ Begin bij de NOS-feeds op `https://feeds.nos.nl/` (`nosnieuwsalgemeen`, `nosnieu
    python scripts/beeld.py bekijk "https://...m3u8" --van 0:10 --tot 0:18 --stap 0.5
    ```
 
-   `artikel` toont wat er op de pagina staat, met credits en adressen van clips. `bekijk` maakt een blad met tijdcodes. Bekijk elk beeld zelf en lees het fragment af. Rangschik met de vragen onder Het beeld kiezen in `docs/regie.md`. Zoek de credit en de vroegste plaatsing op en stop daar.
+   `artikel` toont wat er op de pagina staat, met credits en adressen van clips. `bekijk` maakt een blad met tijdcodes. Haal clips op in een map buiten de repository, knip ze op maat en kijk het eerste en laatste halve seconde per frame na. Bekijk elk beeld zelf en lees het fragment af. Rangschik met de vragen onder Het beeld kiezen in `docs/regie.md`. Zoek de credit en de vroegste plaatsing op en stop daar.
 3. Vergelijk met eerdere edities. Komt een onderwerp terug, dan moet er een concrete nieuwe ontwikkeling zijn.
 
    ```bash
@@ -142,6 +142,7 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 - Neem het onderschrift letterlijk over. Laat `--opname` weg als de opnamedatum er niet staat.
 - Kon je een clip niet bekijken, dan is het `--fragment onbekend`, of de tijdcode van de gebruiker. Hij blijft het voorkeursbeeld met een proefvenster op de geplande tijd. Zoek geen ander beeld omdat dit niet te openen of niet vrij is.
 - Heb je het bestand openbaar kunnen ophalen, zonder inlog, betaalmuur of andere blokkade te omzeilen, dan zet `--bestand` een gemerkte kopie in het concept. Die blijft in `prive/`.
+- Geef bij een clip ook `--locatie` en `--verificatie` mee, en `--geknipt` als het bestand al op maat is gesneden.
 - De status is vanzelf nog te vragen. Doe geen licentieonderzoek en vraag niets aan makers.
 - Staat het beste beeld toevallig op Wikimedia Commons of Open Beelden, gebruik dan `zoek` en `haal`. Het komt dan direct in de aflevering. Wikimedia vraagt soms minuten rust, het script wacht die af.
 - Klopt onderwerp, plaats of productversie niet aantoonbaar, kies dan een ander beeld. Een headline of getal vervangt het echte beeld niet. Bestaat er nergens passend beeld, kies dan een andere kandidaat. Bij een onderwerp van de gebruiker overleg je eerst.
@@ -233,7 +234,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
   2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.
-  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`. Houd lange tekst en grafieken op `laag`.
+  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`, staand beeld `staand` en beeld naast een kaartverhaal `compact`. Houd lange tekst en grafieken op `laag`.
   4. Draai `node scripts/camera.ts <naam>` na elke andere compositie. De camera zet het onderwerp zelf in de vrije ruimte.
   5. Bekijk stilstaande beelden vlak voor, tijdens en na elke verplaatsing.
 - **Luchtfoto's.** Zet `heel` aan als er datums bij staan.
@@ -243,6 +244,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Schaal.** `maat` bij de nieuwe animaties is een deel van het scherm. Bij `val` en `dartbord` is het een maat in kilometers, reken op ongeveer een zesde van `breedte`.
 - **Vlaggen.** Beoordeel bij elk bericht of een vlag iets toevoegt, volgens Vlaggen over landen in `docs/regie.md`. Een wens van de gebruiker leg je vast in `vlaggen`.
 - **Origineel geluid van een clip.** Vertelt het geluid zelf iets, kies dan `video` of `audio` met `bronGeluid` en de zin ervoor een langere `pauze`. De clip moet met `--bestand` zijn vastgelegd. De toestemming moet ook het geluid dekken.
+- **Echte video.** Draai na de stem `node scripts/beeldverdeling.ts <naam>` en los elke LET OP op, of schrijf in de redactie waarom het niet kan. Wissel fragmenten op een woord met `knippen`. Alles staat in `docs/video-first.md`.
 - **Ritme.** `render.ts` meldt per tijdcode waar iets stilvalt. Los dat op met een sterkere handeling of een kortere zin, niet met versiering.
 
 ## 8. Controle en conceptversie
@@ -254,7 +256,9 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
    node scripts/render.ts <naam>
    python scripts/controle.py <naam>
    python scripts/kijkblad.py <naam>
+   python scripts/schermcontrole.py <naam>
    python scripts/beweging.py <naam>
+   node scripts/beeldverdeling.ts <naam>
    ```
 
 3. Controleer het geluid. Zonder render hoor en meet je het al met de eerste twee opdrachten, `controle.py` herhaalt de meting.

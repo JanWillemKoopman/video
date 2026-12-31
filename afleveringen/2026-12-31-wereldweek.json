@@ -710,7 +710,7 @@
           "bij": "these men",
           "titel": "Freed Ukrainian prisoners",
           "focus": [
-            0.55,
+            0.5,
             0.4
           ],
           "zoom": 1,
@@ -719,7 +719,7 @@
             "vorm": "staand",
             "waarom": "Staand beeld met gezichten van dichtbij, dus hoog en smal. De kaart blijft aan beide kanten zichtbaar"
           },
-          "uitsnedeVoor": "96c1e649"
+          "uitsnedeVoor": "affd8490"
         }
       ],
       "rustpunten": [
@@ -1628,6 +1628,6 @@
   "bronnenGeraadpleegd": "2026-12-31T11:32:00+01:00",
   "cameravoering": {
     "versie": 2,
-    "sleutel": "2712dd0de74dd671"
+    "sleutel": "aa8a1c85d51adcf5"
   }
 }

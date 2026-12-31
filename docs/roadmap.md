@@ -9,6 +9,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | Betekenis | |
 | --- | --- |
 | Gepland | Alleen beschreven |
+| Gepauzeerd | Beschreven en bewaard. De gebruiker geeft aan wanneer het verdergaat |
 | In ontwikkeling | Er is code, maar nog niet alles werkt |
 | Gebouwd | Alles werkt en de automatische tests slagen |
 | Getest | Ook bekeken met echt nieuws of echt materiaal |
@@ -22,17 +23,18 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
 | 2C.1 | Automatische camera en uitsnede | Architectuur en richting goedgekeurd door de gebruiker op 31 december 2026. Afgerond met een ronde voor labels, satellietovergangen en een controle op het scherm, getest met `2026-12-30-wereldweek-v5` |
-| 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepland. Wacht op de start door de gebruiker |
-| 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepland |
-| 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepland |
-| 2C.5 | 3D-steden en straatniveau, met de afdaling van de bol naar de straat | Gepland, `docs/3d-wereld.md` |
-| 2C.6 | 3D Landmark Library, herkenbare gebouwen en monumenten | Gepland, `docs/3d-wereld.md` |
-| 2C.7 | Cinematografische 3D-camera, om een gebouw heen | Gepland, `docs/3d-wereld.md` |
-| 2C.8 | Visuele regie die camera, compositie en kaart samen kiest | Gepland. Heette tot 31 december 2026 fase 2C.5 |
-| 3 | Automatische regie en montage van de hele film | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
-| 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepland. Een lijst met klanken bestaat al |
-| 4B | Eigen muziek, geluidseffecten en mix | Gepland. Drie vaste accenten bestaan al |
-| 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepland. Losse controles bestaan al |
+| **MVP** | **Eerste productieversie. Zo goed mogelijke video's met de techniek die er is, `docs/video-first.md`** | **Loopt sinds 31 december 2026. Eerste aflevering `2026-12-31-wereldweek`** |
+| 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
+| 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
+| 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepauzeerd |
+| 2C.5 | 3D-steden en straatniveau, met de afdaling van de bol naar de straat | Gepauzeerd, `docs/3d-wereld.md` |
+| 2C.6 | 3D Landmark Library, herkenbare gebouwen en monumenten | Gepauzeerd, `docs/3d-wereld.md` |
+| 2C.7 | Cinematografische 3D-camera, om een gebouw heen | Gepauzeerd, `docs/3d-wereld.md` |
+| 2C.8 | Visuele regie die camera, compositie en kaart samen kiest | Gepauzeerd. Heette tot 31 december 2026 fase 2C.5 |
+| 3 | Automatische regie en montage van de hele film | Gepauzeerd. De keuze per zin en de controle op één aandachtspunt bestaan al |
+| 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepauzeerd. Een lijst met klanken bestaat al |
+| 4B | Eigen muziek, geluidseffecten en mix | Gepauzeerd. Drie vaste accenten bestaan al |
+| 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepauzeerd. Losse controles bestaan al |
 
 Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij als een fase begint, verandert of klaar is. Noem iets pas gebouwd als het werkt.
 
@@ -115,7 +117,18 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - De satellietachtergrond van `default`, die alleen daar het hele scherm vult.
   - De eenvoudigste weg is de oude films als bestand bewaren en de code daarna in één keer weghalen. Dan zijn ze niet meer opnieuw te renderen. Dat is een keuze van de gebruiker.
 
+## MVP – Eerste productieversie.
+
+- **Doel.** Ontdekken hoe goed het eindproduct kan worden met wat er nu is. Een aantrekkelijke, professioneel gemonteerde nieuwsvideo, geen nieuwe techniek.
+- **Waarom.** De gebruiker vond op 31 december 2026 dat we te diep de techniek ingingen en dat er veel te weinig echt videomateriaal in de films zat. In `2026-12-30-wereldweek-v5` was dat 9 procent van de nieuwstijd.
+- **Wat er verandert.** VIDEO FIRST is de vaste richtlijn, zie `docs/video-first.md`. Nieuwswaarde blijft bepalen wat we brengen.
+- **Wat er is gebouwd.** Alleen wat de montage direct nodig had: sneden binnen één videovenster (`knippen`), de vormen `compact` en `staand`, de meting `scripts/beeldverdeling.ts` en een ritmecontrole die een lopende clip als beweging telt.
+- **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
+- **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.
+
 ## Fase 2C. Kaart, camera en visuals in elkaar
+
+De onderdelen 2C.2 tot en met 2C.8 zijn sinds 31 december 2026 gepauzeerd voor de MVP.
 
 - **Doel.** De wereldkaart, de camera, de geografische objecten en de visuals erboven werken als één beeld.
 - **De indeling is op 30 december 2026 door de gebruiker gemaakt en op 31 december uitgebreid met de 3D-wereld.** De visuele regie schoof daardoor van 2C.5 naar 2C.8. Het plan, het oordeel en de bronnen voor 3D staan in `docs/3d-wereld.md`.
