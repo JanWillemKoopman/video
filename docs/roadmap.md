@@ -128,8 +128,9 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** Kokoro Fenrir als standaardstem en Kokoro Heart op verzoek. De directe opening, elke week anders ingevuld. Geen achtergrondmuziek. De outro met de grote serietitel blijft.
   - **Vast voor elke aflevering.** Origineel geluid per clip beoordelen, zoeken naar een uitspraak van een betrokkene, variatie in vensters, 55 tot 70 procent video, geen onbedoeld verband tussen twee beelden, tijdcodes in het beeldverslag uit de film zelf en de rechthebbende naast de omroep.
   - **Voor later, geen eigen fase.** Meer variatie in de overgangen, zoals hoe ver de camera uitzoomt en wanneer kop, beeld en geluid beginnen.
-- **MVP 4, onafhankelijke praktijktests. Nog niet begonnen.** Drie nieuwe afleveringen, elk in een eigen nieuwe sessie met alleen een korte opdracht. Zo blijkt of alle kennis in deze repository staat.
+- **MVP 4, onafhankelijke praktijktests. Begonnen op 31 december 2026.** Drie nieuwe afleveringen, elk in een eigen nieuwe sessie met alleen een korte opdracht. Zo blijkt of alle kennis in deze repository staat.
   - **Voorstel voor de weken.** 18 tot en met 24, 11 tot en met 17 en 4 tot en met 10 december 2026. De regels voor een eerdere week staan in `docs/editorial.md`.
+  - **Praktijktest 3.** Gemaakt op 31 december 2026 over 4 tot en met 10 december, als `2026-12-10-wereldweek`. Het verslag staat in `docs/mvp4-praktijktest-3.md`. De gebruiker moet de film nog beoordelen.
   - **Wat we meten.** Nieuwsselectie, kwaliteit en vindbaarheid van video, vertelwijze, keuze van visuals, samenspel van video en kaart, stem, afwisseling, betrouwbaarheid van de montage, hoeveelheid handwerk, productietijd en of de sessie zonder hulp verder kwam. Elke sessie schrijft dat in haar redactieverslag, ook wat er misging.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.

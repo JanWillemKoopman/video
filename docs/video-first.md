@@ -145,4 +145,6 @@ Gebruikt in `2026-12-31-wereldweek`, met twaalf fragmenten in vier berichten. `k
 
 Origineel geluid en drie uitspraken zijn getest in `2026-12-31-wereldweek-mvp3`, met metingen en stilstaande beelden. Of het goed klinkt, moet een mens beoordelen.
 
+Ook gebruikt in `2026-12-10-wereldweek`, met zestien fragmenten en drie uitspraken in vier berichten. De bevindingen staan in `docs/mvp4-praktijktest-3.md`.
+
 `npm test` bewaakt de meting, de sneden en de ritmegrens in `tests/video.test.ts`, en de uitspraken en tijden in `tests/geluid.test.ts`.
