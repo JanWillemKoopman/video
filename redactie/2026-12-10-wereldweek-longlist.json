@@ -1,0 +1,488 @@
+{
+  "van": "2026-12-04",
+  "tot": "2026-12-10",
+  "vastgelegd": "2026-12-31T16:08:48+01:00",
+  "prominentie": "Achteraf gemeten, want de voorpagina's van toen zijn niet meer op te vragen. Eerst een telling van 1.076 koppen van 4 tot en met 10 december in de dagarchieven van Al Jazeera (563), The New York Times (385) en The Guardian (128). Israël 73, Oekraïne en Rusland 67, Iran en Hormuz 64, Libanon 31, klimaat en noodweer 28, AfD 23, Pakistan 22, Houthi's 15, cyberaanvallen in Australië 11. Daarna per onderwerp hoeveel van 33 grote redacties in Google News een artikel uit deze week hadden, met hooguit honderd treffers per zoekvraag. Israël 22, F-16 bij Hormuz 19, Riyad 18, Oekraïne 16, AfD 14 op naam en 24 op omschrijving, eerste maand boven 2 graden 7. De dagen zijn aangevuld met Wikipedia Current events.",
+  "gekozen": [
+    "israel",
+    "oekraine",
+    "iran",
+    "afd"
+  ],
+  "kandidaten": [
+    {
+      "id": "israel",
+      "onderwerp": "Netanyahu verliest de macht, Gadi Eisenkot wordt premier van Israël",
+      "datum": "2026-12-10",
+      "nieuw": "De Knesset koos op 10 december met 58 tegen 50 stemmen voor de regering van Gadi Eisenkot, bij 11 onthoudingen. Benjamin Netanyahu, in totaal 19 jaar premier, gaat naar de oppositie.",
+      "relevantie": "Israël voert oorlog in Gaza en Libanon en tegen Iran. Wie het land leidt, telt voor de hele regio en voor de Verenigde Staten.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+        },
+        {
+          "uitgever": "TimesLIVE",
+          "url": "https://www.timeslive.co.za/news/world/2026-12-11-israels-eisenkot-ousts-netanyahu-takes-power-with-fragile-new-government/",
+          "herkomst": "Reuters"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/live/2026/dec/10/israel-gadi-eisenkot-benjamin-netanyahu-knesset-vote-latest-news-updates/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 8,
+        "prominentie": 10,
+        "gevolgen": 9,
+        "nieuw": 10,
+        "publiek": 8
+      },
+      "reden": "Grootste nieuws van de week. 73 koppen in de drie archieven en 22 van de 33 grote redacties, elke dag van de week."
+    },
+    {
+      "id": "iran",
+      "onderwerp": "Tankers in brand bij de Straat van Hormuz, terwijl Iran de zeestraat dicht houdt",
+      "datum": "2026-12-08",
+      "nieuw": "Iran meldde op 5 december vijf en op 7 december vier brandende tankers. Op 7 december werd de Qatarese gastanker Umm Slal geraakt. Amerika haalde op 4 december per ongeluk een eigen F-16 neer.",
+      "relevantie": "Voor de oorlog ging ongeveer een vijfde van de olie en het gas in de wereld door deze zeestraat.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says"
+        },
+        {
+          "uitgever": "Al Jazeera, verklaring van Qatar",
+          "url": "https://www.aljazeera.com/news/2026/12/8/qatar-strongly-condemns-irans-attacks-on-gas-carrier-umm",
+          "herkomst": "Ministerie van Buitenlandse Zaken van Qatar"
+        },
+        {
+          "uitgever": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/08/business/iran-attack-qatar-lng.html"
+        },
+        {
+          "uitgever": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/09/qatar-blames-iran-attack-tanker/",
+          "herkomst": "AFP"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 10,
+        "impact": 7,
+        "prominentie": 9,
+        "gevolgen": 9,
+        "nieuw": 7,
+        "publiek": 9
+      },
+      "reden": "64 koppen. De F-16 stond bij 19 van de 33 grote redacties, de oorlog zelf bij 16. De aanvallen namen deze week duidelijk toe."
+    },
+    {
+      "id": "oekraine",
+      "onderwerp": "Rusland treft Oekraïense steden terwijl Trump met het stoppen van hulp dreigt en Poetin geen einddatum geeft",
+      "datum": "2026-12-10",
+      "nieuw": "Een Russische drone raakte op 9 december een winkelcentrum in Tsjernihiv, met een dode en ruim dertig gewonden. Trump dreigde op 7 december alle hulp te stoppen. Poetin zei op 10 december dat Rusland heel Donetsk neemt en noemde zijn kernwapens.",
+      "relevantie": "De grootste oorlog in Europa sinds 1945. Zonder Amerikaanse hulp verandert de verdediging van heel Europa.",
+      "bronnen": [
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/10/vladimir-putin-ukraine-war-veiled-nuclear-threat-annual-press-conference"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/putins-year-in-review-in-russia-what-are-the-key-takeaways"
+        },
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/10/putin-gives-no-timeline-to-end-war-on-ukraine-in-marathon-end-of-year-news-conference"
+        },
+        {
+          "uitgever": "Latin Times",
+          "url": "https://www.latintimes.com/russian-drone-strike-chernihiv-shopping-center-602512",
+          "herkomst": "Kyiv Independent"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 9,
+        "prominentie": 9,
+        "gevolgen": 8,
+        "nieuw": 6,
+        "publiek": 8
+      },
+      "reden": "67 koppen in alle drie de archieven en 16 van de 33 grote redacties. De verandering is de breuk tussen Washington en Kyiv."
+    },
+    {
+      "id": "afd",
+      "onderwerp": "AfD krijgt voor het eerst de macht in een Duitse deelstaat",
+      "datum": "2026-12-08",
+      "nieuw": "Het parlement van Saksen-Anhalt koos op 8 december Ulrich Siegmund van de AfD tot minister-president, met 44 van de 83 stemmen in de tweede ronde.",
+      "relevantie": "Voor het eerst sinds de Tweede Wereldoorlog leidt een radicaal-rechtse partij een Duitse deelstaat. Partijen in heel Europa kijken mee.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/germanys-far-right-afd-now-has-a-state-government-whats-next"
+        },
+        {
+          "uitgever": "EUobserver",
+          "url": "https://euobserver.com/254363/secret-ballot-hands-far-right-afd-party-power-in-saxony-anhalt-breaking-germanys-post-ww2-taboo/"
+        },
+        {
+          "uitgever": "CNN",
+          "url": "https://edition.cnn.com/2026/12/08/europe/afd-leader-wins-germany-ulrich-siegmund-intl"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 5,
+        "prominentie": 9,
+        "gevolgen": 9,
+        "nieuw": 10,
+        "publiek": 8
+      },
+      "reden": "Historische primeur van deze week. 14 van de 33 grote redacties op naam en 24 op de omschrijving, en 12 koppen bij The Guardian."
+    },
+    {
+      "id": "klimaat",
+      "onderwerp": "November is de eerste maand ooit gemeten die meer dan 2 graden warmer is dan voor de industrie",
+      "datum": "2026-12-10",
+      "nieuw": "Copernicus meldde op 10 december dat november 2,05 graden warmer was dan het gemiddelde van 1850 tot 1900. In Ecuador, Paraguay en Japan vielen doden of records door El Niño.",
+      "relevantie": "Raakt de hele wereld. Het Wereldvoedselprogramma waarschuwt voor 49 miljoen extra mensen met honger.",
+      "bronnen": [
+        {
+          "uitgever": "Copernicus",
+          "url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/global-temperatures-exceed-2-degrees-for-first-time-on-record"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 6,
+        "impact": 10,
+        "prominentie": 5,
+        "gevolgen": 9,
+        "nieuw": 9,
+        "publiek": 10
+      },
+      "reden": "Net niet. De impact is het grootst van alle kandidaten, maar het bericht kwam op de laatste dag en stond bij 7 van de 33 grote redacties. Eerste reserve."
+    },
+    {
+      "id": "houthi",
+      "onderwerp": "Raket van de Houthi's raakt de Kingdom Tower in Riyad",
+      "datum": "2026-12-09",
+      "nieuw": "Een projectiel raakte op 8 december de toren in het centrum van Riyad, met 13 gewonden. Daarna volgden 133 luchtaanvallen op Sanaa in 24 uur, volgens de Jemenitische regering.",
+      "relevantie": "De oorlog in Jemen bereikt de hoofdstad van de grootste olie-exporteur.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/houthi-strike-on-riyadhs-kingdom-tower-injures-13-damages-site"
+        },
+        {
+          "uitgever": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 7,
+        "prominentie": 8,
+        "gevolgen": 7,
+        "nieuw": 8,
+        "publiek": 7
+      },
+      "reden": "Net niet. Groot in 18 redacties, maar met minder gevolgen buiten de regio dan de eerste vier en nauw verbonden met de oorlog om Iran, die al meedoet."
+    },
+    {
+      "id": "libanon",
+      "onderwerp": "Hezbollah legt Beiroet plat uit protest tegen de regering",
+      "datum": "2026-12-09",
+      "nieuw": "President Aoun bevestigde op 8 december dat een zaak over explosieven naar het hoogste hof gaat. Hezbollah riep op 9 december op tot een landelijke staking.",
+      "relevantie": "Libanon kan verder uiteenvallen terwijl Israël er nog aanvallen uitvoert.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/hezbollah-standoff-with-lebanese-government-escalates-as-protests-spread"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/hezbollah-calls-for-nationwide-strike-as-lebanon-protests-escalate-3"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 6,
+        "prominentie": 6,
+        "gevolgen": 7,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "31 koppen, bijna alle bij Al Jazeera. Nog geen omslag."
+    },
+    {
+      "id": "papua",
+      "onderwerp": "Ruim zestig doden bij rellen in Papoea",
+      "datum": "2026-12-09",
+      "nieuw": "Het dodental liep op 4 december op tot 62. President Prabowo stuurde op 9 december troepen en het leger bracht ruim 5.100 mensen weg uit Wamena.",
+      "relevantie": "Grootste geweld in jaren in een gebied waar al decennia een onafhankelijkheidsstrijd is.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest"
+        },
+        {
+          "uitgever": "France 24",
+          "url": "https://www.france24.com/en/live-news/20261209-indonesia-orders-forces-to-prevent-wider-violence-in-papua",
+          "herkomst": "AFP"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 7,
+        "prominentie": 6,
+        "gevolgen": 6,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Ernstig en breed gebracht, maar de gevolgen blijven vooral binnen Indonesië."
+    },
+    {
+      "id": "pakistan",
+      "onderwerp": "Aanval op goudmijn in Pakistan, daarna luchtaanvallen op Afghanistan",
+      "datum": "2026-12-07",
+      "nieuw": "Gewapende separatisten doodden op 5 december acht mensen bij de Reko Diq-mijn. Pakistan beschuldigde India en voerde op 7 december aanvallen uit in Afghanistan.",
+      "relevantie": "Spanning tussen kernmachten Pakistan en India en een mijn die westerse landen van koper moet voorzien.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.com/news/articles/cm782xw1dw56o"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/7/pakistan-says-huge-car-bomb-used-in-mine-attack-blames-india"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 5,
+        "prominentie": 7,
+        "gevolgen": 6,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Breed gebracht, maar kleiner in gevolgen dan de eerste vier."
+    },
+    {
+      "id": "nigeria",
+      "onderwerp": "Bijna honderd doden bij aanvallen op dorpen in Nigeria",
+      "datum": "2026-12-06",
+      "nieuw": "Gewapende mannen vielen dorpen in Plateau State aan. Een gemeenschapsleider telde op 6 december 98 doden, AP meldde er minstens 72.",
+      "relevantie": "Een van de dodelijkste aanvallen van het jaar in het grootste land van Afrika.",
+      "bronnen": [
+        {
+          "uitgever": "AP News",
+          "url": "https://apnews.com/article/nigeria-violence-armed-groups-attacks-plateau-a27bd454afce7a198d914b284e4707c0"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/7/death-toll-in-central-nigeria-village-attacks-rises-to-98"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 4,
+        "impact": 8,
+        "prominentie": 4,
+        "gevolgen": 5,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Zware menselijke impact, maar beperkt aandeel in het wereldnieuws en geen verandering tussen landen."
+    },
+    {
+      "id": "ebola",
+      "onderwerp": "WHO verwacht nieuwe piek van ebola in Congo door gevechten",
+      "datum": "2026-12-08",
+      "nieuw": "De WHO waarschuwde op 7 en 8 december dat gevechten in Ituri het bestrijden van ebola bijna onmogelijk maken. Nigeria werd ebolavrij verklaard.",
+      "relevantie": "Uitbraak die buurlanden kan bereiken.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/8/ebola-outbreak-set-to-worsen-in-drc-amid-ongoing-clashes-who-warns"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 8,
+        "prominentie": 5,
+        "gevolgen": 7,
+        "nieuw": 5,
+        "publiek": 7
+      },
+      "reden": "Waarschuwing en geen nieuwe piek. Dalende cijfers in de weken ervoor."
+    },
+    {
+      "id": "cyber",
+      "onderwerp": "Reeks cyberaanvallen legt Australische winkels en bank plat",
+      "datum": "2026-12-09",
+      "nieuw": "Woolworths werd op 8 december voor de tweede keer geraakt, Australia Post lekte gegevens van vijf miljoen klanten en een bank lag op 9 december vijf uur stil.",
+      "relevantie": "Laat zien hoe kwetsbaar gewone diensten zijn, met AI als versneller volgens deskundigen.",
+      "bronnen": [
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/08/woolworths-online-shopping-shut-down-across-australia-and-new-zealand-after-second-cyberattack"
+        },
+        {
+          "uitgever": "The Sydney Morning Herald",
+          "url": "https://www.smh.com.au/national/australia-hacks-live-updates-woolworths-australia-post-nab-all-hit-by-cyberattacks-in-same-week-as-nation-s-online-security-crisis-deepens-20261210-p61lb6.html"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 4,
+        "impact": 6,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 8,
+        "publiek": 8
+      },
+      "reden": "Herkenbaar voor jongeren, maar vooral in één land."
+    },
+    {
+      "id": "noordkorea",
+      "onderwerp": "Noord-Korea vuurt twee dagen achter elkaar raketten af",
+      "datum": "2026-12-10",
+      "nieuw": "Noord-Korea lanceerde op 9 en 10 december ballistische raketten in zee.",
+      "relevantie": "Raakt de veiligheid van Japan en Zuid-Korea.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 3,
+        "prominentie": 5,
+        "gevolgen": 4,
+        "nieuw": 5,
+        "publiek": 5
+      },
+      "reden": "Bekend patroon zonder nieuwe stap."
+    },
+    {
+      "id": "zuidkorea",
+      "onderwerp": "Zuid-Korea zet de hoogste rechter af",
+      "datum": "2026-12-10",
+      "nieuw": "Het parlement stemde op 10 december met 169 tegen 4 voor de afzetting van opperrechter Cho Hee-dae.",
+      "relevantie": "Nasleep van de staat van beleg van 2024 in een grote democratie.",
+      "bronnen": [
+        {
+          "uitgever": "RFI",
+          "url": "https://www.rfi.fr/en/international-news/20261210-south-korea-lawmakers-impeach-chief-justice-in-historic-first",
+          "herkomst": "AFP"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 4,
+        "prominentie": 5,
+        "gevolgen": 7,
+        "nieuw": 8,
+        "publiek": 4
+      },
+      "reden": "Een primeur, maar vooral binnenlands."
+    },
+    {
+      "id": "colombia",
+      "onderwerp": "Droneaanval op de helikopter van de president van Colombia",
+      "datum": "2026-12-09",
+      "nieuw": "Bij een poging tot aanval met een drone in Pasto kwam één persoon om. President De la Espriella bleef ongedeerd.",
+      "relevantie": "Drones worden een wapen tegen regeringsleiders buiten oorlogsgebied.",
+      "bronnen": [
+        {
+          "uitgever": "Reuters",
+          "url": "https://www.reuters.com/world/americas/colombia-president-says-he-was-target-attack-which-killed-one-person-2026-12-09"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 6,
+        "impact": 4,
+        "prominentie": 5,
+        "gevolgen": 5,
+        "nieuw": 8,
+        "publiek": 5
+      },
+      "reden": "Opvallend, maar zonder verdere gevolgen in deze week."
+    },
+    {
+      "id": "cuba",
+      "onderwerp": "Klein vliegtuig strooit pamfletten uit boven Havana",
+      "datum": "2026-12-06",
+      "nieuw": "Een vliegtuig strooide op 4 december pamfletten tegen de regering uit. De piloot was op 6 december vermist na een crash in Florida.",
+      "relevantie": "Spanning tussen Cuba en de Verenigde Staten tijdens een brandstofblokkade.",
+      "bronnen": [
+        {
+          "uitgever": "AP News",
+          "url": "https://apnews.com/article/plane-drops-leaflets-havana-cuba-8991c5f12875641005808e54c48c29de"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 2,
+        "prominentie": 6,
+        "gevolgen": 3,
+        "nieuw": 7,
+        "publiek": 6
+      },
+      "reden": "Bijzonder verhaal met weinig gevolgen."
+    },
+    {
+      "id": "fed",
+      "onderwerp": "Amerikaanse centrale bank verhoogt de rente opnieuw",
+      "datum": "2026-12-09",
+      "nieuw": "De Fed bracht de rente op 9 december naar 4 tot 4,25 procent, de tweede verhoging van dit jaar.",
+      "relevantie": "Raakt leningen en munten over de hele wereld.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 6,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 5,
+        "publiek": 5
+      },
+      "reden": "Verwacht besluit, zonder verrassing voor de rest van de wereld."
+    },
+    {
+      "id": "somalie",
+      "onderwerp": "Dagen van zware gevechten in Baidoa in Somalië",
+      "datum": "2026-12-07",
+      "nieuw": "Bij gevechten om de stad Baidoa vielen op 6 en 7 december volgens AP bijna 200 doden.",
+      "relevantie": "De stad vangt ruim een half miljoen ontheemden op.",
+      "bronnen": [
+        {
+          "uitgever": "AP News",
+          "url": "https://apnews.com/article/somalia-clashes-baidoa-shabab-19ad64e111f10a0b29a2f5e74007099e"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/7/dozens-reported-killed-in-second-day-of-clashes-in-somalia"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 7,
+        "prominentie": 4,
+        "gevolgen": 5,
+        "nieuw": 7,
+        "publiek": 4
+      },
+      "reden": "Zwaar voor de inwoners, klein in het wereldnieuws."
+    }
+  ]
+}
