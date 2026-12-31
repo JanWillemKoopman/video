@@ -170,6 +170,7 @@ Gerenderd met `node scripts/camerademo.ts --set labels --film` en daarna los gek
 | Oude afleveringen | De camerapaden van alle 17 films van voor fase 2C.1 zijn gelijk |
 | v4 opnieuw gerenderd | Zelfde film. Laagste overeenkomst 40,8 dB, dat is compressieruis |
 | Standen met de hand in v5 | 0 van 13 |
+| Telefoonformaat | Tien momenten op 360 bij 640 bekeken, alle namen zijn te lezen |
 
 | Kosten, zelfde machine en zelfde dag | v4 | v5 |
 | --- | --- | --- |
