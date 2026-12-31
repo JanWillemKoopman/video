@@ -215,7 +215,7 @@ Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met 
 | E07 | Portret uit 2019 | `2026-12-30-dag-v2`, Alexander Stubb. `2026-12-30-week`, Alexandr Wang |
 | E08 | Foto van de haven van Havana | Nog niet als effect, wel als `naar` |
 | E09 | Polygoonfilm van het hoogwater in Limburg | `2026-12-30-week`, lavafontein met de hoogte |
-| E11 | Luchtfoto's uit 2016 en 2025 van PDOK | Nog niet |
+| E11 | Luchtfoto's uit 2016 en 2025 van PDOK | `2026-12-17-wereldweek`, satellietbeeld van de fabriek in Barič. In compositie `groot` valt het label rechts buiten de veilige rand en stopt de render, in `laag` past het |
 | E13 | Kop van 30 december 2026 | `2026-12-30-dag-v2`, CNN en Nail Olpak. `2026-12-30-week`, bericht op X. `2026-12-30-wereldweek`, citaat van António Guterres |
 | E15 | Verklaring van de Europese Commissie | `2026-12-30-week`, citaat van Alexandr Wang |
 | E16 | Verklaring van de Europese Commissie | Nog niet |

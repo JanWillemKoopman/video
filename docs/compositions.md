@@ -158,7 +158,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | --- | --- | --- |
 | C01, C02, C03, C06, C07, C08, C11 | Ja, `2026-12-30-week-v2` in NOS | Ja |
 | C04 | `2026-12-30-wereldweek`, de roeiboot in Asunción en de vrijgelaten krijgsgevangene | Ja |
-| C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3` | Nee |
+| C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3`. Ook in `2026-12-17-wereldweek`, met zes keer `compact` en drie keer `staand` | Nee |
 | C10 | `2026-12-31-wereldweek-mvp3`, de boot in Asunción met het aantal gezinnen, in NOS | Ja |
 | C05, C09, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
