@@ -34,3 +34,38 @@ export const CAMERAVOORBEELDEN: Cameravoorbeeld[] = [
     camera: [{op: 'begin', toon: {kern: [{werelddeel: 'Africa'}], waarom: 'De kijker weet eerst op welk werelddeel hij is'}}, {op: 'called', toon: {kern: [{land: 'Kenya'}], waarom: 'Daarna komt het land in beeld'}}, {op: 'capital', toon: {kern: [{stad: 'Nairobi', land: 'Kenya'}], waarom: 'De stad is het eindpunt'}}]},
   {id: 'pool', naam: 'Close to the pole', test: 'Een plek vlak bij de Noordpool, zonder scheve kaart', zin: 'Longyearbyen is one of the most northern towns on the planet.', punten: [{naam: 'Longyearbyen', plaats: [15.65, 78.22]}]},
 ];
+
+const TELLING = {bron: 'Test numbers', maker: 'scripts/camerademo.ts', aard: 'berekend', peildatum: '2026', onzeker: 'Bedachte getallen voor een test', voorwaarden: 'Eigen werk'} as const;
+const stad = (naam: string, plaats: Plek, bij?: string): Punt => ({naam, plaats, klein: true, ...(bij ? {bij} : {})});
+/** Moeilijke plekken voor namen en getallen, en de overgang van satellietbeeld naar kaart. Draai ze met --set labels. */
+export const LABELVOORBEELDEN: Cameravoorbeeld[] = [
+  {id: 'balkan', naam: 'Seven small neighbours', test: 'Veel kleine landen dicht bij elkaar', zin: 'Seven small countries on the Balkans want to work together much more closely.',
+    punten: [{naam: 'Slovenia', plaats: [14.8, 46.1]}, {naam: 'Croatia', plaats: [16.4, 45.6]}, {naam: 'Bosnia and Herzegovina', plaats: [17.8, 44.2]}, {naam: 'Montenegro', plaats: [19.3, 42.8]}, {naam: 'Kosovo', plaats: [20.9, 42.6]}, {naam: 'Albania', plaats: [20.1, 41.1]}, {naam: 'North Macedonia', plaats: [21.7, 41.6]}]},
+  {id: 'randstad', naam: 'Cities close together', test: 'Vijf steden in hetzelfde gebied', zin: 'Amsterdam, Haarlem, Leiden, The Hague and Rotterdam are all within one hour of each other.',
+    punten: [stad('Amsterdam', [4.9, 52.37]), stad('Haarlem', [4.64, 52.38]), stad('Leiden', [4.49, 52.16]), stad('The Hague', [4.31, 52.08]), stad('Rotterdam', [4.48, 51.92])]},
+  {id: 'lang', naam: 'Very long names', test: 'Lange plaatsnamen naast elkaar en vlak bij de rand', zin: 'Two cities on this coast have some of the longest names in the world.',
+    punten: [stad('Sri Jayawardenepura Kotte', [79.89, 6.89]), stad('Thiruvananthapuram', [76.95, 8.52]), stad('Tiruchirappalli', [78.69, 10.79])]},
+  {id: 'cijfers', naam: 'Three numbers, one place', test: 'Drie cijfers bij dezelfde plek', zin: 'Food, medicine and fuel all arrive in the same city, day after day.', na: 1,
+    punten: [stad('Port Sudan', [37.22, 19.62])],
+    geo: [{soort: 'reis', titel: 'Aid to Port Sudan', wijze: 'verbinding', weg: 'schematisch', herkomst: TELLING, bij: 'begin', trajecten: [
+      {punten: [[39.19, 21.49], [37.22, 19.62]], naam: '1,200 tons of food', bij: 'Food'}, {punten: [[31.24, 30.04], [37.22, 19.62]], naam: '85 tons of medicine', bij: 'medicine'}, {punten: [[39.19, 21.49], [37.22, 19.62]], naam: '40,000 liters of fuel', bij: 'fuel'}]}]},
+  {id: 'eiland-steden', naam: 'Small island, three names', test: 'Een klein eiland met het land en twee plaatsen erop', zin: 'On the small island of Malta the capital Valletta is very close to Mdina.',
+    punten: [{naam: 'Malta', plaats: [14.43, 35.89]}, stad('Valletta', [14.514, 35.899], 'capital'), stad('Mdina', [14.403, 35.886], 'Mdina')]},
+  {id: 'foto', naam: 'Photo over the map', test: 'Een foto die een deel van de kaart bedekt, met plaatsen eromheen', zin: 'In Italy a large photo covers the map while Rome, Naples and Florence have to stay visible.', na: 1,
+    punten: [{naam: 'Italy', plaats: [12.5, 43]}, stad('Rome', [12.48, 41.89], 'Rome'), stad('Naples', [14.27, 40.85], 'Naples'), stad('Florence', [11.25, 43.77], 'Florence')],
+    visuals: [{v: {soort: 'foto', beeld: 'toscane', titel: 'Test image', label: 'File', focus: [0.5, 0.5], bij: 'photo'}, in: {vorm: 'laag'}}]},
+  {id: 'routes', naam: 'Routes with labels', test: 'Meer routes met een getal, en namen aan beide kanten', zin: 'Planes from Paris, Madrid and Rome bring thousands of people back to Algiers.', na: 1.2,
+    punten: [stad('Paris', [2.35, 48.86]), stad('Madrid', [-3.7, 40.42]), stad('Rome', [12.48, 41.89]), stad('Algiers', [3.06, 36.75])],
+    geo: [{soort: 'reis', titel: 'Flights to Algiers', wijze: 'verbinding', weg: 'schematisch', herkomst: TELLING, bij: 'begin', trajecten: [
+      {punten: [[2.35, 48.86], [3.06, 36.75]], naam: '4,100 people', bij: 'Paris'}, {punten: [[-3.7, 40.42], [3.06, 36.75]], naam: '950 people', bij: 'Madrid'}, {punten: [[12.48, 41.89], [3.06, 36.75]], naam: '1,300 people', bij: 'Rome'}]}]},
+  {id: 'satelliet', naam: 'Satellite to map and back', test: 'Van satellietbeeld naar de gewone kaart en weer terug, zonder zichtbare rand', zin: 'This is the river Maas from above, this is where it is in Europe, and now we go back down to the river again.', na: 1.4,
+    punten: [stad('Maastricht', [5.69, 50.85], 'Europe')],
+    camera: [{op: 'begin', toon: {kern: [{plaats: [5.79, 51.05], km: 4, naam: 'River Maas'}], waarom: 'De rivier van dichtbij is het begin'}}, {op: 'where', toon: {kern: [{land: 'Netherlands'}], waarom: 'De kijker ziet waar de rivier ligt'}}, {op: 'back', toon: {kern: [{plaats: [5.79, 51.05], km: 4, naam: 'River Maas'}], waarom: 'Terug naar dezelfde plek'}}],
+    geo: [['begin', 'where'], ['back', 'eind']].map(([bij, tot]) => ({soort: 'satelliet', titel: 'River Maas, Limburg', beelden: [{data: 'maas-2025', tijd: '2025', bij}], herkomst: LUCHTFOTO, bij, tot}))},
+  {id: 'langs', naam: 'Names during a move', test: 'Een camerabeweging waarin steeds andere namen in beeld komen', zin: 'The journey starts in Lisbon, goes on to Barcelona and Marseille and then ends in Vienna.', na: 1.2,
+    punten: [stad('Lisbon', [-9.14, 38.72]), stad('Barcelona', [2.17, 41.39], 'Barcelona'), stad('Marseille', [5.37, 43.3], 'Marseille'), stad('Vienna', [16.37, 48.21], 'Vienna')],
+    camera: [{op: 'begin', toon: {kern: [{stad: 'Lisbon', land: 'Portugal'}], waarom: 'Daar begint de reis van dit voorbeeld'}}, {op: 'Barcelona', toon: {kern: ['Barcelona', 'Marseille'], waarom: 'De twee steden halverwege'}}, {op: 'ends', toon: {kern: ['Vienna'], waarom: 'Daar eindigt de reis van dit voorbeeld'}}]},
+  {id: 'vol', naam: 'Not enough room', test: 'Meer namen dan er passen. Dan wijkt het minst belangrijke en raakt niets elkaar', zin: 'All of these cities in the Ruhr area grew together into one enormous city.',
+    punten: ([['Duisburg', 6.76, 51.43], ['Oberhausen', 6.86, 51.47], ['Mülheim', 6.88, 51.43], ['Essen', 7.01, 51.46], ['Bottrop', 6.93, 51.52], ['Gladbeck', 6.99, 51.57], ['Gelsenkirchen', 7.1, 51.51], ['Herne', 7.22, 51.54], ['Bochum', 7.22, 51.48], ['Witten', 7.34, 51.44], ['Castrop-Rauxel', 7.31, 51.55], ['Dortmund', 7.47, 51.51]] as [string, number, number][]).map(([n, x, y]) => stad(n, [x, y])),
+    camera: [{op: 'begin', toon: {kern: [{plaats: [7.11, 51.49], km: 45, naam: 'Ruhr area'}], waarom: 'Het hele gebied, ook al past niet elke naam erin'}}]},
+];

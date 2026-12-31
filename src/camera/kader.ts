@@ -32,7 +32,7 @@ export const maakBezet = (a: Aflevering, t: Tijdlijn, i: number, vak: Vak, beeld
     // Een kop van meer dan twintig tekens breekt af in twee regels.
     if (kop) uit.push({door: 'kop', doos: [40, 140, 980, kop.kop.length > 20 ? 596 : 392], mag: []});
     const strook = strookVan(geo, f, bezetTot(koppen, 0, f));
-    if (strook) uit.push({door: 'strook', doos: strookDoos(strook, vak.strook), mag: []});
+    if (strook) uit.push({door: 'strook', doos: strookDoos(strook, vak.strook, (a.cameravoering?.versie ?? 0) >= 2), mag: []});
     al.set(f, uit);
     return uit;
   };
@@ -171,7 +171,7 @@ export const drukte = (rij: Onderwerp[], lens: Lens): number => {
     const q = projecteer(lens, n.vast ?? bol(...o.midden));
     if (!q) continue;
     let beste: {d: Doos; deel: number} | undefined;
-    for (const [dx, dy] of n.vast ? [[0, n.dy ?? 0]] : naamkanten(n.land ? 'land' : 'stad', n.b, n.h)) {
+    for (const [dx, dy] of n.kanten ?? (n.vast ? [[0, n.dy ?? 0]] : naamkanten(n.land ? 'land' : 'stad', n.b, n.h))) {
       const d: Doos = [q[0] + dx - n.b / 2, q[1] + dy - n.h / 2, q[0] + dx + n.b / 2, q[1] + dy + n.h / 2];
       const deel = klaar.reduce((x, k) => x + Math.max(0, Math.min(d[2], k[2]) - Math.max(d[0], k[0])) * Math.max(0, Math.min(d[3], k[3]) - Math.max(d[1], k[1])), 0) / (n.b * n.h);
       if (!beste || deel < beste.deel) beste = {d, deel};

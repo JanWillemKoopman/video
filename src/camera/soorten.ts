@@ -6,7 +6,7 @@ import {z} from 'zod';
  * render leest alleen die stand en kiest dus nooit iets. Uitleg staat in docs/camera.md.
  */
 /** Versie van het systeem. Een film zonder `cameravoering` heeft een handcamera en verandert nooit. */
-export const CAMERAVERSIE = 1;
+export const CAMERAVERSIE = 2;
 
 const plaats = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).describe('[lengtegraad, breedtegraad]');
 export const onderwerpSchema = z.union([

@@ -420,7 +420,7 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
   const {berichten} = formatVan(a);
   if (a.formaat !== undefined && a.selectie?.bereik !== 'wereld') fout('"formaat" hoort bij een internationale weekaflevering, met "selectie.bereik" op wereld.');
-  if (a.datum! > '2026-12-30' && a.werkwijze === 3 && !a.cameravoering) fout('Een nieuwe aflevering gebruikt de automatische camera. Zet "cameravoering": {"versie": 1} erin en draai node scripts/camera.ts, zie docs/camera.md.');
+  if (a.datum! > '2026-12-30' && a.werkwijze === 3 && !a.cameravoering) fout('Een nieuwe aflevering gebruikt de automatische camera. Zet "cameravoering": {"versie": 2} erin en draai node scripts/camera.ts, zie docs/camera.md.');
   if (a.selectie?.bereik === 'wereld' && a.datum! > '2026-12-30' && a.formaat === undefined) fout(`Een nieuwe internationale weekaflevering noemt in "formaat" de versie uit config/format.json, nu ${HUIDIG.versie}. Begin met node scripts/nieuw.ts.`);
   for (const m of keurFormaat(a)) fout(m);
   if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || berichten < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');

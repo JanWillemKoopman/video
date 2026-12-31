@@ -27,7 +27,7 @@ export const Ondertitels: React.FC<{blokken: Ondertitel[]; accent: Set<number>; 
   const woorden = nu.regels.flat();
   return (
     <div style={{...basis, position: 'absolute', left: raster.links, width: raster.breed, top: raster.ondertitel, height: 86, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: kleuren.wit, height: 86, padding: '0 26px', display: 'flex', alignItems: 'center', fontWeight: letter.kop, fontSize: maten.ondertitel, whiteSpace: 'pre', boxShadow: '0 2px 12px rgba(32,44,56,.16)'}}>
+      <div data-meet="ondertitel|ondertitel" style={{background: kleuren.wit, height: 86, padding: '0 26px', display: 'flex', alignItems: 'center', fontWeight: letter.kop, fontSize: maten.ondertitel, whiteSpace: 'pre', boxShadow: '0 2px 12px rgba(32,44,56,.16)'}}>
         {woorden.map((w, i) => {
           const begin = Math.round(w.begin * FPS);
           return <span key={i} style={{color: f < begin - 1 ? '#9AA3AB' : accent.has(begin) ? kleuren.rood : kleuren.tekst}}>{i ? ' ' : ''}{w.woord}</span>;
@@ -56,7 +56,7 @@ export const Begin: React.FC<{bovenregel: string; kop: string; klok: boolean; va
   const maat = Math.min(...regels.map((t) => passend(t, 820, maten.kop, maten.kopMin)));
   const min = Math.round(24 * 60 * (1 - Math.min(1, f / Math.max(1, tot - 8))));
   return (
-    <div style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 16, whiteSpace: 'nowrap', opacity: 1 - weg, transform: `translateX(${-30 * weg}px)`}}>
+    <div data-meet={`kop|${kop}`} style={{...basis, position: 'absolute', left: raster.links, top: zone.boven + 16, whiteSpace: 'nowrap', opacity: 1 - weg, transform: `translateX(${-30 * weg}px)`}}>
       {voortgang && <div style={{display: 'flex', gap: 8, marginBottom: 14}}>
         {Array.from({length: voortgang.aantal}, (_, i) => <div key={i} style={{width: 84, height: 12, background: kleuren.lijn, boxShadow: '0 1px 5px rgba(32,44,56,.3)'}}>
           <div style={{height: 12, background: kleuren.rood, width: `${100 * (i < voortgang.nummer - 1 ? 1 : i > voortgang.nummer - 1 ? 0 : interpolate(f, [van + 4, van + 18], [0, 1], {...vast, easing: beweging.wissel}))}%`}} />

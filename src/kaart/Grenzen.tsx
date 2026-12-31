@@ -14,7 +14,6 @@ const landen = wereldkaart.landen as unknown as Record<string, number[][][]>;
 const wereldgrenzen = (wereldkaart.grenzen as number[][][]).map(naarBol);
 const vlak: Record<string, Lijn[]> = {};
 const vorm = (naam: string) => provincies[naam] ?? (vlak[naam] ??= landen[naam].map(naarBol));
-export const gebieden = ['nederland', ...Object.keys(provincies), ...Object.keys(landen)];
 
 const tussen = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 

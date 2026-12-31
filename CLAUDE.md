@@ -38,13 +38,13 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
 | `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
 | `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
-| `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose |
+| `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose. Ook de plaatsing van namen en getallen, de overgang van satellietbeeld naar kaart en de controle op het scherm |
 | `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/praktijktest-2026-12-30.md` | De praktijktest na fase 2A.5, met het advies voor fase 2B |
 | `docs/praktijktest-2b-2026-12-30.md` | De praktijktest na fase 2B met een internationale weekaflevering, met het advies voor fase 2C |
 | `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
 | `docs/basisformat-2026-12-30.md` | Hoe het vaste format is vastgelegd, wat er veranderde, de meting van de uitspraak en het advies vóór fase 2C |
-| `docs/praktijktest-2c1-2026-12-30.md` | De praktijktest van de automatische camera, met de vergelijking met de handcamera en het advies voor fase 2C.2 |
+| `docs/praktijktest-2c1-2026-12-30.md` | De praktijktest van de automatische camera, met de vergelijking met de handcamera, de afronding met labels en satellietovergangen en het advies voor fase 2C.2 |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -73,7 +73,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
-- Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera.
+- Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera. Ook de plek van namen en getallen en de overgang van satellietbeeld naar kaart gaan vanzelf, zie `docs/camera.md`.
 - Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
 - Elke film opent met de serietitel (`intro`), heeft vóór elk bericht dezelfde herkenbare vlucht met kop (`wissel`) en sluit met de serietitel en de volgknop (`outro`). De stem begint nooit aan een nieuw onderwerp terwijl het vorige beeld er nog staat. De bronnen staan in de bronnenlijst voor de beschrijving.
@@ -117,6 +117,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `src/wissel.ts` bevat de kop bij de wissel en de delen van de film op de klok. De stilte zit in de stem, zie `WISSEL` in `scripts/spraak.py`.
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
 - `src/geo/` bevat de geografische effecten die beide thema's delen: het schema en register in `soorten.ts`, de cijfers in `gegevens.ts`, het rekenwerk in `rekenen.ts`, het tekenen in `teken.ts` en de controle in `controle.ts`. `scripts/geoeffecten.ts` toont ze.
+- `src/geo/plaatsing.ts` geeft alle namen en getallen samen een vaste plek, met de letterbreedtes uit `src/lettermaten.json`. `src/themas/nos/labelcontrole.ts` keurt dat vóór de render en `scripts/labels.ts` laat het zien. `src/kaart/satellietzicht.ts` laat een satellietbeeld op tijd oplossen.
 - `src/visuals/` bevat de 36 visuals en de effecten die beide thema's delen. `scripts/visuals.ts` toont de visuals los in de proefbank en `scripts/effecten.ts` de effecten met echt materiaal. `scripts/composities.ts` toont de composities. `src/visuals/composities.ts` bevat alle plekken en maten en `src/visuals/kaartruimte.ts` controleert of de kaart zichtbaar blijft. `src/visuals/leesvenster.ts` rekent de leestijd en de wissel tussen berichten uit.
 - `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
 - `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
@@ -124,7 +125,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `scripts/spraak.py` maakt de stem en meet de woordtijden.
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.
-- `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
+- `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/schermcontrole.py` hoort daarbij en beoordeelt wat er echt op het scherm stond, met de metingen van `src/Meting.tsx`. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
 - `tests/` bewaakt het format, de periodes en de omgang met toestemming.
 
 ## Opdrachten
@@ -143,12 +144,15 @@ node scripts/composities.ts --soort C08
 node scripts/geoeffecten.ts --soort G08
 node scripts/camera.ts <naam>
 node scripts/camerademo.ts --soort eiland
+node scripts/camerademo.ts --set labels --film
+node scripts/labels.ts <naam>
 python scripts/spraak.py afleveringen/<naam>.json
 node scripts/geluid.ts <naam>
 python scripts/geluid.py --controle <naam>
 node scripts/render.ts <naam> --beelden 1.2,14,26
 node scripts/render.ts <naam>
 python scripts/controle.py <naam>
+python scripts/schermcontrole.py <naam>
 python scripts/kijkblad.py <naam>
 ```
 

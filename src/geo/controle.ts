@@ -122,6 +122,7 @@ const STAP = 5;
 
 /** Alles bij elkaar, voor de hele film. Draait vóór de render en in het overzicht. */
 export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bestanden, vak: Vak, beelden: Beelden): Uitslag => {
+  const samen = (a.cameravoering?.versie ?? 0) >= 2;
   const uit: Uitslag = {fouten: [], vragen: []};
   const rijen = a.scenes.map((_, i) => geoOpKlok(a, t, i));
   const alle = rijen.flat();
@@ -173,20 +174,21 @@ export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bes
           : `${naam}: van "${m.naam}" is hooguit ${Math.round(best * 100)}% ${wat} vrij, en maar ${langst.toFixed(1)} s genoeg. ${door.size ? `${[...door].join(' en ')} staat ervoor. Kies een andere compositie, verplaats de camera of zet "${m.naam}" in magBedekken met een reden.` : 'De rest valt buiten beeld. Laat de camera langer staan of zet hem ruimer.'}`);
       }
     }
-    // Labels: elk getal moet lang genoeg vrij en leesbaar zijn.
+    // Labels: elk getal moet lang genoeg vrij en leesbaar zijn. Vanaf versie 2 plaatst de film namen en getallen samen en keurt
+    // src/themas/nos/labelcontrole.ts die plaatsing. De strook wordt hier in beide gevallen nagekeken.
     const tijd = new Map<string, {tekst: string; aan: number; vrij: number; door: Set<string>}>();
     const [van, tot] = [Math.min(...rij.map((q) => q.van)), Math.max(...rij.map((q) => q.tot))];
     for (let f = van; f < tot; f += STAP) {
       const lens = maakLens(camera.stand(f / FPS));
       const voor = bezet(f);
       const strook = strookVan(rij, f, openingTot(f));
-      if (strook) for (const b of voor) if (raakt(strookDoos(strook, vak.strook), b.doos) && !b.mag.includes('strook')) {
+      if (strook) for (const b of voor) if (raakt(strookDoos(strook, vak.strook, samen), b.doos) && !b.mag.includes('strook')) {
         const q = tijd.get('strook') ?? {tekst: 'de strook met bron en titel', aan: 0, vrij: 0, door: new Set()};
         q.aan += STAP / FPS;
         q.door.add(b.door);
         tijd.set('strook', q);
       }
-      for (const l of alleLabels(rij, f, lens, atlas, geo, vak.strook, openingTot(f))) {
+      if (!samen) for (const l of alleLabels(rij, f, lens, atlas, geo, vak.strook, openingTot(f))) {
         if (l.dekking < 0.5) continue;
         const q = tijd.get(l.id) ?? {tekst: l.boven ? `${l.boven} ${l.tekst}` : l.tekst, aan: 0, vrij: 0, door: new Set<string>()};
         const b = voor.find((v) => raakt(l.doos, v.doos) && !v.mag.includes(l.boven ?? l.tekst));
@@ -197,7 +199,7 @@ export const controleerGeo = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: Bes
       }
     }
     for (const q of tijd.values()) if (q.door.size && q.vrij < Math.min(ZICHT.label, q.aan / 2)) uit.fouten.push(`${s.id}: "${q.tekst}" is ${q.aan.toFixed(1)} s te zien en ${q.vrij.toFixed(1)} s vrij. ${[...q.door].join(' en ')} staat ervoor.`);
-    for (const q of rij) for (const n of q.focus) if (Array.from({length: Math.ceil((n.tot - n.van) / STAP)}, (_, j) => n.van + j * STAP).every((f) => {
+    if (!samen) for (const q of rij) for (const n of q.focus) if (Array.from({length: Math.ceil((n.tot - n.van) / STAP)}, (_, j) => n.van + j * STAP).every((f) => {
       const l = alleLabels(rij, f, maakLens(camera.stand(f / FPS)), atlas, geo, vak.strook, openingTot(f)).find((x) => x.boven === n.deel);
       return !l || bezet(f).some((v) => raakt(l.doos, v.doos));
     }) && inFocus(q, n.deel, n.van)) uit.vragen.push(`${s.id}: "${n.deel}" krijgt de aandacht, maar zijn getal is dan niet op de kaart te zien.`);

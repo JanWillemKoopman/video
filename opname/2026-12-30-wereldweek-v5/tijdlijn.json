@@ -1,0 +1,1268 @@
+{
+ "vingerafdruk": "bf9f2d049fc033488451b57f3baed752bf3457e522e6b306a092258bf1f4584f",
+ "stem": "en_US-norman-medium",
+ "duur": 88.288,
+ "intro": {
+  "begin": 0,
+  "eind": 1.7,
+  "zinnen": [
+   {
+    "tekst": "The world this week.",
+    "begin": 0.15,
+    "eind": 1.125,
+    "woorden": [
+     {
+      "woord": "The",
+      "begin": 0.185,
+      "eind": 0.289
+     },
+     {
+      "woord": "world",
+      "begin": 0.324,
+      "eind": 0.533
+     },
+     {
+      "woord": "this",
+      "begin": 0.568,
+      "eind": 0.707
+     },
+     {
+      "woord": "week.",
+      "begin": 0.754,
+      "eind": 1.032
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "cuba",
+   "begin": 1.7,
+   "eind": 19.148,
+   "zinnen": [
+    {
+     "tekst": "The United States has bombed Cuba.",
+     "begin": 3.1,
+     "eind": 4.865,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 3.135,
+       "eind": 3.239
+      },
+      {
+       "woord": "United",
+       "begin": 3.262,
+       "eind": 3.588
+      },
+      {
+       "woord": "States",
+       "begin": 3.634,
+       "eind": 3.901
+      },
+      {
+       "woord": "has",
+       "begin": 3.936,
+       "eind": 4.04
+      },
+      {
+       "woord": "bombed",
+       "begin": 4.098,
+       "eind": 4.377
+      },
+      {
+       "woord": "Cuba.",
+       "begin": 4.4,
+       "eind": 4.725
+      }
+     ]
+    },
+    {
+     "tekst": "Fighter jets hit a naval shipyard in the capital, Havana.",
+     "begin": 5.865,
+     "eind": 9.325,
+     "woorden": [
+      {
+       "woord": "Fighter",
+       "begin": 5.889,
+       "eind": 6.144
+      },
+      {
+       "woord": "jets",
+       "begin": 6.179,
+       "eind": 6.399
+      },
+      {
+       "woord": "hit",
+       "begin": 6.446,
+       "eind": 6.608
+      },
+      {
+       "woord": "a",
+       "begin": 6.678,
+       "eind": 6.713
+      },
+      {
+       "woord": "naval",
+       "begin": 6.748,
+       "eind": 7.003
+      },
+      {
+       "woord": "shipyard",
+       "begin": 7.05,
+       "eind": 7.595
+      },
+      {
+       "woord": "in",
+       "begin": 7.665,
+       "eind": 7.735
+      },
+      {
+       "woord": "the",
+       "begin": 7.735,
+       "eind": 7.804
+      },
+      {
+       "woord": "capital,",
+       "begin": 7.862,
+       "eind": 8.269
+      },
+      {
+       "woord": "Havana.",
+       "begin": 8.617,
+       "eind": 9.279
+      }
+     ]
+    },
+    {
+     "tekst": "Trump says Cuba was building attack drones there.",
+     "begin": 10.125,
+     "eind": 12.706,
+     "woorden": [
+      {
+       "woord": "Trump",
+       "begin": 10.175,
+       "eind": 10.372
+      },
+      {
+       "woord": "says",
+       "begin": 10.407,
+       "eind": 10.605
+      },
+      {
+       "woord": "Cuba",
+       "begin": 10.628,
+       "eind": 10.941
+      },
+      {
+       "woord": "was",
+       "begin": 10.965,
+       "eind": 11.069
+      },
+      {
+       "woord": "building",
+       "begin": 11.092,
+       "eind": 11.452
+      },
+      {
+       "woord": "attack",
+       "begin": 11.533,
+       "eind": 11.812
+      },
+      {
+       "woord": "drones",
+       "begin": 11.859,
+       "eind": 12.172
+      },
+      {
+       "woord": "there.",
+       "begin": 12.23,
+       "eind": 12.59
+      }
+     ]
+    },
+    {
+     "tekst": "Cuba calls that a lie.",
+     "begin": 13.306,
+     "eind": 14.583,
+     "woorden": [
+      {
+       "woord": "Cuba",
+       "begin": 13.329,
+       "eind": 13.573
+      },
+      {
+       "woord": "calls",
+       "begin": 13.631,
+       "eind": 13.933
+      },
+      {
+       "woord": "that",
+       "begin": 13.956,
+       "eind": 14.068
+      },
+      {
+       "woord": "a",
+       "begin": 14.068,
+       "eind": 14.142
+      },
+      {
+       "woord": "lie.",
+       "begin": 14.177,
+       "eind": 14.479
+      }
+     ]
+    },
+    {
+     "tekst": "And it has cut its last diplomatic ties with Washington.",
+     "begin": 15.583,
+     "eind": 18.648,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 15.606,
+       "eind": 15.688
+      },
+      {
+       "woord": "it",
+       "begin": 15.734,
+       "eind": 15.792
+      },
+      {
+       "woord": "has",
+       "begin": 15.827,
+       "eind": 15.966
+      },
+      {
+       "woord": "cut",
+       "begin": 16.013,
+       "eind": 16.152
+      },
+      {
+       "woord": "its",
+       "begin": 16.175,
+       "eind": 16.315
+      },
+      {
+       "woord": "last",
+       "begin": 16.361,
+       "eind": 16.733
+      },
+      {
+       "woord": "diplomatic",
+       "begin": 16.86,
+       "eind": 17.406
+      },
+      {
+       "woord": "ties",
+       "begin": 17.464,
+       "eind": 17.754
+      },
+      {
+       "woord": "with",
+       "begin": 17.789,
+       "eind": 17.94
+      },
+      {
+       "woord": "Washington.",
+       "begin": 17.963,
+       "eind": 18.509
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elnino",
+   "begin": 19.148,
+   "eind": 39.635,
+   "zinnen": [
+    {
+     "tekst": "In Paraguay's capital, the river has never been measured this high.",
+     "begin": 20.948,
+     "eind": 24.388,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 20.998,
+       "eind": 21.091
+      },
+      {
+       "woord": "Paraguay's",
+       "begin": 21.126,
+       "eind": 21.66
+      },
+      {
+       "woord": "capital,",
+       "begin": 21.695,
+       "eind": 22.124
+      },
+      {
+       "woord": "the",
+       "begin": 22.449,
+       "eind": 22.531
+      },
+      {
+       "woord": "river",
+       "begin": 22.589,
+       "eind": 22.833
+      },
+      {
+       "woord": "has",
+       "begin": 22.879,
+       "eind": 23.007
+      },
+      {
+       "woord": "never",
+       "begin": 23.042,
+       "eind": 23.262
+      },
+      {
+       "woord": "been",
+       "begin": 23.285,
+       "eind": 23.425
+      },
+      {
+       "woord": "measured",
+       "begin": 23.448,
+       "eind": 23.727
+      },
+      {
+       "woord": "this",
+       "begin": 23.773,
+       "eind": 23.901
+      },
+      {
+       "woord": "high.",
+       "begin": 23.936,
+       "eind": 24.284
+      }
+     ]
+    },
+    {
+     "tekst": "This was November.",
+     "begin": 24.788,
+     "eind": 25.764,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 24.835,
+       "eind": 24.997
+      },
+      {
+       "woord": "was",
+       "begin": 25.055,
+       "eind": 25.183
+      },
+      {
+       "woord": "November.",
+       "begin": 25.206,
+       "eind": 25.671
+      }
+     ]
+    },
+    {
+     "tekst": "And this is one month later.",
+     "begin": 26.214,
+     "eind": 27.653,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 26.26,
+       "eind": 26.341
+      },
+      {
+       "woord": "this",
+       "begin": 26.388,
+       "eind": 26.515
+      },
+      {
+       "woord": "is",
+       "begin": 26.585,
+       "eind": 26.655
+      },
+      {
+       "woord": "one",
+       "begin": 26.701,
+       "eind": 26.887
+      },
+      {
+       "woord": "month",
+       "begin": 26.933,
+       "eind": 27.166
+      },
+      {
+       "woord": "later.",
+       "begin": 27.189,
+       "eind": 27.525
+      }
+     ]
+    },
+    {
+     "tekst": "Across Paraguay, over 50,000 people had to leave home.",
+     "begin": 28.953,
+     "eind": 32.521,
+     "woorden": [
+      {
+       "woord": "Across",
+       "begin": 29.003,
+       "eind": 29.363
+      },
+      {
+       "woord": "Paraguay,",
+       "begin": 29.433,
+       "eind": 30.036
+      },
+      {
+       "woord": "over",
+       "begin": 30.431,
+       "eind": 30.64
+      },
+      {
+       "woord": "50,000",
+       "begin": 30.687,
+       "eind": 31.29
+      },
+      {
+       "woord": "people",
+       "begin": 31.325,
+       "eind": 31.569
+      },
+      {
+       "woord": "had",
+       "begin": 31.639,
+       "eind": 31.743
+      },
+      {
+       "woord": "to",
+       "begin": 31.743,
+       "eind": 31.813
+      },
+      {
+       "woord": "leave",
+       "begin": 31.882,
+       "eind": 32.057
+      },
+      {
+       "woord": "home.",
+       "begin": 32.08,
+       "eind": 32.451
+      }
+     ]
+    },
+    {
+     "tekst": "It's linked to the strongest El Niño on record:",
+     "begin": 33.321,
+     "eind": 35.786,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 33.371,
+       "eind": 33.522
+      },
+      {
+       "woord": "linked",
+       "begin": 33.545,
+       "eind": 33.766
+      },
+      {
+       "woord": "to",
+       "begin": 33.882,
+       "eind": 33.94
+      },
+      {
+       "woord": "the",
+       "begin": 33.963,
+       "eind": 34.044
+      },
+      {
+       "woord": "strongest",
+       "begin": 34.068,
+       "eind": 34.59
+      },
+      {
+       "woord": "El",
+       "begin": 34.66,
+       "eind": 34.776
+      },
+      {
+       "woord": "Niño",
+       "begin": 34.799,
+       "eind": 35.124
+      },
+      {
+       "woord": "on",
+       "begin": 35.147,
+       "eind": 35.263
+      },
+      {
+       "woord": "record:",
+       "begin": 35.321,
+       "eind": 35.646
+      }
+     ]
+    },
+    {
+     "tekst": "warm Pacific water that shifts rain around the world.",
+     "begin": 36.046,
+     "eind": 39.135,
+     "woorden": [
+      {
+       "woord": "warm",
+       "begin": 36.093,
+       "eind": 36.395
+      },
+      {
+       "woord": "Pacific",
+       "begin": 36.464,
+       "eind": 36.836
+      },
+      {
+       "woord": "water",
+       "begin": 36.894,
+       "eind": 37.149
+      },
+      {
+       "woord": "that",
+       "begin": 37.184,
+       "eind": 37.289
+      },
+      {
+       "woord": "shifts",
+       "begin": 37.347,
+       "eind": 37.602
+      },
+      {
+       "woord": "rain",
+       "begin": 37.637,
+       "eind": 38.055
+      },
+      {
+       "woord": "around",
+       "begin": 38.194,
+       "eind": 38.461
+      },
+      {
+       "woord": "the",
+       "begin": 38.496,
+       "eind": 38.554
+      },
+      {
+       "woord": "world.",
+       "begin": 38.601,
+       "eind": 38.995
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oekraine",
+   "begin": 39.635,
+   "eind": 60.166,
+   "zinnen": [
+    {
+     "tekst": "This man was a prisoner of war.",
+     "begin": 41.635,
+     "eind": 43.497,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 41.685,
+       "eind": 41.86
+      },
+      {
+       "woord": "man",
+       "begin": 41.929,
+       "eind": 42.219
+      },
+      {
+       "woord": "was",
+       "begin": 42.278,
+       "eind": 42.417
+      },
+      {
+       "woord": "a",
+       "begin": 42.417,
+       "eind": 42.51
+      },
+      {
+       "woord": "prisoner",
+       "begin": 42.556,
+       "eind": 42.962
+      },
+      {
+       "woord": "of",
+       "begin": 42.997,
+       "eind": 43.067
+      },
+      {
+       "woord": "war.",
+       "begin": 43.102,
+       "eind": 43.38
+      }
+     ]
+    },
+    {
+     "tekst": "Now, he's home.",
+     "begin": 43.847,
+     "eind": 44.764,
+     "woorden": [
+      {
+       "woord": "Now,",
+       "begin": 43.881,
+       "eind": 44.195
+      },
+      {
+       "woord": "he's",
+       "begin": 44.253,
+       "eind": 44.404
+      },
+      {
+       "woord": "home.",
+       "begin": 44.427,
+       "eind": 44.694
+      }
+     ]
+    },
+    {
+     "tekst": "Russia and Ukraine each freed 350 prisoners.",
+     "begin": 45.564,
+     "eind": 49.375,
+     "woorden": [
+      {
+       "woord": "Russia",
+       "begin": 45.614,
+       "eind": 46.02
+      },
+      {
+       "woord": "and",
+       "begin": 46.125,
+       "eind": 46.415
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 46.484,
+       "eind": 46.914
+      },
+      {
+       "woord": "each",
+       "begin": 47.065,
+       "eind": 47.274
+      },
+      {
+       "woord": "freed",
+       "begin": 47.367,
+       "eind": 47.669
+      },
+      {
+       "woord": "350",
+       "begin": 47.762,
+       "eind": 48.632
+      },
+      {
+       "woord": "prisoners.",
+       "begin": 48.679,
+       "eind": 49.259
+      }
+     ]
+    },
+    {
+     "tekst": "It's part of the war's biggest swap.",
+     "begin": 49.575,
+     "eind": 51.274,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 49.625,
+       "eind": 49.741
+      },
+      {
+       "woord": "part",
+       "begin": 49.799,
+       "eind": 49.962
+      },
+      {
+       "woord": "of",
+       "begin": 49.985,
+       "eind": 50.043
+      },
+      {
+       "woord": "the",
+       "begin": 50.043,
+       "eind": 50.101
+      },
+      {
+       "woord": "war's",
+       "begin": 50.136,
+       "eind": 50.357
+      },
+      {
+       "woord": "biggest",
+       "begin": 50.392,
+       "eind": 50.763
+      },
+      {
+       "woord": "swap.",
+       "begin": 50.81,
+       "eind": 51.216
+      }
+     ]
+    },
+    {
+     "tekst": "But hours earlier, Russia fired around 400 missiles and drones.",
+     "begin": 51.534,
+     "eind": 55.899,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 51.557,
+       "eind": 51.662
+      },
+      {
+       "woord": "hours",
+       "begin": 51.708,
+       "eind": 52.045
+      },
+      {
+       "woord": "earlier,",
+       "begin": 52.126,
+       "eind": 52.625
+      },
+      {
+       "woord": "Russia",
+       "begin": 53.101,
+       "eind": 53.357
+      },
+      {
+       "woord": "fired",
+       "begin": 53.38,
+       "eind": 53.647
+      },
+      {
+       "woord": "around",
+       "begin": 53.693,
+       "eind": 53.995
+      },
+      {
+       "woord": "400",
+       "begin": 54.042,
+       "eind": 54.599
+      },
+      {
+       "woord": "missiles",
+       "begin": 54.657,
+       "eind": 55.133
+      },
+      {
+       "woord": "and",
+       "begin": 55.156,
+       "eind": 55.238
+      },
+      {
+       "woord": "drones.",
+       "begin": 55.261,
+       "eind": 55.888
+      }
+     ]
+    },
+    {
+     "tekst": "It's not peace, but both agreed to stop shooting for two days.",
+     "begin": 56.299,
+     "eind": 59.666,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 56.346,
+       "eind": 56.485
+      },
+      {
+       "woord": "not",
+       "begin": 56.531,
+       "eind": 56.682
+      },
+      {
+       "woord": "peace,",
+       "begin": 56.729,
+       "eind": 57.066
+      },
+      {
+       "woord": "but",
+       "begin": 57.298,
+       "eind": 57.518
+      },
+      {
+       "woord": "both",
+       "begin": 57.542,
+       "eind": 57.751
+      },
+      {
+       "woord": "agreed",
+       "begin": 57.785,
+       "eind": 58.006
+      },
+      {
+       "woord": "to",
+       "begin": 58.029,
+       "eind": 58.122
+      },
+      {
+       "woord": "stop",
+       "begin": 58.145,
+       "eind": 58.47
+      },
+      {
+       "woord": "shooting",
+       "begin": 58.517,
+       "eind": 58.749
+      },
+      {
+       "woord": "for",
+       "begin": 58.784,
+       "eind": 58.865
+      },
+      {
+       "woord": "two",
+       "begin": 58.923,
+       "eind": 59.086
+      },
+      {
+       "woord": "days.",
+       "begin": 59.109,
+       "eind": 59.562
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jemen",
+   "begin": 60.166,
+   "eind": 87.388,
+   "zinnen": [
+    {
+     "tekst": "Saudi Arabia is bombing the Houthis in Yemen.",
+     "begin": 61.766,
+     "eind": 64.046,
+     "woorden": [
+      {
+       "woord": "Saudi",
+       "begin": 61.816,
+       "eind": 62.153
+      },
+      {
+       "woord": "Arabia",
+       "begin": 62.176,
+       "eind": 62.571
+      },
+      {
+       "woord": "is",
+       "begin": 62.594,
+       "eind": 62.699
+      },
+      {
+       "woord": "bombing",
+       "begin": 62.733,
+       "eind": 63.035
+      },
+      {
+       "woord": "the",
+       "begin": 63.058,
+       "eind": 63.105
+      },
+      {
+       "woord": "Houthis",
+       "begin": 63.14,
+       "eind": 63.476
+      },
+      {
+       "woord": "in",
+       "begin": 63.511,
+       "eind": 63.569
+      },
+      {
+       "woord": "Yemen.",
+       "begin": 63.627,
+       "eind": 63.906
+      }
+     ]
+    },
+    {
+     "tekst": "They're an armed group, backed by Iran, that controls the capital, Sanaa.",
+     "begin": 64.346,
+     "eind": 68.526,
+     "woorden": [
+      {
+       "woord": "They're",
+       "begin": 64.369,
+       "eind": 64.59
+      },
+      {
+       "woord": "an",
+       "begin": 64.636,
+       "eind": 64.706
+      },
+      {
+       "woord": "armed",
+       "begin": 64.764,
+       "eind": 64.961
+      },
+      {
+       "woord": "group,",
+       "begin": 64.996,
+       "eind": 65.275
+      },
+      {
+       "woord": "backed",
+       "begin": 65.519,
+       "eind": 65.797
+      },
+      {
+       "woord": "by",
+       "begin": 65.832,
+       "eind": 65.971
+      },
+      {
+       "woord": "Iran,",
+       "begin": 65.995,
+       "eind": 66.401
+      },
+      {
+       "woord": "that",
+       "begin": 66.575,
+       "eind": 66.738
+      },
+      {
+       "woord": "controls",
+       "begin": 66.761,
+       "eind": 67.19
+      },
+      {
+       "woord": "the",
+       "begin": 67.225,
+       "eind": 67.283
+      },
+      {
+       "woord": "capital,",
+       "begin": 67.318,
+       "eind": 67.724
+      },
+      {
+       "woord": "Sanaa.",
+       "begin": 67.841,
+       "eind": 68.386
+      }
+     ]
+    },
+    {
+     "tekst": "In the port of Mocha, a strike killed 37 people, the Houthis say.",
+     "begin": 69.026,
+     "eind": 73.245,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 69.076,
+       "eind": 69.163
+      },
+      {
+       "woord": "the",
+       "begin": 69.163,
+       "eind": 69.25
+      },
+      {
+       "woord": "port",
+       "begin": 69.297,
+       "eind": 69.483
+      },
+      {
+       "woord": "of",
+       "begin": 69.517,
+       "eind": 69.599
+      },
+      {
+       "woord": "Mocha,",
+       "begin": 69.633,
+       "eind": 70.028
+      },
+      {
+       "woord": "a",
+       "begin": 70.33,
+       "eind": 70.388
+      },
+      {
+       "woord": "strike",
+       "begin": 70.423,
+       "eind": 70.725
+      },
+      {
+       "woord": "killed",
+       "begin": 70.818,
+       "eind": 71.038
+      },
+      {
+       "woord": "37",
+       "begin": 71.085,
+       "eind": 71.619
+      },
+      {
+       "woord": "people,",
+       "begin": 71.654,
+       "eind": 72.014
+      },
+      {
+       "woord": "the",
+       "begin": 72.339,
+       "eind": 72.443
+      },
+      {
+       "woord": "Houthis",
+       "begin": 72.466,
+       "eind": 72.803
+      },
+      {
+       "woord": "say.",
+       "begin": 72.849,
+       "eind": 73.105
+      }
+     ]
+    },
+    {
+     "tekst": "They've again warned ships to avoid Saudi ports on the Red Sea.",
+     "begin": 73.645,
+     "eind": 77.163,
+     "woorden": [
+      {
+       "woord": "They've",
+       "begin": 73.668,
+       "eind": 73.889
+      },
+      {
+       "woord": "again",
+       "begin": 73.912,
+       "eind": 74.167
+      },
+      {
+       "woord": "warned",
+       "begin": 74.202,
+       "eind": 74.458
+      },
+      {
+       "woord": "ships",
+       "begin": 74.504,
+       "eind": 75.073
+      },
+      {
+       "woord": "to",
+       "begin": 75.189,
+       "eind": 75.259
+      },
+      {
+       "woord": "avoid",
+       "begin": 75.305,
+       "eind": 75.584
+      },
+      {
+       "woord": "Saudi",
+       "begin": 75.63,
+       "eind": 75.897
+      },
+      {
+       "woord": "ports",
+       "begin": 75.967,
+       "eind": 76.245
+      },
+      {
+       "woord": "on",
+       "begin": 76.327,
+       "eind": 76.396
+      },
+      {
+       "woord": "the",
+       "begin": 76.396,
+       "eind": 76.466
+      },
+      {
+       "woord": "Red",
+       "begin": 76.501,
+       "eind": 76.663
+      },
+      {
+       "woord": "Sea.",
+       "begin": 76.71,
+       "eind": 77.023
+      }
+     ]
+    },
+    {
+     "tekst": "That's the short route between Asia and Europe.",
+     "begin": 77.363,
+     "eind": 79.627,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 77.398,
+       "eind": 77.561
+      },
+      {
+       "woord": "the",
+       "begin": 77.596,
+       "eind": 77.688
+      },
+      {
+       "woord": "short",
+       "begin": 77.746,
+       "eind": 77.979
+      },
+      {
+       "woord": "route",
+       "begin": 78.014,
+       "eind": 78.188
+      },
+      {
+       "woord": "between",
+       "begin": 78.257,
+       "eind": 78.675
+      },
+      {
+       "woord": "Asia",
+       "begin": 78.768,
+       "eind": 79.035
+      },
+      {
+       "woord": "and",
+       "begin": 79.07,
+       "eind": 79.198
+      },
+      {
+       "woord": "Europe.",
+       "begin": 79.233,
+       "eind": 79.546
+      }
+     ]
+    },
+    {
+     "tekst": "If ships go around Africa, your stuff can cost more.",
+     "begin": 79.887,
+     "eind": 83.185,
+     "woorden": [
+      {
+       "woord": "If",
+       "begin": 79.934,
+       "eind": 80.003
+      },
+      {
+       "woord": "ships",
+       "begin": 80.05,
+       "eind": 80.305
+      },
+      {
+       "woord": "go",
+       "begin": 80.34,
+       "eind": 80.491
+      },
+      {
+       "woord": "around",
+       "begin": 80.537,
+       "eind": 80.863
+      },
+      {
+       "woord": "Africa,",
+       "begin": 80.932,
+       "eind": 81.397
+      },
+      {
+       "woord": "your",
+       "begin": 81.861,
+       "eind": 81.977
+      },
+      {
+       "woord": "stuff",
+       "begin": 82.024,
+       "eind": 82.256
+      },
+      {
+       "woord": "can",
+       "begin": 82.314,
+       "eind": 82.441
+      },
+      {
+       "woord": "cost",
+       "begin": 82.476,
+       "eind": 82.778
+      },
+      {
+       "woord": "more.",
+       "begin": 82.801,
+       "eind": 83.092
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 84.285,
+     "eind": 85.341,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 84.319,
+       "eind": 84.459
+      },
+      {
+       "woord": "the",
+       "begin": 84.505,
+       "eind": 84.575
+      },
+      {
+       "woord": "world",
+       "begin": 84.621,
+       "eind": 84.795
+      },
+      {
+       "woord": "this",
+       "begin": 84.842,
+       "eind": 84.97
+      },
+      {
+       "woord": "week.",
+       "begin": 85.004,
+       "eind": 85.225
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 85.641,
+     "eind": 87.128,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 85.676,
+       "eind": 85.989
+      },
+      {
+       "woord": "for",
+       "begin": 86.036,
+       "eind": 86.14
+      },
+      {
+       "woord": "the",
+       "begin": 86.14,
+       "eind": 86.245
+      },
+      {
+       "woord": "next",
+       "begin": 86.291,
+       "eind": 86.605
+      },
+      {
+       "woord": "one.",
+       "begin": 86.686,
+       "eind": 86.988
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

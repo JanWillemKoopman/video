@@ -21,6 +21,7 @@ import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
 import {controleerCamera} from '../src/camera/controle.ts';
+import {controleerLabels} from '../src/themas/nos/labelcontrole.ts';
 import {maatVan, sleutelVan} from './camerasleutel.ts';
 import {keurKaart, leesAtlas, leesGeo} from './geocontrole.ts';
 import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
@@ -82,6 +83,10 @@ if (aflevering.werkwijze === 3) {
     for (const m of uitslag.fouten) console.log(`CAMERA ${m}`);
     for (const m of uitslag.waarschuwingen) console.log(`LET OP ${m}`);
     for (const m of uitslag.suggesties) console.log(`SUGGESTIE ${m}`);
+    const namen = controleerLabels(aflevering, tijdlijn, leesAtlas(), vormen, maten);
+    for (const m of namen?.fouten ?? []) console.log(`LABEL ${m}`);
+    for (const m of namen?.waarschuwingen ?? []) console.log(`LET OP ${m}`);
+    if (namen?.fouten.length && !values.beelden) throw new Error('Een belangrijke naam of een cijfer krijgt geen plek. Los eerst de regels met LABEL op, zie docs/camera.md.');
     if (uitslag.fouten.length && !values.beelden) throw new Error('De camera laat het onderwerp niet goed zien. Los eerst de regels met CAMERA op, zie docs/camera.md.');
   }
   const kaart = keurKaart(naam, aflevering, tijdlijn, VAKKEN[thema], beelden);
@@ -106,7 +111,10 @@ const serveUrl = await bundle({entryPoint: 'src/index.ts'});
 process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
 const chromiumOptions = {gl: 'swangle' as const};
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
-const inputProps = {naam, theme: thema, zones: values.zones, diagnose: values.diagnose, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+// De browser meet elk frame mee waar alles echt staat. Beeld en film veranderen daar niet door.
+const meet = !!aflevering.cameravoering && !values.beelden;
+const metingen: Record<string, unknown[]> = {};
+const inputProps = {naam, theme: thema, zones: values.zones, diagnose: values.diagnose, meting: meet, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
 const browser = await openBrowser('chrome', {chromiumOptions, browserExecutable});
 const composition = await selectComposition({serveUrl, id: proef ? 'ProefshotEindhoven' : 'Nieuwsaflevering', inputProps, puppeteerInstance: browser, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000});
 console.log(`Bundel klaar na ${seconden()} s, thema ${thema}, ${composition.durationInFrames} frames`);
@@ -146,6 +154,11 @@ if (values.beelden) {
       concurrency: 2, imageFormat: 'jpeg', jpegQuality: 92, scale: Number(values.schaal), muted: true, outputDir: null,
       onFrameBuffer: (buffer, frame) => writeFileSync(join(frames, `${String(frame - eerste).padStart(cijfers, '0')}.jpg`), buffer),
       onStart: () => undefined,
+      onBrowserLog: ({text}) => {
+        if (!text.startsWith('MEET ')) return;
+        const [frame, rij] = JSON.parse(text.slice(5)) as [number, unknown[]];
+        metingen[frame] = rij;
+      },
       onFrameUpdate: () => {
         if (++klaar % 150 === 0) console.log(`${klaar} van ${totaal} frames na ${seconden()} s`);
       },
@@ -168,6 +181,8 @@ if (values.beelden) {
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
     writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema));
   }
+  const bewust = aflevering.scenes.flatMap((s) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie, ...v.compositie.dan].flatMap((c) => ('magBedekken' in c ? c.magBedekken : [])) : [])));
+  if (meet) writeFileSync(`${uit}/${bestand}-meting.json`, JSON.stringify({naam, van: eerste, tot: eerste + totaal, fps: composition.fps, bewust: [...new Set(bewust)], frames: metingen}));
   console.log(`Klaar na ${seconden()} s: ${uit}/${bestand}.mp4`);
 }
 await browser.close({silent: true});

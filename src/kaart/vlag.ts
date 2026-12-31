@@ -1,4 +1,4 @@
-import wereldkaart from '../../public/kaart/wereld.json';
+import wereldkaart from '../../public/kaart/wereld.json' with {type: 'json'};
 import {BREED, FPS, HOOG} from '../thema.ts';
 import {penseel} from './penseel.ts';
 import {gloed, type Doek, type Plat, type Scherm} from './blok.ts';

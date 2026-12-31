@@ -5,6 +5,7 @@ import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {Diagnose} from '../../camera/Diagnose.tsx';
 import {GeoKaart, GeoTekst, heeftGeo} from '../../geo/GeoLaag.tsx';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
+import {RAND} from '../../kaart/satellietzicht.ts';
 import {Geluid} from '../../lagen/Geluid.tsx';
 import {FPS} from '../../maten.ts';
 import {ENKEL, maakOndertitels} from '../../ondertitels.ts';
@@ -16,7 +17,7 @@ import type {Thema, VerhaalProps} from '../types.ts';
 import {laadAtlas, type Atlas} from '../../kaart/atlas.ts';
 import {Grondlaag, Kaart} from './Kaart.tsx';
 import {Labels} from './Labels.tsx';
-import {planLabels} from './labels.ts';
+import {planLabels, samenGeplaatst} from './labels.ts';
 import {Begin, Ondertitels, Outro, Serietitel, Slot, Teken, Zones} from './Lagen.tsx';
 import {bezetTot} from '../../wissel.ts';
 import {maakNadruk} from './nadruk.ts';
@@ -28,11 +29,11 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
   const metGeo = heeftGeo(plan.scenes);
-  const {nadruk, visuals, labels, ondertitels, accent} = useMemo(() => {
+  const {nadruk, visuals, labels, geoplan, ondertitels, accent} = useMemo(() => {
     const visuals = maakVisuals(plan, true);
     const nadruk = maakNadruk(aflevering, plan, atlas, visuals);
     return {
-      nadruk, visuals, labels: planLabels(aflevering, plan, atlas, nadruk, visuals, geo), ondertitels: maakOndertitels(tijdlijn, ENKEL),
+      nadruk, visuals, ...planLabels(aflevering, plan, atlas, nadruk, visuals, geo), ondertitels: maakOndertitels(tijdlijn, ENKEL),
       accent: new Set(plan.woorden.flatMap((g) => g.woorden.filter((w) => w.accent).map((w) => w.van))),
     };
   }, [aflevering, tijdlijn, plan, atlas, geo]);
@@ -44,14 +45,14 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
     <AbsoluteFill style={{backgroundColor: proef?.grond === 'transparant' ? 'transparent' : kleuren.achtergrond}}>
       {titel && <Serietitel naam={intro.naam} regel={intro.regel} van={f < introWeg ? 0 : plan.volgVan} tot={f < introWeg ? introWeg : Infinity} />}
       {!kaal && <><Kaart lens={lens} atlas={atlas} nadruk={nadruk} ringenVan={outro ? Infinity : plan.volgVan + 6} open={titel} />
-      {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} />}
+      {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} rand={samenGeplaatst(aflevering) ? RAND : undefined} />}
       {metGeo && <GeoKaart levend={!!aflevering.cameravoering} scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={penseel} />}
       <Kaartobjecten lens={lens} objecten={objecten} stijl={penseel} />
       </>}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
       <OpKaart rij={visuals} lens={lens} stijl={visualstijl} />
       {!kaal && <Labels labels={labels} lens={lens} />}
-      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} vrijVan={(n) => bezetTot(plan.koppen, plan.openingTot, n)} />}
+      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} geoplan={geoplan} vrijVan={(n) => bezetTot(plan.koppen, plan.openingTot, n)} />}
       <Visuals rij={visuals} stijl={visualstijl} />
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}

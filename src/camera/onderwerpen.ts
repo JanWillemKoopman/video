@@ -1,11 +1,14 @@
 import {volgMoment, zoekMoment, type Aflevering, type Tijdlijn} from '../aflevering.ts';
 import {geoOpKlok} from '../geo/klok.ts';
+import {alleKanten, labelmaat} from '../geo/labels.ts';
+import {LUCHT} from '../geo/plaatsing.ts';
 import {landcode, landVorm, maakKlaar, vlakVan, type Bestanden, type GeoGetimed} from '../geo/plan.ts';
 import {afstand, cirkel, maakLijn, middenVan, opLijn, oppervlakte, tussen, vulpunten, type Plek} from '../geo/rekenen.ts';
 import {codeVan, landVan, type Atlas} from '../kaart/atlas.ts';
 import {AARDSTRAAL, bol, bolHoog, type V3} from '../kaart/projectie.ts';
 import {tussenpunt} from '../kaart/verhaal.ts';
 import {FPS} from '../maten.ts';
+import {tekstbreed} from '../tekstmaat.ts';
 import {beeldenVan} from '../visuals/soorten.ts';
 import {GRENS, type Onderwerpnaam, type Prioriteit} from './soorten.ts';
 
@@ -23,7 +26,7 @@ export type Onderwerp = {
   /** Frames waarop een satellietbeeld door het volgende wordt vervangen. */ wissels?: number[];
   /** Hoort bij iets dat beweegt. */ voorwerp?: boolean; /** Een weg met een begin en een eind. */ route?: boolean; /** Een stad of dorp, geen los gebouw. */ stad?: boolean;
   /** Een land dat te klein is om als vorm te tellen. */ dwerg?: boolean;
-  /** De naam in beeld: breedte, hoogte, en waar hij hoort. Zonder `vast` kiest hij zelf een kant van zijn plek. */ naamvak?: {b: number; h: number; vast?: V3; dy?: number; land?: boolean};
+  /** De naam in beeld: breedte, hoogte, en waar hij hoort. Zonder `vast` kiest hij zelf een kant van zijn plek. */ naamvak?: {b: number; h: number; vast?: V3; dy?: number; land?: boolean; /** Vanaf versie 2: de kanten waar de film uit kiest, met de echte maat van de tekst. */ kanten?: [number, number][]};
   /** Vanaf dit frame neemt een foto of clip het verhaal over en is dit vlak achtergrond. */ zakt?: number;
   /** Deel dat binnen het satellietbeeld hooguit te zien is. Water dat buiten het beeld doorloopt, past er nooit helemaal in. */ haalbaar?: number;
 };
@@ -70,7 +73,18 @@ export const hoofddeel = (atlas: Atlas, code: string): Plek[][] => {
   return al.get(code)!;
 };
 
-const naamvak = (tekst: string, onder = '', land = false): Onderwerp['naamvak'] => ({b: Math.max(tekst.length * (land ? 21 : 19) + (land ? 62 : 0), onder.length * 15) + 26, h: (land ? 62 : 48) + (onder ? 34 : 0), land});
+/** Met de echte lettermaten en de ruimte die er tussen twee labels hoort. Dan rekent de camera met hetzelfde als de film. */
+const echtNaamvak = (tekst: string, onder: string, land: boolean): Onderwerp['naamvak'] => {
+  const b = Math.max(tekstbreed(tekst, land ? 38 : 34, 750, -0.022) + (land ? 102 : 26), onder ? tekstbreed(onder, 28, 500) + 26 : 0) + LUCHT;
+  const h = (land ? 62 : 48) + (onder ? 41 : 0) + LUCHT;
+  return {b, h, land, kanten: alleKanten(land ? 'land' : 'stad', b, h).filter((k) => !k.lijn).map((k) => k.d)};
+};
+const getalvak = (tekst: string, vast: V3, precies: boolean): Onderwerp['naamvak'] => {
+  if (!precies) return {b: tekst.length * 20 + 26, h: 52, dy: -46, vast};
+  const [b, h] = labelmaat({tekst}).map((v) => v + LUCHT);
+  return {b, h, vast, dy: -46, kanten: [[0, -46], ...alleKanten('getal', b, h).filter((k) => !k.lijn).map((k) => k.d)]};
+};
+const naamvak = (tekst: string, onder = '', land = false, precies = false): Onderwerp['naamvak'] => precies ? echtNaamvak(tekst, onder, land) : ({b: Math.max(tekst.length * (land ? 21 : 19) + (land ? 62 : 0), onder.length * 15) + 26, h: (land ? 62 : 48) + (onder ? 34 : 0), land});
 type Vorm = Pick<Onderwerp, 'naam' | 'soort' | 'rand' | 'vul' | 'midden'> & Partial<Onderwerp>;
 const uitRingen = (naam: string, soort: Soort, ringen: Plek[][], midden = middenVan(ringen)): Vorm => {
   const som = ringen.reduce((n, r) => n + r.length, 0);
@@ -142,7 +156,7 @@ export const zoekOnderwerp = (n: Onderwerpnaam, s: Aflevering['scenes'][number],
 };
 
 /** De geo-effecten als onderwerpen. Dezelfde vormen als de tekenlaag en de controle gebruiken. */
-const uitGeo = (t: GeoGetimed, atlas: Atlas, geo: Bestanden): Onderwerp[] => {
+const uitGeo = (t: GeoGetimed, atlas: Atlas, geo: Bestanden, precies: boolean): Onderwerp[] => {
   const {g} = t;
   const k = maakKlaar(t, atlas, geo);
   const titel = 'titel' in g ? g.titel : t.d!.titel;
@@ -154,7 +168,7 @@ const uitGeo = (t: GeoGetimed, atlas: Atlas, geo: Bestanden): Onderwerp[] => {
     return [{...punt(titel, [(vak[0] + vak[2]) / 2, (vak[1] + vak[3]) / 2]), ...duur, soort: 'foto', prio: 2, vak, wissels: k.stap.slice(1)}];
   }
   if (g.soort === 'reis') return [
-    ...k.lijnen.map((l, i): Onderwerp => ({...lijn(k.lijnen.length > 1 ? `${titel} ${g.trajecten[i].naam ?? i + 1}` : titel, l.punten, {voorwerp: !!g.voertuig, route: g.wijze !== 'verbinding', ...(g.trajecten[i].naam ? {naamvak: {b: g.trajecten[i].naam!.length * 20 + 26, h: 52, dy: -46, vast: bolHoog(...opLijn(l, l.lengte / 2), g.wijze === 'verbinding' ? Math.min(800, l.lengte * 0.12) : g.wijze === 'vlucht' ? Math.min(420, l.lengte * 0.05) : 0)}} : {})}), ...P1, van: Math.max(0, k.stap[i])})),
+    ...k.lijnen.map((l, i): Onderwerp => ({...lijn(k.lijnen.length > 1 ? `${titel} ${g.trajecten[i].naam ?? i + 1}` : titel, l.punten, {voorwerp: !!g.voertuig, route: g.wijze !== 'verbinding', ...(g.trajecten[i].naam ? {naamvak: getalvak(g.trajecten[i].naam!, bolHoog(...opLijn(l, l.lengte / 2), g.wijze === 'verbinding' ? Math.min(800, l.lengte * 0.12) : g.wijze === 'vlucht' ? Math.min(420, l.lengte * 0.05) : 0), precies)} : {})}), ...P1, van: Math.max(0, k.stap[i])})),
     ...(k.omleiding ? [{...lijn(`omleiding van ${titel}`, k.omleiding.punten, {route: true}), ...P1, van: t.op[g.omleiding!.bij]}] : []),
   ];
   if (g.soort === 'ontwikkeling') return [{...(k.vormen[0].open ? lijn(titel, k.vormen.flatMap((v) => v.ringen[0])) : uitRingen(titel, 'vlak', k.vormen.flatMap((v) => v.ringen))), ...P1}];
@@ -183,11 +197,12 @@ export const inhoud = (a: Aflevering, t: Tijdlijn, i: number, atlas: Atlas, geo:
   const op = (m: string) => Math.round(zoekMoment(tijd, m) * FPS);
   const einde = a.volg && i === a.scenes.length - 1 ? Math.round(volgMoment(a, t) * FPS) : Math.round(tijd.eind * FPS);
   const uit: Onderwerp[] = [];
+  const precies = (a.cameravoering?.versie ?? 0) >= 2;
   const zet = (v: Vorm, prio: Prioriteit, van: number, tot?: string, extra: Partial<Onderwerp> = {}) => uit.push({...v, ...extra, prio, van, tot: Math.min(einde, tot ? op(tot) : einde)});
   for (const m of s.markeringen) {
     const code = m.klein ? undefined : codeVan(atlas, m.naam);
-    if (code) zet({...landOnderwerp(atlas, code, m.naam), midden: m.plaats, naamvak: naamvak(m.naam, m.onderregel, true)}, 1, op(m.bij), m.tot);
-    else zet(punt(m.naam, m.plaats, {om: naamruimte(m.naam, m.onderregel, !m.klein), naamvak: naamvak(m.naam, m.onderregel, !!codeVan(atlas, m.naam)), stad: isStad(atlas, m.naam, m.plaats)}), 1, op(m.bij), m.tot);
+    if (code) zet({...landOnderwerp(atlas, code, m.naam), midden: m.plaats, naamvak: naamvak(m.naam, m.onderregel, true, precies)}, 1, op(m.bij), m.tot);
+    else zet(punt(m.naam, m.plaats, {om: naamruimte(m.naam, m.onderregel, !m.klein), naamvak: naamvak(m.naam, m.onderregel, !!codeVan(atlas, m.naam), precies), stad: isStad(atlas, m.naam, m.plaats)}), 1, op(m.bij), m.tot);
   }
   // Een grote plaatsnaam kleurt zijn land, en het eerste land blijft gekleurd (zie src/themas/nos/nadruk.ts). Dan hoort het heel in beeld.
   const stad = s.markeringen.find((m) => !m.klein && !codeVan(atlas, m.naam));
@@ -241,7 +256,7 @@ export const inhoud = (a: Aflevering, t: Tijdlijn, i: number, atlas: Atlas, geo:
     }
   }
   const rij = geoOpKlok(a, t, i);
-  for (const q of rij) uit.push(...uitGeo(q, atlas, geo));
+  for (const q of rij) uit.push(...uitGeo(q, atlas, geo, precies));
   // Een nieuwe plek zonder land eromheen zegt de kijker niets. In de eerste seconden telt het land van de eerste plek dus mee.
   const eerste = uit.filter((o) => o.prio === 1).sort((x, y) => x.van - y.van)[0];
   const [van, tot] = [Math.round(tijd.begin * FPS), Math.round((tijd.zinnen[0]?.eind ?? tijd.eind) * FPS)];

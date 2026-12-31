@@ -17,7 +17,8 @@ export const sleutelVan = (a: Aflevering, t: Tijdlijn, beelden: Beelden, geo: Be
     a.scenes, a.volg, a.intro?.camera, a.formaat,
     t.scenes.map((s) => [s.begin, s.eind, s.zinnen.map((z) => z.woorden.map((w) => [w.begin, w.eind]))]),
     Object.entries(beelden).filter(([id]) => gebruikt.has(id)).map(([id, b]) => [id, b.breedte, b.hoogte, !!b.vrij]).sort(),
-    Object.entries(geo).sort(([x], [y]) => (x < y ? -1 : 1)),
+    // Het ruimere satellietbeeld ligt alleen onder de vlucht en verandert niets aan wat de camera kiest.
+    Object.entries(geo).sort(([x], [y]) => (x < y ? -1 : 1)).map(([id, g]) => [id, 'ruim' in g ? {...g, ruim: undefined} : g]),
   ];
   return createHash('sha256').update(JSON.stringify(deel)).digest('hex').slice(0, 16);
 };

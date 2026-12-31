@@ -219,6 +219,8 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
   3. Los elke FOUT op. Neem eerst de andere compositie die er staat, of toon iets op een ander moment. Bekijk bij elke WAARSCHUWING het beeld op die tijd.
   4. Klopt een shot inhoudelijk niet, beschrijf dan met `toon` wat er te zien moet zijn. Een stand met de hand is het laatste middel, met de reden in `handmatig` en in de redactie.
   5. Wil je weten waarom de camera ergens staat, render dan een beeld met `--diagnose`.
+- **Namen en getallen.** Hun plek kiest het systeem zelf, samen en vast voor de hele film. Verschuif niets met de hand. Meldt `scripts/camera.ts` of de render dat een naam of cijfer geen plek krijgt, bekijk dan `node scripts/labels.ts <naam>` en laat een ander label eerder ophouden, kies een andere compositie of haal een naam weg.
+- **Satellietbeeld.** Haal een gedateerd beeld op met `scripts/geodata.py opname`. Dat legt er vanzelf een ruimer beeld van dezelfde dag onder, zodat de vlucht erheen en terug natuurlijk overgaat in de kaart. Meer staat in `docs/camera.md`.
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
 - **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.

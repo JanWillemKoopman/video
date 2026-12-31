@@ -172,7 +172,7 @@ test('met de hand mag, maar alleen met een reden en nooit half', () => {
 });
 
 test('een nieuwe aflevering gebruikt de automatische camera vanzelf', () => {
-  assert.equal(raamwerk('2027-01-06').cameravoering.versie, 1);
+  assert.equal(raamwerk('2027-01-06').cameravoering.versie, 2);
   const x = {...lees(`afleveringen/${VORIG}.json`), datum: '2027-01-06', periode: {van: '2026-12-31', tot: '2027-01-06'}};
   assert.match(klachten(x), /automatische camera/);
 });

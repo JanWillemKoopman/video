@@ -265,7 +265,7 @@ export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera
       const vlakte = (d: Doos) => (d[2] - d[0]) * (d[3] - d[1]);
       const kader = legeVakken((staat[staat.length >> 1] ?? []).map((b) => b.doos)).filter((v) => plekken.every((q) => q[0] >= v[0] && q[0] <= v[2] && q[1] >= v[1] && q[1] <= v[3])).sort((x, y) => vlakte(y) - vlakte(x))[0] ?? gekozen.kader;
       const berekend: Berekend = {
-        versie: CAMERAVERSIE, zelf: !shot.toon && !eigen.length, cam: soortVan(nu, stand, shot, staat, voor), kern, erbij: erbij.slice(0, 6), kader: kader.map(Math.round) as Doos, oordeel: rond(gekozen.score, 2),
+        versie: a.cameravoering?.versie ?? CAMERAVERSIE, zelf: !shot.toon && !eigen.length, cam: soortVan(nu, stand, shot, staat, voor), kern, erbij: erbij.slice(0, 6), kader: kader.map(Math.round) as Doos, oordeel: rond(gekozen.score, 2),
         reden: `${[...kern, ...(kern.length ? [] : erbij)].slice(0, 4).join(', ') || 'De omgeving'} in de vrije ruimte${visuals.length ? ` naast ${visuals.join(' en ')}` : ''}, ${stand.breedte < 100 ? rond(stand.breedte, 1) : Math.round(stand.breedte / 10) * 10} kilometer breed${foto ? ', binnen het satellietbeeld' : stand.breedte < dicht * 0.6 ? ', dichter dan gewoon' : ''}${vergelijk ? '. Staat vast tijdens de vergelijking' : ''}`,
         meldingen,
       };

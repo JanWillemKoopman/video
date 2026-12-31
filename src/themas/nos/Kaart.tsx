@@ -122,7 +122,7 @@ export const Kaart: React.FC<{lens: Lens; atlas: Atlas; nadruk: Nadruk[]; /** Va
 };
 
 /** Luchtfoto's en 3D-gebouwen op straatniveau. Ze liggen boven de vectorkaart en lopen aan de rand zacht in haar over. */
-export const Grondlaag: React.FC<{lens: Lens; lagen: GrondLaag[]; grond: Grond}> = ({lens, lagen, grond}) => {
+export const Grondlaag: React.FC<{lens: Lens; lagen: GrondLaag[]; grond: Grond; /** Deel van een luchtfoto dat aan elke kant vervaagt. */ rand?: number}> = ({lens, lagen, grond, rand}) => {
   const doek = useRef<HTMLCanvasElement>(null);
   const [teken, zetTeken] = useState<{fn: () => (lens: Lens, grond: Grond) => void} | null>(null);
   const {delayRender, continueRender} = useDelayRender();
@@ -130,14 +130,14 @@ export const Grondlaag: React.FC<{lens: Lens; lagen: GrondLaag[]; grond: Grond}>
   useLayoutEffect(() => {
     const gl = doek.current!.getContext('webgl2', {alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: true, stencil: true, depth: true});
     if (!gl) return cancelRender(new Error('WebGL2 is niet beschikbaar. Render met --gl=swangle.'));
-    maakGrond(gl, lagen).then((t) => zetTeken({fn: () => (l, g) => {
+    maakGrond(gl, lagen, rand).then((t) => zetTeken({fn: () => (l, g) => {
       gl.viewport(0, 0, BREED, HOOG);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       t(l, g);
       gl.finish();
     }})).catch(cancelRender);
-  }, [lagen]);
+  }, [lagen, rand]);
   useLayoutEffect(() => {
     if (!teken) return;
     teken.fn()(lens, grond);

@@ -23,7 +23,9 @@ import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
 import {Sterren} from './lagen/Sterren.tsx';
 import {frame, maakPlan, NOOIT} from './plan.ts';
 import {fotozicht} from './geo/rekenen.ts';
+import {maakSatellietzicht} from './kaart/satellietzicht.ts';
 import {kiesThema} from './themas/namen.ts';
+import {Meting} from './Meting.tsx';
 import {THEMAS} from './themas/register.ts';
 import type {Proefgrond, Thema} from './themas/types.ts';
 import './letters.ts';
@@ -33,10 +35,11 @@ export type VideoProps = {naam: string; aflevering: Aflevering | null; tijdlijn:
   /** Naam van het thema. Leeg volgt de aflevering, en die is NOS tenzij hij historisch is. */ theme?: string;
   /** Alleen tijdens het ontwerpen: laat zien waar de knoppen en tekst van de apps komen. */ zones?: boolean;
   /** Alleen in technische proefbeelden: laat zien waarom de camera staat waar hij staat. */ diagnose?: boolean;
+  /** Schrijft per frame naar de console waar alles echt staat, voor scripts/schermcontrole.py. */ meting?: boolean;
   /** Alleen in de proefbank, scripts/visuals.ts: de ondergrond en of de ondertitel meedoet. */ proef?: Proefgrond};
 
 /** Eén compositie voor elke aflevering. Alles wat verschilt komt uit het invoerbestand. */
-export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden, geo, theme, zones = false, diagnose = false, proef}) => {
+export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beelden, geo, theme, zones = false, diagnose = false, meting = false, proef}) => {
   const thema = THEMAS[kiesThema(theme, aflevering)];
   // De titel meet zijn eigen breedte, dus de letters moeten eerst geladen zijn.
   const {delayRender, continueRender} = useDelayRender();
@@ -54,8 +57,12 @@ export const Video: React.FC<VideoProps> = ({aflevering, tijdlijn, reeksen, beel
   if (!aflevering || !tijdlijn) throw new Error('Geen invoer. Draai eerst scripts/spraak.py voor deze aflevering.');
   if (!klaar) return null;
   if (aflevering.werkwijze !== 3 && thema !== THEMAS.default) throw new Error(`Thema ${thema.naam} hoort bij het verhaaltemplate. Deze aflevering heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
-  return <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} geo={geo} Verhaal={thema.Verhaal} data={klaar.data} zones={zones} diagnose={diagnose} proef={proef} />;
+  const beeld = <Beeld aflevering={aflevering} tijdlijn={tijdlijn} reeksen={reeksen} beelden={beelden} geo={geo} Verhaal={thema.Verhaal} data={klaar.data} zones={zones} diagnose={diagnose} proef={proef} />;
+  return meting ? <AbsoluteFill>{beeld}<Meting /></AbsoluteFill> : beeld;
 };
+
+/** Achtervoegsel van de laag met het ruimere satellietbeeld. */
+const RUIM = '~ruim';
 
 const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Record<string, Jaarreeks>; beelden: Record<string, Beeldbestand>; geo: GeoBestanden; Verhaal: Thema['Verhaal']; data: unknown; zones: boolean; diagnose: boolean; proef?: Proefgrond}> = ({aflevering, tijdlijn, reeksen, beelden, geo, Verhaal, data, zones, diagnose, proef}) => {
   const f = useCurrentFrame();
@@ -63,9 +70,15 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
   const plan = useMemo(() => maakPlan(aflevering, tijdlijn, beelden, geo), [aflevering, tijdlijn, beelden, geo]);
   const lagen = useMemo(() => {
     const ids = aflevering.scenes.flatMap((s) => [...s.objecten.flatMap((o) => (o.soort === 'luchtfoto' || o.soort === 'gebouwen' ? [o.data] : [])), ...s.geo.flatMap((g) => (g.soort === 'satelliet' ? g.beelden.map((b) => b.data) : []))]);
-    return [...new Set(ids)].map((id) => ({id, geo: geo[id]}) as GrondLaag);
+    const uit = [...new Set(ids)].map((id) => ({id, geo: geo[id]}) as GrondLaag);
+    if ((aflevering.cameravoering?.versie ?? 0) < 2) return uit;
+    // Het ruimere beeld van dezelfde dag ligt onder alle andere. Het is pas te zien als het scherpe beeld het scherm niet meer vult.
+    const ruim = uit.flatMap(({id, geo: g}): GrondLaag[] => (g.soort === 'luchtfoto' && g.ruim ? [{id: `${id}${RUIM}`, geo: {...g, ...g.ruim, pad: g.pad.replace(g.bestand, g.ruim.bestand)}}] : []));
+    return [...ruim, ...uit];
   }, [aflevering, geo]);
   const objecten = useMemo(() => plan.scenes.flatMap((s) => s.objecten), [plan]);
+  // Vanaf versie 2 van de automatische camera lost een satellietbeeld op voordat zijn rand in beeld komt.
+  const satelliet = useMemo(() => new Map((aflevering.cameravoering?.versie ?? 0) < 2 ? [] : lagen.flatMap((l) => (l.geo.soort === 'luchtfoto' ? [[l.id, {vak: l.geo.vak, zicht: maakSatellietzicht(plan.camera.stand, l.geo.vak)}] as const] : []))), [aflevering, lagen, plan]);
   const grond = useMemo((): Grond => {
     const uit: Grond = {};
     for (const l of lagen) for (const o of objecten) {
@@ -87,8 +100,12 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       else uit[b.data] = {zicht: (inBericht[b.data] = fotozicht(inBericht[b.data], p))};
      }
     }
+    for (const [id] of satelliet) if (id.endsWith(RUIM)) uit[id] = {...uit[id.slice(0, -RUIM.length)]};
+    // Ligt er een later beeld helemaal overheen, dan doet het vorige niet meer mee. Anders schemert november door december tijdens het oplossen.
+    const bedekt = [...satelliet].flatMap(([id, {vak}], i, rij) => (rij.slice(i + 1).some(([na, q]) => (uit[na]?.zicht ?? 1) >= 1 && (uit[na]?.onthuld ?? 1) >= 1 && vak.every((v, k) => Math.abs(v - q.vak[k]) < 1e-6)) ? [id] : []));
+    for (const [id, {zicht}] of satelliet) uit[id] = {...uit[id], zicht: bedekt.includes(id) ? 0 : (uit[id]?.zicht ?? 1) * zicht(f)};
     return uit;
-  }, [f, lagen, objecten, plan]);
+  }, [f, lagen, objecten, plan, satelliet]);
   const lens = useMemo(() => maakLens(plan.camera.stand(f / FPS)), [plan, f]);
   const laatste = plan.scenes.length - 1;
 

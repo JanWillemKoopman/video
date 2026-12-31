@@ -4,7 +4,7 @@ De aflevering beschrijft wat de kijker moet zien. Het systeem rekent uit hoe de 
 
 ## In het kort
 
-1. Laat `camera` in elk bericht leeg. `node scripts/nieuw.ts` doet dat al en zet `"cameravoering": {"versie": 1}` in de aflevering.
+1. Laat `camera` in elk bericht leeg. `node scripts/nieuw.ts` doet dat al en zet `"cameravoering": {"versie": 2}` in de aflevering. Vanaf versie 2 gelden ook de vaste plaatsing van namen en getallen en de overgang van satellietbeeld naar kaart. Een film met versie 1 of zonder deze regel houdt zijn eigen beeld.
 2. Draai `node scripts/camera.ts <naam>` als kaart, visuals en composities klaar zijn. Zonder stem rekent het met een geschatte klok.
 3. Maak de stem en draai het commando daarna opnieuw. Nu telt elk echt gesproken woord.
 4. Lees wat er staat. Een FOUT moet weg, een WAARSCHUWING vraagt om kijken en een SUGGESTIE is vrijblijvend.
@@ -98,6 +98,37 @@ Beschrijf je één shot, dan beschrijf je ze voor dat bericht allemaal. De eerst
 - Een ondertitel of label dat verandert, is nooit een reden om te bewegen.
 - Horizontaal schuift de camera via zijn middelpunt. De bol draait dan een stukje, want een los horizontaal kader bestaat in deze kaart niet.
 
+## Namen en getallen op de kaart
+
+Namen van landen en plaatsen en de getallen van geo-effecten krijgen samen één plaatsing, vooraf berekend voor de hele film. Dat gebeurt in `src/geo/plaatsing.ts`, met de breedte die de letters echt hebben (`src/lettermaten.json`, gemeten in de browser). De camera rekent met dezelfde maten.
+
+Elk label houdt één vaste kant van zijn plek, zolang het te zien is. Het verspringt dus nooit, ook niet als de camera beweegt.
+
+| Belang | Wat |
+| --- | --- |
+| 0 | Het land waar het over gaat, en een getal dat nu wordt uitgesproken |
+| 1 | Elke naam en elk getal dat de aflevering noemt |
+| 2 | De naam die een gekleurd land vanzelf krijgt |
+| 3 | Grijze namen uit de omgeving |
+
+Is er te weinig ruimte, dan gebeurt dit in deze volgorde.
+
+1. Het label gaat naar een andere kant van zijn plek.
+2. Het staat iets verderop, met een dunne lijn naar zijn plek. Die lijn loopt nooit achter een ander label door.
+3. Het minst belangrijke label wijkt voor de tijd dat het botst. Bij gelijk belang blijft staan wat het laatst genoemd is.
+4. De camera telt de ruimte voor de namen mee in zijn uitsnede. Hij zoomt er nooit verder voor uit dan de grenswaarden toestaan.
+
+Koppen, stroken, ondertitels en visuals gaan altijd voor. Tussen twee labels zit 14 pixels, bijna 5 op een telefoon van 360 breed. Als ze elkaar tijdens een beweging even naderen, mag dat 6 worden, anders gaat er iets knipperen.
+
+`node scripts/labels.ts <naam>` laat per label de kant, de tijden en de reden van wijken zien. Een FOUT stopt de render. Dan is iets wat de aflevering noemt nauwelijks te lezen. Laat een ander label eerder ophouden met `tot`, kies een andere compositie of haal een naam weg.
+
+## Van satellietbeeld naar kaart
+
+- Een satellietbeeld is alleen te zien zolang het het hele scherm vult. `src/kaart/satellietzicht.ts` rekent dat uit over de echte camerabaan en laat het beeld in 0,45 seconde oplossen, voordat er een rand in beeld komt. Bij het inzoomen gaat het andersom.
+- `geodata.py opname` maakt er vanzelf een ruimer beeld van dezelfde opname en dezelfde dag bij, als die verder reikt. Dat ligt eronder, zodat de vlucht langer boven echt beeld blijft. Bij Havana is dat 60 kilometer in plaats van 17. Bij een bestaande opname doet `geodata.py ruim` hetzelfde.
+- Houdt de opname op, zoals bij Asunción, dan komt er geen ruimer beeld en neemt de kaart het eerder over. Er wordt niets uitgerekt of aangevuld met een andere dag.
+- Een vergelijking van twee dagen verandert niet. De camera staat dan stil en beide beelden hebben hetzelfde vak.
+
 ## De grenswaarden
 
 Ze staan op één plek, `GRENS` in `src/camera/soorten.ts`. Pas ze alleen aan met een reden en nooit om één render te laten slagen.
@@ -127,6 +158,18 @@ Ze staan op één plek, `GRENS` in `src/camera/soorten.ts`. Pas ze alleen aan me
 | Waarschuwing, zelf kijken | De kern is even deels bedekt. De camera staat te kort stil of vliegt te snel |
 | Suggestie | Een omgeving staat half in beeld. Een gekleurd vlak is te klein om iets te zeggen |
 
+### Los gekeken naar het scherm
+
+De controles hierboven rekenen met dezelfde formules als de camera zelf. Daarom kijkt `python scripts/schermcontrole.py <naam>` naar het resultaat. Tijdens een volledige render schrijft de browser per frame op waar elk label, elke kop en elke visual echt staat. Het script beoordeelt die metingen en de beeldpunten van de film, en kent de camera en de plaatsing niet. `controle.py` draait het mee.
+
+| Uitslag | Wanneer |
+| --- | --- |
+| FOUT | Een naam of getal loopt langer dan 0,2 seconde over iets anders. Tekst is afgesneden of valt buiten beeld. Een label verspringt. De rand van een satellietbeeld is te zien |
+| WAARSCHUWING | Minder dan 9 pixels tussen twee labels, een half seconde lang. Een plek ligt achter een beeld terwijl zijn naam er staat. Een label knippert. Een kop of strook raakt een beeld |
+| BEWUST | De aflevering noemt het zelf in `magBedekken` |
+
+Wat het niet ziet en een mens dus moet beoordelen: vormen die op de kaart zelf zijn getekend, zoals pijlen, schepen en gekleurde landen, de inhoud van foto's en clips, of een label bij de goede plek staat, en of een beweging prettig en begrijpelijk is. De satellietrand wordt herkend aan licht en structuur. Een heel lichte woestijn of sneeuw kan hij missen.
+
 Een plek die later wel goed staat, maakt een eerdere fout niet goed. De controles van `ritme.ts`, `kaartruimte.ts` en `src/geo/controle.ts` bestaan ernaast en zijn niet versoepeld.
 
 ## Zien waarom de camera daar staat
@@ -149,7 +192,8 @@ Een plek die later wel goed staat, maakt een eerdere fout niet goed. De controle
 - Hij volgt geen rijdend schip of vliegtuig. De hele route blijft in beeld. Volgen is fase 2C.3.
 - Tegengestelde kanten van de aarde passen niet samen op één bol. Dan komt er een fout en is een tweede shot nodig.
 - Bij een satellietbeeld zonder genoemde plek kiest hij het midden van de opname. Noem in dat geval een plek of gebied.
-- Waar een naam precies komt, bepaalt de film. De camera schat dat, dus twee namen kunnen elkaar nog net raken.
+- Bij heel veel plaatsen dicht op elkaar valt er een naam weg. Van twaalf steden in het Ruhrgebied staat Gelsenkirchen er maar 1,8 seconde.
+- Een getal bij een plek die achter een visual verdwijnt, verdwijnt mee. Het schuift niet naar een andere plek op het scherm.
 - Delen die ver van een land liggen, zoals Alaska en Spitsbergen, tellen niet mee in de uitsnede van dat land.
 - Of een beweging mooi is, meet het systeem niet. Bekijk de film.
 

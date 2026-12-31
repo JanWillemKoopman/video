@@ -1,10 +1,11 @@
 import {fitText} from '@remotion/layout-utils';
 import {Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import merk from '../../config/merk.json';
-import type {Inhoud, Scene, Tijdlijn} from '../aflevering.ts';
+import type {Inhoud, Scene} from '../aflevering.ts';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
-import {FPS, kleur, letter} from '../thema.ts';
+import {kleur, letter} from '../thema.ts';
 import {uitsnede, type Mediabeeld} from './uitsnede.ts';
+import type {Woordgroep} from './woordgroepen.ts';
 
 /**
  * De schermlagen van het verhaaltemplate. Vaste indeling, van boven naar onder:
@@ -27,26 +28,6 @@ export const Leesrand: React.FC = () => (
   <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(rgba(4,11,20,.8) 0, rgba(4,11,20,.58) 330px, rgba(4,11,20,0) 470px, rgba(4,11,20,0) 1450px, rgba(4,11,20,.45) 1920px)'}} />
 );
 
-const kaal = (s: string) => s.toLowerCase().replace(/^[^\p{L}\p{N}$£€]+|[^\p{L}\p{N}%]+$/gu, '').replace(/['’]s$/, '');
-export type Woordgroep = {van: number; tot: number; woorden: {tekst: string; van: number; accent: boolean}[]};
-/** Hooguit drie woorden tegelijk. Een groep breekt op een leesteken en is weg zodra de volgende begint. */
-export const maakWoordgroepen = (scenes: Pick<Scene, 'accent'>[], tijdlijn: Tijdlijn): Woordgroep[] => {
-  const uit: Woordgroep[] = [];
-  tijdlijn.scenes.forEach((s, i) => {
-    const fel = new Set(scenes[i].accent.flatMap((a) => a.split(/\s+/)).map(kaal));
-    for (const z of s.zinnen) {
-      let nu: Woordgroep | undefined;
-      for (const w of z.woorden) {
-        const lang = nu ? nu.woorden.reduce((n, x) => n + x.tekst.length + 1, 0) + w.woord.length : 0;
-        if (!nu || nu.woorden.length === 3 || lang > 21 || /[,.;:?!]$/.test(nu.woorden.at(-1)!.tekst)) uit.push((nu = {van: Math.round(w.begin * FPS), tot: 0, woorden: []}));
-        nu.woorden.push({tekst: w.woord, van: Math.round(w.begin * FPS), accent: fel.has(kaal(w.woord))});
-        nu.tot = Math.round((w.eind + 0.3) * FPS);
-      }
-    }
-  });
-  uit.forEach((g, i) => (g.tot = uit[i + 1] ? Math.min(g.tot, uit[i + 1].van) : g.tot));
-  return uit;
-};
 export const Woorden: React.FC<{groepen: Woordgroep[]; tot: number}> = ({groepen, tot}) => {
   const f = useCurrentFrame();
   const g = f < tot ? groepen.find((x) => f >= x.van - 2 && f < x.tot - 2) : undefined;

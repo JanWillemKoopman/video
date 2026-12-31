@@ -2,6 +2,7 @@ import type {Atlas} from '../kaart/atlas.ts';
 import {verloop} from '../kaart/geo.ts';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
 import {FPS} from '../maten.ts';
+import {tekstbreed} from '../tekstmaat.ts';
 import {toon} from '../visuals/getal.ts';
 import {AARD} from './gegevens.ts';
 import {helderheid, inFocus, maakKlaar, stapOp, type Bestanden, type GeoGetimed, type Vorm} from './plan.ts';
@@ -13,7 +14,8 @@ import {zekerheid} from './soorten.ts';
  * uitgerekend, zodat de namen op de kaart en de controle precies weten welke ruimte bezet is.
  */
 export type Doos = [number, number, number, number];
-export type Geolabel = {id: string; boven?: string; tekst: string; klein?: string; /** Midden van het label. */ x: number; y: number; doos: Doos; vorm: 'kaart' | 'wit' | 'los'; dekking: number; nadruk: boolean; plaats: Plek};
+export type Geolabel = {id: string; boven?: string; tekst: string; klein?: string; /** Midden van het label. */ x: number; y: number; doos: Doos; vorm: 'kaart' | 'wit' | 'los'; dekking: number; nadruk: boolean; plaats: Plek;
+  /** De plek op het scherm waar het label bij hoort. */ punt: [number, number]; /** Een dunne lijn naar die plek, als het label er niet tegenaan kan staan. */ lijn?: [number, number, number, number]};
 /** Kleinste letters in beeld, in pixels van 1080 breed. Op een telefoon van 360 breed is dat een derde. */
 export const LETTER = {waarde: 36, naam: 27, titel: 33, regel: 27, tijd: 46};
 export const STROOK = {links: 64, breed: 640};
@@ -21,14 +23,36 @@ export const STROOK = {links: 64, breed: 640};
 export const naamkanten = (soort: string, b: number, h: number): [number, number][] => soort === 'land'
   ? [[0, 0], [0, 74], [0, -74], [0, 130], [0, -130], [90, 0], [-90, 0], [130, 90], [-130, 90], [130, -90], [-130, -90], [0, 200], [0, -200]]
   : [[b / 2 + 20, 0], [-b / 2 - 20, 0], [0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 14, -h / 2 - 8], [-b / 2 - 14, -h / 2 - 8]];
+/** Een schatting. Films van voor versie 2 van de camera houden die, zodat hun labels niet verschuiven. */
 const breedte = (t: string, maat: number) => t.length * maat * 0.56;
+/** Letterdikte van de labels in het thema NOS, zoals src/geo/GeoLaag.tsx ze zet. De spatie staat daar op het buitenste vlak en is dus voor elke lettermaat hetzelfde aantal pixels. */
+const ZET = {kop: 750, sterk: 650, gewoon: 500, spatie: -0.03 * 0.7 * 16};
+const echtbreed = (tekst: string, maat: number, dikte: number, kolom = false) => tekstbreed(tekst, maat, dikte, ZET.spatie / maat, kolom);
+/**
+ * Alle kanten waar een naam of getal mag staan als de plaatsing alles tegelijk afweegt, met de voorkeur vooraan: eerst tegen de plek
+ * aan, dan aan de andere kant en pas daarna verderop met een dunne lijn. Het midden van het label, gerekend vanaf de plek.
+ */
+export type Kant = {d: [number, number]; lijn?: boolean};
+export const alleKanten = (soort: 'land' | 'stad' | 'getal', b: number, h: number): Kant[] => {
+  const los = (d: [number, number][], lijn?: boolean): Kant[] => d.map((q) => (lijn ? {d: q, lijn} : {d: q}));
+  const schuin: [number, number][] = [[b / 2 + 60, -h / 2 - 50], [-b / 2 - 60, -h / 2 - 50], [b / 2 + 60, h / 2 + 50], [-b / 2 - 60, h / 2 + 50], [0, -h / 2 - 90], [0, h / 2 + 90], [b / 2 + 120, 0], [-b / 2 - 120, 0]];
+  if (soort === 'land') return [...los(naamkanten('land', b, h)), ...los(schuin, true)];
+  if (soort === 'stad') return [...los([...naamkanten('stad', b, h), [b / 2 + 14, h / 2 + 8], [-b / 2 - 14, h / 2 + 8]]), ...los(schuin, true)];
+  return [...los([[0, -h / 2 - 20], [0, h / 2 + 20], [b / 2 + 22, 0], [-b / 2 - 22, 0], [b / 2 + 14, -h / 2 - 12], [-b / 2 - 14, -h / 2 - 12], [b / 2 + 14, h / 2 + 12], [-b / 2 - 14, h / 2 + 12]]), ...los(schuin, true)];
+};
+/** Echte maat van een label op de kaart. */
+export const labelmaat = (q: {tekst: string; boven?: string; klein?: string}): [number, number] => [
+  Math.max(echtbreed(q.tekst, LETTER.waarde, ZET.kop, true), echtbreed(q.boven ?? '', LETTER.naam, ZET.sterk), echtbreed(q.klein ?? '', LETTER.naam, ZET.gewoon)) + 26,
+  (LETTER.waarde + (q.boven ? LETTER.naam : 0) + (q.klein ? LETTER.naam : 0)) * 1.12 + 12,
+];
 
-const maak = (id: string, plaats: Plek, s: [number, number], dekking: number, q: Partial<Geolabel> & {tekst: string}, dy = 0): Geolabel => {
-  const b = Math.max(breedte(q.tekst, LETTER.waarde), breedte(q.boven ?? '', LETTER.naam), breedte(q.klein ?? '', LETTER.naam)) + 26;
-  const h = LETTER.waarde * 1.12 + (q.boven ? LETTER.naam * 1.15 : 0) + (q.klein ? LETTER.naam * 1.15 : 0) + 12;
+const maakLabel = (precies: boolean) => (id: string, plaats: Plek, s: [number, number], dekking: number, q: Partial<Geolabel> & {tekst: string}, dy = 0): Geolabel => {
+  const [eb, eh] = precies ? labelmaat(q) : [0, 0];
+  const b = eb || Math.max(breedte(q.tekst, LETTER.waarde), breedte(q.boven ?? '', LETTER.naam), breedte(q.klein ?? '', LETTER.naam)) + 26;
+  const h = eh || LETTER.waarde * 1.12 + (q.boven ? LETTER.naam * 1.15 : 0) + (q.klein ? LETTER.naam * 1.15 : 0) + 12;
   // Een label mag niet half buiten beeld vallen. Het schuift een stukje mee en blijft bij zijn plek.
   const [x, y] = [Math.min(1080 - 30 - b / 2, Math.max(30 + b / 2, s[0])), s[1] + dy];
-  return {vorm: 'kaart', nadruk: false, ...q, id, plaats, dekking, x, y, doos: [x - b / 2, y - h / 2, x + b / 2, y + h / 2]};
+  return {vorm: 'kaart', nadruk: false, ...q, id, plaats, punt: s, dekking, x, y, doos: [x - b / 2, y - h / 2, x + b / 2, y + h / 2]};
 };
 
 /** Zoveel lager dan het midden staat een getal om net onder het gebied te vallen. Een klein gebied blijft zo zelf te zien. */
@@ -41,8 +65,9 @@ const onder = (vormen: Vorm[], lens: Lens, [naast, midden]: [number, number]) =>
   return laag - midden < 480 ? laag - midden + 46 : 0;
 };
 /** Alle labels van een effect op dit frame. */
-export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, geo: Bestanden): Geolabel[] => {
+export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, geo: Bestanden, precies = false): Geolabel[] => {
   if (f < t.van || f >= t.tot) return [];
+  const maak = maakLabel(precies);
   const k = maakKlaar(t, atlas, geo);
   const {g, d} = t;
   const weg = Math.min(1, Math.max(0, (t.tot - f) / 8));
@@ -63,7 +88,7 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
       const tekst = q.w.waarde === null ? 'No data' : toon(q.w.waarde, d.maat);
       const r = g.soort === 'waarden' && g.vorm === 'symbool' && q.w.waarde ? symboolStraal(q.w.waarde, top, g.maxStraal) : 0;
       // In een grote cirkel past het getal erin. Anders staat het eronder, zodat de cirkel zelf vrij blijft.
-      const past = r > Math.max(breedte(tekst, LETTER.waarde), breedte(q.w.naam, LETTER.naam)) / 2 + 14;
+      const past = r > (precies ? labelmaat({tekst, boven: q.w.naam})[0] - 26 : Math.max(breedte(tekst, LETTER.waarde), breedte(q.w.naam, LETTER.naam))) / 2 + 14;
       const dy = g.soort === 'stromen' ? 66 : g.soort === 'waarden' && g.vorm === 'getal' ? -58 : past ? 0 : r ? r + 48 : g.soort === 'waarden' && g.vorm === 'symbool' ? 62 : 0;
       uit.push(maak(`${d.id}-${q.w.naam}`, q.plaats, s, aan, {boven: q.w.naam, tekst, klein: aard || undefined, nadruk: nu, vorm: past ? 'wit' : 'kaart'}, dy));
     }
@@ -122,7 +147,8 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
     const s = q.waarde && p(v.midden);
     if (s && binnen(s)) uit.push(maak(`stap-${nr}`, v.midden, s, verloop(f, k.stap[nr] + 4, k.stap[nr] + 11) * weg, {tekst: q.waarde!, nadruk: true}, onder(k.vormen, lens, s)));
   }
-  return uit.filter((q) => q.dekking > 0.01);
+  // Met een vaste plaatsing heeft elk label in de film een eigen naam nodig.
+  return uit.filter((q) => q.dekking > 0.01).map((q) => (precies ? {...q, id: `${t.van}-${g.soort}-${q.id}`} : q));
 };
 
 export type Strook = {id: string; titel: string; regel: string; tijd?: string; /** Meetmomenten, met welk er nu geldt. */ momenten?: {namen: string[]; nu: number}; klassen?: {grenzen: string[]; schaal: 'hoofd' | 'tweede' | 'uiteenlopend'; leeg: boolean; eenheid: string}; dekking: number; hoog: number; van: number; tot: number; bron: string};
@@ -146,7 +172,16 @@ export const strookVan = (rij: GeoGetimed[], f: number, vrijVan = 0): Strook | n
   return {id: `${g.soort}-${t.van}`, titel, regel, bron, tijd: stap?.[nr].tijd, momenten: stap && stap.length > 1 ? {namen: stap.map((s) => s.tijd), nu: nr} : undefined, klassen, dekking, van: Math.max(t.van, vrijVan), tot: volgende,
     hoog: 26 + LETTER.titel * 1.2 + (regel ? LETTER.regel * 1.25 : 0) + (bron ? LETTER.regel * 1.25 : 0) + (stap ? LETTER.tijd * 1.2 + (stap.length > 1 ? 24 : 0) : 0) + (klassen ? 74 : 0)};
 };
-export const strookDoos = (s: Strook, boven: number): Doos => [STROOK.links, boven, STROOK.links + Math.min(STROOK.breed, Math.max(breedte(s.titel, LETTER.titel), breedte(s.regel, LETTER.regel), breedte(s.bron, LETTER.regel), s.klassen ? 500 : 0) + 44), boven + s.hoog];
+export const strookDoos = (s: Strook, boven: number, precies = false): Doos => {
+  if (!precies) return geschatteStrook(s, boven);
+  // De strook breekt een te lange regel af. Dan wordt hij hoger.
+  const regels: [string | undefined, number, number, number][] = [[s.tijd, LETTER.tijd, ZET.kop, 1.15], [s.titel, LETTER.titel, ZET.kop, 1.2], [s.regel, LETTER.regel, ZET.sterk, 1.25], [s.bron, LETTER.regel, ZET.gewoon, 1.25]];
+  const maten = regels.flatMap(([t, m, d, h]) => (t ? [{b: echtbreed(t, m, d), h: m * h}] : []));
+  const binnen = STROOK.breed - 45;
+  return [STROOK.links, boven, STROOK.links + Math.min(STROOK.breed, Math.max(...maten.map((m) => m.b), s.klassen ? 460 : 0, s.momenten ? 390 : 0) + 45),
+    boven + 24 + maten.reduce((n, m) => n + m.h * Math.ceil(m.b / binnen), 0) + (s.momenten ? 23 : 0) + (s.klassen ? 64 : 0)];
+};
+const geschatteStrook = (s: Strook, boven: number): Doos => [STROOK.links, boven, STROOK.links + Math.min(STROOK.breed, Math.max(breedte(s.titel, LETTER.titel), breedte(s.regel, LETTER.regel), breedte(s.bron, LETTER.regel), s.klassen ? 500 : 0) + 44), boven + s.hoog];
 
 /** Zo ver schuift een label hooguit weg van zijn plek voordat het beter even wegblijft. */
 const OPZIJ = 150;

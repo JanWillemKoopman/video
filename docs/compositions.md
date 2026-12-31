@@ -137,6 +137,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | Duurt elke plek lang genoeg en is er genoeg leestijd | `kaartruimte.ts` en `ritme.ts` | Ja |
 | Blijft alle tekst binnen de veilige rand en boven de ondertitel | `Bewaker` in `Visuals.tsx`, in het echte beeld | Ja |
 | Ligt de tweede visual nooit over een gezicht, naam of tekst | `Bewaker`, in het echte beeld | Ja |
+| Loopt op het scherm echt niets over een naam of getal heen | `schermcontrole.py`, na de render, zie `docs/camera.md` | Nee, `controle.py` keurt de film dan af |
 | Vraag over herhaling | `overzicht.ts` | Nee |
 | Alle visuals, composities, beeldverhoudingen en beide thema's | `tests/composities.test.ts` | |
 

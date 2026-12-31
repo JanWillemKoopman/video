@@ -29,7 +29,7 @@ in vec3 plek; in vec2 uv; out vec2 v;
 void main(){ v = uv; gl_Position = scherm(draai * plek + schuif); }`;
 const FOTO_F = `#version 300 es
 precision highp float;
-uniform sampler2D foto; uniform float dekking, onthuld; in vec2 v; out vec4 kleur;
+uniform sampler2D foto; uniform float dekking, onthuld, rand; in vec2 v; out vec4 kleur;
 void main(){
   vec4 t = texture(foto, v);
   vec3 k = t.rgb;
@@ -37,7 +37,7 @@ void main(){
   // Zelfde koele, iets donkere toon als de rest van de kaart, zodat koppen leesbaar blijven.
   k = pow(max(mix(vec3(l), k, 1.45), 0.), vec3(.84)) * vec3(.94, .97, .9);
   k *= 1. - .34 * smoothstep(.42, .95, l);
-  vec2 r = smoothstep(vec2(0.), vec2(.12), v) * smoothstep(vec2(0.), vec2(.12), 1. - v);
+  vec2 r = smoothstep(vec2(0.), vec2(rand), v) * smoothstep(vec2(0.), vec2(rand), 1. - v);
   float a = r.x * r.y * t.a * dekking * (onthuld >= 1. ? 1. : 1. - smoothstep(onthuld - .002, onthuld, v.x));
   kleur = vec4(k * a, a);
 }`;
@@ -115,7 +115,8 @@ const net = (gl: WebGL2RenderingContext, p: WebGLProgram, velden: [string, numbe
   return {vao, aantal: index.length};
 };
 
-export const maakGrond = async (gl: WebGL2RenderingContext, lagen: GrondLaag[]) => {
+/** `rand` is het deel van een luchtfoto dat aan elke kant vervaagt. */
+export const maakGrond = async (gl: WebGL2RenderingContext, lagen: GrondLaag[], rand = 0.12) => {
   const foto = programma(gl, FOTO_V, FOTO_F);
   const pand = programma(gl, PAND_V, PAND_F);
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
@@ -197,6 +198,7 @@ export const maakGrond = async (gl: WebGL2RenderingContext, lagen: GrondLaag[]) 
       kijk(foto, l.nul);
       gl.bindTexture(gl.TEXTURE_2D, l.textuur);
       gl.uniform1i(foto.u('foto'), 0);
+      gl.uniform1f(foto.u('rand'), rand);
       gl.uniform1f(foto.u('dekking'), dekking);
       gl.uniform1f(foto.u('onthuld'), onthuld);
       gl.bindVertexArray(l.net.vao);

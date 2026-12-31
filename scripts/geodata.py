@@ -6,6 +6,7 @@ De render leest alleen die bestanden en vraagt nooit iets op bij een kaartserver
     python scripts/geodata.py luchtfoto  <aflevering> <id> --vak west,zuid,oost,noord [--laag 2016_ortho25] [--pixels 2048]
     python scripts/geodata.py satelliet  <aflevering> <id> --vak west,zuid,oost,noord   (scherper beeld van een plek in het buitenland)
     python scripts/geodata.py opname     <aflevering> <id> --vak west,zuid,oost,noord --scene S2C_49QEU_20261224_0_L2A [--zonder-zee]   (één gedateerde dag, voor een plek die zelf verandert)
+    python scripts/geodata.py ruim       <aflevering> <id>   (een ruimer beeld om een opname heen, uit dezelfde opname. Een nieuwe opname krijgt dat vanzelf)
     python scripts/geodata.py gebouwen   <aflevering> <id> --vak west,zuid,oost,noord --adres "Parnassusweg 280, Amsterdam"
     python scripts/geodata.py gemeenten  <aflevering> <id> --namen "Oss,Raalte,Almelo"
     python scripts/geodata.py provincies <aflevering> <id> --namen "Drenthe,Overijssel"
@@ -132,35 +133,93 @@ def luchtfoto(a, dienst=LUCHTFOTO, laag=None, bron=None):
     bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": bron or f"Luchtfoto {re.sub('_.*', '', a.laag).replace('Actueel', 'meest recente opname')}: Beeldmateriaal Nederland via PDOK, CC BY 4.0, https://www.pdok.nl"})
 
 
-def opname(a):
-    """Eén gedateerde Sentinel-2-opname, voor nieuws waarbij de plek zelf verandert. Twee dagen met dezelfde --licht zijn eerlijk te vergelijken."""
+def scenedelen(scene: str):
+    delen = [(s, re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", s)) for s in scene.split(",")]
+    if not all(m for _, m in delen):
+        raise SystemExit("Geef --scene als naam van een L2A-opname, bijvoorbeeld S2C_49QEU_20261224_0_L2A. Zoek met https://earth-search.aws.element84.com/v1.")
+    if len({m.groups()[3:] for _, m in delen}) > 1:
+        raise SystemExit("Alle opnamen in --scene horen van dezelfde dag te zijn. Anders klopt de datum in beeld niet.")
+    return delen
+
+
+def lees_kanaal(delen, naam: str, vak, breed: int, hoog: int):
+    """Eén kleur van een opname, uitgesneden op een vak. Buiten de opname staat nul."""
     import os
     import rasterio
     from rasterio.enums import Resampling
     from rasterio.vrt import WarpedVRT
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
-    w, z, o, n = a.vak
-    delen = [(scene, re.fullmatch(r"S2[ABCD]_(\d{1,2})([A-Z])([A-Z]{2})_(\d{4})(\d\d)(\d\d)_\d_L2A", scene)) for scene in a.scene.split(",")]
-    if not all(m for _, m in delen):
-        raise SystemExit("Geef --scene als naam van een L2A-opname, bijvoorbeeld S2C_49QEU_20261224_0_L2A. Zoek met https://earth-search.aws.element84.com/v1.")
-    if len({m.groups()[3:] for _, m in delen}) > 1:
-        raise SystemExit("Alle opnamen in --scene horen van dezelfde dag te zijn. Anders klopt de datum in beeld niet.")
-    jaar, maand, dag = delen[0][1].groups()[3:]
-    hoog = round(a.pixels * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
-    vorm = rasterio.transform.from_bounds(w, z, o, n, a.pixels, hoog)
+    vorm = rasterio.transform.from_bounds(*vak, breed, hoog)
+    uit = np.zeros((hoog, breed), np.float32)
+    # Ligt de plek op de rand van twee opnamen, dan vult de tweede alleen wat de eerste niet heeft.
+    for scene, m in delen:
+        zone, band, vierkant, jaar, maand, _ = m.groups()
+        with rasterio.open(f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{scene}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=breed, height=hoog, resampling=Resampling.cubic) as v:
+            uit = np.where(uit > 0, uit, v.read(1).astype(np.float32))
+    return uit
 
-    def kanaal(naam):
-        # Ligt de plek op de rand van twee opnamen, dan vult de tweede alleen wat de eerste niet heeft.
-        uit = np.zeros((hoog, a.pixels), np.float32)
-        for scene, m in delen:
-            zone, band, vierkant = m.groups()[:3]
-            with rasterio.open(f"{OPNAMES}/{zone}/{band}/{vierkant}/{jaar}/{int(maand)}/{scene}/{naam}.tif") as r, WarpedVRT(r, crs="EPSG:4326", transform=vorm, width=a.pixels, height=hoog, resampling=Resampling.cubic) as v:
-                uit = np.where(uit > 0, uit, v.read(1).astype(np.float32))
-        return uit
 
+def kleurbeeld(delen, vak, breed: int, licht: float) -> Image.Image:
+    w, z, o, n = vak
+    hoog = round(breed * (n - z) / ((o - w) * math.cos(math.radians((n + z) / 2))))
     with ThreadPoolExecutor(3) as pool:
-        k = np.stack(list(pool.map(kanaal, ("B04", "B03", "B02"))), -1)
-    doek = Image.fromarray((np.clip((k - 40) / a.licht, 0, 1) ** 0.52 * 255).astype(np.uint8))
+        k = np.stack(list(pool.map(lambda naam: lees_kanaal(delen, naam, vak, breed, hoog), ("B04", "B03", "B02"))), -1)
+    return Image.fromarray((np.clip((k - 40) / licht, 0, 1) ** 0.52 * 255).astype(np.uint8))
+
+
+def ruimste_vak(delen, vak):
+    """Het grootste staande vak rond de plek dat helemaal door dezelfde opname gevuld is. Geeft None als er nauwelijks meer is dan het beeld zelf."""
+    w, z, o, n = vak
+    cos = math.cos(math.radians((n + z) / 2))
+    half = 0.75
+    zoek = ((w + o) / 2 - half / cos, (z + n) / 2 - half, (w + o) / 2 + half / cos, (z + n) / 2 + half)
+    N = 600
+    # Diep water kan in één kleur nul zijn. Een echt gat is in blauw én groen leeg en groter dan een spikkel.
+    vol = np.maximum(lees_kanaal(delen, "B02", zoek, N, N), lees_kanaal(delen, "B03", zoek, N, N)) > 0
+    vol = np.asarray(Image.fromarray(vol.astype(np.uint8) * 255).filter(ImageFilter.MedianFilter(5))) > 0
+    leeg = np.pad(np.cumsum(np.cumsum(~vol, 0), 1), ((1, 0), (1, 0)))
+    x, y = (lambda lon: (lon - zoek[0]) / (zoek[2] - zoek[0]) * N), (lambda lat: (zoek[3] - lat) / (zoek[3] - zoek[1]) * N)
+    binnen = (x(w), y(n), x(o), y(z))
+    for hoog in range(N, 0, -10):
+        breed = hoog * 9 // 16
+        plekken = [(abs(i + breed / 2 - N / 2) + abs(j + hoog / 2 - N / 2), i, j) for i in range(0, N - breed + 1, 5) for j in range(0, N - hoog + 1, 5)
+                   if i <= binnen[0] and j <= binnen[1] and i + breed >= binnen[2] and j + hoog >= binnen[3]
+                   and leeg[j + hoog, i + breed] - leeg[j, i + breed] - leeg[j + hoog, i] + leeg[j, i] == 0]
+        if plekken:
+            _, i, j = min(plekken)
+            lon, lat = (lambda v: zoek[0] + v / N * (zoek[2] - zoek[0])), (lambda v: zoek[3] - v / N * (zoek[3] - zoek[1]))
+            ruim = [round(v, 4) for v in (lon(i), lat(j + hoog), lon(i + breed), lat(j))]
+            return ruim if (ruim[3] - ruim[1]) > 1.4 * (n - z) else None
+    return None
+
+
+def leg_ruim(a, delen, vak, licht: float) -> dict:
+    """Legt om het beeld heen een ruimer beeld uit dezelfde opname. Zo houdt de camera bij het in- en uitzoomen langer echt satellietbeeld onder zich, zonder rand en zonder een andere dag."""
+    ruim = ruimste_vak(delen, vak)
+    if not ruim:
+        print("Geen ruimer beeld, want de opname houdt hier op. De film lost het beeld op tijd op in de gewone kaart.")
+        return {}
+    bestand = f"{a.id}-ruim.webp"
+    kleurbeeld(delen, ruim, 1600, licht).save(BASIS / "public" / "geo" / a.aflevering / bestand, quality=82, method=4)
+    return {"ruim": {"bestand": bestand, "vak": ruim}}
+
+
+def ruim(a):
+    """Voegt het ruimere beeld toe aan een gedateerde opname die er al is. De opname zelf verandert niet."""
+    pad = BASIS / "public" / "geo" / a.aflevering / f"{a.id}.json"
+    d = json.loads(pad.read_text(encoding="utf-8"))
+    scene = re.search(r"opname (\S+?),? https", d["bron"])
+    if not scene:
+        raise SystemExit("Dit beeld is geen gedateerde Sentinel-2-opname, dus er is geen ruimer beeld van dezelfde dag.")
+    bewaar(a, {**d, **leg_ruim(a, scenedelen(scene[1]), d["vak"], a.licht)})
+
+
+def opname(a):
+    """Eén gedateerde Sentinel-2-opname, voor nieuws waarbij de plek zelf verandert. Twee dagen met dezelfde --licht zijn eerlijk te vergelijken."""
+    delen = scenedelen(a.scene)
+    jaar, maand, dag = delen[0][1].groups()[3:]
+    doek = kleurbeeld(delen, a.vak, a.pixels, a.licht)
+    hoog = doek.height
     if a.zonder_zee:
         # Alleen het grootste lichte vlak blijft over, met een lagune erin. Open zee en losse wolken worden doorzichtig, het vlak zelf verandert niet.
         from rasterio.features import rasterize, shapes
@@ -173,7 +232,7 @@ def opname(a):
     pad = BASIS / "public" / "geo" / a.aflevering / f"{a.id}.webp"
     pad.parent.mkdir(parents=True, exist_ok=True)
     doek.save(pad, quality=88, method=4)
-    bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": f"Satellietbeeld {int(dag)}-{int(maand)}-{jaar}: bevat bewerkte Copernicus Sentinel-gegevens {jaar}, opname {a.scene}, https://dataspace.copernicus.eu"})
+    bewaar(a, {"soort": "luchtfoto", "bestand": f"{a.id}.webp", "vak": a.vak, "bron": f"Satellietbeeld {int(dag)}-{int(maand)}-{jaar}: bevat bewerkte Copernicus Sentinel-gegevens {jaar}, opname {a.scene}, https://dataspace.copernicus.eu", **({} if a.zonder_zee else leg_ruim(a, delen, a.vak, a.licht))})
 
 
 def zoek_adres(tekst: str) -> list[dict]:
@@ -601,7 +660,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="wat", required=True)
     vak = lambda t: [float(x) for x in t.split(",")]
-    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("opname", opname), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn), ("zeeroute", zeeroute), ("vlak", vlak), ("geojson", geojson), ("bevingen", bevingen), ("betwist", betwist)):
+    for naam, doe in (("luchtfoto", luchtfoto), ("satelliet", satelliet), ("opname", opname), ("ruim", ruim), ("gebouwen", gebouwen), ("gemeenten", gemeenten), ("provincies", gemeenten), ("spoor", spoor), ("verbinding", verbinding), ("lijn", lijn), ("zeeroute", zeeroute), ("vlak", vlak), ("geojson", geojson), ("bevingen", bevingen), ("betwist", betwist)):
         o = s.add_parser(naam)
         o.set_defaults(doe=doe)
         o.add_argument("aflevering")
@@ -616,6 +675,8 @@ def main():
             o.add_argument("--scene", required=True, help="een of meer opnamen van dezelfde dag, met komma's")
             o.add_argument("--licht", type=float, default=5960, help="helderheid die wit wordt, houd hem gelijk bij twee dagen die je vergelijkt")
             o.add_argument("--zonder-zee", action="store_true", help="open zee wordt doorzichtig, voor een eiland of rif")
+        if naam == "ruim":
+            o.add_argument("--licht", type=float, default=5960, help="dezelfde helderheid als bij de opname zelf")
         if naam == "gebouwen":
             o.add_argument("--adres", required=True)
         if naam in ("gemeenten", "provincies"):

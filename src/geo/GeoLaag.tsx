@@ -6,7 +6,8 @@ import type {Lens} from '../kaart/projectie.ts';
 import {BREED, HOOG} from '../maten.ts';
 import type {Plan} from '../plan.ts';
 import type {Stijl} from '../visuals/stijl.ts';
-import {alleLabels, LETTER, STROOK, strookVan} from './labels.ts';
+import {alleLabels, labelsVan, LETTER, STROOK, strookVan} from './labels.ts';
+import {gezetteLabels, type Geoplan} from './plaatsing.ts';
 import type {Bestanden} from './plan.ts';
 import {kleurschaal, tekenGeo} from './teken.ts';
 
@@ -28,18 +29,23 @@ export const GeoKaart: React.FC<Props & {penseel: Penseel; levend?: boolean}> = 
 };
 
 /** De getallen en namen bij een effect, en de strook met titel, tijd, zekerheid en bron. */
-export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: (f: number) => number}> = ({scenes, lens, atlas, geo, stijl, vrijVan}) => {
+export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: (f: number) => number; /** De vaste plekken van de getallen, als namen en getallen samen zijn geplaatst. */ geoplan?: Geoplan}> = ({scenes, lens, atlas, geo, stijl, vrijVan, geoplan}) => {
   const f = useCurrentFrame();
   const {letter, kleur} = stijl;
   const rij = useMemo(() => scenes.flatMap((s) => s.geo), [scenes]);
-  const labels = alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan(f)).reverse();
+  const labels = geoplan ? gezetteLabels(rij.flatMap((t) => labelsVan(t, f, lens, atlas, geo, true)), geoplan, f) : alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan(f)).reverse();
   const s = strookVan(rij, f, vrijVan(f));
   const tint = s?.klassen && kleurschaal(stijl, s.klassen.schaal, s.klassen.grenzen.length + 1);
   const tekst = {fontFamily: letter.familie, letterSpacing: `${letter.spatie * 0.7}em`};
   return (
     <>
+      {labels.some((l) => l.lijn) && (
+        <svg width={BREED} height={HOOG} style={{position: 'absolute', left: 0, top: 0}}>
+          {labels.map((l) => l.lijn && <g key={l.id} opacity={l.dekking}><line x1={l.lijn[0]} y1={l.lijn[1]} x2={l.lijn[2]} y2={l.lijn[3]} stroke={kleur.tekst} strokeWidth={2.5} /><circle cx={l.lijn[0]} cy={l.lijn[1]} r={5} fill={kleur.tekst} /></g>)}
+        </svg>
+      )}
       {labels.map((l) => (
-        <div key={l.id} style={{...tekst, position: 'absolute', left: l.x, top: l.y, transform: 'translate(-50%,-50%)', opacity: l.dekking, whiteSpace: 'nowrap', textAlign: 'center', lineHeight: 1.12,
+        <div key={l.id} data-meet={`getal|${l.boven ? `${l.boven} ` : ''}${l.tekst}`} style={{...tekst, position: 'absolute', left: l.x, top: l.y, transform: 'translate(-50%,-50%)', opacity: l.dekking, whiteSpace: 'nowrap', textAlign: 'center', lineHeight: 1.12,
           ...(l.vorm === 'kaart' ? {background: l.nadruk ? kleur.accent : kleur.vlak, color: l.nadruk ? kleur.opAccent : kleur.tekst, padding: '5px 13px 7px', borderRadius: stijl.radius, boxShadow: '0 3px 10px rgba(32,44,56,.2)'} : {color: '#FFFFFF', textShadow: '0 1px 4px rgba(40,8,8,.45)'})}}>
           {l.boven && <div style={{fontSize: LETTER.naam, fontWeight: letter.sterk}}>{l.boven}</div>}
           <div style={{fontSize: LETTER.waarde, fontWeight: letter.kop, fontVariantNumeric: 'tabular-nums'}}>{l.tekst}</div>
@@ -47,7 +53,7 @@ export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, w
         </div>
       ))}
       {s && (
-        <div style={{...tekst, position: 'absolute', left: STROOK.links, top: stijl.vak.strook, maxWidth: STROOK.breed, opacity: s.dekking, background: kleur.vlak, color: kleur.tekst, padding: '11px 20px 13px 18px', borderLeft: `7px solid ${kleur.accent}`, boxShadow: '0 4px 14px rgba(32,44,56,.18)', boxSizing: 'border-box'}}>
+        <div data-meet={`strook|${s.titel}`} style={{...tekst, position: 'absolute', left: STROOK.links, top: stijl.vak.strook, maxWidth: STROOK.breed, opacity: s.dekking, background: kleur.vlak, color: kleur.tekst, padding: '11px 20px 13px 18px', borderLeft: `7px solid ${kleur.accent}`, boxShadow: '0 4px 14px rgba(32,44,56,.18)', boxSizing: 'border-box'}}>
           {s.tijd && <div style={{fontSize: LETTER.tijd, fontWeight: letter.kop, lineHeight: 1.15, fontVariantNumeric: 'tabular-nums'}}>{s.tijd}</div>}
           {s.momenten && (
             <div style={{display: 'flex', gap: 7, margin: '5px 0 9px'}}>

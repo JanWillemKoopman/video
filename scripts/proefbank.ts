@@ -42,7 +42,7 @@ export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart'
   const serveUrl = await bundle({entryPoint: 'src/index.ts'});
   // De bundel is een kopie van heel public/. Zonder opruimen loopt de schijf vol.
   process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));
-  const inputProps = {naam, theme, zones, diagnose, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
+  const inputProps = {naam, theme, zones, diagnose, meting: false, proef: {grond, ondertitel}, aflevering: null, tijdlijn: null, reeksen: {}, beelden: {}, geo: {}};
   const puppeteerInstance = await openBrowser('chrome', {chromiumOptions, browserExecutable});
   const gedeeld = {serveUrl, inputProps, puppeteerInstance, chromiumOptions, browserExecutable, timeoutInMilliseconds: 90000};
   const composition = await selectComposition({...gedeeld, id: 'Nieuwsaflevering'});
@@ -53,7 +53,13 @@ export const openProefbank = async ({naam, theme, zones = false, grond = 'kaart'
         for (let i = volgende++; i < rij.length; i = volgende++) await renderStill({...gedeeld, composition, frame: rij[i].frame, output: rij[i].uit, imageFormat: 'png'});
       }));
     },
-    film: (uit: string, frames: number, van = 0) => renderMedia({...gedeeld, composition, codec: 'h264', crf: 20, concurrency: 4, outputLocation: uit, frameRange: [van, van + frames - 1]}),
+    /** Met `meting` komt naast de film een bestand waarin staat waar alles echt op het scherm stond, voor scripts/schermcontrole.py. */
+    film: async (uit: string, frames: number, van = 0, {meting, scale = 1}: {meting?: string; scale?: number} = {}) => {
+      const gemeten: Record<string, unknown> = {};
+      await renderMedia({...gedeeld, inputProps: {...inputProps, meting: !!meting}, composition: {...composition, props: {...composition.props, meting: !!meting}}, codec: 'h264', crf: 20, concurrency: 4, scale, outputLocation: uit, frameRange: [van, van + frames - 1],
+        onBrowserLog: ({text}) => { if (text.startsWith('MEET ')) { const [f, rij] = JSON.parse(text.slice(5)) as [number, unknown]; gemeten[f] = rij; } }});
+      if (meting) writeFileSync(meting, JSON.stringify({naam, van, tot: van + frames, fps: composition.fps, bewust: [], frames: gemeten}));
+    },
     sluit: async () => {
       await puppeteerInstance.close({silent: true});
       rmSync(`public/werk/${naam}`, {recursive: true, force: true});

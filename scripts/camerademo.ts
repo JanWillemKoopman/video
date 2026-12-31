@@ -9,16 +9,18 @@
  *   node scripts/camerademo.ts --keur               (alleen rekenen en controleren, zonder beeld)
  */
 import {cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {afleveringSchema, type Aflevering, type Beeld, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerCamera} from '../src/camera/controle.ts';
 import {berekenCamera} from '../src/camera/plan.ts';
 import {CAMERAVERSIE} from '../src/camera/soorten.ts';
+import {controleerLabels} from '../src/themas/nos/labelcontrole.ts';
 import type {Bestanden} from '../src/geo/plan.ts';
 import {FPS} from '../src/maten.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
-import {CAMERAVOORBEELDEN, type Cameravoorbeeld} from './camerademo-voorbeelden.ts';
+import {CAMERAVOORBEELDEN, LABELVOORBEELDEN, type Cameravoorbeeld} from './camerademo-voorbeelden.ts';
 import {keurKaart, leesAtlas} from './geocontrole.ts';
 import {blad, ff, maakKlok, openProefbank, opschrift, zetKlaar} from './proefbank.ts';
 
@@ -43,14 +45,15 @@ export const maakDemo = (naam: string, rij: Cameravoorbeeld[], beelden: Record<s
   const camera = berekenCamera({a: afleveringSchema.parse(ruw), ...inv});
   ruw.scenes.forEach((s, i) => { s.camera = camera[i]; });
   const aflevering: Aflevering = afleveringSchema.parse(ruw);
-  return {aflevering, tijdlijn, controle: controleerCamera({a: aflevering, ...inv})};
+  return {aflevering, tijdlijn, controle: controleerCamera({a: aflevering, ...inv}), labels: controleerLabels(aflevering, tijdlijn, inv.atlas, geo, beelden)!};
 };
 
 const hoofd = async () => {
-  const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/camerademo'}, film: {type: 'boolean', default: false}, keur: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}}});
+  const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/camerademo'}, film: {type: 'boolean', default: false}, keur: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}, set: {type: 'string', default: 'camera'}, schaal: {type: 'string', default: '1'}}});
+  const SET = values.set === 'labels' ? LABELVOORBEELDEN : CAMERAVOORBEELDEN;
   const wens = values.soort?.split(',');
-  const rij = CAMERAVOORBEELDEN.filter((d) => !wens || wens.includes(d.id));
-  if (!rij.length) throw new Error(`Geen voorbeeld gevonden. Kies uit ${CAMERAVOORBEELDEN.map((d) => d.id).join(', ')}.`);
+  const rij = SET.filter((d) => !wens || wens.includes(d.id));
+  if (!rij.length) throw new Error(`Geen voorbeeld gevonden. Kies uit ${SET.map((d) => d.id).join(', ')}.`);
   const NAAM = `camerademo-${process.pid}`;
   for (const m of ['werk', 'geo']) mkdirSync(`public/${m}/${NAAM}`, {recursive: true});
   process.on('exit', () => { for (const m of ['werk', 'geo']) rmSync(`public/${m}/${NAAM}`, {recursive: true, force: true}); });
@@ -64,7 +67,7 @@ const hoofd = async () => {
     if (b.vrijstaand) cpSync(`${van}/${b.vrijstaand.bestand}`, `public/werk/${NAAM}/${id}-vrij.png`);
     return [id, {...deel, pad: `werk/${NAAM}/${id}.jpg`, ...(b.vrijstaand ? {vrij: {pad: `werk/${NAAM}/${id}-vrij.png`, vak: b.vrijstaand.vak}} : {})}];
   }));
-  const {aflevering, tijdlijn, controle} = maakDemo(NAAM, rij, beelden);
+  const {aflevering, tijdlijn, controle, labels} = maakDemo(NAAM, rij, beelden);
   const kaart = keurKaart(NAAM, aflevering, tijdlijn, VAKKEN.NOS, beelden);
   const cams = aflevering.scenes.map((s) => [...new Set(s.camera.flatMap((c) => c.berekend!.cam))].sort());
   const regels = ['| Voorbeeld | Wat het test | Camera | Mogelijkheden | Oordeel |', '| --- | --- | --- | --- | --- |', ...rij.map((d, i) => {
@@ -74,7 +77,7 @@ const hoofd = async () => {
   mkdirSync(values.uit, {recursive: true});
   if (!wens) writeFileSync(`${values.uit}/overzicht.md`, `${regels.join('\n')}\n`);
   console.log(regels.slice(2).join('\n'));
-  for (const m of [...controle.uitslag.fouten.map((x) => `CAMERA ${x}`), ...kaart.fouten.map((x) => `KAART ${x}`), ...controle.uitslag.waarschuwingen.map((x) => `LET OP ${x}`), ...controle.uitslag.suggesties.map((x) => `SUGGESTIE ${x}`)]) console.log(m);
+  for (const m of [...controle.uitslag.fouten.map((x) => `CAMERA ${x}`), ...kaart.fouten.map((x) => `KAART ${x}`), ...labels.fouten.map((x) => `LABEL ${x}`), ...labels.waarschuwingen.map((x) => `LET OP ${x}`), ...controle.uitslag.waarschuwingen.map((x) => `LET OP ${x}`), ...controle.uitslag.suggesties.map((x) => `SUGGESTIE ${x}`)]) console.log(m);
   if (values.keur) return;
   ff('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', String(tijdlijn.duur), '-c:a', 'pcm_s16le', `public/werk/${NAAM}/stil.wav`);
   zetKlaar(NAAM, aflevering, tijdlijn, beelden);
@@ -82,8 +85,12 @@ const hoofd = async () => {
   const onder = (i: number) => cams[i].join(' ');
   const staart = values.diagnose ? '-diagnose' : '';
   if (values.film) {
-    const [ruw, uit] = [`${values.uit}/ruw-${process.pid}.mp4`, `${values.uit}/camerademo${staart}.mp4`];
-    await bank.film(ruw, Math.floor(tijdlijn.scenes.at(-1)!.zinnen[0].eind * FPS));
+    const naam = `${values.set}demo${staart}`;
+    const [ruw, uit, meting] = [`${values.uit}/ruw-${process.pid}.mp4`, `${values.uit}/${naam}.mp4`, `${values.uit}/${naam}-meting.json`];
+    await bank.film(ruw, Math.floor(tijdlijn.scenes.at(-1)!.zinnen[0].eind * FPS), 0, {meting, scale: Number(values.schaal)});
+    // De controle kijkt naar de film zonder opschrift, want dat hoort niet bij wat er getest wordt.
+    console.log(spawnSync('python3', ['scripts/schermcontrole.py', '--film', ruw, meting], {encoding: 'utf8'}).stdout);
+    rij.forEach((d, i) => console.log(`${tijdlijn.scenes[i].begin.toFixed(1)} s  ${d.naam}`));
     ff('-i', ruw, '-vf', rij.map((d, i) => opschrift(d.naam, onder(i), `:enable='between(t,${tijdlijn.scenes[i].begin + (i ? 0.3 : 0)},${tijdlijn.scenes[i].eind - 0.05})'`)).join(','), '-an', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', uit);
     rmSync(ruw);
     console.log(uit);

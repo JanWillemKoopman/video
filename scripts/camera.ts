@@ -14,6 +14,7 @@ import {parseArgs} from 'node:util';
 import {afleveringSchema, type Aflevering, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerCamera} from '../src/camera/controle.ts';
 import {berekenCamera, verhuisGeluid} from '../src/camera/plan.ts';
+import {controleerLabels} from '../src/themas/nos/labelcontrole.ts';
 import {CAMERAS, CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
 import type {Beelden} from '../src/visuals/kaartruimte.ts';
@@ -56,7 +57,7 @@ const hoofd = () => {
       if (JSON.stringify(oud) !== JSON.stringify(ruw.scenes[i].geluiden)) console.log(`${ruw.scenes[i].id}: het geluid van de camera gaat mee naar ${ruw.scenes[i].geluiden.map((g: {bij: string}) => `"${g.bij}"`).join(', ') || 'geen enkele beweging, dus het vervalt'}`);
     });
     a = afleveringSchema.parse(JSON.parse(JSON.stringify(ruw)));
-    ruw.cameravoering = {versie: CAMERAVERSIE, sleutel: sleutelVan(a, t, beelden, inv.geo)};
+    ruw.cameravoering = {versie: a.cameravoering!.versie, sleutel: sleutelVan(a, t, beelden, inv.geo)};
     a.cameravoering = ruw.cameravoering;
     if (!values.droog) schrijfPrecies(pad, ruw);
   }
@@ -68,6 +69,9 @@ const hoofd = () => {
   const {uitslag, meting} = controleerCamera({a, ...inv});
   console.log(`\nKern vrij en groot genoeg in ${Math.round(meting.goed * 100)}% van de rusttijd, langste dip ${meting.dip.toFixed(1)} s, ${meting.bewegingen} bewegingen.`);
   for (const [soort, rij] of [['FOUT', uitslag.fouten], ['WAARSCHUWING', uitslag.waarschuwingen], ['SUGGESTIE', uitslag.suggesties]] as const) for (const m of rij) console.log(`${soort} ${m}`);
-  if (uitslag.fouten.length && values.controle && a.cameravoering) process.exitCode = 1;
+  const namen = controleerLabels(a, t, inv.atlas, inv.geo, beelden);
+  for (const m of namen?.fouten ?? []) console.log(`FOUT ${m}`);
+  for (const m of namen?.waarschuwingen ?? []) console.log(`WAARSCHUWING ${m}`);
+  if ((uitslag.fouten.length || namen?.fouten.length) && values.controle && a.cameravoering) process.exitCode = 1;
 };
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) hoofd();

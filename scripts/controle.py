@@ -143,6 +143,16 @@ if (BASIS / "public" / "werk" / naam / "geluid.json").exists():
     toets(klopt, f"stem blijft bij elk woord minstens {MARGE} dB boven de accenten" if klopt else f"een accent zit te dicht op een woord, de grens is {MARGE} dB")
     regels += ["     " + r for r in per_accent]
     regels.append("LET OP meten is geen luisteren. Laat iemand het karakter en de zachte woorden rond elk accent beoordelen")
+if aflevering.get("cameravoering"):
+    # Los van de camera en de plaatsing: wat stond er echt op het scherm? Zie scripts/schermcontrole.py.
+    from schermcontrole import keur
+    scherm = keur(naam, uit, bestand)
+    if scherm is None:
+        toets(aflevering["cameravoering"]["versie"] < 2, "geen meting van het scherm, want deze film is van voor die controle" if aflevering["cameravoering"]["versie"] < 2 else "er is geen meting van het scherm, render de hele film opnieuw")
+    else:
+        fouten = [r for r in scherm if r[0] == "FOUT"]
+        toets(not fouten, "labels, beelden en satellietranden zitten elkaar op het scherm niet in de weg" if not fouten else f"{len(fouten)} keer zit er op het scherm iets in de weg")
+        regels += [f"     {e} {b:.1f} s, {d:.1f} s lang, {t}" for e, b, d, t in scherm]
 toets((uit / f"{bestand}-voice-over.wav").exists(), "losse voice-over aanwezig")
 
 verslag = "\n".join([f"Controle van {film.name}", *regels, "", "Alles klopt." if goed else "Er zijn fouten gevonden."])

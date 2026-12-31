@@ -21,7 +21,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
 | 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
-| 2C.1 | Automatische camera en uitsnede | Getest met `2026-12-30-wereldweek-v4`. Wacht op het oordeel van de gebruiker |
+| 2C.1 | Automatische camera en uitsnede | Architectuur en richting goedgekeurd door de gebruiker op 31 december 2026. Afgerond met een ronde voor labels, satellietovergangen en een controle op het scherm, getest met `2026-12-30-wereldweek-v5` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepland. Wacht op de start door de gebruiker |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepland |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepland |
@@ -133,6 +133,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Gerealiseerd.** Zestien mogelijkheden met drie technieken, een camera die rekent met de echte plek en maat van elke visual, vier niveaus van belang, een controle over de hele film, een technische weergave en een demonstratie met twaalf nieuwe situaties. Alles staat in `docs/camera.md`, het verslag in `docs/praktijktest-2c1-2026-12-30.md`.
 - **Keuzes.** De camera wordt vooraf uitgerekend en in de aflevering vastgelegd, zodat de render niets kiest. Oude films houden tot op het frame hun eigen camera, bewaakt door een test. Een beweging kost punten, zodat stilstaan de gewone keuze is.
+- **Afronding.** Na het oordeel van de gebruiker op v4. Namen en getallen worden samen geplaatst en raken elkaar niet meer, een satellietbeeld lost op voordat zijn rand in beeld komt en een losse controle kijkt naar het gerenderde scherm. Verslag onderaan `docs/praktijktest-2c1-2026-12-30.md`.
 - **Beperkingen.** De camera volgt geen bewegend voorwerp en kiest zelf geen andere compositie, hij noemt er alleen een. Of een beweging mooi is, blijft een oordeel van de kijker.
 
 - **Klein punt met voorrang.** Getekende raketten en vliegtuigen krijgen nog geen label Schematic, routes wel.
