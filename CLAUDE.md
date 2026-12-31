@@ -49,6 +49,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is é�
 | `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
 | `docs/basisformat-2026-12-30.md` | Hoe het vaste format is vastgelegd, wat er veranderde, de meting van de uitspraak en het advies vóór fase 2C |
 | `docs/praktijktest-2c1-2026-12-30.md` | De praktijktest van de automatische camera, met de vergelijking met de handcamera, de afronding met labels en satellietovergangen en het advies voor fase 2C.2 |
+| `docs/mvp4-praktijktest-2.md` | Praktijktest 2 van MVP 4, met de productietijd, het tokenverbruik, de beperkingen en drie verbeteringen |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
