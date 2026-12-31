@@ -1,0 +1,148 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 2,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2026-12-24",
+  "periode": {
+    "van": "2026-12-18",
+    "tot": "2026-12-24"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2026-12-24",
+    "opdracht": "",
+    "bereik": "wereld"
+  },
+  "cameravoering": {
+    "versie": 2
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.9,
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "18–24 December 2026",
+    "zegt": "The world this week.",
+    "direct": 0.95,
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "bericht-1",
+      "kop": "",
+      "kernclaim": "",
+      "keuze": {
+        "door": "claude"
+      },
+      "wissel": {
+        "plek": "",
+        "kop": ""
+      },
+      "bronnen": [],
+      "zinnen": [],
+      "camera": [],
+      "visuals": []
+    },
+    {
+      "id": "bericht-2",
+      "kop": "",
+      "kernclaim": "",
+      "keuze": {
+        "door": "claude"
+      },
+      "wissel": {
+        "plek": "",
+        "kop": ""
+      },
+      "bronnen": [],
+      "zinnen": [],
+      "camera": [],
+      "visuals": []
+    },
+    {
+      "id": "bericht-3",
+      "kop": "",
+      "kernclaim": "",
+      "keuze": {
+        "door": "claude"
+      },
+      "wissel": {
+        "plek": "",
+        "kop": ""
+      },
+      "bronnen": [],
+      "zinnen": [],
+      "camera": [],
+      "visuals": []
+    },
+    {
+      "id": "bericht-4",
+      "kop": "",
+      "kernclaim": "",
+      "keuze": {
+        "door": "claude"
+      },
+      "wissel": {
+        "plek": "",
+        "kop": ""
+      },
+      "bronnen": [],
+      "zinnen": [
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Follow for the next one."
+        }
+      ],
+      "camera": [],
+      "visuals": []
+    }
+  ]
+}
