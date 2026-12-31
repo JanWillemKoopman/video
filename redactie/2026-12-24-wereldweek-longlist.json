@@ -1,0 +1,580 @@
+{
+ "van": "2026-12-18",
+ "tot": "2026-12-24",
+ "vastgelegd": "2026-12-31T16:06:32+01:00",
+ "prominentie": "telling van ongeveer 3.300 koppen in de dagarchieven van 18 tot en met 24 december bij Al Jazeera, The Guardian, The New York Times, Euronews, Tagesschau en The Times of India. Oekraïne 88 koppen bij 5 redacties, Iran en Hormuz 81 bij 6, Israël 58 bij 5, Libanon 55 bij 5, Gaza 45 bij 4, El Niño en overstromingen 38 bij 5, China en chips 36 bij 5, Servië 31 bij 5, Cuba 23 bij 4 en de VN-chef 20 bij 5. Al Jazeera weegt zwaar door in het Midden-Oosten en van The Times of India kwamen maar 43 koppen mee, dus het aantal redacties telde naast het aantal koppen. Aangevuld met Democracy Now, UN News, SCMP, CBS en de dagoverzichten van Wikipedia als controle op vergeten onderwerpen.",
+ "gekozen": [
+  "oekraine",
+  "iran",
+  "israel",
+  "elnino"
+ ],
+ "kandidaten": [
+  {
+   "id": "oekraine",
+   "onderwerp": "Eerste kerstbestand in Oekraïne begint uren na dodelijke Russische aanvallen",
+   "datum": "2026-12-24",
+   "nieuw": "Op 23 december vielen bij Russische aanvallen op onder meer Kyiv en Zaporizja minstens 17 doden. Die nacht begon het eerste van drie bestanden van 48 uur. Eerder in de week raakte Oekraïne tweemaal de brug van Kertsj, waarna Rusland het treinverkeer stillegde.",
+   "relevantie": "De grootste oorlog in Europa, met Amerikaanse bemiddeling en een oproep van Europese leiders om het bestand door te trekken.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/24/ukraine-and-allies-call-on-russia-to-extend-christmas-truce-into-january"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 9,
+    "prominentie": 10,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 9
+   },
+   "reden": "Meeste koppen van de week, 88 in 5 redacties, en een echte verandering binnen de week."
+  },
+  {
+   "id": "iran",
+   "onderwerp": "Recordaantal schepen geraakt bij de Straat van Hormuz terwijl Iran en de VS elkaar blijven bestoken",
+   "datum": "2026-12-23",
+   "nieuw": "Op 16 december werden er meer schepen op een dag geraakt dan ooit in deze oorlog. In de week erna gingen de aanvallen door, doodde een drone in Irak drie Iraniërs, claimde Iran een aanval op een Amerikaanse basis in Koeweit en zei het dat opnieuw tankers op mijnen liepen.",
+   "relevantie": "De belangrijkste olieroute ter wereld en het risico dat de oorlog tussen de VS en Iran weer openbreekt.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/23/irgc-says-three-tankers-exploded-after-hitting-mines-in-hormuz"
+    },
+    {
+     "uitgever": "Seatrade Maritime",
+     "url": "https://www.seatrade-maritime.com/security/flurry-of-attacks-may-mark-record-day-in-middle-east-conflict"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 10,
+    "impact": 7,
+    "prominentie": 9,
+    "gevolgen": 9,
+    "nieuw": 8,
+    "publiek": 10
+   },
+   "reden": "81 koppen in 6 redacties, elke dag van de week nieuws en gevolgen voor de olieprijs overal."
+  },
+  {
+   "id": "israel",
+   "onderwerp": "Rellen tegen de nieuwe Israëlische regering, premier Eisenkot voor het eerst bij Trump",
+   "datum": "2026-12-22",
+   "nieuw": "Op 19 december was in Tel Aviv de grootste betoging tot nu toe tegen de regering die Netanyahu verving, met tientallen gewonden. Op 22 december ontmoette premier Eisenkot Trump, die Israël steun gaf voor actie tegen Hamas en zei geen plan voor Iran te hebben.",
+   "relevantie": "Bepaalt wat er met Gaza, Hamas en de oorlog met Iran gebeurt.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/20/thousands-join-israels-biggest-protest-yet-against-new-government"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured"
+    },
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 6,
+    "prominentie": 9,
+    "gevolgen": 7,
+    "nieuw": 8,
+    "publiek": 7
+   },
+   "reden": "58 koppen in 5 redacties, de derde plek in de telling, met een nieuwe machtsverdeling in Israël."
+  },
+  {
+   "id": "elnino",
+   "onderwerp": "El Niño veroorzaakt dodelijke overstromingen en modderstromen in Zuid-Amerika",
+   "datum": "2026-12-23",
+   "nieuw": "In één week vielen er tientallen doden door modderstromen in Peru en overstromingen in Ecuador, riep Paraguay de noodtoestand uit en raakten mijnwerkers in Bolivia opgesloten. Zij zijn op 23 en 24 december gered.",
+   "relevantie": "De WMO noemt deze El Niño uitzonderlijk sterk, met een piek rond januari en gevolgen in de hele wereld.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/23/record-el-nino-unleashes-deadly-south-american-floods-ahead-of-holidays"
+    },
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground"
+    },
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/ausland/amerika/el-nino-auswirkungen-100.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 5,
+    "impact": 9,
+    "prominentie": 7,
+    "gevolgen": 8,
+    "nieuw": 8,
+    "publiek": 8
+   },
+   "reden": "38 koppen in 5 redacties en honderdduizenden getroffenen in minstens vijf landen tegelijk."
+  },
+  {
+   "id": "un",
+   "onderwerp": "VN krijgt voor het eerst sinds 1961 een tijdelijke chef omdat landen het niet eens worden",
+   "datum": "2026-12-23",
+   "nieuw": "De Veiligheidsraad faalde elf keer en droeg op 21 december Catherine Pollard voor. De Algemene Vergadering benoemde haar op 23 december voor twee maanden.",
+   "relevantie": "Laat zien hoe verdeeld de grote machten zijn, op het moment dat er veel oorlogen lopen.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general"
+    },
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/ausland/amerika/un-versammlung-pollard-100.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 4,
+    "prominentie": 6,
+    "gevolgen": 8,
+    "nieuw": 9,
+    "publiek": 7
+   },
+   "reden": "Historisch en in alle vijf de redacties, maar met 20 koppen kleiner gebracht en zonder direct gevolg voor veel mensen."
+  },
+  {
+   "id": "gaza",
+   "onderwerp": "Baby's sterven door kou in Gaza terwijl hulp wordt tegengehouden",
+   "datum": "2026-12-22",
+   "nieuw": "Minstens vijf baby's stierven deze winter aan onderkoeling. Volgens de VN houdt ook de nieuwe Israëlische regering goederen tegen. Een Franse minister bezocht de grens.",
+   "relevantie": "Een van de meest gevolgde humanitaire crises ter wereld.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/22/israel-gaza-aid-blockade-un-hypothermia-cold-children"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/20/fourth-infant-dies-from-severe-cold-in-gaza"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 9,
+    "prominentie": 7,
+    "gevolgen": 6,
+    "nieuw": 5,
+    "publiek": 8
+   },
+   "reden": "Grote impact, maar de situatie zelf veranderde deze week minder dan de politiek eromheen. 36 van de 45 koppen komen van één redactie."
+  },
+  {
+   "id": "cuba",
+   "onderwerp": "VS houden oefeningen bij Cuba, angst voor een aanval groeit",
+   "datum": "2026-12-22",
+   "nieuw": "De VS oefenden bij Guantánamo en legden nieuwe sancties op. Cuba bereidt zich voor op luchtaanvallen en president Díaz-Canel waarschuwde voor een hel op aarde.",
+   "relevantie": "Een mogelijke oorlog in het Caribisch gebied, met waarschuwingen van China.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/22/us-holds-military-drills-near-cuba-as-trump-continues-to-heap-pressure-on-havana"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 5,
+    "prominentie": 6,
+    "gevolgen": 7,
+    "nieuw": 6,
+    "publiek": 8
+   },
+   "reden": "Op 24 december was het een dreiging en geen gebeurtenis. Gewogen met de kennis van toen, 23 koppen in 4 redacties."
+  },
+  {
+   "id": "handel",
+   "onderwerp": "VS en China verlengen hun handelsbestand met zes maanden",
+   "datum": "2026-12-23",
+   "nieuw": "Het bestand loopt nu tot 10 juli 2027. Tegelijk nam het Congres strengere regels voor de uitvoer van chips aan en dreigt China met een verbod op zeldzame aardmetalen.",
+   "relevantie": "Raakt prijzen en leveringen in de hele wereldeconomie.",
+   "bronnen": [
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/24/us-and-china-extend-trade-truce-until-july-2027-despite-tensions-over-chip-restrictions"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 9,
+    "impact": 6,
+    "prominentie": 5,
+    "gevolgen": 8,
+    "nieuw": 6,
+    "publiek": 7
+   },
+   "reden": "Belangrijk, maar het houdt vooral de bestaande situatie in stand en het nieuws kwam pas op 23 december."
+  },
+  {
+   "id": "ebola",
+   "onderwerp": "Ebola in Congo boven de 13.300 besmettingen, WHO-chef vraagt om een wapenstilstand",
+   "datum": "2026-12-20",
+   "nieuw": "WHO-chef Tedros bezocht het gebied en vroeg op 19 en 20 december om een gevechtspauze. Er zijn meer dan 6.600 doden.",
+   "relevantie": "De dodelijkste uitbraak in de geschiedenis van Congo, met Kinshasa als grote zorg.",
+   "bronnen": [
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/20/who-chief-visits-ebola-stricken-eastern-congo-as-he-calls-for-humanitarian-truces"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/18/who-chief-urges-end-to-conflict-complicating-congos-bid-to-beat-ebola"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 10,
+    "prominentie": 3,
+    "gevolgen": 8,
+    "nieuw": 5,
+    "publiek": 8
+   },
+   "reden": "Zeer grote impact, maar deze week een geleidelijke ontwikkeling en maar 6 koppen."
+  },
+  {
+   "id": "libanon",
+   "onderwerp": "Hezbollah brengt honderdduizenden op de been tegen ontwapening",
+   "datum": "2026-12-20",
+   "nieuw": "Op 20 december betoogden volgens Euronews ongeveer 200.000 mensen in Beiroet. Er vielen doden bij een schietpartij. De VN besloot over het vertrek van de blauwhelmen.",
+   "relevantie": "Kan het bestand met Israël en de rust in Libanon breken.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/21/beirut-anti-government-protest-hezbollah-lebanon"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/20/two-killed-after-hezbollah-stages-huge-beirut-rally-over-disarmament-plans"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 7,
+    "impact": 6,
+    "prominentie": 7,
+    "gevolgen": 7,
+    "nieuw": 7,
+    "publiek": 5
+   },
+   "reden": "Veel koppen, waarvan ruim de helft bij één redactie, en een kleiner direct gevolg buiten de regio."
+  },
+  {
+   "id": "jemen",
+   "onderwerp": "Oorlog tussen de Houthi's en Saudi-Arabië wordt heviger",
+   "datum": "2026-12-23",
+   "nieuw": "De Houthi's vielen elektriciteitscentrales en een gasopslag in Saudi-Arabië aan. Bij aanvallen in en rond Sanaa vielen tientallen doden.",
+   "relevantie": "Raakt een grote olieproducent en de scheepvaart in de Rode Zee.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/23/yemens-houthis-blame-saudi-strike-oil-prices-rise"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/20/saudi-strikes-kill-10-in-sanaa-yemens-houthis-say"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 8,
+    "prominentie": 3,
+    "gevolgen": 8,
+    "nieuw": 6,
+    "publiek": 6
+   },
+   "reden": "Groot conflict met weinig koppen, 17 in 3 redacties."
+  },
+  {
+   "id": "sudan",
+   "onderwerp": "Droneaanval op markt en voetbalveld in Sudan",
+   "datum": "2026-12-21",
+   "nieuw": "Bij een aanval in Nyala vielen op 19 december minstens 43 doden, onder wie kinderen, meldt Artsen zonder Grenzen.",
+   "relevantie": "De grootste humanitaire crisis ter wereld.",
+   "bronnen": [
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says"
+    },
+    {
+     "uitgever": "Democracy Now",
+     "url": "https://www.democracynow.org/2026/12/21/headlines"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 6,
+    "impact": 9,
+    "prominentie": 3,
+    "gevolgen": 6,
+    "nieuw": 6,
+    "publiek": 5
+   },
+   "reden": "Zware gebeurtenis binnen een oorlog die al lang loopt, 13 koppen in 3 redacties."
+  },
+  {
+   "id": "servie",
+   "onderwerp": "Rusland beschuldigd van de explosies in een Servische munitiefabriek",
+   "datum": "2026-12-23",
+   "nieuw": "Het dodental steeg naar 20. Volgens Amerikaanse inlichtingen zit de Russische geheime dienst erachter. Rusland ontkent. De oud-premier is opgepakt.",
+   "relevantie": "Zou een Russische aanval in Europa buiten Oekraïne zijn.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/21/eu-experts-serbia-investigate-explosives-factory-blasts"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/23/drones-launched-on-russias-orders-caused-serbia-explosives-factory-blast-report-says"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 5,
+    "prominentie": 6,
+    "gevolgen": 7,
+    "nieuw": 7,
+    "publiek": 5
+   },
+   "reden": "Groot als het bewezen wordt. De explosie zelf was vóór deze week en de schuldvraag staat niet vast."
+  },
+  {
+   "id": "starship",
+   "onderwerp": "SpaceX vangt voor het eerst beide delen van Starship op",
+   "datum": "2026-12-22",
+   "nieuw": "Op 21 en 22 december zijn de booster en het bovenste deel opgevangen door de lanceertoren, de eerste keer dat een orbitale raket helemaal terugkwam.",
+   "relevantie": "Kan ruimtevaart veel goedkoper maken, met gevolgen voor satellieten en maanreizen.",
+   "bronnen": [
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/22/spacex-completes-historic-double-catch-of-starship-upper-stage-and-booster"
+    },
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/wissen/weltraum/beide-stufen-von-spacex-rakete-wieder-gelandet-100.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 4,
+    "impact": 3,
+    "prominentie": 5,
+    "gevolgen": 7,
+    "nieuw": 9,
+    "publiek": 9
+   },
+   "reden": "Spectaculair en geschikt voor de doelgroep, maar beeld telt niet mee in de keuze en het raakt nu weinig mensen."
+  },
+  {
+   "id": "korea",
+   "onderwerp": "Trump dreigt Amerikaanse troepen uit Zuid-Korea te halen",
+   "datum": "2026-12-19",
+   "nieuw": "Trump zei tegen de Zuid-Koreaanse president dat de troepen gaan als het handelstekort niet daalt.",
+   "relevantie": "Raakt de veiligheid tegenover Noord-Korea en China.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/19/trump-threatens-to-withdraw-us-troops-from-south-korea-over-trade-and-defence-costs"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 4,
+    "prominentie": 4,
+    "gevolgen": 6,
+    "nieuw": 6,
+    "publiek": 6
+   },
+   "reden": "Een dreigement zonder besluit, 9 koppen."
+  },
+  {
+   "id": "japan",
+   "onderwerp": "Japan verhoogt defensie-uitgaven tot een record",
+   "datum": "2026-12-18",
+   "nieuw": "Japan presenteerde een nieuwe veiligheidsstrategie van 410 miljard dollar en zegt burgers zich voor te bereiden op conflict.",
+   "relevantie": "Verschuift de machtsverhouding met China en Noord-Korea.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/18/japan-announces-record-defence-spending-tells-citizens-prepare-for-conflict"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/20/japans-410bn-defence-overhaul-wins-us-and-european-support-as-china-and-russia-object"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 8,
+    "impact": 4,
+    "prominentie": 4,
+    "gevolgen": 7,
+    "nieuw": 6,
+    "publiek": 5
+   },
+   "reden": "Belangrijk op lange termijn, minder een gebeurtenis van deze week."
+  },
+  {
+   "id": "india",
+   "onderwerp": "Ontploffing in Indiase kolenmijn kost vijftig levens",
+   "datum": "2026-12-19",
+   "nieuw": "Het dodental van de ramp van 13 december liep op tot 50. De politie pakte verantwoordelijken op en families botsten met agenten.",
+   "relevantie": "Vragen over veiligheid in een van de grootste kolenlanden.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/18/india-coal-mine-blast-explosion-dozens-killed-toxic-gases-rescue-mission"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/20/indian-mine-blast-death-toll-rises-to-50-as-rescue-enters-final-phase"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 2,
+    "impact": 7,
+    "prominentie": 6,
+    "gevolgen": 5,
+    "nieuw": 5,
+    "publiek": 5
+   },
+   "reden": "De ontploffing was vóór de week, vooral nationale gevolgen."
+  },
+  {
+   "id": "epstein",
+   "onderwerp": "Congres schuift veto van Trump over de Epstein-stukken opzij",
+   "datum": "2026-12-18",
+   "nieuw": "Bijna het hele Congres stemde op 17 december tegen het veto. Op 18 december werd het wet en volgden de eerste rechtszaken.",
+   "relevantie": "Een zeldzame nederlaag voor de Amerikaanse president.",
+   "bronnen": [
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/18/us-congress-almost-unanimously-overrides-trumps-presidential-veto-to-block-release-of-rema"
+    },
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/ausland/amerika/trump-epstein-veto-102.html"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 4,
+    "impact": 3,
+    "prominentie": 5,
+    "gevolgen": 6,
+    "nieuw": 7,
+    "publiek": 7
+   },
+   "reden": "Vooral Amerikaanse politiek."
+  },
+  {
+   "id": "frankrijk",
+   "onderwerp": "Fransen de straat op tegen dure kerst, 70.000 agenten ingezet",
+   "datum": "2026-12-19",
+   "nieuw": "Bij landelijke protesten over de kosten van levensonderhoud werden honderden mensen opgepakt en gebruikte de politie traangas.",
+   "relevantie": "Past in een breder patroon van onvrede over prijzen in Europa.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/19/police-courts-crack-down-on-france-pre-christmas-protests"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/19/france-deploys-70000-police-officers-for-nationwide-protests-amid-ban-on-city-centre-demon"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 4,
+    "impact": 5,
+    "prominentie": 4,
+    "gevolgen": 5,
+    "nieuw": 6,
+    "publiek": 6
+   },
+   "reden": "Groot in Frankrijk, 8 koppen internationaal."
+  },
+  {
+   "id": "bangladesh",
+   "onderwerp": "Doden bij protesten voor Sheikh Hasina in Bangladesh",
+   "datum": "2026-12-24",
+   "nieuw": "Bij botsingen vielen meerdere doden. De afgezette premier zei op 24 december dat zij naar huis komt.",
+   "relevantie": "Kan de verhouding tussen India en Bangladesh verder onder druk zetten.",
+   "bronnen": [
+    {
+     "uitgever": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/24/ousted-bangladesh-pm-sheikh-hasina-to-return-home"
+    },
+    {
+     "uitgever": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/19/seven-killed-as-hasinas-supporters-clash-with-bangladeshi-security-forces"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 6,
+    "impact": 6,
+    "prominentie": 3,
+    "gevolgen": 6,
+    "nieuw": 6,
+    "publiek": 4
+   },
+   "reden": "Weinig koppen en de grote stap was op 24 december alleen aangekondigd."
+  },
+  {
+   "id": "lampedusa",
+   "onderwerp": "Migrantenboot vergaat bij Lampedusa",
+   "datum": "2026-12-19",
+   "nieuw": "Minstens 19 mensen kwamen om toen een boot vlak voor de kust op de rotsen liep.",
+   "relevantie": "Hoort bij de gevaarlijkste zeeroute naar Europa.",
+   "bronnen": [
+    {
+     "uitgever": "Tagesschau",
+     "url": "https://www.tagesschau.de/ausland/europa/bootsunglueck-lampdeusa-mehrere-tote-100.html"
+    },
+    {
+     "uitgever": "Euronews",
+     "url": "https://www.euronews.com/2026/12/19/death-toll-rises-to-19-after-migrant-boat-hits-rocks-off-italys-lampedusa-island"
+    }
+   ],
+   "scores": {
+    "geopolitiek": 4,
+    "impact": 6,
+    "prominentie": 4,
+    "gevolgen": 4,
+    "nieuw": 6,
+    "publiek": 5
+   },
+   "reden": "Zware ramp zonder grotere verandering deze week."
+  }
+ ]
+}

@@ -207,7 +207,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zonder track is het `schematisch`. Dan staat er Schematic route in beeld.
 - **Techniek.** Volgt de kortste weg over de bol, ook over de datumgrens.
 - **Voorbeeld.** `--soort G07`.
-- **Status.** Alleen technisch gedemonstreerd, met een berekende route.
+- **Status.** In een echte aflevering, `2026-12-24-wereldweek`, de vlucht van Tel Aviv naar Florida. Ook technisch gedemonstreerd, met een berekende route.
 
 ### G08 Maritime route
 
@@ -222,7 +222,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2026-12-31-wereldweek`, `2026-12-31-wereldweek-mvp3` en `2026-12-31-wereldweek-mvp3-def`.
+- **Status.** In echte afleveringen, `2026-12-24-wereldweek`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2026-12-31-wereldweek`, `2026-12-31-wereldweek-mvp3` en `2026-12-31-wereldweek-mvp3-def`.
 
 ### G09 Ground route
 

@@ -1,0 +1,2067 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 2,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2026-12-24",
+  "periode": {
+    "van": "2026-12-18",
+    "tot": "2026-12-24"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2026-12-24",
+    "opdracht": "Volledig nieuwe conceptaflevering over 18 tot en met 24 december 2026. Praktijktest 1 van MVP 4",
+    "bereik": "wereld"
+  },
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "0457da07c5904b5a"
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.6,
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "18–24 December 2026",
+    "zegt": "The world this week.",
+    "direct": 0.95,
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "oekraine",
+      "kop": "A truce after deadly strikes",
+      "kernclaim": "Rusland viel Oekraïne in de nacht van 22 op 23 december aan met raketten en drones. Minstens 17 mensen kwamen om en het kantoor van het Rode Kruis in Kyiv brandde uit. Die avond begon een kerstbestand van 48 uur. Oekraïne wil het verlengen, Moskou stemde daar nog niet mee in.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Houdt het kerstbestand in Oekraïne?",
+        "feit": "Uren voor het bestand kwamen minstens 17 mensen om bij Russische aanvallen",
+        "gevolg": "De grote aanvallen stopten, maar een verlenging is er nog niet",
+        "opening": "feit",
+        "moment": "De vlag van het Rode Kruis naast het brandende kantoor",
+        "antwoordBij": "stopped",
+        "gevoel": "ernst",
+        "speelrichting": "Eerst alleen het vuur, dan strak en ernstig, zachter bij de kerstboom"
+      },
+      "handeling": {
+        "eerst": "Raketten vliegen vanuit Rusland naar Kyiv en Zaporizja",
+        "verandert": "De raketten stoppen en het woord bestand komt over het land te staan",
+        "eind": "De lijn tussen Kyiv en Moskou breekt, want er is geen akkoord over verlenging"
+      },
+      "gebeurtenisdatum": "2026-12-23",
+      "bronnen": [
+        {
+          "titel": "Russia, Ukraine begin Christmas ceasefire after a day of deadly strikes",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-24",
+          "opmerking": "Minstens 17 doden, begin en eind van het bestand, verwijten over schendingen van beide kanten"
+        },
+        {
+          "titel": "Ukraine and allies call on Russia to extend Christmas truce into January",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/24/ukraine-and-allies-call-on-russia-to-extend-christmas-truce-into-january",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-24",
+          "opmerking": "Oekraïne wil verlengen, het Kremlin zegt dat er geen gesprekken over zijn"
+        },
+        {
+          "titel": "Ukraine: firefighters battle blaze at ICRC offices in Kyiv after Russian attack",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-23",
+          "opmerking": "Een Russische drone raakte het kantoor van het Rode Kruis, een medewerker raakte lichtgewond"
+        },
+        {
+          "titel": "At least six killed in Zaporizhzhia by Russian attacks as Kyiv also hit",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/22/at-least-six-killed-in-zaporizhzhia-by-russian-attacks-as-kyiv-also-hit",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-22",
+          "opmerking": "Gemeentewerkers hangen een net tegen drones over de kerstboom in Zaporizja"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "The Red Cross office in Kyiv is on fire.",
+          "pauze": 0.28
+        },
+        {
+          "tekst": "Hours before a Christmas truce, Russian strikes killed at least 17 people.",
+          "pauze": 0.4,
+          "uitspraak": {
+            "17": "seventeen"
+          }
+        },
+        {
+          "tekst": "Now the big strikes have stopped, but both sides report violations.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "In Zaporizhzhia, a net shields the Christmas tree.",
+          "pauze": 0.28
+        },
+        {
+          "tekst": "Ukraine wants more time. Moscow hasn't agreed.",
+          "pauze": 0.7
+        }
+      ],
+      "accent": [
+        "Red Cross",
+        "fire",
+        "17",
+        "stopped",
+        "violations",
+        "net",
+        "hasn't"
+      ],
+      "markeringen": [
+        {
+          "naam": "Kyiv",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "Hours before",
+          "klein": true,
+          "tot": "eind"
+        },
+        {
+          "naam": "Zaporizhzhia",
+          "plaats": [
+            35.14,
+            47.84
+          ],
+          "bij": "Hours before",
+          "klein": true,
+          "tot": "Ukraine wants"
+        },
+        {
+          "naam": "Moscow",
+          "plaats": [
+            37.62,
+            55.75
+          ],
+          "bij": "Ukraine wants",
+          "klein": true,
+          "tot": "eind"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Oekraïne",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "aanval",
+          "vorm": "raket",
+          "bij": "Hours",
+          "vanaf": [
+            38.6,
+            52.6
+          ],
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "raakBij": "strikes",
+          "aantal": 5,
+          "onderschept": 1,
+          "spreiding": 1.2,
+          "maat": 0.09,
+          "tot": "Now"
+        },
+        {
+          "soort": "aanval",
+          "vorm": "raket",
+          "bij": "Christmas truce",
+          "vanaf": [
+            40.2,
+            49.4
+          ],
+          "plaats": [
+            35.14,
+            47.84
+          ],
+          "raakBij": "killed",
+          "aantal": 3,
+          "spreiding": 1,
+          "maat": 0.08,
+          "tot": "Now"
+        },
+        {
+          "soort": "stempel",
+          "bij": "stopped",
+          "eerder": 0.1,
+          "plaats": [
+            31.4,
+            48.7
+          ],
+          "tekst": "CHRISTMAS TRUCE",
+          "tint": "groen",
+          "tot": "violations"
+        },
+        {
+          "soort": "stempel",
+          "bij": "violations",
+          "eerder": 0.1,
+          "plaats": [
+            31.4,
+            48.7
+          ],
+          "tekst": "VIOLATIONS REPORTED",
+          "tint": "rood",
+          "tot": "In Zaporizhzhia"
+        },
+        {
+          "soort": "boog",
+          "vanaf": [
+            30.52,
+            50.45
+          ],
+          "plaats": [
+            37.62,
+            55.75
+          ],
+          "bij": "Ukraine wants",
+          "tint": "licht",
+          "duur": 1.0,
+          "breekBij": "hasn't"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "icrc",
+          "bij": "begin",
+          "titel": "Red Cross office, Kyiv",
+          "zoom": 1,
+          "waarom": "Het vuur zelf opent de film, met het geluid van de brand. Je ziet binnen een seconde dat er iets ergs gebeurt",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De eerste seconde van de film en het hardste bewijs van de week, dus het grootste venster"
+          },
+          "focus": [
+            0.55,
+            0.45
+          ],
+          "uitsnedeVoor": "c7d1d415",
+          "uitleg": "23 Dec",
+          "tot": "Hours before",
+          "bronGeluid": {
+            "volume": 0.9,
+            "onderStem": 0.13
+          },
+          "knippen": [
+            {
+              "bij": "Red Cross",
+              "beeld": "vlag",
+              "titel": "Red Cross flag, Kyiv",
+              "focus": [
+                0.35,
+                0.45
+              ],
+              "uitsnedeVoor": "4c600c76",
+              "uitleg": "23 Dec"
+            },
+            {
+              "bij": "on fire",
+              "beeld": "brandweer",
+              "titel": "Firefighter, Kyiv",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitsnedeVoor": "6bee698d",
+              "uitleg": "23 Dec",
+              "bronGeluid": {
+                "volume": 0.8,
+                "onderStem": 0.13
+              }
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "rook",
+          "bij": "Russian strikes",
+          "titel": "Zaporizhzhia, Ukraine",
+          "zoom": 1,
+          "waarom": "De schade aan een woongebouw maakt het aantal doden concreet, terwijl de raketten op de kaart inslaan",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De inslagen op de kaart erboven moeten zichtbaar blijven"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitsnedeVoor": "802bf649",
+          "uitleg": "22 to 23 Dec",
+          "tot": "Now",
+          "knippen": [
+            {
+              "bij": "at least",
+              "beeld": "redder",
+              "titel": "Rescue worker, Ukraine",
+              "focus": [
+                0.5,
+                0.45
+              ],
+              "uitsnedeVoor": "d8cae01d",
+              "uitleg": "22 to 23 Dec"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "boom",
+          "bij": "In Zaporizhzhia",
+          "titel": "Anti-drone net, Zaporizhzhia",
+          "zoom": 1,
+          "waarom": "Een kerstboom onder een net tegen drones laat in één beeld zien hoe breekbaar deze rust is",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De boom en het net passen in een breed venster en de stad blijft op de kaart staan"
+          },
+          "focus": [
+            0.55,
+            0.4
+          ],
+          "uitsnedeVoor": "d63d28ab",
+          "uitleg": "Before Christmas 2026",
+          "tot": "Ukraine wants"
+        }
+      ],
+      "rustpunten": [],
+      "wissel": {
+        "plek": "UKRAINE",
+        "kop": "A fragile Christmas truce"
+      },
+      "alleenKaart": [
+        {
+          "bij": "Hours before",
+          "tot": "Russian strikes",
+          "waarom": "De raketten vertrekken op de kaart, dus de blik moet daar even alleen zijn"
+        },
+        {
+          "bij": "Now",
+          "tot": "In Zaporizhzhia",
+          "waarom": "Na het vuur wordt het stil. Alleen het land met het bestand en de verwijten eroverheen"
+        },
+        {
+          "bij": "Ukraine wants",
+          "tot": "eind",
+          "waarom": "De lijn naar Moskou die breekt vertelt het antwoord helemaal zelf"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              31.478,
+              48.268
+            ],
+            "breedte": 1576,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 2.2,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0082,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Kyiv",
+              "Zaporizhzhia",
+              "Ukraine"
+            ],
+            "erbij": [
+              "aanval raket",
+              "baan van aanval raket"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.88,
+            "reden": "Kyiv, Zaporizhzhia, Ukraine in de vrije ruimte naast video, 1580 kilometer breed",
+            "meldingen": [
+              "\"Ukraine\" is 1.8 s niet genoeg te zien door video en kop",
+              "video in tweetal geeft de kern meer ruimte (88 naar 97 van 100)"
+            ]
+          }
+        },
+        {
+          "op": "Now",
+          "naar": {
+            "plaats": [
+              31.732,
+              51.906
+            ],
+            "breedte": 1497,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2848
+          },
+          "duur": 0.9,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.0047,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM05",
+              "CAM09",
+              "CAM11",
+              "CAM12",
+              "CAM16"
+            ],
+            "kern": [
+              "Kyiv",
+              "Zaporizhzhia",
+              "Moscow",
+              "CHRISTMAS TRUCE",
+              "VIOLATIONS REPORTED",
+              "boog"
+            ],
+            "erbij": [
+              "Ukraine"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              934
+            ],
+            "oordeel": 0.99,
+            "reden": "Kyiv, Zaporizhzhia, Moscow, CHRISTMAS TRUCE in de vrije ruimte naast video, 1500 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Ukraine telt niet mee in de uitsnede"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kop": "Ships under attack near Hormuz",
+      "kernclaim": "Iran zegt dat tankers bij de Straat van Hormuz op zeemijnen liepen. Dat is niet onafhankelijk bevestigd. Op 16 december werden volgens Orbital Risk Intelligence zeven schepen geraakt, het hoogste aantal op één dag in 2026. Het verkeer ligt volgens UKMTO ongeveer 80 procent onder het niveau van voor de oorlog.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wat gebeurt er met de schepen bij Hormuz?",
+        "feit": "Meer schepen geraakt op één dag dan ooit dit jaar",
+        "gevolg": "Het scheepvaartverkeer ligt ongeveer 80 procent lager dan voor de oorlog",
+        "opening": "feit",
+        "moment": "Het luchtalarm boven Kuwait City, zonder nieuwslezer",
+        "antwoordBij": "attack",
+        "gevoel": "spanning",
+        "speelrichting": "Nadruk op says en not confirmed. Zwijgen zodra het alarm klinkt"
+      },
+      "handeling": {
+        "eerst": "Zeven tankers verschijnen bij de Straat van Hormuz",
+        "verandert": "Raketten vliegen van Iran naar de basis in Kuwait",
+        "eind": "De vaarroute licht op met nog maar één schip"
+      },
+      "gebeurtenisdatum": "2026-12-24",
+      "bronnen": [
+        {
+          "titel": "Iran says four oil tankers hit sea mines and caught fire in Strait of Hormuz",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-24",
+          "opmerking": "De bewering van Iran. Euronews kan de video niet zelf verifiëren"
+        },
+        {
+          "titel": "Gulf shipping attacks reach wartime high",
+          "uitgever": "gCaptain",
+          "url": "https://gcaptain.com/gulf-shipping-attacks-reach-wartime-high/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-18",
+          "opmerking": "Zeven schepen op 16 december, het hoogste aantal op één dag dit jaar, volgens Orbital Risk Intelligence"
+        },
+        {
+          "titel": "Iran targets ship-to-ship transfers: can it drive down Hormuz shipping?",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/19/iran-targets-ship-to-ship-transfers-can-it-drive-down-hormuz-shipping",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-19",
+          "opmerking": "Verkeer ongeveer 80 procent onder het niveau van voor de oorlog, volgens UKMTO"
+        },
+        {
+          "titel": "Drone strike in Iraq kills at least four as Iran hits Kuwait base",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/22/drone-strike-in-iraq-kills-at-least-four-as-iran-hits-kuwait-base",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-22",
+          "opmerking": "Iran zegt een Patriot-systeem op de basis Ali Al Salem te hebben geraakt"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Iran says tankers hit sea mines near Hormuz.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "That's not confirmed, but ships here are under attack.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "December 16 was the worst day this year.",
+          "pauze": 0.28,
+          "uitspraak": {
+            "16": "sixteenth"
+          }
+        },
+        {
+          "tekst": "On Tuesday, sirens in Kuwait.",
+          "pauze": 1.3
+        },
+        {
+          "tekst": "Iran fired at a U.S. base.",
+          "pauze": 0.28,
+          "uitspraak": {
+            "U.S.": "U S"
+          }
+        },
+        {
+          "tekst": "Shipping through the strait is down about 80 percent.",
+          "pauze": 0.65,
+          "uitspraak": {
+            "80": "eighty"
+          }
+        }
+      ],
+      "accent": [
+        "says",
+        "not",
+        "worst",
+        "sirens",
+        "base",
+        "80"
+      ],
+      "markeringen": [
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "mines",
+          "klein": true,
+          "tot": "On Tuesday"
+        },
+        {
+          "naam": "Iran",
+          "plaats": [
+            54.5,
+            31.2
+          ],
+          "bij": "tankers",
+          "klein": false,
+          "tot": "December 16"
+        },
+        {
+          "naam": "Iran",
+          "plaats": [
+            54.5,
+            31.2
+          ],
+          "bij": "On Tuesday",
+          "klein": false,
+          "tot": "Shipping"
+        },
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "strait",
+          "klein": true,
+          "tot": "eind"
+        },
+        {
+          "naam": "Kuwait",
+          "plaats": [
+            47.98,
+            29.37
+          ],
+          "bij": "On Tuesday",
+          "klein": true,
+          "tot": "Shipping"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Iran",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 7,
+          "beweging": "opstelling",
+          "bij": "December 16",
+          "plaats": [
+            59.8,
+            23.9
+          ],
+          "tot": "On Tuesday",
+          "maat": 0.13,
+          "spreiding": 0.8,
+          "duur": 1.5
+        },
+        {
+          "soort": "stempel",
+          "bij": "worst day",
+          "eerder": 0.1,
+          "plaats": [
+            60.4,
+            25.55
+          ],
+          "tekst": "7 SHIPS HIT, 16 DEC",
+          "tint": "rood",
+          "tot": "On Tuesday"
+        },
+        {
+          "soort": "aanval",
+          "vorm": "raket",
+          "bij": "Iran fired",
+          "vanaf": [
+            51.4,
+            31.6
+          ],
+          "plaats": [
+            47.52,
+            29.35
+          ],
+          "raakBij": "base",
+          "aantal": 4,
+          "onderschept": 2,
+          "spreiding": 1.2,
+          "maat": 0.08,
+          "tot": "Shipping"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Shipping route through Hormuz",
+          "wijze": "zee",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "data": "hormuz"
+            }
+          ],
+          "voertuig": "tanker",
+          "maat": 0.1,
+          "aantal": 1,
+          "rit": 6,
+          "duur": 1.1,
+          "bij": "Shipping",
+          "herkomst": {
+            "bron": "Natural Earth, own calculation",
+            "aard": "berekend",
+            "peildatum": "2026",
+            "maker": "scripts/geodata.py zeeroute",
+            "onzeker": "Kortste weg over water. Geen gevaren route",
+            "voorwaarden": "Publiek domein",
+            "url": "https://www.naturalearthdata.com"
+          },
+          "waarom": "Je ziet dat alles uit de Golf door één smalle doorgang moet en dat er nog weinig vaart"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "nacht",
+          "bij": "begin",
+          "titel": "Released by Iranian media",
+          "zoom": 1,
+          "waarom": "Het vuur op zee is meteen te zien en het label zegt eerlijk dat niemand het beeld heeft bevestigd",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Vuur en rook zijn hier het nieuws, dus het beeld krijgt de ruimte. Hormuz blijft erboven staan"
+          },
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "uitsnedeVoor": "289b412e",
+          "uitleg": "Not verified",
+          "tot": "December 16",
+          "knippen": [
+            {
+              "bij": "That's not",
+              "beeld": "tanker",
+              "titel": "Released by Iranian media",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitsnedeVoor": "b9dfe19c",
+              "uitleg": "Not verified"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "sirene",
+          "bij": "sirens",
+          "titel": "Kuwait City",
+          "zoom": 1,
+          "waarom": "Je hoort zelf hoe een alarm boven een slapende stad klinkt. Dat vertelt meer dan elke zin",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De stad is donker en het geluid doet het werk. De raketten van Iran moeten erboven zichtbaar blijven"
+          },
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "uitsnedeVoor": "c638c786",
+          "uitleg": "22 Dec",
+          "tot": "Shipping",
+          "bronGeluid": {
+            "volume": 0.85,
+            "onderStem": 0.14
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "schip",
+          "bij": "Shipping",
+          "titel": "Ships, Gulf region",
+          "zoom": 1,
+          "waarom": "Een schip dat stilligt hoort bij het cijfer over minder verkeer",
+          "compositie": {
+            "vorm": "detail",
+            "waarom": "Het schip staat groot en het percentage schuift eronder aan, met de route erboven"
+          },
+          "focus": [
+            0.45,
+            0.4
+          ],
+          "uitsnedeVoor": "22ca7da0",
+          "label": "Illustrative image"
+        },
+        {
+          "soort": "kerncijfer",
+          "bij": "strait",
+          "samen": true,
+          "eerder": 0.1,
+          "boven": "Ship traffic in the strait",
+          "waarde": "−80%",
+          "eenheid": "vs. before the war",
+          "bron": "Source: UKMTO, 18 Dec",
+          "waarom": "Het percentage heeft een vergelijking nodig, anders weet niemand waar het van af is"
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "Kuwait",
+          "tot": "Iran fired",
+          "waarom": "De nieuwslezer zwijgt en je hoort alleen het luchtalarm"
+        }
+      ],
+      "wissel": {
+        "plek": "STRAIT OF HORMUZ",
+        "kop": "Ships under attack"
+      },
+      "alleenKaart": [
+        {
+          "bij": "December 16",
+          "tot": "sirens",
+          "waarom": "Zeven tankers op de kaart laten het aantal zien. Van die dag is er geen controleerbaar beeld"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              "Strait of Hormuz",
+              "Iran"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Iran en de smalle doorgang samen, zodat je weet waar je bent"
+          },
+          "naar": {
+            "plaats": [
+              54.852,
+              32.582
+            ],
+            "breedte": 3731,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2148
+          },
+          "duur": 1.6,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0083,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Strait of Hormuz",
+              "Iran"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.94,
+            "reden": "Strait of Hormuz, Iran in de vrije ruimte naast video, 3730 kilometer breed",
+            "meldingen": [
+              "\"Iran\" is 1.0 s niet genoeg te zien door kop"
+            ]
+          }
+        },
+        {
+          "op": "December 16",
+          "toon": {
+            "kern": [
+              "Strait of Hormuz",
+              {
+                "plaats": [
+                  59.8,
+                  23.9
+                ],
+                "km": 260,
+                "naam": "tankers"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Dichterbij, want de zeven schepen op zee zijn nu het nieuws"
+          },
+          "naar": {
+            "plaats": [
+              58.948,
+              24.258
+            ],
+            "breedte": 885,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.11,
+          "eerder": 0.3,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM05",
+              "CAM06",
+              "CAM14",
+              "CAM16"
+            ],
+            "kern": [
+              "Strait of Hormuz",
+              "tankers"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.99,
+            "reden": "Strait of Hormuz, tankers in de vrije ruimte, 890 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "On Tuesday",
+          "toon": {
+            "kern": [
+              "Kuwait",
+              {
+                "land": "Iran"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Kuwait en Iran samen, omdat de raketten van het ene land naar het andere gaan"
+          },
+          "naar": {
+            "plaats": [
+              54.892,
+              32.643
+            ],
+            "breedte": 2674,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.272
+          },
+          "duur": 1.09,
+          "eerder": 0.25,
+          "zweef": {
+            "zoom": 0.0103,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Kuwait",
+              "Iran"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              884
+            ],
+            "oordeel": 0.99,
+            "reden": "Kuwait, Iran in de vrije ruimte naast video, 2670 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Shipping",
+          "toon": {
+            "kern": [
+              "Strait of Hormuz",
+              {
+                "data": "hormuz"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De hele weg uit de Golf door de smalle doorgang"
+          },
+          "naar": {
+            "plaats": [
+              54.439,
+              27.145
+            ],
+            "breedte": 1482,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2503
+          },
+          "duur": 0.93,
+          "eerder": 0.25,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM10",
+              "CAM12"
+            ],
+            "kern": [
+              "Strait of Hormuz",
+              "hormuz"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              289,
+              1000,
+              672
+            ],
+            "oordeel": 0.99,
+            "reden": "Strait of Hormuz, hormuz in de vrije ruimte naast video en kerncijfer, 1480 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "kop": "Israel's divided start",
+      "kernclaim": "Op 19 december was in Tel Aviv het grootste protest tot nu toe tegen de nieuwe regering van Gadi Eisenkot, met 43 gewonde agenten. Oud-premier Netanyahu riep op tot strijd. Op 22 december ontmoette Eisenkot president Trump, die Israël steunt tegen Hamas maar nu geen aanval op Iran plant.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Hoe staat de nieuwe premier van Israël ervoor?",
+        "feit": "Grootste protest tot nu toe tegen de nieuwe regering",
+        "gevolg": "Trump steunt hem tegen Hamas, maar plant nu geen aanval op Iran",
+        "opening": "situatie",
+        "moment": "Netanyahu zegt zelf dat hij in het parlement en op straat zal vechten",
+        "antwoordBij": "backs",
+        "gevoel": "verbazing",
+        "speelrichting": "Vol tempo bij het protest, zwijgen voor Netanyahu, rustig bij Trump"
+      },
+      "handeling": {
+        "eerst": "Tel Aviv licht op met een puls op de plek van het protest",
+        "verandert": "Een lijn loopt van Tel Aviv over de oceaan naar Florida",
+        "eind": "Israël en Florida staan samen in beeld"
+      },
+      "gebeurtenisdatum": "2026-12-22",
+      "bronnen": [
+        {
+          "titel": "Thousands join Israel’s biggest protest yet against new government",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/20/thousands-join-israels-biggest-protest-yet-against-new-government",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-20",
+          "opmerking": "Grootste protest tot nu toe, 43 agenten gewond en 45 aanhoudingen"
+        },
+        {
+          "titel": "Gadi Eisenkot condemns violence at rightwing protests in Israel",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/20/gadi-eisenkot-condemns-violence-rightwing-protests-israel-police-injured",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-20",
+          "opmerking": "Bevestigt de gewonde agenten en de oproep van Netanyahu"
+        },
+        {
+          "titel": "US backs Israel on Hamas: key takeaways from Trump-Eisenkot meeting",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/23/us-backs-israel-on-hamas-key-takeaways-from-trump-eisenkot-meeting",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-23",
+          "opmerking": "Steun tegen Hamas en geen direct plan voor Iran"
+        },
+        {
+          "titel": "Donald Trump meets Gadi Eisenkot at Mar-a-Lago",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-22",
+          "opmerking": "Eerste ontmoeting sinds de verkiezingsnederlaag van Netanyahu"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Israel's new government faces its biggest protest yet.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "In Tel Aviv, dozens of officers were hurt.",
+          "pauze": 0.32
+        },
+        {
+          "tekst": "We'll fight in the Knesset. We'll fight in the streets.",
+          "pauze": 0.2,
+          "origineel": {
+            "beeld": "netanyahu",
+            "van": 0.05,
+            "duur": 2.7,
+            "taal": "Hebrew",
+            "woorden": [
+              0,
+              0.2,
+              0.4,
+              0.55,
+              0.7,
+              1.6,
+              1.75,
+              1.9,
+              2.05,
+              2.2
+            ],
+            "letterlijk": "נילחם בכנסת, נילחם ברחובות",
+            "context": "Daarna noemt hij ook kruispunten, pleinen en elke andere plek. De knip valt in een pauze en verandert de betekenis niet"
+          }
+        },
+        {
+          "tekst": "Benjamin Netanyahu's successor, Gadi Eisenkot, met Donald Trump.",
+          "pauze": 0.25,
+          "uitspraak": {
+            "Netanyahu's": "Netanyahoo's",
+            "Gadi": "Gahdee",
+            "Eisenkot": "Eyezenkot"
+          }
+        },
+        {
+          "tekst": "Trump backs him against Hamas, but plans no strike on Iran for now.",
+          "pauze": 0.65,
+          "uitspraak": {
+            "Hamas": "[[hɐmˈas]]"
+          }
+        }
+      ],
+      "accent": [
+        "new",
+        "biggest",
+        "dozens",
+        "successor",
+        "Trump",
+        "Hamas",
+        "no"
+      ],
+      "markeringen": [
+        {
+          "naam": "Tel Aviv",
+          "plaats": [
+            34.78,
+            32.08
+          ],
+          "bij": "faces",
+          "klein": true,
+          "tot": "successor"
+        },
+        {
+          "naam": "Tel Aviv",
+          "plaats": [
+            34.78,
+            32.08
+          ],
+          "bij": "Gadi",
+          "klein": true,
+          "tot": "eind"
+        },
+        {
+          "naam": "Mar-a-Lago, Florida",
+          "plaats": [
+            -80.04,
+            26.68
+          ],
+          "bij": "successor",
+          "klein": true,
+          "tot": "eind"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Israël",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "plaats": [
+            34.78,
+            32.08
+          ],
+          "straal": 22,
+          "bij": "begin",
+          "tot": "successor",
+          "tint": "rood",
+          "vulling": "puls"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Tel Aviv to Florida",
+          "wijze": "vlucht",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "data": "florida"
+            }
+          ],
+          "voertuig": "vliegtuig",
+          "maat": 0.11,
+          "duur": 1.3,
+          "bij": "successor",
+          "aankomstBij": "met",
+          "herkomst": {
+            "bron": "Own calculation, great circle",
+            "aard": "berekend",
+            "peildatum": "22 Dec 2026",
+            "maker": "scripts/geodata.py verbinding",
+            "onzeker": "Kortste lijn over de bol. Geen gevlogen route",
+            "url": "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago"
+          },
+          "waarom": "Je ziet hoe ver de nieuwe premier reist voor steun, terwijl het thuis onrustig is"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "menigte",
+          "bij": "begin",
+          "titel": "Tel Aviv, Israel",
+          "zoom": 1,
+          "waarom": "De omvang van het protest is in één beeld duidelijk en daarna zie je het omslaan",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De menigte en het hek vragen om formaat, dit is het sterkste nieuwsbeeld van het bericht"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitsnedeVoor": "66d3c2b6",
+          "uitleg": "19 Dec",
+          "tot": "We'll fight",
+          "knippen": [
+            {
+              "bij": "In Tel",
+              "beeld": "hek",
+              "titel": "Tel Aviv, Israel",
+              "focus": [
+                0.6,
+                0.5
+              ],
+              "uitsnedeVoor": "39c88fb3",
+              "uitleg": "19 Dec"
+            },
+            {
+              "bij": "officers",
+              "beeld": "vuur",
+              "titel": "Tel Aviv, Israel",
+              "focus": [
+                0.45,
+                0.5
+              ],
+              "uitsnedeVoor": "76a046a7",
+              "uitleg": "19 Dec"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "netanyahu",
+          "bij": "We'll fight",
+          "titel": "Benjamin Netanyahu, former PM",
+          "zoom": 1,
+          "waarom": "Hij zegt het zelf, op de dag van het protest. Dat is sterker dan een samenvatting",
+          "compositie": {
+            "vorm": "midden",
+            "waarom": "Zijn gezicht en woorden verdienen even alle aandacht, en de kaart laat op dat moment niets gebeuren"
+          },
+          "focus": [
+            0.5,
+            1
+          ],
+          "uitsnedeVoor": "3016ff1d",
+          "uitleg": "19 Dec",
+          "tot": "successor",
+          "bronGeluid": {
+            "volume": 1,
+            "onderStem": 0.1
+          },
+          "eerder": 0.05
+        },
+        {
+          "soort": "video",
+          "beeld": "hand",
+          "bij": "Gadi",
+          "titel": "Trump and Eisenkot, Mar-a-Lago",
+          "zoom": 1,
+          "waarom": "De eerste handdruk tussen de twee, op het moment dat de stem hen noemt",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De lijn over de oceaan moet erboven zichtbaar blijven"
+          },
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "uitsnedeVoor": "c114431c",
+          "uitleg": "22 Dec",
+          "knippen": [
+            {
+              "bij": "Trump backs",
+              "beeld": "trump",
+              "titel": "Donald Trump, Mar-a-Lago",
+              "focus": [
+                0.5,
+                0.4
+              ],
+              "uitsnedeVoor": "ffa965fd",
+              "uitleg": "22 Dec"
+            }
+          ]
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "We'll fight",
+          "tot": "Benjamin",
+          "waarom": "De nieuwslezer zwijgt en je hoort alleen Netanyahu"
+        }
+      ],
+      "wissel": {
+        "plek": "ISRAEL",
+        "kop": "Protest and a new leader"
+      },
+      "alleenKaart": [],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              34.996,
+              31.252
+            ],
+            "breedte": 377,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.6,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0074,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM05",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Tel Aviv",
+              "Israel",
+              "zone"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.69,
+            "reden": "Tel Aviv, Israel, zone in de vrije ruimte naast video, 380 kilometer breed",
+            "meldingen": [
+              "\"Israel\" is 1.0 s niet genoeg te zien door video en kop",
+              "\"zone\" is 1.0 s niet genoeg te zien door kop",
+              "video in rechts geeft de kern meer ruimte (69 naar 87 van 100)"
+            ]
+          }
+        },
+        {
+          "op": "We'll fight",
+          "naar": {
+            "plaats": [
+              35.04,
+              31.346
+            ],
+            "breedte": 1462,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.1833
+          },
+          "duur": 1.04,
+          "eerder": 0.31,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Tel Aviv"
+            ],
+            "erbij": [
+              "Israel",
+              "zone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              544
+            ],
+            "oordeel": 0.84,
+            "reden": "Tel Aviv in de vrije ruimte naast video, 1460 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "successor",
+          "naar": {
+            "plaats": [
+              -33.489,
+              49.55
+            ],
+            "breedte": 14200,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3198
+          },
+          "duur": 1.35,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.007,
+            "draai": 0,
+            "oost": -0.99
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM01",
+              "CAM06",
+              "CAM10",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Tel Aviv",
+              "Mar-a-Lago, Florida",
+              "Tel Aviv to Florida"
+            ],
+            "erbij": [
+              "Israel"
+            ],
+            "kader": [
+              44,
+              289,
+              1000,
+              939
+            ],
+            "oordeel": 0.94,
+            "reden": "Tel Aviv, Mar-a-Lago, Florida, Tel Aviv to Florida in de vrije ruimte naast video, 14200 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "elnino",
+      "kop": "Record El Niño hits South America",
+      "kernclaim": "Bij een aardverschuiving in San Gabán in Peru kwamen minstens 64 mensen om, stand 24 december. Paraguay riep een klimaatnoodtoestand uit. De WMO noemt dit de sterkste El Niño sinds het begin van de moderne metingen in 1950. In Bolivia zijn 26 mijnwerkers gered.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Waarom overstroomt Zuid-Amerika?",
+        "feit": "Een aardverschuiving in Peru kostte minstens 64 levens",
+        "gevolg": "Paraguay riep een noodtoestand uit en in heel de regio zijn mensen op de vlucht voor het water",
+        "opening": "feit",
+        "moment": "De geredde mijnwerkers die worden opgevangen",
+        "antwoordBij": "El Niño",
+        "gevoel": "ernst",
+        "speelrichting": "Stil bij de bus, helder bij de uitleg, warm bij de mijnwerkers"
+      },
+      "handeling": {
+        "eerst": "Regen valt over de bergen van Peru",
+        "verandert": "De bol draait naar het warme water in de Stille Oceaan",
+        "eind": "De camera komt terug bij Bolivia, waar de mijnwerkers zijn gered"
+      },
+      "gebeurtenisdatum": "2026-12-23",
+      "bronnen": [
+        {
+          "titel": "Death toll in Peru landslide climbs to 64 as rescue operations continue",
+          "uitgever": "Anadolu Agency",
+          "url": "https://aa.com.tr/en/americas/death-toll-in-peru-landslide-climbs-to-64-as-rescue-operations-continue/4170490",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-24",
+          "opmerking": "64 doden, stand 24 december"
+        },
+        {
+          "titel": "Record El Nino unleashes deadly South American floods ahead of holidays",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/23/record-el-nino-unleashes-deadly-south-american-floods-ahead-of-holidays",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-23",
+          "opmerking": "Bussen onder het puin in Peru en de noodtoestand in Paraguay"
+        },
+        {
+          "titel": "Record-breaking El Niño set to continue until at least March 2027",
+          "uitgever": "WMO",
+          "url": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027",
+          "soort": "primair",
+          "gepubliceerd": "2026-12-22",
+          "opmerking": "Sterkste El Niño sinds het begin van de moderne metingen in 1950"
+        },
+        {
+          "titel": "Bolivian miners trapped by El Niño floods rescued after two days underground",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-24",
+          "opmerking": "26 mijnwerkers gered, één man kwam om"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "In Peru, a landslide killed at least 64 people.",
+          "pauze": 0.4,
+          "uitspraak": {
+            "64": "sixty-four"
+          }
+        },
+        {
+          "tekst": "Paraguay declared a climate emergency.",
+          "pauze": 0.28
+        },
+        {
+          "tekst": "Driving it: the strongest El Niño on record.",
+          "pauze": 0.28
+        },
+        {
+          "tekst": "The flood came in. We got out.",
+          "pauze": 0.02,
+          "origineel": {
+            "beeld": "bewoner",
+            "van": 0.25,
+            "duur": 2.9,
+            "taal": "Spanish",
+            "woorden": [
+              0,
+              0.2,
+              0.6,
+              0.95,
+              1.9,
+              2.2,
+              2.5
+            ],
+            "letterlijk": "La riada ha entrado, nosotros nos hemos salido así",
+            "context": "Vlak ervoor zegt hij dat het maandagavond rond half elf was. Direct erna herhaalt hij dat ze zijn ontkomen. De knip verandert de betekenis niet"
+          }
+        },
+        {
+          "tekst": "In Bolivia, 26 trapped miners came out alive.",
+          "pauze": 1.15,
+          "uitspraak": {
+            "26": "twenty-six"
+          }
+        },
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.2
+        },
+        {
+          "tekst": "Follow for the next one.",
+          "pauze": 0.25
+        }
+      ],
+      "accent": [
+        "landslide",
+        "64",
+        "emergency",
+        "strongest",
+        "26",
+        "alive"
+      ],
+      "markeringen": [
+        {
+          "naam": "San Gabán, Peru",
+          "plaats": [
+            -70.4,
+            -13.45
+          ],
+          "bij": "landslide",
+          "klein": true,
+          "tot": "Driving"
+        },
+        {
+          "naam": "Paraguay",
+          "plaats": [
+            -58.4,
+            -23.2
+          ],
+          "bij": "Paraguay",
+          "klein": false,
+          "tot": "Driving"
+        },
+        {
+          "naam": "Bolivia",
+          "plaats": [
+            -64.6,
+            -17.2
+          ],
+          "bij": "The flood",
+          "klein": false,
+          "tot": "In Bolivia"
+        },
+        {
+          "naam": "Sorata, Bolivia",
+          "plaats": [
+            -68.65,
+            -15.77
+          ],
+          "bij": "In Bolivia",
+          "klein": true,
+          "tot": "That's the world"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Peru",
+          "bij": "begin",
+          "tot": "The flood"
+        },
+        {
+          "gebied": "Paraguay",
+          "bij": "Paraguay",
+          "tot": "The flood"
+        },
+        {
+          "gebied": "Bolivia",
+          "bij": "The flood"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "plaats": [
+            -70.4,
+            -13.45
+          ],
+          "straal": 260,
+          "bij": "begin",
+          "tot": "Driving",
+          "tint": "blauw",
+          "vulling": "regen"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            -58,
+            -24
+          ],
+          "straal": 450,
+          "bij": "Paraguay",
+          "tot": "Driving",
+          "tint": "blauw",
+          "vulling": "regen"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            -66,
+            -17
+          ],
+          "straal": 1100,
+          "bij": "on record",
+          "tot": "The flood",
+          "tint": "blauw",
+          "vulling": "regen"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "ontwikkeling",
+          "titel": "Sea surface, Niño 3.4 area",
+          "vorm": "gebied",
+          "stappen": [
+            {
+              "data": "nino34",
+              "tijd": "Nov 2026",
+              "bij": "El Niño",
+              "waarde": "+3.2 °C"
+            }
+          ],
+          "bij": "Driving",
+          "tot": "The flood",
+          "herkomst": {
+            "bron": "WMO",
+            "aard": "gemeten",
+            "peildatum": "Nov 2026",
+            "nauwkeurig": "Ten opzichte van 1991 tot 2020",
+            "url": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
+          },
+          "waarom": "El Niño klinkt abstract. Dit is het echte meetgebied, en je ziet hoe ver het van de overstromingen ligt"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "peru",
+          "bij": "begin",
+          "titel": "San Gabán, Peru",
+          "zoom": 1,
+          "waarom": "Van boven zie je hoe klein een bus is in deze modder. Daarna sta je ernaast",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De bus is klein in het landschap, dus dit beeld heeft alle ruimte nodig"
+          },
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "uitsnedeVoor": "efb6a71c",
+          "uitleg": "23 Dec",
+          "tot": "Paraguay",
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.13
+          },
+          "knippen": [
+            {
+              "bij": "at least",
+              "beeld": "peru2",
+              "titel": "San Gabán, Peru",
+              "focus": [
+                0.55,
+                0.5
+              ],
+              "uitsnedeVoor": "933faa46",
+              "uitleg": "23 Dec",
+              "bronGeluid": {
+                "volume": 0.8,
+                "onderStem": 0.13
+              }
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "wijk",
+          "bij": "Paraguay",
+          "titel": "Flooded village, Paraguay",
+          "zoom": 1,
+          "waarom": "Eerst het hele dorp onder water en dan de mensen die er nog doorheen rijden",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Het land licht erboven op, zodat je ziet dat dit een andere plek is dan Peru"
+          },
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitsnedeVoor": "818bb8cc",
+          "uitleg": "Published 22 Dec",
+          "tot": "Driving",
+          "knippen": [
+            {
+              "bij": "emergency",
+              "beeld": "auto",
+              "titel": "José Falcón, Paraguay",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitsnedeVoor": "947aa24a",
+              "uitleg": "Published 22 Dec"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "beeld": "bewoner",
+          "bij": "The flood",
+          "titel": "Maximo Yanahuaya, resident, Bolivia",
+          "zoom": 1,
+          "waarom": "Een man die erbij was vertelt in een paar woorden wat er gebeurde. Daarna eindigt het nieuws bij mensen die leven",
+          "compositie": {
+            "vorm": "staand",
+            "waarom": "Telefoonbeeld in een staand venster, dicht op de gezichten, met Bolivia erboven"
+          },
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "uitsnedeVoor": "fd9abddc",
+          "uitleg": "Published 24 Dec",
+          "tot": "That's the world",
+          "bronGeluid": {
+            "volume": 1,
+            "onderStem": 0.1
+          },
+          "knippen": [
+            {
+              "bij": "In Bolivia",
+              "beeld": "omhelzing",
+              "titel": "Rescued miner, Sorata, Bolivia",
+              "focus": [
+                0.5,
+                0.45
+              ],
+              "uitsnedeVoor": "9d27dd94",
+              "uitleg": "23 Dec"
+            },
+            {
+              "bij": "miners",
+              "beeld": "mijnwerker",
+              "titel": "Rescued miner, Sorata, Bolivia",
+              "focus": [
+                0.5,
+                0.4
+              ],
+              "uitsnedeVoor": "844f1c2b",
+              "uitleg": "23 Dec"
+            }
+          ],
+          "eerder": 0.25
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "The flood",
+          "tot": "In Bolivia",
+          "waarom": "De nieuwslezer zwijgt en je hoort alleen de bewoner"
+        }
+      ],
+      "wissel": {
+        "plek": "SOUTH AMERICA",
+        "kop": "A record El Niño"
+      },
+      "alleenKaart": [
+        {
+          "bij": "Driving",
+          "tot": "The flood",
+          "waarom": "De oorzaak ligt duizenden kilometers verderop. De bol laat het warme water en de regen na elkaar zien"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              -67.197,
+              -15.142
+            ],
+            "breedte": 4414,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2862
+          },
+          "duur": 1.8,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0078,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM04",
+              "CAM05",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "San Gabán, Peru",
+              "Paraguay",
+              "Peru",
+              "zone"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              939
+            ],
+            "oordeel": 0.8,
+            "reden": "San Gabán, Peru, Paraguay, Peru, zone in de vrije ruimte naast video, 4410 kilometer breed",
+            "meldingen": [
+              "\"Peru\" is 1.0 s niet genoeg te zien door kop"
+            ]
+          }
+        },
+        {
+          "op": "Driving",
+          "naar": {
+            "plaats": [
+              -115.077,
+              -7.126
+            ],
+            "breedte": 10648,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4475
+          },
+          "duur": 1.09,
+          "eerder": 0.26,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0,
+            "oost": -1.4
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM01",
+              "CAM08",
+              "CAM15"
+            ],
+            "kern": [
+              "Sea surface, Niño 3.4 area"
+            ],
+            "erbij": [
+              "Peru"
+            ],
+            "kader": [
+              44,
+              308,
+              1000,
+              1410
+            ],
+            "oordeel": 0.76,
+            "reden": "Sea surface, Niño 3.4 area in de vrije ruimte, 10650 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "The flood",
+          "naar": {
+            "plaats": [
+              -65.061,
+              -16.294
+            ],
+            "breedte": 3374,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2123
+          },
+          "duur": 1.15,
+          "eerder": 0.27,
+          "zweef": {
+            "zoom": 0.0083,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Bolivia",
+              "Sorata, Bolivia"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              655
+            ],
+            "oordeel": 0.85,
+            "reden": "Bolivia, Sorata, Bolivia in de vrije ruimte naast video, 3370 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    }
+  ],
+  "bronnenGeraadpleegd": "2026-12-31T16:50:00+01:00"
+}

@@ -20,11 +20,11 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
-| 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 12 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
+| 2B | Geografische effecten | Getest. 25 van de 29 met echte gegevens, waarvan 13 in een aflevering. Praktijktest en montageproef gedaan met een internationale weekaflevering |
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
 | 2C.1 | Automatische camera en uitsnede | Architectuur en richting goedgekeurd door de gebruiker op 31 december 2026. Afgerond met een ronde voor labels, satellietovergangen en een controle op het scherm, getest met `2026-12-30-wereldweek-v5` |
 | **MVP** | **Eerste productieversie. Zo goed mogelijke video's met de techniek die er is, `docs/video-first.md`** | **Loopt sinds 31 december 2026. MVP 3, stem, geluid en regie, is af en inhoudelijk goedgekeurd door de gebruiker** |
-| MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Nog niet begonnen. Wacht op de gebruiker |
+| MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Loopt. Test 1 is gemaakt met `2026-12-24-wereldweek` en wacht op het oordeel van de gebruiker. Verslag in `docs/mvp4-praktijktest-1.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepauzeerd |
@@ -128,7 +128,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** Kokoro Fenrir als standaardstem en Kokoro Heart op verzoek. De directe opening, elke week anders ingevuld. Geen achtergrondmuziek. De outro met de grote serietitel blijft.
   - **Vast voor elke aflevering.** Origineel geluid per clip beoordelen, zoeken naar een uitspraak van een betrokkene, variatie in vensters, 55 tot 70 procent video, geen onbedoeld verband tussen twee beelden, tijdcodes in het beeldverslag uit de film zelf en de rechthebbende naast de omroep.
   - **Voor later, geen eigen fase.** Meer variatie in de overgangen, zoals hoe ver de camera uitzoomt en wanneer kop, beeld en geluid beginnen.
-- **MVP 4, onafhankelijke praktijktests. Nog niet begonnen.** Drie nieuwe afleveringen, elk in een eigen nieuwe sessie met alleen een korte opdracht. Zo blijkt of alle kennis in deze repository staat.
+- **MVP 4, onafhankelijke praktijktests. Test 1 van 3 is gemaakt.** Drie nieuwe afleveringen, elk in een eigen nieuwe sessie met alleen een korte opdracht. Zo blijkt of alle kennis in deze repository staat.
   - **Voorstel voor de weken.** 18 tot en met 24, 11 tot en met 17 en 4 tot en met 10 december 2026. De regels voor een eerdere week staan in `docs/editorial.md`.
   - **Wat we meten.** Nieuwsselectie, kwaliteit en vindbaarheid van video, vertelwijze, keuze van visuals, samenspel van video en kaart, stem, afwisseling, betrouwbaarheid van de montage, hoeveelheid handwerk, productietijd en of de sessie zonder hulp verder kwam. Elke sessie schrijft dat in haar redactieverslag, ook wat er misging.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
