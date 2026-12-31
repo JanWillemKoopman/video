@@ -1,0 +1,1139 @@
+{
+ "vingerafdruk": "2cc91ab4c39942dd0e18bd7c169d82ea5719ddd69d51b71b6a33a14cc057348c",
+ "stem": "Kokoro am_fenrir",
+ "duur": 85.547,
+ "intro": {
+  "begin": 0,
+  "eind": 0.0,
+  "zinnen": []
+ },
+ "scenes": [
+  {
+   "id": "oekraine",
+   "begin": 0.0,
+   "eind": 20.0,
+   "zinnen": [
+    {
+     "tekst": "The Red Cross office in Kyiv is on fire.",
+     "begin": 0.95,
+     "eind": 3.737,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 1.0,
+       "eind": 1.075
+      },
+      {
+       "woord": "Red",
+       "begin": 1.15,
+       "eind": 1.35
+      },
+      {
+       "woord": "Cross",
+       "begin": 1.425,
+       "eind": 1.75
+      },
+      {
+       "woord": "office",
+       "begin": 1.8,
+       "eind": 2.125
+      },
+      {
+       "woord": "in",
+       "begin": 2.175,
+       "eind": 2.275
+      },
+      {
+       "woord": "Kyiv",
+       "begin": 2.35,
+       "eind": 2.65
+      },
+      {
+       "woord": "is",
+       "begin": 2.7,
+       "eind": 2.775
+      },
+      {
+       "woord": "on",
+       "begin": 2.825,
+       "eind": 3.0
+      },
+      {
+       "woord": "fire.",
+       "begin": 3.075,
+       "eind": 3.65
+      }
+     ]
+    },
+    {
+     "tekst": "Hours before a Christmas truce, Russian strikes killed at least 17 people.",
+     "begin": 4.018,
+     "eind": 8.367,
+     "woorden": [
+      {
+       "woord": "Hours",
+       "begin": 4.067,
+       "eind": 4.442
+      },
+      {
+       "woord": "before",
+       "begin": 4.492,
+       "eind": 4.768
+      },
+      {
+       "woord": "a",
+       "begin": 4.817,
+       "eind": 4.867
+      },
+      {
+       "woord": "Christmas",
+       "begin": 4.918,
+       "eind": 5.317
+      },
+      {
+       "woord": "truce,",
+       "begin": 5.393,
+       "eind": 5.742
+      },
+      {
+       "woord": "Russian",
+       "begin": 5.867,
+       "eind": 6.218
+      },
+      {
+       "woord": "strikes",
+       "begin": 6.268,
+       "eind": 6.643
+      },
+      {
+       "woord": "killed",
+       "begin": 6.718,
+       "eind": 6.968
+      },
+      {
+       "woord": "at",
+       "begin": 6.992,
+       "eind": 7.043
+      },
+      {
+       "woord": "least",
+       "begin": 7.067,
+       "eind": 7.218
+      },
+      {
+       "woord": "17",
+       "begin": 7.293,
+       "eind": 7.718
+      },
+      {
+       "woord": "people.",
+       "begin": 7.768,
+       "eind": 8.293
+      }
+     ]
+    },
+    {
+     "tekst": "Now the big strikes have stopped, but both sides report violations.",
+     "begin": 8.768,
+     "eind": 12.492,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 8.818,
+       "eind": 8.992
+      },
+      {
+       "woord": "the",
+       "begin": 9.043,
+       "eind": 9.092
+      },
+      {
+       "woord": "big",
+       "begin": 9.143,
+       "eind": 9.318
+      },
+      {
+       "woord": "strikes",
+       "begin": 9.367,
+       "eind": 9.668
+      },
+      {
+       "woord": "have",
+       "begin": 9.693,
+       "eind": 9.768
+      },
+      {
+       "woord": "stopped,",
+       "begin": 9.818,
+       "eind": 10.168
+      },
+      {
+       "woord": "but",
+       "begin": 10.217,
+       "eind": 10.318
+      },
+      {
+       "woord": "both",
+       "begin": 10.367,
+       "eind": 10.592
+      },
+      {
+       "woord": "sides",
+       "begin": 10.668,
+       "eind": 11.018
+      },
+      {
+       "woord": "report",
+       "begin": 11.068,
+       "eind": 11.443
+      },
+      {
+       "woord": "violations.",
+       "begin": 11.492,
+       "eind": 12.418
+      }
+     ]
+    },
+    {
+     "tekst": "In Zaporizhzhia, a net shields the Christmas tree.",
+     "begin": 12.742,
+     "eind": 15.83,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 12.793,
+       "eind": 12.893
+      },
+      {
+       "woord": "Zaporizhzhia,",
+       "begin": 12.943,
+       "eind": 13.793
+      },
+      {
+       "woord": "a",
+       "begin": 13.867,
+       "eind": 13.918
+      },
+      {
+       "woord": "net",
+       "begin": 13.992,
+       "eind": 14.217
+      },
+      {
+       "woord": "shields",
+       "begin": 14.318,
+       "eind": 14.668
+      },
+      {
+       "woord": "the",
+       "begin": 14.717,
+       "eind": 14.768
+      },
+      {
+       "woord": "Christmas",
+       "begin": 14.818,
+       "eind": 15.217
+      },
+      {
+       "woord": "tree.",
+       "begin": 15.293,
+       "eind": 15.768
+      }
+     ]
+    },
+    {
+     "tekst": "Ukraine wants more time. Moscow hasn't agreed.",
+     "begin": 16.11,
+     "eind": 19.5,
+     "woorden": [
+      {
+       "woord": "Ukraine",
+       "begin": 16.16,
+       "eind": 16.635
+      },
+      {
+       "woord": "wants",
+       "begin": 16.685,
+       "eind": 16.96
+      },
+      {
+       "woord": "more",
+       "begin": 17.01,
+       "eind": 17.185
+      },
+      {
+       "woord": "time.",
+       "begin": 17.235,
+       "eind": 17.635
+      },
+      {
+       "woord": "Moscow",
+       "begin": 17.76,
+       "eind": 18.21
+      },
+      {
+       "woord": "hasn't",
+       "begin": 18.26,
+       "eind": 18.51
+      },
+      {
+       "woord": "agreed.",
+       "begin": 18.535,
+       "eind": 19.36
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "begin": 20.0,
+   "eind": 40.35,
+   "zinnen": [
+    {
+     "tekst": "Iran says tankers hit sea mines near Hormuz.",
+     "begin": 21.6,
+     "eind": 24.488,
+     "woorden": [
+      {
+       "woord": "Iran",
+       "begin": 21.65,
+       "eind": 22.0
+      },
+      {
+       "woord": "says",
+       "begin": 22.05,
+       "eind": 22.25
+      },
+      {
+       "woord": "tankers",
+       "begin": 22.325,
+       "eind": 22.775
+      },
+      {
+       "woord": "hit",
+       "begin": 22.825,
+       "eind": 23.0
+      },
+      {
+       "woord": "sea",
+       "begin": 23.075,
+       "eind": 23.275
+      },
+      {
+       "woord": "mines",
+       "begin": 23.325,
+       "eind": 23.675
+      },
+      {
+       "woord": "near",
+       "begin": 23.725,
+       "eind": 23.9
+      },
+      {
+       "woord": "Hormuz.",
+       "begin": 23.95,
+       "eind": 24.45
+      }
+     ]
+    },
+    {
+     "tekst": "That's not confirmed, but ships here are under attack.",
+     "begin": 24.738,
+     "eind": 27.762,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 24.775,
+       "eind": 25.0
+      },
+      {
+       "woord": "not",
+       "begin": 25.05,
+       "eind": 25.225
+      },
+      {
+       "woord": "confirmed,",
+       "begin": 25.275,
+       "eind": 25.8
+      },
+      {
+       "woord": "but",
+       "begin": 25.85,
+       "eind": 25.975
+      },
+      {
+       "woord": "ships",
+       "begin": 26.075,
+       "eind": 26.325
+      },
+      {
+       "woord": "here",
+       "begin": 26.375,
+       "eind": 26.575
+      },
+      {
+       "woord": "are",
+       "begin": 26.625,
+       "eind": 26.725
+      },
+      {
+       "woord": "under",
+       "begin": 26.775,
+       "eind": 27.0
+      },
+      {
+       "woord": "attack.",
+       "begin": 27.05,
+       "eind": 27.7
+      }
+     ]
+    },
+    {
+     "tekst": "December 16 was the worst day this year.",
+     "begin": 28.012,
+     "eind": 30.537,
+     "woorden": [
+      {
+       "woord": "December",
+       "begin": 28.062,
+       "eind": 28.462
+      },
+      {
+       "woord": "16",
+       "begin": 28.538,
+       "eind": 29.038
+      },
+      {
+       "woord": "was",
+       "begin": 29.087,
+       "eind": 29.207
+      },
+      {
+       "woord": "the",
+       "begin": 29.207,
+       "eind": 29.288
+      },
+      {
+       "woord": "worst",
+       "begin": 29.363,
+       "eind": 29.663
+      },
+      {
+       "woord": "day",
+       "begin": 29.712,
+       "eind": 29.863
+      },
+      {
+       "woord": "this",
+       "begin": 29.913,
+       "eind": 30.062
+      },
+      {
+       "woord": "year.",
+       "begin": 30.113,
+       "eind": 30.488
+      }
+     ]
+    },
+    {
+     "tekst": "On Tuesday, sirens in Kuwait.",
+     "begin": 30.817,
+     "eind": 33.017,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 30.867,
+       "eind": 31.017
+      },
+      {
+       "woord": "Tuesday,",
+       "begin": 31.093,
+       "eind": 31.593
+      },
+      {
+       "woord": "sirens",
+       "begin": 31.718,
+       "eind": 32.167
+      },
+      {
+       "woord": "in",
+       "begin": 32.218,
+       "eind": 32.318
+      },
+      {
+       "woord": "Kuwait.",
+       "begin": 32.392,
+       "eind": 32.943
+      }
+     ]
+    },
+    {
+     "tekst": "Iran fired at a U.S. base.",
+     "begin": 34.318,
+     "eind": 36.48,
+     "woorden": [
+      {
+       "woord": "Iran",
+       "begin": 34.367,
+       "eind": 34.667
+      },
+      {
+       "woord": "fired",
+       "begin": 34.767,
+       "eind": 35.167
+      },
+      {
+       "woord": "at",
+       "begin": 35.218,
+       "eind": 35.301
+      },
+      {
+       "woord": "a",
+       "begin": 35.301,
+       "eind": 35.343
+      },
+      {
+       "woord": "U.S.",
+       "begin": 35.417,
+       "eind": 35.792
+      },
+      {
+       "woord": "base.",
+       "begin": 35.867,
+       "eind": 36.392
+      }
+     ]
+    },
+    {
+     "tekst": "Shipping through the strait is down about 80 percent.",
+     "begin": 36.76,
+     "eind": 39.85,
+     "woorden": [
+      {
+       "woord": "Shipping",
+       "begin": 36.81,
+       "eind": 37.11
+      },
+      {
+       "woord": "through",
+       "begin": 37.16,
+       "eind": 37.31
+      },
+      {
+       "woord": "the",
+       "begin": 37.36,
+       "eind": 37.41
+      },
+      {
+       "woord": "strait",
+       "begin": 37.485,
+       "eind": 37.785
+      },
+      {
+       "woord": "is",
+       "begin": 37.835,
+       "eind": 37.935
+      },
+      {
+       "woord": "down",
+       "begin": 37.985,
+       "eind": 38.26
+      },
+      {
+       "woord": "about",
+       "begin": 38.31,
+       "eind": 38.56
+      },
+      {
+       "woord": "80",
+       "begin": 38.635,
+       "eind": 38.86
+      },
+      {
+       "woord": "percent.",
+       "begin": 38.91,
+       "eind": 39.71
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "israel",
+   "begin": 40.35,
+   "eind": 61.975,
+   "zinnen": [
+    {
+     "tekst": "Israel's new government faces its biggest protest yet.",
+     "begin": 41.95,
+     "eind": 45.525,
+     "woorden": [
+      {
+       "woord": "Israel's",
+       "begin": 42.0,
+       "eind": 42.55
+      },
+      {
+       "woord": "new",
+       "begin": 42.625,
+       "eind": 42.75
+      },
+      {
+       "woord": "government",
+       "begin": 42.825,
+       "eind": 43.325
+      },
+      {
+       "woord": "faces",
+       "begin": 43.4,
+       "eind": 43.8
+      },
+      {
+       "woord": "its",
+       "begin": 43.85,
+       "eind": 44.0
+      },
+      {
+       "woord": "biggest",
+       "begin": 44.075,
+       "eind": 44.425
+      },
+      {
+       "woord": "protest",
+       "begin": 44.475,
+       "eind": 44.975
+      },
+      {
+       "woord": "yet.",
+       "begin": 45.025,
+       "eind": 45.45
+      }
+     ]
+    },
+    {
+     "tekst": "In Tel Aviv, dozens of officers were hurt.",
+     "begin": 45.775,
+     "eind": 48.84,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 45.825,
+       "eind": 45.925
+      },
+      {
+       "woord": "Tel",
+       "begin": 45.975,
+       "eind": 46.175
+      },
+      {
+       "woord": "Aviv,",
+       "begin": 46.225,
+       "eind": 46.675
+      },
+      {
+       "woord": "dozens",
+       "begin": 46.8,
+       "eind": 47.2
+      },
+      {
+       "woord": "of",
+       "begin": 47.225,
+       "eind": 47.3
+      },
+      {
+       "woord": "officers",
+       "begin": 47.375,
+       "eind": 47.875
+      },
+      {
+       "woord": "were",
+       "begin": 47.925,
+       "eind": 48.025
+      },
+      {
+       "woord": "hurt.",
+       "begin": 48.075,
+       "eind": 48.7
+      }
+     ]
+    },
+    {
+     "tekst": "We'll fight in the Knesset. We'll fight in the streets.",
+     "begin": 49.16,
+     "eind": 51.86,
+     "woorden": [
+      {
+       "woord": "We'll",
+       "begin": 49.16,
+       "eind": 49.36
+      },
+      {
+       "woord": "fight",
+       "begin": 49.36,
+       "eind": 49.56
+      },
+      {
+       "woord": "in",
+       "begin": 49.56,
+       "eind": 49.71
+      },
+      {
+       "woord": "the",
+       "begin": 49.71,
+       "eind": 49.86
+      },
+      {
+       "woord": "Knesset.",
+       "begin": 49.86,
+       "eind": 50.76
+      },
+      {
+       "woord": "We'll",
+       "begin": 50.76,
+       "eind": 50.91
+      },
+      {
+       "woord": "fight",
+       "begin": 50.91,
+       "eind": 51.06
+      },
+      {
+       "woord": "in",
+       "begin": 51.06,
+       "eind": 51.21
+      },
+      {
+       "woord": "the",
+       "begin": 51.21,
+       "eind": 51.36
+      },
+      {
+       "woord": "streets.",
+       "begin": 51.36,
+       "eind": 51.86
+      }
+     ],
+     "origineel": {
+      "beeld": "netanyahu",
+      "taal": "Hebrew"
+     }
+    },
+    {
+     "tekst": "Benjamin Netanyahu's successor, Gadi Eisenkot, met Donald Trump.",
+     "begin": 52.06,
+     "eind": 56.71,
+     "woorden": [
+      {
+       "woord": "Benjamin",
+       "begin": 52.11,
+       "eind": 52.61
+      },
+      {
+       "woord": "Netanyahu's",
+       "begin": 52.685,
+       "eind": 53.41
+      },
+      {
+       "woord": "successor,",
+       "begin": 53.485,
+       "eind": 54.11
+      },
+      {
+       "woord": "Gadi",
+       "begin": 54.235,
+       "eind": 54.61
+      },
+      {
+       "woord": "Eisenkot,",
+       "begin": 54.685,
+       "eind": 55.36
+      },
+      {
+       "woord": "met",
+       "begin": 55.46,
+       "eind": 55.635
+      },
+      {
+       "woord": "Donald",
+       "begin": 55.71,
+       "eind": 56.085
+      },
+      {
+       "woord": "Trump.",
+       "begin": 56.16,
+       "eind": 56.635
+      }
+     ]
+    },
+    {
+     "tekst": "Trump backs him against Hamas, but plans no strike on Iran for now.",
+     "begin": 56.96,
+     "eind": 61.475,
+     "woorden": [
+      {
+       "woord": "Trump",
+       "begin": 57.01,
+       "eind": 57.285
+      },
+      {
+       "woord": "backs",
+       "begin": 57.36,
+       "eind": 57.61
+      },
+      {
+       "woord": "him",
+       "begin": 57.635,
+       "eind": 57.785
+      },
+      {
+       "woord": "against",
+       "begin": 57.835,
+       "eind": 58.11
+      },
+      {
+       "woord": "Hamas,",
+       "begin": 58.16,
+       "eind": 58.519
+      },
+      {
+       "woord": "but",
+       "begin": 58.519,
+       "eind": 58.735
+      },
+      {
+       "woord": "plans",
+       "begin": 58.81,
+       "eind": 59.26
+      },
+      {
+       "woord": "no",
+       "begin": 59.31,
+       "eind": 59.46
+      },
+      {
+       "woord": "strike",
+       "begin": 59.535,
+       "eind": 59.835
+      },
+      {
+       "woord": "on",
+       "begin": 59.885,
+       "eind": 60.01
+      },
+      {
+       "woord": "Iran",
+       "begin": 60.06,
+       "eind": 60.41
+      },
+      {
+       "woord": "for",
+       "begin": 60.46,
+       "eind": 60.56
+      },
+      {
+       "woord": "now.",
+       "begin": 60.61,
+       "eind": 61.335
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elnino",
+   "begin": 61.975,
+   "eind": 84.947,
+   "zinnen": [
+    {
+     "tekst": "In Peru, a landslide killed at least 64 people.",
+     "begin": 63.775,
+     "eind": 67.275,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 63.825,
+       "eind": 63.925
+      },
+      {
+       "woord": "Peru,",
+       "begin": 63.975,
+       "eind": 64.475
+      },
+      {
+       "woord": "a",
+       "begin": 64.6,
+       "eind": 64.65
+      },
+      {
+       "woord": "landslide",
+       "begin": 64.725,
+       "eind": 65.275
+      },
+      {
+       "woord": "killed",
+       "begin": 65.35,
+       "eind": 65.6
+      },
+      {
+       "woord": "at",
+       "begin": 65.65,
+       "eind": 65.7
+      },
+      {
+       "woord": "least",
+       "begin": 65.75,
+       "eind": 65.975
+      },
+      {
+       "woord": "64",
+       "begin": 66.05,
+       "eind": 66.6
+      },
+      {
+       "woord": "people.",
+       "begin": 66.65,
+       "eind": 67.2
+      }
+     ]
+    },
+    {
+     "tekst": "Paraguay declared a climate emergency.",
+     "begin": 67.675,
+     "eind": 70.25,
+     "woorden": [
+      {
+       "woord": "Paraguay",
+       "begin": 67.725,
+       "eind": 68.2
+      },
+      {
+       "woord": "declared",
+       "begin": 68.25,
+       "eind": 68.7
+      },
+      {
+       "woord": "a",
+       "begin": 68.75,
+       "eind": 68.8
+      },
+      {
+       "woord": "climate",
+       "begin": 68.875,
+       "eind": 69.275
+      },
+      {
+       "woord": "emergency.",
+       "begin": 69.325,
+       "eind": 70.175
+      }
+     ]
+    },
+    {
+     "tekst": "Driving it: the strongest El Niño on record.",
+     "begin": 70.53,
+     "eind": 73.82,
+     "woorden": [
+      {
+       "woord": "Driving",
+       "begin": 70.58,
+       "eind": 71.005
+      },
+      {
+       "woord": "it:",
+       "begin": 71.055,
+       "eind": 71.205
+      },
+      {
+       "woord": "the",
+       "begin": 71.305,
+       "eind": 71.355
+      },
+      {
+       "woord": "strongest",
+       "begin": 71.43,
+       "eind": 71.98
+      },
+      {
+       "woord": "El",
+       "begin": 72.03,
+       "eind": 72.18
+      },
+      {
+       "woord": "Niño",
+       "begin": 72.255,
+       "eind": 72.655
+      },
+      {
+       "woord": "on",
+       "begin": 72.705,
+       "eind": 72.855
+      },
+      {
+       "woord": "record.",
+       "begin": 72.905,
+       "eind": 73.68
+      }
+     ]
+    },
+    {
+     "tekst": "The flood came in. We got out.",
+     "begin": 74.1,
+     "eind": 77.0,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 74.1,
+       "eind": 74.3
+      },
+      {
+       "woord": "flood",
+       "begin": 74.3,
+       "eind": 74.7
+      },
+      {
+       "woord": "came",
+       "begin": 74.7,
+       "eind": 75.05
+      },
+      {
+       "woord": "in.",
+       "begin": 75.05,
+       "eind": 76.0
+      },
+      {
+       "woord": "We",
+       "begin": 76.0,
+       "eind": 76.3
+      },
+      {
+       "woord": "got",
+       "begin": 76.3,
+       "eind": 76.6
+      },
+      {
+       "woord": "out.",
+       "begin": 76.6,
+       "eind": 77.0
+      }
+     ],
+     "origineel": {
+      "beeld": "bewoner",
+      "taal": "Spanish"
+     }
+    },
+    {
+     "tekst": "In Bolivia, 26 trapped miners came out alive.",
+     "begin": 77.02,
+     "eind": 80.295,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 77.07,
+       "eind": 77.145
+      },
+      {
+       "woord": "Bolivia,",
+       "begin": 77.195,
+       "eind": 77.62
+      },
+      {
+       "woord": "26",
+       "begin": 77.745,
+       "eind": 78.345
+      },
+      {
+       "woord": "trapped",
+       "begin": 78.42,
+       "eind": 78.745
+      },
+      {
+       "woord": "miners",
+       "begin": 78.795,
+       "eind": 79.17
+      },
+      {
+       "woord": "came",
+       "begin": 79.22,
+       "eind": 79.42
+      },
+      {
+       "woord": "out",
+       "begin": 79.445,
+       "eind": 79.595
+      },
+      {
+       "woord": "alive.",
+       "begin": 79.645,
+       "eind": 80.245
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 81.445,
+     "eind": 82.882,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 81.495,
+       "eind": 81.72
+      },
+      {
+       "woord": "the",
+       "begin": 81.77,
+       "eind": 81.845
+      },
+      {
+       "woord": "world",
+       "begin": 81.895,
+       "eind": 82.195
+      },
+      {
+       "woord": "this",
+       "begin": 82.245,
+       "eind": 82.42
+      },
+      {
+       "woord": "week.",
+       "begin": 82.495,
+       "eind": 82.82
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 83.082,
+     "eind": 84.697,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 83.132,
+       "eind": 83.432
+      },
+      {
+       "woord": "for",
+       "begin": 83.482,
+       "eind": 83.572
+      },
+      {
+       "woord": "the",
+       "begin": 83.572,
+       "eind": 83.632
+      },
+      {
+       "woord": "next",
+       "begin": 83.682,
+       "eind": 83.932
+      },
+      {
+       "woord": "one.",
+       "begin": 83.982,
+       "eind": 84.557
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,899 @@
+{
+  "icrc": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 876,
+    "titel": "Het kantoor van het Rode Kruis in Kyiv in lichterlaaie",
+    "toont": "Het kantoor van het Rode Kruis in Kyiv in lichterlaaie",
+    "bronpagina": "https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/94/36/01/FHD_PYR_6494361_20261223221208.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
+      "titel": "Ukraine: firefighters battle blaze at ICRC offices in Kyiv after Russian attack",
+      "uitgever": "Euronews No Comment",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews No Comment gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Echt geluid van de brand, zonder nieuwslezer",
+    "datumOpname": "2026-12-23, volgens Euronews No Comment",
+    "archief": "",
+    "locatie": "Kyiv, kantoor van het ICRC",
+    "verificatie": "Plek en datum volgens Euronews No Comment, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Op dit moment slaan de vlammen uit het dak en de ramen van het Rode Kruis",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:03.08-0:05.83",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/icrc-concept.mp4",
+      "sha256": "c7d1d415d59e16d8c451c719728813d83e2c723602ebe97d2994b16038e9a2d7"
+    }
+  },
+  "brandweer": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 876,
+    "titel": "Een brandweerman blust de brand bij het Rode Kruis in Kyiv",
+    "toont": "Een brandweerman blust de brand bij het Rode Kruis in Kyiv",
+    "bronpagina": "https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/94/36/01/FHD_PYR_6494361_20261223221208.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/23/ukraine-firefighters-battle-blaze-at-icrc-offices-in-kyiv-after-russian-attack",
+      "titel": "Ukraine: firefighters battle blaze at ICRC offices in Kyiv after Russian attack",
+      "uitgever": "Euronews No Comment",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews No Comment gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Echt geluid van de bluswerkzaamheden",
+    "datumOpname": "2026-12-23, volgens Euronews No Comment",
+    "archief": "",
+    "locatie": "Kyiv, kantoor van het ICRC",
+    "verificatie": "Plek en datum volgens Euronews No Comment, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een brandweerman staat alleen voor het vuur",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:05.92-0:08.67",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/brandweer-concept.mp4",
+      "sha256": "6bee698de4188652e1a61c129bc7010c58ccab571d979e7ef79b50d6e7f89efe"
+    }
+  },
+  "vlag": {
+    "soort": "video",
+    "breedte": 1590,
+    "hoogte": 900,
+    "titel": "De vlag van het Rode Kruis wappert naast het brandende gebouw",
+    "toont": "De vlag van het Rode Kruis wappert naast het brandende gebouw",
+    "bronpagina": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1223/TV-20261223-2313-0100.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+      "titel": "Tagesthemen, bericht over de Russische aanvallen voor het kerstbestand",
+      "uitgever": "Tagesthemen (ARD)",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesthemen",
+    "rechthebbende": "Niet vermeld in de clip. Tagesthemen (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-23, volgens Tagesthemen (ARD)",
+    "archief": "",
+    "locatie": "Kyiv, kantoor van het ICRC",
+    "verificatie": "Plek en datum volgens Tagesthemen (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De vlag en het vuur in één beeld bewijzen wat er brandt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "1:03.85-1:05.90",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/vlag-concept.mp4",
+      "sha256": "4c600c7616ff694be4c18f4bdb5298a8caa3a8348d0393275a0e73659787fe71"
+    }
+  },
+  "rook": {
+    "soort": "video",
+    "breedte": 1260,
+    "hoogte": 870,
+    "titel": "Een ingestort flatgebouw in de rook in Zaporizja",
+    "toont": "Een ingestort flatgebouw in de rook in Zaporizja",
+    "bronpagina": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "bestandsUrl": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+      "titel": "Tagesschau 20 uur, bericht over de aanvallen op Kyiv en Zaporizja",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Zaporizja",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet een woongebouw waar een stuk uit is",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:21.00-0:23.10",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/rook-concept.mp4",
+      "sha256": "802bf649af3a1e2318c3b94bc8c58d47019a9285d80f0128bccf5d47eecb8421"
+    }
+  },
+  "redder": {
+    "soort": "video",
+    "breedte": 1260,
+    "hoogte": 870,
+    "titel": "Een brandweerman met zuurstof gaat een flat vol rook in",
+    "toont": "Een brandweerman met zuurstof gaat een flat vol rook in",
+    "bronpagina": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "bestandsUrl": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+      "titel": "Tagesschau 20 uur, bericht over de aanvallen op Kyiv en Zaporizja",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Oekraïne, na de aanvallen van 22 en 23 december",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De kijker loopt mee naar binnen",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:23.20-0:25.80",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/redder-concept.mp4",
+      "sha256": "d8cae01dfdbd84520c46bad0871823473159bae9e1e63ccffdc407cf74030101"
+    }
+  },
+  "boom": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 910,
+    "titel": "Werklieden bij de kerstboom van Zaporizja, onder een net tegen drones",
+    "toont": "Werklieden bij de kerstboom van Zaporizja, onder een net tegen drones",
+    "bronpagina": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1224/TV-20261224-2004-5400.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+      "titel": "Tagesschau 20 uur, eerste dag van het kerstbestand",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Zaporizja",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een kerstboom onder een oorlogsnet vertelt in één beeld hoe kerst daar is",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:29.30-0:34.40",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/boom-concept.mp4",
+      "sha256": "d63d28ab185f8c8e761aebbb56ed128faae16c17fe28af4ef1bc5e57e1aefd5b"
+    }
+  },
+  "tanker": {
+    "soort": "video",
+    "breedte": 600,
+    "hoogte": 540,
+    "titel": "Een tanker brandt op zee, gefilmd vanaf een boot",
+    "toont": "Een tanker brandt op zee, gefilmd vanaf een boot",
+    "bronpagina": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/96/22/04/FHD_PYR_6496224_20261224153516.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+      "titel": "Iran says four oil tankers hit sea mines and caught fire in Strait of Hormuz",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "Iraanse media, volgens Euronews",
+    "credit": "Iranian media via Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews noemt Iraanse media",
+    "hoorbaar": "Een nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Volgens Iraanse media bij de Straat van Hormuz",
+    "verificatie": "Euronews schrijft dat het deze video niet zelf kan verifiëren",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Vlammen en rook uit een tanker, van dichtbij",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:04.45-0:08.75",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/tanker-concept.mp4",
+      "sha256": "b9dfe19c4a1754adf75e0b1d8ce90832a5902a9e535f5b9bf32f4970963049eb"
+    }
+  },
+  "nacht": {
+    "soort": "video",
+    "breedte": 900,
+    "hoogte": 530,
+    "titel": "Een tanker brandt in het donker",
+    "toont": "Een tanker brandt in het donker",
+    "bronpagina": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/96/22/04/FHD_PYR_6496224_20261224153516.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+      "titel": "Iran says four oil tankers hit sea mines and caught fire in Strait of Hormuz",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "Iraanse media, volgens Euronews",
+    "credit": "Iranian media via Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews noemt Iraanse media",
+    "hoorbaar": "Een nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Volgens Iraanse media bij de Straat van Hormuz",
+    "verificatie": "Euronews schrijft dat het deze video niet zelf kan verifiëren",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het vuur op het donkere water",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00.00-0:04.35",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/nacht-concept.mp4",
+      "sha256": "289b412e460074f11fa1e0582c78907d91f40bc3f4373f6838e621fdb741e8f4"
+    }
+  },
+  "schip": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 800,
+    "titel": "Een paar vrachtschepen ver uit elkaar op zee",
+    "toont": "Een paar vrachtschepen ver uit elkaar op zee",
+    "bronpagina": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/96/22/04/FHD_PYR_6496224_20261224153516.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/2026/12/24/iran-says-four-oil-tankers-hit-sea-mines-and-caught-fire-in-strait-of-hormuz",
+      "titel": "Iran says four oil tankers hit sea mines and caught fire in Strait of Hormuz",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "Niet genoemd, getoond door Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews noemt voor deze beelden van vrachtschepen geen maker",
+    "hoorbaar": "Een nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Golfregio, plek niet genoemd",
+    "verificatie": "Sfeerbeeld uit hetzelfde bericht. Plek en datum zijn niet genoemd, daarom staat er Illustrative in beeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een schip dat stilligt terwijl de stem over minder verkeer spreekt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:57.95-1:01.95",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/schip-concept.mp4",
+      "sha256": "22ca7da0663b3e37587e9b20b3f2fcaf47be10ce20ce1a37786f73ccf5ef06d6"
+    }
+  },
+  "sirene": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 560,
+    "titel": "Kuwait City in het donker terwijl het luchtalarm klinkt",
+    "toont": "Kuwait City in het donker terwijl het luchtalarm klinkt",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack",
+      "titel": "Sirens sound as Kuwait comes under Iranian attack",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-22"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "rechthebbende": "Niet vermeld in de clip. Al Jazeera gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Echt luchtalarm, zonder nieuwslezer of muziek",
+    "datumOpname": "2026-12-22, volgens Al Jazeera",
+    "archief": "",
+    "locatie": "Kuwait City",
+    "verificatie": "Plek en datum volgens Al Jazeera, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je hoort het luchtalarm boven een stad die probeert te slapen",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:06.10-0:14.10",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/sirene-concept.mp4",
+      "sha256": "c638c7864c2b08e703bcc1fc34613efb531b4fceb2616fc09129c1edc8594bca"
+    }
+  },
+  "menigte": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Duizenden betogers met vlaggen in Tel Aviv",
+    "toont": "Duizenden betogers met vlaggen in Tel Aviv",
+    "bronpagina": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1220/TV-20261220-2011-3200.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+      "titel": "Tagesschau 20 uur, bericht over de rellen in Tel Aviv",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-20"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-19, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Tel Aviv",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De omvang van het protest in één beeld",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:41.56-0:47.56",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/menigte-concept.mp4",
+      "sha256": "66d3c2b64f3e6bd20a60f051638035934965d2070c1c62763aed06e6daae8e7b"
+    }
+  },
+  "hek": {
+    "soort": "video",
+    "breedte": 1300,
+    "hoogte": 900,
+    "titel": "Betogers trekken een hek omver tegenover de politie in Tel Aviv",
+    "toont": "Betogers trekken een hek omver tegenover de politie in Tel Aviv",
+    "bronpagina": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1220/TV-20261220-2011-3200.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+      "titel": "Tagesschau 20 uur, bericht over de rellen in Tel Aviv",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-20"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Straatgeluid tot 24.8 seconden, daarna een Duitse nieuwslezer",
+    "datumOpname": "2026-12-19, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Tel Aviv",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het hek gaat om, dit is het moment waarop het protest kantelt",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:24.05-0:26.35",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/hek-concept.mp4",
+      "sha256": "39c88fb374abcd93b691ff7b4e86e3873e39dccc38339bb9f364e1e2a4fdfbcd"
+    }
+  },
+  "vuur": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Een vuur op de weg met een Israëlische vlag erboven",
+    "toont": "Een vuur op de weg met een Israëlische vlag erboven",
+    "bronpagina": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1220/TV-20261220-2011-3200.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/asien/israel-eisenkot-ausschreitungen-100.html",
+      "titel": "Tagesschau 20 uur, bericht over de rellen in Tel Aviv",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-20"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-19, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Tel Aviv",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Brandend vuur en de vlag laten zien hoe verdeeld het land is",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:33.15-0:34.85",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/vuur-concept.mp4",
+      "sha256": "76a046a7982d7274254c74eba40681e9261450ef9478cdcd5cc10f6ccfa56b45"
+    }
+  },
+  "netanyahu": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 590,
+    "titel": "Benjamin Netanyahu spreekt de betogers toe in een video",
+    "toont": "Benjamin Netanyahu spreekt de betogers toe in een video",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/20/anti-govt-protests-erupt-in-israel",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/20/anti-govt-protests-erupt-in-israel",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/20/anti-govt-protests-erupt-in-israel",
+      "titel": "Anti-govt protests erupt in Israel",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-20"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Benjamin Netanyahu / Al Jazeera",
+    "rechthebbende": "Niet vermeld in de clip. Al Jazeera gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Zijn eigen stem in het Hebreeuws",
+    "datumOpname": "2026-12-19, volgens Al Jazeera",
+    "archief": "",
+    "locatie": "Video van Netanyahu, getoond bij het protest",
+    "verificatie": "Plek en datum volgens Al Jazeera, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij roept op tot strijd, op de dag van het protest",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:20.40-0:26.20",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/netanyahu-concept.mp4",
+      "sha256": "3016ff1d522539392e80927f8322432c9b3ffd02eeea0066f7a42461501b6e79"
+    }
+  },
+  "hand": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Donald Trump ontvangt Gadi Eisenkot op Mar-a-Lago",
+    "toont": "Donald Trump ontvangt Gadi Eisenkot op Mar-a-Lago",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1223/TV-20261223-2004-4000.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
+      "titel": "Tagesschau 20 uur, bericht over Eisenkot bij Trump",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-22, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Mar-a-Lago, Florida",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De eerste ontmoeting van de twee leiders",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:37.00-0:43.50",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/hand-concept.mp4",
+      "sha256": "c114431c09e266d3f3cc240fe3cfa8c845411f2f8049b2455f1b9f4f482fd6ed"
+    }
+  },
+  "peru": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 876,
+    "titel": "Een bus ligt midden in de modder bij San Gabán, van boven",
+    "toont": "Een bus ligt midden in de modder bij San Gabán, van boven",
+    "bronpagina": "https://www.euronews.com/video/2026/12/24/peru-rescuers-search-for-60-missing-after-landslide-kills-61",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/96/62/06/FHD_PYR_6496626_20261224101142.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/24/peru-rescuers-search-for-60-missing-after-landslide-kills-61",
+      "titel": "Peru: rescuers search for 60 missing after landslide kills 61",
+      "uitgever": "Euronews No Comment",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews No Comment gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Echt geluid van de plek, zonder nieuwslezer",
+    "datumOpname": "2026-12-23, volgens Euronews No Comment",
+    "archief": "",
+    "locatie": "San Gabán, Puno, Peru",
+    "verificatie": "Plek en datum volgens Euronews No Comment, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Pas van boven zie je hoe klein een bus is in deze modderstroom",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:00.30-0:05.90",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/peru-concept.mp4",
+      "sha256": "efb6a71c85a303be78b465dd03392d4933748b1e2112bcb25ab41b39f9e636f3"
+    }
+  },
+  "peru2": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 876,
+    "titel": "Reddingswerkers bij een verwoeste bus in San Gabán",
+    "toont": "Reddingswerkers bij een verwoeste bus in San Gabán",
+    "bronpagina": "https://www.euronews.com/video/2026/12/24/peru-rescuers-search-for-60-missing-after-landslide-kills-61",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/64/96/62/06/FHD_PYR_6496626_20261224101142.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/24/peru-rescuers-search-for-60-missing-after-landslide-kills-61",
+      "titel": "Peru: rescuers search for 60 missing after landslide kills 61",
+      "uitgever": "Euronews No Comment",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "rechthebbende": "Niet vermeld in de clip. Euronews No Comment gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Echt geluid van de plek, zonder nieuwslezer",
+    "datumOpname": "2026-12-23, volgens Euronews No Comment",
+    "archief": "",
+    "locatie": "San Gabán, Puno, Peru",
+    "verificatie": "Plek en datum volgens Euronews No Comment, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Van dichtbij zie je wat de modder met de bus deed",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:11.20-0:13.85",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/peru2-concept.mp4",
+      "sha256": "933faa46cc6328dbedfc01cad2e42f8ab08b54e98b40da909d3228bc289a7991"
+    }
+  },
+  "wijk": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 900,
+    "titel": "Een dorp in Paraguay staat onder water, van boven",
+    "toont": "Een dorp in Paraguay staat onder water, van boven",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "bestandsUrl": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+      "titel": "Tagesschau, bericht over de overstromingen in Zuid-Amerika",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-22"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Paraguay",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Alleen de daken steken nog boven het water uit",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:10.95-0:13.85",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/wijk-concept.mp4",
+      "sha256": "818bb8cc6cd646ab0404c0d0457ba3d667e88295b4bc3baefdc3c64a2fdaa7de"
+    }
+  },
+  "auto": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 880,
+    "titel": "Een auto met mensen in de laadbak rijdt door diep water in Paraguay",
+    "toont": "Een auto met mensen in de laadbak rijdt door diep water in Paraguay",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "bestandsUrl": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+      "titel": "Tagesschau, bericht over de overstromingen in Zuid-Amerika",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-22"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "José Falcón, Paraguay",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Mensen brengen zichzelf in veiligheid",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:14.15-0:17.25",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/auto-concept.mp4",
+      "sha256": "947aa24a0c598c665f066a8880bb94288d3e9941a6ab4c781ba787f9835e320b"
+    }
+  },
+  "bewoner": {
+    "soort": "video",
+    "breedte": 608,
+    "hoogte": 640,
+    "titel": "Bewoner Maximo Yanahuaya vertelt over de overstroming",
+    "toont": "Bewoner Maximo Yanahuaya vertelt over de overstroming",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya",
+      "titel": "Bolivia floods, La Joya",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "rechthebbende": "Niet vermeld in de clip. Al Jazeera gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Zijn eigen stem in het Spaans, met mogelijk zachte muziek van de omroep",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "La Joya, Bolivia",
+    "verificatie": "Plek en datum volgens Al Jazeera, met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij vertelt in een paar woorden hoe het water kwam",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:17.80-0:22.30",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/bewoner-concept.mp4",
+      "sha256": "fd9abddccf7a9d6dfab1e5815cd99b7929d46450bcbf2d02398fe289ac374904"
+    }
+  },
+  "mijnwerker": {
+    "soort": "video",
+    "breedte": 596,
+    "hoogte": 850,
+    "titel": "Geredde mijnwerkers worden boven de grond opgevangen",
+    "toont": "Geredde mijnwerkers worden boven de grond opgevangen",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1224/TV-20261224-1141-3600.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+      "titel": "Rettung zahlreicher Bergleute aus überfluteter Goldmine in Bolivien",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-23, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Sorata, Bolivia",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een tweede mijnwerker loopt met zijn helm nog op tussen de mensen door",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:26.75-0:31.45",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/mijnwerker-concept.mp4",
+      "sha256": "844f1c2b1fc74b90ac1c3e34521061cdaf4bd7aba67929b217a4d76c8dbf29ed"
+    }
+  },
+  "trump": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 870,
+    "titel": "Donald Trump spreekt naast de Israëlische vlag",
+    "toont": "Donald Trump spreekt naast de Israëlische vlag",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1223/TV-20261223-2004-4000.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
+      "titel": "Tagesschau 20 uur, bericht over Eisenkot bij Trump",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-23"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-22, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Mar-a-Lago, Florida",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij spreekt over de steun aan Israël terwijl de stem die samenvat",
+    "vastgelegd": "2026-12-31",
+    "fragment": "1:39.40-1:45.00",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/trump-concept.mp4",
+      "sha256": "ffa965fd816c055e34e2951cda4c03bb0f27e68dd82e2e87e2d37bb56ba04f4d"
+    }
+  },
+  "omhelzing": {
+    "soort": "video",
+    "breedte": 596,
+    "hoogte": 850,
+    "titel": "Een geredde mijnwerker wordt vastgehouden terwijl omstanders klappen",
+    "toont": "Een geredde mijnwerker wordt vastgehouden terwijl omstanders klappen",
+    "bronpagina": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+    "bestandsUrl": "https://tagesschau-progressive.ard-mcdn.de/video/2026/1224/TV-20261224-1141-3600.webxxl.h264.mp4",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/amerika/bolivien-rettung-bergleute-goldmine-ueberschwemmungen-elnino-100.html",
+      "titel": "Rettung zahlreicher Bergleute aus überfluteter Goldmine in Bolivien",
+      "uitgever": "Tagesschau (ARD)",
+      "gepubliceerd": "2026-12-24"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "rechthebbende": "Niet vermeld in de clip. Tagesschau (ARD) gebruikt mogelijk beeld van een persbureau of ooggetuige",
+    "hoorbaar": "Een Duitse nieuwslezer praat eroverheen, dus de clip staat stil",
+    "datumOpname": "2026-12-23, volgens Tagesschau (ARD)",
+    "archief": "",
+    "locatie": "Sorata, Bolivia",
+    "verificatie": "Plek en datum volgens Tagesschau (ARD), met ondertekst in de clip en de gecontroleerde nieuwsbronnen vergeleken",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een omhelzing onder applaus laat de opluchting zien zonder uitleg",
+    "vastgelegd": "2026-12-31",
+    "fragment": "0:23.95-0:26.55",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/omhelzing-concept.mp4",
+      "sha256": "9d27dd947d7e7dd4824d239b5300e85c0e2eecb0e569c8c65ba3eca05a7c3f0a"
+    }
+  }
+}
