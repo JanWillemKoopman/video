@@ -1,0 +1,1942 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 2,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2026-12-31",
+  "periode": {
+    "van": "2026-12-25",
+    "tot": "2026-12-31"
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2026-12-31",
+    "opdracht": "Dezelfde vier berichten als 2026-12-31-wereldweek-mvp3, als definitieve conceptversie van MVP 3 met de vaste stem en de directe opening",
+    "bereik": "wereld"
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.6,
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "25–31 December 2026",
+    "zegt": "The world this week.",
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    },
+    "direct": 0.95
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "cuba",
+      "kop": "US bombs hit Havana",
+      "kernclaim": "Amerikaanse gevechtsvliegtuigen bombardeerden op 28 december een marinewerf in Havana. Trump noemt een geheim raketprogramma. Cuba ontkent dat en Amerikaanse inlichtingendiensten hebben het volgens bronnen van Reuters niet vastgesteld.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Waarom bombardeert Amerika Cuba, en klopt die reden?",
+        "feit": "Amerikaanse bommen raakten een marinewerf in Havana",
+        "gevolg": "De reden van Trump staat ter discussie en Cuba geeft niet toe",
+        "opening": "feit",
+        "moment": "Je hoort de inslagen en een omstander die beseft dat het bommen zijn",
+        "antwoordBij": "intelligence",
+        "gevoel": "ernst",
+        "speelrichting": "Meteen erin, dan zwijgen voor de inslag, zakelijk bij de twijfel en ruimte voor de mensenmassa"
+      },
+      "handeling": {
+        "eerst": "Straaljagers vliegen over de Straat van Florida naar Havana",
+        "verandert": "De camera gaat naar de haven waar de werf ligt",
+        "eind": "Cuba staat weer in beeld met de mars door de hoofdstad erboven"
+      },
+      "gebeurtenisdatum": "2026-12-28",
+      "bronnen": [
+        {
+          "titel": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+          "uitgever": "Reuters via The Straits Times",
+          "url": "https://www.straitstimes.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Drie bronnen. Trump noemde een geheim programma voor drones en raketten"
+        },
+        {
+          "titel": "Díaz-Canel reports 1 injured during US strike in Havana",
+          "uitgever": "WPLG Local 10",
+          "url": "https://www.local10.com/news/world/2026/12/28/diaz-canel-reports-1-injured-during-us-strike-in-havana/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Eén gewonde, geen doden gemeld"
+        },
+        {
+          "titel": "Duizenden Cubanen op de been tegen de Amerikaanse aanval",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645683-duizenden-cubanen-op-de-been-tegen-de-amerikaanse-aanval",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Beelden van de Cubaanse staatstelevisie"
+        },
+        {
+          "titel": "US military attack on Cuba violates international law says UN chief",
+          "uitgever": "UN News",
+          "url": "https://news.un.org/en/story/2026/12/1169081",
+          "soort": "primair",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Achtergrond"
+        },
+        {
+          "titel": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+          "uitgever": "Reuters via Cyprus Mail",
+          "url": "https://cyprus-mail.com/2026/12/31/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Hierin staat de schriftelijke ontkenning van de Cubaanse ambassadeur bij de VN"
+        },
+        {
+          "titel": "Cubanen filmen de Amerikaanse aanvallen op Havana",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645609-cubanen-filmen-de-amerikaanse-aanvallen-op-havana",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "De inslagen en de stem van de omstander"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "This is the moment American bombs hit Havana.",
+          "pauze": 1.0
+        },
+        {
+          "tekst": "They're bombs.",
+          "pauze": 0.35,
+          "origineel": {
+            "beeld": "bom",
+            "van": 1.95,
+            "duur": 0.95,
+            "taal": "Spanish",
+            "woorden": [
+              0,
+              0.3
+            ],
+            "letterlijk": "Son bombas",
+            "context": "Een omstander zegt dit tijdens de aanval op 28 december in Havana. De clip loopt ongeknipt door van de inslag tot na de zin"
+          }
+        },
+        {
+          "tekst": "The target was a naval shipyard.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Trump says Cuba had a secret missile programme.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "But U.S. intelligence has not confirmed that, sources told Reuters.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "U.S.": "U S"
+          }
+        },
+        {
+          "tekst": "Cuba denies it, and thousands marched in protest.",
+          "pauze": 0.8
+        }
+      ],
+      "accent": [
+        "moment",
+        "bombs",
+        "shipyard",
+        "secret",
+        "not",
+        "denies",
+        "thousands"
+      ],
+      "markeringen": [
+        {
+          "naam": "Havana",
+          "plaats": [
+            -82.36,
+            23.13
+          ],
+          "bij": "This is",
+          "klein": false,
+          "tot": "The target"
+        },
+        {
+          "naam": "Naval shipyard, Havana",
+          "plaats": [
+            -82.3348,
+            23.1443
+          ],
+          "bij": "shipyard",
+          "klein": true,
+          "tot": "But"
+        },
+        {
+          "naam": "Washington",
+          "plaats": [
+            -77.04,
+            38.9
+          ],
+          "bij": "But",
+          "klein": true,
+          "tot": "Cuba denies"
+        },
+        {
+          "naam": "Havana",
+          "plaats": [
+            -82.36,
+            23.13
+          ],
+          "bij": "But",
+          "klein": true,
+          "tot": "eind"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "aanval",
+          "vorm": "jet",
+          "bij": "This is",
+          "vanaf": [
+            -79.2,
+            26.2
+          ],
+          "plaats": [
+            -82.35,
+            23.15
+          ],
+          "raakBij": "bombs",
+          "aantal": 4,
+          "spreiding": 0.5,
+          "maat": 0.13,
+          "tot": "The target"
+        },
+        {
+          "soort": "boog",
+          "vanaf": [
+            -77.04,
+            38.9
+          ],
+          "plaats": [
+            -82.36,
+            23.13
+          ],
+          "bij": "But",
+          "tint": "rood",
+          "duur": 0.8,
+          "tot": "Cuba denies"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "inslag",
+          "bij": "begin",
+          "titel": "Eyewitness in Havana",
+          "zoom": 1,
+          "waarom": "Het moment van de aanval zelf, met datum en tijd in beeld. Sterker kan een opening niet zijn",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De eerste seconde nieuws van de film en het hardste bewijs, dus groot. De straaljagers vliegen erboven"
+          },
+          "tot": "The target",
+          "uitleg": "28 Dec",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "knippen": [
+            {
+              "bij": "This is",
+              "beeld": "klap",
+              "titel": "Security camera, Havana",
+              "uitleg": "28 Dec, 2:55 a.m.",
+              "focus": [
+                0.45,
+                0.5
+              ],
+              "uitsnedeVoor": "f776dbed"
+            },
+            {
+              "bij": "Havana",
+              "beeld": "bom",
+              "titel": "Eyewitness in Havana",
+              "uitleg": "28 Dec",
+              "focus": [
+                0.5,
+                0.35
+              ],
+              "bronGeluid": {
+                "volume": 0.85,
+                "onderStem": 0.12
+              },
+              "uitsnedeVoor": "dbada97e"
+            }
+          ],
+          "bronGeluid": {
+            "volume": 0.85,
+            "onderStem": 0.12
+          },
+          "uitsnedeVoor": "49d92df7"
+        },
+        {
+          "soort": "video",
+          "beeld": "puin",
+          "bij": "The target",
+          "titel": "Rubble in Havana",
+          "zoom": 1.25,
+          "waarom": "Militairen op het puin laten zien wat de bommen deden, terwijl de kaart erboven de werf aanwijst",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Het puin en de militairen zijn het bewijs van de aanval, dus het venster is breed. De werf blijft er op de kaart boven staan"
+          },
+          "tot": "But",
+          "uitleg": "28 Dec",
+          "focus": [
+            0.5,
+            0.42
+          ],
+          "uitsnedeVoor": "613d0ed1"
+        },
+        {
+          "soort": "artikel",
+          "uitgever": "Reuters, via The Straits Times",
+          "kop": "US intelligence has not found that Cuba is developing missiles …",
+          "ingekort": true,
+          "datum": "2026-12-31",
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "has not found"
+              },
+              "bij": "not confirmed",
+              "waarom": "De twijfel wordt aangewezen op het moment dat de stem haar noemt"
+            }
+          ],
+          "url": "https://www.straitstimes.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say",
+          "bij": "But",
+          "tot": "Cuba denies",
+          "waarom": "De twijfel komt uit een onthulling van Reuters. De kop zelf laat zien dat dit geen mening van ons is",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De lijn tussen Washington en Havana blijft erboven zichtbaar"
+          }
+        },
+        {
+          "soort": "video",
+          "beeld": "stoet",
+          "bij": "Cuba denies",
+          "titel": "March in Havana",
+          "zoom": 1,
+          "waarom": "Eerst de mensen op straat met hun leus en dan van boven hoeveel het er zijn. De credit zegt dat het beeld van de staatstelevisie komt",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Hier gaat het om de mensen zelf, dus de stoet krijgt meteen het grote venster"
+          },
+          "uitleg": "28 Dec",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "bronGeluid": {
+            "volume": 0.75,
+            "onderStem": 0.12
+          },
+          "uitsnedeVoor": "e261489f"
+        }
+      ],
+      "wissel": {
+        "plek": "HAVANA, CUBA",
+        "kop": "US bombs hit Havana"
+      },
+      "alleenKaart": [],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              -79.248,
+              22.487
+            ],
+            "breedte": 1383,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.272
+          },
+          "duur": 2.2,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0056,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Havana",
+              "Naval shipyard, Havana",
+              "Cuba"
+            ],
+            "erbij": [
+              "aanval jet",
+              "baan van aanval jet"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              884
+            ],
+            "oordeel": 0.94,
+            "reden": "Havana, Naval shipyard, Havana, Cuba in de vrije ruimte naast video, 1380 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "But",
+          "naar": {
+            "plaats": [
+              -79.059,
+              29.426
+            ],
+            "breedte": 2807,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.3215
+          },
+          "duur": 0.97,
+          "eerder": 0.2,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM09",
+              "CAM11",
+              "CAM12",
+              "CAM15",
+              "CAM16"
+            ],
+            "kern": [
+              "Washington",
+              "Havana",
+              "boog"
+            ],
+            "erbij": [
+              "Cuba"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              1074
+            ],
+            "oordeel": 0.98,
+            "reden": "Washington, Havana, boog in de vrije ruimte naast artikel, 2810 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Cuba denies",
+          "naar": {
+            "plaats": [
+              -79.289,
+              21.801
+            ],
+            "breedte": 1365,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2148
+          },
+          "duur": 0.98,
+          "eerder": 0.27,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM12",
+              "CAM14",
+              "CAM16"
+            ],
+            "kern": [
+              "Havana"
+            ],
+            "erbij": [
+              "Cuba"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.99,
+            "reden": "Havana in de vrije ruimte naast video, 1370 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "oekraine",
+      "kop": "A 48-hour ceasefire",
+      "kernclaim": "In Oekraïne geldt sinds de nacht van 30 op 31 december een bestand van 48 uur, na zware aanvallen over en weer. Rusland en Oekraïne lieten op 30 en 31 december samen 1.400 gevangenen vrij.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Stopt het geweld in Oekraïne?",
+        "feit": "Na zware aanvallen begon een bestand van 48 uur",
+        "gevolg": "1.400 gevangenen kwamen in twee dagen vrij, maar het bestand is kort",
+        "opening": "situatie",
+        "moment": "Een man die net vrij is, zegt dat hij alleen maar euforie voelt",
+        "antwoordBij": "forty-eight",
+        "gevoel": "herkenning",
+        "speelrichting": "Strak bij het vuur, stil bij de kleuterschool, warm bij de thuiskomst"
+      },
+      "handeling": {
+        "eerst": "Raketten en drones vliegen naar Oekraïne",
+        "verandert": "Een drone vliegt de andere kant op, naar Lgov",
+        "eind": "Het woord bestand staat over het land en de mannen zijn thuis"
+      },
+      "gebeurtenisdatum": "2026-12-30",
+      "bronnen": [
+        {
+          "titel": "New year ceasefire between Russia and Ukraine appears to be holding",
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "18 doden in Lgov. 1.400 gevangenen in twee dagen, 700 op 30 december en nog eens 700 op 31 december"
+        },
+        {
+          "titel": "Russian attacks on Ukraine kill at least one, trap miners underground",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "Aanval op Kyiv, uren voor het bestand"
+        },
+        {
+          "titel": "Verwoesting na Russische luchtaanval op Kyiv",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "De kleuterschool in Kyiv"
+        },
+        {
+          "titel": "Russia and Ukraine enter 2-day New Year ceasefire",
+          "uitgever": "AP via WGAU",
+          "url": "https://www.wgauradio.com/news/world/russia-ukraine-enter/3TSLN3PWCU5RJDES3JYCOO5NKA/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "De ruil van 31 december, 350 per kant, is uitgevoerd. Samen met 30 december 700 per kant"
+        },
+        {
+          "titel": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "De uitspraak van Anton Maslenikov"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "One day before a ceasefire, Ukraine was on fire.",
+          "pauze": 0.7
+        },
+        {
+          "tekst": "Russian strikes hit this kindergarten in Kyiv.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "And Ukrainian drones killed 18 people in Russia.",
+          "pauze": 0.35,
+          "uitspraak": {
+            "18": "eighteen"
+          }
+        },
+        {
+          "tekst": "Now there's a truce, for forty-eight hours.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "It's just euphoria.",
+          "pauze": 0.2,
+          "origineel": {
+            "beeld": "euforie",
+            "van": 0.62,
+            "duur": 1.7,
+            "taal": "Ukrainian",
+            "woorden": [
+              0,
+              0.3,
+              0.75
+            ],
+            "letterlijk": "Просто ейфорія така.",
+            "context": "Vlak ervoor zegt Anton Maslenikov dat je je niet kunt voorstellen wat er in hem omgaat. De knip verandert de betekenis niet"
+          }
+        },
+        {
+          "tekst": "Both sides freed 1,400 prisoners in two days.",
+          "pauze": 0.6,
+          "uitspraak": {
+            "1,400": "fourteen hundred"
+          }
+        }
+      ],
+      "accent": [
+        "fire",
+        "kindergarten",
+        "18",
+        "truce",
+        "1,400"
+      ],
+      "markeringen": [
+        {
+          "naam": "Zaporizhzhia",
+          "plaats": [
+            35.14,
+            47.84
+          ],
+          "bij": "One day",
+          "klein": true,
+          "tot": "Now"
+        },
+        {
+          "naam": "Kyiv",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "Russian strikes",
+          "klein": true,
+          "tot": "Now"
+        },
+        {
+          "naam": "Lgov, Russia",
+          "plaats": [
+            35.27,
+            51.66
+          ],
+          "bij": "Ukrainian drones",
+          "klein": true,
+          "tot": "Now",
+          "onderregel": "18 killed, Russian officials say"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "aanval",
+          "vorm": "raket",
+          "bij": "One day",
+          "vanaf": [
+            39.5,
+            50.6
+          ],
+          "plaats": [
+            35.2,
+            47.9
+          ],
+          "raakBij": "ceasefire",
+          "aantal": 4,
+          "onderschept": 1,
+          "spreiding": 1.5,
+          "maat": 0.09,
+          "tot": "Russian strikes"
+        },
+        {
+          "soort": "aanval",
+          "vorm": "drone",
+          "bij": "And Ukrainian",
+          "vanaf": [
+            32.6,
+            50.6
+          ],
+          "plaats": [
+            35.27,
+            51.66
+          ],
+          "raakBij": "killed",
+          "aantal": 3,
+          "spreiding": 0.8,
+          "maat": 0.08,
+          "tot": "Now"
+        },
+        {
+          "soort": "stempel",
+          "bij": "truce",
+          "eerder": 0.12,
+          "plaats": [
+            31.5,
+            48.9
+          ],
+          "tekst": "48-HOUR CEASEFIRE",
+          "tint": "groen",
+          "tot": "It's just"
+        },
+        {
+          "soort": "stempel",
+          "bij": "1,400",
+          "eerder": 0.1,
+          "plaats": [
+            31.5,
+            48.9
+          ],
+          "tekst": "1,400 PRISONERS FREED",
+          "tint": "groen",
+          "tot": "eind"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Oekraïne",
+          "bij": "begin"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "vuur",
+          "bij": "begin",
+          "tot": "Now",
+          "titel": "Zaporizhzhia, Ukraine",
+          "uitleg": "29 Dec",
+          "focus": [
+            0.66,
+            0.5
+          ],
+          "zoom": 1,
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.13
+          },
+          "waarom": "Drie keer echt beeld van de laatste dagen voor het bestand. Na de eerste zin hoor je even alleen het vuur",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Vuur en brandweerlieden vragen om formaat. De raketten komen er op de kaart boven binnen"
+          },
+          "knippen": [
+            {
+              "bij": "Russian strikes",
+              "beeld": "kleuter",
+              "titel": "Kindergarten in Kyiv",
+              "uitleg": "30 Dec",
+              "focus": [
+                0.6,
+                0.5
+              ],
+              "uitsnedeVoor": "50b88380"
+            },
+            {
+              "bij": "And Ukrainian",
+              "beeld": "lgov",
+              "titel": "Bus in Lgov, Russia",
+              "uitleg": "30 Dec",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitsnedeVoor": "32e51d82"
+            }
+          ],
+          "uitsnedeVoor": "e95903a0"
+        },
+        {
+          "soort": "video",
+          "beeld": "euforie",
+          "bij": "It's just",
+          "titel": "Anton Maslenikov, former prisoner of war",
+          "zoom": 1,
+          "waarom": "Hij zegt zelf wat vrijheid voor hem is. Dat komt harder aan dan elke zin van een nieuwslezer",
+          "compositie": {
+            "vorm": "staand",
+            "waarom": "Een gezicht van dichtbij in een staand beeld. De kaart met het bestand blijft eromheen zichtbaar"
+          },
+          "eerder": 0.62,
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.1
+          },
+          "knippen": [
+            {
+              "bij": "Both sides",
+              "beeld": "thuis",
+              "titel": "Freed prisoners, Ukraine",
+              "focus": [
+                0.5,
+                0.4
+              ],
+              "uitsnedeVoor": "affd8490"
+            }
+          ],
+          "uitsnedeVoor": "6ac4ca77"
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "It's just",
+          "tot": "Both sides",
+          "waarom": "De nieuwslezer zwijgt en je hoort en ziet alleen de man"
+        }
+      ],
+      "wissel": {
+        "plek": "UKRAINE",
+        "kop": "A two-day ceasefire"
+      },
+      "alleenKaart": [
+        {
+          "bij": "Now",
+          "tot": "It's just",
+          "waarom": "Na drie harde beelden wordt het stil. Alleen het land en het woord bestand staan er nog"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              34.768,
+              49.518
+            ],
+            "breedte": 2609,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2752
+          },
+          "duur": 1.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0078,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Zaporizhzhia",
+              "Kyiv"
+            ],
+            "erbij": [
+              "Ukraine",
+              "aanval raket",
+              "baan van aanval raket"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.94,
+            "reden": "Zaporizhzhia, Kyiv in de vrije ruimte naast video, 2610 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Ukraine, aanval raket, baan van aanval raket telt niet mee in de uitsnede"
+            ]
+          }
+        },
+        {
+          "op": "And Ukrainian",
+          "naar": {
+            "plaats": [
+              32.806,
+              49.389
+            ],
+            "breedte": 2086,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.2148
+          },
+          "duur": 0.9,
+          "eerder": 0.21,
+          "zweef": {
+            "zoom": 0.0088,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Lgov, Russia",
+              "Ukraine",
+              "48-HOUR CEASEFIRE"
+            ],
+            "erbij": [
+              "Zaporizhzhia",
+              "Kyiv",
+              "aanval drone",
+              "baan van aanval drone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.96,
+            "reden": "Lgov, Russia, Ukraine, 48-HOUR CEASEFIRE in de vrije ruimte naast video, 2090 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Zaporizhzhia, Kyiv, aanval drone telt niet mee in de uitsnede"
+            ]
+          }
+        },
+        {
+          "op": "It's just",
+          "naar": {
+            "plaats": [
+              31.995,
+              48.813
+            ],
+            "breedte": 2172,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.1932
+          },
+          "duur": 0.9,
+          "eerder": 0.34,
+          "zweef": {
+            "zoom": 0.0097,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Ukraine",
+              "1,400 PRISONERS FREED"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              582
+            ],
+            "oordeel": 0.98,
+            "reden": "Ukraine, 1,400 PRISONERS FREED in de vrije ruimte naast video, 2170 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kop": "Ships burn near Hormuz",
+      "kernclaim": "Iran zegt dat dertien schepen in twee nachten op zeemijnen liepen bij de Straat van Hormuz. Geen enkele maritieme instantie heeft dat bevestigd. Experts vermoeden dat Iran zelf op schepen schiet. Brent was op 30 december 43 procent duurder dan aan het begin van 2026.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Wat gebeurt er met de schepen bij Hormuz?",
+        "feit": "Iran meldt dertien schepen op mijnen in twee nachten",
+        "gevolg": "Olie werd dit jaar veel duurder",
+        "opening": "feit",
+        "moment": "De kapitein die vertelt hoe hij zijn bemanning overboord stuurde",
+        "antwoordBij": "experts",
+        "gevoel": "spanning",
+        "speelrichting": "Kort en strak, met nadruk op says en not. Zwijgen voor de kapitein"
+      },
+      "handeling": {
+        "eerst": "De Straat van Hormuz ligt smal tussen Iran en Oman",
+        "verandert": "Dertien schepen verschijnen op zee ten oosten van de straat",
+        "eind": "De vaarroute licht op en tankers varen door de smalle doorgang"
+      },
+      "gebeurtenisdatum": "2026-12-31",
+      "bronnen": [
+        {
+          "titel": "Iran says 13 ships hit mines near Hormuz over past two nights",
+          "uitgever": "Arab News / AFP",
+          "url": "https://www.arabnews.com/middle-east/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights-3018371",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Bewering van het Iraanse leger, niet onafhankelijk bevestigd. Experts denken aan aanvallen met drones en raketten door Iran zelf"
+        },
+        {
+          "titel": "Oil prices spike after reports Trump considering new strikes on Iran",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "De sprong van 31 december komt door berichten over nieuwe Amerikaanse aanvallen. Daarom noemen we hem niet"
+        },
+        {
+          "titel": "Oil prices rose by 43% over the year, but the market is preparing for a supply glut in 2027",
+          "uitgever": "UNN",
+          "url": "https://unn.ua/en/news/oil-prices-rose-by-43percent-over-the-year-but-the-market-is-preparing-for-a-supply-glut-in-2027",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Brent 43 procent hoger over 2026, slot van 30 december op 87,03 dollar. Hoofdoorzaken waaronder de blokkade van Hormuz"
+        },
+        {
+          "titel": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Verslag vanaf het water"
+        },
+        {
+          "titel": "Iran says 13 ships hit mines, maritime agencies cannot confirm",
+          "uitgever": "Iran International",
+          "url": "https://www.iranintl.com/en/202612277379",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Achtergrond bij de aanvallen op schepen"
+        },
+        {
+          "titel": "Iran, Hormuz, tankers and mines",
+          "uitgever": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "De melding is niet bevestigd door officiële of nationale instanties"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Ships are burning near the Strait of Hormuz.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "There was a lot of fire. I told my man to go overboard.",
+          "pauze": 0.2,
+          "origineel": {
+            "beeld": "kapitein",
+            "van": 0.3,
+            "duur": 3.35,
+            "woorden": [
+              0,
+              0.12,
+              0.22,
+              0.36,
+              0.52,
+              0.74,
+              1.52,
+              1.62,
+              1.85,
+              2.05,
+              2.42,
+              2.62,
+              2.8
+            ],
+            "letterlijk": "There was a lot of fire. I told my man to go overboard.",
+            "context": "Kapitein Sultan spreekt Engels. Hierna vertelt hij dat ze een uur zwommen en werden gered. De knip verandert daar niets aan"
+          }
+        },
+        {
+          "tekst": "Iran says 13 ships hit sea mines in two nights.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "13": "thirteen"
+          }
+        },
+        {
+          "tekst": "That's not confirmed, and experts suspect Iran itself.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "A fifth of the world's oil used to pass here.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "This year, its price rose 43 percent.",
+          "pauze": 0.5,
+          "uitspraak": {
+            "43": "forty-three"
+          }
+        }
+      ],
+      "accent": [
+        "burning",
+        "says",
+        "13",
+        "not",
+        "itself",
+        "fifth",
+        "43"
+      ],
+      "markeringen": [
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "Strait",
+          "klein": true,
+          "tot": "eind",
+          "onderregel": "Used to carry 1/5 of world oil",
+          "onderregelBij": "pass"
+        },
+        {
+          "naam": "Iran",
+          "plaats": [
+            57.3,
+            28.0
+          ],
+          "bij": "Iran says",
+          "klein": false,
+          "tot": "eind"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 13,
+          "beweging": "opstelling",
+          "bij": "says",
+          "plaats": [
+            59.0,
+            24.55
+          ],
+          "tot": "That's not",
+          "maat": 0.09,
+          "spreiding": 0.62,
+          "duur": 1.8
+        },
+        {
+          "soort": "stempel",
+          "bij": "sea mines",
+          "plaats": [
+            59.0,
+            24.55
+          ],
+          "tekst": "SCHEMATIC, IRAN'S CLAIM",
+          "tint": "rood",
+          "dy": 150,
+          "tot": "That's not"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            56.45,
+            26.45
+          ],
+          "straal": 75,
+          "bij": "Iran says",
+          "tot": "That's not",
+          "tint": "rood",
+          "vulling": "puls"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Oil route through Hormuz",
+          "wijze": "zee",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "data": "hormuz"
+            }
+          ],
+          "voertuig": "tanker",
+          "maat": 0.1,
+          "aantal": 3,
+          "rit": 6,
+          "duur": 1.2,
+          "bij": "A fifth",
+          "herkomst": {
+            "bron": "Natural Earth, own calculation",
+            "aard": "berekend",
+            "peildatum": "2026",
+            "maker": "scripts/geodata.py zeeroute",
+            "onzeker": "Kortste weg over water. Geen gevaren route",
+            "voorwaarden": "Publiek domein",
+            "url": "https://www.naturalearthdata.com"
+          },
+          "waarom": "Je ziet dat alle olie uit de Golf door één smalle doorgang moet"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Iran",
+          "bij": "begin"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "schepen",
+          "bij": "begin",
+          "tot": "There was",
+          "titel": "Burning ship near Hormuz",
+          "uitleg": "Published 27 Dec",
+          "focus": [
+            0.6,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "De kijker ziet eerst wat er op zee gebeurt en hoort daarna pas wie wat beweert. Het beeld is ouder dan de twee nachten, dus het gaat weg voordat het aantal komt",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De zee en de rook passen in een breed venster en de smalle straat blijft erboven goed te zien"
+          },
+          "uitsnedeVoor": "53a43118"
+        },
+        {
+          "soort": "video",
+          "beeld": "kapitein",
+          "bij": "There was",
+          "titel": "Sultan, captain of a ship that burned",
+          "zoom": 1,
+          "waarom": "De man die er was, vertelt het rustiger en sterker dan een nieuwslezer",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "Zijn gezicht en zijn woorden zijn nu het nieuws, dus hij krijgt het grootste venster van dit bericht"
+          },
+          "tot": "Iran says",
+          "eerder": 0.3,
+          "uitleg": "May be another ship",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "bronGeluid": {
+            "volume": 1,
+            "onderStem": 0.1
+          },
+          "uitsnedeVoor": "40c65544"
+        },
+        {
+          "soort": "video",
+          "beeld": "kijk",
+          "bij": "That's not",
+          "tot": "This year",
+          "titel": "Crew watch a ship burn, Oman",
+          "label": "File",
+          "uitleg": "13 Dec",
+          "focus": [
+            0.5,
+            0.45
+          ],
+          "zoom": 1,
+          "waarom": "Je kijkt en luistert mee met iemand die daar zelf vaart. Er staat File en een datum bij, want het is van eerder deze maand",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Je moet kunnen zien wat de zeeman ziet, en de smalle doorgang blijft er op de kaart boven staan"
+          },
+          "uitsnedeVoor": "a100ad07",
+          "bronGeluid": {
+            "volume": 0.6,
+            "onderStem": 0.12
+          }
+        },
+        {
+          "soort": "kerncijfer",
+          "bij": "43",
+          "boven": "Brent crude oil, 2026",
+          "waarde": "+43%",
+          "eenheid": "1 January to 30 December",
+          "bron": "Source: UNN, 31 Dec",
+          "waarom": "Het gevolg dat iedereen merkt. Een jaarcijfer met periode, want de stijging heeft meer oorzaken dan de aanvallen van deze week",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De vaarroute met tankers loopt erboven door"
+          },
+          "eerder": 0.5
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "plaats": [
+                  56.9,
+                  25.9
+                ],
+                "km": 260,
+                "naam": "Strait of Hormuz"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het gaat om de smalle doorgang en de zee erachter. Heel Iran in beeld maakt de straat te klein"
+          },
+          "naar": {
+            "plaats": [
+              57.046,
+              25.9
+            ],
+            "breedte": 868,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.272
+          },
+          "duur": 1.6,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0038,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM05",
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Strait of Hormuz"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.89,
+            "reden": "Strait of Hormuz in de vrije ruimte naast video, 870 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "A fifth",
+          "toon": {
+            "kern": [
+              {
+                "data": "hormuz"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Nu gaat het om de hele vaarroute van de Golf naar open zee"
+          },
+          "naar": {
+            "plaats": [
+              55.187,
+              25.772
+            ],
+            "breedte": 1124,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3599
+          },
+          "duur": 0.9,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.0086,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM10",
+              "CAM12"
+            ],
+            "kern": [
+              "hormuz"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              289,
+              1000,
+              1410
+            ],
+            "oordeel": 0.94,
+            "reden": "hormuz in de vrije ruimte naast video en kerncijfer, 1120 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "wissel": {
+        "plek": "STRAIT OF HORMUZ",
+        "kop": "Ships burn off Oman"
+      },
+      "alleenKaart": [
+        {
+          "bij": "Iran says",
+          "tot": "That's not",
+          "waarom": "De bewering krijgt een schema op de kaart met het label dat Iran dit zegt. Er is geen beeld van deze twee nachten en we doen niet alsof"
+        }
+      ],
+      "geluiden": []
+    },
+    {
+      "id": "elnino",
+      "kop": "A capital under water",
+      "kernclaim": "In Asunción staat de rivier op een record van 9,39 meter, gemeten op 31 december om 7.00 uur. Meer dan 50.000 gezinnen zijn getroffen. El Niño versterkte de regen. Ook Californië kreeg zware stormen.",
+      "keuze": {
+        "door": "claude"
+      },
+      "verhaal": {
+        "vraag": "Waarom overstroomt het aan twee kanten van de evenaar?",
+        "feit": "De rivier bij Asunción staat hoger dan ooit gemeten",
+        "gevolg": "Meer dan 50.000 gezinnen zijn getroffen en ook Californië overstroomt",
+        "opening": "vraag",
+        "moment": "Wat een meer lijkt, blijkt een woonwijk",
+        "antwoordBij": "El Niño",
+        "gevoel": "verbazing",
+        "speelrichting": "Verrassing in de eerste twee zinnen, helder bij de uitleg, licht aan het eind"
+      },
+      "handeling": {
+        "eerst": "De camera komt aan bij Asunción aan de rivier",
+        "verandert": "De bol draait naar het warme water in de Stille Oceaan",
+        "eind": "De camera komt uit bij Californië waar het ook regent"
+      },
+      "gebeurtenisdatum": "2026-12-30",
+      "bronnen": [
+        {
+          "titel": "El río Paraguay llega a 9,39 metros en Asunción en el amanecer del último día del 2026",
+          "uitgever": "ABC Color",
+          "url": "https://www.abc.com.py/nacionales/2026/12/31/el-rio-paraguay-llega-a-939-metros-en-asuncion-en-el-amanecer-del-ultimo-dia-del-2026/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Gemeten op 31 december om 7.00 uur door de havendienst ANNP, 6 centimeter hoger dan een dag eerder"
+        },
+        {
+          "titel": "Crecida del río Paraguay no se detiene y llega a 9,33 metros en Asunción",
+          "uitgever": "La Nación",
+          "url": "https://www.lanacion.com.py/pais/2026/12/30/crecida-del-rio-paraguay-no-se-detiene-y-llega-a-933-metros-en-asuncion/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "De stand van 30 december, die in de vorige versie stond. 50.898 getroffen gezinnen"
+        },
+        {
+          "titel": "Río Paraguay sigue superando marca histórica y llega a 9,23 metros en Asunción",
+          "uitgever": "Última Hora",
+          "url": "https://www.ultimahora.com/rio-paraguay-sigue-superando-marca-historica-y-llega-a-9-23-metros-en-asuncion",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "De stand van 28 december. Oud record 9,01 meter uit 1983"
+        },
+        {
+          "titel": "El Niño submerges Paraguayan village",
+          "uitgever": "AFP via Phys.org",
+          "url": "https://phys.org/news/2026-12-el-nio-submerges-paraguayan-village.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-18",
+          "opmerking": "Een meteoroloog zegt dat El Niño de overstromingen versterkt. Niet dat El Niño de enige oorzaak is"
+        },
+        {
+          "titel": "California's Rose Parade postponed for first time ever over relentless storm",
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Voor het eerst uitgesteld wegens het weer"
+        },
+        {
+          "titel": "Rose Parade postponed as potentially 'life-threatening' storm to hit southern California",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/2026/dec/30/rose-parade-california-storm",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "De sterke El Niño stuurt zwaardere stormen naar Californië"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "This isn't a lake.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "It's a neighbourhood in Paraguay's capital.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "The river is at a record high, affecting over 50,000 families.",
+          "pauze": 0.35,
+          "uitspraak": {
+            "50,000": "fifty thousand"
+          }
+        },
+        {
+          "tekst": "El Niño made it worse: warm Pacific water that shifts rain worldwide.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "California is flooding too.",
+          "pauze": 0.45
+        },
+        {
+          "tekst": "For the first time, weather has postponed the Rose Parade.",
+          "pauze": 0.6
+        },
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.2
+        },
+        {
+          "tekst": "Follow for the next one.",
+          "pauze": 0.3
+        }
+      ],
+      "accent": [
+        "lake",
+        "neighbourhood",
+        "record",
+        "50,000",
+        "Pacific",
+        "California",
+        "first"
+      ],
+      "markeringen": [
+        {
+          "naam": "Asunción",
+          "plaats": [
+            -57.625,
+            -25.285
+          ],
+          "bij": "It's a",
+          "klein": true,
+          "tot": "eind",
+          "onderregel": "Record: 9.39 m, 31 Dec",
+          "onderregelBij": "record"
+        },
+        {
+          "naam": "San Anselmo, California",
+          "plaats": [
+            -122.56,
+            37.97
+          ],
+          "bij": "California",
+          "klein": true,
+          "tot": "That's the world"
+        },
+        {
+          "naam": "Pasadena",
+          "plaats": [
+            -118.14,
+            34.15
+          ],
+          "bij": "For the first",
+          "klein": true,
+          "tot": "That's the world",
+          "onderregel": "Rose Parade postponed",
+          "onderregelBij": "postponed"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Paraguay",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "plaats": [
+            -57.6,
+            -24.5
+          ],
+          "straal": 700,
+          "bij": "shifts",
+          "tint": "blauw",
+          "vulling": "regen",
+          "tot": "California"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            -122.3,
+            38.0
+          ],
+          "straal": 450,
+          "bij": "worldwide",
+          "tint": "blauw",
+          "vulling": "regen",
+          "tot": "That's the world"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "ontwikkeling",
+          "titel": "Sea surface, Niño 3.4 area",
+          "vorm": "gebied",
+          "stappen": [
+            {
+              "data": "nino34",
+              "tijd": "Nov 2026",
+              "bij": "warm Pacific",
+              "waarde": "+3.2 °C"
+            }
+          ],
+          "bij": "El Niño",
+          "tot": "California",
+          "herkomst": {
+            "bron": "WMO",
+            "aard": "gemeten",
+            "peildatum": "Nov 2026",
+            "nauwkeurig": "Ten opzichte van 1991 tot 2020",
+            "url": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
+          },
+          "waarom": "El Niño klinkt abstract. Dit is het echte meetgebied, en je ziet hoe ver het van Paraguay ligt"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "beeld": "drone",
+          "bij": "begin",
+          "tot": "The river",
+          "titel": "Asunción, Paraguay",
+          "uitleg": "27 Dec",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "waarom": "Het dronebeeld is de grap en de schok tegelijk. Je denkt aan een meer en ziet dan daken",
+          "compositie": {
+            "vorm": "groot",
+            "waarom": "De daken zijn klein in beeld, dus dit fragment heeft alle ruimte nodig"
+          },
+          "uitsnedeVoor": "349cd1fb"
+        },
+        {
+          "soort": "video",
+          "beeld": "boot",
+          "bij": "The river",
+          "titel": "Flooded street, Paraguay",
+          "zoom": 1,
+          "waarom": "Van boven leek het een meer. Nu vaar je mee door de straat en hoor je het water",
+          "compositie": {
+            "vorm": "detail",
+            "waarom": "Boot en huizen blijven groot en het aantal gezinnen schuift eronder aan"
+          },
+          "tot": "El Niño",
+          "uitleg": "Published 29 Dec",
+          "focus": [
+            0.6,
+            0.5
+          ],
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.13
+          },
+          "uitsnedeVoor": "2f91c435"
+        },
+        {
+          "soort": "kerncijfer",
+          "bij": "over 50,000",
+          "samen": true,
+          "boven": "Families affected",
+          "waarde": "50,898",
+          "eenheid": "in Paraguay, 30 Dec",
+          "bron": "Source: La Nación",
+          "tot": "El Niño",
+          "waarom": "Het gaat om gezinnen en niet om personen. Dat verschil hoort in beeld"
+        },
+        {
+          "soort": "video",
+          "beeld": "redding",
+          "bij": "California",
+          "tot": "That's the world",
+          "titel": "San Anselmo, California",
+          "uitleg": "29 Dec",
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "zoom": 1,
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.12
+          },
+          "waarom": "Reddingswerkers in rood laten zien dat hetzelfde weerpatroon ook een rijk land raakt",
+          "compositie": {
+            "vorm": "compact",
+            "waarom": "Eerst wijst de kaart aan waar we nu zijn, aan de andere kant van de evenaar",
+            "dan": [
+              {
+                "bij": "For the",
+                "vorm": "groot",
+                "waarom": "De plek is bekend, dus nu mag het reddingswerk zelf het beeld dragen"
+              }
+            ]
+          },
+          "uitsnedeVoor": "29760da3"
+        }
+      ],
+      "wissel": {
+        "plek": "ASUNCIÓN, PARAGUAY",
+        "kop": "A capital under water"
+      },
+      "alleenKaart": [
+        {
+          "bij": "El Niño",
+          "tot": "California",
+          "waarom": "De oorzaak ligt een halve wereld verderop. De bol laat het warme water en de regen na elkaar zien"
+        }
+      ],
+      "geluiden": [],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              "Asunción",
+              "Paraguay"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De kijker ziet in welk land de wijk onder water ligt"
+          },
+          "naar": {
+            "plaats": [
+              -58.042,
+              -23.441
+            ],
+            "breedte": 2043,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2167
+          },
+          "duur": 2,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0065,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Asunción",
+              "Paraguay"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              672
+            ],
+            "oordeel": 0.81,
+            "reden": "Asunción, Paraguay in de vrije ruimte naast video en kerncijfer, 2040 kilometer breed",
+            "meldingen": [
+              "\"Asunción\" is 1.0 s niet genoeg te zien door kop",
+              "\"Paraguay\" is 1.0 s niet genoeg te zien door kop",
+              "video in links geeft de kern meer ruimte (81 naar 96 van 100)"
+            ]
+          }
+        },
+        {
+          "op": "El Niño",
+          "toon": {
+            "kern": [
+              "Paraguay",
+              {
+                "data": "nino34"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "nabij": "bol",
+            "vergelijk": false,
+            "waarom": "Het warme water en de regen in Paraguay horen in één beeld, anders ziet niemand het verband"
+          },
+          "naar": {
+            "plaats": [
+              -108.751,
+              -14
+            ],
+            "breedte": 13348,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4475
+          },
+          "duur": 1.26,
+          "eerder": 0.31,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0,
+            "oost": -1.4
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM01",
+              "CAM03",
+              "CAM08",
+              "CAM15",
+              "CAM16"
+            ],
+            "kern": [
+              "Paraguay",
+              "nino34"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              308,
+              1000,
+              1410
+            ],
+            "oordeel": 0.65,
+            "reden": "Paraguay, nino34 in de vrije ruimte, 13350 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "California",
+          "toon": {
+            "kern": [
+              "San Anselmo, California",
+              "Pasadena"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De twee plekken in Californië waar het nu over gaat"
+          },
+          "naar": {
+            "plaats": [
+              -120.48,
+              36.093
+            ],
+            "breedte": 1415,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2148
+          },
+          "duur": 1.34,
+          "eerder": 0.32,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "San Anselmo, California",
+              "Pasadena"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              665
+            ],
+            "oordeel": 0.84,
+            "reden": "San Anselmo, California, Pasadena in de vrije ruimte naast video, 1420 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    }
+  ],
+  "bronnenGeraadpleegd": "2026-12-31T15:30:00+01:00",
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "e4a8af48b11c9824"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  }
+}
