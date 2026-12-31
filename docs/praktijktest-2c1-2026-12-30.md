@@ -54,9 +54,9 @@ Geen handwerk betekent geen enkele stand en geen `toon`. Er zijn tijdens de proe
 | Groot land, Rusland, over de datumgrens | Goed |
 | Lang en smal land, Chili | Goed |
 | Benelux | Goed |
-| Moskou naast een groot portret | Goed. De stad schuift naar de vrije kant |
+| Moskou naast een groot portret | Goed. De stad staat vrij boven het portret, met de grens van Rusland als houvast |
 | Route van Johannesburg naar São Paulo | Goed |
-| Griekenland achter een visual die krimpt en verhuist | Goed, de camera beweegt één keer mee |
+| Griekenland achter een visual die krimpt en verhuist | Goed. De camera staat meteen goed voor de eindmaat van de foto en hoeft niet te bewegen. Zolang de foto groot is, is 93% van het land te zien |
 | Twee satellietbeelden van de Maas | Goed. Buiten Nederland heeft het beeld een wit stuk, want de opname houdt daar op |
 | Fiji en Samoa, aan weerszijden van de datumgrens | Goed |
 | Van detail naar bol, Rotterdam | Redelijk, oordeel 0,63. Een stad op een hele bol blijft een stip |
@@ -86,13 +86,13 @@ Getest en bewust onmogelijk: Madrid en Wellington samen op één bol. Het systee
 | `geluid.py --controle` | Elk woord minstens 9 dB boven de geluiden |
 | Oude afleveringen | De camerapaden van alle 17 zijn gelijk gebleven. Negen ervan bewaakt een vaste test |
 | Referentie v3 | Bestand onveranderd, zelfde sha256 als voor deze fase |
-| Rendertijd | 349 s, v3 deed 352 s |
+| Rendertijd | 349 en 332 s, v3 deed 352 s |
 | Geheugen, hoogste stand | 8,5 GB, v3 9,4 GB |
-| Herhaalbaarheid | Nog te meten |
+| Herhaalbaarheid | De berekende camera is bij elke keer rekenen gelijk. Twee volledige renders van v4 tonen hetzelfde, maar zijn niet tot op de pixel gelijk. Het grootste verschil is 39 dB, compressieruis tijdens de zoom over Havana. Een fragment van v3 had hetzelfde soort ruis, dus dat is niet nieuw |
 | Telefoonformaat | De film is per seconde bekeken op 180 pixels breed en zestien momenten op 360 |
 | Publiceren | Niet gedaan. Alle foto's en clips zijn nog concept en wachten op vrijgave |
 
-Beide renders zijn één keer gemeten, dus een verschil van enkele seconden zegt niets. Bewegend beeld is beoordeeld met reeksen stilstaande beelden en metingen, niet door naar de film met geluid te kijken.
+v3 is één keer gemeten, dus het kleine verschil in tijd zegt niets. De camera maakt een render in elk geval niet trager. Bewegend beeld is beoordeeld met reeksen stilstaande beelden en metingen, niet door naar de film met geluid te kijken.
 
 ## Antwoord op de vragen
 
