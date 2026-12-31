@@ -25,7 +25,10 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepland. Wacht op de start door de gebruiker |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepland |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepland |
-| 2C.5 | Visuele regie die camera, compositie en kaart samen kiest | Gepland |
+| 2C.5 | 3D-steden en straatniveau, met de afdaling van de bol naar de straat | Gepland, `docs/3d-wereld.md` |
+| 2C.6 | 3D Landmark Library, herkenbare gebouwen en monumenten | Gepland, `docs/3d-wereld.md` |
+| 2C.7 | Cinematografische 3D-camera, om een gebouw heen | Gepland, `docs/3d-wereld.md` |
+| 2C.8 | Visuele regie die camera, compositie en kaart samen kiest | Gepland. Heette tot 31 december 2026 fase 2C.5 |
 | 3 | Automatische regie en montage van de hele film | Gepland. De keuze per zin en de controle op één aandachtspunt bestaan al |
 | 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepland. Een lijst met klanken bestaat al |
 | 4B | Eigen muziek, geluidseffecten en mix | Gepland. Drie vaste accenten bestaan al |
@@ -115,7 +118,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 ## Fase 2C. Kaart, camera en visuals in elkaar
 
 - **Doel.** De wereldkaart, de camera, de geografische objecten en de visuals erboven werken als één beeld.
-- **De indeling is op 30 december 2026 door de gebruiker gemaakt.** De vijf eerdere wensen zitten er allemaal in.
+- **De indeling is op 30 december 2026 door de gebruiker gemaakt en op 31 december uitgebreid met de 3D-wereld.** De visuele regie schoof daardoor van 2C.5 naar 2C.8. Het plan, het oordeel en de bronnen voor 3D staan in `docs/3d-wereld.md`.
 
 | Onderdeel | Wat | Heeft nodig |
 | --- | --- | --- |
@@ -123,10 +126,14 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 | 2C.2 | Een foto of clip die uit haar echte plek komt en ernaar terugkeert, met een zichtbare lijn tussen plek en visual | De plek van een onderwerp per frame en de vrije ruimte, uit 2C.1 |
 | 2C.3 | Een camera die een route, schip of front volgt | Het shotplan uit 2C.1, met een rij standen per shot. Een controle dat begin en eind van de route bekend blijven |
 | 2C.4 | Een staaf die uit een land omhoogkomt en een kaartvorm die een grafiek wordt | Eén bron voor cijfers uit 2B, een stilstaande camera uit 2C.1 en de verankering uit 2C.2 |
-| 2C.5 | Per zin de beste combinatie van camera, compositie, kaartanimatie en visual | Alles hierboven, en het cijfer per shot uit 2C.1 |
+| 2C.5 | Echte straten, water en gebouwen rond een plek in het nieuws, en één doorlopende afdaling van de bol naar de straat en terug. Eerst een kleine proef met de Dam in Amsterdam | De gebouwen en de kantelende camera die er al zijn, de laagwissel uit 2C.1 en de plek met hoogte uit 2C.2 |
+| 2C.6 | Een register met herkenbare gebouwen, hun plek, schaal, bron en voorwaarden, en een terugval als een model ontbreekt | De omgeving uit 2C.5, want een monument staat nooit in het niets |
+| 2C.7 | Rustig om een gebouw heen, uitlichten, omgeving laten vervagen en overgaan naar beeld | De rij standen uit 2C.3, de modellen uit 2C.6 en de verankering uit 2C.2 |
+| 2C.8 | Per zin de beste combinatie van camera, compositie, kaartanimatie, 3D en visual | Alles hierboven, en het cijfer per shot uit 2C.1 |
 
-- **Volgorde.** 2C.2 en 2C.3 kunnen los van elkaar, 2C.4 heeft 2C.2 nodig en 2C.5 komt als laatste.
-- **De grens met fase 3.** 2C.5 kiest hoe één zin in beeld komt. Fase 3 gaat over de hele film: verhaallijn, tempo, afwisseling en beeldkeuze.
+- **Volgorde.** 2C.2 en 2C.3 kunnen los van elkaar en 2C.4 heeft 2C.2 nodig. 2C.4 en 2C.5 hangen niet van elkaar af en mogen wisselen. 2C.8 komt als laatste.
+- **Nu al rekening mee houden.** Zeven keuzes voor 2C.2 en 2C.3 houden de weg naar 3D open. Ze staan bij vraag 9 in `docs/3d-wereld.md`.
+- **De grens met fase 3.** 2C.8 kiest hoe één zin in beeld komt. Fase 3 gaat over de hele film: verhaallijn, tempo, afwisseling en beeldkeuze.
 - **Nog een plek zoeken.** Een persoon groot voor de kaart, met diepte. Dat hoort bij 2C.2 als het beeld aan een plek vastzit.
 
 ### Fase 2C.1. Automatische camera

@@ -40,6 +40,7 @@ De stem is de klok. Alles begint en eindigt op een gesproken woord, en er is Ã©Ã
 | `docs/compositions.md` | De 12 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
 | `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose. Ook de plaatsing van namen en getallen, de overgang van satellietbeeld naar kaart en de controle op het scherm |
 | `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
+| `docs/3d-wereld.md` | Het plan voor 3D-steden, herkenbare gebouwen en een camera eromheen: wat er al is, bronnen, keuzes die nu al gelden. Nog niet vrijgegeven om te bouwen |
 | `docs/praktijktest-2026-12-30.md` | De praktijktest na fase 2A.5, met het advies voor fase 2B |
 | `docs/praktijktest-2b-2026-12-30.md` | De praktijktest na fase 2B met een internationale weekaflevering, met het advies voor fase 2C |
 | `docs/praktijktest-montage-2026-12-30.md` | De montageproef met intro, wissels, outro en meer verteltijd |
