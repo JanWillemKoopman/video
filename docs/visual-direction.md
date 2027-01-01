@@ -1,6 +1,6 @@
 # Visuele regie
 
-Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 5 van het format, met dezelfde vensters en opening als versie 4. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
+Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 6 van het format, met dezelfde vensters en opening als versie 4 en 5. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
 
 ## Wie doet wat
 
@@ -181,4 +181,4 @@ Kijk daarna zelf. De meting ziet niet of een fabriek herkenbaar is, of een gezic
 
 ## Teststatus
 
-Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.
+Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage en `2026-12-17-wereldweek-mvp5-3` versie 6, met ORBIT. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.

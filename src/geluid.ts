@@ -1,4 +1,5 @@
 import {volgMoment, zoekActie, zoekMoment, type Aflevering, type Beeld, type Tijdlijn} from './aflevering.ts';
+import {planBranding, type Merkklank} from './branding.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {FPS} from './maten.ts';
 import {eersteStart} from './visuals/leesvenster.ts';
@@ -24,7 +25,7 @@ export type Bronklank = {scene: string; beeld: string; frame: number; tot: numbe
  * Rekent uit op welk frame elk geluid begint. De woordtijden komen uit de stem zelf, dus bij een ander tempo schuift alles mee.
  * De film en de voorvertoning in de Studio gebruiken allebei deze lijst.
  */
-export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeld> = {}): {accenten: Accent[]; bronnen: Bronklank[]} => {
+export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<string, Beeld> = {}): {accenten: Accent[]; bronnen: Bronklank[]; branding?: Merkklank[]} => {
   const frame = (s: number) => Math.round(s * FPS);
   const klanken = a.scenes.map((s) => s.geluiden.flatMap((g) => ('sterkte' in g ? [] : [g])));
   const pad = klanken.some((k) => k.some((g) => g.actie === 'camera')) ? maakCamerapad(a, tijdlijn) : undefined;
@@ -54,8 +55,9 @@ export const planGeluid = (a: Aflevering, tijdlijn: Tijdlijn, beelden: Record<st
     const zachter = g.actie === 'camera' && a.cameravoering ? 0.7 : 1;
     return {scene: s.id, soort: g.soort, bij: g.bij, actie: g.actie, frame: begin, volume: g.volume ?? EFFECTEN[g.soort].volume * zachter, pad: EFFECTEN[g.soort].pad};
   }));
-  if (a.werkwijze === 3) accenten.push(...vanzelf(a, tijdlijn, accenten, bronnen));
-  return {accenten, bronnen};
+  const branding = planBranding(a, tijdlijn);
+  if (a.werkwijze === 3) accenten.push(...vanzelf(a, tijdlijn, accenten, bronnen, branding));
+  return {accenten, bronnen, ...(branding.length ? {branding} : {})};
 };
 
 /** Zoveel seconden mag de ondertitel van een uitspraak naast het geluid lopen. */
@@ -74,7 +76,7 @@ export const keurUitspraken = (a: Aflevering, t: Tijdlijn, bronnen: Bronklank[],
 }));
 
 /** In het verhaaltemplate horen vluchten, nieuwe beelden en getallen vanzelf een zacht accent. Zelf gekozen accenten gaan voor. */
-const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[]): Accent[] => {
+const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[], merk: Merkklank[]): Accent[] => {
   const frame = (s: number) => Math.round(s * FPS);
   const rij: Accent[] = [];
   const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * (['woosh', 'veeg', 'diep'].includes(soort) ? 0.55 : 0.8), pad: EFFECTEN[soort].pad});
@@ -90,11 +92,14 @@ const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Br
     for (const v of s.vensters) zet(s.id, 'tik', v.bij, zoekMoment(tijdlijn.scenes[i], v.bij) - v.eerder);
   });
   // De serietitel klinkt aan het begin en aan het eind hetzelfde. Dat zachte accent gaat voor het geluid van de vlucht.
-  if (a.intro) zet(a.scenes[0].id, 'puls', 'intro', 0);
-  if (a.outro) zet(a.scenes.at(-1)!.id, 'puls', 'outro', volgMoment(a, tijdlijn) + Math.min(0.5, Math.max(0, a.volg!.eerder - 0.4)));
+  // Heeft de film een eigen audio-identiteit, dan klinkt die en vervallen deze tonen.
+  if (a.intro && !merk.length) zet(a.scenes[0].id, 'puls', 'intro', 0);
+  if (a.outro && !merk.length) zet(a.scenes.at(-1)!.id, 'puls', 'outro', volgMoment(a, tijdlijn) + Math.min(0.5, Math.max(0, a.volg!.eerder - 0.4)));
   // Nooit twee accenten binnen een halve seconde en nooit door het geluid van een clip heen.
   const vast = [...gekozen];
   return rij.toSorted((x, y) => x.frame - y.frame).filter((g) => {
+    // Tijdens het merkgeluid geen tweede klank, dus ook niet de woosh van de openingsvlucht.
+    if (merk.some((k) => g.frame / FPS >= k.start && g.frame / FPS < k.eind)) return false;
     const vrij = !vast.some((v) => Math.abs(v.frame - g.frame) < 15) && !clips.some((b) => g.frame >= b.frame - 6 && g.frame < b.tot);
     if (vrij) vast.push(g);
     return vrij;

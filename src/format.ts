@@ -1,5 +1,6 @@
 import tabel from '../config/format.json' with {type: 'json'};
 import type {Aflevering, Tijdlijn} from './aflevering.ts';
+import {BRANDING} from './branding.ts';
 import {filmdelen} from './wissel.ts';
 
 /**
@@ -8,7 +9,9 @@ import {filmdelen} from './wissel.ts';
  */
 type Rij = (typeof tabel.wereld)[number];
 /** `direct` is de stilte vóór de stem bij de directe opening. Staat het er, dan is dat de standaardopening van die versie. */
-export type Formaat = Omit<Rij, 'direct'> & {direct?: {min: number; max: number; gewoon: number}};
+export type Formaat = Omit<Rij, 'direct' | 'audiobranding'> & {direct?: {min: number; max: number; gewoon: number}; /** Dan hoort de audio-identiteit uit config/audio-branding.json erbij. */ audiobranding?: boolean};
+/** Zoveel frames na het woord Follow wordt de knop ingedrukt en staat er Following. scripts/branding.py rekent met hetzelfde getal. */
+export const DRUK = tabel.volgknop.drukFrames;
 export const HUIDIG: Formaat = tabel.wereld.at(-1)!;
 export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : tabel.wereld.find((f) => f.versie === versie));
 
@@ -22,7 +25,7 @@ export const keurDuur = (a: {formaat?: number; selectie?: {bereik?: string; duur
   return [reden ? `De film is bewust langer dan ${d.max} s. ${reden}` : `LET OP ${lang}. Boven ${d.max} s hoort een inhoudelijke reden in "selectie" bij "duurReden".`];
 };
 
-type Vaste = {formaat?: number; aanloop?: number; stem?: Record<string, unknown>; intro?: {naam: string; zegt?: string; opening?: string; direct?: number}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
+type Vaste = {formaat?: number; audiobranding?: string; aanloop?: number; stem?: Record<string, unknown>; intro?: {naam: string; zegt?: string; opening?: string; direct?: number}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
 /** Wat in elke aflevering van dit format hetzelfde moet zijn. Het schema stopt hierop. */
 export const keurFormaat = (a: Vaste): string[] => {
   if (a.formaat === undefined) return [];
@@ -40,6 +43,9 @@ export const keurFormaat = (a: Vaste): string[] => {
   if (!keus && a.intro?.opening) uit.push('"opening" in "intro" bestaat vanaf versie 3 van het format.');
   // Zonder `stem` zou de oude stem van vóór versie 2 spreken.
   if (f.direct && !a.stem) uit.push('Een nieuwe aflevering noemt haar stem in "stem". Draai node scripts/stem.ts <naam>, dan komt de standaard uit config/stemmen.json erin.');
+  if (f.audiobranding && !a.audiobranding) uit.push(`Vanaf versie 6 van het format klinkt in intro en outro de audio-identiteit. Zet "audiobranding" op "${BRANDING.actief}", de actieve versie in config/audio-branding.json.`);
+  if (a.audiobranding && !f.audiobranding) uit.push(`Formaat ${a.formaat} is van vóór de audio-identiteit. Die aflevering houdt haar eigen geluid, dus haal "audiobranding" weg.`);
+  if (a.audiobranding && !(a.audiobranding in BRANDING.versies)) uit.push(`Audio-identiteit "${a.audiobranding}" staat niet in config/audio-branding.json. Kies ${Object.keys(BRANDING.versies).join(', ')}.`);
   return uit;
 };
 

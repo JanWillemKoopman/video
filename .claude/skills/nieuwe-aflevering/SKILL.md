@@ -1,13 +1,13 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, het liefst in 85 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, het liefst in 80 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
 
 De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. De nieuwskeuze van een internationale weekaflevering en de controle op gegevens staan in `docs/editorial.md`. Lees ze alle eerst.
 
-**Een internationale weekaflevering volgt `docs/format.md`.** Naam, duur, aantal, opening, overgang, outro, stijl en stem liggen vast, dus vraag er niet naar. Begin met `node scripts/nieuw.ts`, met de laatste dag erachter bij een eerdere week en met `--stem vrouw` alleen als de gebruiker om een vrouwenstem vraagt. Waar hieronder zes staat, is dat dan vier. De velden staan met uitleg in `src/aflevering.ts`.
+**Een internationale weekaflevering volgt `docs/format.md`.** Naam, duur, aantal, opening, overgang, outro, audio-identiteit, stijl en stem liggen vast, dus vraag er niet naar. Begin met `node scripts/nieuw.ts`, met de laatste dag erachter bij een eerdere week en met `--stem vrouw` alleen als de gebruiker om een vrouwenstem vraagt. Waar hieronder zes staat, is dat dan vier. De velden staan met uitleg in `src/aflevering.ts`.
 
 | Stap | Resultaat |
 | --- | --- |
@@ -16,7 +16,7 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
 | 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat. Bij de weekaflevering ook een `regieplan` per bericht, volgens `docs/visual-direction.md` |
 | 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
-| 6. Stem | Gemeten woordtijden, hooguit 75 seconden. Bij de weekaflevering het liefst 85 tot 90 en gewoon 80 tot 95, zie Duur in `docs/format.md` |
+| 6. Stem | Gemeten woordtijden, hooguit 75 seconden. Bij de weekaflevering het liefst 80 tot 90 en gewoon 80 tot 95, zie Duur in `docs/format.md` |
 | 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
@@ -29,7 +29,7 @@ pip install -r requirements.txt -r requirements-redactie.txt
 export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
 ```
 
-**Dezelfde aflevering met een andere stem** is geen nieuwe productie. Draai `node scripts/stem.ts <naam> vrouw` of `man` en ga door bij stap 8. Tekst, beeld en regie blijven gelijk.
+**Dezelfde aflevering met een andere stem** is geen nieuwe productie. Draai `node scripts/stem.ts <naam> vrouw` of `man` en ga door bij stap 8. Tekst, beeld en regie blijven gelijk. Spreekt een betrokkene in een clip, dan kan het script melden dat de ondertitel voor of achter loopt, omdat de andere stem een ander tempo heeft. Verander dan `pauze` in de zin vóór de uitspraak met precies het genoemde aantal seconden en draai `node scripts/stem.ts <naam>-vrouw`.
 
 ## Wie doet wat
 
@@ -207,7 +207,7 @@ Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevo
 node scripts/stem.ts <naam>
 ```
 
-- Dit maakt de stem, legt hem vast en rekent de vluchten en de camera uit tot de duur niet meer verandert. Draai het opnieuw na elke wijziging in de tekst. Losse stappen kunnen ook, met `scripts/spraak.py` en `scripts/camera.ts`.
+- Dit maakt de stem, legt hem vast en rekent de vluchten en de camera uit tot de duur niet meer verandert. Draai het opnieuw na elke wijziging in de tekst, in de slotzinnen of in een clip die klinkt. De film loopt daarna vanzelf door tot ORBIT is uitgeklonken, zie `docs/audio-branding.md`. Losse stappen kunnen ook, met `scripts/spraak.py` en `scripts/camera.ts`.
 - De stem staat al in het bestand. Verander hem alleen als de gebruiker daarom vraagt, zie De stem in `docs/regie.md`. In een gewone dag- of weekaflevering zet dit script de standaard erin. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
 - Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
@@ -284,7 +284,10 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
    ```bash
    node scripts/geluid.ts <naam>
    python scripts/geluid.py --controle <naam>
+   python scripts/branding.py <naam>
    ```
+
+   De laatste hoort bij de weekaflevering en zegt of ORBIT op de titel en op Following valt, of hij uitklinkt en of de stem erboven blijft.
 
    - Klinkt elk accent op de beeldactie waar het bij hoort, en heeft een bericht er niet meer dan nodig?
    - Blijft de stem bij elk woord ruim boven het accent? Let op de zachte woorden direct ervoor en erna, die staan in de meting apart genoemd. Is het te krap, zet dan het volume lager of kies een ander moment.

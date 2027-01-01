@@ -1,0 +1,43 @@
+{
+  "uitleg": "De audio-identiteit van de serie. Uitleg en werkwijze in docs/audio-branding.md. Een aflevering noemt in `audiobranding` met welke versie ze is gemaakt. Verander een gebruikte versie nooit, zet er een nieuwe naast en maak die `actief`.",
+  "actief": "orbit-1",
+  "versies": {
+    "orbit-1": {
+      "naam": "ORBIT",
+      "herkomst": "Aangeleverd door de gebruiker op 1 januari 2027 als Orbit-Intro-5.1.wav en Orbit-Outro-5.1.wav, ongewijzigd",
+      "intro": {
+        "bestand": "audio/branding/orbit/orbit-intro.wav",
+        "sha256": "d531d7cc17ce1d94d7287fee365ad6b71f3f6611f9f83170276c84de4d94e9ac",
+        "duur": 1.95,
+        "anker": "filmbegin",
+        "ankerIn": 0,
+        "volumeDb": 0,
+        "fadeIn": 0.005,
+        "fadeUit": 0.05,
+        "momenten": [
+          {"klank": "eerste aanslag", "op": 0.17, "beeld": "titel", "speling": [0, 0.6]},
+          {"klank": "tweede beweging", "op": 0.79, "beeld": "vlucht", "speling": [-0.25, 0.15]},
+          {"klank": "naklank weg", "op": 1.4, "beeld": "stem", "speling": [-0.3, 0.1]}
+        ]
+      },
+      "outro": {
+        "bestand": "audio/branding/orbit/orbit-outro.wav",
+        "sha256": "78ecc899fb0c1e5f8002023c336b9e61d4b05bf2225a3d3887ec954fd4cdff0e",
+        "duur": 4.766667,
+        "anker": "following",
+        "ankerIn": 2.87,
+        "volumeDb": 0,
+        "fadeIn": 0.005,
+        "fadeUit": 0.05,
+        "momenten": [
+          {"klank": "eerste aanslag", "op": 0.17, "beeld": "uitzoomen", "speling": [0, 0.9]},
+          {"klank": "eerste akkoord staat", "op": 0.5, "beeld": "serietitel", "speling": [-0.4, 0.4]},
+          {"klank": "hoge tonen", "op": 2.05, "beeld": "follow", "speling": [-0.3, 0.3]},
+          {"klank": "hoofdaccent", "op": 3.12, "beeld": "following", "speling": [0, 0.4]}
+        ]
+      },
+      "rechtsOmkeren": true,
+      "onderStem": {"dempDb": 8, "vooraf": 0.06, "vasthouden": 0.1, "terug": 0.2, "drempelDb": -38}
+    }
+  }
+}

@@ -27,6 +27,9 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | MVP 5 | Visuele regie, kaartanimaties en montage, `docs/visual-direction.md` | **Afgerond op 1 januari 2027** met versie 5.2, op tak `claude/mvp-5-visuele-regie`. Zie `docs/mvp5-praktijktest.md` |
 | MVP 5.1 | Visuele rust, grotere vensters en opening A, `docs/visual-direction.md` | Gemaakt op 1 januari 2027 op dezelfde tak. De gebruiker keurde de visuele richting definitief goed. Zie `docs/mvp5-1-praktijktest.md` |
 | MVP 5.2 | Ruime speelduur en een tekst die zonder beeld te volgen is, `docs/format.md` en `docs/editorial.md` | Getest op 1 januari 2027 met `2026-12-17-wereldweek-mvp5-2`. Zie `docs/mvp5-2-afronding.md` |
+| MVP 5.3 | De audio-identiteit ORBIT, de mix en eenvoudiger gesproken Engels, `docs/audio-branding.md` | Getest op 1 januari 2027 met `2026-12-17-wereldweek-mvp5-3`. Het oordeel van de gebruiker volgt. Zie `docs/mvp5-3-verslag.md` |
+| MVP 6 | Volledig zelfstandige productie vanuit één korte opdracht | Gepland. De gebruiker start hem in een nieuwe sessie |
+| MVP 7 | Productie-efficiëntie | Gepland, na MVP 6 |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
@@ -37,7 +40,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | 2C.8 | Visuele regie die camera, compositie en kaart samen kiest | Gepauzeerd. Heette tot 31 december 2026 fase 2C.5 |
 | 3 | Automatische regie en montage van de hele film | Gepauzeerd. De keuze per zin en de controle op één aandachtspunt bestaan al |
 | 4A | Stem, uitspraak, intonatie en audiokwaliteit | Gepauzeerd. De stemmen voor nu zijn gekozen, zie `docs/regie.md`. Betaalde stemmen zoals ElevenLabs, andere externe generatoren en een koppeling via MCP of API blijven een mogelijkheid voor later |
-| 4B | Eigen muziek, geluidseffecten en mix | Gepauzeerd. Drie vaste accenten en origineel geluid met ducking bestaan al |
+| 4B | Eigen muziek, geluidseffecten en mix | Deels gedaan. De eigen tune is ORBIT, zie `docs/audio-branding.md`. Verdere geluidseffecten zijn gepauzeerd |
 | 5 | Het hele productieproces automatisch, met kwaliteitscontrole | Gepauzeerd. Losse controles bestaan al |
 
 Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij als een fase begint, verandert of klaar is. Noem iets pas gebouwd als het werkt.
@@ -145,7 +148,16 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **MVP 5.2, de redactionele afronding. Gemaakt op 1 januari 2027.** Dezelfde week als `2026-12-17-wereldweek-mvp5-2`, met versie 5 van het format. Dit is de laatste verfijning van MVP 5.
   - **Gekozen door de gebruiker.** De visuele richting van 5.1 blijft. Geen harde grens meer op de lengte. De stem noemt zelf het land en de partijen. Twee vaste toetsen, Alleen luisteren en Alleen kijken. Het percentage video keurt nooit een film af.
   - **Wat er is gebouwd.** Een ruime duur met een reden in `selectie.duurReden`, `scripts/gesproken.ts` en namen op de kaart die wijken voor het label boven een venster.
-  - **Hierna.** Een aflevering over een nieuwe week, uit een nieuwe sessie met alleen de korte opdracht. De gebruiker zegt wanneer.
+- **MVP 5.3, audio-identiteit en afronding van het format. Gemaakt op 1 januari 2027.** Dezelfde week als `2026-12-17-wereldweek-mvp5-3`, met versie 6 van het format.
+  - **Gekozen door de gebruiker.** ORBIT in intro en outro, geleverd als twee geluidsbestanden. Geen muziek onder het nieuws. Het liefst 80 tot 90 seconden. Korte gesproken zinnen die ook werken voor wie Engels als tweede taal heeft. Het bericht over Servië is het referentievoorbeeld.
+  - **Wat er is gebouwd.** `audiobranding` in de aflevering, `config/audio-branding.json`, een mix in stereo, een outro die aan de volgknop hangt en de controle `scripts/branding.py`.
+- **MVP 6, volledig zelfstandige productie. Gepland.** Een nieuwe sessie vanaf `main` krijgt alleen de opdracht om een aflevering te maken, zonder uitleg uit eerdere gesprekken.
+  - Claude kiest de vier berichten, onderzoekt de bronnen, zoekt beeld, maakt script, stem en montage en levert de hele conceptaflevering op.
+  - Daarna beoordelen we of de kwaliteit te herhalen is. Alle films van MVP 5 gingen over dezelfde week, dus dat is nog niet bewezen.
+- **MVP 7, productie-efficiëntie. Gepland.** Minder productietijd en tokens, waar dat te meten is.
+  - Minder herhaald bronnenonderzoek, geen dubbel werk en slimmer kiezen tussen een proefbeeld, een fragment en een volledige render.
+  - Alleen bewezen knelpunten oplossen. De journalistieke en visuele kwaliteit blijft gelijk.
+- **Later, in deze volgorde te kiezen door de gebruiker.** Een betaalde stem, geavanceerde kaarttechnieken, fase 2C.2 en verder, de 3D-wereld met straatniveau en de overige plannen hieronder.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.
 
@@ -200,8 +212,9 @@ De onderdelen 2C.2 tot en met 2C.8 zijn sinds 31 december 2026 gepauzeerd voor d
 ## Fase 4B. Muziek en geluid
 
 - **Doel.** Een eigen, originele tune, zachte achtergrondmuziek en geluiden die bij beeld en stem passen.
+- **Gedaan.** De tune is ORBIT, sinds MVP 5.3. Achtergrondmuziek onder het nieuws wil de gebruiker voorlopig niet.
 - **Bestaat al.** `woosh`, `tik` en `puls`, gemengd onder de stem, met een meting van de afstand tot de stem. Regels in `docs/regie.md`.
-- **Beperking.** Claude kan geluid meten en niet beluisteren. De gebruiker blijft hier de beoordelaar. Document wordt `docs/audio.md`.
+- **Beperking.** Claude kan geluid meten en niet beluisteren. De gebruiker blijft hier de beoordelaar. Het document is `docs/audio-branding.md`.
 
 ## Fase 5. Het hele productieproces automatisch
 

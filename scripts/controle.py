@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+import branding
 from beweging import band, stiltes
 from formaat import berichten, formaat, grens as grens_van, keur_duur
 from thema import lees
@@ -89,7 +90,11 @@ if geluid:
     toets(np.abs(golf).max() < 0.999, f"geen oversturing, piek {20 * np.log10(np.abs(golf).max()):.1f} dBFS")
     slot = zinnen[-1]
     toets(slot["eind"] + 0.25 <= duur, f"laatste zin eindigt op {slot['eind']:.2f} s, binnen de video")
-    if not fragment:
+    if not fragment and aflevering.get("audiobranding"):
+        # Hier klinkt de outro van de serie door na de laatste zin. In plaats van stilte telt dat hij er is, op tijd valt en helemaal uitklinkt.
+        for klopt, tekst in branding.controle(naam, film):
+            toets(klopt, tekst)
+    elif not fragment:
         staart = golf[int((slot["eind"] + 0.2) * hz):]
         toets(np.abs(staart).max(initial=0) < 0.02, "na de laatste zin volgt stilte, er is niets afgekapt")
 

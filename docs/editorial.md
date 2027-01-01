@@ -113,6 +113,45 @@ Veel kijkers luisteren half en kennen de landen, leiders en organisaties niet. D
 - Elk bericht staat op zichzelf. `That war`, `both sides`, `here` en `they` werken pas nadat is gezegd wie of wat dat is.
 - Een zin die naar het scherm wijst, zoals `This is the factory`, zegt een luisteraar niets.
 
+## Zo klinkt de tekst
+
+Schrijf alsof een goede nieuwsredacteur rechtstreeks tegen een jonge kijker praat. Voor veel kijkers is Engels de tweede taal. Vastgelegd in MVP 5.3.
+
+- **Eén gedachte per zin.** Liever drie korte zinnen dan een lange met bijzinnen. Zo werd de lange zin over Poetin op de G20 "Russian President Vladimir Putin joined by video. He denied that Russia had invaded Ukraine."
+- **Begin met wat er gebeurde.** De context komt in de tweede zin. "At least eight oil tankers were hit around the Persian Gulf in just 24 hours." Pas daarna komt de oorlog.
+- **Een persoon krijgt eerst een functie, dan een handeling, dan het woord.** Zeg vlak voor een uitspraak wie er spreekt en waarover het gaat.
+- **Actieve werkwoorden.** Geen ambtelijke of politieke taal.
+- **Pas op met krantenkoppentaal.** `Back`, `urge` en `slam` werken op papier. Op het gehoor klinkt `now back` als weer terug.
+- **Een voorbehoud staat in de zin zelf.** Spreken twee partijen elkaar tegen, geef ze dan elk een korte zin. "Iran says some ships hit sea mines. The US disputes that."
+- **Een cijfer moet iets uitleggen.** De olieprijs verviel in MVP 5.3. Het cijfer klopte, maar de prijs kwam net van zijn laagste punt in vier maanden en de zin suggereerde een oorzaak die niet vaststond.
+- **Kijk bij aantallen waar ze over gaan.** In MVP 5.2 stond het landelijke dodental van Oekraïne bij de stad Kyiv. Noem plaats, peildatum en bron bij elk aantal in `kernclaim`.
+
+## Referentie: Servië
+
+De gebruiker noemt het bericht over de explosievenfabriek uit de week van 11 tot en met 17 december 2026 het best uitgewerkte. Het staat in `afleveringen/2026-12-17-wereldweek-mvp5-3.json`.
+
+| Stap | Wat je ziet | Waarom het werkt |
+| --- | --- | --- |
+| 1. Plek | De fabriek naast Belgrado, alleen op de kaart | Je weet waar het is voordat er iets gebeurt |
+| 2. Gebeurtenis | De ontploffing op `blew up` | De kaart speelt het werkwoord na |
+| 3. Bewijs | De echte vuurbal, één tel later | De twee klappen vragen niet tegelijk om aandacht |
+| 4. Schade | Brand, wrakken en huizen in hetzelfde venster | Alleen het beeld wisselt, dus de ogen blijven op één plek |
+| 5. Schaal | De camera zakt naar het satellietbeeld met fabriek en huizen | Je ziet hoe dicht mensen erop wonen |
+| 6. Verschil | Voor en na over het hele scherm, zonder venster | Het bewijs staat alleen en krijgt tijd |
+| 7. Onzekerheid | Het terrein, met de zin dat de oorzaak onbekend is | Het bericht eindigt eerlijk |
+
+Elke stap beantwoordt een andere vraag en geen twee beelden zeggen hetzelfde. Dat is het principe, niet de fabriek.
+
+| Ander nieuws | Plek, gebeurtenis, bewijs, verschil |
+| --- | --- |
+| Overstroming of brand | De rivier of het bos, het gebied dat groeit, beeld van de grond, satelliet voor en na |
+| Aardbeving | Het punt en de kring eromheen, beeld uit de straat, de kaart met de getroffen plaatsen |
+| Aanslag of aanval | De stad, de inslag op zijn woord, de schade, wat er van het doel over is |
+| Instorting of ongeluk | Het traject of gebouw, waar het misging, beeld van hulpverleners, een opname van ervoor |
+| Een besluit of top | Werkt niet zo, want er is geen zichtbaar verschil. Zet dan de personen en hun uitspraken voorop |
+
+Een satellietvergelijking mag alleen met twee opnamen van dezelfde bron en hetzelfde vak, met de datums in beeld.
+
 ## Het script en het beeld samen
 
 Schrijf per bericht één storyboard voordat de tekst vaststaat, in `redactie/<naam>.md`.

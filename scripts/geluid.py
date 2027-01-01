@@ -93,7 +93,9 @@ def niveau(x: np.ndarray) -> float:
 
 def lees(pad: Path) -> np.ndarray:
     with wave.open(str(pad), "rb") as f:
-        return np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768
+        x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768
+        # Een mix met merkgeluid heeft twee kanalen, met de stem per kanaal 3 dB zachter. Zo staat hij weer naast de losse stem.
+        return x.reshape(-1, 2).mean(axis=1) * np.float32(2 ** 0.5) if f.getnchannels() == 2 else x
 
 
 def schrijf(pad: Path, x: np.ndarray):
