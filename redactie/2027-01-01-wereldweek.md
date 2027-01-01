@@ -106,3 +106,57 @@ Twee lezers zonder voorkennis kregen alleen de gesproken tekst. De tweede las ee
 **Verbeterd na de tweede lezer.** `Was an attack planned?` werd `Was Cuba planning an attack?`. De zin over de 24 gewonden zegt nu wie hen verwondde. Twee keer `But` na elkaar werd één keer.
 
 **Blijft half.** Wat Hezbollah is en welke vijf landen komen, past niet binnen de tijd. De kaart noemt de vijf landen wel. Iran is zonder beeld het zwakste bericht.
+
+## Alleen kijken
+
+Beoordeeld op 72 losse beelden uit de hele film, één per 1,3 seconde, op telefoonmaat. De film is niet bewegend bekeken.
+
+| Vraag | Cuba | Iran | Libanon | Oekraïne |
+| --- | --- | --- | --- | --- |
+| Is duidelijk wat er gebeurt | Ja, puin, drone, Trump en de brekende lijn | Ja | Ja | Ja |
+| Plekken te herkennen | Ja | Ja | Ja, Beiroet en de plek van de aanval samen | Ja |
+| Ondertitel op zichzelf te begrijpen | Ja | Ja | Ja | Ja |
+| Personen met naam en functie | Ja | Ja | Alleen de functie, in de ondertitel | Niet nodig |
+| Kerncijfers in beeld | Niet nodig | Niet nodig | 24 in de ondertitel, 10 km op de kaart | Ja, 700 per kant, 1.400 samen |
+| Ondertitel klopt bij de uitspraak | Ja, met een beletselteken voor een onzeker woord | Ja, met `Translated from Farsi` | Geen uitspraak | Geen uitspraak |
+| Onzeker of schematisch te zien | Ja, `TRUMP:` en `CIA:` | Ja, `IRAN'S CLAIM` en `Schematic route` | Half. Er staat `Strike area`, niet dat de plek op wijkniveau bekend is | Ja, `SAYS` en `Schematic route`. De drones hebben geen label |
+| Dragen kaart en beeld het verhaal | Ja | Ja | Ja | Ja |
+
+**Verbeterd.** De camera zoomde bij Cuba te ver uit, waardoor het stempel achter `Havana` viel en de breuk in de lijn niet te zien was. Van 18,0 tot 19,4 seconde stond de kaart stil. Daar komt nu het stempel `TRUMP: A THREAT`, zodat de twee beweringen onder elkaar staan. De cirkel bij het vliegveld was zo groot dat hij op een inslag leek en is kleiner.
+
+**Zwak.** De skyline van Teheran beweegt nauwelijks en zegt weinig over het nieuws. Bij `5,000+` en `4,007` staat alleen in de ondertitel dat het om schendingen gaat. `Havana` is bij de camerabeweging op 17,3 seconde een kwart seconde weg.
+
+## Journalistieke eindcontrole
+
+1. **Uitspraken.** Nagekeken naast de bron. Cuba: CBS en BBC, `not capable of reaching`. Libanon: Al Jazeera, `closest attack to the Lebanese capital in months`. Oekraïne: Al Jazeera, `largely held for civilians in Ukrainian and Russian cities`. Iran: RFE/RL voor de vijf landen.
+2. **Deze week.** Ja, alles gebeurde van 26 december tot en met 1 januari.
+3. **Ouder beeld.** Er is geen archief gebruikt. Teheran en de kerstboom zijn niet precies te dateren en hebben het label `Shared 1 Jan` en `Shown 1 Jan`.
+4. **Plaatsen en aantallen.** De plek van de aanval bij Beiroet is benaderd op wijkniveau. De afstand van ruim tien kilometer is eigen werk.
+5. **Schatting en verwachting.** Het overleg op zondag en het bestand op 5 januari zijn aangekondigd. Het overleg heeft de datum in de titel, het bestand heet `next truce`.
+6. **Onbevestigde beweringen.** Trump, de Iraanse staatsmedia, Kyiv en Moskou staan er telkens bij.
+7. **Gebieden of perioden.** De 1.400 gevangenen kwamen vrij op 30 en 31 december. De stem zegt `meanwhile` en de kaart noemt beide dagen, want de eerste ruil was op 30 december en het bestand ging pas die avond in.
+8. **Citaten.** Bij Trump is één woord niet zeker te verstaan en daarom weggelaten. De vertaling van Araghchi is van deze redactie, vergeleken met de titels van Mehr en IRNA. Er is geen moedertaalspreker bij geweest.
+9. **Beelden na elkaar.** De blokkades en branden zijn van 30 december en de 24 gewonden van oudejaarsavond. Het beeld draagt de datum `30 Dec`. De kerstboom gaat vóór de aanval op Kyiv, terwijl de aanval er eerder was. De stem zegt `hours before`.
+10. **Oorzaak.** Geen oorzaak beweerd die niet in de bron staat.
+11. **Routes.** De vluchten, de bussen en de drones zijn schematisch. Bij de eerste twee staat dat in beeld.
+12. **Eigen berekening.** De ring van 10 kilometer is eigen werk. Dat staat in het afleveringsbestand en niet in beeld.
+13. **Weggelaten.** Trump zei direct na zijn `No` dat zulke wapens op zichzelf reden genoeg waren. De CIA keurt het lekken af en zegt dat er meer rapporten zijn. Een vrijgegeven beoordeling zegt dat Cuba zulke systemen ontwikkelt met Chinese hulp. Cuba bevestigt dat er drones werden gemaakt, voor verdediging. Ook weggelaten zijn zes gedode burgers tijdens het bestand, volgens Oekraïne. Dat laatste is de zwaarste weglating en kan in de beschrijving.
+14. **Volgorde en tijd.** `Hours before` klopt, de aanval op Kyiv was op 30 december vóór 23:00 uur.
+15. **Afspraken.** Beide landen stemden in met het bestand.
+16. **Cijfers en eenheid.** 24 gaat over soldaten en veiligheidsmensen samen. 1.400 is het totaal van beide kanten.
+17. **Tegenspraak.** Kyiv en Moskou hebben het over hetzelfde bestand.
+
+Niet nagekeken: de CIA-beoordeling zelf, want die is niet openbaar, en The Guardian.
+
+## Eindredactie
+
+1. De wereldbol staat er meteen, zonder venster. Na 3 seconden zie je Cuba, Havana en het puin.
+2. Cuba, Libanon en Oekraïne zijn zonder geluid na te vertellen. Iran half, want het zijn drie gebeurtenissen.
+3. De kaart bouwt op. De lijn bij Cuba komt op 9 seconden en breekt op 21.
+4. Alle vier de berichten hebben nieuwsbeeld, samen 68 procent van de nieuwstijd, steeds in hetzelfde venster.
+5. Zie de journalistieke eindcontrole. Alle 17 beelden zijn CONCEPT.
+6. De toon verschilt: nieuwsgierig, gespannen, ernstig en warm. Drie van de vier berichten gaan wel over aanvallen.
+7. De eerste vijf seconden van Iran zou een kijker het eerst overslaan.
+8. Ja, in elk bericht minstens één keer: de brekende lijn, de vijf vluchten, de ring om Beiroet en de twee bussen.
+
+De stem en het geluid zijn alleen gemeten en niet beluisterd. De vraag op 11 seconden gaat aan het eind niet omhoog.

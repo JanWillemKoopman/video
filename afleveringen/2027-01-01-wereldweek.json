@@ -24,7 +24,7 @@
   },
   "cameravoering": {
     "versie": 2,
-    "sleutel": "821949c4e6dc3f83"
+    "sleutel": "890d47a50ead142d"
   },
   "aanloop": 1.7,
   "uitloop": 0.9,
@@ -238,7 +238,7 @@
         {
           "naam": "Florida, US",
           "plaats": [
-            -81,
+            -81.0,
             26.1
           ],
           "bij": "threatened",
@@ -284,12 +284,23 @@
             23.1443
           ],
           "plaats": [
-            -81,
+            -81.0,
             26.1
           ],
           "duur": 1.2,
           "tint": "rood",
           "breekBij": "couldn't"
+        },
+        {
+          "soort": "stempel",
+          "bij": "media",
+          "plaats": [
+            -84.9,
+            26.45
+          ],
+          "tekst": "TRUMP: A THREAT",
+          "tint": "rood",
+          "dy": 0
         },
         {
           "soort": "stempel",
@@ -768,7 +779,7 @@
           "soort": "stempel",
           "bij": "claims",
           "plaats": [
-            56,
+            56.0,
             30.4
           ],
           "tekst": "IRAN'S CLAIM",
@@ -852,7 +863,7 @@
           ],
           "voertuig": "vliegtuig",
           "maat": 0.085,
-          "duur": 1,
+          "duur": 1.0,
           "aankomstBij": "security",
           "bij": "five",
           "eerder": 0.2,
@@ -1267,7 +1278,7 @@
             35.497,
             33.838
           ],
-          "straal": 1.6,
+          "straal": 0.9,
           "tint": "oranje",
           "vulling": "puls"
         }
@@ -1406,7 +1417,7 @@
               "uitleg": "30 Dec",
               "bronGeluid": {
                 "volume": 0.5,
-                "onderStem": 0.049
+                "onderStem": 0.07
               }
             },
             {
@@ -1421,7 +1432,7 @@
               "uitleg": "30 Dec",
               "bronGeluid": {
                 "volume": 0.5,
-                "onderStem": 0.049
+                "onderStem": 0.07
               }
             }
           ]
@@ -1597,7 +1608,7 @@
               1000,
               940
             ],
-            "oordeel": 0.64,
+            "oordeel": 0.63,
             "reden": "Airport road blocked in de vrije ruimte naast video, 6.4 kilometer breed, binnen het satellietbeeld",
             "meldingen": [
               "er was geen ruimte voor alles, dus Beirut, Lebanon, zone telt niet mee in de uitsnede"
@@ -1791,7 +1802,7 @@
           "soort": "stempel",
           "bij": "each side",
           "plaats": [
-            32,
+            32.0,
             48.6
           ],
           "tekst": "KYIV SAYS: 5,000+",
