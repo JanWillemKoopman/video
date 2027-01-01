@@ -29,7 +29,7 @@ pip install -r requirements.txt -r requirements-redactie.txt
 export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
 ```
 
-**Dezelfde aflevering met een andere stem** is geen nieuwe productie. Draai `node scripts/stem.ts <naam> vrouw` of `man` en ga door bij stap 8. Tekst, beeld en regie blijven gelijk.
+**Dezelfde aflevering met een andere stem** is geen nieuwe productie. Draai `node scripts/stem.ts <naam> vrouw` of `man` en ga door bij stap 8. Tekst, beeld en regie blijven gelijk. Spreekt een betrokkene in een clip, dan kan het script melden dat de ondertitel voor of achter loopt, omdat de andere stem een ander tempo heeft. Verander dan `pauze` in de zin vóór de uitspraak met precies het genoemde aantal seconden en draai `node scripts/stem.ts <naam>-vrouw`.
 
 ## Wie doet wat
 

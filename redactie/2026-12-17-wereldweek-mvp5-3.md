@@ -10,7 +10,7 @@ Nieuwe versie van `2026-12-17-wereldweek-mvp5-2`, gemaakt op 1 januari 2027. Ber
 
 De film duurt 103,9 seconden. Dat is vier seconden langer dan MVP 5.2 en boven de 100. De eerste versie van de nieuwe tekst duurde 110,6 seconden.
 
-- **Erbij.** De G20 in losse zinnen in plaats van één lange, de Iraanse lezing over zeemijnen met de Amerikaanse tegenspraak en een langere uitloop voor ORBIT.
+- **Erbij.** De G20 in losse zinnen in plaats van één lange, en de Amerikaanse tegenspraak over de zeemijnen. De G20 duurt daardoor 30,3 seconden, vier langer dan in MVP 5.2. ORBIT kost geen tijd, want de outro is 0,15 seconde korter.
 - **Eruit.** De olieprijs, een rustpunt bij de Golf en omslachtige woorden.
 - **Waarom niet korter.** De Golf en de G20 raken anders een partij of een voorbehoud kwijt. Dit blijft het zwakke punt van de film.
 
@@ -70,3 +70,19 @@ Kritiek van de laatste lezer die is blijven staan.
 - `He denied that Russia had invaded Ukraine` krijgt geen weerwoord in de volgende zin. Het eerste bericht gaat wel over Russische raketten op Kyiv en Von der Leyen vraagt hem de oorlog te stoppen.
 - `But Putin had already left the call` kan klinken alsof hij om haar vraag wegliep. `Already` zegt dat het eerder was.
 - De Golf heeft aan het eind veel beweringen achter elkaar.
+
+## Alleen kijken
+
+Beoordeeld op losse beelden uit de hele film, één per twee seconden, en op reeksen van vier en vijf per seconde in de outro en de intro. De film is niet bewegend bekeken.
+
+| Vraag | Oekraïne | G20 | Servië | Golf |
+| --- | --- | --- | --- | --- |
+| Is duidelijk wat er gebeurt | Ja | Ja. De lijn tussen Miami en Valdai breekt op `left` | Ja, het duidelijkst van de vier | Ja |
+| Plekken te herkennen | Ja | Ja | Ja | Ja |
+| Personen met naam en functie | De soldaten hebben een label | Von der Leyen wel. Bij Poetin staat de functie alleen in de ondertitel | Niet nodig | Niet nodig |
+| Kerncijfers in beeld | Ja, 1.002 per kant en zeker 7 doden | Geen cijfers | Alleen in de ondertitel | 1 op 5 wel, acht tankers alleen in de ondertitel |
+| Onzeker of schematisch te zien | Ja | Niet nodig | De fabriek is een tekening zonder label | Ja |
+
+- **Zwak.** De kaart bij de G20 verandert 15 seconden niet, van 26,5 tot 41,8 seconde. Het venster wisselt daar wel drie keer.
+- **Klein.** In de Golf zijn er vier inslagen te zien en zegt de stem acht. Van de andere vier is de plek niet bevestigd.
+- **Kop.** `Record day of tanker attacks` slaat op deze oorlog. De stem zegt dat preciezer.
