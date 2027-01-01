@@ -11,11 +11,11 @@ Cuba, Iran, Libanon, Oekraïne. Cuba is het grootste nieuws en opent. Iran heeft
 | Bericht | Budget | Gemeten | Waarom |
 | --- | --- | --- | --- |
 | Cuba | 24 s | 25,5 s | Een uitspraak van Trump en een melding die daar lijnrecht op volgt |
-| Iran | 24 s | 25,7 s | Twee partijen, een uitspraak en het overleg van zondag |
+| Iran | 24 s | 25,9 s | Twee partijen, een uitspraak en het overleg van zondag |
 | Libanon | 19 s | 19,7 s | De plek doet de helft van de uitleg |
 | Oekraïne | 20 s | 18,1 s | Bekend onderwerp met een helder begin en eind |
 | Outro | | 5,0 s | |
-| Hele film | | 94,0 s | Vier seconden boven de streefduur van 88 tot 90 s, onder de grens van 95 s |
+| Hele film | | 94,1 s | Vier seconden boven de streefduur van 88 tot 90 s, onder de grens van 95 s |
 
 De eerste versie kwam op 98,8 seconden. Vervallen zijn de stijgende olieprijs, de dag van het volgende bestand in de stem en het woord `five other countries`. De twee originele uitspraken kosten samen ruim acht seconden en zijn dat waard.
 
