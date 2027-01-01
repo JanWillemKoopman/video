@@ -3,6 +3,7 @@ import {cpSync, existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {afleveringSchema} from '../src/aflevering.ts';
 import {kiesStem, STEMMEN, stemVan} from '../src/stemmen.ts';
+import {keurVoorStem} from './tijdsbudget.ts';
 import {bereidBeeldenVoor} from './voorbereiden.ts';
 
 /**
@@ -29,6 +30,8 @@ const oud = !a.stem && !a.intro?.direct && !a.intro?.opening && existsSync(`opna
 if (oud && !wens) throw new Error(`${bron} houdt haar eigen stem. Noem man of vrouw voor een nieuwe versie.`);
 const stem = wens || !a.stem ? kiesStem(wens) : huidig;
 const anders = stem !== undefined && stem !== huidig;
+// Eerst de tekst, dan de stem. Een te lange eerste versie valt hier op, vóór er iets is ingesproken of weggeschreven.
+keurVoorStem(anders ? {...a, stem: {...STEMMEN[stem].instelling}} : a);
 if (values.als || (anders && existsSync(`opname/${bron}/tijdlijn.json`))) {
   naam = values.als ?? `${bron}-${stem}`;
   if (existsSync(pad(naam))) throw new Error(`${pad(naam)} bestaat al. Geef een andere naam met --als.`);
@@ -52,7 +55,8 @@ const draai = (opdracht: string, args: string[]) => {
 };
 const camera = () => (a.cameravoering ? draai('node', ['scripts/camera.ts', naam]) : '');
 const spreek = (...extra: string[]) => draai('python3', ['scripts/spraak.py', pad(naam), '--opnieuw', ...extra]);
-const duur = () => JSON.parse(readFileSync(`public/werk/${naam}/tijdlijn.json`, 'utf8')).duur as number;
+const tijdlijn = () => JSON.parse(readFileSync(`public/werk/${naam}/tijdlijn.json`, 'utf8'));
+const duur = () => tijdlijn().duur as number;
 camera();
 for (let vorig = -1, ronde = 1; ; ronde++) {
   spreek();
@@ -63,6 +67,8 @@ for (let vorig = -1, ronde = 1; ; ronde++) {
   if (ronde === 6) { console.log('LET OP de vluchten blijven schuiven. Kijk of een wissel met wissel.vlucht vast moet.'); break; }
   vorig = nu;
 }
+// Nu met de echte duur. Pas daarna wordt de stem vastgelegd.
+keurVoorStem(a, tijdlijn());
 console.log(spreek('--vast').trim());
 
 // Bij een andere stem valt een clip onder andere woorden. Is hij daar te hard, dan gaat alleen het deel onder de stem zachter, tot de grens van geluid.py gehaald is.

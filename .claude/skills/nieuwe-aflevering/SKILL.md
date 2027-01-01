@@ -1,6 +1,6 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, het liefst in 80 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, in ongeveer 88 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
@@ -14,9 +14,9 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
 | 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
-| 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat. Bij de weekaflevering ook een `regieplan` per bericht, volgens `docs/visual-direction.md` |
+| 4. Script en kaart samen | Bij de weekaflevering eerst een tijdsbudget per bericht. Daarna per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat. Bij de weekaflevering ook een `regieplan` per bericht, volgens `docs/visual-direction.md` |
 | 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
-| 6. Stem | Gemeten woordtijden, hooguit 75 seconden. Bij de weekaflevering het liefst 80 tot 90 en gewoon 80 tot 95, zie Duur in `docs/format.md` |
+| 6. Stem | Gemeten woordtijden, hooguit 75 seconden. Bij de weekaflevering een streefduur van 88 tot 90, zie Duur in `docs/format.md` |
 | 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
@@ -161,6 +161,14 @@ python scripts/beeld.py kandidaat <naam> <beeldnaam> --soort video --fragment 0:
 
 Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin, volgens `docs/verhaal.md`.
 
+**Weekaflevering, eerst het tijdsbudget.** Verdeel de tijd voordat je een zin schrijft, volgens Duur in `docs/format.md`. Zet per bericht `budget` met `seconden` en `waarom`, en zet de verdeling met de reden ook in `redactie/<naam>.md`. Het script zegt hoeveel woorden er per bericht passen.
+
+```bash
+node scripts/tijdsbudget.ts <naam>
+```
+
+Draai het opnieuw als de tekst er staat. Zit een bericht of de film boven het budget, schrap dan nu en niet pas na de stem.
+
 1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Kies die zelf per zin met de vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
 2. Kies per handeling iets uit de bibliotheek in `docs/verhaal.md`. Past er niets echt, bouw dan een nieuwe zoals daar staat. Kijk welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
@@ -170,7 +178,7 @@ Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin
 
 3. **Weekaflevering.** Zoek per bericht twee tot vier animaties die iets uitleggen en schrijf het `regieplan`, allebei volgens `docs/visual-direction.md`. Houd één verhaallijn per bericht, zie `docs/editorial.md`.
 4. Laat het gevolg van elke stap staan en laat de volgende erop doorbouwen. Geef een voorwerp alleen een `tot` als het verhaal echt verder gaat.
-5. Schrijf `zinnen` in het Engels, met het aantal woorden uit De tekst in `docs/verhaal.md`. **Noem in de eerste of tweede zin van elk bericht het land en de partijen**, volgens Te volgen zonder beeld in `docs/editorial.md`. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
+5. Schrijf `zinnen` in het Engels, met het aantal woorden uit het tijdsbudget, en anders uit De tekst in `docs/verhaal.md`. **Noem in de eerste of tweede zin van elk bericht het land en de partijen**, volgens Te volgen zonder beeld in `docs/editorial.md`. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
 6. Vul `verhaal` en `handeling` in. `kernclaim`, `verhaal` en `handeling` zijn voor de redactie en blijven Nederlands. Alles wat in beeld komt is Engels.
 7. Zoek de coördinaten van elke plek op. Haal alleen geodata op als de handeling dichterbij komt dan het gewone kaartbeeld aankan.
 
@@ -211,7 +219,7 @@ node scripts/stem.ts <naam>
 - De stem staat al in het bestand. Verander hem alleen als de gebruiker daarom vraagt, zie De stem in `docs/regie.md`. In een gewone dag- of weekaflevering zet dit script de standaard erin. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
 - Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
-- Het script noemt de duur per bericht. In een gewone aflevering stopt het boven 75 seconden. De weekaflevering krijgt boven 95 en 100 seconden alleen een melding, zie Duur in `docs/format.md`.
+- Het script noemt de duur per bericht. In een gewone aflevering stopt het boven 75 seconden. In de weekaflevering schat het eerst de duur uit de tekst en meet het daarna de stem. Ontbreekt een tijdsbudget of een verplichte reden, dan legt het niets vast. Kort dan eerst de tekst in. Schrijf pas een reden op als alles wat weg kan al weg is.
 - `node scripts/overzicht.ts <naam>` zet bij een weekaflevering elke gemeten tijd naast de richtlijn. Een LET OP mag blijven staan als het verhaal de tijd nodig heeft. Schrijf dan in de redactie waarom.
 - **Uitspraak.** Loop namen, plaatsen en vreemde woorden na tegen een woordenboek. Zet een verkeerde klank in `config/uitspraak-en.json` als het woord vaker terugkomt en anders in `uitspraak` van die zin. Schrijf hem zoals een Engelstalige hem zou lezen, of als klankschrift tussen dubbele haken, zoals `[[hˈuːθiːz]]` voor Houthis. Dat laatste is precies.
 - Meet daarna of de speelrichting terug te horen is, want je kunt zelf niet luisteren. Eindigt een vraag niet omhoog of hebben alle zinnen hetzelfde tempo, pas dan eerst de tekst aan.

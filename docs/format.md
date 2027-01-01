@@ -12,8 +12,8 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Belofte | Wie zeven dagen geen nieuws zag, weet daarna wat er in de wereld gebeurde en waarom het ertoe doet |
 | Doelgroep | 14 tot en met 20 jaar, op TikTok, Instagram Reels en YouTube Shorts |
 | Berichten | 4 |
-| Duur | 80 tot 95 seconden, het liefst 80 tot 90 |
-| Per bericht | 15 tot 27 seconden, naar wat het verhaal vraagt |
+| Duur | 80 tot 95 seconden, het liefst 88 tot 90 |
+| Per bericht | 18 tot 23 seconden is ideaal, 15 tot 26 is gewoon |
 | Opening | De wereldbol met de serietitel. Geen venster in de eerste 2 seconden |
 | Overgang | 1.2 tot 2.1 seconden, naar de soort en de afstand |
 | Outro | 3 tot 5 seconden |
@@ -26,21 +26,54 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 
 ## Duur
 
-**De lengte stopt nooit een render.** Dat geldt vanaf versie 5 van het format. Begrijpelijk nieuws gaat voor een vaste lengte.
+**De lengte stopt nooit een render.** Dat geldt vanaf versie 5 van het format. Het zijn redactionele richtlijnen. De strakkere getallen hieronder gelden vanaf versie 7, vastgelegd door de gebruiker op 1 januari 2027 omdat de films steeds langer werden. Dit blijft een kort overzicht. Een achtergrondverhaal hoort later in een eigen explainerformat.
+
+### De hele aflevering
+
+Alles telt mee, ook intro, outro, vluchten, uitspraken, stiltes en kaartanimaties.
 
 | De film duurt | Wat je doet |
 | --- | --- |
-| 80 tot 90 seconden | Ideaal |
-| 90 tot 95 seconden | Prima |
-| 95 tot 100 seconden | Mag als het nieuws dat vraagt. Zet de reden in `selectie.duurReden` |
-| Meer dan 100 seconden | Er komt een WAARSCHUWING. Beoordeel de tekst opnieuw en zet in `duurReden` en in de redactie waarom de extra tijd nodig blijft |
+| 88 tot 90 seconden | De streefduur |
+| 80 tot 90 seconden | Ideaal. Korter mag als het verhaal compleet is |
+| 90 tot 95 seconden | Goed |
+| 95 tot 100 seconden | Mag, met een inhoudelijke reden in `selectie.duurReden` |
+| Meer dan 100 seconden | Alleen bij uitzondering. Er komt een WAARSCHUWING, ook als er een reden staat |
+| Meer dan 105 seconden | Eerst opnieuw redigeren. Blijft de tijd nodig, schrijf dan in `duurReden` en in de redactie waarom |
 
-- **Niet elk bericht hoeft even lang te duren.** Een eenvoudig bericht is in 15 seconden verteld, een ingewikkeld conflict vraagt er 24 tot 27. Verdeel naar nieuwswaarde, ingewikkeldheid, gevolgen, beeld en uitspraken.
-- **Schrap eerst** herhaling, bijzaken en omslachtige zinnen.
-- **Schrap nooit voor de tijd** een land of partij waar het om gaat, context die de kijker nodig heeft, een voorbehoud of een bron. Versnel de stem en de camera niet, kap geen uitspraak af, kort geen leestijd in en laat geen bericht abrupt ophouden.
-- **Maak een film ook niet langer** omdat er tijd over is. De 100 seconden is geen doel. Twee films eindigden er vlak omheen, en dat hoort een uitzondering te zijn.
+Alleen de bovenste rij is een doel. De andere getallen zijn grenzen, geen ruimte die op moet.
 
-Afleveringen met versie 1 tot en met 4 houden hun harde grens van 90 seconden. Vraagt de gebruiker zelf om een lengte, dan staat die in `selectie.duur` en is dat wel een grens.
+### Per bericht
+
+Een bericht loopt van het vertrek van de camera tot het volgende vertrek, dus met de vlucht erheen en de rust erna. De outro telt apart en duurt ongeveer 4,8 seconden. Vier berichten en de outro zijn samen precies de film.
+
+| Het bericht duurt | Past bij |
+| --- | --- |
+| 15 tot 18 seconden | Eenvoudig nieuws |
+| 18 tot 23 seconden | De ideale lengte |
+| 23 tot 26 seconden | Een ingewikkeld onderwerp |
+| 26 tot 30 seconden | Alleen als de inhoud het rechtvaardigt, met de reden in `budget.langer` |
+| Meer dan 30 seconden | Verplicht heroverwegen. Schrap eerst en motiveer daarna in `budget.langer` |
+
+**Reken met ongeveer 21 seconden gemiddeld.** Vier keer 23 is met de outro al 97 seconden. Krijgt één bericht 26 seconden, dan moet een ander er 17 halen. Zijn meer dan twee berichten langer dan 23 seconden, dan volgt een melding.
+
+### Het tijdsbudget komt vóór het script
+
+1. **Verdeel de tijd** zodra de vier berichten vaststaan. Kijk naar nieuwswaarde, ingewikkeldheid en de uitleg die nodig is. Zet per bericht `budget` met `seconden` en `waarom`.
+2. **Draai `node scripts/tijdsbudget.ts <naam>`.** Dat telt het budget op en zegt hoeveel woorden er passen. De nieuwslezer haalt ongeveer 2,5 woord per seconde, pauzes meegeteld. Vlucht, rust en uitspraken zijn er al af.
+3. **Trek zelf tijd af** voor een rustpunt en voor een kaartanimatie of grafiek die de kijker moet begrijpen.
+4. **Schrijf binnen dat aantal** en draai het script opnieuw. Nu schat het de duur uit de tekst, met het gemeten tempo van de gekozen stem, de lengte van de uitspraken en ORBIT.
+5. **Pas dan de stem.** `scripts/stem.ts` doet de controle zelf nog eens, vóór het inspreken en met de gemeten tijd vóór het vastleggen. Ontbreekt een budget of een verplichte reden, dan legt het niets vast. Met een reden mag elke lengte.
+
+De schatting is geijkt op alle vastgelegde opnames. Bij de films van MVP 5 tot en met 5.3 zit ze 0,4 tot 2 seconden te hoog, daarvoor was dat 8 tot 9 seconden te laag. Een test houdt haar binnen 2,5 seconden. Het ijkpunt staat bij `spraak` in `config/stemmen.json`.
+
+### Wat je schrapt en wat blijft
+
+**Schrap eerst**, in deze volgorde, herhaling, overbodige introducties, omslachtige zinnen, bijzaken, dubbele achtergrond en alles wat het nieuws niet begrijpelijker maakt.
+
+**Schrap nooit voor de tijd** een land of partij waar het om gaat, context die de kijker nodig heeft, een nuance, een belangrijke onzekerheid, noodzakelijk wederhoor of een bron. Versnel de stem en de camera niet, kap geen uitspraak af, kort geen leestijd in en houd rust bij een menselijk moment of een sterk beeld.
+
+Afleveringen met versie 1 tot en met 4 houden hun harde grens van 90 seconden, en versie 5 en 6 hun eigen richtlijnen. Vraagt de gebruiker zelf om een lengte, dan staat die in `selectie.duur` en is dat wel een grens.
 
 ## De opbouw
 
@@ -62,6 +95,8 @@ Vraag je bij elk bericht dit af. Niet elke vraag hoeft een zin te krijgen.
 - Wat is er deze week nieuw?
 - Wat zijn de gevolgen?
 - Waarom doet het ertoe voor de kijker?
+
+Meer antwoorden passen vaak in één zin. Een bericht is klaar als iemand zonder voorkennis het na één keer kijken of luisteren begrijpt.
 
 Eén bericht heeft één hoofdgedachte en hooguit twee sprekers. De stem noemt altijd het land en de partijen, ook als de kaart ze laat zien, zie Te volgen zonder beeld in `docs/editorial.md`. Een bijzaak die de kaart al vertelt, vervalt. Een zwaar beeld of een belangrijke uitspraak krijgt daarna een stilte.
 
@@ -115,7 +150,7 @@ Beoordeel de opening als een kijker die doorveegt. Weet je na drie seconden waar
 node scripts/nieuw.ts
 ```
 
-Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de opening, de stem, de audio-identiteit, de outro, de slotzinnen en vier lege berichten. Een eerdere week krijg je met de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Vraagt de gebruiker om een vrouwenstem, zet er dan `--stem vrouw` bij. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
+Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de opening, de stem, de audio-identiteit, de outro, de slotzinnen en vier lege berichten, elk met een leeg tijdsbudget. Een eerdere week krijg je met de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Vraagt de gebruiker om een vrouwenstem, zet er dan `--stem vrouw` bij. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
 
 Laat `camera` leeg. `node scripts/camera.ts <naam>` kiest de standen uit de inhoud en de ruimte die de visuals laten, zie `docs/camera.md`. De opening, de overgang en de outro houden hun vaste beweging uit `config/format.json`.
 
@@ -126,7 +161,7 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 1. De film in volle resolutie, met stem en ondertitel.
 2. Een kleine preview met geluid.
 3. Een overzichtsbeeld met tijdcodes, waarin ook elke overgang staat.
-4. De tabel met de montage op de klok en de richtlijnen, uit `scripts/overzicht.ts`.
+4. De tabel met de montage op de klok, de richtlijnen en het tijdsbudget per bericht, uit `scripts/overzicht.ts`.
 5. De bronnenlijst en het beeldverslag, met wat nog toestemming vraagt.
 6. De ranglijst van het nieuws.
 7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.

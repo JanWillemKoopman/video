@@ -35,6 +35,8 @@ def keur_duur(aflevering: dict, duur: float) -> str | None:
     if "ruim" not in d or keuze.get("duur") or duur <= d["max"]:
         return None
     reden = keuze.get("duurReden")
+    if duur > d.get("uiterst", math.inf):
+        return f"WAARSCHUWING {duur:.1f} s is langer dan {d['uiterst']} s. Beoordeel de tekst opnieuw en redigeer hem eerst" + (f", de reden is nu: {reden}" if reden else " en zet de reden in selectie.duurReden")
     if duur > d["ruim"]:
         return f"WAARSCHUWING {duur:.1f} s is langer dan {d['ruim']} s. Beoordeel de tekst opnieuw" + (f", de reden is nu: {reden}" if reden else " en zet de reden in selectie.duurReden")
     return f"Bewust langer dan {d['max']} s: {reden}" if reden else f"LET OP {duur:.1f} s. Boven {d['max']} s hoort een inhoudelijke reden in selectie.duurReden"

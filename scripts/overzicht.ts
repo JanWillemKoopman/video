@@ -23,6 +23,8 @@ import {luistervragen, toetsvragen} from './gesproken.ts';
 import {formaatVan, keurDuur, meetFormaat} from '../src/format.ts';
 import {filmdelen} from '../src/wissel.ts';
 import {maakSchat, wisselduur} from './schatting.ts';
+import {tijdsbudget, tijdenVan} from './tijdsbudget.ts';
+import {grenzenVan} from '../src/tijdsbudget.ts';
 
 type Zin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Concept = {werkwijze?: number; formaat?: number; selectie?: {berichten?: number; bereik?: string}; taal?: string; datum?: string; aanloop?: number; uitloop?: number; basis?: string; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>;
@@ -40,7 +42,8 @@ const pad = `public/werk/${naam}/tijdlijn.json`;
 const gemaakt = existsSync(pad) ? lees<Tijdlijn>(pad) : null;
 const gemeten = gemaakt && tekst(gemaakt.scenes) === tekst(scenes) ? gemaakt : null;
 const duren = gemeten ? gemeten.scenes.map((s) => s.eind - s.begin) : scenes.map((s, i) => (s.zinnen ?? []).reduce((t, z) => t + schat(z), 0) + wisselduur(a, i));
-const totaal = gemeten?.duur ?? duren.reduce((t, d) => t + d, 0) + (a.aanloop ?? 0.6) + (a.uitloop ?? 1.5);
+const budget = tijdsbudget(a as never, gemeten);
+const totaal = gemeten?.duur ?? (grenzenVan(a.formaat) ? tijdenVan(a as never)?.film : undefined) ?? duren.reduce((t, d) => t + d, 0) + (a.aanloop ?? 0.6) + (a.uitloop ?? 1.5);
 
 /** Seconden tot de kijker het antwoord krijgt, gemeten of geschat naar de plek van het woord in de tekst. */
 const antwoorden = scenes.map((s, i) => {
@@ -53,6 +56,8 @@ const antwoorden = scenes.map((s, i) => {
 });
 console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren, antwoorden));
 console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. ${Number.isFinite(MAXDUUR) ? `De grens is ${MAXDUUR} s` : `Het liefst ${[vast!.duur.doel].flat().join(' tot ')} s, gewoon is ${vast!.duur.min} tot ${vast!.duur.max} s`}.\n`);
+
+if (budget.regels.length) console.log(`${budget.regels.join('\n')}\n`);
 
 /** De animaties op de kaart onder elkaar, zodat je ziet of ze het nieuws naspelen en onderling verschillen. */
 const acties = scenes.map((s) => [...new Set((s.objecten ?? []).filter((o) => ACTIES.includes(o.soort) || o.onthulBij).map((o) => o.soort).concat((s.geo ?? []).map((g) => `geo ${g.soort}`)))]);
@@ -126,7 +131,7 @@ scenes.forEach((s, i) => {
 for (const f of keuzefouten(naam, a)) letOp.push(`${f[0].toUpperCase()}${f.slice(1)}.`);
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
 if ((a.formaat ?? 0) >= 5) letOp.push(...luistervragen(scenes), ...toetsvragen(naam, a.formaat));
-for (const regel of keurDuur(a as never, totaal)) letOp.push(regel.replace(/^LET OP /, ''));
+for (const regel of budget.regels.length ? budget.meldingen.map((m) => m.tekst) : keurDuur(a as never, totaal)) letOp.push(regel.replace(/^LET OP /, ''));
 if (totaal > MAXDUUR) letOp.push('Te lang. Schrap inhoud bij het bericht dat het minst verliest.');
 const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undefined) => scenes.slice(1).forEach((s, i) => {
   if (van(s) && van(s) === van(scenes[i])) letOp.push(`Bericht ${i + 1} en ${i + 2} ${wat} ("${van(s)}"). Is dat bedoeld?`);

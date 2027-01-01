@@ -209,7 +209,9 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
         if vast:
             raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
         return
-    print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
+    # De twee slotzinnen horen bij de outro en niet bij het laatste bericht, zoals in src/tijdsbudget.ts.
+    slot = segmenten[-1]["eind"] if not formaat(aflevering) else segmenten[-1]["zinnen"][-2]["begin"] - (aflevering.get("volg") or {}).get("eerder", 0)
+    print("Per bericht: " + ", ".join(f"{s['id']} {min(s['eind'], slot) - s['begin']:.1f} s" for s in segmenten) + (f", outro {duur - slot:.1f} s" if formaat(aflevering) else ""))
     if regel := keur_duur(aflevering, duur):
         print(regel)
     if (hooguit := grens(aflevering)) and duur > hooguit:

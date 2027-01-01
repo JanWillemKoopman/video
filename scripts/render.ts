@@ -17,6 +17,7 @@ import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, geobestanden, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
 import {keurDuur, meetFormaat} from '../src/format.ts';
+import {keurTijden, meetTijden} from '../src/tijdsbudget.ts';
 import {toetsvragen} from './gesproken.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
@@ -69,7 +70,8 @@ if (aflevering.werkwijze === 3) {
 // Richtlijnen uit config/format.json. Het verhaal gaat voor, dus vanaf versie 5 stopt ook de duur de render niet.
 for (const v of toetsvragen(naam, aflevering.formaat)) console.log(`LET OP ${v}`);
 const overDuur = keurDuur(aflevering, tijdlijn.duur);
-for (const regel of overDuur) console.log(regel);
+const overTijd = keurTijden(aflevering, meetTijden(aflevering, tijdlijn)).map((m) => m.tekst);
+for (const regel of overTijd.length ? overTijd : overDuur) console.log(regel);
 for (const m of meetFormaat(aflevering, tijdlijn)) if (!m.goed && !(overDuur.length && m.deel === 'Hele film')) console.log(`LET OP ${m.deel} duurt ${m.waarde.toFixed(1)} s, de richtlijn is ${m.min} tot ${m.max} s. Is dat bewust?`);
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
 if (aflevering.werkwijze === 3) {

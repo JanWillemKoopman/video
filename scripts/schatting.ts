@@ -3,9 +3,11 @@ import {readFileSync} from 'node:fs';
 import type {Aflevering, Tijdlijn, Woord} from '../src/aflevering.ts';
 import {formaatVan} from '../src/format.ts';
 import {openingVan} from '../src/opening.ts';
+import {planBranding} from '../src/branding.ts';
+import {STEMMEN, stemVan} from '../src/stemmen.ts';
 
-export type SchatZin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
-type Film = {taal?: string; formaat?: number; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>};
+export type SchatZin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number; origineel?: {duur?: number}};
+type Film = {taal?: string; formaat?: number; stem?: {motor?: unknown; stem?: unknown; tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>};
 const lees = <T>(pad: string) => JSON.parse(readFileSync(pad, 'utf8')) as T;
 const FACTOR: Record<string, number> = {vlot: 0.94, rustig: 1.05, gevolg: 1.07};
 
@@ -16,10 +18,16 @@ export const maakSchat = (a: Film) => {
   const uitspraak = {...lees<Record<string, string>>(`config/uitspraak${staart}.json`), ...a.uitspraak};
   /** Gemeten op de tweede en derde versie van 29 december: seconden spraak per uitgesproken letter bij tempo 1. */
   const PER_LETTER = a.taal === 'en' ? 0.0585 : 0.0685;
+  // Kokoro is geijkt op de vastgelegde opnames, zie `spraak` in config/stemmen.json. Zonder die ijking viel elke film van Fenrir 4 tot 10 seconden langer uit dan geschat.
+  const keuze = stemVan(a.stem);
+  const ijk = a.taal === 'en' && keuze ? STEMMEN[keuze].spraak : {perLetter: PER_LETTER, perZin: 0};
   return (z: SchatZin) => {
+    const pauze = z.pauze ?? stem.pauzeTussenZinnen;
+    // Een uitspraak van een betrokkene duurt zo lang als haar fragment.
+    if (z.origineel?.duur) return z.origineel.duur + pauze;
     const lijst = {...uitspraak, ...z.uitspraak};
     const klank = z.tekst.split(/\s+/).map((w) => lijst[w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')] ?? w).join(' ');
-    return klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * PER_LETTER * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + (z.pauze ?? stem.pauzeTussenZinnen);
+    return (klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * ijk.perLetter + ijk.perZin) * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + pauze;
   };
 };
 
@@ -39,11 +47,15 @@ export const schatTijdlijn = (a: Aflevering): Tijdlijn => {
     // De rust hoort nog bij het vorige beeld, dus de scène zelf begint bij de vlucht.
     const vlucht = i ? wisselduur(a, i) - (formaatVan(a.formaat)?.overgang.rust ?? 0) : wisselduur(a, 0);
     const vast = formaatVan(a.formaat)?.overgang as {soorten?: Record<string, number>} | undefined;
-    nu += !i && opening ? opening.stem : i && s.wissel?.soort && vast?.soorten ? vast.soorten[s.wissel.soort] : Math.max(vlucht, a.werkwijze === 3 && s.wissel ? 1.4 : 0);
-    const zinnen = s.zinnen.map((z) => {
+    nu += !i && opening ? opening.stem : i && s.wissel?.soort && vast?.soorten ? vast.soorten[s.wissel.soort] : i && s.wissel?.vlucht && vast ? s.wissel.vlucht : Math.max(vlucht, a.werkwijze === 3 && s.wissel ? 1.4 : 0);
+    // Na de laatste zin volgt de rust van de wissel, niet de pauze van die zin. Zo doet scripts/spraak.py het ook.
+    const volgende = a.scenes[i + 1]?.wissel;
+    const rust = i < a.scenes.length - 1 ? volgende?.rust ?? formaatVan(a.formaat)?.overgang.rust ?? 0 : 0;
+    const zinnen = (s.zinnen ?? []).map((z, j, alle) => {
       const zin = {tekst: z.tekst, begin: nu, eind: nu, woorden: [] as Woord[]};
-      const duur = schat(z);
-      const stil = Math.min(duur * 0.3, z.pauze ?? 0.2);
+      const laatste = !!volgende && j === alle.length - 1;
+      const duur = schat(laatste ? {...z, pauze: 0} : z);
+      const stil = laatste ? 0 : Math.min(duur * 0.3, z.pauze ?? 0.2);
       const woorden = z.tekst.split(/\s+/);
       const letters = woorden.reduce((n, w) => n + w.length + 1, 0);
       for (const w of woorden) { const d = ((duur - stil) * (w.length + 1)) / letters; zin.woorden.push({woord: w, begin: nu, eind: nu + d * 0.95}); nu += d; }
@@ -51,8 +63,11 @@ export const schatTijdlijn = (a: Aflevering): Tijdlijn => {
       nu += stil;
       return zin;
     });
-    nu += i < a.scenes.length - 1 ? formaatVan(a.formaat)?.overgang.rust ?? 0 : 0;
+    nu += rust;
     return {id: s.id, begin, eind: nu, zinnen};
   });
-  return {aflevering: 'schatting', stem: '', audio: '', duur: nu + (a.uitloop ?? 1.5), ...(opening ? {intro: {begin: 0, eind: 0, zinnen: [], venster: opening.venster}} : {}), scenes};
+  const t: Tijdlijn = {aflevering: 'schatting', stem: '', audio: '', duur: nu + (a.uitloop ?? 1.5), ...(opening ? {intro: {begin: 0, eind: 0, zinnen: [], venster: opening.venster}} : {}), scenes};
+  // De film loopt door tot het merkgeluid is uitgeklonken.
+  const merk = a.outro && scenes.at(-1)?.zinnen.some((z) => z.tekst.includes(a.outro!.knopBij)) ? planBranding(a, t).at(-1)?.eind : undefined;
+  return {...t, duur: Math.max(t.duur, merk ?? 0)};
 };

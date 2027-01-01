@@ -42,7 +42,7 @@ Er kijken ook minderjarigen. Bij oorlog, geweld, verslaving en slachtoffers is d
 
 - **De opening** is het bericht met de sterkste combinatie van nieuwswaarde, eerste zin en eerste beeld. Alleen groot nieuws met een zwak beeld opent niet vanzelf.
 - **Wissel af.** Zes keer explosies wordt één grijze massa. Zet iets lichts of verrassends tussen zwaar nieuws en eindig met iets waar de kijker wat aan heeft of blij van wordt.
-- **De tijd volgt de inhoud.** Het grootste bericht mag zestien seconden duren, een kleine kan in acht.
+- **De tijd volgt de inhoud.** In een aflevering met zes berichten mag het grootste zestien seconden duren en kan een kleine in acht. De weekaflevering verdeelt haar tijd vooraf met een budget per bericht, zie Duur in `docs/format.md`.
 
 ## Vlaggen over landen
 

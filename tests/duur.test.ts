@@ -17,6 +17,7 @@ test('de lengte houdt een nieuwe weekaflevering nooit tegen', () => {
   assert.ok(!/LET OP|WAARSCHUWING/.test(keurDuur(nieuw({duurReden: reden}), 97)[0]));
   // Boven de ruime grens blijft de waarschuwing staan, ook met een reden.
   for (const s of [{}, {duurReden: reden}]) assert.match(keurDuur(nieuw(s), 100.5)[0], /^WAARSCHUWING .*Beoordeel de tekst opnieuw/);
+  for (const s of [{}, {duurReden: reden}]) assert.match(keurDuur(nieuw(s), 105.5)[0], /^WAARSCHUWING .*langer dan 105 s.*redigeer hem eerst/);
 });
 
 test('een eerdere versie en een lengte van de gebruiker blijven een grens', () => {
@@ -30,9 +31,9 @@ test('een eerdere versie en een lengte van de gebruiker blijven een grens', () =
 
 test('de stem en de controle in Python oordelen hetzelfde', () => {
   const code = ['import sys, json', 'sys.path.insert(0, "scripts")', 'from formaat import grens, keur_duur', 'a, oud, kort = json.loads(sys.argv[1])',
-    'print(json.dumps([grens(a), grens(oud), grens(kort)] + [(keur_duur(a, d) or "")[:5] for d in (89, 93, 97, 101)] + [keur_duur(oud, 97)]))'].join('\n');
+    'print(json.dumps([grens(a), grens(oud), grens(kort)] + [(keur_duur(a, d) or "")[:5] for d in (89, 93, 97, 101, 106)] + [keur_duur(oud, 97)]))'].join('\n');
   const uit = JSON.parse(execFileSync('python3', ['-c', code, JSON.stringify([nieuw(), {...nieuw(), formaat: 4}, nieuw({duur: 60})])], {encoding: 'utf8'}));
-  assert.deepEqual(uit, [null, 90, 60, '', '', 'LET O', 'WAARS', null]);
+  assert.deepEqual(uit, [null, 90, 60, '', '', 'LET O', 'WAARS', 'WAARS', null]);
 });
 
 test('het schema en een nieuw raamwerk kennen de ruime duur', () => {
