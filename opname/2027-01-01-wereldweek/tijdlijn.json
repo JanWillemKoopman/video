@@ -1,0 +1,1220 @@
+{
+ "vingerafdruk": "e018495640cbd79c968e36349c51a3fdc757abfab1d331e4583ce84590876aa1",
+ "stem": "Kokoro am_fenrir",
+ "duur": 94.133,
+ "intro": {
+  "begin": 0,
+  "eind": 0.0,
+  "zinnen": [],
+  "venster": 3.0
+ },
+ "scenes": [
+  {
+   "id": "cuba",
+   "begin": 0.0,
+   "eind": 25.492,
+   "zinnen": [
+    {
+     "tekst": "Cuba is showing what American bombs destroyed in Havana: a military shipyard.",
+     "begin": 1.35,
+     "eind": 6.363,
+     "woorden": [
+      {
+       "woord": "Cuba",
+       "begin": 1.4,
+       "eind": 1.775
+      },
+      {
+       "woord": "is",
+       "begin": 1.85,
+       "eind": 1.95
+      },
+      {
+       "woord": "showing",
+       "begin": 2.025,
+       "eind": 2.375
+      },
+      {
+       "woord": "what",
+       "begin": 2.425,
+       "eind": 2.55
+      },
+      {
+       "woord": "American",
+       "begin": 2.6,
+       "eind": 3.125
+      },
+      {
+       "woord": "bombs",
+       "begin": 3.2,
+       "eind": 3.6
+      },
+      {
+       "woord": "destroyed",
+       "begin": 3.65,
+       "eind": 4.225
+      },
+      {
+       "woord": "in",
+       "begin": 4.275,
+       "eind": 4.375
+      },
+      {
+       "woord": "Havana:",
+       "begin": 4.425,
+       "eind": 4.832
+      },
+      {
+       "woord": "a",
+       "begin": 4.832,
+       "eind": 4.9
+      },
+      {
+       "woord": "military",
+       "begin": 4.975,
+       "eind": 5.5
+      },
+      {
+       "woord": "shipyard.",
+       "begin": 5.575,
+       "eind": 6.3
+      }
+     ]
+    },
+    {
+     "tekst": "President Trump says Cuban drones threatened America.",
+     "begin": 6.713,
+     "eind": 9.975,
+     "woorden": [
+      {
+       "woord": "President",
+       "begin": 6.763,
+       "eind": 7.188
+      },
+      {
+       "woord": "Trump",
+       "begin": 7.263,
+       "eind": 7.537
+      },
+      {
+       "woord": "says",
+       "begin": 7.612,
+       "eind": 7.862
+      },
+      {
+       "woord": "Cuban",
+       "begin": 7.938,
+       "eind": 8.262
+      },
+      {
+       "woord": "drones",
+       "begin": 8.338,
+       "eind": 8.838
+      },
+      {
+       "woord": "threatened",
+       "begin": 8.912,
+       "eind": 9.238
+      },
+      {
+       "woord": "America.",
+       "begin": 9.287,
+       "eind": 9.912
+      }
+     ]
+    },
+    {
+     "tekst": "Was Cuba planning an attack?",
+     "begin": 10.275,
+     "eind": 12.365,
+     "woorden": [
+      {
+       "woord": "Was",
+       "begin": 10.325,
+       "eind": 10.475
+      },
+      {
+       "woord": "Cuba",
+       "begin": 10.55,
+       "eind": 10.85
+      },
+      {
+       "woord": "planning",
+       "begin": 10.925,
+       "eind": 11.25
+      },
+      {
+       "woord": "an",
+       "begin": 11.3,
+       "eind": 11.35
+      },
+      {
+       "woord": "attack?",
+       "begin": 11.4,
+       "eind": 12.225
+      }
+     ]
+    },
+    {
+     "tekst": "Did we find a statement somewhere… they will be attacking? No.",
+     "begin": 12.665,
+     "eind": 16.915,
+     "woorden": [
+      {
+       "woord": "Did",
+       "begin": 12.665,
+       "eind": 12.765
+      },
+      {
+       "woord": "we",
+       "begin": 12.765,
+       "eind": 12.915
+      },
+      {
+       "woord": "find",
+       "begin": 12.915,
+       "eind": 13.315
+      },
+      {
+       "woord": "a",
+       "begin": 13.315,
+       "eind": 14.415
+      },
+      {
+       "woord": "statement",
+       "begin": 14.415,
+       "eind": 14.715
+      },
+      {
+       "woord": "somewhere…",
+       "begin": 14.715,
+       "eind": 15.645
+      },
+      {
+       "woord": "they",
+       "begin": 15.645,
+       "eind": 15.765
+      },
+      {
+       "woord": "will",
+       "begin": 15.765,
+       "eind": 15.965
+      },
+      {
+       "woord": "be",
+       "begin": 15.965,
+       "eind": 16.115
+      },
+      {
+       "woord": "attacking?",
+       "begin": 16.115,
+       "eind": 16.465
+      },
+      {
+       "woord": "No.",
+       "begin": 16.465,
+       "eind": 16.915
+      }
+     ],
+     "origineel": {
+      "beeld": "trump"
+     }
+    },
+    {
+     "tekst": "But US media say the CIA found those drones couldn't even reach America.",
+     "begin": 17.465,
+     "eind": 22.252,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 17.515,
+       "eind": 17.615
+      },
+      {
+       "woord": "US",
+       "begin": 17.69,
+       "eind": 18.04
+      },
+      {
+       "woord": "media",
+       "begin": 18.09,
+       "eind": 18.49
+      },
+      {
+       "woord": "say",
+       "begin": 18.565,
+       "eind": 18.74
+      },
+      {
+       "woord": "the",
+       "begin": 18.79,
+       "eind": 18.865
+      },
+      {
+       "woord": "CIA",
+       "begin": 18.965,
+       "eind": 19.54
+      },
+      {
+       "woord": "found",
+       "begin": 19.615,
+       "eind": 19.865
+      },
+      {
+       "woord": "those",
+       "begin": 19.915,
+       "eind": 20.14
+      },
+      {
+       "woord": "drones",
+       "begin": 20.215,
+       "eind": 20.665
+      },
+      {
+       "woord": "couldn't",
+       "begin": 20.715,
+       "eind": 20.89
+      },
+      {
+       "woord": "even",
+       "begin": 20.94,
+       "eind": 21.19
+      },
+      {
+       "woord": "reach",
+       "begin": 21.24,
+       "eind": 21.44
+      },
+      {
+       "woord": "America.",
+       "begin": 21.49,
+       "eind": 22.165
+      }
+     ]
+    },
+    {
+     "tekst": "Cuba says it's open to talks.",
+     "begin": 22.703,
+     "eind": 24.992,
+     "woorden": [
+      {
+       "woord": "Cuba",
+       "begin": 22.753,
+       "eind": 23.078
+      },
+      {
+       "woord": "says",
+       "begin": 23.152,
+       "eind": 23.352
+      },
+      {
+       "woord": "it's",
+       "begin": 23.402,
+       "eind": 23.552
+      },
+      {
+       "woord": "open",
+       "begin": 23.602,
+       "eind": 23.902
+      },
+      {
+       "woord": "to",
+       "begin": 23.953,
+       "eind": 24.027
+      },
+      {
+       "woord": "talks.",
+       "begin": 24.078,
+       "eind": 24.852
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iran",
+   "begin": 25.492,
+   "eind": 51.36,
+   "zinnen": [
+    {
+     "tekst": "President Trump is weighing new strikes on Iran, but says nothing is imminent.",
+     "begin": 27.192,
+     "eind": 31.692,
+     "woorden": [
+      {
+       "woord": "President",
+       "begin": 27.242,
+       "eind": 27.668
+      },
+      {
+       "woord": "Trump",
+       "begin": 27.742,
+       "eind": 28.017
+      },
+      {
+       "woord": "is",
+       "begin": 28.067,
+       "eind": 28.168
+      },
+      {
+       "woord": "weighing",
+       "begin": 28.242,
+       "eind": 28.567
+      },
+      {
+       "woord": "new",
+       "begin": 28.642,
+       "eind": 28.817
+      },
+      {
+       "woord": "strikes",
+       "begin": 28.892,
+       "eind": 29.293
+      },
+      {
+       "woord": "on",
+       "begin": 29.343,
+       "eind": 29.468
+      },
+      {
+       "woord": "Iran,",
+       "begin": 29.517,
+       "eind": 29.918
+      },
+      {
+       "woord": "but",
+       "begin": 29.968,
+       "eind": 30.067
+      },
+      {
+       "woord": "says",
+       "begin": 30.117,
+       "eind": 30.293
+      },
+      {
+       "woord": "nothing",
+       "begin": 30.392,
+       "eind": 30.718
+      },
+      {
+       "woord": "is",
+       "begin": 30.767,
+       "eind": 30.867
+      },
+      {
+       "woord": "imminent.",
+       "begin": 30.942,
+       "eind": 31.617
+      }
+     ]
+    },
+    {
+     "tekst": "At a bombed school, Iran's foreign minister said his forces were ready.",
+     "begin": 32.042,
+     "eind": 36.382,
+     "woorden": [
+      {
+       "woord": "At",
+       "begin": 32.093,
+       "eind": 32.176
+      },
+      {
+       "woord": "a",
+       "begin": 32.176,
+       "eind": 32.218
+      },
+      {
+       "woord": "bombed",
+       "begin": 32.292,
+       "eind": 32.617
+      },
+      {
+       "woord": "school,",
+       "begin": 32.693,
+       "eind": 33.093
+      },
+      {
+       "woord": "Iran's",
+       "begin": 33.193,
+       "eind": 33.642
+      },
+      {
+       "woord": "foreign",
+       "begin": 33.718,
+       "eind": 34.017
+      },
+      {
+       "woord": "minister",
+       "begin": 34.068,
+       "eind": 34.468
+      },
+      {
+       "woord": "said",
+       "begin": 34.517,
+       "eind": 34.693
+      },
+      {
+       "woord": "his",
+       "begin": 34.718,
+       "eind": 34.843
+      },
+      {
+       "woord": "forces",
+       "begin": 34.917,
+       "eind": 35.318
+      },
+      {
+       "woord": "were",
+       "begin": 35.367,
+       "eind": 35.468
+      },
+      {
+       "woord": "ready.",
+       "begin": 35.517,
+       "eind": 36.242
+      }
+     ]
+    },
+    {
+     "tekst": "Our forces are fully ready to confront any new aggression.",
+     "begin": 36.682,
+     "eind": 40.883,
+     "woorden": [
+      {
+       "woord": "Our",
+       "begin": 36.682,
+       "eind": 37.102
+      },
+      {
+       "woord": "forces",
+       "begin": 37.102,
+       "eind": 37.523
+      },
+      {
+       "woord": "are",
+       "begin": 37.523,
+       "eind": 37.943
+      },
+      {
+       "woord": "fully",
+       "begin": 37.943,
+       "eind": 38.362
+      },
+      {
+       "woord": "ready",
+       "begin": 38.362,
+       "eind": 38.782
+      },
+      {
+       "woord": "to",
+       "begin": 38.782,
+       "eind": 39.203
+      },
+      {
+       "woord": "confront",
+       "begin": 39.203,
+       "eind": 39.623
+      },
+      {
+       "woord": "any",
+       "begin": 39.623,
+       "eind": 40.042
+      },
+      {
+       "woord": "new",
+       "begin": 40.042,
+       "eind": 40.462
+      },
+      {
+       "woord": "aggression.",
+       "begin": 40.462,
+       "eind": 40.883
+      }
+     ],
+     "origineel": {
+      "beeld": "araghchi",
+      "taal": "Farsi"
+     }
+    },
+    {
+     "tekst": "Iran also claims that oil tankers are hitting sea mines.",
+     "begin": 41.432,
+     "eind": 45.37,
+     "woorden": [
+      {
+       "woord": "Iran",
+       "begin": 41.483,
+       "eind": 41.883
+      },
+      {
+       "woord": "also",
+       "begin": 41.958,
+       "eind": 42.282
+      },
+      {
+       "woord": "claims",
+       "begin": 42.358,
+       "eind": 42.782
+      },
+      {
+       "woord": "that",
+       "begin": 42.833,
+       "eind": 42.958
+      },
+      {
+       "woord": "oil",
+       "begin": 43.032,
+       "eind": 43.258
+      },
+      {
+       "woord": "tankers",
+       "begin": 43.333,
+       "eind": 43.782
+      },
+      {
+       "woord": "are",
+       "begin": 43.833,
+       "eind": 43.932
+      },
+      {
+       "woord": "hitting",
+       "begin": 43.983,
+       "eind": 44.282
+      },
+      {
+       "woord": "sea",
+       "begin": 44.383,
+       "eind": 44.583
+      },
+      {
+       "woord": "mines.",
+       "begin": 44.633,
+       "eind": 45.307
+      }
+     ]
+    },
+    {
+     "tekst": "On Sunday, five countries send ministers to Tehran for talks on security.",
+     "begin": 45.77,
+     "eind": 50.86,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 45.82,
+       "eind": 45.995
+      },
+      {
+       "woord": "Sunday,",
+       "begin": 46.07,
+       "eind": 46.52
+      },
+      {
+       "woord": "five",
+       "begin": 46.67,
+       "eind": 46.945
+      },
+      {
+       "woord": "countries",
+       "begin": 46.995,
+       "eind": 47.42
+      },
+      {
+       "woord": "send",
+       "begin": 47.495,
+       "eind": 47.745
+      },
+      {
+       "woord": "ministers",
+       "begin": 47.795,
+       "eind": 48.245
+      },
+      {
+       "woord": "to",
+       "begin": 48.295,
+       "eind": 48.37
+      },
+      {
+       "woord": "Tehran",
+       "begin": 48.42,
+       "eind": 48.87
+      },
+      {
+       "woord": "for",
+       "begin": 48.92,
+       "eind": 49.02
+      },
+      {
+       "woord": "talks",
+       "begin": 49.095,
+       "eind": 49.42
+      },
+      {
+       "woord": "on",
+       "begin": 49.47,
+       "eind": 49.62
+      },
+      {
+       "woord": "security.",
+       "begin": 49.67,
+       "eind": 50.72
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "libanon",
+   "begin": 51.36,
+   "eind": 71.037,
+   "zinnen": [
+    {
+     "tekst": "In Lebanon, an Israeli strike killed the military chief of Hezbollah.",
+     "begin": 52.61,
+     "eind": 56.76,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 52.66,
+       "eind": 52.76
+      },
+      {
+       "woord": "Lebanon,",
+       "begin": 52.81,
+       "eind": 53.31
+      },
+      {
+       "woord": "an",
+       "begin": 53.41,
+       "eind": 53.485
+      },
+      {
+       "woord": "Israeli",
+       "begin": 53.535,
+       "eind": 54.06
+      },
+      {
+       "woord": "strike",
+       "begin": 54.135,
+       "eind": 54.485
+      },
+      {
+       "woord": "killed",
+       "begin": 54.56,
+       "eind": 54.86
+      },
+      {
+       "woord": "the",
+       "begin": 54.885,
+       "eind": 54.96
+      },
+      {
+       "woord": "military",
+       "begin": 55.035,
+       "eind": 55.51
+      },
+      {
+       "woord": "chief",
+       "begin": 55.61,
+       "eind": 55.86
+      },
+      {
+       "woord": "of",
+       "begin": 55.91,
+       "eind": 55.96
+      },
+      {
+       "woord": "Hezbollah.",
+       "begin": 56.01,
+       "eind": 56.685
+      }
+     ]
+    },
+    {
+     "tekst": "It was the closest strike to Beirut, the capital, in months.",
+     "begin": 57.11,
+     "eind": 60.623,
+     "woorden": [
+      {
+       "woord": "It",
+       "begin": 57.16,
+       "eind": 57.235
+      },
+      {
+       "woord": "was",
+       "begin": 57.26,
+       "eind": 57.38
+      },
+      {
+       "woord": "the",
+       "begin": 57.38,
+       "eind": 57.46
+      },
+      {
+       "woord": "closest",
+       "begin": 57.535,
+       "eind": 57.985
+      },
+      {
+       "woord": "strike",
+       "begin": 58.035,
+       "eind": 58.31
+      },
+      {
+       "woord": "to",
+       "begin": 58.36,
+       "eind": 58.41
+      },
+      {
+       "woord": "Beirut,",
+       "begin": 58.46,
+       "eind": 58.96
+      },
+      {
+       "woord": "the",
+       "begin": 59.035,
+       "eind": 59.085
+      },
+      {
+       "woord": "capital,",
+       "begin": 59.16,
+       "eind": 59.635
+      },
+      {
+       "woord": "in",
+       "begin": 59.735,
+       "eind": 59.835
+      },
+      {
+       "woord": "months.",
+       "begin": 59.885,
+       "eind": 60.535
+      }
+     ]
+    },
+    {
+     "tekst": "Lebanon's own government wants Hezbollah to give up its weapons.",
+     "begin": 61.123,
+     "eind": 64.523,
+     "woorden": [
+      {
+       "woord": "Lebanon's",
+       "begin": 61.172,
+       "eind": 61.672
+      },
+      {
+       "woord": "own",
+       "begin": 61.748,
+       "eind": 61.947
+      },
+      {
+       "woord": "government",
+       "begin": 61.998,
+       "eind": 62.422
+      },
+      {
+       "woord": "wants",
+       "begin": 62.472,
+       "eind": 62.672
+      },
+      {
+       "woord": "Hezbollah",
+       "begin": 62.722,
+       "eind": 63.172
+      },
+      {
+       "woord": "to",
+       "begin": 63.222,
+       "eind": 63.273
+      },
+      {
+       "woord": "give",
+       "begin": 63.322,
+       "eind": 63.472
+      },
+      {
+       "woord": "up",
+       "begin": 63.498,
+       "eind": 63.597
+      },
+      {
+       "woord": "its",
+       "begin": 63.623,
+       "eind": 63.748
+      },
+      {
+       "woord": "weapons.",
+       "begin": 63.797,
+       "eind": 64.448
+      }
+     ]
+    },
+    {
+     "tekst": "Hezbollah supporters blocked roads, and protesters wounded 24 soldiers and security staff.",
+     "begin": 64.873,
+     "eind": 70.538,
+     "woorden": [
+      {
+       "woord": "Hezbollah",
+       "begin": 64.922,
+       "eind": 65.373
+      },
+      {
+       "woord": "supporters",
+       "begin": 65.422,
+       "eind": 65.948
+      },
+      {
+       "woord": "blocked",
+       "begin": 66.022,
+       "eind": 66.323
+      },
+      {
+       "woord": "roads,",
+       "begin": 66.397,
+       "eind": 66.772
+      },
+      {
+       "woord": "and",
+       "begin": 66.823,
+       "eind": 66.897
+      },
+      {
+       "woord": "protesters",
+       "begin": 66.948,
+       "eind": 67.472
+      },
+      {
+       "woord": "wounded",
+       "begin": 67.522,
+       "eind": 67.823
+      },
+      {
+       "woord": "24",
+       "begin": 67.897,
+       "eind": 68.422
+      },
+      {
+       "woord": "soldiers",
+       "begin": 68.498,
+       "eind": 68.972
+      },
+      {
+       "woord": "and",
+       "begin": 69.022,
+       "eind": 69.097
+      },
+      {
+       "woord": "security",
+       "begin": 69.147,
+       "eind": 69.647
+      },
+      {
+       "woord": "staff.",
+       "begin": 69.698,
+       "eind": 70.397
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oekraine",
+   "begin": 71.037,
+   "eind": 93.225,
+   "zinnen": [
+    {
+     "tekst": "Ukraine and Russia agreed to a two-day New Year truce.",
+     "begin": 72.537,
+     "eind": 75.812,
+     "woorden": [
+      {
+       "woord": "Ukraine",
+       "begin": 72.588,
+       "eind": 73.112
+      },
+      {
+       "woord": "and",
+       "begin": 73.162,
+       "eind": 73.237
+      },
+      {
+       "woord": "Russia",
+       "begin": 73.287,
+       "eind": 73.612
+      },
+      {
+       "woord": "agreed",
+       "begin": 73.662,
+       "eind": 73.963
+      },
+      {
+       "woord": "to",
+       "begin": 74.013,
+       "eind": 74.112
+      },
+      {
+       "woord": "a",
+       "begin": 74.162,
+       "eind": 74.213
+      },
+      {
+       "woord": "two-day",
+       "begin": 74.287,
+       "eind": 74.662
+      },
+      {
+       "woord": "New",
+       "begin": 74.713,
+       "eind": 74.838
+      },
+      {
+       "woord": "Year",
+       "begin": 74.888,
+       "eind": 75.062
+      },
+      {
+       "woord": "truce.",
+       "begin": 75.138,
+       "eind": 75.737
+      }
+     ]
+    },
+    {
+     "tekst": "Hours before, Russian missiles and drones hit Kyiv.",
+     "begin": 76.162,
+     "eind": 79.487,
+     "woorden": [
+      {
+       "woord": "Hours",
+       "begin": 76.213,
+       "eind": 76.562
+      },
+      {
+       "woord": "before,",
+       "begin": 76.612,
+       "eind": 77.062
+      },
+      {
+       "woord": "Russian",
+       "begin": 77.188,
+       "eind": 77.513
+      },
+      {
+       "woord": "missiles",
+       "begin": 77.562,
+       "eind": 77.963
+      },
+      {
+       "woord": "and",
+       "begin": 78.013,
+       "eind": 78.088
+      },
+      {
+       "woord": "drones",
+       "begin": 78.138,
+       "eind": 78.588
+      },
+      {
+       "woord": "hit",
+       "begin": 78.638,
+       "eind": 78.812
+      },
+      {
+       "woord": "Kyiv.",
+       "begin": 78.888,
+       "eind": 79.412
+      }
+     ]
+    },
+    {
+     "tekst": "Most cities were calmer, but each side accuses the other of violations.",
+     "begin": 79.987,
+     "eind": 84.362,
+     "woorden": [
+      {
+       "woord": "Most",
+       "begin": 80.037,
+       "eind": 80.312
+      },
+      {
+       "woord": "cities",
+       "begin": 80.388,
+       "eind": 80.737
+      },
+      {
+       "woord": "were",
+       "begin": 80.787,
+       "eind": 80.888
+      },
+      {
+       "woord": "calmer,",
+       "begin": 80.963,
+       "eind": 81.312
+      },
+      {
+       "woord": "but",
+       "begin": 81.362,
+       "eind": 81.487
+      },
+      {
+       "woord": "each",
+       "begin": 81.562,
+       "eind": 81.737
+      },
+      {
+       "woord": "side",
+       "begin": 81.812,
+       "eind": 82.088
+      },
+      {
+       "woord": "accuses",
+       "begin": 82.138,
+       "eind": 82.638
+      },
+      {
+       "woord": "the",
+       "begin": 82.688,
+       "eind": 82.838
+      },
+      {
+       "woord": "other",
+       "begin": 82.888,
+       "eind": 83.162
+      },
+      {
+       "woord": "of",
+       "begin": 83.188,
+       "eind": 83.237
+      },
+      {
+       "woord": "violations.",
+       "begin": 83.287,
+       "eind": 84.287
+      }
+     ]
+    },
+    {
+     "tekst": "Meanwhile, 1,400 prisoners of war from both sides went home.",
+     "begin": 84.812,
+     "eind": 88.513,
+     "woorden": [
+      {
+       "woord": "Meanwhile,",
+       "begin": 84.862,
+       "eind": 85.263
+      },
+      {
+       "woord": "1,400",
+       "begin": 85.388,
+       "eind": 86.037
+      },
+      {
+       "woord": "prisoners",
+       "begin": 86.088,
+       "eind": 86.513
+      },
+      {
+       "woord": "of",
+       "begin": 86.537,
+       "eind": 86.612
+      },
+      {
+       "woord": "war",
+       "begin": 86.662,
+       "eind": 86.862
+      },
+      {
+       "woord": "from",
+       "begin": 86.912,
+       "eind": 87.062
+      },
+      {
+       "woord": "both",
+       "begin": 87.112,
+       "eind": 87.338
+      },
+      {
+       "woord": "sides",
+       "begin": 87.412,
+       "eind": 87.737
+      },
+      {
+       "woord": "went",
+       "begin": 87.787,
+       "eind": 87.938
+      },
+      {
+       "woord": "home.",
+       "begin": 87.987,
+       "eind": 88.463
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 89.612,
+     "eind": 91.025,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 89.662,
+       "eind": 89.862
+      },
+      {
+       "woord": "the",
+       "begin": 89.912,
+       "eind": 89.987
+      },
+      {
+       "woord": "world",
+       "begin": 90.037,
+       "eind": 90.312
+      },
+      {
+       "woord": "this",
+       "begin": 90.362,
+       "eind": 90.537
+      },
+      {
+       "woord": "week.",
+       "begin": 90.588,
+       "eind": 90.963
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 91.325,
+     "eind": 92.965,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 91.375,
+       "eind": 91.675
+      },
+      {
+       "woord": "for",
+       "begin": 91.725,
+       "eind": 91.815
+      },
+      {
+       "woord": "the",
+       "begin": 91.815,
+       "eind": 91.875
+      },
+      {
+       "woord": "next",
+       "begin": 91.925,
+       "eind": 92.175
+      },
+      {
+       "woord": "one.",
+       "begin": 92.225,
+       "eind": 92.825
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

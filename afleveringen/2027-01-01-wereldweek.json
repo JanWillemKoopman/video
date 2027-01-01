@@ -1,0 +1,2146 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 7,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2027-01-01",
+  "periode": {
+    "van": "2026-12-26",
+    "tot": "2027-01-01"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2027-01-01",
+    "opdracht": "Maak een nieuwe aflevering van The World This Week over de afgelopen zeven dagen.",
+    "bereik": "wereld"
+  },
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "821949c4e6dc3f83"
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.9,
+  "audiobranding": "orbit-1",
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "26 Dec 2026 – 1 Jan 2027",
+    "zegt": "The world this week.",
+    "opening": "titel",
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "naam": "The World This Week",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "cuba",
+      "kop": "What did the US bomb in Havana?",
+      "kernclaim": "Cuba toont de schade en zijn drones. Amerikaanse media melden dat die volgens de CIA de Verenigde Staten niet konden bereiken.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-28",
+      "budget": {
+        "seconden": 24,
+        "waarom": "Het grootste nieuws van de week, met een uitspraak van Trump en een nieuwe melding die daar lijnrecht op volgt"
+      },
+      "verhaal": {
+        "vraag": "Waren de Cubaanse drones echt een gevaar voor de Verenigde Staten?",
+        "feit": "Trump zegt zelf dat er geen verklaring over een aanval is gevonden",
+        "gevolg": "De reden voor de aanval staat ter discussie en Cuba wil praten",
+        "opening": "situatie",
+        "moment": "Trump zegt No",
+        "antwoordBij": "couldn't even",
+        "gevoel": "nieuwsgierigheid",
+        "speelrichting": "Nieuwsgierig bij het tonen van de schade, droog na de uitspraak van Trump, rustig aan het eind"
+      },
+      "handeling": {
+        "eerst": "De haven van Havana staat in brand",
+        "verandert": "Een lijn van Havana naar Florida toont de dreiging die Trump noemt",
+        "eind": "De lijn breekt op het woord waarop de CIA die dreiging tegenspreekt"
+      },
+      "wissel": {
+        "plek": "HAVANA, CUBA",
+        "kop": "Were Cuba’s drones a threat?",
+        "punt": [
+          -82.3348,
+          23.1443
+        ]
+      },
+      "bronnen": [
+        {
+          "titel": "Cuba says drones targeted in US strikes were for 'defensive' use",
+          "uitgever": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Rondleiding voor de pers op het getroffen complex, de tegenspraak van Cuba en de meldingen over de inlichtingendiensten. Ook de reactie van de CIA, die het lekken afkeurt"
+        },
+        {
+          "titel": "Between Ukraine, Iran and Cuba, Trump ends 2026 with multiple foreign policy challenges",
+          "uitgever": "CBS News",
+          "url": "https://www.cbsnews.com/video/between-ukraine-iran-cuba-trump-ends-2026-multiple-foreign-policy-challenges/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "CIA-beoordeling dat de drones de Verenigde Staten niet konden bereiken, volgens twee Amerikaanse functionarissen"
+        },
+        {
+          "titel": "Cuba relying on China to develop drones, US intel assessment claims",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Gelezen om 21:25. Amerikaanse diensten zagen vooraf geen directe dreiging, volgens AP. Cuba bevestigt dat op de plek drones werden gemaakt"
+        },
+        {
+          "titel": "CIA-Bericht widerspricht Trumps Gründen",
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-drohnen-100.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Bevestigt dezelfde beoordeling"
+        },
+        {
+          "titel": "Cuba ready for serious US talks after attack: What do Havana, Trump want?",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Onderminister Cossío over een serieuze dialoog. Het doelwit was een militair complex met een marinewerf"
+        },
+        {
+          "titel": "President Trump over de aanval op Cuba: 'Een groot succes'",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645658-president-trump-over-de-aanval-op-cuba-een-groot-succes",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Beeld en uitspraak"
+        },
+        {
+          "titel": "Beschadigde militaire gebouwen in Havana",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-28",
+          "opmerking": "Beeld"
+        },
+        {
+          "titel": "Eerste beelden van de Cubaanse drones",
+          "uitgever": "ISNA, Telegram",
+          "url": "https://t.me/isna94/421356",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Beeld, met het merk van Metrópoles"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Cuba is showing what American bombs destroyed in Havana: a military shipyard.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "President Trump says Cuban drones threatened America.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Was Cuba planning an attack?",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Did we find a statement somewhere… they will be attacking? No.",
+          "pauze": 0.55,
+          "origineel": {
+            "beeld": "trump",
+            "van": 2.43,
+            "duur": 4.25,
+            "woorden": [
+              0,
+              0.1,
+              0.25,
+              0.65,
+              1.75,
+              2.05,
+              2.98,
+              3.1,
+              3.3,
+              3.45,
+              3.8
+            ],
+            "letterlijk": "Did we find a statement somewhere along [the line], they will be attacking? No.",
+            "context": "Trump op zijn persconferentie in Mar-a-Lago op 28 december. Direct erna zegt hij dat zulke wapens op zichzelf reden genoeg zijn. Dat hij de drones een dreiging noemt, zegt de stem vlak ervoor. Na somewhere is een woord niet zeker te verstaan, daar staat een beletselteken"
+          }
+        },
+        {
+          "tekst": "But US media say the CIA found those drones couldn't even reach America.",
+          "pauze": 0.45
+        },
+        {
+          "tekst": "Cuba says it's open to talks.",
+          "pauze": 0.5
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Havana",
+          "plaats": [
+            -82.3348,
+            23.1443
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "eind",
+          "onderregel": "Military shipyard",
+          "onderregelBij": "military"
+        },
+        {
+          "naam": "Florida, US",
+          "plaats": [
+            -81,
+            26.1
+          ],
+          "bij": "threatened",
+          "klein": true,
+          "tot": "eind"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Cuba",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "knal",
+          "bij": "bombs",
+          "plaats": [
+            -82.3348,
+            23.1443
+          ],
+          "maat": 0.12,
+          "rook": true,
+          "tot": "But US"
+        },
+        {
+          "soort": "zone",
+          "bij": "military",
+          "plaats": [
+            -82.3348,
+            23.1443
+          ],
+          "straal": 22,
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "But US"
+        },
+        {
+          "soort": "boog",
+          "bij": "threatened",
+          "vanaf": [
+            -82.3348,
+            23.1443
+          ],
+          "plaats": [
+            -81,
+            26.1
+          ],
+          "duur": 1.2,
+          "tint": "rood",
+          "breekBij": "couldn't"
+        },
+        {
+          "soort": "stempel",
+          "bij": "couldn't",
+          "plaats": [
+            -84.9,
+            25.6
+          ],
+          "tekst": "CIA: OUT OF REACH",
+          "tint": "groen",
+          "dy": 0
+        }
+      ],
+      "tekens": [
+        {
+          "teken": "telefoon",
+          "bij": "open to"
+        }
+      ],
+      "accent": [
+        "threatened",
+        "No."
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "puin",
+          "titel": "Bombed complex, Havana",
+          "uitsnedeVoor": "f381cee2",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "28 Dec",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.07
+          },
+          "waarom": "De verwoeste werf met soldaten ertussen is het bewijs van de eerste zin. Daarna de drone waar het om gaat en Trump die zelf antwoord geeft. Een foto zou dat niet laten horen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat op de vaste plek, zodat Havana en Florida er samen boven passen"
+          },
+          "knippen": [
+            {
+              "bij": "military",
+              "beeld": "poort",
+              "titel": "Gate of the complex",
+              "uitsnedeVoor": "433e8ea4",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "28 Dec",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.07
+              }
+            },
+            {
+              "bij": "President",
+              "beeld": "drone",
+              "titel": "Drone shown by Cuba",
+              "uitsnedeVoor": "ea843f91",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "1 Jan"
+            },
+            {
+              "bij": "Was Cuba",
+              "beeld": "trump",
+              "titel": "Donald Trump",
+              "uitsnedeVoor": "7b53d13e",
+              "focus": [
+                0.5,
+                0.35
+              ],
+              "uitleg": "US President, 28 Dec",
+              "bronGeluid": {
+                "volume": 0.95,
+                "onderStem": 0.015
+              }
+            }
+          ],
+          "tot": "But US"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "But US",
+          "tot": "eind",
+          "waarom": "De kaart geeft hier het antwoord. De lijn naar Florida breekt op het woord waarop de CIA de dreiging tegenspreekt"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Wat er kapot is en waar dat is",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "President",
+          "kijker": "Waarom Trump zegt dat hij aanviel",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "De lijn staat voor de dreiging die Trump noemt. Het is geen vluchtroute of bereik"
+        },
+        {
+          "bij": "Did we",
+          "kijker": "Dat hij zelf zegt dat er geen plan is gevonden",
+          "blik": "persoon",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "But US",
+          "kijker": "Dat de CIA volgens media vond dat de drones Amerika niet konden halen",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "CBS News en BBC, 31 december en 1 januari. Geen afstand in beeld, want die noemen ze niet"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              "Havana"
+            ],
+            "erbij": [
+              "Cuba"
+            ],
+            "steun": [],
+            "nabij": "land",
+            "vergelijk": false,
+            "waarom": "De kijker ziet eerst heel Cuba en waar Havana ligt"
+          },
+          "naar": {
+            "plaats": [
+              -79.161,
+              22.319
+            ],
+            "breedte": 2243,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3999
+          },
+          "duur": 2.7,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0082,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Havana"
+            ],
+            "erbij": [
+              "Cuba"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 0.96,
+            "reden": "Havana in de vrije ruimte naast video, 2240 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "threatened",
+          "toon": {
+            "kern": [
+              "Havana",
+              "Florida, US"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De lijn tussen Havana en Florida is de dreiging die Trump noemt"
+          },
+          "naar": {
+            "plaats": [
+              -81.64,
+              24.629
+            ],
+            "breedte": 593,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2863
+          },
+          "duur": 1.05,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0069,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Havana",
+              "Florida, US"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 0.94,
+            "reden": "Havana, Florida, US in de vrije ruimte naast video, 590 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "But US",
+          "toon": {
+            "kern": [
+              "Havana",
+              "Florida, US",
+              {
+                "plaats": [
+                  -84.3,
+                  25.5
+                ],
+                "km": 150,
+                "naam": "stempel"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De korte lijn en het stempel geven samen het antwoord van het bericht"
+          },
+          "naar": {
+            "plaats": [
+              -82.953,
+              24.858
+            ],
+            "breedte": 671,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 0.9,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.0067,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM05",
+              "CAM16"
+            ],
+            "kern": [
+              "Havana",
+              "Florida, US",
+              "stempel"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.95,
+            "reden": "Havana, Florida, US, stempel in de vrije ruimte, 670 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "kop": "Iran prepares for war and for talks",
+      "kernclaim": "Trump overweegt nieuwe aanvallen op Iran. Iran zegt klaar te zijn. Zondag praten ministers uit vijf landen in Teheran over veiligheid.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-31",
+      "budget": {
+        "seconden": 24,
+        "waarom": "Gevolgen voor de hele wereld, twee partijen en een uitspraak van de minister zelf. De uitleg over het overleg hoort erbij"
+      },
+      "verhaal": {
+        "vraag": "Komt er weer oorlog tussen de Verenigde Staten en Iran?",
+        "feit": "De Iraanse minister antwoordt vanaf het puin van een gebombardeerde school",
+        "gevolg": "Ministers uit vijf landen reizen zondag naar Teheran",
+        "opening": "situatie",
+        "moment": "Araghchi spreekt tussen de rugzakken van omgekomen kinderen",
+        "antwoordBij": "ministers",
+        "gevoel": "spanning",
+        "speelrichting": "Gespannen maar beheerst, met een rustpunt na de uitspraak en iets lichter bij het overleg"
+      },
+      "handeling": {
+        "eerst": "Iran licht op en Minab verschijnt",
+        "verandert": "Bij de Straat van Hormuz klopt een rode zone",
+        "eind": "Vijf vliegtuigen komen samen in Teheran"
+      },
+      "wissel": {
+        "plek": "IRAN",
+        "kop": "Talks or a new war?",
+        "soort": "bol",
+        "punt": [
+          53.7,
+          32.4
+        ]
+      },
+      "bronnen": [
+        {
+          "titel": "Trump signals no imminent Iran strikes as Tehran says it is ‘ready for war’",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Trump, Araghchi in Minab en het overleg van zondag"
+        },
+        {
+          "titel": "Trump Says 'Nothing Imminent' On Iran As Regional Powers Prepare To Meet",
+          "uitgever": "RFE/RL",
+          "url": "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "De ministers van Turkije, Saudi-Arabië, Qatar, Egypte en Pakistan komen op 3 januari naar Teheran. Volgens Iran gaat het over veiligheid in de regio"
+        },
+        {
+          "titel": "Oil prices spike after reports Trump considering new strikes on Iran",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Trump overweegt aanvallen en heeft nog niet besloten. Iran meldt 13 tankers op mijnen in twee dagen"
+        },
+        {
+          "titel": "Tehran on the last day of 2026",
+          "uitgever": "IRIran Military, Telegram",
+          "url": "https://t.me/IRIran_Military/11792",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Beeld van de skyline. Alleen als sfeerbeeld van de stad gebruikt"
+        },
+        {
+          "titel": "Iran's Foreign Minister speaks outside the Minab school",
+          "uitgever": "Press TV, Telegram",
+          "url": "https://t.me/presstv/221246",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Beeld. Iraanse staatszender"
+        },
+        {
+          "titel": "عراقچی: نیروهای مسلح ایران برای مقابله با هرگونه تجاوز کاملاً آماده‌اند",
+          "uitgever": "Mehr News, Telegram",
+          "url": "https://t.me/mehrnews/446201",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Beeld en uitspraak"
+        },
+        {
+          "titel": "Iranian Navy says seven oil tankers caught fire after hitting mines",
+          "uitgever": "Press TV, Telegram",
+          "url": "https://t.me/presstv/221229",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Beeld en de Iraanse bewering"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "President Trump is weighing new strikes on Iran, but says nothing is imminent.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "At a bombed school, Iran's foreign minister said his forces were ready.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Our forces are fully ready to confront any new aggression.",
+          "pauze": 0.55,
+          "origineel": {
+            "beeld": "araghchi",
+            "van": 0.1,
+            "duur": 4.2,
+            "taal": "Farsi",
+            "letterlijk": "کاملاً آماده هستند برای مقابله با هرگونه تجاوز و تهاجم جدید",
+            "context": "Araghchi op 31 december in Minab. Vlak ervoor zegt hij: onze machtige strijdkrachten zijn volledig klaar. Hij herhaalt dat en maakt de zin dan af. Onze vertaling neemt dat onderwerp over. Mehr en IRNA geven dezelfde inhoud in hun titel"
+          }
+        },
+        {
+          "tekst": "Iran also claims that oil tankers are hitting sea mines.",
+          "pauze": 0.4
+        },
+        {
+          "tekst": "On Sunday, five countries send ministers to Tehran for talks on security.",
+          "pauze": 0.5
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Minab",
+          "plaats": [
+            57.08,
+            27.11
+          ],
+          "bij": "school",
+          "klein": true,
+          "tot": "Iran also"
+        },
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "Iran also",
+          "klein": true,
+          "tot": "On Sunday"
+        },
+        {
+          "naam": "Tehran",
+          "plaats": [
+            51.39,
+            35.69
+          ],
+          "bij": "On Sunday",
+          "klein": false,
+          "tot": "eind"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Iran",
+          "bij": "begin"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "zone",
+          "bij": "oil tankers",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "straal": 90,
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "On Sunday"
+        },
+        {
+          "soort": "stempel",
+          "bij": "claims",
+          "plaats": [
+            56,
+            30.4
+          ],
+          "tekst": "IRAN'S CLAIM",
+          "tint": "rood",
+          "dy": 0,
+          "tot": "On Sunday"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Ministers to Tehran, 3 January",
+          "wijze": "vlucht",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "punten": [
+                [
+                  32.86,
+                  39.93
+                ],
+                [
+                  51.39,
+                  35.69
+                ]
+              ],
+              "naam": "Turkey"
+            },
+            {
+              "punten": [
+                [
+                  46.7,
+                  24.7
+                ],
+                [
+                  51.39,
+                  35.69
+                ]
+              ],
+              "naam": "Saudi Arabia"
+            },
+            {
+              "punten": [
+                [
+                  51.53,
+                  25.29
+                ],
+                [
+                  51.39,
+                  35.69
+                ]
+              ],
+              "naam": "Qatar"
+            },
+            {
+              "punten": [
+                [
+                  31.24,
+                  30.04
+                ],
+                [
+                  51.39,
+                  35.69
+                ]
+              ],
+              "naam": "Egypt"
+            },
+            {
+              "punten": [
+                [
+                  73.05,
+                  33.68
+                ],
+                [
+                  51.39,
+                  35.69
+                ]
+              ],
+              "naam": "Pakistan"
+            }
+          ],
+          "voertuig": "vliegtuig",
+          "maat": 0.085,
+          "duur": 1,
+          "aankomstBij": "security",
+          "bij": "five",
+          "eerder": 0.2,
+          "tot": "eind",
+          "herkomst": {
+            "bron": "RFE/RL, Axios via Al Jazeera",
+            "url": "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
+            "gepubliceerd": "2027-01-01",
+            "peildatum": "1 Jan 2027",
+            "aard": "prognose",
+            "onzeker": "Het overleg is aangekondigd. De route en het vertrekpunt per minister zijn schematisch, vanaf elke hoofdstad"
+          },
+          "waarom": "Vijf lijnen die in één stad samenkomen laten zien dat de hele regio meedoet. Dat telt de stem alleen op"
+        }
+      ],
+      "accent": [
+        "ready",
+        "Tehran"
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "teheran",
+          "titel": "Tehran, Iran",
+          "uitsnedeVoor": "0197ba0d",
+          "focus": [
+            0.5,
+            0.6
+          ],
+          "uitleg": "Shared 1 Jan",
+          "waarom": "De plek zegt net zoveel als zijn woorden. Daarna hoor je hem zelf en zie je waar Iran mee dreigt. Een portret zou het puin weglaten",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Eén venster van de eerste zin tot en met de tanker. Iran blijft erboven helemaal te zien"
+          },
+          "knippen": [
+            {
+              "bij": "At a",
+              "beeld": "minab",
+              "titel": "Bombed school, Minab",
+              "uitsnedeVoor": "41cb69aa",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "31 Dec"
+            },
+            {
+              "bij": "Our forces",
+              "beeld": "araghchi",
+              "titel": "Abbas Araghchi",
+              "uitsnedeVoor": "7dee4ea5",
+              "focus": [
+                0.55,
+                0.4
+              ],
+              "uitleg": "Iranian foreign minister",
+              "bronGeluid": {
+                "volume": 0.9,
+                "onderStem": 0.015
+              }
+            },
+            {
+              "bij": "Iran also",
+              "beeld": "tanker",
+              "titel": "Burning tanker",
+              "uitsnedeVoor": "7c70d09d",
+              "focus": [
+                0.55,
+                0.5
+              ],
+              "uitleg": "Iranian state TV"
+            }
+          ],
+          "tot": "On Sunday"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "On Sunday",
+          "tot": "eind",
+          "waarom": "Vijf vluchten naar één stad is precies wat een kaart beter vertelt dan elk beeld. Er is nog geen beeld van dit overleg"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat het over Iran gaat en dat er niets besloten is",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "Our forces",
+          "kijker": "Wat Iran zegt, van de minister zelf",
+          "blik": "persoon",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "Iran also",
+          "kijker": "Waar Iran zegt dat tankers op mijnen lopen, en dat het een bewering is",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Press TV en Al Jazeera. Het aantal is niet onafhankelijk bevestigd, daarom staat er claim"
+        },
+        {
+          "bij": "On Sunday",
+          "kijker": "Dat vijf landen uit de regio naar Teheran gaan",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "RFE/RL en Axios via Al Jazeera, 1 januari"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              54.854,
+              32.641
+            ],
+            "breedte": 2459,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2863
+          },
+          "duur": 1.7,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0093,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Iran"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 0.99,
+            "reden": "Iran in de vrije ruimte naast video, 2460 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "school",
+          "naar": {
+            "plaats": [
+              54.854,
+              32.641
+            ],
+            "breedte": 2459,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2863
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0066,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Minab"
+            ],
+            "erbij": [
+              "Iran"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 1,
+            "reden": "Minab in de vrije ruimte naast video, 2460 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Iran also",
+          "naar": {
+            "plaats": [
+              52.559,
+              32.428
+            ],
+            "breedte": 4575,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.3199
+          },
+          "duur": 0.9,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.0054,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM10",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Strait of Hormuz",
+              "Tehran",
+              "IRAN'S CLAIM",
+              "Ministers to Tehran, 3 January Turkey",
+              "Ministers to Tehran, 3 January Saudi Arabia",
+              "Ministers to Tehran, 3 January Qatar",
+              "Ministers to Tehran, 3 January Egypt",
+              "Ministers to Tehran, 3 January Pakistan"
+            ],
+            "erbij": [
+              "Iran",
+              "zone"
+            ],
+            "kader": [
+              44,
+              289,
+              1000,
+              1410
+            ],
+            "oordeel": 0.93,
+            "reden": "Strait of Hormuz, Tehran, IRAN'S CLAIM, Ministers to Tehran, 3 January Turkey in de vrije ruimte naast video, 4570 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "libanon",
+      "kop": "Hezbollah under pressure from two sides",
+      "kernclaim": "Israël doodde de militaire leider van Hezbollah vlak bij Beiroet, terwijl de strijd over ontwapening in Libanon zelf uit de hand loopt.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-26",
+      "budget": {
+        "seconden": 19,
+        "waarom": "Twee gebeurtenissen met hetzelfde onderwerp. De plek doet de helft van de uitleg, dus weinig woorden"
+      },
+      "verhaal": {
+        "vraag": "Hoe dicht bij Beiroet was deze aanval?",
+        "feit": "Dichterbij dan in maanden",
+        "gevolg": "In Libanon zelf loopt de ruzie over de wapens van Hezbollah op",
+        "opening": "feit",
+        "moment": "De weggeslagen gevel in de nacht",
+        "antwoordBij": "closest",
+        "gevoel": "ernst",
+        "speelrichting": "Ernstig en sober, zonder haast"
+      },
+      "handeling": {
+        "eerst": "Een inslag net buiten Beiroet op een echt satellietbeeld",
+        "verandert": "Een ring toont hoe dicht dat bij het centrum is",
+        "eind": "In de stad zelf gaan de wegen dicht"
+      },
+      "wissel": {
+        "plek": "BEIRUT, LEBANON",
+        "kop": "Hezbollah loses a top leader",
+        "soort": "streek",
+        "punt": [
+          35.475,
+          33.772
+        ]
+      },
+      "bronnen": [
+        {
+          "titel": "Israel says Hezbollah's chief of staff targeted in strike near Beirut",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Hezbollah bevestigt de dood. De dichtstbijzijnde aanval bij de hoofdstad in maanden"
+        },
+        {
+          "titel": "Israel strikes civilian homes in Lebanon after senior Hezbollah commander killed in Israeli attack",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/27/senior-hezbollah-commander-killed-in-israeli-strike-on-lebanon",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Dohat al-Hoss, drie doden volgens het Libanese ministerie"
+        },
+        {
+          "titel": "Hisbollah bestätigt Tod ihres Generalstabschefs",
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Enkele kilometers ten zuiden van de hoofdstad"
+        },
+        {
+          "titel": "Lebanon says 24 soldiers, security personnel, wounded by protesters",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Gewonden na protest op oudejaarsavond. Wegen dicht, ook die naar het vliegveld"
+        },
+        {
+          "titel": "Gebouw in puin na Israëlische aanval op Hezbollah-kopstuk",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-27",
+          "opmerking": "Beeld"
+        },
+        {
+          "titel": "Hezbollah supporters block Beirut roads with burning tyres",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Beeld van 30 december"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "In Lebanon, an Israeli strike killed the military chief of Hezbollah.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "It was the closest strike to Beirut, the capital, in months.",
+          "pauze": 0.5
+        },
+        {
+          "tekst": "Lebanon's own government wants Hezbollah to give up its weapons.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "Hezbollah supporters blocked roads, and protesters wounded 24 soldiers and security staff.",
+          "pauze": 0.5
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Strike area",
+          "plaats": [
+            35.475,
+            33.772
+          ],
+          "bij": "strike",
+          "klein": false,
+          "tot": "Lebanon's own",
+          "onderregel": "26 December",
+          "onderregelBij": "killed"
+        },
+        {
+          "naam": "Beirut",
+          "plaats": [
+            35.5018,
+            33.8938
+          ],
+          "bij": "It was",
+          "klein": false,
+          "tot": "eind",
+          "onderregel": "Capital of Lebanon",
+          "onderregelBij": "capital"
+        },
+        {
+          "naam": "Airport road blocked",
+          "plaats": [
+            35.497,
+            33.838
+          ],
+          "bij": "blocked",
+          "klein": true,
+          "tot": "eind"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "knal",
+          "bij": "killed",
+          "plaats": [
+            35.475,
+            33.772
+          ],
+          "maat": 0.1,
+          "rook": true,
+          "tot": "Lebanon's own"
+        },
+        {
+          "soort": "zone",
+          "bij": "blocked",
+          "plaats": [
+            35.497,
+            33.838
+          ],
+          "straal": 1.6,
+          "tint": "oranje",
+          "vulling": "puls"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "satelliet",
+          "titel": "Beirut area, before the strike",
+          "beelden": [
+            {
+              "data": "beiroet",
+              "tijd": "25 Dec 2026",
+              "bij": "begin"
+            }
+          ],
+          "bij": "begin",
+          "tot": "eind",
+          "legenda": true,
+          "herkomst": {
+            "bron": "Copernicus Sentinel-2",
+            "url": "https://dataspace.copernicus.eu",
+            "maker": "ESA",
+            "aard": "gemeten",
+            "peildatum": "25 Dec 2026",
+            "nauwkeurig": "10 meter per pixel",
+            "voorwaarden": "Vrij te gebruiken met bronvermelding"
+          },
+          "waarom": "Een echte opname van de dag voor de aanval. De kijker ziet dat de plek aan de stad vast ligt"
+        },
+        {
+          "soort": "straal",
+          "titel": "Distance to central Beirut",
+          "plaats": [
+            35.5018,
+            33.8938
+          ],
+          "ringen": [
+            {
+              "km": 10,
+              "tekst": "from central Beirut"
+            }
+          ],
+          "betekenis": "afstand",
+          "bij": "closest",
+          "eerder": 0.2,
+          "tot": "Lebanon's own",
+          "legenda": false,
+          "herkomst": {
+            "bron": "Own measurement",
+            "aard": "berekend",
+            "maker": "Deze redactie, hemelsbreed vanaf het centrum",
+            "peildatum": "1 Jan 2027",
+            "onzeker": "De plek van de aanval is op wijkniveau bekend"
+          },
+          "waarom": "Een ring met een bekende maat laat voelen hoe dichtbij het was. Kilometers in de stem zegt minder"
+        }
+      ],
+      "accent": [
+        "closest",
+        "24"
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "gevel",
+          "titel": "Apartment block near Beirut",
+          "uitsnedeVoor": "36c3da81",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "uitleg": "26 Dec",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.07
+          },
+          "waarom": "De weggeslagen gevel laat zien dat dit in een woonwijk gebeurde. De lampen in de woning maken het stil in plaats van spectaculair",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat onderin. De plek van de aanval en de stad blijven erboven te zien"
+          },
+          "knippen": [
+            {
+              "bij": "killed",
+              "beeld": "flat",
+              "titel": "Inside the building",
+              "uitsnedeVoor": "c60ec613",
+              "focus": [
+                0.6,
+                0.5
+              ],
+              "uitleg": "26 Dec",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.07
+              }
+            }
+          ],
+          "tot": "It was"
+        },
+        {
+          "soort": "video",
+          "bij": "Lebanon's own",
+          "beeld": "soldaten",
+          "titel": "Lebanese army, Beirut",
+          "uitsnedeVoor": "78df1792",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "30 Dec",
+          "bronGeluid": {
+            "volume": 0.4,
+            "onderStem": 0.07
+          },
+          "waarom": "Eerst het leger van de regering, dan de straat die in brand staat. Zo zie je de twee kanten zonder dat de stem ze uitlegt",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster op dezelfde plek als aan het begin van het bericht"
+          },
+          "knippen": [
+            {
+              "bij": "Hezbollah supporters",
+              "beeld": "banden",
+              "titel": "Roadblock, Beirut",
+              "uitsnedeVoor": "b873274b",
+              "focus": [
+                0.45,
+                0.5
+              ],
+              "uitleg": "30 Dec",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.049
+              }
+            },
+            {
+              "bij": "and protesters",
+              "beeld": "nacht",
+              "titel": "Burning tyres, Beirut",
+              "uitsnedeVoor": "d56df666",
+              "focus": [
+                0.55,
+                0.5
+              ],
+              "uitleg": "30 Dec",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.049
+              }
+            }
+          ]
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "It was",
+          "tot": "Lebanon's own",
+          "waarom": "Hoe dichtbij het was, zie je alleen op de kaart. Een venster zou de stad of de plek bedekken"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Wat er geraakt is en waar",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "De plek is op wijkniveau bekend, Dohat al-Hoss"
+        },
+        {
+          "bij": "It was",
+          "kijker": "Hoe dicht de aanval bij de hoofdstad was",
+          "blik": "satelliet",
+          "kaartrol": "hoofdrol",
+          "bron": "Eigen meting vanaf het centrum van Beiroet. Khalde en Doha volgens GeoNames"
+        },
+        {
+          "bij": "Lebanon's own",
+          "kijker": "Dat de regering en de aanhang van Hezbollah tegenover elkaar staan",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Al Jazeera, 1 januari: de weg naar het vliegveld was dicht"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              35.47615,
+              33.77295
+            ],
+            "breedte": 6.36,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3249
+          },
+          "duur": 1.23,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM07",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Strike area",
+              "knal"
+            ],
+            "erbij": [
+              "Lebanon"
+            ],
+            "kader": [
+              44,
+              308,
+              1000,
+              940
+            ],
+            "oordeel": 0.82,
+            "reden": "Strike area, knal in de vrije ruimte naast video, 6.4 kilometer breed, binnen het satellietbeeld",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Lebanon telt niet mee in de uitsnede"
+            ]
+          }
+        },
+        {
+          "op": "It was",
+          "naar": {
+            "plaats": [
+              35.50625,
+              33.8938
+            ],
+            "breedte": 24.65,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.21,
+          "eerder": 0.32,
+          "zweef": {
+            "zoom": 0.0063,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM07",
+              "CAM11",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Beirut",
+              "Distance to central Beirut 10 km"
+            ],
+            "erbij": [
+              "Strike area",
+              "Lebanon",
+              "knal"
+            ],
+            "kader": [
+              44,
+              308,
+              1000,
+              940
+            ],
+            "oordeel": 0.79,
+            "reden": "Beirut, Distance to central Beirut 10 km in de vrije ruimte naast video, 24.7 kilometer breed, binnen het satellietbeeld",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Strike area, Lebanon, knal telt niet mee in de uitsnede"
+            ]
+          }
+        },
+        {
+          "op": "blocked",
+          "naar": {
+            "plaats": [
+              35.49815,
+              33.83885
+            ],
+            "breedte": 6.36,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3249
+          },
+          "duur": 1.09,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM07",
+              "CAM11",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Airport road blocked"
+            ],
+            "erbij": [
+              "Beirut",
+              "Lebanon",
+              "zone"
+            ],
+            "kader": [
+              44,
+              308,
+              1000,
+              940
+            ],
+            "oordeel": 0.64,
+            "reden": "Airport road blocked in de vrije ruimte naast video, 6.4 kilometer breed, binnen het satellietbeeld",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Beirut, Lebanon, zone telt niet mee in de uitsnede"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oekraine",
+      "kop": "A short truce and 1,400 prisoners free",
+      "kernclaim": "Oekraïne en Rusland hielden een bestand van twee dagen, beschuldigden elkaar van schendingen en ruilden samen 1.400 gevangenen.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-31",
+      "budget": {
+        "seconden": 20,
+        "waarom": "Bekend onderwerp met een helder begin en eind. Het slot krijgt ruimte voor het beeld van de vrijgelaten soldaten"
+      },
+      "verhaal": {
+        "vraag": "Hield het bestand rond Nieuwjaar?",
+        "feit": "In de meeste steden was het rustiger, aan het front niet",
+        "gevolg": "1.400 gevangenen kwamen thuis en dinsdag begint het volgende bestand",
+        "opening": "feit",
+        "moment": "Een vrijgelaten soldaat lacht in de armen van een ander",
+        "antwoordBij": "calmer",
+        "gevoel": "herkenning",
+        "speelrichting": "Nuchter bij het bestand, warm bij de gevangenen"
+      },
+      "handeling": {
+        "eerst": "Raketten en drones raken Kyiv",
+        "verandert": "Beide landen noemen een aantal schendingen",
+        "eind": "Twee bussen rijden vanaf de grens met Belarus elk naar hun eigen kant"
+      },
+      "wissel": {
+        "plek": "UKRAINE",
+        "kop": "Did the New Year truce hold?",
+        "soort": "uit",
+        "punt": [
+          30.52,
+          50.45
+        ]
+      },
+      "bronnen": [
+        {
+          "titel": "Ukraine reports six civilians killed during new year truce with Russia",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Meer dan 5.000 schendingen volgens Oekraïne, 4.007 volgens Rusland. In de steden hield het bestand grotendeels. Het volgende begint op 5 januari"
+        },
+        {
+          "titel": "Bislang größter Gefangenenaustausch abgeschlossen",
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-136.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-31",
+          "opmerking": "Op 30 en 31 december kwamen aan elke kant 700 gevangenen vrij, via Belarus"
+        },
+        {
+          "titel": "Brüchige Waffenruhe - Kiew meldet sechs Tote bei russischen Angriffen",
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Duur van het bestand en het beeld van de kerstboom"
+        },
+        {
+          "titel": "Verwoesting na Russische luchtaanval op Kyiv",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-30",
+          "opmerking": "Beeld. Uren voor het bestand"
+        },
+        {
+          "titel": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Beeld van 31 december"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "Ukraine and Russia agreed to a two-day New Year truce.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "Hours before, Russian missiles and drones hit Kyiv.",
+          "pauze": 0.5
+        },
+        {
+          "tekst": "Most cities were calmer, but each side accuses the other of violations.",
+          "pauze": 0.45
+        },
+        {
+          "tekst": "Meanwhile, 1,400 prisoners of war from both sides went home.",
+          "pauze": 1.1,
+          "uitspraak": {
+            "1,400": "fourteen hundred"
+          }
+        },
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Follow for the next one."
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Kyiv",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "each side"
+        },
+        {
+          "naam": "Belarus border",
+          "plaats": [
+            31.15,
+            52.08
+          ],
+          "bij": "Meanwhile",
+          "klein": true,
+          "tot": "That's the world"
+        },
+        {
+          "naam": "Chernihiv",
+          "plaats": [
+            31.29,
+            51.49
+          ],
+          "bij": "prisoners",
+          "klein": true,
+          "tot": "That's the world"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "aanval",
+          "vorm": "drone",
+          "bij": "Hours before",
+          "vanaf": [
+            32.2,
+            51.1
+          ],
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "raakBij": "hit",
+          "aantal": 4,
+          "spreiding": 1.2,
+          "maat": 0.08,
+          "tot": "Most cities"
+        },
+        {
+          "soort": "zone",
+          "bij": "hit",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "straal": 40,
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "Most cities"
+        },
+        {
+          "soort": "stempel",
+          "bij": "Most cities",
+          "plaats": [
+            31.5,
+            47.6
+          ],
+          "tekst": "48-HOUR TRUCE",
+          "tint": "groen",
+          "dy": 0,
+          "tot": "each side"
+        },
+        {
+          "soort": "stempel",
+          "bij": "each side",
+          "plaats": [
+            32,
+            48.6
+          ],
+          "tekst": "KYIV SAYS: 5,000+",
+          "tint": "rood",
+          "dy": 0,
+          "tot": "Meanwhile"
+        },
+        {
+          "soort": "stempel",
+          "bij": "the other",
+          "plaats": [
+            38.8,
+            53.4
+          ],
+          "tekst": "MOSCOW SAYS: 4,007",
+          "tint": "rood",
+          "dy": 0,
+          "tot": "Meanwhile"
+        },
+        {
+          "soort": "stempel",
+          "bij": "went home",
+          "plaats": [
+            31.2,
+            52.75
+          ],
+          "tekst": "NEXT TRUCE: 5 JAN",
+          "tint": "groen",
+          "dy": -60,
+          "tot": "That's the world"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Prisoners freed on 30 and 31 Dec",
+          "wijze": "land",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "punten": [
+                [
+                  31.15,
+                  52.08
+                ],
+                [
+                  31.29,
+                  51.49
+                ]
+              ],
+              "naam": "700 to Ukraine"
+            },
+            {
+              "punten": [
+                [
+                  31.15,
+                  52.08
+                ],
+                [
+                  30.98,
+                  52.43
+                ]
+              ],
+              "naam": "700 to Russia"
+            }
+          ],
+          "voertuig": "bus",
+          "maat": 0.1,
+          "duur": 0.9,
+          "aankomstBij": "home",
+          "bij": "Meanwhile",
+          "eerder": 0.1,
+          "tot": "That's the world",
+          "herkomst": {
+            "bron": "Tagesschau, Euronews",
+            "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-136.html",
+            "gepubliceerd": "2026-12-31",
+            "peildatum": "31 Dec 2026",
+            "aard": "illustratief",
+            "onzeker": "De ruil was in Belarus. De precieze grensovergang en wegen zijn schematisch"
+          },
+          "waarom": "Twee bussen die vanaf dezelfde plek elk hun eigen kant op gaan, leggen uit wat een ruil is"
+        }
+      ],
+      "accent": [
+        "calmer",
+        "1,400"
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "boom",
+          "titel": "Kyiv during the holidays",
+          "uitsnedeVoor": "7ddc8a1c",
+          "focus": [
+            0.35,
+            0.5
+          ],
+          "uitleg": "Shown 1 Jan",
+          "waarom": "Een rustig plein laat zien wat een bestand betekent. De harde snede naar het puin laat zien hoe dichtbij de oorlog bleef",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat onderin. Kyiv en de inslag staan erboven"
+          },
+          "knippen": [
+            {
+              "bij": "Hours before",
+              "beeld": "kyiv",
+              "titel": "After the attack, Kyiv",
+              "uitsnedeVoor": "8e57dbb7",
+              "focus": [
+                0.6,
+                0.5
+              ],
+              "uitleg": "30 Dec",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.07
+              }
+            }
+          ],
+          "tot": "Most cities"
+        },
+        {
+          "soort": "video",
+          "bij": "Meanwhile",
+          "beeld": "bus",
+          "titel": "Freed soldier comes home",
+          "uitsnedeVoor": "99e1dc82",
+          "focus": [
+            0.45,
+            0.45
+          ],
+          "uitleg": "31 Dec",
+          "bronGeluid": {
+            "volume": 0.6,
+            "onderStem": 0.03
+          },
+          "waarom": "Zijn lach vertelt het nieuws sneller dan een getal. Het laatste beeld van de film is dat van mensen die weer thuis zijn",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in het begin van het bericht. De bussen rijden erboven"
+          },
+          "knippen": [
+            {
+              "bij": "from both",
+              "beeld": "thuis",
+              "titel": "Freed soldiers, Ukraine",
+              "uitsnedeVoor": "a792c59f",
+              "focus": [
+                0.5,
+                0.45
+              ],
+              "uitleg": "31 Dec",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.03
+              }
+            }
+          ],
+          "tot": "That's the world"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "Most cities",
+          "tot": "Meanwhile",
+          "waarom": "Twee landen met elk een eigen getal. Op de kaart staan ze tegenover elkaar en krijgt geen van de twee gelijk"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat er een bestand was en wat er vlak ervoor gebeurde",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "NOS en Al Jazeera. De drones op de kaart zijn schematisch, zonder echt vertrekpunt"
+        },
+        {
+          "bij": "Most cities",
+          "kijker": "Dat beide landen elkaar beschuldigen",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "Al Jazeera, 1 januari. Allebei een bewering, daarom staat er says"
+        },
+        {
+          "bij": "Meanwhile",
+          "kijker": "Hoe een ruil werkt en wat die betekent voor mensen",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Tagesschau, 31 december: 700 per kant"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              31.478,
+              48.268
+            ],
+            "breedte": 1576,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.5,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0084,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Kyiv"
+            ],
+            "erbij": [
+              "Ukraine",
+              "aanval drone",
+              "baan van aanval drone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 0.96,
+            "reden": "Kyiv in de vrije ruimte naast video, 1580 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "hit",
+          "naar": {
+            "plaats": [
+              35.39,
+              49.134
+            ],
+            "breedte": 2233,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0101,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM11",
+              "CAM12"
+            ],
+            "kern": [
+              "Kyiv",
+              "48-HOUR TRUCE",
+              "KYIV SAYS: 5,000+",
+              "MOSCOW SAYS: 4,007"
+            ],
+            "erbij": [
+              "Ukraine",
+              "aanval drone",
+              "baan van aanval drone",
+              "zone"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              1410
+            ],
+            "oordeel": 0.98,
+            "reden": "Kyiv, 48-HOUR TRUCE, KYIV SAYS: 5,000+, MOSCOW SAYS: 4,007 in de vrije ruimte naast video, 2230 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Meanwhile",
+          "naar": {
+            "plaats": [
+              31.283,
+              52.209
+            ],
+            "breedte": 328,
+            "kanteling": 12,
+            "draaiing": 0,
+            "hoogte": 0.3199
+          },
+          "duur": 1.19,
+          "eerder": 0.35,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM10",
+              "CAM11",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Belarus border",
+              "Chernihiv",
+              "NEXT TRUCE: 5 JAN",
+              "Prisoners freed on 30 and 31 Dec 700 to Ukraine",
+              "Prisoners freed on 30 and 31 Dec 700 to Russia"
+            ],
+            "erbij": [
+              "Ukraine"
+            ],
+            "kader": [
+              44,
+              289,
+              1000,
+              940
+            ],
+            "oordeel": 0.75,
+            "reden": "Belarus border, Chernihiv, NEXT TRUCE: 5 JAN, Prisoners freed on 30 and 31 Dec 700 to Ukraine in de vrije ruimte naast video, 330 kilometer breed",
+            "meldingen": [
+              "er was geen ruimte voor alles, dus Ukraine telt niet mee in de uitsnede"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "bronnenGeraadpleegd": "2027-01-01, 21:30 Nederlandse tijd"
+}
