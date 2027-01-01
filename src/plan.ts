@@ -71,7 +71,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
         const nagekeken = nodig.every((b) => !beelden[b.beeld]?.versie || beelden[b.beeld].versie === b.uitsnedeVoor);
         const zonder = {...v, effecten: v.effecten.filter((e) => !('doel' in e && ('punt' in e.doel || 'vak' in e.doel)) || e.soort === 'duw')};
         const toon = (nagekeken ? v : (v.soort === 'foto' || v.soort === 'video') && v.naar ? {...zonder, naar: {...v.naar, kring: undefined}} : zonder) as Visual;
-        return {v: toon, van: !i && aflevering.intro?.direct && v.bij === 'begin' ? -8 : Math.max(opent(v, 8), schoon && !opening ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
+        return {v: toon, van: !i && aflevering.intro?.direct && !aflevering.intro.opening && v.bij === 'begin' ? -8 : Math.max(opent(v, 8), schoon && !opening ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
       }),
       effecten: s.effecten.map((e) => ({...e, van: Math.max(op(e.bij) - frame(e.eerder), eersteStart(tijdlijn, i)), tot: binnen(e.tot ? op(e.tot) : eindVenster)})),
       geo: geoOpKlok(aflevering, tijdlijn, i),
@@ -114,7 +114,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
       }),
     };
   });
-  return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: verhaal ? [] : maakOndertitels(tijdlijn), woorden: verhaal ? maakWoordgroepen(aflevering.scenes, tijdlijn) : [], volgVan: aflevering.volg ? frame(volgMoment(aflevering, tijdlijn)) : NOOIT,
+  return {formaat: aflevering.formaat, camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: verhaal ? [] : maakOndertitels(tijdlijn), woorden: verhaal ? maakWoordgroepen(aflevering.scenes, tijdlijn) : [], volgVan: aflevering.volg ? frame(volgMoment(aflevering, tijdlijn)) : NOOIT,
     koppen: kopkaarten(aflevering, tijdlijn), introTot: aflevering.intro ? frame(tijdlijn.scenes[0].begin) : 0, knopVan: aflevering.outro ? frame(zoekMoment(tijdlijn.scenes.at(-1)!, aflevering.outro.knopBij)) : NOOIT,
     tekens: aflevering.scenes.flatMap((s, i) => s.tekens.map((t) => ({...t, van: frame(zoekMoment(tijdlijn.scenes[i], t.bij) - t.eerder), tot: frame(t.tot ? zoekMoment(tijdlijn.scenes[i], t.tot) : tijdlijn.scenes[i].eind) - (schoon && !t.tot && i < aflevering.scenes.length - 1 ? VOOR_WISSEL : 0)}))), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
 };

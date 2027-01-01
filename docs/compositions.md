@@ -4,7 +4,7 @@ Een visual bepaalt wat je ziet, een effect waar je naar kijkt en een compositie 
 
 Claude kiest de compositie zelf en legt de keuze met een reden vast in het afleveringsbestand. De render kiest nooit iets. Een visual zonder `compositie` staat op de vaste plek van vóór fase 2A.5, zodat eerdere afleveringen gelijk blijven.
 
-## De veertien composities
+## De vijftien composities
 
 `node scripts/composities.ts` zet ze op één blad en met `--film` achter elkaar. `--lijst` toont per compositie welke van de 36 visuals erin kunnen.
 
@@ -24,6 +24,7 @@ Claude kiest de compositie zelf en legt de keuze met een reden vast in het aflev
 | C12 | Hero object | `voorwerp` | het nieuws om een voorwerp of toestel draait | hetzelfde voorwerp al op de kaart staat | Object | Geen |
 | C13 | Compact video | `compact` | de kaart nu het verhaal vertelt en het nieuwsbeeld door mag lopen | het beeld zelf het nieuws is | Foto, video | Geen |
 | C14 | Vertical video | `staand` | je telefoonbeeld of ander staand beeld van de gebeurtenis hebt | het beeld liggend is | Foto, video | Geen |
+| C15 | News window | `venster` | er echt nieuwsbeeld is. Verplicht voor elke clip vanaf versie 3 van het format. Zonder `maat` en `plek` staat hij op 72 procent, middenonder | het geen video is | Video | Geen |
 
 Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combinatie die niet kan, wordt al bij het lezen van het bestand geweigerd, met een lijst van composities die wel kunnen.
 
@@ -55,6 +56,7 @@ Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combi
 | `spiegel` | Links en rechts omgedraaid |
 | `waarom` | Waarom deze plek en maat, ook ten opzichte van de kaart |
 | `dan` | Hooguit vier volgende plekken, elk op een gesproken woord en met een reden |
+| `uitzondering` | Alleen bij `venster`: waarom dit venster vaker beweegt of verspringt dan het format toestaat |
 | `magBedekken` | Namen op de kaart die bewust achter de visual verdwijnen |
 | `samen` | Op de tweede visual. Hij schuift aan in het tweede vak van de hoofdvisual en beweegt daarna mee |
 
@@ -104,7 +106,7 @@ Beantwoord per inhoudelijk moment deze vragen. De productie staat in de skill.
 9. Moet de compositie op een woord veranderen? Alleen als het onderwerp verschuift, zoals van een persoon naar zijn uitspraak.
 10. Hoe sluit dit aan op de vorige en de volgende compositie?
 
-Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats veranderen. Gaat de volgende zin over iets anders, haal het dan weg. Staat dezelfde compositie drie keer achter elkaar of is ze meer dan de helft van alle plekken, dan stelt het overzicht een vraag. Een passende herhaling is beter dan afwisseling om de afwisseling.
+Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats veranderen. Gaat de volgende zin over iets anders, haal het dan weg. Staat dezelfde compositie drie keer achter elkaar of is ze meer dan de helft van alle plekken, dan stelt het overzicht een vraag. Een passende herhaling is beter dan afwisseling om de afwisseling. Voor `venster` geldt het omgekeerde. Dat blijft juist zo veel mogelijk op dezelfde plek en in dezelfde maat, en telt hier niet mee. De regels staan in `docs/visual-direction.md` onder Vensters.
 
 ## Voorbeelden om van te leren
 
@@ -160,6 +162,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | C04 | `2026-12-30-wereldweek`, de roeiboot in Asunción en de vrijgelaten krijgsgevangene | Ja |
 | C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3`. Ook in `2026-12-17-wereldweek`, met zes keer `compact` en drie keer `staand` | Nee |
 | C10 | `2026-12-31-wereldweek-mvp3`, de boot in Asunción met het aantal gezinnen, in NOS | Ja |
+| C15 | `2026-12-17-wereldweek-mvp5`, met vier maten en drie plekken, liggend, vierkant en staand. `2026-12-17-wereldweek-mvp5-1`, met de maten van versie 4, de titelbalk en één venster per reeks | Nee |
 | C05, C09, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
 In Default zijn de composities met tests doorgerekend en in de demonstratie bekeken, maar nog niet in een aflevering gebruikt.

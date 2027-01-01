@@ -69,8 +69,8 @@ Een kijker moet voelen dat dit een aflevering van de serie is, dat een verhaal a
 
 | Deel | Wat je ziet en hoort | Duur | In het bestand |
 | --- | --- | --- | --- |
-| Intro | **Bij de weekaflevering vanaf formaat 2 de directe opening, zie De eerste seconden in `docs/format.md`.** Anders: de serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | Weekaflevering 1,7 seconde (`aanloop`), daarna een vlucht van 1,4 seconde | `intro` |
-| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera over de hele bol naar de nieuwe plek. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | Weekaflevering een halve seconde rust en 1,5 tot 2 seconden vlucht, vanzelf uit de afstand | `wissel` bij elk bericht |
+| Intro | **Bij de weekaflevering vanaf formaat 3 de draaiende wereldbol met de serietitel, zie De opening in `docs/visual-direction.md`.** Formaat 2 had de directe opening. Anders: de serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | Weekaflevering 1,7 seconde (`aanloop`), daarna een vlucht van 1,4 seconde | `intro` |
+| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera naar de nieuwe plek, vanaf formaat 3 met een `soort` die bij de afstand past. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | Weekaflevering een halve seconde rust en 1,5 tot 2 seconden vlucht, vanzelf uit de afstand | `wissel` bij elk bericht |
 | Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Weekaflevering 3 tot 4,5 seconden | `outro` en `volg` |
 
 - **De getallen van de weekaflevering** staan in `config/format.json`. De camera komt daar altijd aan als de stem begint, wat je ook als `duur` bij de eerste stand invult. Een andere aflevering gebruikt `aanloop` 2, `uitloop` 1.3 en een vlucht van 1,5 seconde of meer.
@@ -86,7 +86,7 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 - Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Zo breekt de ondertitel een getal nooit in tweeën.
 - Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
-- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 180 tot 200 woorden, 35 tot 60 per stuk.
+- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 190 tot 225 woorden, 35 tot 70 per stuk. De landen en partijen horen daarbij, zie Te volgen zonder beeld in `docs/editorial.md`.
 - Eén tot drie korte zinnen per bericht, en in de weekaflevering vier tot zes. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
 - Verbind berichten waar dat klopt, met And of The same group. Verzin geen verband.
 - Is iets niet bewezen, dan zegt de zin wie het beweert. Investigators say, allegedly, as a suspect.
@@ -119,7 +119,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Een plek die in de tijd is veranderd | Twee luchtfoto's van dezelfde plek, waarvan de nieuwe over de oude schuift. Zet datum en maker erbij met `voor`, `na` en `credit`, en `heel` aan zodat er nooit een halve datum staat | `luchtfoto` met `onthulBij` |
 | Lokval, darts, front, treinen, een echt gebouw | De eerdere animaties | `val`, `dartbord`, `front`, `route`, `gebouwen` |
 
-**Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, auto, politieauto, trein, doos, munt, chip en bal.
+**Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, bus, auto, politieauto, trein, doos, munt, chip en bal.
 
 - `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep.
 - **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.

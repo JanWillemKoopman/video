@@ -55,7 +55,7 @@ export const maakVisuals = (plan: Plan, metVensters: boolean): Getoond[] => {
   const rij = [...plan.scenes.flatMap((s) => s.visuals.map((v): Getoond => ({...v, scene: s.id, anker: v.v.anker}))), ...(metVensters ? uitVensters(plan) : [])].sort((a, b) => a.van - b.van);
   // Een visual uit een later bericht mag er nooit tegelijk staan met de vorige, dus de vorige wijkt.
   const op = zetOpRij(rij, (h) => h.v.samen, RUST).map((h) => ({...h, tot: Math.min(h.tot, plan.volgVan)}));
-  return maakBanen(op, (h, m) => h.op[m]).map((h) => {
+  return maakBanen(op, (h, m) => h.op[m], plan.formaat).map((h) => {
     const gast = h.v.samen ? op[h.gast!].v : undefined;
     return {...h, naast: gast?.soort === 'portret' && ((h.v.soort === 'quote' && h.v.spreker === gast.naam) || (h.v.soort === 'post' && h.v.auteur === gast.naam))};
   }).filter((h) => h.tot > h.van);

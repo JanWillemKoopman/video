@@ -53,9 +53,11 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
       voeg(landVan(atlas, eerste.plaats), begin, eind, {naam: true, vlag: true});
       rij.sort((a, b) => a.van - b.van);
     }
-    // Het hoofdland blijft het onderwerp tot het einde, tenzij er daarna een ander land genoemd wordt.
+    // Het hoofdland blijft het onderwerp tot het einde, tenzij er daarna een ander land genoemd wordt. Vanaf versie 3 van het
+    // format mag een bericht zelf zeggen wanneer de kleur dooft, want ook dat kan iets vertellen.
     const hoofd = rij[0];
-    if (hoofd && !rij.some((n) => n.van >= hoofd.tot - 5)) hoofd.tot = eind;
+    const dooft = (aflevering.formaat ?? 0) >= 3 && aflevering.scenes[i].uitlichten.some((u) => u.tot && u.tot !== 'eind');
+    if (hoofd && !dooft && !rij.some((n) => n.van >= hoofd.tot - 5)) hoofd.tot = eind;
     const codes = [...new Set(rij.map((n) => n.code))];
     for (const n of rij) n.rol = codes.indexOf(n.code) === 0 || sterren.length ? 'hoofd' : 'tweede';
     const unie = [...sterren.map((o) => [o.van, Math.min(o.tot, eind)]), ...(brussel ? [[begin, eind]] : [])];

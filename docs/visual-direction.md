@@ -1,0 +1,184 @@
+# Visuele regie
+
+Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 5 van het format, met dezelfde vensters en opening als versie 4. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
+
+## Wie doet wat
+
+| Onderdeel | Taak |
+| --- | --- |
+| Wereldkaart | Vertelt het verhaal: waar, hoe en waarheen |
+| Video | Laat zien wat er echt gebeurt |
+| Animatie op de kaart | Legt uit hoe het gebeurt of hoe groot het is |
+| Stem | Zegt waarom het ertoe doet |
+| Origineel geluid en uitspraken | Maken het echt |
+| Grafiek, citaat en artikel | Maken één gegeven of uitspraak duidelijk |
+
+**De kaart is levendig en de compositie is rustig.** De energie komt uit het nieuwsbeeld, de gebeurtenissen op de kaart, het eigen geluid en de uitspraken. Ze komt niet uit vensters die schuiven en groeien.
+
+De kaart is geen achtergrond. Zet in gedachten het geluid uit. Begrijpt een kijker dan nog waar het is en wat er verandert, dan klopt de regie.
+
+## De opening
+
+De film opent met de wereldbol. Dit vervangt de opening met direct een videovenster, die de gebruiker na MVP 4 hinderlijk vond.
+
+- **De eerste twee seconden blijven vrij** van video, foto, portret, artikel en informatiekaart. De waarde staat in `vensterVrij` en de render stopt als iets eerder komt.
+- De bol draait al op het eerste frame, met de serietitel en de periode erboven.
+- De titel maakt plaats voordat de kop van het eerste bericht komt. De eerste clip komt pas als de plek te zien is.
+- De eerste zin is meteen nieuws. Er is geen begroeting en geen inleiding.
+- Kies het begin van de eerste clip zo dat zijn sterkste moment na de opening valt.
+
+De gebruiker koos op 1 januari 2027 definitief voor deze opening, `titel`. `scripts/nieuw.ts` zet haar neer en het format laat geen andere toe. Maak geen nieuwe varianten.
+
+| Wanneer | Wat je ziet |
+| --- | --- |
+| 0,0 s | De draaiende bol met de serietitel groot en de periode in een rode strook |
+| 0,9 s | De camera vertrekt naar het eerste bericht |
+| 1,35 s | De stem begint met de eerste nieuwszin |
+| 1,75 s | De titel maakt plaats, de kop van het eerste bericht volgt op 2,05 s |
+| 2,7 s | De camera is er |
+| 3,0 s | Op zijn vroegst de eerste clip |
+
+Er staan geen genummerde punten op de bol. De openingen `snel` en `punten` horen bij versie 3 van het format en blijven alleen bestaan om die film te kunnen renderen.
+
+Het openen van de aflevering wisselt dus niet meer van vorm. **De eerste zin wel.** Lees de eerste zin van de vorige drie afleveringen terug en herhaal hem niet.
+
+## Drie rollen van de kaart
+
+Leg per passage vast welke rol de kaart heeft. Het streven is een richting, de inhoud beslist.
+
+| `kaartrol` | Wat er gebeurt | Streven |
+| --- | --- | --- |
+| `context` | Het beeld of de uitspraak krijgt de aandacht. De kaart wijst rustig de plek aan | 45% |
+| `steun` | Kaart en beeld vertellen tegelijk. Een brandend schip met zijn vaarweg, een wrak met de plek van de fabriek | 35% |
+| `hoofdrol` | De video is weg of klein. De kaart legt het zelf uit | 20% |
+
+## Het regieplan
+
+Elk bericht heeft vóór de stem een `regieplan` met twee tot vijf regels. Het is een hulpmiddel en geen verslag, dus houd het kort.
+
+```json
+{"bij": "About a fifth", "kijker": "Waarom de hele wereld hierop let", "blik": "kaart", "kaartrol": "hoofdrol",
+ "bron": "AP van 18 maart 2026. De vaarweg is door ons berekend over water"}
+```
+
+Loop per passage deze vragen na. Alleen de antwoorden die niet uit het bestand blijken, schrijf je op.
+
+1. Wat zegt de stem, en wat moet de kijker nu begrijpen?
+2. Waar kijkt hij naar? Dat is er altijd één.
+3. Welke rol heeft de kaart, en legt een animatie iets uit?
+4. Is er echt beeld, hoe groot moet het zijn en waar staat het?
+5. Is er geluid of een uitspraak die meer zegt dan de stem?
+6. Welke bron draagt dit beeld of deze beweging?
+
+## Vensters
+
+**De inhoud van het videovenster mag regelmatig veranderen. Het videovenster zelf blijft zoveel mogelijk op zijn plaats.** Dit is de belangrijkste regel van dit hoofdstuk. De kijker hoeft dan nooit te zoeken waar het nieuwsbeeld staat.
+
+Elke clip staat in compositie `venster` met een `waarom`. Laat `maat` en `plek` weg en hij krijgt vanzelf de gewone, `standard` en `middenonder`.
+
+| `maat` | Breedte | Waarvoor |
+| --- | --- | --- |
+| `standard` | 72% | Gewoon nieuwsbeeld. Dit is de eerste keuze |
+| `compact` | 62% | Alleen als het gewone venster te veel van de kaart bedekt die er nu toe doet |
+| `large` | 82% | Een indrukwekkende gebeurtenis, een gezicht dat ertoe doet, een interview of detail |
+| `hero` | 90% | Een uitzonderlijk moment dat de ruimte aantoonbaar nodig heeft |
+
+Liggend beeld wordt niet smaller dan 60 procent. Het gemiddelde ligt liefst tussen 70 en 75 procent. Er is geen verdeling om te halen.
+
+**Staand en vierkant beeld** krijgt hetzelfde oppervlak als liggend beeld van die maat en wordt hooguit 42 procent van het scherm hoog. Kijk op telefoonformaat of het onderwerp groot genoeg is.
+
+### Eén venster per reeks
+
+- Volgen clips elkaar op, zet ze dan in `knippen` van de eerste. Het beeld wisselt met een gewone snede en titel, datum en bron wisselen mee. Alle clips in die reeks krijgen de vorm van de eerste liggende.
+- Kies per bericht één maat en één plek. Een nieuwe zin, een nieuwe clip of een paar seconden later is geen reden om die te veranderen.
+- Het venster mag weg als de kaart, een artikel, een portret of een grafiek het overneemt. Komt het daarna terug, zet het dan liefst op dezelfde plek.
+- Met `dan` verandert een venster bewegend van maat of plek. Dat mag hooguit één keer per bericht en alleen als de kijker er iets aan heeft. Goede redenen zijn een detail dat anders niet te zien is, een gezicht dat ruimte verdient, of een cijfer waarvoor plek nodig is.
+- Bedekt het venster de plek waar het om gaat, kijk dan eerst of een andere uitsnede van de kaart dat oplost. Schuif pas daarna het venster opzij, naar `linksonder`, `rechtsonder`, `links` of `rechts`.
+
+De render stopt op meer dan één bewegende wissel per bericht, op hetzelfde venster dat direct opnieuw opent en op een clip die direct na een andere in een ander venster komt. Alleen een andere beeldverhouding mag dat. Is een afwijking echt beter, schrijf dan in `uitzondering` van de compositie wat de kijker eraan heeft.
+
+### De titelbalk
+
+Boven het beeld staat een smalle balk met links de titel en rechts CONCEPT zolang het beeld niet is vrijgegeven. Onder in het beeld staan alleen de datum en de maker. Zo blijft het beeld zelf vrij en zie je bij elk fragment apart of er nog toestemming nodig is. Maak een tekst nooit kleiner om hem passend te krijgen, maar kort hem in.
+
+## Wat de kaart laat gebeuren
+
+Zoek per bericht naar twee tot vier animaties die iets uitleggen, en per aflevering naar één tot drie grotere uitlegmomenten. Haal het aantal nooit met versiering. Minder is beter dan een beweging zonder betekenis.
+
+Een animatie telt als hij antwoord geeft op waar, wat, hoe, hoe groot, waarheen, wat er verandert of wie het raakt. Een vlucht van de camera, een plaatsnaam, een cirkel, een stempel en een rood land tellen niet.
+
+| Het nieuws gaat over | Kijk eerst naar |
+| --- | --- |
+| Een aantal mensen of dingen | `eenheden` met een stempel die zegt waar één teken voor staat |
+| Een aanval of ontploffing | `aanval`, `knal`, `bouwsel`. Laat de raket pas vlak bij de plek verschijnen als de route niet bekend is |
+| Scheepvaart of handel | `reis` over water, `stromen` als er cijfers zijn, `eenheden` met `tanker` |
+| Een verbinding die ontstaat of breekt | `boog` met `breekBij`, samen met `duo` |
+| Een ramp of verandering op de grond | `satelliet` met twee datums. Gebruik `"overgang": "schuif"` als de opnamen van dezelfde satelliet zijn en precies op elkaar liggen, zonder venster erbovenop |
+| Natuurgeweld | `stormbaan`, `weerfront`, `ontwikkeling`, `beving` of `vulkaan`, met meting, verwachting en uitleg uit elkaar |
+| Cijfers per land | `waarden`, met een grafiek uit hetzelfde blok `gegevens` |
+| Een onderwerp dat verschuift | Laat de kleur van het vorige land doven met `tot` in `uitlichten`. Een land met een grote naam houdt zijn kleur |
+
+Een laag die rood blijft na het einde van het verhaal, vertelt iets verkeerds. Zet daarom bij `uitlichten`, `zone` en `knal` altijd een `tot` als het nieuws verandert.
+
+**Van bovenaf is een bus een streepje.** Zet voorwerpen en gebouwen op een schuine kaart met een `kanteling` van 25 tot 50, anders herkent niemand ze. Bekijk ze op telefoonformaat.
+
+## Rust
+
+| Nu in beeld | Wie de aandacht krijgt | Wat stil blijft |
+| --- | --- | --- |
+| Een uitspraak | De persoon | Het venster en de kaart, zonder extra animatie |
+| Uitleg op de kaart | De kaart, liefst zonder venster | De camera, zodra alles in beeld staat |
+| Een indrukwekkende clip | De clip | De kaart wijst alleen de plek aan |
+| Een grafiek | De grafiek | De camera en de plek van de grafiek |
+
+- Eén ding vraagt de aandacht en hooguit één ding beweegt erbij.
+- **Twee spektakels komen na elkaar.** Laat een klap op de kaart eerst zien en het echte beeld ervan een halve tot hele seconde later.
+- Achter een uitspraak die raakt, beweegt verder niets. Dat zijn de stille momenten die het format mag hebben.
+- Geen camerabeweging terwijl de kijker een grafiek leest.
+- Een naam of getal blijft staan tot hij rustig gelezen is. `src/ritme.ts` rekent dat na.
+
+## Overgangen
+
+`wissel.soort` zegt hoe de camera gaat. Kies hem bij de afstand en de toon.
+
+| `soort` | Beweging | Past bij |
+| --- | --- | --- |
+| `bol` | Helemaal uit tot de hele aarde | Een ander werelddeel |
+| `uit` | Uitzoomen tot beide plekken te zien zijn en weer in | Een sprong binnen een deel van de wereld |
+| `streek` | Laag over de kaart | Een plek tot 4500 kilometer verder |
+| `rustig` | Traag en zonder geluid | Na een zwaar einde |
+
+Elke soort heeft zijn eigen duur en geluid. Drie keer dezelfde soort achter elkaar mag niet, en een lage vlucht over te grote afstand ook niet. De render weigert dat.
+
+Een overgang die vanuit een schip of route naar het volgende bericht gaat, kan alleen als er echt een verband is. Daar is nog geen vorm voor.
+
+## De bibliotheken gebruiken
+
+In de drie afleveringen van MVP 4 kwamen 6 van de 36 visuals en 2 van de 17 effecten voor. De oorzaak was gewoonte en niet de techniek. Loop daarom vóór de stem per bericht de tabellen in `docs/visuals.md` en `docs/map-effects.md` na, met deze drie vragen.
+
+- Praten twee mensen langs elkaar heen of tegen elkaar? Kijk naar `duo`, `quote` en een eigen uitspraak.
+- Zegt de stem een verhouding of verandering? Kijk naar `aandeel`, `groei`, `versus` en `tijdlijn`.
+- Staat er iets op papier? Laat het `artikel` of document zien met `stift` op de woorden waar het om gaat.
+
+Gebruik niets omdat het er is. Een aflevering met vier soorten die kloppen is beter dan een met tien.
+
+## Wat eerlijk blijft
+
+- Verzin geen route, vertrekpunt, aantal, wapen of inslagplek. Weet je alleen de stad, wijs dan de stad aan.
+- Een eigen berekening, schets of verhouding staat zo in beeld, zoals `Schematic route` of `1 bus icon ≈ 100 people`.
+- Een bewering krijgt de naam van wie haar doet, ook op de kaart.
+- Schepen varen over water. `scripts/geodata.py zeeroute` rekent de weg uit en weigert land.
+- Kaart en grafiek lezen hetzelfde blok `gegevens`.
+- Twee beelden na elkaar suggereren een verband. Klopt dat niet, zet dan de kaart ertussen.
+
+## Controle
+
+`node scripts/regie.ts <naam>` meet breedte en oppervlak van de video, de tijd per maat, de rollen van de kaart, de kaartanimaties en de afwisseling. Hij telt ook hoe vaak het venster echt beweegt, los van gewone sneden. Met meer namen vergelijk je films met dezelfde maat, en met `--momenten` krijg je elke kaartanimatie met tijdcode.
+
+`tests/regie.test.ts` bewaakt de opening, de maten, het regieplan en de overgangen, en dat eerdere afleveringen gelijk blijven. De render stopt op een venster in de eerste twee seconden, een onrustig venster, een clip buiten `venster`, een ontbrekend regieplan en drie gelijke overgangen.
+
+Kijk daarna zelf. De meting ziet niet of een fabriek herkenbaar is, of een gezicht onder een naambalk verdwijnt en of een beeld raakt. Bekijk de film op 360 bij 640 pixels en zet bij elk beeld de vraag waar je oog heen gaat.
+
+## Teststatus
+
+Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.

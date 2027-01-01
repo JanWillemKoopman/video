@@ -27,7 +27,7 @@ const WATER = 30;
 const BRUG = 60;
 const PAST: Record<GeoVan<'reis'>['wijze'], Voertuig[]> = {
   vlucht: ['jet', 'vliegtuig', 'drone', 'helikopter', 'raket', 'doos', 'munt'], zee: ['schip', 'tanker', 'doos', 'munt'],
-  land: ['tank', 'vrachtwagen', 'auto', 'politieauto', 'trein', 'doos', 'munt'], verbinding: [],
+  land: ['tank', 'vrachtwagen', 'bus', 'auto', 'politieauto', 'trein', 'doos', 'munt'], verbinding: [],
 };
 
 /** Zoekt het land onder een plek. Alleen landen waarvan het vak klopt worden echt nagerekend. */

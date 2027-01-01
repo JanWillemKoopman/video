@@ -29,7 +29,7 @@ Ga per zin deze vragen af en stop bij de eerste die beslist. Begin bij de inhoud
 | Iets steeg of daalde | `groei` bij twee momenten, `trend` bij drie of meer | Geeft de bron alleen een percentage, gebruik dan `procent` |
 | Twee dingen verschillen | `versus`, bij oppervlakte `schaal` | Zelfde eenheid en zelfde periode |
 | Wie heeft het meest | `ranglijst`, bij stijgers en dalers `positie` | |
-| Een deel van een geheel | `aandeel` bij mensen, `ring` bij delen die samen kloppen | |
+| Een deel van een geheel | `aandeel` bij mensen of losse dingen, met `teken` een poppetje of een vat, `ring` bij delen die samen kloppen | |
 | Waar geld heen gaat | `geldstromen`, bij een begroting die verandert `waterval` | De delen moeten samen het totaal zijn |
 | Hoe ver iets reikt | `bereik` | Er komt ook een echte cirkel op de kaart |
 | Wie bij wie hoort | `netwerk` | Alleen relaties die een bron bevestigt |
@@ -47,7 +47,7 @@ Vraag je bij elke zin eerst af of de kaart het zelf kan. Dat kan sinds fase 2B v
 
 - Echt nieuwsbeeld gaat voor, zie `docs/video-first.md`. Een bericht heeft meestal twee of drie visuals naast zijn video. Meer kan als de zinnen echt verschillende dingen vertellen. Sneden met `knippen` tellen als één visual.
 - Hooguit vier getallen in de hele film. De kijker onthoudt er één of twee.
-- `groot` mag één keer per bericht, op het sterkste nieuwsbeeld.
+- Een clip staat vanaf versie 3 van het format in compositie `venster` met een `maat`, zie `docs/visual-direction.md`. `groot` hoort bij eerdere afleveringen.
 - Wissel op het woord waar de inhoud wisselt. Geef onderdelen een eigen `bij`, zoals elk land in `geldstromen` op zijn naam. Dan bouwt de visual mee met de stem.
 - Tussen twee visuals is er altijd even alleen kaart. Dat regelt `src/visuals/plan.ts`.
 
@@ -142,7 +142,7 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 | 1 | video | de clip niets van de gebeurtenis zelf laat zien | `groot`, `naar`, `bronGeluid` | foto, stil | aflevering |
 | 2 | foto | de foto alleen het onderwerp vult | `groot`, `bijschrift`, `naar` | foto, voorna | aflevering |
 | 3 | portret | de stem het over iemand anders heeft | `focus`, `zoom` | uitknip | aflevering |
-| 4 | duo | de twee niet echt tegenover elkaar staan | `focus`, `zoom` | geen | voorbeelddata |
+| 4 | duo | de twee niet echt tegenover elkaar staan | `focus`, `zoom` | geen | aflevering |
 | 5 | quote | het citaat alleen herhaalt wat de stem zegt | `vorm`, `beeld`, `markeer` | tekst, uitknip | aflevering |
 | 6 | object | een foto het beter laat zien | `vorm`, `beeld`, `kleur` | deel | voorbeelddata |
 | 7 | post | de post alleen een aanleiding is | `beeld`, `account`, `tijd` | tekst, citaat | aflevering |
@@ -156,7 +156,7 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 | 15 | trend | er minder dan drie meetpunten zijn | `maat`, `bij` per punt | deel | demonstratie |
 | 16 | versus | de eenheid of periode verschilt | `maat` | deel | voorbeelddata |
 | 17 | ranglijst | de lijst niet volledig is en dat niet erbij staat | `volgorde` | deel | aflevering |
-| 18 | aandeel | het niet om mensen of losse dingen gaat | geen | geen | voorbeelddata |
+| 18 | aandeel | het niet om mensen of losse dingen gaat | `teken` | geen | aflevering |
 | 19 | reisroute | de kaart de reis al laat zien | `nu` | geen | voorbeelddata |
 | 20 | omleiding | de reistijden niet uit een bron komen | `dicht` | geen | voorbeelddata |
 | 21 | bereik | bereik afhangt van iets dat onbekend is | tot drie ringen | geen | voorbeelddata |

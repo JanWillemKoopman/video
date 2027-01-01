@@ -1,6 +1,6 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws in ongeveer 85 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, het liefst in 85 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
 ---
 
 # Nieuwe aflevering
@@ -14,9 +14,9 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
 | 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
-| 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat |
+| 4. Script en kaart samen | Per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat. Bij de weekaflevering ook een `regieplan` per bericht, volgens `docs/visual-direction.md` |
 | 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
-| 6. Stem | Gemeten woordtijden, hooguit 75 seconden, of 80 tot 90 bij de weekaflevering |
+| 6. Stem | Gemeten woordtijden, hooguit 75 seconden. Bij de weekaflevering het liefst 85 tot 90 en gewoon 80 tot 95, zie Duur in `docs/format.md` |
 | 7. Montage | Alles op zijn woord, zonder stilstand |
 | 8. Controle en conceptversie | Film, kijkblad, beeldverslag en vastgelegde stem |
 | 9. Beeld vrijgeven | Publicatieversie van dezelfde editie |
@@ -168,10 +168,11 @@ Schrijf nooit eerst de hele tekst om er daarna beeld bij te zoeken. Werk per zin
    jq -r 'select(.werkwijze == 3 and .soort == "nieuws") | .datum as $d | .scenes[] | [$d, .id, ([.objecten[] | .soort + ":" + (.vorm // "")] | unique | join(" "))] | @tsv' afleveringen/*.json | sort | tail -12
    ```
 
-3. Laat het gevolg van elke stap staan en laat de volgende erop doorbouwen. Geef een voorwerp alleen een `tot` als het verhaal echt verder gaat.
-4. Schrijf `zinnen` in het Engels, 185 tot 205 woorden voor de hele film. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
-5. Vul `verhaal` en `handeling` in. `kernclaim`, `verhaal` en `handeling` zijn voor de redactie en blijven Nederlands. Alles wat in beeld komt is Engels.
-6. Zoek de coördinaten van elke plek op. Haal alleen geodata op als de handeling dichterbij komt dan het gewone kaartbeeld aankan.
+3. **Weekaflevering.** Zoek per bericht twee tot vier animaties die iets uitleggen en schrijf het `regieplan`, allebei volgens `docs/visual-direction.md`. Houd één verhaallijn per bericht, zie `docs/editorial.md`.
+4. Laat het gevolg van elke stap staan en laat de volgende erop doorbouwen. Geef een voorwerp alleen een `tot` als het verhaal echt verder gaat.
+5. Schrijf `zinnen` in het Engels, met het aantal woorden uit De tekst in `docs/verhaal.md`. **Noem in de eerste of tweede zin van elk bericht het land en de partijen**, volgens Te volgen zonder beeld in `docs/editorial.md`. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
+6. Vul `verhaal` en `handeling` in. `kernclaim`, `verhaal` en `handeling` zijn voor de redactie en blijven Nederlands. Alles wat in beeld komt is Engels.
+7. Zoek de coördinaten van elke plek op. Haal alleen geodata op als de handeling dichterbij komt dan het gewone kaartbeeld aankan.
 
    ```bash
    pip install -r requirements-kaart.txt
@@ -196,7 +197,9 @@ Neem vier beslissingen en verwerk ze in het bestand.
 3. Waar mag de kijker zelf iets ontdekken, en is daar tijd voor?
 4. Speelt elke animatie op de kaart het nieuws na, en zijn de zes onderling echt anders? Het overzicht zet ze onder elkaar.
 
-Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Kort in de tekst in als de schatting boven de grens komt die het overzicht noemt. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
+Het overzicht noemt ook een laat of ontbrekend antwoord, zes keer hetzelfde gevoel, kreten, dubbele onderwerpen, gelijke openingen, een te lange tekst, bronnen uit eerdere edities en alles wat nog mist. Een melding is een vraag en geen verbod. Is de film te lang, schrap dan volgens Duur in `docs/format.md`.
+
+**Doe nu de toets Alleen luisteren** uit `docs/editorial.md` op de tekst uit `node scripts/gesproken.ts <naam>` en verbeter de zinnen die half of niet te volgen zijn. Zet de gekozen volgorde en de reden onderaan `redactie/<naam>.md`.
 
 ## 6. Stem
 
@@ -208,7 +211,7 @@ node scripts/stem.ts <naam>
 - De stem staat al in het bestand. Verander hem alleen als de gebruiker daarom vraagt, zie De stem in `docs/regie.md`. In een gewone dag- of weekaflevering zet dit script de standaard erin. In de weekaflevering staan `aanloop` en `uitloop` al goed. Gebruik anders 2 en 1.3.
 - Vul `intro`, `outro` en bij elk bericht `wissel` in volgens `docs/verhaal.md` onder Begin, wissel en eind. Zet bij de laatste nieuwszin `pauze` ongeveer 0.6 hoger dan `volg.eerder`, dus op 1.1 in de weekaflevering, zodat de gedachte af is voordat de outro komt.
 - Zet bij een sterk beeld een `rustpunt` en in de zin ervoor een `pauze` van 0.5 tot 1.3 seconde
-- Het script noemt de duur per bericht en stopt boven de grens. Schrap dan inhoud.
+- Het script noemt de duur per bericht. In een gewone aflevering stopt het boven 75 seconden. De weekaflevering krijgt boven 95 en 100 seconden alleen een melding, zie Duur in `docs/format.md`.
 - `node scripts/overzicht.ts <naam>` zet bij een weekaflevering elke gemeten tijd naast de richtlijn. Een LET OP mag blijven staan als het verhaal de tijd nodig heeft. Schrijf dan in de redactie waarom.
 - **Uitspraak.** Loop namen, plaatsen en vreemde woorden na tegen een woordenboek. Zet een verkeerde klank in `config/uitspraak-en.json` als het woord vaker terugkomt en anders in `uitspraak` van die zin. Schrijf hem zoals een Engelstalige hem zou lezen, of als klankschrift tussen dubbele haken, zoals `[[hˈuːθiːz]]` voor Houthis. Dat laatste is precies.
 - Meet daarna of de speelrichting terug te horen is, want je kunt zelf niet luisteren. Eindigt een vraag niet omhoog of hebben alle zinnen hetzelfde tempo, pas dan eerst de tekst aan.
@@ -234,8 +237,9 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Namen en getallen.** Hun plek kiest het systeem zelf, samen en vast voor de hele film. Verschuif niets met de hand. Meldt `scripts/camera.ts` of de render dat een naam of cijfer geen plek krijgt, bekijk dan `node scripts/labels.ts <naam>` en laat een ander label eerder ophouden, kies een andere compositie of haal een naam weg.
 - **Satellietbeeld.** Haal een gedateerd beeld op met `scripts/geodata.py opname`. Dat legt er vanzelf een ruimer beeld van dezelfde dag onder, zodat de vlucht erheen en terug natuurlijk overgaat in de kaart. Meer staat in `docs/camera.md`.
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
+- **Regie.** `node scripts/regie.ts <naam>` meet de maten van de vensters, de rollen van de kaart en de kaartanimaties. Lees het als hulp bij je oordeel en haal geen aantal met versiering.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
-- **Wissel.** De overgang tussen berichten gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
+- **Wissel.** Kies per overgang `soort` uit `bol`, `uit`, `streek` en `rustig`, zie Overgangen in `docs/visual-direction.md`. De rest gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
 - **Geografische effecten.** Kies ze vóór de tekst vaststaat, met de twaalf vragen onder Kiezen in `docs/map-effects.md`, en leg ze vast in `geo` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Zoek eerst de gegevens: de bron, de link, de peildatum en of het gemeten is. Zonder betrouwbare gegevens komt er geen effect.
   2. Zet cijfers één keer in `gegevens` en verwijs er vanuit `geo` en de visual naar.
@@ -245,7 +249,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Compositie.** Kies per hoofdvisual de plek en maat met de tien vragen onder Kiezen in `docs/compositions.md` en geef elke `visual` een `compositie` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
   1. Draai na de stem `node scripts/overzicht.ts <naam>`. Onderaan staat per visual waar hij kan staan en wat hij op de kaart zou bedekken.
   2. Beslis per zin of het beeld weggaat, blijft staan of van plaats verandert. Gaat de volgende zin over hetzelfde, laat het dan staan met `dan`.
-  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. Geef beeld van de gebeurtenis zelf `groot`, staand beeld `staand` en beeld naast een kaartverhaal `compact`. Draagt het beeld het nieuws, dan is `compact` te klein. Houd lange tekst en grafieken op `laag`.
+  3. Geef een hoofdpersoon `held` en daarna ruimte voor zijn woorden. **Elke clip staat in de weekaflevering in `venster`, standaard middenonder op 72 procent.** Clips die op elkaar volgen komen in `knippen`, zodat het venster stilstaat en alleen de inhoud wisselt. Kies per bericht één maat en één plek, en wijk alleen af met een reden uit `docs/visual-direction.md`. In een andere aflevering geef je beeld van de gebeurtenis zelf `groot`, staand beeld `staand` en beeld naast een kaartverhaal `compact`. Houd lange tekst en grafieken op `laag`.
   4. Draai `node scripts/camera.ts <naam>` na elke andere compositie. De camera zet het onderwerp zelf in de vrije ruimte.
   5. Bekijk stilstaande beelden vlak voor, tijdens en na elke verplaatsing.
 - **Luchtfoto's.** Zet `heel` aan als er datums bij staan.
@@ -272,6 +276,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
    python scripts/schermcontrole.py <naam>
    python scripts/beweging.py <naam>
    node scripts/beeldverdeling.ts <naam>
+   node scripts/regie.ts <naam> --momenten
    ```
 
 3. Controleer het geluid. Zonder render hoor en meet je het al met de eerste twee opdrachten, `controle.py` herhaalt de meting.
@@ -287,7 +292,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
    - Kan niemand een accent voor een geluid van de gebeurtenis zelf houden?
 
    Kun je niet luisteren, zeg dat dan bij de oplevering en noem de tijdcodes van de accenten, zodat de gebruiker ze kan beoordelen.
-4. Laat de eindredacteur de echte film en het kijkblad beoordelen met de controlevragen uit `docs/regie.md` en zet de antwoorden met tijdcodes in `redactie/<naam>.md`. Eerst zonder geluid met afgedekte kop en ondertitels, daarna met de woordtijden ernaast. Verbeter wat klopt.
+4. Doe de toets Alleen kijken en de journalistieke eindcontrole uit `docs/editorial.md` op de gerenderde film, en herhaal Alleen luisteren als de tekst nog veranderde, en zet de antwoorden in `redactie/<naam>.md`. Laat de eindredacteur de echte film en het kijkblad beoordelen met de controlevragen uit `docs/regie.md` en zet de antwoorden met tijdcodes in `redactie/<naam>.md`. Eerst zonder geluid met afgedekte kop en ondertitels, daarna met de woordtijden ernaast. Verbeter wat klopt.
 5. Verandert de tekst nog, draai dan `node scripts/stem.ts <naam>` opnieuw. Dat legt de nieuwe stem meteen vast.
 
 6. Werk de teststatus bij in `docs/visuals.md` en `docs/effects.md` als een vorm of effect voor het eerst in een aflevering zit. Leg een nieuwe afspraak met de gebruiker vast in het bestand waar die regel thuishoort.

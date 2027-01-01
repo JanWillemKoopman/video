@@ -25,7 +25,7 @@ let naam = bron;
 const a = JSON.parse(readFileSync(pad(bron), 'utf8'));
 if (a.taal !== 'en') throw new Error('De stemmen uit config/stemmen.json spreken Engels. Een Nederlandse aflevering houdt haar eigen stem.');
 const huidig = stemVan(a.stem);
-const oud = !a.stem && !a.intro?.direct && existsSync(`opname/${bron}/tijdlijn.json`);
+const oud = !a.stem && !a.intro?.direct && !a.intro?.opening && existsSync(`opname/${bron}/tijdlijn.json`);
 if (oud && !wens) throw new Error(`${bron} houdt haar eigen stem. Noem man of vrouw voor een nieuwe versie.`);
 const stem = wens || !a.stem ? kiesStem(wens) : huidig;
 const anders = stem !== undefined && stem !== huidig;

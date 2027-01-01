@@ -19,7 +19,8 @@ import {REGISTER, SOORTEN, keur, visualSchema, type Soort, type Visual} from '..
 import {maakOverzicht} from './bronnenlijst.ts';
 import {keuzefouten, leesBeelden} from './voorbereiden.ts';
 import {dagwoorden, satellietflits} from '../src/waakhond.ts';
-import {formaatVan, meetFormaat} from '../src/format.ts';
+import {luistervragen, toetsvragen} from './gesproken.ts';
+import {formaatVan, keurDuur, meetFormaat} from '../src/format.ts';
 import {filmdelen} from '../src/wissel.ts';
 import {maakSchat, wisselduur} from './schatting.ts';
 
@@ -51,7 +52,7 @@ const antwoorden = scenes.map((s, i) => {
   return gemeten ? zoekMoment(gemeten.scenes[i], woord) - gemeten.scenes[i].begin : (duren[i] * plek) / alles.length;
 });
 console.log(maakOverzicht(a, leesBeelden(naam, a.basis), duren, antwoorden));
-console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. De grens is ${MAXDUUR} s.\n`);
+console.log(`\nTotaal ${totaal.toFixed(1)} s, ${gemeten ? 'gemeten' : 'geschat'}. ${Number.isFinite(MAXDUUR) ? `De grens is ${MAXDUUR} s` : `Het liefst ${[vast!.duur.doel].flat().join(' tot ')} s, gewoon is ${vast!.duur.min} tot ${vast!.duur.max} s`}.\n`);
 
 /** De animaties op de kaart onder elkaar, zodat je ziet of ze het nieuws naspelen en onderling verschillen. */
 const acties = scenes.map((s) => [...new Set((s.objecten ?? []).filter((o) => ACTIES.includes(o.soort) || o.onthulBij).map((o) => o.soort).concat((s.geo ?? []).map((g) => `geo ${g.soort}`)))]);
@@ -124,6 +125,8 @@ scenes.forEach((s, i) => {
 });
 for (const f of keuzefouten(naam, a)) letOp.push(`${f[0].toUpperCase()}${f.slice(1)}.`);
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
+if ((a.formaat ?? 0) >= 5) letOp.push(...luistervragen(scenes), ...toetsvragen(naam, a.formaat));
+for (const regel of keurDuur(a as never, totaal)) letOp.push(regel.replace(/^LET OP /, ''));
 if (totaal > MAXDUUR) letOp.push('Te lang. Schrap inhoud bij het bericht dat het minst verliest.');
 const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undefined) => scenes.slice(1).forEach((s, i) => {
   if (van(s) && van(s) === van(scenes[i])) letOp.push(`Bericht ${i + 1} en ${i + 2} ${wat} ("${van(s)}"). Is dat bedoeld?`);

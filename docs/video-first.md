@@ -1,6 +1,6 @@
 # VIDEO FIRST
 
-Echt bewegend nieuwsbeeld draagt de film. De kaart legt uit waar het is, hoe het samenhangt en waarom het ertoe doet. Dit is sinds 31 december 2026 de vaste richtlijn van de gebruiker voor elke nieuwe aflevering.
+Elk bericht heeft echt bewegend nieuwsbeeld. De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt. Dit is sinds 31 december 2026 de vaste richtlijn van de gebruiker voor elke nieuwe aflevering.
 
 De kijker moet voelen dat hij naar een gemonteerde nieuwsproductie kijkt, met mensen, actie en gevolgen, en niet naar een kaart met plaatjes.
 
@@ -28,12 +28,14 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 | --- | --- |
 | Berichten met echte video | 4 van 4 |
 | Verschillende fragmenten per bericht | 2 tot 4, als ze er zijn |
-| Echte video als belangrijkste beeld | 55 tot 70 procent van de nieuwstijd |
+| Echte video in beeld | Meestal 55 tot 70 procent van de nieuwstijd |
 | Eerste nieuwsbeeld van een bericht | Binnen 3 seconden |
 
-`node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Een clip kleiner dan 13 procent van het scherm telt als zichtbaar, maar niet als belangrijkste beeld.
+`node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Vanaf versie 3 van het format telt elke clip die te zien is, want een klein venster is dan een bewuste keuze. Hoe groot hij staat, meet `node scripts/regie.ts` apart. In oudere afleveringen telt een clip kleiner dan 13 procent van het scherm niet als belangrijkste beeld.
 
 De gebruiker heeft deze waarden op 31 december 2026 bijgesteld, na de eerste aflevering met VIDEO FIRST. Het blijven richtlijnen. Een sterk bericht kan met minder video beter zijn.
+
+**Het percentage keurt nooit een film af.** Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt, zoals in `2026-12-17-wereldweek-mvp5-1` met 54 procent. Meer mag als het nieuwsbeeld uitzonderlijk sterk is. Voeg geen clip toe om een getal te halen.
 
 Haal je een waarde niet, schrijf dan in de redactie waarom. Vul het percentage nooit met beeld dat misleidt, niet klopt of niets toevoegt. Zit je erboven, controleer dan of de kaart nog genoeg uitlegt.
 
@@ -67,19 +69,15 @@ Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie h
 
 ## In beeld
 
-| Vorm | Breedte | Wanneer |
-| --- | --- | --- |
-| `groot` | 92 procent | Het sterkste beeld van een bericht. Mag in elk bericht één keer |
-| `laag` | 81 procent | Beeld en kaart zijn even belangrijk |
-| `staand` | 69 procent, tot de helft van de hoogte | Telefoonbeeld, gezichten, rook en andere hoge beelden |
-| `compact` | 61 procent | De kaart vertelt het verhaal en het beeld loopt door |
+Elke clip staat in compositie `venster`. De maten, de plekken en de vragen per clip staan in `docs/visual-direction.md` onder Vensters. Zonder keuze is dat 72 procent van de breedte, middenonder. Een andere maat of plek heeft een reden nodig.
 
+- **Veel video betekent niet dat hij groot is.** Lang te zien is iets anders dan groot in beeld. Te klein mag ook niet, want op een telefoon moeten gezichten en handelingen te herkennen zijn.
 - De kaart blijft rondom zichtbaar en de ondertitel blijft op zijn plek. Een video vult nooit het hele scherm en wordt geen vast vlak.
-- Zet `focus` op waar het gebeurt en bekijk of niemand wordt afgesneden.
-- **Geef beeld dat het nieuws draagt de ruimte.** Kies dan `groot`, `laag` of `staand`, en haal met `zoom` en `focus` het onderwerp dichterbij. `compact` is er voor het moment dat de kaart zelf iets belangrijks laat zien.
-- **Laat de kaart meedoen met wat het venster toont.** Een schip in beeld en zijn route op de kaart, een politicus en de landen die hij noemt, een overstroming en het gebied, een prijs en de weg van de goederen. Alleen een rood land achter een venster is te weinig als dat twee berichten na elkaar gebeurt. Kies uit `docs/map-effects.md` en `docs/verhaal.md`.
-- Een video mag met `dan` van plaats en maat veranderen en loopt dan door.
-- **Geef elk venster zijn eigen vorm.** Zet voor de stem alle vensters van de film onder elkaar. Staan er twee dezelfde na elkaar, of heeft één vorm meer dan een derde, kies dan opnieuw. De reden blijft inhoudelijk: groot voor het moment zelf en voor een gezicht, compact of naast de kaart als de plek het verhaal is, staand voor telefoonbeeld, `detail` en `kerncijfer` als één gegeven telt.
+- Zet `focus` op waar het gebeurt en bekijk of niemand wordt afgesneden. Haal met `zoom` het onderwerp dichterbij voordat je het venster groter maakt.
+- **Laat de kaart meedoen met wat het venster toont.** Een schip in beeld en zijn route op de kaart, een politicus en de landen die hij noemt, een overstroming en het gebied, een prijs en de weg van de goederen. Alleen een rood land achter een venster is te weinig als dat twee berichten na elkaar gebeurt.
+- **Het venster blijft staan en de inhoud wisselt.** Zet clips die op elkaar volgen in `knippen`. Alleen met een goede reden verandert een venster met `dan` één keer per bericht van maat of plek.
+
+Eerdere afleveringen gebruiken `groot` (92 procent), `laag` (81), `staand` (69) en `compact` (61). Die vormen blijven voor hen bestaan.
 
 **Snijden binnen één venster.** Met `knippen` op een `video` wisselt het beeld op een woord, zonder dat het venster weggaat. Zo voelt het als montage.
 
@@ -95,7 +93,7 @@ Hooguit drie sneden per venster. Elk fragment heeft zijn eigen titel, datum, `fo
 
 ## Montage
 
-- Begin waar het kan met beeld en stem tegelijk op de gebeurtenis. Zeg niet wat je al ziet, zeg wat je niet kunt zien.
+- Begin een bericht waar het kan met beeld en stem tegelijk op de gebeurtenis. De opening van de film is de uitzondering. Zeg niet wat je al ziet, zeg wat je niet kunt zien.
 - Laat een fragment meestal 2,5 tot 5 seconden lopen. Zonder snede of iets nieuws op de kaart is 5 seconden de grens, `src/ritme.ts` bewaakt dat.
 - Een lopende clip telt als beweging, dus de kaart hoeft er dan niet ook nog iets naast te doen. Laat haar liever rustig de plek aanwijzen.
 - Wissel af op inhoud: beeld, kaart, een tweede beeld, uitleg, een cijfer, terug naar beeld. Geef de vier berichten elk een andere opbouw. Drie sneden achter elkaar in het ene bericht vragen om één lang beeld in het andere.

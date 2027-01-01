@@ -10,6 +10,8 @@ import {beeldenVan, IS_GETAL} from './visuals/soorten.ts';
  */
 export const EFFECTEN = {
   woosh: {pad: 'geluid/woosh.wav', volume: 0.2},
+  veeg: {pad: 'geluid/veeg.wav', volume: 0.2},
+  diep: {pad: 'geluid/diep.wav', volume: 0.24},
   tik: {pad: 'geluid/tik.wav', volume: 0.3},
   puls: {pad: 'geluid/puls.wav', volume: 0.14},
 } as const;
@@ -75,8 +77,12 @@ export const keurUitspraken = (a: Aflevering, t: Tijdlijn, bronnen: Bronklank[],
 const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Bronklank[]): Accent[] => {
   const frame = (s: number) => Math.round(s * FPS);
   const rij: Accent[] = [];
-  const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * (soort === 'woosh' ? 0.55 : 0.8), pad: EFFECTEN[soort].pad});
-  for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) zet(a.scenes[v.scene].id, 'woosh', v.op, v.van);
+  const zet = (scene: string, soort: keyof typeof EFFECTEN, bij: string, s: number) => rij.push({scene, soort, bij, frame: Math.max(0, frame(s)), volume: EFFECTEN[soort].volume * (['woosh', 'veeg', 'diep'].includes(soort) ? 0.55 : 0.8), pad: EFFECTEN[soort].pad});
+  for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) {
+    // Elke soort vlucht klinkt anders, en na een zwaar einde blijft het stil.
+    const vlucht = a.scenes[v.scene].wissel?.soort;
+    if (vlucht !== 'rustig') zet(a.scenes[v.scene].id, vlucht === 'streek' ? 'veeg' : vlucht === 'uit' ? 'diep' : 'woosh', v.op, v.van);
+  }
   a.scenes.forEach((s, i) => {
     for (const k of s.kaartjes) zet(s.id, k.soort === 'headline' ? 'tik' : 'puls', k.bij, zoekMoment(tijdlijn.scenes[i], k.bij) - k.eerder);
     // De eerste visual van een bericht komt net na de camerawoosh en heeft geen eigen geluid nodig.

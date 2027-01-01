@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from beweging import band, stiltes
-from formaat import berichten, grens as grens_van
+from formaat import berichten, formaat, grens as grens_van, keur_duur
 from thema import lees
 
 BASIS = Path(__file__).resolve().parent.parent
@@ -55,12 +55,19 @@ toets((beeld["width"], beeld["height"]) == (1080, 1920), f"beeld {beeld['width']
 toets(beeld["avg_frame_rate"] == "30/1", f"framerate {beeld['avg_frame_rate']}")
 toets(abs(duur - tijdlijn["duur"]) < 0.1, f"duur {duur:.2f} s, voice-over {tijdlijn['duur']:.2f} s")
 if standaard:
-    toets(duur <= grens, f"hooguit {grens} seconden, namelijk {duur:.2f} s")
+    if grens:
+        toets(duur <= grens, f"hooguit {grens} seconden, namelijk {duur:.2f} s")
+    elif regel := keur_duur(aflevering, duur):
+        regels.append(f"     {regel}")
     eerste = tijdlijn["scenes"][0]["zinnen"][0]["begin"]
     if "intro" in aflevering:
         # Een korte serietitel, dan de vlucht. Het nieuws zelf moet er voor de vijfde seconde zijn.
         gesproken = tijdlijn["intro"]["zinnen"]
-        if aflevering["intro"].get("direct"):
+        if opening := aflevering["intro"].get("opening"):
+            vrij = tijdlijn["intro"].get("venster", 0)
+            toets(eerste <= 1.5, f"de stem begint na {eerste:.2f} s met het eerste bericht")
+            toets(vrij >= formaat(aflevering)["vensterVrij"], f"de wereldbol is {vrij:.1f} s vrij van vensters, opening {opening}")
+        elif aflevering["intro"].get("direct"):
             toets(eerste <= 1.5, f"de film opent meteen met nieuwsbeeld en de stem begint na {eerste:.2f} s")
         else:
             toets(gesproken and gesproken[0]["begin"] <= 0.6 and eerste <= 4.5, f"de stem noemt de serie na {gesproken[0]['begin'] if gesproken else 0:.2f} s en begint na {eerste:.2f} s met het nieuws")

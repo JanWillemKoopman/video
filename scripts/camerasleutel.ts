@@ -14,7 +14,8 @@ export const maatVan = (naam: string, a: Aflevering): Beelden => Object.fromEntr
 export const sleutelVan = (a: Aflevering, t: Tijdlijn, beelden: Beelden, geo: Bestanden): string => {
   const gebruikt = new Set(JSON.stringify(a.scenes).match(/[\w-]+/g));
   const deel = [
-    a.scenes, a.volg, a.intro?.camera, a.formaat,
+    // Het regieplan is een afspraak op papier. Het verandert niets aan wat er te zien is.
+    a.scenes.map(({regieplan: _, ...s}) => s), a.volg, a.intro?.camera, a.formaat,
     t.scenes.map((s) => [s.begin, s.eind, s.zinnen.map((z) => z.woorden.map((w) => [w.begin, w.eind]))]),
     Object.entries(beelden).filter(([id]) => gebruikt.has(id)).map(([id, b]) => [id, b.breedte, b.hoogte, !!b.vrij]).sort(),
     // Het ruimere satellietbeeld ligt alleen onder de vlucht en verandert niets aan wat de camera kiest.

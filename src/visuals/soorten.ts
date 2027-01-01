@@ -73,7 +73,7 @@ export const visualSchema = z.discriminatedUnion('soort', [
   S('trend', {boven: kort(48), eenheid: kort(24), maat, punten: z.array(reeks.omit({naam: true}).extend({naam: kort(12)})).min(3).max(60), ...bron}),
   S('versus', {links: reeks, rechts: reeks, eenheid: kort(24), maat, ...bron}),
   S('ranglijst', {boven: kort(48), eenheid: kort(24), maat, rijen: z.array(reeks.extend({hoofd: z.boolean().default(false), verwacht: z.boolean().default(false).describe('een prognose, die krijgt een eigen label en een stippellijn erboven')})).min(2).max(6), volgorde: z.enum(['grootte', 'vast']).default('grootte').describe('vast: bijvoorbeeld jaren of een schaal, die niet op grootte staan'), ...bron}),
-  S('aandeel', {boven: kort(44), deel: z.number().int().min(0), totaal: z.number().int().min(2).max(20), ...bron}),
+  S('aandeel', {boven: kort(44), deel: z.number().int().min(0), totaal: z.number().int().min(2).max(20), teken: z.enum(['mens', 'vat']).optional().describe('wat één teken voorstelt, zonder keuze een poppetje. Een poppetje hoort alleen bij mensen, een vat bij olie'), ...bron}),
   S('reisroute', {titel: kort(34), haltes: z.array(z.object({plaats: kort(16), tijd: kort(8), ...bijOp})).min(2).max(4), nu: z.number().int().min(0).default(0).describe('halte waar de reis nu is'), tijdzone: kort(40), ...bron}),
   S('omleiding', {titel: kort(34), van: kort(16), naar: kort(16), gewoon: z.number().positive().describe('minuten langs de normale route'), om: z.number().positive().describe('minuten langs de omleiding'), dicht: kort(16).default('Closed'), ...bron}),
   S('bereik', {titel: kort(34), middelpunt: plaats, ringen: z.array(z.object({km: z.number().positive(), tekst: kort(26)})).min(1).max(2), ...bron}),

@@ -138,7 +138,9 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
       // Een persoon of staande foto komt hoger dan de gewone kaarten.
       if (h.baan) {
         const d = vlakVan(standOp({...h, baan: h.baan}, Math.max(f, h.van), visualstijl.vak));
-        dicht.push([d[0] - 6, d[1] - 10, d[2] + 6, d[3] + 6]);
+        // Vanaf versie 5 telt ook het label boven het venster mee, want een plaatsnaam die daar half achter staat leest als een fout.
+        const strook = (aflevering.formaat ?? 0) >= 5 && (h.v.steun || h.v.aard) ? 90 : 10;
+        dicht.push([d[0] - 6, d[1] - strook, d[2] + 6, d[3] + 6]);
         continue;
       }
       const hoogte = hoogteVan(h);

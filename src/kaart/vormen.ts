@@ -97,6 +97,11 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
     ...b(rechthoek(-0.5, 0.22, 0.27), 0.1, 0.4, kleur ? verf(kleur) : verf(i % 2 ? '#2C6FB7' : '#E0762E')),
     ...b(rechthoek(0.26, 0.5, 0.25), 0.1, 0.34, WIT, rechthoek(0.26, 0.44, 0.23)),
   ];
+  if (vorm === 'bus') return [
+    ...b(rechthoek(-0.5, 0.5, 0.25), 0.04, 0.17, kleur ? verf(kleur) : t('#F2F4F5', '#A9B4BC')),
+    ...b(rechthoek(-0.49, 0.49, 0.245), 0.17, 0.29, DONKER),
+    ...b(rechthoek(-0.5, 0.48, 0.25), 0.29, 0.34, kleur ? verf(kleur) : WIT, rechthoek(-0.47, 0.44, 0.22)),
+  ];
   if (vorm === 'auto' || vorm === 'politieauto') return [
     ...b(rechthoek(-0.5, 0.5, 0.44), 0.05, 0.24, vorm === 'politieauto' ? WIT : kleur ? verf(kleur) : verf(['#C9D2D9', '#D8483E', '#3E7CB1', '#F0F2F3'][i % 4])),
     ...b(rechthoek(-0.34, 0.22, 0.4), 0.24, 0.42, t(vorm === 'politieauto' ? '#F6F8F9' : '#DDE4E8', '#1E2C38', '#24323F'), rechthoek(-0.26, 0.1, 0.34)),

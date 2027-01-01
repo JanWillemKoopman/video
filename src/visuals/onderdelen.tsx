@@ -229,17 +229,34 @@ const Loep: React.FC<{e: Lopend<Extract<Effect, {soort: 'detail'}>>; u: ReturnTy
   );
 };
 /** Naam op een lichte strook met daaronder een donkere of rode strook. Schuift van links open. */
-export const Naamlabel: React.FC<{naam: string; onder: {tekst: string; toon: 'label' | 'accent' | 'tweede'}[]; breed: number; maat?: number; klein?: number}> = ({naam, onder, breed, maat = 18, klein = 14}) => {
+export const Naamlabel: React.FC<{/** Zonder naam staat er alleen de herkomst, bij een venster met een titelbalk. */ naam?: string; onder: {tekst: string; toon: 'label' | 'accent' | 'tweede'}[]; breed: number; maat?: number; klein?: number}> = ({naam, onder, breed, maat = 18, klein = 14}) => {
   const {na, s, ruimte} = useKlok();
   const p = na(4, 10);
   // Een lange naam in een smal vak krijgt twee regels in plaats van kleine letters.
-  const past = pas(s, naam, breed - 18, maat, s.letter.kop, 0, ruimte ? 0 : 12.5);
+  const past = pas(s, naam ?? '', breed - 18, maat, s.letter.kop, 0, ruimte ? 0 : 12.5);
   const twee = !!ruimte && past < 15;
+  // Past het langste woord van de credit niet naast de datum, dan komt de credit eronder. Dat gebeurt alleen in een smal staand venster.
+  const breedte = (tekst: string) => tekst.length * klein * 0.56 + 18;
+  const stapel = onder.length > 1 && breedte(onder.at(-1)!.tekst.split(' ').reduce((a, b) => (b.length > a.length ? b : a))) > breed - onder.slice(0, -1).reduce((n, o) => n + breedte(o.tekst), 0);
   return (
     <div style={{clipPath: p < 1 ? `inset(-6px ${100 * (1 - p)}% -6px 0)` : undefined, filter: s.objectschaduw, maxWidth: breed}}>
-      <Strook toon="vlak" stijl={{fontSize: twee ? Math.min(maat, 16.5) : past, fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: twee ? 'normal' : 'nowrap'}}>{naam}</Strook>
+      {naam && <Strook toon="vlak" stijl={{fontSize: twee ? Math.min(maat, 16.5) : past, fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: twee ? 'normal' : 'nowrap'}}>{naam}</Strook>}
       {/* Een lange credit loopt door op een tweede regel. Hij wordt nooit afgekapt. */}
-      <div style={{display: 'flex', maxWidth: breed}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', fontSize: klein, ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
+      <div style={{display: 'flex', maxWidth: breed, ...(stapel ? {flexDirection: 'column' as const, alignItems: 'flex-start'} : {})}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', fontSize: klein, ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
+    </div>
+  );
+};
+/**
+ * De balk boven een nieuwsvenster, vanaf versie 4 van het format. Titel en conceptmerk staan zo naast het beeld en niet erin, op
+ * een vaste plek die bij een montagesnede niet beweegt. CONCEPT hoort bij precies dit fragment en wisselt mee.
+ */
+export const Titelbalk: React.FC<{naam: string; concept: boolean; breed: number; hoog: number}> = ({naam, concept, breed, hoog}) => {
+  const {s} = useKlok();
+  const merk = concept ? 74 : 0;
+  return (
+    <div style={{width: breed, height: hoog + 2, marginBottom: -2, boxSizing: 'border-box', padding: '0 5px 0 10px', background: s.kleur.vlak, display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderRadius: `${s.radius}px ${s.radius}px 0 0`, boxShadow: s.schaduw}}>
+      <div data-past style={{fontSize: pas(s, naam, breed - merk - 24, 18, s.letter.kop), fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: 'nowrap', color: s.kleur.tekst, lineHeight: 1.15}}>{naam}</div>
+      {concept && <Strook toon="label" stijl={{fontSize: 12.5, padding: '3px 7px 4px', flex: 'none'}}>CONCEPT</Strook>}
     </div>
   );
 };

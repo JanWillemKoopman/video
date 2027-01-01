@@ -5,7 +5,9 @@ import {bol, maakLens, projecteer} from '../kaart/projectie.ts';
 import {tussenpunt} from '../kaart/verhaal.ts';
 import {FPS} from '../maten.ts';
 import {eersteStart, RUST} from './leesvenster.ts';
-import {COMPOSITIES, doosVan, maakBanen, passend, standOp, VERPLAATS, zetOpRij, type Baan, type Doos, type Vorm} from './composities.ts';
+import {KNIP_EERDER} from './soorten.ts';
+import {vensterregels} from '../vensters.ts';
+import {COMPOSITIES, doosVan, maakBanen, passend, standIn, standOp, VERPLAATS, zetOpRij, type Baan, type Doos, type Vorm} from './composities.ts';
 import type {Visual} from './soorten.ts';
 import type {Vak} from './stijl.ts';
 
@@ -49,7 +51,57 @@ export const opKlok = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, 
   const einde = a.volg && i === a.scenes.length - 1 ? Math.round(volgMoment(a, t) * FPS) : Math.round(tijd.eind * FPS);
   const rij = zetOpRij(a.scenes[i].visuals.map((v): Rij => ({v, van: Math.max(eersteStart(t, i), op(v.bij) - Math.round(v.eerder * FPS)), tot: v.tot ? op(v.tot) : einde, beelden})).sort((x, y) => x.van - y.van), (x) => x.v.samen, RUST);
   // De proefplek vervangt de eigen compositie, alleen voor het lijstje met mogelijkheden.
-  return maakBanen(rij.map((r) => (anders?.has(r.v) ? {...r, v: {...r.v, compositie: {vorm: anders.get(r.v)!, spiegel: false, waarom: '', dan: [], magBedekken: []}}} : r)), (_, m) => op(m));
+  return maakBanen(rij.map((r) => (anders?.has(r.v) ? {...r, v: {...r.v, compositie: {vorm: anders.get(r.v)!, spiegel: false, waarom: '', dan: [], magBedekken: []}}} : r)), (_, m) => op(m), a.formaat);
+};
+
+/** Wat er met het venster van de clips gebeurt. Een `snede` en `verschijnt` zijn rustig, `maat` en `plek` bewegen het venster zelf. */
+export type Vensterstap = {soort: 'verschijnt' | 'verdwijnt' | 'snede' | 'maat' | 'plek' | 'opnieuw' | 'sprong'; op: number; beeld: string; /** Alleen bij een sprong: de clips hebben een andere beeldverhouding. */ vorm?: boolean; uitzondering?: string};
+/** Zo lang mag de kaart hooguit vrij zijn tussen twee clips om ze als één doorlopende reeks te zien. */
+const REEKS = 0.6;
+const verschil = (a: Doos, b: Doos, x: number, y: number) => Math.min(Math.abs(a[x] - b[x]), Math.abs(a[y] - b[y]), Math.abs(a[x] + a[y] - b[x] - b[y]) / 2);
+/** De weg van het venster door een bericht, in de volgorde van de film. Werkt op elke aflevering, dus ook om films te vergelijken. */
+export const vensterloop = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, vak: Vak): Vensterstap[] => {
+  const uit: Vensterstap[] = [];
+  const clips = opKlok(a, t, i, beelden).filter((r) => r.v.soort === 'video' && r.tot > r.van);
+  const stand = (r: Rij, k: number) => (r.baan ? standIn({v: r.v, beelden: r.beelden}, r.baan.stappen.at(k)!, r.baan.rol, vak) : standIn({v: r.v, beelden: r.beelden}, {vorm: 'laag', spiegel: false}, 'hoofd', vak));
+  const anders = (d: Doos, e: Doos) => ({maat: Math.abs((e[2] - e[0]) / (d[2] - d[0]) - 1) > 0.03, plek: verschil(d, e, 0, 2) > 20 || verschil(d, e, 1, 3) > 20});
+  clips.forEach((r, k) => {
+    if (r.v.soort !== 'video') return;
+    const [beeld, vorig, uitzondering] = [r.v.beeld, clips[k - 1], r.v.compositie?.uitzondering];
+    const aan = vorig && (r.van - vorig.tot) / FPS < REEKS;
+    if (!aan) uit.push({soort: 'verschijnt', op: r.van / FPS, beeld});
+    else {
+      const w = anders(doosVan(stand(vorig, -1)), doosVan(stand(r, 0)));
+      // De vorm van het venster telt, zonder titelbalk. Een staande clip mag na een liggende een eigen venster krijgen.
+      const ratio = (x: Rij, k: number) => { const q = stand(x, k); return q.w / (q.h - q.balk); };
+      uit.push(w.maat || w.plek ? {soort: 'sprong', op: r.van / FPS, beeld, vorm: Math.max(ratio(vorig, -1) / ratio(r, 0), ratio(r, 0) / ratio(vorig, -1)) > 1.3, uitzondering} : {soort: 'opnieuw', op: r.van / FPS, beeld, uitzondering});
+    }
+    r.baan?.stappen.slice(1).forEach((s, n) => {
+      if (s.van >= r.tot) return;
+      const w = anders(doosVan(stand(r, n)), doosVan(stand(r, n + 1)));
+      for (const soort of ['maat', 'plek'] as const) if (w[soort]) uit.push({soort, op: s.van / FPS, beeld, uitzondering});
+    });
+    for (const n of r.v.knippen ?? []) { const op = zoekMoment(t.scenes[i], n.bij) - KNIP_EERDER; if (op * FPS < r.tot) uit.push({soort: 'snede', op, beeld: n.beeld}); }
+    const volgend = clips[k + 1];
+    if (!volgend || (volgend.van - r.tot) / FPS >= REEKS) uit.push({soort: 'verdwijnt', op: r.tot / FPS, beeld});
+  });
+  return uit.sort((x, y) => x.op - y.op);
+};
+/** De inhoud van het venster mag regelmatig veranderen, het venster zelf blijft zoveel mogelijk op zijn plaats. */
+const vensterrust = (a: Aflevering, t: Tijdlijn, i: number, beelden: Beelden, vak: Vak): string[] => {
+  const grens = a.formaat === undefined ? undefined : vensterregels(a.formaat).perBericht;
+  if (!grens) return [];
+  const loop = vensterloop(a, t, i, beelden, vak).filter((x) => !x.uitzondering);
+  const uit: string[] = [];
+  for (const soort of ['maat', 'plek'] as const) {
+    const n = loop.filter((x) => x.soort === soort);
+    if (n.length > grens[soort]) uit.push(`het videovenster verandert ${n.length} keer bewegend van ${soort}, op ${n.map((x) => x.op.toFixed(1)).join(', ')} s. Hooguit ${grens[soort]} per bericht. Houd het venster op zijn plaats, of leg in de compositie met "uitzondering" vast wat de kijker eraan heeft`);
+  }
+  for (const x of loop) {
+    if (x.soort === 'opnieuw') uit.push(`clip "${x.beeld}" opent op ${x.op.toFixed(1)} s hetzelfde venster opnieuw. Zet hem als montagesnede in "knippen" van de clip ervoor`);
+    if (x.soort === 'sprong' && !x.vorm) uit.push(`clip "${x.beeld}" staat op ${x.op.toFixed(1)} s in een ander venster dan de clip er direct voor. Houd één venster per reeks, met "knippen"`);
+  }
+  return uit.map((m) => `${a.scenes[i].id}: ${m}.`);
 };
 
 export type Bedekt = {naam: string; /** Seconden dat de plek in beeld is. */ zicht: number; /** Seconden dat hij vrij te zien is. */ vrij: number; /** Seconden tussen verschijnen en voor het eerst vrij te zien zijn. */ laat: number; door: string};
@@ -98,6 +150,7 @@ export const controleerCompositie = (a: Aflevering, t: Tijdlijn, vak: Vak, beeld
       if (x.vorm === 'held' && r.v.soort === 'portret' && r.beelden[r.v.beeld] && !r.beelden[r.v.beeld].vrij) uit.push(`${naam}: ${r.v.beeld} is niet uitgeknipt. Knip hem uit met scripts/beeld.py vrijstaand, of kies ${COMPOSITIES.held.terugval}.`);
     });
   }
+  uit.push(...vensterrust(a, t, i, beelden, vak));
   for (const b of bedekking(a, t, i, rij, vak)) uit.push(`${s.id}: "${b.naam}" op de kaart is ${b.zicht.toFixed(1)} s in beeld ${b.laat > LAAT && b.vrij >= VRIJ ? `maar komt pas na ${b.laat.toFixed(1)} s` : `maar komt maar ${b.vrij.toFixed(1)} s`} achter ${b.door} vandaan. Kies een andere compositie, verplaats de camera of zet de naam in magBedekken als dat bewust is.`);
   return uit;
 });
@@ -111,16 +164,20 @@ export const mogelijkheden = (a: Aflevering, t: Tijdlijn, i: number, vak: Vak, b
   }),
 }));
 
-/** Vragen over herhaling. Een passende herhaling mag, dus dit stopt nooit een render. */
-export const herhaling = (a: Pick<Aflevering, 'scenes'>): string[] => {
-  const rij = a.scenes.flatMap((s, i) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie.vorm, ...v.compositie.dan.map((d) => d.vorm)] : [])).map((vorm) => ({i, vorm})));
+/** Een venster in een andere maat of op een andere plek is een ander beeld voor de kijker. */
+const naamVan = (c: {vorm: Vorm; maat?: string; plek?: string}) => (c.vorm === 'venster' ? `venster ${c.maat ?? 'standaard'} ${c.plek ?? 'standaard'}` : c.vorm);
+/** Vragen over herhaling. Een venster dat op zijn plaats blijft is juist de bedoeling en telt vanaf versie 4 van het format niet mee. Een passende herhaling mag, dus dit stopt nooit een render. */
+export const herhaling = (a: Pick<Aflevering, 'scenes' | 'formaat'>): string[] => {
+  const vast = a.formaat !== undefined && !!vensterregels(a.formaat).perBericht;
+  const rij = a.scenes.flatMap((s, i) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie, ...v.compositie.dan].map(naamVan) : [])).map((vorm) => ({i, vorm})))
+    .filter((r) => !(vast && r.vorm.startsWith('venster')));
   const uit: string[] = [];
   let reeks = 1;
   rij.forEach((r, k) => {
     reeks = k && rij[k - 1].vorm === r.vorm ? reeks + 1 : 1;
     if (reeks === 3) uit.push(`Drie keer achter elkaar compositie ${r.vorm}, tot en met bericht ${r.i + 1}. Vraagt de inhoud daar om, of is het gewoonte?`);
   });
-  const telling = new Map<Vorm, number>();
+  const telling = new Map<string, number>();
   for (const r of rij) telling.set(r.vorm, (telling.get(r.vorm) ?? 0) + 1);
   for (const [vorm, n] of telling) if (rij.length >= 5 && n > rij.length / 2) uit.push(`${n} van de ${rij.length} plekken zijn compositie ${vorm}. Vertelt een andere plek een van die momenten beter?`);
   return uit;

@@ -15,10 +15,29 @@ def formaat(aflevering: dict) -> dict | None:
     return None if versie is None else next(f for f in TABEL["wereld"] if f["versie"] == versie)
 
 
-def grens(aflevering: dict) -> float:
-    """Grootste duur in seconden. Een vraag van de gebruiker in selectie.duur gaat voor."""
+def stilte(aflevering: dict) -> float | None:
+    """Seconden stilte voor de eerste zin als de serienaam niet wordt uitgesproken, zie src/opening.ts."""
+    intro = aflevering.get("intro") or {}
+    return formaat(aflevering)["openingen"][intro["opening"]]["stem"] if intro.get("opening") else intro.get("direct")
+
+
+def grens(aflevering: dict) -> float | None:
+    """Grootste duur in seconden. Een vraag van de gebruiker in selectie.duur gaat voor. Vanaf versie 5 van het format is er geen, zie keurDuur in src/format.ts."""
     f = formaat(aflevering)
-    return (aflevering.get("selectie") or {}).get("duur") or (f["duur"]["max"] if f else MAXDUUR[aflevering["werkwijze"]])
+    if eigen := (aflevering.get("selectie") or {}).get("duur"):
+        return eigen
+    return MAXDUUR[aflevering["werkwijze"]] if not f else None if "ruim" in f["duur"] else f["duur"]["max"]
+
+
+def keur_duur(aflevering: dict, duur: float) -> str | None:
+    """Zelfde grenzen als keurDuur in src/format.ts, voor de regel bij de stem en de controle."""
+    d, keuze = (formaat(aflevering) or {}).get("duur", {}), aflevering.get("selectie") or {}
+    if "ruim" not in d or keuze.get("duur") or duur <= d["max"]:
+        return None
+    reden = keuze.get("duurReden")
+    if duur > d["ruim"]:
+        return f"WAARSCHUWING {duur:.1f} s is langer dan {d['ruim']} s. Beoordeel de tekst opnieuw" + (f", de reden is nu: {reden}" if reden else " en zet de reden in selectie.duurReden")
+    return f"Bewust langer dan {d['max']} s: {reden}" if reden else f"LET OP {duur:.1f} s. Boven {d['max']} s hoort een inhoudelijke reden in selectie.duurReden"
 
 
 def berichten(aflevering: dict) -> int:
@@ -50,6 +69,9 @@ def wissel(aflevering: dict, nummer: int) -> dict:
     o = f["overgang"]
     if nummer == 0:
         vlucht = o["eerste"]
+    elif soort := scene["wissel"].get("soort"):
+        # Vanaf versie 3 kiest de regie de vlucht en hoort daar een vaste duur bij.
+        vlucht = o["soorten"][soort]
     elif not all(c and "naar" in c[0] and "naar" in c[-1] for c in (aflevering["scenes"][nummer - 1].get("camera"), scene.get("camera"))):
         # De camera is nog niet uitgerekend. Draai eerst scripts/camera.ts, dan weet de stem hoe ver de vlucht is.
         vlucht = o["min"]

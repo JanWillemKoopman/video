@@ -9,6 +9,7 @@ import type {Beelden} from '../visuals/kaartruimte.ts';
 import type {Vak} from '../visuals/stijl.ts';
 import {inhoud, zoekOnderwerp, type Onderwerp} from './onderwerpen.ts';
 import {kandidaten, legeVakken, maakBezet, meet, oordeel, puntband, zetHaalbaar, type Bezet, type Gekozen} from './kader.ts';
+import {openingStanden, openingVan} from '../opening.ts';
 import {DIRECT} from '../wissel.ts';
 import {CAMERAVERSIE, GRENS, type Berekend, type Doos, type Nabij, type Prioriteit, type Toon} from './soorten.ts';
 
@@ -199,10 +200,10 @@ const andereCompositie = (inv: Invoer, i: number, shot: Shot, rustVan: number, n
 /** Rekent alle camerastappen van een film uit. Handmatige stappen blijven precies staan zoals ze zijn. */
 export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera'][] => {
   const {a, t} = inv;
-  let vorige: Stand | undefined = a.intro ? alsStand(a.intro.camera) : undefined;
+  let vorige: Stand | undefined = a.intro?.opening ? openingStanden(a)[1] : a.intro ? alsStand(a.intro.camera) : undefined;
   return a.scenes.map((s, i) => {
     const tijd = t.scenes[i];
-    const [begin, stem] = [f(tijd.begin), !i && a.intro?.direct ? f(DIRECT.vlucht) : f(tijd.zinnen[0].begin)];
+    const [begin, stem] = [f(tijd.begin), !i && a.intro?.opening ? f(openingVan(a)!.tot) : !i && a.intro?.direct ? f(DIRECT.vlucht) : f(tijd.zinnen[0].begin)];
     const einde = a.volg && i === a.scenes.length - 1 ? f(volgMoment(a, t)) : f(tijd.eind);
     const alle = zetHaalbaar(inhoud(a, t, i, inv.atlas, inv.geo));
     const bezet = maakBezet(a, t, i, inv.vak, inv.beelden);

@@ -22,7 +22,7 @@ import {Slot} from './lagen/Slot.tsx';
 import {Staafgrafiek} from './lagen/Staafgrafiek.tsx';
 import {Sterren} from './lagen/Sterren.tsx';
 import {frame, maakPlan, NOOIT} from './plan.ts';
-import {fotozicht} from './geo/rekenen.ts';
+import {fotozicht, schuifdeel} from './geo/rekenen.ts';
 import {maakSatellietzicht} from './kaart/satellietzicht.ts';
 import {kiesThema} from './themas/namen.ts';
 import {Meting} from './Meting.tsx';
@@ -96,11 +96,19 @@ const Beeld: React.FC<{aflevering: Aflevering; tijdlijn: Tijdlijn; reeksen: Reco
       // Komt hetzelfde beeld in twee berichten voor, dan telt het bericht dat nu te zien is.
       if (uit[b.data] && (f < t.van || f >= t.tot + 30)) continue;
       const p = verloop(f, i ? t.op[b.bij] : t.van, (i ? t.op[b.bij] : t.van) + t.g.duur * FPS);
-      if (t.g.overgang === 'schuif' && i) uit[b.data] = {onthuld: p};
+      if (t.g.overgang === 'schuif' && i) {
+        // De scheiding loopt over het scherm en niet over het hele beeld. Het ruimere beeld eronder heeft een ander vak en rekent zelf.
+        const nu = maakLens(plan.camera.stand(f / FPS));
+        for (const l of lagen) if ((l.id === b.data || l.id === `${b.data}${RUIM}`) && l.geo.soort === 'luchtfoto') {
+          const [w, z, o, n] = l.geo.vak;
+          const [x0, x1] = [w, o].map((lon) => projecteer(nu, bol(lon, (n + z) / 2))?.[0]);
+          uit[l.id] = {onthuld: schuifdeel(x0 ?? 0, x1 ?? 1080, p)};
+        }
+      }
       else uit[b.data] = {zicht: (inBericht[b.data] = fotozicht(inBericht[b.data], p))};
      }
     }
-    for (const [id] of satelliet) if (id.endsWith(RUIM)) uit[id] = {...uit[id.slice(0, -RUIM.length)]};
+    for (const [id] of satelliet) if (id.endsWith(RUIM) && uit[id]?.onthuld === undefined) uit[id] = {...uit[id.slice(0, -RUIM.length)]};
     // Ligt er een later beeld helemaal overheen, dan doet het vorige niet meer mee. Anders schemert november door december tijdens het oplossen.
     const bedekt = [...satelliet].flatMap(([id, {vak}], i, rij) => (rij.slice(i + 1).some(([na, q]) => (uit[na]?.zicht ?? 1) >= 1 && (uit[na]?.onthuld ?? 1) >= 1 && vak.every((v, k) => Math.abs(v - q.vak[k]) < 1e-6)) ? [id] : []));
     for (const [id, {zicht}] of satelliet) uit[id] = {...uit[id], zicht: bedekt.includes(id) ? 0 : (uit[id]?.zicht ?? 1) * zicht(f)};

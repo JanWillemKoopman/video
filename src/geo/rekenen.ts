@@ -176,3 +176,13 @@ export const zeshoeken = (punten: Plek[], km: number): {plaats: Plek; aantal: nu
 
 /** Dekking van een satellietbeeld dat in twee effecten van één bericht zit. Ligt het er al, dan blijft het liggen en flitst de kaart er niet doorheen. */
 export const fotozicht = (oud: number | undefined, nieuw: number) => Math.max(oud ?? 0, nieuw);
+
+/**
+ * Hoe ver een satellietbeeld onthuld is als de scheiding in `p` van links naar rechts over het scherm loopt. Het beeld zelf is vaak
+ * veel breder dan het scherm. Zonder deze omrekening schoot de scheiding in een paar frames voorbij.
+ */
+export const schuifdeel = (links: number, rechts: number, p: number): number => {
+  if (p <= 0 || p >= 1 || rechts - links < 1) return p <= 0 ? 0 : 1;
+  const [a, b] = [Math.max(0, -links / (rechts - links)), Math.min(1, (1080 - links) / (rechts - links))];
+  return a + (b - a) * p;
+};

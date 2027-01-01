@@ -1,6 +1,6 @@
 """De geluiden van het template. Alles is opgewekt uit tonen en ruis, dus zonder opnames of rechten.
 
-    python scripts/geluid.py --maak               (schrijft woosh, tik en puls opnieuw naar public/geluid/)
+    python scripts/geluid.py --maak               (schrijft de vaste geluiden opnieuw naar public/geluid/)
     python scripts/geluid.py --controle <naam>    (meet per accent hoe ver de stem erboven blijft)
 
 De klanken zijn bewust grafisch en mogen nooit klinken als een opname van de gebeurtenis zelf. Nieuwe afleveringen gebruiken
@@ -147,6 +147,17 @@ def effect(naam: str) -> np.ndarray:
             band = np.fft.irfft(f, len(t))
             g += band / band.std() * np.exp(-(np.log(midden / hz) ** 2) / (2 * 0.34 ** 2))
         g *= np.where(p < 0.42, np.sin(np.pi / 2 * np.minimum(1, p / 0.42)) ** 2, np.cos(np.pi / 2 * np.clip((p - 0.42) / 0.58, 0, 1)) ** 2)
+    elif naam in ("veeg", "diep"):
+        # Twee zussen van de woosh. Een korte lichte voor een lage vlucht dichtbij en een trage donkere voor uitzoomen en weer in.
+        t = _tijd(0.42 if naam == "veeg" else 1.05)
+        p = t / t[-1]
+        laag, hoog, piek = (420, 1500, 0.35) if naam == "veeg" else (110, 420, 0.5)
+        g = np.zeros_like(t)
+        midden = laag * (hoog / laag) ** (np.sin(np.pi * p) if naam == "diep" else p)
+        for nr, hz in enumerate(np.geomspace(laag * 0.8, hoog * 1.2, 12)):
+            band = _ruis(len(t), hz * 0.85, hz * 1.15) if nr % 2 else _ruis(len(t), hz * 0.8, hz * 1.2)[::-1]
+            g += band / band.std() * np.exp(-(np.log(midden / hz) ** 2) / (2 * 0.36 ** 2))
+        g *= np.where(p < piek, np.sin(np.pi / 2 * np.minimum(1, p / piek)) ** 2, np.cos(np.pi / 2 * np.clip((p - piek) / (1 - piek), 0, 1)) ** 2)
     elif naam == "tik":
         # Droog hout. Een heel korte aanslag en daarna meteen stil, zonder nagalm.
         t = _tijd(0.09)
@@ -222,7 +233,7 @@ def controle(naam: str) -> tuple[bool, list[str]]:
 if __name__ == "__main__":
     if sys.argv[1:] == ["--maak"]:
         (BASIS / "public" / "geluid").mkdir(exist_ok=True)
-        for naam in ("woosh", "tik", "puls"):
+        for naam in ("woosh", "veeg", "diep", "tik", "puls"):
             schrijf(BASIS / "public" / "geluid" / f"{naam}.wav", effect(naam))
             print(f"public/geluid/{naam}.wav, {len(effect(naam)) / HZ:.2f} s")
     elif len(sys.argv) == 3 and sys.argv[1] == "--controle":

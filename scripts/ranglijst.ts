@@ -13,8 +13,8 @@ if (!naam || !existsSync(pad)) throw new Error(`Maak eerst ${naam ? pad : 'redac
 const r = ranglijstSchema.parse(JSON.parse(readFileSync(pad, 'utf8')));
 for (const [i, k] of gerangschikt(r).entries()) console.log(`${String(i + 1).padStart(2)}. ${k.score.toFixed(2)} ${r.gekozen.includes(k.id) ? '*' : ' '} ${k.onderwerp}`);
 const aflevering = `afleveringen/${naam}.json`;
-const scenes = existsSync(aflevering) ? (JSON.parse(readFileSync(aflevering, 'utf8')) as {scenes: {id: string}[]}).scenes.map((s) => s.id) : undefined;
-const fouten = keurRanglijst(r, scenes);
+const film = existsSync(aflevering) ? (JSON.parse(readFileSync(aflevering, 'utf8')) as {formaat?: number; scenes: {id: string}[]}) : undefined;
+const fouten = keurRanglijst(r, film?.scenes.map((s) => s.id), film?.formaat);
 writeFileSync(`redactie/${naam}-ranglijst.md`, `# Ranglijst ${naam}\n\n${alsTabel(r).trim()}\n`);
 for (const f of fouten) console.error(`Let op: ${f}.`);
 if (fouten.length) process.exitCode = 1;

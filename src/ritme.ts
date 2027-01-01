@@ -1,4 +1,5 @@
 import {FPS} from './maten.ts';
+import {openingVan} from './opening.ts';
 import {KOP_NA} from './wissel.ts';
 import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from './visuals/effecten.ts';
 import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
@@ -51,6 +52,9 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
   const handeling: [number, number][] = [];
   const clips: [number, number][] = [];
   const nieuw: number[] = [begin, einde];
+  // In de eerste tellen vertelt de bol zelf. Een venster mag daar nog niet staan, zie src/opening.ts.
+  const opening = openingVan(a);
+  if (opening) { for (const r of [tweede, handeling]) r.push([0, opening.venster + 0.3]); nieuw.push(opening.van, opening.kop, opening.venster); }
   a.scenes.forEach((s, i) => {
     const tijd = t.scenes[i];
     const op = (m: string) => zoekMoment(tijd, m);
@@ -80,6 +84,8 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
       nieuw.push(...woordenVan(g).map(op));
     }
     nieuw.push(...s.camera.map((c) => op(c.op)));
+    // Een betrokkene die zelf begint te praten is een nieuwe stem. Dan mag het beeld stilstaan, want de kijker moet luisteren.
+    s.zinnen.forEach((z, k) => { if (z.origineel) nieuw.push(tijd.zinnen[k].begin); });
     for (const o of [...s.vensters, ...s.kaartjes, ...s.objecten, ...s.markeringen, ...s.tekens]) if ('bij' in o) nieuw.push(op(o.bij) - ('eerder' in o ? o.eerder : 0));
     nieuw.push(...s.markeringen.flatMap((m) => (m.onderregelBij ? [op(m.onderregelBij)] : [])));
     nieuw.push(...s.effecten.map((e) => op(e.bij)), ...s.visuals.map((v) => op(v.bij) - v.eerder), ...s.visuals.flatMap(momentenVan).map(op));
