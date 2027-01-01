@@ -21,6 +21,7 @@ import {keuzefouten, leesBeelden} from './voorbereiden.ts';
 import {dagwoorden, satellietflits} from '../src/waakhond.ts';
 import {luistervragen, toetsvragen} from './gesproken.ts';
 import {formaatVan, keurDuur, meetFormaat} from '../src/format.ts';
+import {isUitleg} from '../src/formaten.ts';
 import {filmdelen} from '../src/wissel.ts';
 import {maakSchat, wisselduur} from './schatting.ts';
 import {tijdsbudget, tijdenVan} from './tijdsbudget.ts';
@@ -34,7 +35,7 @@ const naam = process.argv[2];
 if (!naam || !existsSync(`afleveringen/${naam}.json`)) throw new Error('Geef de naam van een aflevering uit de map afleveringen.');
 const a = lees<Concept>(`afleveringen/${naam}.json`);
 const scenes = a.scenes ?? [];
-const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, formaat: a.formaat, selectie: a.selectie});
+const {berichten: BERICHTEN, duur: MAXDUUR} = formatVan({werkwijze: a.werkwijze ?? 3, formaat: a.formaat, selectie: a.selectie, scenes});
 const vast = formaatVan(a.formaat);
 const schat = maakSchat(a);
 const tekst = (s: {zinnen?: {tekst: string}[]}[]) => JSON.stringify(s.map((x) => (x.zinnen ?? []).map((z) => z.tekst)));
@@ -130,7 +131,7 @@ scenes.forEach((s, i) => {
 });
 for (const f of keuzefouten(naam, a)) letOp.push(`${f[0].toUpperCase()}${f.slice(1)}.`);
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
-if ((a.formaat ?? 0) >= 5) letOp.push(...luistervragen(scenes), ...toetsvragen(naam, a.formaat));
+if ((a.formaat ?? 0) >= 5) letOp.push(...luistervragen(scenes, isUitleg(a)), ...toetsvragen(naam, a.formaat));
 for (const regel of budget.regels.length ? budget.meldingen.map((m) => m.tekst) : keurDuur(a as never, totaal)) letOp.push(regel.replace(/^LET OP /, ''));
 if (totaal > MAXDUUR) letOp.push('Te lang. Schrap inhoud bij het bericht dat het minst verliest.');
 const gelijk = (wat: string, van: (s: (typeof scenes)[number]) => string | undefined) => scenes.slice(1).forEach((s, i) => {

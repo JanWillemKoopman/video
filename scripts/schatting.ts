@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import type {Aflevering, Tijdlijn, Woord} from '../src/aflevering.ts';
 import {formaatVan} from '../src/format.ts';
+import {isUitleg} from '../src/formaten.ts';
 import {openingVan} from '../src/opening.ts';
 import {planBranding} from '../src/branding.ts';
 import {STEMMEN, stemVan} from '../src/stemmen.ts';
@@ -34,6 +35,8 @@ export const maakSchat = (a: Film) => {
 /** Rust en vlucht vóór een bericht. De stem rekent de vlucht uit de afstand, hier volstaat het midden. */
 export const wisselduur = (a: Film, i: number) => {
   const vast = formaatVan(a.formaat);
+  // In een explainer staat de duur van elke overgang vast, want er wordt niet tussen plekken gevlogen.
+  if (vast && i && isUitleg(a)) return vast.overgang.rust + (vast.overgang.soorten as Record<string, number>)[(a as {scenes?: {wissel?: {soort?: string}}[]}).scenes?.[i]?.wissel?.soort ?? 'door'];
   return vast ? (i ? vast.overgang.rust + (vast.overgang.min + vast.overgang.max) / 2 : vast.overgang.eerste) : 0;
 };
 

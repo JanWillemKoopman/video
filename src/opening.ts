@@ -1,4 +1,4 @@
-import tabel from '../config/format.json' with {type: 'json'};
+import {RIJEN} from './formaten.ts';
 import type {Stand} from './kaart/camera.ts';
 
 /**
@@ -7,7 +7,12 @@ import type {Stand} from './kaart/camera.ts';
  * `stem` eerste gesproken letter, `titel` eind van de serietitel, `van` en `tot` de vlucht, `kop` de kop van het eerste bericht.
  */
 export const OPENINGEN = ['titel', 'snel', 'punten'] as const;
-export type Openingsnaam = (typeof OPENINGEN)[number];
+/**
+ * De twee openingen van The World Explained, zie docs/explainer-regie.md. `merk`: eerst de serietitel, dan de vraag. `vraag`: de vraag
+ * staat er vanaf het eerste frame groot, met de serienaam klein erboven. De bol en de vlucht zijn dezelfde als bij het nieuws.
+ */
+export const UITLEGOPENINGEN = ['merk', 'vraag'] as const;
+export type Openingsnaam = (typeof OPENINGEN)[number] | (typeof UITLEGOPENINGEN)[number];
 export type Opening = {naam: Openingsnaam; stem: number; titel: number; van: number; tot: number; kop: number; venster: number};
 type Plaats = [number, number];
 type Met = {formaat?: number; intro?: {opening?: Openingsnaam}; scenes: {wissel?: {punt?: number[]}; markeringen: {plaats: number[]}[]}[]};
@@ -15,7 +20,7 @@ type Met = {formaat?: number; intro?: {opening?: Openingsnaam}; scenes: {wissel?
 export const openingVan = (a: Pick<Met, 'formaat' | 'intro'>): Opening | undefined => {
   const naam = a.intro?.opening;
   if (!naam) return undefined;
-  const f = tabel.wereld.find((x) => x.versie === a.formaat) as {openingen?: Record<Openingsnaam, Omit<Opening, 'naam'>>} | undefined;
+  const f = RIJEN.find((x) => x.versie === a.formaat) as {openingen?: Record<Openingsnaam, Omit<Opening, 'naam'>>} | undefined;
   if (!f?.openingen) throw new Error(`Formaat ${a.formaat} kent geen opening "${naam}".`);
   return {naam, ...f.openingen[naam]};
 };
@@ -54,6 +59,8 @@ export const openingStanden = (a: Met): [Stand, Stand] => {
  */
 export const VLUCHTEN = ['bol', 'uit', 'streek', 'rustig'] as const;
 export type Vlucht = (typeof VLUCHTEN)[number];
+/** Alleen in een explainer: geen vlucht maar een adem. Kaart, kleuren en camera lopen door naar het volgende hoofdstuk van hetzelfde verhaal. */
+export const DOOR = 'door';
 /** Verder dan dit in kilometers is een lage vlucht niet meer te volgen. */
 export const STREEK_MAX = 4500;
 

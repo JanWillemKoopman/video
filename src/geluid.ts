@@ -2,6 +2,7 @@ import {volgMoment, zoekActie, zoekMoment, type Aflevering, type Beeld, type Tij
 import {planBranding, type Merkklank} from './branding.ts';
 import {maakCamerapad} from './kaart/camera.ts';
 import {FPS} from './maten.ts';
+import {DOOR} from './opening.ts';
 import {eersteStart} from './visuals/leesvenster.ts';
 import {beeldenVan, IS_GETAL} from './visuals/soorten.ts';
 
@@ -83,7 +84,7 @@ const vanzelf = (a: Aflevering, tijdlijn: Tijdlijn, gekozen: Accent[], clips: Br
   for (const v of maakCamerapad(a, tijdlijn).vertrek) if (a.scenes[v.scene].camera[0]?.op === v.op) {
     // Elke soort vlucht klinkt anders, en na een zwaar einde blijft het stil.
     const vlucht = a.scenes[v.scene].wissel?.soort;
-    if (vlucht !== 'rustig') zet(a.scenes[v.scene].id, vlucht === 'streek' ? 'veeg' : vlucht === 'uit' ? 'diep' : 'woosh', v.op, v.van);
+    if (vlucht !== 'rustig' && vlucht !== DOOR) zet(a.scenes[v.scene].id, vlucht === 'streek' ? 'veeg' : vlucht === 'uit' ? 'diep' : 'woosh', v.op, v.van);
   }
   a.scenes.forEach((s, i) => {
     for (const k of s.kaartjes) zet(s.id, k.soort === 'headline' ? 'tik' : 'puls', k.bij, zoekMoment(tijdlijn.scenes[i], k.bij) - k.eerder);

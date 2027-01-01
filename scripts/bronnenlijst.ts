@@ -3,6 +3,7 @@ import {kiesThema, type Themanaam} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, type Visual} from '../src/visuals/soorten.ts';
 import {meetBeeld} from '../src/beeldverdeling.ts';
 import {FPS} from '../src/maten.ts';
+import {beweringentabel} from '../src/uitleg.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
 const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
@@ -28,11 +29,12 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   if (a.soort === 'demo') r.push('**Dit is een demo en geen nieuws.**', '');
   if (a.periode) r.push(`Nieuwsperiode: ${datum(a.periode.van)} tot en met ${datum(a.periode.tot)}`, '');
   if (a.selectie) r.push(`Selectie: ${a.selectie.soort === 'periode' ? 'opgegeven periode' : a.selectie.soort}. Peildatum: ${datum(a.selectie.peildatum)}`, '');
+  if (a.uitleg) r.push(`Centrale vraag: ${a.uitleg.vraag}`, '', `Antwoord: ${a.uitleg.antwoord}`, '', '## Beweringen en hun onderbouwing', '', ...beweringentabel(a), '', '## Wat onzeker blijft', '', ...a.uitleg.onzeker.map((x) => `- ${x}`), '');
   const eigen = a.scenes.filter((s) => s.keuze?.door === 'gebruiker').length;
   if (a.scenes.some((s) => s.keuze)) r.push(`Onderwerpen: ${eigen} zelf gekozen, ${a.scenes.filter((s) => s.keuze?.door === 'claude').length} aangevuld door Claude`, '');
   if (a.bronnenGeraadpleegd) r.push(`Bronnen geraadpleegd: ${a.bronnenGeraadpleegd}`, '');
   for (const s of a.scenes.filter((x) => x.bronnen.length)) {
-    r.push(`## ${s.kop ?? s.id}`, '', `Kernclaim: ${s.kernclaim}`, '', ...(s.keuze ? [`Gekozen door: ${wie(s.keuze)}`, ''] : []), `Datum gebeurtenis: ${datum(s.gebeurtenisdatum!)}${s.toelichtingDatum ? `. ${s.toelichtingDatum}` : ''}`, '');
+    r.push(`## ${s.kop ?? s.id}`, '', `Kernclaim: ${s.kernclaim}`, '', ...(s.keuze ? [`Gekozen door: ${wie(s.keuze)}`, ''] : []), ...(s.gebeurtenisdatum ? [`Datum gebeurtenis: ${datum(s.gebeurtenisdatum)}${s.toelichtingDatum ? `. ${s.toelichtingDatum}` : ''}`, ''] : []));
     for (const b of s.bronnen) r.push(`- ${b.soort === 'primair' ? 'Primaire bron' : 'Nieuwsmedium'}, ${b.uitgever}: [${b.titel}](${b.url}), gepubliceerd ${datum(b.gepubliceerd)}${b.opmerking ? `. ${b.opmerking}` : ''}`);
     r.push('');
   }

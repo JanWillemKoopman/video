@@ -1,5 +1,6 @@
 import grenzen from '../../../public/kaart/grenzen.json' with {type: 'json'};
 import type {Aflevering} from '../../aflevering.ts';
+import {isUitleg} from '../../formaten.ts';
 import {klem} from '../../kaart/geo.ts';
 import type {Plan} from '../../plan.ts';
 import {codeVan, landVan, stuk, type Atlas, type Lijnstuk} from '../../kaart/atlas.ts';
@@ -17,6 +18,16 @@ const provincie = (naam: string): Lijnstuk[] => provincies[naam].map((r) => {
   return stuk(p.flatMap((q, i) => (i ? [q[0] - p[i - 1][0], q[1] - p[i - 1][1]] : q)), 1000);
 });
 
+/** In een explainer houdt een land de rol waarmee het begon en kleurt het over de grens van een hoofdstuk niet opnieuw op. */
+const voegSamen = (rij: Nadruk[]) => {
+  for (let i = 0; i < rij.length; i++) for (let j = rij.length - 1; j > i; j--) {
+    const [a, b] = [rij[i], rij[j]];
+    if (a.code !== b.code || a.rol === 'eu' || b.rol === 'eu' || b.van - a.tot > 20 || a.van - b.tot > 20) continue;
+    Object.assign(a, {van: Math.min(a.van, b.van), tot: Math.max(a.tot, b.tot), naam: a.naam || b.naam, vlag: a.vlag || b.vlag, rustig: a.rustig || b.rustig ? [...(a.rustig ?? []), ...(b.rustig ?? [])] : undefined});
+    rij.splice(j, 1);
+  }
+};
+
 /**
  * Bepaalt uit de bestaande aflevering welke landen kleur krijgen. Daar is geen extra veld voor nodig:
  * - een land met een naam, vlag of `uitlichten` is onderwerp. Het eerste is rood, een tweede partij blauw;
@@ -30,17 +41,20 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
     const eind = Math.min(s.geoTot, plan.volgVan);
     const tekst = aflevering.scenes[i].zinnen.map((z) => z.tekst).join(' ');
     const rij: Nadruk[] = [];
-    const voeg = (code: string | undefined, van: number, tot: number, extra: Partial<Nadruk> = {}) => {
+    // In een explainer blijft een land gekleurd zolang het onderwerp is, ook in het volgende hoofdstuk. Zie src/doorloop.ts.
+    const verder = new Map<string, number>();
+    const voeg = (code: string | undefined, van: number, tot: number, extra: Partial<Nadruk> = {}, door?: number) => {
       if (!code || !(atlas.fijn.vlak[code] || extra.eigen) || tot <= van) return;
       // Naam en vlag van hetzelfde land lopen in elkaar over, dus de kleur knippert niet.
       const al = rij.find((n) => n.code === code && van <= n.tot + 14 && tot >= n.van - 14);
       if (al) Object.assign(al, {van: Math.min(al.van, van), tot: Math.max(al.tot, tot), naam: al.naam || !!extra.naam, vlag: al.vlag || !!extra.vlag});
       else rij.push({code, rol: 'hoofd', van, tot: Math.min(tot, eind), naam: false, vlag: false, ...extra});
+      if (door) verder.set(code, Math.max(verder.get(code) ?? 0, Math.min(door, plan.volgVan)));
     };
-    for (const u of s.uitlichten) voeg(u.gebied === 'nederland' ? 'NLD' : codeVan(atlas, u.gebied) ?? u.gebied, u.van, u.tot ?? eind, provincies[u.gebied] ? {eigen: provincie(u.gebied)} : {});
+    for (const u of s.uitlichten) voeg(u.gebied === 'nederland' ? 'NLD' : codeVan(atlas, u.gebied) ?? u.gebied, u.van, u.tot ?? eind, provincies[u.gebied] ? {eigen: provincie(u.gebied)} : {}, u.door);
     for (const m of s.markeringen) {
       const code = codeVan(atlas, m.naam);
-      if (code || !m.klein) voeg(code ?? landVan(atlas, m.plaats), m.van, Math.min(m.tot, eind), {vlag: true});
+      if (code || !m.klein) voeg(code ?? landVan(atlas, m.plaats), m.van, Math.min(m.tot, eind), {vlag: true}, m.door);
     }
     for (const o of s.objecten) if (o.soort === 'vlag') voeg(codeVan(atlas, o.land), o.van, Math.min(o.tot, eind), {naam: true, vlag: true});
     rij.sort((a, b) => a.van - b.van);
@@ -78,11 +92,13 @@ export const maakNadruk = (aflevering: Aflevering, plan: Plan, atlas: Atlas, vis
       if (n.van < q.van - 15) n.tot = q.van + 8;
       else n.tot = n.van;
     }
+    for (const n of rij) if (verder.has(n.code)) n.tot = Math.max(n.tot, verder.get(n.code)!);
     uit.push(...rij.filter((n) => n.tot > n.van));
     // Wat bij het eerste woord van de film hoort, staat er al op het eerste frame.
     if (i === 0 && !plan.introTot) for (const n of rij) if (n.van <= 15) n.van = -30;
     begin = eind;
   });
+  if (isUitleg(aflevering)) voegSamen(uit);
   // Eerst de Unie, dan de landen waar het om gaat, zodat die er bovenop liggen.
   return uit.sort((a, b) => Number(b.rol === 'eu') - Number(a.rol === 'eu'));
 };
