@@ -3,6 +3,7 @@ import {z} from 'zod';
 import type {Beeld} from '../aflevering.ts';
 import type {Soort, Visual} from './soorten.ts';
 import {KAART, type Vak} from './stijl.ts';
+import {MAATNAMEN, PLEKNAMEN, vensterregels, type Venstermaat, type Vensterplek} from '../vensters.ts';
 
 /**
  * Het compositiesysteem van fase 2A.5. Een visual bepaalt wat je ziet, een effect waar je naar kijkt en een compositie waar
@@ -12,19 +13,9 @@ import {KAART, type Vak} from './stijl.ts';
  */
 export const VORMNAMEN = ['laag', 'groot', 'midden', 'links', 'rechts', 'held', 'portretcitaat', 'tweetal', 'detail', 'stapel', 'voorwerp', 'compact', 'staand', 'venster'] as const;
 export type Vorm = (typeof VORMNAMEN)[number];
-/**
- * De vier maten van een nieuwsvenster, als deel van de schermbreedte. Dit is de enige plek waar ze staan. Standard is de gewone
- * keuze. Compact is er als de kaart op dat moment meer vertelt, large voor de gebeurtenis zelf en hero voor een paar tellen.
- */
-export const VENSTERMATEN = {compact: 0.5, standard: 0.65, large: 0.76, hero: 0.86} as const;
-export type Venstermaat = keyof typeof VENSTERMATEN;
-export const MAATNAMEN = Object.keys(VENSTERMATEN) as Venstermaat[];
-/** `links` en `rechts` hangen hoger, naast iets dat onder in de kaart gebeurt. */
-export const PLEKNAMEN = ['linksonder', 'middenonder', 'rechtsonder', 'links', 'rechts'] as const;
-export type Vensterplek = (typeof PLEKNAMEN)[number];
 const venstervelden = {
-  maat: z.enum(['compact', 'standard', 'large', 'hero']).optional().describe('alleen bij venster: hoe groot, zie VENSTERMATEN. Gaat over schermruimte en niet over hoe lang de video te zien is'),
-  plek: z.enum(PLEKNAMEN).optional().describe('alleen bij venster: waar, zodat de kaart laat zien wat er op dat moment telt'),
+  maat: z.enum(MAATNAMEN).optional().describe('alleen bij venster: hoe groot. De maten en de gewone keuze staan in config/format.json. Gaat over schermruimte en niet over hoe lang de video te zien is'),
+  plek: z.enum(PLEKNAMEN).optional().describe('alleen bij venster: waar. Zonder waarde de vaste plek uit config/format.json'),
 };
 const moment = z.string().min(1).describe('gesproken woord of woordgroep');
 const spiegel = z.boolean().default(false).describe('links en rechts omgedraaid, bijvoorbeeld als het onderwerp op de kaart aan de andere kant ligt');
@@ -32,6 +23,7 @@ export const compositieSchema = z.object({
   vorm: z.enum(VORMNAMEN), spiegel, ...venstervelden,
   waarom: z.string().min(20).describe('waarom deze plek en maat bij dit moment past, ook ten opzichte van wat er op de kaart te zien is'),
   dan: z.array(z.object({bij: moment, vorm: z.enum(VORMNAMEN), spiegel, ...venstervelden, waarom: z.string().min(15)}).strict()).max(4).default([]).describe('naar een andere plek of maat, op een woord. Het blijft dezelfde visual en niets begint opnieuw'),
+  uitzondering: z.string().min(20).optional().describe('alleen als het videovenster vaker van maat of plek verandert dan het format toestaat, of naast een ander venster verschijnt: wat de kijker daaraan heeft'),
   magBedekken: z.array(z.string()).default([]).describe('namen op de kaart die hier bewust achter de visual verdwijnen'),
 }).strict();
 export type Compositie = z.infer<typeof compositieSchema>;
@@ -87,14 +79,18 @@ const ZIJ = {links: 40, rechts: 1000};
 const HOGER = 230;
 /**
  * Plek en maat van een nieuwsvenster in beeldpixels. Liggend beeld krijgt de breedte van zijn maat. Staand en vierkant beeld
- * krijgt ongeveer hetzelfde oppervlak, zodat een telefoonfilmpje niet alsnog het hele scherm vult.
+ * krijgt ongeveer hetzelfde oppervlak en een grens aan de hoogte, zodat een telefoonfilmpje niet alsnog het hele scherm vult.
+ * `h` is het beeld met de titelbalk erboven, `balk` alleen die balk.
  */
-export const vensterIn = (vak: Vak, r: number, maat: Venstermaat = 'standard', plek: Vensterplek = 'middenonder') => {
-  const W = VENSTERMATEN[maat] * 1080;
+export const vensterIn = (vak: Vak, r: number, maat?: Venstermaat, plek0?: Vensterplek, formaat?: number) => {
+  const regels = vensterregels(formaat);
+  const plek = plek0 ?? regels.plek ?? 'middenonder';
+  const W = regels.breedte[maat ?? regels.maat ?? 'standard'] * 1080;
   let [b, h] = [W, W / Math.min(1.78, Math.max(1.5, r))];
-  if (r < 1.3) { const q = Math.max(0.68, r); b = Math.sqrt((W * W * q) / 1.6); h = b / q; }
+  if (r < 1.3) { const q = Math.max(0.68, r); b = Math.sqrt((W * W * q) / 1.6); h = b / q; if (regels.hoogte && h > regels.hoogte * 1920) { h = regels.hoogte * 1920; b = h * q; } }
+  const balk = ((regels.titelbalk ?? 0) * vak.breed) / KAART;
   const ax = plek.startsWith('links') ? 0 : plek.startsWith('rechts') ? 1 : 0.5;
-  return {x: [ZIJ.links, 540, ZIJ.rechts][ax * 2], ax, y: vak.onder - (plek === 'links' || plek === 'rechts' ? HOGER : 0), ay: 1, b, h};
+  return {x: [ZIJ.links, 540, ZIJ.rechts][ax * 2], ax, y: vak.onder - (plek === 'links' || plek === 'rechts' ? HOGER : 0), ay: 1, b, h: h + balk, balk};
 };
 /** Alle namen met C01, waarin er geen visual is. Die passage staat in de aflevering als `alleenKaart`. */
 export const LIJST = [{vorm: 'kaart' as const, nr: 'C01', naam: 'Map only', gebruik: 'de kaart vertelt de zin helemaal zelf'}, ...VORMNAMEN.map((vorm) => ({vorm, ...COMPOSITIES[vorm]}))].sort((a, b) => a.nr.localeCompare(b.nr));
@@ -102,7 +98,7 @@ export const LIJST = [{vorm: 'kaart' as const, nr: 'C01', naam: 'Map only', gebr
 /** Een vak om verhoudingen mee te rekenen, waar het thema er niet toe doet. */
 const PROEF: Vak = {links: 64, breed: 880, onder: 1450, hoogst: 640, strook: 158};
 
-export type Stap = {van: number; vorm: Vorm; spiegel: boolean; maat?: Venstermaat; plek?: Vensterplek; /** Geschatte hoogte van de tweede visual, in ontwerpmaat. De hoofdvisual in een stapel maakt precies die ruimte. */ onder?: number};
+export type Stap = {van: number; vorm: Vorm; spiegel: boolean; maat?: Venstermaat; plek?: Vensterplek; /** Versie van het format, voor de maten van een venster. */ formaat?: number; /** Geschatte hoogte van de tweede visual, in ontwerpmaat. De hoofdvisual in een stapel maakt precies die ruimte. */ onder?: number};
 /** De weg die een visual tijdens zijn leven aflegt. */
 export type Baan = {rol: 'hoofd' | 'tweede'; stappen: Stap[]};
 /** Frames voor een verplaatsing. Rustig genoeg om te volgen, kort genoeg om de zin niet op te houden. */
@@ -113,18 +109,25 @@ const wissel = Easing.bezier(0.45, 0, 0.15, 1);
 
 type Te = {v: Visual; beelden: Record<string, Pick<Beeld, 'breedte' | 'hoogte' | 'vrij'>>};
 const beeldVan = ({v, beelden}: Te) => beelden['beeld' in v && v.beeld ? v.beeld : v.soort === 'duo' ? v.links.beeld : ''];
+/** Het beeld dat de vorm van een venster bepaalt. In een reeks sneden is dat de eerste liggende clip, want het venster verandert niet per fragment. */
+const vormbeeld = (t: Te) => {
+  const eerste = beeldVan(t);
+  const rij = t.v.soort === 'video' ? [eerste, ...(t.v.knippen ?? []).map((k) => t.beelden[k.beeld])] : [eerste];
+  return rij.find((b) => b && b.breedte / b.hoogte >= 1.3) ?? eerste;
+};
 /** Plek en maat, waarbij `w` en `h` in ontwerpmaat zijn en `k` die naar pixels omzet. Zonder `h` volgt de hoogte uit de inhoud. */
-export type Stand = {x: number; ax: number; y: number; ay: number; w: number; h: number; k: number; label: number; /** Linkerkant van de naam onder een persoon, in beeldpixels. */ naam: number};
+export type Stand = {x: number; ax: number; y: number; ay: number; w: number; h: number; k: number; label: number; /** Linkerkant van de naam onder een persoon, in beeldpixels. */ naam: number; /** Hoogte van de titelbalk boven het beeld, in ontwerpmaat. */ balk: number};
 /** Foto's en portretten groeien, tekst houdt haar lettergrootte en krijgt alleen een andere breedte. Zo wordt klein nooit onleesbaar. */
-export const standIn = (t: Te, {vorm, spiegel: omgedraaid, onder = 230, maat, plek}: Omit<Stap, 'van'>, rol: Baan['rol'], vak: Vak): Stand => {
+export const standIn = (t: Te, {vorm, spiegel: omgedraaid, onder = 230, maat, plek, formaat}: Omit<Stap, 'van'>, rol: Baan['rol'], vak: Vak): Stand => {
   const aard = aardVan(t.v.soort);
   const regel = COMPOSITIES[vorm];
   const p = (rol === 'tweede' ? regel.bij! : regel.plek)(vak, aard);
   const k0 = vak.breed / KAART;
   const b = beeldVan(t);
   if (vorm === 'venster') {
-    const q = vensterIn(vak, b ? b.breedte / b.hoogte : 1.6, maat, plek);
-    return {x: q.x, ax: q.ax, y: q.y, ay: q.ay, w: q.b / k0, h: q.h / k0, k: k0, label: 0, naam: vak.links};
+    const w = vensterregels(formaat).titelbalk ? vormbeeld(t) : b;
+    const q = vensterIn(vak, w ? w.breedte / w.hoogte : 1.6, maat, plek, formaat);
+    return {x: q.x, ax: q.ax, y: q.y, ay: q.ay, w: q.b / k0, h: q.h / k0, k: k0, label: 0, naam: vak.links, balk: q.balk / k0};
   }
   let [w, h, k] = [p.breed / k0, p.hoog / k0, k0];
   // Een foto mag onder de kaart doorlopen, tekst niet. Die krijgt een smalle strook lucht.
@@ -150,7 +153,7 @@ export const standIn = (t: Te, {vorm, spiegel: omgedraaid, onder = 230, maat, pl
   const ax = omgedraaid ? 1 - p.ax : p.ax;
   // De naam blijft binnen de veilige rand. Naast een citaat staat hij daar recht onder.
   const naam = vorm === 'portretcitaat' && !omgedraaid ? vak.links : Math.max(vorm === 'laag' ? 0 : vak.links, x - ax * w * k + 8 * k);
-  return {x: t.v.soort === 'duo' ? vak.links - (vorm === 'laag' ? 0 : 24) : x, ax: t.v.soort === 'duo' ? 0 : ax, y: p.y - ruimte, ay: p.ay, w, h, k, label: p.boven ? 1 : 0, naam};
+  return {x: t.v.soort === 'duo' ? vak.links - (vorm === 'laag' ? 0 : 24) : x, ax: t.v.soort === 'duo' ? 0 : ax, y: p.y - ruimte, ay: p.ay, w, h, k, label: p.boven ? 1 : 0, naam, balk: 0};
 };
 /** Waar een visual op dit frame staat. Tussen twee composities loopt hij in één beweging door. */
 export const standOp = (t: Te & {baan: Baan}, f: number, vak: Vak): Stand & {/** Van 0 naar 1 tijdens een verplaatsing, anders 1. */ rust: number} => {
@@ -196,7 +199,7 @@ export const keurCompositie = (v: Visual): string[] => {
   if (v.samen) uit.push('een visual met samen volgt de compositie van de hoofdvisual en heeft er zelf geen');
   if (('groot' in v && v.groot) || ('bijschrift' in v && v.bijschrift)) uit.push('groot en bijschrift horen bij de oude vaste plek. Kies een compositie, en zet uitleg in een tweede visual');
   if (v.soort === 'quote' && v.beeld) uit.push('zet bij een compositie het portret en het citaat als twee visuals neer, met samen op het citaat');
-  for (const x of [c, ...c.dan]) if (x.vorm === 'venster' ? !x.maat || !x.plek || x.spiegel : x.maat || x.plek) uit.push('compositie venster heeft altijd een maat en een plek en nooit spiegel. Andere composities hebben geen maat of plek');
+  for (const x of [c, ...c.dan]) if (x.vorm === 'venster' ? x.spiegel : x.maat || x.plek) uit.push('compositie venster heeft nooit spiegel. Andere composities hebben geen maat of plek');
   const vormen = [c.vorm, ...c.dan.map((d) => d.vorm)];
   for (const n of new Set(vormen)) if (!passend(v.soort).includes(n)) uit.push(`${v.soort} kan niet in compositie ${n}. Kies uit ${passend(v.soort).join(', ')}`);
   if (!uit.length && aardVan(v.soort) === 'tekst') {
@@ -234,7 +237,7 @@ export const zetOpRij = <T extends {van: number; tot: number}>(rij: T[], samen: 
  * Geeft elke visual zijn weg. De film en de controle vooraf rekenen allebei hiermee, zodat ze altijd dezelfde plek bedoelen.
  * Zonder uitgeknipt portret is er geen vrijstaande hoofdpersoon en geldt de terugval van die compositie.
  */
-export const maakBanen = <T extends Te & {van: number; tot: number; gast?: number}>(rij: T[], op: (h: T, moment: string) => number): (T & {baan?: Baan})[] => {
+export const maakBanen = <T extends Te & {van: number; tot: number; gast?: number}>(rij: T[], op: (h: T, moment: string) => number, formaat?: number): (T & {baan?: Baan})[] => {
   const uit: (T & {baan?: Baan})[] = rij.map((h, i) => {
     const c = h.v.compositie;
     if (!c) return h;
@@ -242,7 +245,7 @@ export const maakBanen = <T extends Te & {van: number; tot: number; gast?: numbe
     const stappen = [{van: h.van, vorm: c.vorm, spiegel: c.spiegel, maat: c.maat, plek: c.plek}, ...c.dan.map((d) => ({van: op(h, d.bij) - 5, vorm: d.vorm, spiegel: d.spiegel, maat: d.maat, plek: d.plek}))].map((s, k, alle): Stap => {
       const eind = alle[k + 1]?.van ?? h.tot;
       const naast = rij.filter((x) => x.gast === i && x.van + 8 < eind && x.tot > s.van);
-      return {...s, vorm: s.vorm === 'held' && !los ? COMPOSITIES.held.terugval : s.vorm, onder: naast.length ? Math.max(...naast.map((x) => (COMPOSITIES[s.vorm].bij ? standIn(x, s, 'tweede', PROEF).h : 0))) : undefined};
+      return {...s, ...(formaat === undefined ? {} : {formaat}), vorm: s.vorm === 'held' && !los ? COMPOSITIES.held.terugval : s.vorm, onder: naast.length ? Math.max(...naast.map((x) => (COMPOSITIES[s.vorm].bij ? standIn(x, s, 'tweede', PROEF).h : 0))) : undefined};
     });
     return {...h, baan: {rol: 'hoofd', stappen}};
   });

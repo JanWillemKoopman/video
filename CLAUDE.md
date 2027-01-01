@@ -8,7 +8,7 @@ Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De docu
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
-**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 en 4 zijn af. MVP 5, visuele regie met een actievere kaart, is gemaakt op 1 januari 2027 en wacht op het oordeel van de gebruiker, zie `docs/mvp5-praktijktest.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 en 4 zijn af. MVP 5 bracht een actievere kaart. MVP 5.1 geeft de film rust met één stabiel venster, is gemaakt op 1 januari 2027 en wacht op het oordeel van de gebruiker, zie `docs/mvp5-1-praktijktest.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
 
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
@@ -54,6 +54,7 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/mvp4-praktijktest-2.md` | Praktijktest 2 van MVP 4, met de productietijd, het tokenverbruik, de beperkingen en drie verbeteringen |
 | `docs/mvp4-praktijktest-3.md` | Praktijktest 3 van MVP 4: een weekaflevering uit een nieuwe sessie, met productietijd, tokens, controles, beperkingen en drie voorstellen |
 | `docs/mvp5-praktijktest.md` | MVP 5 naast MVP 4: dezelfde week opnieuw geregisseerd, met de meting, de drie openingen, de journalistieke bevindingen en het oordeel |
+| `docs/mvp5-1-praktijktest.md` | MVP 5.1 naast MVP 4 en 5: grotere en stabiele vensters, opening A, de meting, de onzekerheden en het oordeel |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -83,8 +84,9 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, rond 60 procent van de nieuwstijd en binnen drie seconden na de eerste zin van een bericht. Lang te zien is iets anders dan groot in beeld. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
 - **Nieuwsbeeld mag ook klinken.** Beoordeel van elke clip het eigen geluid en zoek per bericht naar een korte uitspraak van een betrokkene. Gebruik ze alleen als ze echt zijn en iets toevoegen. Zie `docs/video-first.md`.
 - **De stem ligt vast, dus vraag er nooit naar.** Zonder wens spreekt Kokoro Fenrir, een man. Vraagt de gebruiker om een vrouwenstem, dan is het Kokoro Heart, alleen voor die aflevering. `config/stemmen.json` is de bron, de werkwijze staat bij De stem in `docs/regie.md`.
-- **De weekaflevering opent met de wereldbol en de serietitel.** In de eerste twee seconden staat er geen venster, foto of kaart overheen. De eerste zin is elke week anders. Zie De opening in `docs/visual-direction.md`.
-- **De kaart doet mee aan het verhaal.** Elk bericht heeft een `regieplan` met de rol van de kaart. Een clip staat in compositie `venster`, meestal op de helft tot twee derde van de breedte. Een rood land of een cirkel is nog geen uitleg.
+- **De weekaflevering opent met de wereldbol en de serietitel.** De gebruiker koos opening `titel` definitief, dus maak geen varianten. In de eerste twee seconden staat er geen venster, foto of kaart overheen. De eerste zin is elke week anders. Zie De opening in `docs/visual-direction.md`.
+- **De kaart doet mee aan het verhaal.** Elk bericht heeft een `regieplan` met de rol van de kaart. Een rood land of een cirkel is nog geen uitleg.
+- **De inhoud van het videovenster mag regelmatig veranderen. Het videovenster zelf blijft zoveel mogelijk op zijn plaats.** Een clip staat in compositie `venster`, standaard middenonder op 72 procent van de breedte. Clips die op elkaar volgen wisselen met `knippen` in hetzelfde venster. Een andere maat of plek vraagt een inhoudelijke reden. Zie Vensters in `docs/visual-direction.md`.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand. Een lopende nieuwsclip telt als beweging, een foto niet.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
 - Een nieuwe aflevering gebruikt de automatische camera. Laat `camera` leeg en draai `node scripts/camera.ts <naam>`, na de stem opnieuw. Beschrijf alleen met `toon` wat er te zien moet zijn als het systeem dat niet uit de inhoud kan halen. Een stand met de hand vraagt `handmatig` met een reden. Oudere afleveringen houden hun eigen camera. Ook de plek van namen en getallen en de overgang van satellietbeeld naar kaart gaan vanzelf, zie `docs/camera.md`.
@@ -124,7 +126,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
-- `src/opening.ts` bevat de drie openingen, de soorten overgang en de rollen van de kaart. `src/regiemeting.ts` meet de regie en `scripts/regie.ts` toont haar, ook van twee films naast elkaar.
+- `src/vensters.ts` leest de maten, de vaste plek en de grenzen van het videovenster uit `config/format.json`, per versie van het format. `vensterloop` in `src/visuals/kaartruimte.ts` volgt het venster door de film.
+- `src/opening.ts` bevat de openingen, de soorten overgang en de rollen van de kaart. `src/regiemeting.ts` meet de regie en `scripts/regie.ts` toont haar, ook van twee films naast elkaar.
 - `src/beeldverdeling.ts` meet per frame hoeveel echte video, foto, kaart en grafiek de kijker ziet. `scripts/beeldverdeling.ts` toont het.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
 - `public/kaart/wereld.json` bevat alle landen met hun Nederlandse naam, voor `gebied` in internationaal nieuws.

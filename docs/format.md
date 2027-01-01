@@ -27,7 +27,7 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 
 ## De opbouw
 
-1. **Opening.** De wereldbol draait al op het eerste frame, met de periode in een rode strook en de serienaam erboven. De plekken van de week springen op de bol en de camera vliegt naar de eerste. Na ongeveer een seconde begint de stem, meteen met nieuws. Het eerste venster komt na 2,5 seconde, als de plek te zien is.
+1. **Opening.** De wereldbol draait al op het eerste frame, met de periode in een rode strook en de serienaam erboven. De camera vliegt naar het eerste bericht. Na 1,35 seconde begint de stem, meteen met nieuws. Het eerste venster komt op zijn vroegst na 3 seconden, als de plek te zien is.
 2. **Vier berichten.** Het belangrijkste nieuws opent. Daarna telt afwisseling en begrijpelijkheid.
 3. **Drie overgangen.** De laatste zin is af en het beeld blijft een halve seconde staan. Dan doven de namen en beelden, vliegt de camera naar de nieuwe plek. Hoe hij gaat kiest Claude bij de afstand en de toon, zie Overgangen in `docs/visual-direction.md`. Een balk toont het hoeveelste bericht het is, met de plek in rood en een korte kop. De stem begint als de camera er is.
 4. **Outro.** De bol en de serienaam in grote letters komen terug. De stem zegt "That's the world this week. Follow for the next one." Op Follow komt de volgknop.
@@ -59,14 +59,14 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 ## Wat we altijd zien
 
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
-- Echt bewegend nieuwsbeeld is te zien in 55 tot 70 procent van de nieuwstijd, meestal in een venster van de halve tot twee derde breedte. De streefwaarden staan in `docs/video-first.md`.
+- Echt bewegend nieuwsbeeld is te zien in 55 tot 70 procent van de nieuwstijd, in een venster van ongeveer 72 procent van de breedte dat zo veel mogelijk op zijn plaats blijft. De streefwaarden staan in `docs/video-first.md`.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
 - Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
 
 ## De eerste seconden
 
-De film opent met de wereldbol en de serietitel, en is binnen een seconde bij het nieuws. De gebruiker koos dit op 1 januari 2027, omdat het grote venster op het eerste frame hinderlijk was. De drie vormen en de regels staan in `docs/visual-direction.md` onder De opening.
+De film opent met de wereldbol en de grote serietitel, en is na ruim een seconde bij het nieuws. De gebruiker koos deze opening op 1 januari 2027 definitief, uit drie varianten. De tijden en de regels staan in `docs/visual-direction.md` onder De opening.
 
 Beoordeel de opening als een kijker die doorveegt. Weet je na drie seconden waar het is en wat er gebeurde?
 
@@ -81,11 +81,11 @@ Beoordeel de opening als een kijker die doorveegt. Weet je na drie seconden waar
 
 - **Nooit twee weken dezelfde openingszin.** Lees de eerste zin van de vorige drie afleveringen terug. `This is the moment` en `In two days` zijn al gebruikt.
 - De zin zegt iets wat klopt. Geen vraag die het nieuws verstopt en geen belofte die de film niet waarmaakt.
-- `scripts/nieuw.ts` zet `"opening": "punten"` in `intro`. De eerste visual krijgt `"bij": "begin"` en komt vanzelf pas na de opening in beeld.
+- `scripts/nieuw.ts` zet `"opening": "titel"` in `intro`. De eerste visual krijgt `"bij": "begin"` en komt vanzelf pas na de opening in beeld.
 
 **De directe opening**, met een venster vanaf het eerste frame, hoort bij versie 2 van het format. Eerdere afleveringen houden hem. Gebruik hem niet voor een nieuwe aflevering.
 
-**De klassieke opening** begint met de serietitel en de bol, en de stem zegt "The world this week." Hij hoort bij de eerdere afleveringen en blijft een alternatief als de gebruiker erom vraagt. Haal dan `opening` weg uit `intro`. Versie 3 van het format laat dat nu niet toe, dus dat vraagt eerst een nieuwe versie.
+**De klassieke opening** begint met de serietitel en de bol, en de stem zegt "The world this week." Hij hoort bij de eerdere afleveringen en blijft een alternatief als de gebruiker erom vraagt. Haal dan `opening` weg uit `intro`. De versies vanaf 3 laten dat niet toe, dus dat vraagt eerst een nieuwe versie.
 
 | Klassieke opening | |
 | --- | --- |

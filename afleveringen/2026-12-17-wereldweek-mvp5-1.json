@@ -1,0 +1,2210 @@
+{
+  "soort": "nieuws",
+  "werkwijze": 3,
+  "formaat": 4,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "The World This Week",
+  "datum": "2026-12-17",
+  "periode": {
+    "van": "2026-12-11",
+    "tot": "2026-12-17"
+  },
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "week",
+    "peildatum": "2026-12-17",
+    "opdracht": "MVP 5.1, verfijnde versie van de MVP 5-aflevering over 11 tot en met 17 december 2026, met een stabiel videovenster. Zelfde onderwerpen, volgorde en stemtekst. Alleen feiten die uiterlijk 17 december bekend waren",
+    "bereik": "wereld",
+    "bronnenGeraadpleegd": "2027-01-01T02:10:00Z"
+  },
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "27c14a47c30a03ac"
+  },
+  "uitloop": 0.9,
+  "intro": {
+    "naam": "The World\nThis Week",
+    "regel": "11–17 December 2026",
+    "zegt": "The world this week.",
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    },
+    "opening": "titel"
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        18,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "oekraine",
+      "kop": "2,000 prisoners go free",
+      "kernclaim": "Rusland en Oekraïne lieten op 15 en 16 december elk 1.002 krijgsgevangenen vrij, de grootste ruil van de oorlog. Uren na de eerste ruil doodden Russische raketten zeker 12 mensen in Kyiv. Beide landen steunen drie korte bestanden rond de feestdagen.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-16",
+      "verhaal": {
+        "vraag": "Komt er een einde aan de oorlog in Oekraïne?",
+        "feit": "In twee dagen kwamen ruim 2.000 krijgsgevangenen vrij",
+        "gevolg": "Er komen drie korte bestanden, maar de raketten vielen dezelfde avond nog",
+        "opening": "feit",
+        "moment": "Een man met een vlag om steekt twee vingers op",
+        "antwoordBij": "ceasefires",
+        "gevoel": "herkenning",
+        "speelrichting": "Warm en verbaasd bij de vrijlating, strak bij de raketten, nuchter aan het eind"
+      },
+      "handeling": {
+        "eerst": "Bussen vol vrijgelaten gevangenen kruisen elkaar bij de grens met Belarus",
+        "verandert": "De bussen verdwijnen en raketten vallen op Kyiv",
+        "eind": "Er staan drie data voor een bestand"
+      },
+      "bronnen": [
+        {
+          "titel": "Russia hits Ukraine with deadly attacks as biggest prisoner swap under way",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-16",
+          "opmerking": "Zeker 12 doden in Kyiv, uren na de eerste ruil. Euronews noemt 13"
+        },
+        {
+          "titel": "Russia, Ukraine complete large prisoner exchange, returning 1,002 people each",
+          "uitgever": "Anadolu Agency",
+          "url": "https://aa.com.tr/en/world/russia-ukraine-complete-large-prisoner-exchange-returning-1-002-people-each/4161549",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-16",
+          "opmerking": "500 en 502 mensen per kant"
+        },
+        {
+          "titel": "Russia and Ukraine swap hundreds more prisoners in biggest release overseen by US envoys",
+          "uitgever": "OPB / AP",
+          "url": "https://opb.org/article/2026/12/16/russia-and-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-us-envoys",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-16",
+          "opmerking": "Grootste ruil"
+        },
+        {
+          "titel": "Russia agrees additional holiday pause in hostilities against Ukraine",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "Bestanden van 48 uur: 24 tot 26 december, 31 december tot 2 januari en 6 tot 8 januari. Rusland stopt alleen als Oekraïne ook stopt, Oekraïne reageerde positief"
+        },
+        {
+          "titel": "Ukraine: Emotional scenes as 500 soldiers return from Russian captivity",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/15/ukraine-emotional-scenes-as-500-soldiers-return-from-russian-captivity",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "Beeld"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "In two days, more than 2,000 prisoners of war went free.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "2,000": "two thousand"
+          }
+        },
+        {
+          "tekst": "It's the biggest swap of the whole war.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "But hours after the first exchange, Russian missiles killed at least 12 people in Kyiv.",
+          "pauze": 0.4,
+          "uitspraak": {
+            "12": "twelve"
+          }
+        },
+        {
+          "tekst": "Now both sides back three short holiday ceasefires.",
+          "pauze": 0.5
+        }
+      ],
+      "accent": [
+        "2,000",
+        "biggest",
+        "Kyiv",
+        "12",
+        "ceasefires"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Oekraïne",
+          "bij": "begin"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "1,002 to Ukraine",
+          "plaats": [
+            30.35,
+            51.2
+          ],
+          "bij": "swap",
+          "klein": true,
+          "tot": "But hours"
+        },
+        {
+          "naam": "1,002 to Russia",
+          "plaats": [
+            32.35,
+            53.0
+          ],
+          "bij": "whole",
+          "klein": true,
+          "tot": "But hours",
+          "boven": true
+        },
+        {
+          "naam": "Kyiv",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "But hours",
+          "klein": false,
+          "tot": "eind",
+          "onderregel": "At least 12 killed",
+          "onderregelBij": "12"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "eenheden",
+          "vorm": "bus",
+          "aantal": 10,
+          "bij": "It's the biggest",
+          "vanaf": [
+            28.7,
+            52.75
+          ],
+          "plaats": [
+            30.35,
+            51.65
+          ],
+          "beweging": "aankomst",
+          "duur": 2.3,
+          "maat": 0.088,
+          "spreiding": 1.05,
+          "kleur": "#3C7BE0",
+          "tot": "But hours"
+        },
+        {
+          "soort": "eenheden",
+          "vorm": "bus",
+          "aantal": 10,
+          "bij": "It's the biggest",
+          "vanaf": [
+            34.0,
+            51.5
+          ],
+          "plaats": [
+            32.35,
+            52.55
+          ],
+          "beweging": "aankomst",
+          "duur": 2.3,
+          "maat": 0.088,
+          "spreiding": 1.05,
+          "kleur": "#F2F4F5",
+          "tot": "But hours"
+        },
+        {
+          "soort": "stempel",
+          "bij": "biggest",
+          "plaats": [
+            31.35,
+            53.55
+          ],
+          "tekst": "1 BUS ICON ≈ 100 PEOPLE",
+          "tint": "groen",
+          "dy": 0,
+          "tot": "But hours"
+        },
+        {
+          "soort": "aanval",
+          "vorm": "raket",
+          "bij": "But hours",
+          "vanaf": [
+            31.5,
+            50.95
+          ],
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "raakBij": "killed",
+          "aantal": 3,
+          "spreiding": 1.0,
+          "maat": 0.09,
+          "tot": "Now"
+        },
+        {
+          "soort": "zone",
+          "bij": "killed",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "straal": 45,
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "Now"
+        },
+        {
+          "soort": "stempel",
+          "bij": "back",
+          "plaats": [
+            31.4,
+            48.9
+          ],
+          "tekst": "3 CEASEFIRES PLANNED",
+          "tint": "groen",
+          "dy": 20,
+          "tot": "eind"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "biggest",
+          "tot": "killed",
+          "waarom": "De kaart telt eerst de mensen met twintig bussen en laat daarna de raketten op Kyiv vallen. Een venster ernaast maakte de bussen klein en het beeld onherkenbaar"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "vrij",
+          "titel": "Freed Ukrainian soldiers",
+          "uitsnedeVoor": "69421882",
+          "focus": [
+            0.6,
+            0.5
+          ],
+          "uitleg": "15 Dec",
+          "bronGeluid": {
+            "volume": 0.8,
+            "onderStem": 0.12
+          },
+          "waarom": "Twee mannen die net vrij zijn vertellen het nieuws zonder uitleg. De snede naar de bus met Russen laat zien dat er aan beide kanten mensen vrijkwamen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat. Gezichten zijn groot genoeg op een telefoon en Oekraïne blijft erboven vrij"
+          },
+          "knippen": [
+            {
+              "bij": "went",
+              "beeld": "bus",
+              "titel": "Freed Russian soldiers",
+              "uitsnedeVoor": "734b3e60",
+              "focus": [
+                0.45,
+                0.5
+              ],
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.12
+              }
+            }
+          ],
+          "tot": "biggest"
+        },
+        {
+          "soort": "video",
+          "bij": "killed",
+          "beeld": "ruit",
+          "titel": "City bus in Kyiv",
+          "uitsnedeVoor": "170cd2bf",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "15 Dec",
+          "bronGeluid": {
+            "volume": 0.6,
+            "onderStem": 0.12
+          },
+          "waarom": "De verbrijzelde bus laat de klap zien zonder slachtoffers in beeld te brengen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster op dezelfde plek als aan het begin van het bericht, met Kyiv erboven"
+          },
+          "knippen": [
+            {
+              "bij": "people",
+              "beeld": "brandweer",
+              "titel": "Emergency crews, Kyiv",
+              "uitsnedeVoor": "8608f46e",
+              "focus": [
+                0.4,
+                0.5
+              ],
+              "uitleg": "15 Dec",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.12
+              }
+            }
+          ],
+          "tot": "Now"
+        },
+        {
+          "soort": "tijdlijn",
+          "bij": "Now",
+          "eerder": 0.4,
+          "titel": "48-hour ceasefires",
+          "punten": [
+            {
+              "tijd": "24 Dec",
+              "tekst": "Christmas",
+              "bij": "Now"
+            },
+            {
+              "tijd": "31 Dec",
+              "tekst": "New Year",
+              "bij": "back"
+            },
+            {
+              "tijd": "6 Jan",
+              "tekst": "Orthodox Christmas",
+              "bij": "three"
+            }
+          ],
+          "nu": 0,
+          "waarom": "Drie data achter elkaar zijn op een tijdlijn in een blik te zien. De stem hoeft ze dan niet op te sommen",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          }
+        }
+      ],
+      "wissel": {
+        "plek": "UKRAINE",
+        "kop": "2,000 prisoners go free"
+      },
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              31.3,
+              48.4
+            ],
+            "breedte": 2050,
+            "kanteling": 0,
+            "hoogte": 0.405,
+            "draaiing": 0
+          },
+          "duur": 1.5,
+          "eerder": 0,
+          "aankomst": false,
+          "handmatig": "Het systeem rekende met het hele scherm, waardoor het venster het zuiden van Oekraïne bedekte. Zo past het hele land tussen de kop en het venster"
+        },
+        {
+          "op": "It's the biggest",
+          "naar": {
+            "plaats": [
+              31.35,
+              52.1
+            ],
+            "breedte": 350,
+            "kanteling": 40,
+            "hoogte": 0.42,
+            "draaiing": 0
+          },
+          "duur": 1.2,
+          "eerder": 0.3,
+          "aankomst": false,
+          "handmatig": "Schuin van opzij, want van boven is een bus niet te herkennen. Er staat geen venster, dus de bussen krijgen het midden van het scherm"
+        },
+        {
+          "op": "But hours",
+          "toon": {
+            "kern": [
+              "Kyiv"
+            ],
+            "erbij": [],
+            "steun": [],
+            "nabij": "regio",
+            "vergelijk": false,
+            "waarom": "De hoofdstad waar de raketten vallen"
+          },
+          "naar": {
+            "plaats": [
+              31.365,
+              48.437
+            ],
+            "breedte": 1100,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2863
+          },
+          "duur": 1.09,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0112,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Kyiv"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 0.94,
+            "reden": "Kyiv in de vrije ruimte naast video en tijdlijn, 1100 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Now",
+          "toon": {
+            "kern": [
+              {
+                "land": "Ukraine"
+              },
+              "Kyiv"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het hele land, want het bestand geldt overal"
+          },
+          "naar": {
+            "plaats": [
+              31.475,
+              48.434
+            ],
+            "breedte": 1581,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2825
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Ukraine",
+              "Kyiv"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              925
+            ],
+            "oordeel": 1,
+            "reden": "Ukraine, Kyiv in de vrije ruimte naast tijdlijn, 1580 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Waar het is en dat er aan beide kanten mensen vrij zijn",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "biggest",
+          "kijker": "Hoe groot de ruil is, met per kant tien bussen van honderd mensen",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "500 en 502 mensen per kant volgens Anadolu. De ruil was bij de grens met Belarus. Het aantal bussen en hun richting zijn schematisch en dat staat in beeld"
+        },
+        {
+          "bij": "But hours",
+          "kijker": "Dat de aanval meteen daarna kwam en Kyiv raakte",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "Al Jazeera 16 december. De raketten vallen schuin omlaag bij de stad, zonder vertrekpunt"
+        },
+        {
+          "bij": "killed",
+          "kijker": "Wat de inslag in de stad deed",
+          "blik": "video",
+          "kaartrol": "steun"
+        },
+        {
+          "bij": "Now",
+          "kijker": "Dat er drie korte pauzes komen en geen vrede",
+          "blik": "grafiek",
+          "kaartrol": "steun",
+          "bron": "Al Jazeera 14 december. De bestanden gelden als beide kanten meedoen"
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "kop": "Putin joins Trump's G20",
+      "kernclaim": "Op de G20-top van 14 en 15 december bij Miami deed Poetin mee via video vanuit Valdai. Hij was al van het scherm toen Von der Leyen hem aansprak. Oekraïne was niet uitgenodigd en staat voor het eerst sinds 2022 niet in de slotverklaring.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-15",
+      "verhaal": {
+        "vraag": "Wat zeiden wereldleiders tegen Poetin?",
+        "feit": "Poetin sprak via een scherm, ontkende een invasie en was weg voor het antwoord",
+        "gevolg": "De slotverklaring noemt Oekraïne niet",
+        "opening": "feit",
+        "moment": "Von der Leyen vraagt hem waarom hij niet vandaag stopt",
+        "antwoordBij": "Why not today",
+        "gevoel": "spanning",
+        "speelrichting": "Zakelijk, met een droge val op gone. Dan zwijgen voor Von der Leyen, en met nadruk op even aan het eind"
+      },
+      "handeling": {
+        "eerst": "Een verbinding loopt van Valdai naar Miami",
+        "verandert": "De verbinding breekt voordat Europa antwoordt",
+        "eind": "Oekraïne staat er op de kaart alleen voor"
+      },
+      "bronnen": [
+        {
+          "titel": "Rebuke over absences, clashes over Ukraine: Key takeaways from day 1 of G20",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/15/rebuke-over-absences-clashes-over-ukraine-key-takeaways-from-day-1-of-g20",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "Poetin via video, zegt dat het geen invasie is. Oekraïne niet uitgenodigd"
+        },
+        {
+          "titel": "European leaders at G20 summit confront Vladimir Putin over Ukraine",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/14/european-leaders-at-g20-summit-confront-vladimir-putin-over-ukraine",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "Von der Leyen en Merz spreken Poetin aan"
+        },
+        {
+          "titel": "G20 Omits Ukraine From Declaration for First Time Since 2022",
+          "uitgever": "Kyiv Post",
+          "url": "https://www.kyivpost.com/post/93104",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-16",
+          "opmerking": "Slotverklaring zonder Oekraïne, met Politico als bron"
+        },
+        {
+          "titel": "G20 summit's final declaration omits any mention of Russia's war against Ukraine",
+          "uitgever": "Meduza",
+          "url": "https://meduza.io/en/news/2026/12/16/g20-summit-s-final-declaration-omits-any-mention-of-russia-s-war-against-ukraine",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-16",
+          "opmerking": "Bevestigt de slotverklaring"
+        },
+        {
+          "titel": "European Commission President Ursula von der Leyen to President Putin at the G20",
+          "uitgever": "C-SPAN",
+          "url": "https://x.com/cspan/status/2132684880114811002",
+          "soort": "primair",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "De uitspraak zelf"
+        },
+        {
+          "titel": "G20 summit, address by Vladimir Putin",
+          "uitgever": "Kremlin",
+          "url": "http://en.kremlin.ru/events/president/news/81528",
+          "soort": "primair",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "Videotoespraak vanuit Valdai"
+        },
+        {
+          "titel": "Merz says Putin left the G20 call right after his statement",
+          "uitgever": "Kyiv Post",
+          "url": "https://www.kyivpost.com/post/92959",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "Merz: Poetin verbrak de verbinding direct na zijn verklaring. Het Kremlin spreekt dat tegen"
+        },
+        {
+          "titel": "Putin at the G20 on the war in Ukraine",
+          "uitgever": "IBTimes UK / AFP",
+          "url": "https://www.ibtimes.co.uk/putin-g20-russia-ukraine-war-invasion-ceasefire-1838961",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "Ook volgens de lezing van het Kremlin hoorde hij Merz, Meloni en Von der Leyen niet"
+        },
+        {
+          "titel": "Doral Declaration",
+          "uitgever": "The White House",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+          "soort": "primair",
+          "gepubliceerd": "2026-12-15",
+          "opmerking": "De slotverklaring zelf. Het woord Ukraine komt er niet in voor. Alleen ongoing wars and conflicts en scheepvaart op de Zwarte Zee"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "That war also dominated the G20 in Miami.",
+          "pauze": 0.25,
+          "uitspraak": {
+            "G20": "G twenty"
+          }
+        },
+        {
+          "tekst": "Vladimir Putin joined by video and denied it's an invasion.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "When Europe's Ursula von der Leyen answered, he was gone.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "So you can end it any day. Why not today?",
+          "pauze": 0.4,
+          "origineel": {
+            "beeld": "vraag",
+            "van": 0.16,
+            "duur": 4.3,
+            "woorden": [
+              0,
+              0.36,
+              0.54,
+              0.78,
+              1.16,
+              1.48,
+              2.18,
+              2.46,
+              3.1,
+              3.66
+            ],
+            "letterlijk": "So you can end it any day. Why not today?",
+            "context": "Von der Leyen spreekt Poetin aan op de G20-zitting van 14 december. Ervoor zegt ze dat hij deze oorlog koos. Het gaat over de oorlog beëindigen, dus de knip verandert de betekenis niet"
+          }
+        },
+        {
+          "tekst": "Ukraine wasn't invited, and isn't even in the final declaration.",
+          "pauze": 0.7
+        }
+      ],
+      "accent": [
+        "G20",
+        "video",
+        "denied",
+        "gone",
+        "wasn't",
+        "even"
+      ],
+      "markeringen": [
+        {
+          "naam": "Miami",
+          "plaats": [
+            -80.34,
+            25.81
+          ],
+          "bij": "That war",
+          "klein": false,
+          "tot": "eind"
+        },
+        {
+          "naam": "Valdai, Russia",
+          "plaats": [
+            33.24,
+            57.98
+          ],
+          "bij": "Vladimir",
+          "klein": true,
+          "tot": "So you"
+        },
+        {
+          "naam": "Kyiv",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "bij": "Ukraine wasn't",
+          "klein": false,
+          "tot": "eind"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "boog",
+          "vanaf": [
+            33.24,
+            57.98
+          ],
+          "plaats": [
+            -80.34,
+            25.81
+          ],
+          "bij": "joined",
+          "tint": "rood",
+          "duur": 1.1,
+          "breekBij": "gone",
+          "tot": "So you"
+        },
+        {
+          "soort": "stempel",
+          "bij": "invited",
+          "plaats": [
+            30.52,
+            50.45
+          ],
+          "tekst": "NOT INVITED",
+          "tint": "rood",
+          "dy": -75,
+          "tot": "eind"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "tafel",
+          "titel": "G20 summit, Miami",
+          "uitsnedeVoor": "be551db7",
+          "focus": [
+            0.55,
+            0.5
+          ],
+          "uitleg": "14 Dec",
+          "waarom": "De zaal laat zien waar dit speelt. Daarna wisselt alleen het beeld, eerst Poetin op het scherm in de zaal en dan hijzelf terwijl hij ontkent",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat op de vaste plek. De bol met de verbinding van Valdai naar Miami blijft erboven helemaal vrij"
+          },
+          "knippen": [
+            {
+              "bij": "Vladimir Putin",
+              "beeld": "scherm",
+              "titel": "Putin on screen, G20",
+              "uitsnedeVoor": "b99fe18d",
+              "focus": [
+                0.5,
+                0.55
+              ],
+              "uitleg": "14 Dec"
+            },
+            {
+              "bij": "denied",
+              "beeld": "kremlin",
+              "titel": "Vladimir Putin",
+              "uitsnedeVoor": "3b844f8f",
+              "focus": [
+                0.5,
+                0.25
+              ],
+              "uitleg": "14 Dec"
+            }
+          ],
+          "tot": "When"
+        },
+        {
+          "soort": "duo",
+          "bij": "When",
+          "tot": "So you",
+          "links": {
+            "beeld": "poetinfoto",
+            "naam": "Vladimir Putin",
+            "rol": "Left the video call",
+            "uitsnedeVoor": "bade2023"
+          },
+          "rechts": {
+            "beeld": "leyenfoto",
+            "naam": "Ursula von der Leyen",
+            "rol": "EU Commission president",
+            "uitsnedeVoor": "9b58f233"
+          },
+          "waarom": "Twee mensen die langs elkaar praten. Erboven breekt op hetzelfde moment de verbinding",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De gezichten staan onderin naast elkaar en de bol met de breuk blijft erboven"
+          }
+        },
+        {
+          "soort": "video",
+          "bij": "So you",
+          "beeld": "vraag",
+          "titel": "Ursula von der Leyen",
+          "uitsnedeVoor": "ffecd0ad",
+          "focus": [
+            0.45,
+            0.36
+          ],
+          "uitleg": "EU Commission president",
+          "bronGeluid": {
+            "volume": 0.95,
+            "onderStem": 0.1
+          },
+          "waarom": "Haar eigen stem en gezicht zeggen meer dan een citaat in letters",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "large",
+            "plek": "middenonder",
+            "waarom": "Dit is het moment van de top. Haar gezicht krijgt de ruimte, het venster staat stil en op de kaart beweegt niets"
+          },
+          "zoom": 1.35,
+          "tot": "Ukraine wasn't"
+        },
+        {
+          "soort": "artikel",
+          "bij": "and isn't",
+          "uitgever": "Kyiv Post",
+          "kop": "G20 Omits Ukraine From Declaration for First Time Since 2022",
+          "datum": "2026-12-16",
+          "url": "https://www.kyivpost.com/post/93104",
+          "waarom": "Dat iets er niet staat kun je niet filmen. De kop bewijst het en noemt sinds wanneer",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Een kop leest het best op de vaste plek onderin"
+          },
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "Omits Ukraine"
+              },
+              "bij": "declaration",
+              "waarom": "De woorden waar het om gaat lichten op als de stem ze noemt"
+            }
+          ],
+          "eerder": 0.6
+        }
+      ],
+      "wissel": {
+        "plek": "MIAMI, UNITED STATES",
+        "kop": "Putin joins Trump's G20",
+        "soort": "bol"
+      },
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              "Miami"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De stad waar de top gehouden werd"
+          },
+          "naar": {
+            "plaats": [
+              -80.199,
+              25.923
+            ],
+            "breedte": 845,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3999
+          },
+          "duur": 1.7,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Miami"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              940
+            ],
+            "oordeel": 1,
+            "reden": "Miami in de vrije ruimte naast video, 840 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Vladimir",
+          "toon": {
+            "kern": [
+              "Valdai, Russia",
+              "Miami"
+            ],
+            "erbij": [],
+            "steun": [],
+            "nabij": "bol",
+            "vergelijk": false,
+            "waarom": "Beide einden van de verbinding, want de afstand is het verhaal"
+          },
+          "naar": {
+            "plaats": [
+              -28.918,
+              61.213
+            ],
+            "breedte": 13348,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2863
+          },
+          "duur": 1.45,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0043,
+            "draai": 0,
+            "oost": 0.6
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM01",
+              "CAM06",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Valdai, Russia",
+              "Miami"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              835
+            ],
+            "oordeel": 0.98,
+            "reden": "Valdai, Russia, Miami in de vrije ruimte naast video en duo, 13350 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Ukraine wasn't",
+          "toon": {
+            "kern": [
+              "Kyiv",
+              {
+                "land": "Ukraine"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het land dat ontbrak staat alleen in beeld"
+          },
+          "naar": {
+            "plaats": [
+              31.475,
+              48.434
+            ],
+            "breedte": 1581,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3215
+          },
+          "duur": 1.27,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Kyiv",
+              "Ukraine"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1074
+            ],
+            "oordeel": 0.95,
+            "reden": "Kyiv, Ukraine in de vrije ruimte naast artikel, 1580 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "Ukraine wasn't",
+          "tot": "and isn't",
+          "waarom": "Een lege plek kun je niet filmen. De kaart laat zien welk land er niet bij was"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat de top in Miami was",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "Vladimir",
+          "kijker": "Dat Poetin duizenden kilometers verderop achter een camera zat",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Kremlin: hij sprak vanuit Valdai. De lijn is een verbinding en geen route"
+        },
+        {
+          "bij": "When",
+          "kijker": "Dat hij niet meer meeluisterde toen Europa antwoordde",
+          "blik": "persoon",
+          "kaartrol": "steun",
+          "bron": "Merz zegt dat Poetin direct na zijn toespraak ophing. Het Kremlin zegt dat hij een half uur luisterde, maar ook dan hoorde hij haar niet, aldus AFP"
+        },
+        {
+          "bij": "So you",
+          "kijker": "Haar vraag, zonder afleiding",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "Ukraine wasn't",
+          "kijker": "Welk land ontbrak",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol"
+        },
+        {
+          "bij": "isn't",
+          "kijker": "Dat ook het slotdocument zwijgt",
+          "blik": "citaat",
+          "kaartrol": "context"
+        }
+      ]
+    },
+    {
+      "id": "servie",
+      "kop": "Explosives factory blows up",
+      "kernclaim": "Op 12 december rond 03.30 uur ontplofte een springstoffenfabriek in Barič bij Belgrado. Tot en met 17 december zijn zeker 14 doden en ruim 1.700 gewonden gemeld. De oorzaak is onbekend.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-12",
+      "verhaal": {
+        "vraag": "Wat gebeurde er in Servië?",
+        "feit": "Een springstoffenfabriek ontplofte midden in de nacht",
+        "gevolg": "Een heel stadje moest weg en niemand kent de oorzaak",
+        "opening": "feit",
+        "moment": "De vuurbal, gefilmd door een bewoner",
+        "antwoordBij": "after",
+        "gevoel": "verbazing",
+        "speelrichting": "Ruimte voor de knal, ernstig bij de slachtoffers, traag bij voor en na"
+      },
+      "handeling": {
+        "eerst": "De fabriek staat op de kaart en ontploft",
+        "verandert": "De kaart zakt naar een satellietbeeld van het stadje",
+        "eind": "Een scheidingslijn trekt het beeld van na de ontploffing over dat van ervoor"
+      },
+      "bronnen": [
+        {
+          "titel": "Serbia blast is latest at a European arms factory: What's going on?",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/14/serbia-blast-is-latest-at-a-european-arms-factory-whats-going-on",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "14 doden, ruim 1.700 gewonden, sabotage niet uitgesloten"
+        },
+        {
+          "titel": "Barič death toll rises to 14, air pollution warning issued",
+          "uitgever": "N1",
+          "url": "https://n1info.rs/english/news/baric-death-toll-rises-to-14-air-pollution-warning-issued/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "14 doden"
+        },
+        {
+          "titel": "Huge blast at Serbian explosives factory injures hundreds and rips through industrial area",
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/12/huge-blast-at-serbian-explosives-factory-injures-hundreds-and-rips-through-industrial-area",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-12",
+          "opmerking": "Tijdstip en ontruiming"
+        },
+        {
+          "titel": "Before and after explosion: Satellite images reveal devastation after Serbia factory blast",
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/video/2026/12/14/before-and-after-explosion-satellite-images-reveal-devastation-after-serbia-factory-blast",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-14",
+          "opmerking": "Beeld van voor en na"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "In Serbia, an explosives factory blew up in the middle of the night.",
+          "pauze": 0.6
+        },
+        {
+          "tekst": "At least 14 people were killed, and more than 1,700 injured.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "14": "fourteen",
+            "1,700": "seventeen hundred"
+          }
+        },
+        {
+          "tekst": "The whole town of Barič had to evacuate.",
+          "pauze": 0.4,
+          "uitspraak": {
+            "Barič": "[[bˈɑːrɪtʃ]]"
+          }
+        },
+        {
+          "tekst": "This is the factory before.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "And this is after.",
+          "pauze": 0.8
+        },
+        {
+          "tekst": "The cause is still unknown.",
+          "pauze": 0.5
+        }
+      ],
+      "accent": [
+        "explosives",
+        "14",
+        "1,700",
+        "whole",
+        "before",
+        "after",
+        "unknown"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Servië",
+          "bij": "begin",
+          "tot": "injured"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Barič",
+          "plaats": [
+            20.262,
+            44.654
+          ],
+          "bij": "explosives",
+          "klein": false,
+          "tot": "injured"
+        },
+        {
+          "naam": "Belgrade",
+          "plaats": [
+            20.46,
+            44.81
+          ],
+          "bij": "begin",
+          "klein": true,
+          "tot": "The whole"
+        },
+        {
+          "naam": "Factory",
+          "plaats": [
+            20.2635,
+            44.6575
+          ],
+          "bij": "The whole",
+          "klein": true,
+          "tot": "This is the factory",
+          "boven": true
+        },
+        {
+          "naam": "Barič",
+          "plaats": [
+            20.259,
+            44.65
+          ],
+          "bij": "whole",
+          "klein": true,
+          "tot": "This is the factory",
+          "onderregel": "About 6,000 people",
+          "onderregelBij": "town"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "bouwsel",
+          "vorm": "fabriek",
+          "bij": "begin",
+          "plaats": [
+            20.262,
+            44.654
+          ],
+          "maat": 0.16,
+          "brandBij": "blew up",
+          "tot": "The whole"
+        },
+        {
+          "soort": "knal",
+          "bij": "blew up",
+          "plaats": [
+            20.262,
+            44.654
+          ],
+          "maat": 0.17,
+          "tot": "The whole"
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "the middle",
+          "beeld": "vuurbal",
+          "titel": "Eyewitness, near Barič",
+          "uitsnedeVoor": "6a4841ca",
+          "focus": [
+            0.45,
+            0.45
+          ],
+          "uitleg": "12 Dec",
+          "bronGeluid": {
+            "volume": 0.7,
+            "onderStem": 0.1
+          },
+          "waarom": "De echte ontploffing, vlak nadat de fabriek op de kaart de lucht in ging. Daarna wisselt alleen het beeld in hetzelfde venster",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "large",
+            "plek": "middenonder",
+            "waarom": "Het sterkste beeld van de week en de schade erna vragen ruimte. Dit venster blijft het hele bericht even groot en op dezelfde plek"
+          },
+          "knippen": [
+            {
+              "bij": "were killed",
+              "beeld": "vlammen",
+              "titel": "Explosives factory, Barič",
+              "uitsnedeVoor": "7eb0b2e0",
+              "focus": [
+                0.5,
+                0.55
+              ],
+              "uitleg": "12 Dec",
+              "bronGeluid": {
+                "volume": 0.7,
+                "onderStem": 0.12
+              }
+            },
+            {
+              "bij": "more than",
+              "beeld": "wrakken",
+              "titel": "Next to the factory",
+              "uitsnedeVoor": "57f60a1c",
+              "focus": [
+                0.5,
+                0.6
+              ],
+              "uitleg": "12 Dec",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.12
+              }
+            },
+            {
+              "bij": "The whole",
+              "beeld": "huizen",
+              "titel": "Homes in Barič",
+              "uitsnedeVoor": "de69083a",
+              "focus": [
+                0.5,
+                0.55
+              ],
+              "uitleg": "12 Dec",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.12
+              }
+            }
+          ],
+          "tot": "This is the factory"
+        },
+        {
+          "soort": "video",
+          "bij": "The cause",
+          "beeld": "pano",
+          "titel": "Factory site, Barič",
+          "uitsnedeVoor": "64ed82b7",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "uitleg": "After the explosion",
+          "waarom": "Na het bovenaanzicht het hele terrein schuin van boven, waar het onderzoek moet beginnen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "large",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als eerder in dit bericht, met de fabriek op het satellietbeeld erboven"
+          }
+        }
+      ],
+      "wissel": {
+        "plek": "BARIČ, SERBIA",
+        "kop": "Explosives factory blows up",
+        "soort": "streek",
+        "punt": [
+          20.262,
+          44.654
+        ]
+      },
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              20.33,
+              44.69
+            ],
+            "breedte": 230,
+            "kanteling": 48,
+            "hoogte": 0.335,
+            "draaiing": 0
+          },
+          "duur": 1.2,
+          "eerder": 0,
+          "aankomst": false,
+          "handmatig": "Schuin van opzij, want van boven is de fabriek een grijs vlak. Belgrado staat ernaast als houvast"
+        },
+        {
+          "op": "The whole",
+          "naar": {
+            "plaats": [
+              20.2625,
+              44.6563
+            ],
+            "breedte": 3.9,
+            "kanteling": 0,
+            "hoogte": 0.31,
+            "draaiing": 0
+          },
+          "duur": 1.5,
+          "eerder": 0.3,
+          "zweef": {
+            "zoom": 0,
+            "draai": 0
+          },
+          "aankomst": false,
+          "handmatig": "Dichterbij dan het systeem koos, zodat te zien is hoe dicht de huizen op de fabriek staan. Het terrein blijft boven het venster"
+        },
+        {
+          "op": "This is the factory",
+          "naar": {
+            "plaats": [
+              20.2628,
+              44.6565
+            ],
+            "breedte": 1.9,
+            "kanteling": 0,
+            "hoogte": 0.38,
+            "draaiing": 0
+          },
+          "duur": 1.2,
+          "eerder": 0.4,
+          "zweef": {
+            "zoom": 0,
+            "draai": 0
+          },
+          "aankomst": false,
+          "handmatig": "De camera zakt naar de fabriek en staat stil voordat de scheidingslijn komt. Zo dichtbij zijn losse gebouwen te herkennen"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "begin",
+          "tot": "the middle",
+          "waarom": "Eerst zie je waar de fabriek staat en dat zij ontploft. Het echte beeld komt er vlak achteraan, zodat de twee klappen niet tegelijk om aandacht vragen"
+        },
+        {
+          "bij": "This is the factory",
+          "tot": "The cause",
+          "waarom": "Het hele scherm is het satellietbeeld. Een tweede satellietbeeld in een venster erbovenop zei hetzelfde nog een keer"
+        }
+      ],
+      "effecten": [
+        {
+          "soort": "kring",
+          "bij": "the factory",
+          "tot": "And this",
+          "doel": {
+            "plaats": [
+              20.2635,
+              44.6575
+            ]
+          },
+          "waarom": "Van boven lijkt alles op elkaar. De kring zegt welk terrein je moet vergelijken"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "satelliet",
+          "titel": "Explosives factory, Barič",
+          "beelden": [
+            {
+              "data": "baric-voor",
+              "tijd": "21 Nov 2026",
+              "bij": "The whole"
+            },
+            {
+              "data": "baric-na",
+              "tijd": "13 Dec 2026",
+              "bij": "And this"
+            }
+          ],
+          "bij": "The whole",
+          "tot": "eind",
+          "overgang": "schuif",
+          "herkomst": {
+            "bron": "Copernicus Sentinel-2",
+            "url": "https://dataspace.copernicus.eu",
+            "maker": "ESA",
+            "aard": "gemeten",
+            "peildatum": "21 Nov and 13 Dec 2026",
+            "nauwkeurig": "10 meter per pixel",
+            "voorwaarden": "Vrij te gebruiken met bronvermelding"
+          },
+          "waarom": "Twee opnamen van dezelfde satelliet met drie weken ertussen, precies op elkaar. De lijn die eroverheen schuift laat zien wat er weg is",
+          "duur": 1.1
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Waar het is en dat de fabriek ontplofte",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "De fabriek op de kaart is een tekening en geen kopie. De plek is die van het echte terrein"
+        },
+        {
+          "bij": "the middle",
+          "kijker": "Hoe groot de klap was",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Ooggetuige via Euronews, 12 december"
+        },
+        {
+          "bij": "At least",
+          "kijker": "Hoeveel mensen geraakt zijn",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "The whole",
+          "kijker": "Hoe dicht het stadje op de fabriek ligt",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Sentinel-2 van 21 november. Inwonertal volgens Al Jazeera"
+        },
+        {
+          "bij": "This is the factory",
+          "kijker": "Wat er stond en wat er weg is",
+          "blik": "satelliet",
+          "kaartrol": "hoofdrol",
+          "bron": "Twee opnamen van Sentinel-2, van 21 november en 13 december, met hetzelfde vak en 10 meter per pixel"
+        },
+        {
+          "bij": "The cause",
+          "kijker": "Dat niemand nog weet waardoor",
+          "blik": "video",
+          "kaartrol": "context"
+        }
+      ]
+    },
+    {
+      "id": "hormuz",
+      "kop": "Record day of tanker attacks",
+      "kernclaim": "Zeker acht olietankers werden in 24 uur geraakt, volgens maritieme veiligheidsbronnen van Reuters het meeste op een dag sinds het begin van de oorlog met Iran. De bronnen wijzen naar Iran. Brent steeg op 17 december ongeveer vier procent.",
+      "keuze": {
+        "door": "claude"
+      },
+      "gebeurtenisdatum": "2026-12-17",
+      "verhaal": {
+        "vraag": "Waarom worden er zoveel tankers geraakt?",
+        "feit": "Zeker acht olietankers in 24 uur geraakt op de route waar een vijfde van alle olie langs kwam",
+        "gevolg": "Olie werd op een dag ongeveer vier procent duurder",
+        "opening": "feit",
+        "moment": "Een bemanning meldt over de radio dat drie mensen vermist zijn",
+        "antwoordBij": "blame",
+        "gevoel": "spanning",
+        "speelrichting": "Strak en snel, zwijgen voor de radio, nuchter bij de beschuldiging"
+      },
+      "handeling": {
+        "eerst": "Tankers varen de Golf uit en op vier plekken slaat het in",
+        "verandert": "De stroom gaat door één smalle straat",
+        "eind": "De route ligt onder vuur en olie wordt duurder"
+      },
+      "bronnen": [
+        {
+          "titel": "Iran attacks most tankers in single day since start of war",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-17",
+          "opmerking": "Reuters: zeker acht in 24 uur. Plekken: Basra, Fujairah, Hormuz en oostelijk van Ras al-Khafji. Drie vermisten op de Mulberry"
+        },
+        {
+          "titel": "Oil recap: crude jumps circa 4% after at least 8 tanker attacks in 24 hours",
+          "uitgever": "InvestingLive",
+          "url": "https://investinglive.com/commodities/oil-recap-crude-jumps-circa-4-after-at-least-8-tanker-attacks-in-24-hours",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-17",
+          "opmerking": "Brent net onder 90 dollar, ongeveer 4 procent hoger"
+        },
+        {
+          "titel": "Tanker attacks spread across Gulf, Iran threatens US warships",
+          "uitgever": "HNGN",
+          "url": "https://www.hngn.com/articles/274151/20261217/tanker-attacks-spread-across-gulf-iran-threatens-us-warships.htm",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-17",
+          "opmerking": "De Revolutionaire Garde noemt mijnen als oorzaak bij twee schepen. Niet te bevestigen"
+        },
+        {
+          "titel": "Iranian attacks on shipping hit record levels",
+          "uitgever": "The Maritime Executive",
+          "url": "https://maritime-executive.com/article/iranian-attacks-on-shipping-hit-record-levels",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-17",
+          "opmerking": "Lijst van schepen, met de Mooni en de Mulberry"
+        },
+        {
+          "titel": "What to know about the Strait of Hormuz, a key passageway essential for global energy supply",
+          "uitgever": "WTOP / AP",
+          "url": "https://wtop.com/world/2026/03/what-to-know-about-the-strait-of-hormuz-a-key-passageway-essential-for-global-energy-supply",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-03-18",
+          "opmerking": "Voor de oorlog voer ongeveer een vijfde van alle olie door de straat. Achtergrond van voor deze week"
+        }
+      ],
+      "zinnen": [
+        {
+          "tekst": "At least eight oil tankers were hit in 24 hours, a record for this war.",
+          "pauze": 0.3,
+          "uitspraak": {
+            "24": "twenty-four"
+          }
+        },
+        {
+          "tekst": "About a fifth of the world's oil used to sail through here.",
+          "pauze": 0.35
+        },
+        {
+          "tekst": "This is reportedly one of those tankers, on the radio.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Still missing three crew members in the engine room.",
+          "pauze": 0.4,
+          "origineel": {
+            "beeld": "radio",
+            "van": 4.02,
+            "duur": 3.1,
+            "woorden": [
+              0,
+              0.48,
+              1.04,
+              1.56,
+              1.76,
+              2.16,
+              2.52,
+              2.62,
+              2.9
+            ],
+            "letterlijk": "We still missing three crew members in the engine room.",
+            "context": "Noodoproep op kanaal 16. In dezelfde opname noemt het schip zich Motor Tanker Mulberry. Het eerste woord wisselt per lezing en is weggelaten. De betekenis verandert daar niet door"
+          }
+        },
+        {
+          "tekst": "Security sources blame Iran. Iran says ships hit sea mines.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Oil jumped about four percent.",
+          "pauze": 0.8
+        },
+        {
+          "tekst": "That's the world this week.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Follow for the next one."
+        }
+      ],
+      "accent": [
+        "eight",
+        "24",
+        "record",
+        "fifth",
+        "reportedly",
+        "blame",
+        "mines",
+        "four"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Iran",
+          "bij": "Security",
+          "tot": "Oil jumped"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Basra",
+          "plaats": [
+            48.8,
+            29.7
+          ],
+          "bij": "eight",
+          "klein": true,
+          "tot": "About a fifth"
+        },
+        {
+          "naam": "Off Saudi Arabia",
+          "plaats": [
+            50.3,
+            28.4
+          ],
+          "bij": "oil tankers",
+          "klein": true,
+          "tot": "About a fifth"
+        },
+        {
+          "naam": "Fujairah",
+          "plaats": [
+            56.75,
+            25.2
+          ],
+          "bij": "hit in",
+          "klein": true,
+          "tot": "About a fifth"
+        },
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "24 hours",
+          "klein": true,
+          "tot": "This is"
+        },
+        {
+          "naam": "Strait of Hormuz",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "bij": "Security",
+          "klein": true,
+          "tot": "Iran says"
+        }
+      ],
+      "objecten": [
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 1,
+          "bij": "begin",
+          "plaats": [
+            48.8,
+            29.7
+          ],
+          "beweging": "opstelling",
+          "richting": -40,
+          "maat": 0.085,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 1,
+          "bij": "begin",
+          "plaats": [
+            50.3,
+            28.4
+          ],
+          "beweging": "opstelling",
+          "richting": 140,
+          "maat": 0.085,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 1,
+          "bij": "begin",
+          "plaats": [
+            56.75,
+            25.2
+          ],
+          "beweging": "opstelling",
+          "richting": -80,
+          "maat": 0.085,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "eenheden",
+          "vorm": "tanker",
+          "aantal": 1,
+          "bij": "begin",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "beweging": "opstelling",
+          "richting": 10,
+          "maat": 0.085,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "knal",
+          "bij": "eight",
+          "plaats": [
+            48.8,
+            29.7
+          ],
+          "maat": 0.09,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "knal",
+          "bij": "oil tankers",
+          "plaats": [
+            50.3,
+            28.4
+          ],
+          "maat": 0.09,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "knal",
+          "bij": "hit in",
+          "plaats": [
+            56.75,
+            25.2
+          ],
+          "maat": 0.09,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "knal",
+          "bij": "24 hours",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "maat": 0.09,
+          "tot": "About a fifth"
+        },
+        {
+          "soort": "stempel",
+          "bij": "through here",
+          "plaats": [
+            56.45,
+            26.55
+          ],
+          "tekst": "THE ONLY WAY OUT BY SEA",
+          "tint": "rood",
+          "dy": -150,
+          "tot": "This is"
+        },
+        {
+          "soort": "zone",
+          "plaats": [
+            56.45,
+            26.45
+          ],
+          "straal": 75,
+          "bij": "Iran says",
+          "tint": "rood",
+          "vulling": "puls",
+          "tot": "Oil jumped"
+        },
+        {
+          "soort": "stempel",
+          "bij": "Iran says",
+          "plaats": [
+            54.3,
+            33.2
+          ],
+          "tekst": "IRAN'S CLAIM",
+          "tint": "rood",
+          "dy": 0,
+          "tot": "Oil jumped"
+        }
+      ],
+      "alleenKaart": [],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "eight",
+          "beeld": "rook",
+          "titel": "Tanker on fire",
+          "uitsnedeVoor": "3ddb64a6",
+          "focus": [
+            0.75,
+            0.45
+          ],
+          "uitleg": "16 Dec",
+          "bronGeluid": {
+            "volume": 0.6,
+            "onderStem": 0.12
+          },
+          "waarom": "Een brandende tanker op zee is het nieuws zelf. Het beeld blijft de hele zin staan terwijl de vier plekken erboven verschijnen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "De gewone maat op de vaste plek, met de vier plekken erboven"
+          },
+          "tot": "About a fifth",
+          "zoom": 1.2
+        },
+        {
+          "soort": "aandeel",
+          "bij": "About a fifth",
+          "tot": "This is",
+          "boven": "of the world's oil, before the war",
+          "deel": 1,
+          "totaal": 5,
+          "teken": "vat",
+          "bron": "Source: AP",
+          "waarom": "Een op vijf zie je sneller dan je het hoort. Erboven varen de tankers door de straat",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De route houdt de hele bovenkant van het scherm"
+          }
+        },
+        {
+          "soort": "video",
+          "bij": "This is",
+          "beeld": "radio",
+          "titel": "Radio call, tanker Mulberry",
+          "uitsnedeVoor": "83368ae4",
+          "focus": [
+            0.58,
+            0.36
+          ],
+          "uitleg": "16 Dec",
+          "bronGeluid": {
+            "volume": 1,
+            "onderStem": 0.02
+          },
+          "waarom": "Je hoort de bemanning zelf, dat kan geen tekst vervangen",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "large",
+            "plek": "middenonder",
+            "waarom": "De radio is klein en het geluid is het nieuws. Het venster staat stil en op de kaart beweegt niets"
+          },
+          "steun": "Not independently verified",
+          "tot": "Security",
+          "zoom": 1.12
+        },
+        {
+          "soort": "video",
+          "bij": "Security",
+          "beeld": "mooni",
+          "titel": "Tanker Mooni",
+          "uitsnedeVoor": "0999ed96",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "uitleg": "16 Dec",
+          "bronGeluid": {
+            "volume": 0.6,
+            "onderStem": 0.12
+          },
+          "waarom": "Eerst het schip van buiten met de brandschade, daarna de bemanning die aan boord blust. Het beeld bewijst niets over de oorzaak",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Staand gefilmd, dus smaller en hoger. Iran en de Straat van Hormuz staan er helemaal boven"
+          },
+          "knippen": [
+            {
+              "bij": "Iran says",
+              "beeld": "dek",
+              "titel": "Crew of tanker Mooni",
+              "uitsnedeVoor": "143bdaf2",
+              "focus": [
+                0.5,
+                0.55
+              ],
+              "uitleg": "16 Dec",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.12
+              }
+            }
+          ],
+          "tot": "Oil jumped"
+        },
+        {
+          "soort": "groei",
+          "bij": "Oil jumped",
+          "tot": "That's the world",
+          "boven": "Brent crude oil",
+          "procent": 4,
+          "periode": "17 Dec, in one day",
+          "bron": "Source: InvestingLive",
+          "waarom": "Het gevolg voor iedereen in één getal. De gewone vorm voor een verandering waarvan alleen het percentage vaststaat",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De Golf blijft erboven zichtbaar als oorzaak"
+          }
+        }
+      ],
+      "wissel": {
+        "plek": "PERSIAN GULF",
+        "kop": "Record day of tanker attacks",
+        "soort": "uit"
+      },
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              52.9,
+              27.3
+            ],
+            "breedte": 1750,
+            "kanteling": 0,
+            "hoogte": 0.35,
+            "draaiing": 0
+          },
+          "duur": 1.5,
+          "eerder": 0,
+          "aankomst": false,
+          "handmatig": "Het systeem koos een beeld van vierduizend kilometer. Zo passen de vier plekken van Basra tot Fujairah er net in en blijven ze boven het venster"
+        },
+        {
+          "op": "About a fifth",
+          "toon": {
+            "kern": [
+              {
+                "data": "hormuz"
+              },
+              "Strait of Hormuz"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "De hele weg uit de Golf door de smalle doorgang"
+          },
+          "naar": {
+            "plaats": [
+              53.998,
+              27.142
+            ],
+            "breedte": 991,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.225
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0051,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM10",
+              "CAM12"
+            ],
+            "kern": [
+              "hormuz",
+              "Strait of Hormuz"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              704
+            ],
+            "oordeel": 0.98,
+            "reden": "hormuz, Strait of Hormuz in de vrije ruimte naast aandeel en video, 990 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Security",
+          "naar": {
+            "plaats": [
+              54,
+              32.4
+            ],
+            "breedte": 3300,
+            "kanteling": 0,
+            "hoogte": 0.205,
+            "draaiing": 0
+          },
+          "duur": 1.2,
+          "eerder": 0.3,
+          "aankomst": false,
+          "handmatig": "Het systeem zoomde uit tot de rand van de aarde. Zo staat heel Iran met de Straat van Hormuz groot boven het staande venster"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Main route out of the Gulf",
+          "wijze": "zee",
+          "weg": "schematisch",
+          "trajecten": [
+            {
+              "data": "hormuz"
+            }
+          ],
+          "voertuig": "tanker",
+          "maat": 0.125,
+          "aantal": 5,
+          "rit": 4.5,
+          "duur": 1.0,
+          "bij": "About a fifth",
+          "tot": "This is",
+          "herkomst": {
+            "bron": "Natural Earth, own calculation",
+            "aard": "berekend",
+            "peildatum": "2026",
+            "maker": "scripts/geodata.py zeeroute",
+            "onzeker": "Kortste weg over water. Geen gevaren route",
+            "voorwaarden": "Publiek domein",
+            "url": "https://www.naturalearthdata.com"
+          },
+          "waarom": "Je ziet dat alles uit de Golf door één smalle doorgang moet. Daarom raakt dit de hele wereld"
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat het op vier plekken tegelijk raak was",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Plekken volgens Reuters via Al Jazeera. Van de andere vier is geen plek bekend"
+        },
+        {
+          "bij": "About a fifth",
+          "kijker": "Waarom de hele wereld hierop let",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "AP van 18 maart 2026. De vaarweg is door ons berekend over water"
+        },
+        {
+          "bij": "This is",
+          "kijker": "Dat er mensen aan boord zijn",
+          "blik": "video",
+          "kaartrol": "context",
+          "bron": "Opname via X, niet door ons bevestigd"
+        },
+        {
+          "bij": "Security",
+          "kijker": "Wie de schuld krijgt en wat Iran zelf zegt",
+          "blik": "kaart",
+          "kaartrol": "steun"
+        },
+        {
+          "bij": "Oil jumped",
+          "kijker": "Wat je er hier van merkt",
+          "blik": "grafiek",
+          "kaartrol": "context"
+        }
+      ],
+      "rustpunten": [
+        {
+          "bij": "Oil jumped",
+          "tot": "That's the world",
+          "waarom": "De grafiek krijgt de aandacht en moet gelezen worden. De cirkel van de bewering van Iran hoort hier niet meer bij en is weg"
+        }
+      ]
+    }
+  ],
+  "aanloop": 1.7
+}

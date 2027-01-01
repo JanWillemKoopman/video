@@ -8,7 +8,7 @@ import {schaduwvlek, teken3d, VAART, VLIEGT, vlakken} from '../kaart/vormen.ts';
 import {BREED, FPS} from '../maten.ts';
 import type {Stijl} from '../visuals/stijl.ts';
 import {helderheid, inFocus, maakKlaar, stapOp, stukVan, type Bestanden, type GeoGetimed, type Vorm} from './plan.ts';
-import {cirkel, klasseVan, koersOp, maakLijn, meng, opLijn, stroomDikte, stukLijn, symboolStraal, tussen, vanaf, verplaats, zeshoeken, type Lijn, type Plek} from './rekenen.ts';
+import {cirkel, schuifdeel, klasseVan, koersOp, maakLijn, meng, opLijn, stroomDikte, stukLijn, symboolStraal, tussen, vanaf, verplaats, zeshoeken, type Lijn, type Plek} from './rekenen.ts';
 import type {GeoSoort, GeoVan} from './soorten.ts';
 
 /**
@@ -455,9 +455,10 @@ const satelliet = (l: Geolaag, t: Getimed<'satelliet'>) => {
   const {vormen, stap} = maakKlaar(t, atlas, geo);
   const nr = stapOp(stap, f);
   if (t.g.overgang !== 'schuif' || !nr) return;
-  const p = verloop(f, stap[nr], stap[nr] + t.g.duur * FPS);
-  if (p <= 0 || p >= 1) return;
+  const q = verloop(f, stap[nr], stap[nr] + t.g.duur * FPS);
+  if (q <= 0 || q >= 1) return;
   const [[w, n], [o], [, z]] = vormen[nr].ringen[0];
+  const p = schuifdeel(punt(lens, [w, (n + z) / 2])?.[0] ?? 0, punt(lens, [o, (n + z) / 2])?.[0] ?? 1080, q);
   lijn(x, lijnpad(Array.from({length: 21}, (_, i) => punt(lens, [w + (o - w) * p, z + ((n - z) * i) / 20]))), '#FFFFFF', 8);
 };
 

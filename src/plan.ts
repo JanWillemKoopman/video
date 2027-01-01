@@ -114,7 +114,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
       }),
     };
   });
-  return {camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: verhaal ? [] : maakOndertitels(tijdlijn), woorden: verhaal ? maakWoordgroepen(aflevering.scenes, tijdlijn) : [], volgVan: aflevering.volg ? frame(volgMoment(aflevering, tijdlijn)) : NOOIT,
+  return {formaat: aflevering.formaat, camera, horizon: horizon(maakLens(camera.stand(1))), scenes, geluid: planGeluid(aflevering, tijdlijn, beelden), ondertitels: verhaal ? [] : maakOndertitels(tijdlijn), woorden: verhaal ? maakWoordgroepen(aflevering.scenes, tijdlijn) : [], volgVan: aflevering.volg ? frame(volgMoment(aflevering, tijdlijn)) : NOOIT,
     koppen: kopkaarten(aflevering, tijdlijn), introTot: aflevering.intro ? frame(tijdlijn.scenes[0].begin) : 0, knopVan: aflevering.outro ? frame(zoekMoment(tijdlijn.scenes.at(-1)!, aflevering.outro.knopBij)) : NOOIT,
     tekens: aflevering.scenes.flatMap((s, i) => s.tekens.map((t) => ({...t, van: frame(zoekMoment(tijdlijn.scenes[i], t.bij) - t.eerder), tot: frame(t.tot ? zoekMoment(tijdlijn.scenes[i], t.tot) : tijdlijn.scenes[i].eind) - (schoon && !t.tot && i < aflevering.scenes.length - 1 ? VOOR_WISSEL : 0)}))), openingTot: aflevering.opening ? frame(zoekMoment(tijdlijn.scenes[0], aflevering.opening.tot)) : 0};
 };

@@ -67,14 +67,13 @@ Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie h
 
 ## In beeld
 
-Elke clip staat in compositie `venster`. De maten, de plekken en de vragen per clip staan in `docs/visual-direction.md` onder Vensters. `standard` is het begin, en een groter venster heeft een reden nodig.
+Elke clip staat in compositie `venster`. De maten, de plekken en de vragen per clip staan in `docs/visual-direction.md` onder Vensters. Zonder keuze is dat 72 procent van de breedte, middenonder. Een andere maat of plek heeft een reden nodig.
 
-- **Veel video betekent niet dat hij groot is.** Lang zichtbaar en klein mag. De kaart moet meedoen aan het verhaal.
+- **Veel video betekent niet dat hij groot is.** Lang te zien is iets anders dan groot in beeld. Te klein mag ook niet, want op een telefoon moeten gezichten en handelingen te herkennen zijn.
 - De kaart blijft rondom zichtbaar en de ondertitel blijft op zijn plek. Een video vult nooit het hele scherm en wordt geen vast vlak.
 - Zet `focus` op waar het gebeurt en bekijk of niemand wordt afgesneden. Haal met `zoom` het onderwerp dichterbij voordat je het venster groter maakt.
 - **Laat de kaart meedoen met wat het venster toont.** Een schip in beeld en zijn route op de kaart, een politicus en de landen die hij noemt, een overstroming en het gebied, een prijs en de weg van de goederen. Alleen een rood land achter een venster is te weinig als dat twee berichten na elkaar gebeurt.
-- Een video mag met `dan` van plaats en maat veranderen en loopt dan door.
-- **Zet voor de stem alle vensters onder elkaar.** Staan er drie na elkaar op dezelfde plek en maat, kies dan opnieuw.
+- **Het venster blijft staan en de inhoud wisselt.** Zet clips die op elkaar volgen in `knippen`. Alleen met een goede reden verandert een venster met `dan` één keer per bericht van maat of plek.
 
 Eerdere afleveringen gebruiken `groot` (92 procent), `laag` (81), `staand` (69) en `compact` (61). Die vormen blijven voor hen bestaan.
 

@@ -190,7 +190,7 @@ Een plek die later wel goed staat, maakt een eerdere fout niet goed. De controle
 
 ## Wat er niet kan
 
-- De camera draait niet om zijn as en kantelt alleen licht als er een voorwerp op de kaart beweegt. Dat is te weinig om een bus of fabriek te herkennen. In `2026-12-17-wereldweek-mvp5` staat daarom in twee berichten een stand met de hand, met een kanteling van 40 en 48 graden.
+- De camera draait niet om zijn as en kantelt alleen licht als er een voorwerp op de kaart beweegt. Dat is te weinig om een bus of fabriek te herkennen. In `2026-12-17-wereldweek-mvp5` staat daarom in twee berichten een stand met de hand, met een kanteling van 40 en 48 graden. In `2026-12-17-wereldweek-mvp5-1` ook.
 - Hij volgt geen rijdend schip of vliegtuig. De hele route blijft in beeld. Volgen is fase 2C.3.
 - Tegengestelde kanten van de aarde passen niet samen op één bol. Dan komt er een fout en is een tweede shot nodig.
 - Bij een satellietbeeld zonder genoemde plek kiest hij het midden van de opname. Noem in dat geval een plek of gebied.

@@ -26,6 +26,7 @@ export const keurFormaat = (a: Vaste): string[] => {
   if ((a.aanloop ?? 0) < f.titel.min || a.aanloop! > f.titel.max) uit.push(`De serietitel duurt ${f.titel.min} tot ${f.titel.max} seconden. Zet "aanloop" daarop.`);
   const keus = (f as {openingen?: object}).openingen;
   if (keus && (!a.intro?.opening || a.intro.direct)) uit.push(`Vanaf versie 3 van het format opent de film met de wereldbol. Zet in "intro" een "opening": ${Object.keys(keus).join(', ')}, zonder "direct".`);
+  if (keus && a.intro?.opening && !(a.intro.opening in keus)) uit.push(`Formaat ${a.formaat} kent geen opening "${a.intro.opening}". Kies ${Object.keys(keus).join(', ')}.`);
   if (!keus && a.intro?.opening) uit.push('"opening" in "intro" bestaat vanaf versie 3 van het format.');
   // Zonder `stem` zou de oude stem van vóór versie 2 spreken.
   if (f.direct && !a.stem) uit.push('Een nieuwe aflevering noemt haar stem in "stem". Draai node scripts/stem.ts <naam>, dan komt de standaard uit config/stemmen.json erin.');

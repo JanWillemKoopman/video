@@ -2,8 +2,9 @@ import {VAKKEN} from './themas/vakken.ts';
 import {zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 import {FPS} from './maten.ts';
 import type {Kaartrol} from './opening.ts';
-import {doosVan, standIn, standOp, VENSTERMATEN, type Venstermaat} from './visuals/composities.ts';
-import {opKlok, type Beelden} from './visuals/kaartruimte.ts';
+import {vensterregels, type Venstermaat} from './vensters.ts';
+import {doosVan, standIn, standOp} from './visuals/composities.ts';
+import {opKlok, vensterloop, type Beelden, type Vensterstap} from './visuals/kaartruimte.ts';
 import {filmdelen} from './wissel.ts';
 
 /**
@@ -13,16 +14,17 @@ import {filmdelen} from './wissel.ts';
 export type Kaartmoment = {bericht: string; van: number; tot: number; soort: string; aantal: number};
 export type Regiemeting = {
   nieuws: number; /** Gemiddelde breedte van de video als deel van het scherm, over de tijd dat er video staat. */ breedte: number;
+  /** Hetzelfde, maar alleen voor liggende vensters, met de smalste daarvan. */ liggend: number; smalst: number;
   /** Gemiddeld deel van het scherm dat video bedekt, over dezelfde tijd. */ vlak: number; /** Hetzelfde, over de hele nieuwstijd. */ vlakNieuws: number;
-  maten: Record<Venstermaat, number>; alleenKaart: number; rollen: Partial<Record<Kaartrol, number>>;
+  maten: Record<Venstermaat, number>; loop: (Vensterstap & {bericht: string})[]; alleenKaart: number; rollen: Partial<Record<Kaartrol, number>>;
   kaartmomenten: Kaartmoment[]; kaartsoorten: string[]; visuals: string[]; composities: string[]; plekken: string[];
   origineel: number; uitspraken: number; stilsteKaart: {duur: number; van: number};
 };
 
-/** De grens tussen twee maten ligt er midden tussenin. Een staande clip telt als de liggende clip die evenveel scherm bedekt. */
-export const maatVanVlak = (px: number): Venstermaat => {
-  const b = Math.sqrt((px * 16) / 9) / 1080;
-  const [c, s, l, h] = Object.values(VENSTERMATEN);
+/** Films worden altijd met de maten van nu vergeleken. De grens tussen twee maten ligt er midden tussenin. Bij een liggende clip telt de breedte. Een staande of vierkante clip telt als de maat waarmee vensterIn in src/visuals/composities.ts hetzelfde oppervlak geeft. */
+export const maatVanVlak = (breedte: number, hoogte: number, formaat?: number): Venstermaat => {
+  const b = (breedte / hoogte >= 1.3 ? breedte : Math.sqrt(breedte * hoogte * 1.6)) / 1080;
+  const [c, s, l, h] = Object.values(vensterregels(formaat).breedte);
   return b < (c + s) / 2 ? 'compact' : b < (s + l) / 2 ? 'standard' : b < (l + h) / 2 ? 'large' : 'hero';
 };
 
@@ -37,21 +39,24 @@ export const meetRegie = (a: Aflevering, t: Tijdlijn, beelden: Beelden): Regieme
   const slot = Math.round((delen.find((d) => d.soort === 'outro')?.van ?? t.duur) * FPS);
   const rijen = a.scenes.flatMap((_, i) => opKlok(a, t, i, beelden));
   const maten: Record<Venstermaat, number> = {compact: 0, standard: 0, large: 0, hero: 0};
-  let [met, breed, vlak, leeg] = [0, 0, 0, 0];
+  let [met, breed, vlak, leeg, lig, ligBreed, smalst] = [0, 0, 0, 0, 0, 0, 1];
   for (let f = begin; f < slot; f++) {
     const nu = rijen.filter((r) => f >= r.van && f < r.tot);
     if (!nu.length) leeg++;
     const video = nu.filter((r) => r.v.soort === 'video').map((r) => {
       const te = {v: r.v, beelden: r.beelden};
-      const d = doosVan(r.baan ? standOp({...te, baan: r.baan}, f, vak) : standIn(te, {vorm: 'laag', spiegel: false}, 'hoofd', vak));
-      const [b, h] = [Math.min(1080, d[2]) - Math.max(0, d[0]), Math.min(1920, d[3]) - Math.max(0, d[1])];
+      const q = r.baan ? standOp({...te, baan: r.baan}, f, vak) : standIn(te, {vorm: 'laag', spiegel: false}, 'hoofd', vak);
+      const d = doosVan(q);
+      // De titelbalk hoort bij het venster, maar is geen beeld.
+      const [b, h] = [Math.min(1080, d[2]) - Math.max(0, d[0]), Math.min(1920, d[3]) - Math.max(0, d[1]) - q.balk * q.k];
       return {b, px: b * h};
     }).sort((x, y) => y.px - x.px)[0];
     if (!video) continue;
     met++;
     breed += video.b / 1080;
+    if (video.b / (video.px / video.b) >= 1.3) { lig++; ligBreed += video.b / 1080; smalst = Math.min(smalst, video.b / 1080); }
     vlak += video.px / (1080 * 1920);
-    maten[maatVanVlak(video.px)]++;
+    maten[maatVanVlak(video.b, video.px / video.b)]++;
   }
 
   const kaartmomenten: Kaartmoment[] = [];
@@ -95,7 +100,8 @@ export const meetRegie = (a: Aflevering, t: Tijdlijn, beelden: Beelden): Regieme
   const stappen = vs.flatMap((v) => (v.compositie ? [v.compositie, ...v.compositie.dan] : []));
   const bron = a.scenes.flatMap((s, i) => s.zinnen.flatMap((z, k) => (z.origineel ? [t.scenes[i].zinnen[k]] : [])));
   return {
-    nieuws: (slot - begin) / FPS, breedte: met ? breed / met : 0, vlak: met ? vlak / met : 0, vlakNieuws: vlak / (slot - begin),
+    nieuws: (slot - begin) / FPS, breedte: met ? breed / met : 0, liggend: lig ? ligBreed / lig : 0, smalst,
+    loop: a.scenes.flatMap((s, i) => vensterloop(a, t, i, beelden, vak).map((x) => ({...x, bericht: s.id}))), vlak: met ? vlak / met : 0, vlakNieuws: vlak / (slot - begin),
     maten: Object.fromEntries(Object.entries(maten).map(([k, n]) => [k, n / FPS])) as Record<Venstermaat, number>, alleenKaart: leeg / FPS, rollen,
     kaartmomenten: kaartmomenten.sort((x, y) => x.van - y.van), kaartsoorten: [...new Set(kaartmomenten.map((x) => x.soort))],
     visuals: [...new Set(vs.map((v) => v.soort))], composities: [...new Set(stappen.map((c) => c.vorm))], plekken: [...new Set(stappen.map((c) => [c.vorm, c.maat, c.plek].filter(Boolean).join(' ')))],

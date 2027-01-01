@@ -24,7 +24,8 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | Basisformat | The World This Week, `docs/format.md` | Vastgesteld door de gebruiker op 30 december 2026. Gebouwd en getest met `2026-12-30-wereldweek-v3` |
 | 2C.1 | Automatische camera en uitsnede | Architectuur en richting goedgekeurd door de gebruiker op 31 december 2026. Afgerond met een ronde voor labels, satellietovergangen en een controle op het scherm, getest met `2026-12-30-wereldweek-v5` |
 | **MVP** | **Eerste productieversie. Zo goed mogelijke video's met de techniek die er is, `docs/video-first.md`** | **Loopt sinds 31 december 2026. MVP 3, stem, geluid en regie, is af en inhoudelijk goedgekeurd door de gebruiker** |
-| MVP 5 | Visuele regie, kaartanimaties en montage, `docs/visual-direction.md` | Gemaakt op 1 januari 2027 op tak `claude/mvp-5-visuele-regie`, wacht op het oordeel van de gebruiker. Zie `docs/mvp5-praktijktest.md` |
+| MVP 5 | Visuele regie, kaartanimaties en montage, `docs/visual-direction.md` | Gemaakt op 1 januari 2027 op tak `claude/mvp-5-visuele-regie` en beoordeeld door de gebruiker. Zie `docs/mvp5-praktijktest.md` |
+| MVP 5.1 | Visuele rust, grotere vensters en opening A, `docs/visual-direction.md` | Gemaakt op 1 januari 2027 op dezelfde tak, wacht op het oordeel van de gebruiker. Zie `docs/mvp5-1-praktijktest.md` |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
@@ -137,6 +138,9 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** Opening met de wereldbol en geen venster in de eerste twee seconden. Kleinere vensters in vier maten. Een kaart die zelf uitlegt, in drie rollen. Overgangen die verschillen. Geen nieuwe stemmen, geen muziek en geen nieuwe techniek buiten wat de montage nodig had.
   - **Wat er is gebouwd.** Drie openingen, compositie `venster`, vier soorten overgang met twee geluiden, `regieplan`, een controle op herhaling in de ranglijst, de bus als voorwerp, het vat in `aandeel` en de meting `scripts/regie.ts`.
   - **Voor later.** Een overgang die vanuit een schip of route vertrekt, een automatische camera die zelf kantelt voor voorwerpen, en een plek op de kaart die een stad of fabriek herkenbaar tekent zonder losse illustratie.
+- **MVP 5.1, visuele rust. Gemaakt op 1 januari 2027.** Dezelfde week nog een keer, als `2026-12-17-wereldweek-mvp5-1`, met versie 4 van het format.
+  - **Gekozen door de gebruiker.** Opening A, `titel`, is definitief. Grotere vensters met 72 procent als gewone maat, middenonder als vaste plek en één stabiel venster per reeks. De kaartanimaties van MVP 5 blijven.
+  - **Wat er is gebouwd.** De regels voor vensters per versie in het format, een titelbalk boven het beeld, de meting en controle van vensterbeweging en een scheidingslijn die over het scherm loopt.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.
 
