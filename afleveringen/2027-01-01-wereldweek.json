@@ -24,7 +24,7 @@
   },
   "cameravoering": {
     "versie": 2,
-    "sleutel": "890d47a50ead142d"
+    "sleutel": "a825eca95bbdbecb"
   },
   "aanloop": 1.7,
   "uitloop": 0.9,
@@ -1416,8 +1416,8 @@
               ],
               "uitleg": "30 Dec",
               "bronGeluid": {
-                "volume": 0.5,
-                "onderStem": 0.07
+                "volume": 0.4,
+                "onderStem": 0.035
               }
             },
             {
@@ -1431,8 +1431,8 @@
               ],
               "uitleg": "30 Dec",
               "bronGeluid": {
-                "volume": 0.5,
-                "onderStem": 0.07
+                "volume": 0.4,
+                "onderStem": 0.035
               }
             }
           ]
