@@ -8,6 +8,7 @@ import {metVlag} from './kaart/vlaggen.ts';
 import {afstand} from './geo/rekenen.ts';
 import {DOOR, KAARTROLLEN, OPENINGEN, STREEK_MAX, UITLEGOPENINGEN, VLUCHTEN} from './opening.ts';
 import {isUitleg} from './formaten.ts';
+import {keurProductie, productieSchema} from './formatkeuze.ts';
 import {keurUitleg, uitlegSchema} from './uitleg.ts';
 import {leesThema} from './themas/namen.ts';
 import {kaartEffectSchema} from './visuals/effecten.ts';
@@ -171,6 +172,7 @@ export const origineelSchema = z.object({
 const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
+  productie: productieSchema.optional().describe('het format, vastgelegd bij het begin: news of explainer. Zonder waarde een nieuwsaflevering van vóór deze keuze. Zie docs/formatkeuze.md'),
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   formaat: z.number().int().optional().describe('versie van het vaste format in config/format.json, of vanaf 101 die van een explainer in config/explainer.json. Zo houdt een oude film haar eigen naam en duur'),
   uitleg: uitlegSchema.optional().describe('alleen in een explainer van The World Explained: de centrale vraag, het antwoord en de onderbouwing, zie docs/explainer.md'),
@@ -302,6 +304,7 @@ const gekeurd = basisSchema.superRefine((a, ctx) => {
     fout((e as Error).message);
   }
   if (a.werkwijze === 3 && a.soort === 'nieuws' && (a.datum ?? '') > '2026-12-30' && a.theme && leesThemaVeilig(a.theme) !== 'NOS') fout('Een nieuwe aflevering is altijd in de stijl NOS. Laat "theme" weg.');
+  for (const m of keurProductie(a, isUitleg(a))) fout(m);
   if (a.soort === 'proefshot' && !a.opening) fout('Een proefshot heeft een opening nodig.');
   for (const v of a.scenes.flatMap((s) => s.vensters)) if (!v.alternatief && (a.werkwijze === 1 || v.gebruik === 'alternatief')) fout(`Venster "${v.beeld}" mist een alternatief.`);
   for (const s of a.scenes) {

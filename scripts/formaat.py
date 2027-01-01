@@ -20,7 +20,12 @@ def formaat(aflevering: dict) -> dict | None:
 
 
 def is_uitleg(aflevering: dict) -> bool:
-    return (aflevering.get("formaat") or 0) >= UITLEG_VANAF
+    """Het format staat vast vanaf het begin, zie src/formatkeuze.ts. Spreken twee velden elkaar tegen, dan stopt elke stap."""
+    uitleg = (aflevering.get("formaat") or 0) >= UITLEG_VANAF
+    vast = (aflevering.get("productie") or {}).get("format")
+    if vast and (vast == "explainer") != uitleg:
+        raise SystemExit(f'"productie" zegt {vast} en "formaat" {aflevering.get("formaat")} hoort bij het andere format. Zie docs/formatkeuze.md.')
+    return uitleg
 
 
 def stilte(aflevering: dict) -> float | None:

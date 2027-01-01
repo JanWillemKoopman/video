@@ -9,7 +9,7 @@ import {beweging, kleuren, letter, raster, vorm, zone} from './tokens.ts';
  */
 const vast = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const basis: React.CSSProperties = {fontFamily: letter.familie, color: kleuren.tekst, letterSpacing: letter.spatie, position: 'absolute', left: raster.links, top: zone.boven + 16, whiteSpace: 'nowrap'};
-const veeg = (f: number, van: number): React.CSSProperties => ({clipPath: `inset(-40px ${100 - 104 * interpolate(f, [van, van + 9], [0, 1], {...vast, easing: beweging.in})}% -40px -40px)`});
+const veeg = (f: number, van: number): React.CSSProperties => ({visibility: f < van ? 'hidden' : 'visible', clipPath: `inset(-40px ${100 - 104 * interpolate(f, [van, van + 9], [0, 1], {...vast, easing: beweging.in})}% -40px -40px)`});
 const strook: React.CSSProperties = {display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, lineHeight: 1};
 
 /** `groot`: de vraag staat er vanaf het eerste frame, in de ruimte waar anders de serietitel staat. Zodra de camera duikt, krijgt ze panelen zodat ze leesbaar blijft. */

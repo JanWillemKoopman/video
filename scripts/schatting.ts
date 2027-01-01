@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import type {Aflevering, Tijdlijn, Woord} from '../src/aflevering.ts';
 import {formaatVan} from '../src/format.ts';
-import {isUitleg} from '../src/formaten.ts';
+import {isUitleg, uitlegformaat} from '../src/formaten.ts';
 import {openingVan} from '../src/opening.ts';
 import {planBranding} from '../src/branding.ts';
 import {STEMMEN, stemVan} from '../src/stemmen.ts';
@@ -22,13 +22,15 @@ export const maakSchat = (a: Film) => {
   // Kokoro is geijkt op de vastgelegde opnames, zie `spraak` in config/stemmen.json. Zonder die ijking viel elke film van Fenrir 4 tot 10 seconden langer uit dan geschat.
   const keuze = stemVan(a.stem);
   const ijk = a.taal === 'en' && keuze ? STEMMEN[keuze].spraak : {perLetter: PER_LETTER, perZin: 0};
+  // De zinnen van een explainer zijn korter en volgen elkaar sneller op. Het verschil staat in config/explainer.json, zodat de ijking van het nieuws gelijk blijft.
+  const perZin = ijk.perZin + (uitlegformaat(a.formaat)?.spraakPerZin ?? 0);
   return (z: SchatZin) => {
     const pauze = z.pauze ?? stem.pauzeTussenZinnen;
     // Een uitspraak van een betrokkene duurt zo lang als haar fragment.
     if (z.origineel?.duur) return z.origineel.duur + pauze;
     const lijst = {...uitspraak, ...z.uitspraak};
     const klank = z.tekst.split(/\s+/).map((w) => lijst[w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')] ?? w).join(' ');
-    return (klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * ijk.perLetter + ijk.perZin) * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + pauze;
+    return (klank.replace(/\[\[|\]\]|[ˈˌː]/g, '').length * ijk.perLetter + perZin) * stem.tempo * (typeof z.voordracht === 'number' ? z.voordracht : (FACTOR[z.voordracht ?? ''] ?? 1)) + pauze;
   };
 };
 

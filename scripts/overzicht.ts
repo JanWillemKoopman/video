@@ -9,6 +9,7 @@ import {ACTIES, afleveringSchema, formatVan, zoekMoment, type Tijdlijn} from '..
 import {FPS} from '../src/maten.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
 import {geoSchema, nummersVan} from '../src/geo/soorten.ts';
+import {vulVisual} from '../src/geo/gegevens.ts';
 import {kiesThema} from '../src/themas/namen.ts';
 import {aardVan, COMPOSITIES, VERPLAATS, zetOpRij} from '../src/visuals/composities.ts';
 import {EFFECTEN} from '../src/visuals/effecten.ts';
@@ -79,10 +80,15 @@ const seconde = (i: number, woord: string) => {
   const plek = woord === 'begin' ? 0 : woord === 'eind' ? alles.length : alles.toLowerCase().indexOf(woord.toLowerCase());
   return plek < 0 ? NaN : duren.slice(0, i).reduce((t, d) => t + d, a.aanloop ?? 0.6) + (duren[i] * plek) / Math.max(1, alles.length);
 };
+/** Een grafiek die op `gegevens` rust, krijgt zijn waarden en bron pas bij het lezen. Zonder dit lijken die hier te ontbreken. */
+const metGegevens = (s: unknown, v: Record<string, unknown>) => {
+  const g = (s as {gegevens?: {id: string}[]}).gegevens?.find((x) => x.id === v.gegevens);
+  return g ? vulVisual(v as never, g as never) : v;
+};
 const gekozen: {i: number; soort: Soort}[] = [];
 if (scenes.some((s) => s.visuals?.length)) console.log('Visuals boven de kaart');
 scenes.forEach((s, i) => {
-  const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(ruw), van: Math.max(i ? seconde(i, 'begin') + NA_WISSEL / FPS : 0, seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15))}));
+  const rij = (s.visuals ?? []).map((ruw) => ({ruw, uitslag: visualSchema.safeParse(metGegevens(s, ruw)), van: Math.max(i ? seconde(i, 'begin') + NA_WISSEL / FPS : 0, seconde(i, String(ruw.bij ?? 'begin')) - Number(ruw.eerder ?? 0.15))}));
   const klaar = zetOpRij(rij.map((x) => ({...x, tot: Math.min(x.ruw.tot ? seconde(i, String(x.ruw.tot)) : Infinity, seconde(i, 'eind'))})), (x) => !!x.ruw.samen, RUST / FPS);
   klaar.forEach(({ruw, uitslag, van, tot, gast}) => {
     const soort = ruw.soort as Soort;
@@ -125,9 +131,9 @@ if (gekozen.length) {
   if (new Set(gekozen.map((g) => g.soort)).size < 4 && gekozen.filter((g) => g.soort !== 'video').length > 6) letOp.push('De film gebruikt minder dan vier verschillende vormen. Kijk met docs/visuals.md of de inhoud om iets anders vraagt.');
 }
 scenes.forEach((s, i) => {
-  if (!acties[i].length) letOp.push(`Bericht ${i + 1} heeft geen animatie op de kaart. ${s.zonderKaartactie ? 'Is er echt geen plek of handeling om na te spelen?' : 'Kies of bouw er een, zie docs/regie.md.'}`);
+  if (!acties[i].length && !(isUitleg(a) && s.zonderKaartactie)) letOp.push(`Bericht ${i + 1} heeft geen animatie op de kaart. ${s.zonderKaartactie ? 'Is er echt geen plek of handeling om na te spelen?' : 'Kies of bouw er een, zie docs/regie.md.'}`);
   const zelfde = scenes.findIndex((_, j) => j < i && acties[j].length > 0 && acties[j].join() === acties[i].join());
-  if (zelfde >= 0) letOp.push(`Bericht ${zelfde + 1} en ${i + 1} hebben dezelfde animatie op de kaart. Past er bij een van de twee iets eigens?`);
+  if (zelfde >= 0 && !isUitleg(a)) letOp.push(`Bericht ${zelfde + 1} en ${i + 1} hebben dezelfde animatie op de kaart. Past er bij een van de twee iets eigens?`);
 });
 for (const f of keuzefouten(naam, a)) letOp.push(`${f[0].toUpperCase()}${f.slice(1)}.`);
 if (scenes.length !== BERICHTEN) letOp.push(`Er staan ${scenes.length} berichten in, het format vraagt er ${BERICHTEN}.`);
@@ -143,7 +149,8 @@ if (scenes.length > 2 && scenes[0].verhaal?.gevoel && scenes.every((s) => s.verh
 antwoorden.forEach((t, i) => {
   if (t === undefined && scenes[i].verhaal?.antwoordBij) letOp.push(`Bericht ${i + 1}: "${scenes[i].verhaal!.antwoordBij}" komt niet voor in de tekst.`);
   // Een bericht van het vaste weekformat legt eerst uit wie of waar. Daar mag het antwoord later komen.
-  if ((t ?? 0) > (vast ? vast.bericht.min : 6)) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
+  // In een explainer staat het antwoord in het laatste hoofdstuk, dat keurt src/uitleg.ts.
+  if (!isUitleg(a) && (t ?? 0) > (vast ? vast.bericht.min : 6)) letOp.push(`Bericht ${i + 1} geeft het antwoord pas na ${t!.toFixed(1)} s. Kan dat eerder?`);
 });
 /** Elk moment in het bestand moet een gesproken woord zijn. Anders stopt pas de render, na de stem en de beelden. */
 const MOMENT = new Set(['bij', 'op', 'tot', 'raakBij', 'onthulBij', 'breekBij', 'onderregelBij', 'aankomstBij', 'naschokkenBij', 'nuBij']);
@@ -164,7 +171,8 @@ scenes.forEach((s, i) => {
 });
 const CLICHE = /gaat viral|geloof(t)? (je )?nooit|in shock|niet te geloven|dit wil je niet missen|wacht tot het (eind|einde)/i;
 for (const s of scenes) for (const t of [s.kop, ...(s.zinnen ?? []).map((z) => z.tekst)]) if (t && CLICHE.test(t)) letOp.push(`"${t}" is een standaardkreet. Gebruik het feit dat verrast.`);
-scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {
+// Hoofdstukken van één explainer rusten vaak op dezelfde bron. Bij losse berichten is dat verdacht.
+if (!isUitleg(a)) scenes.forEach((s, i) => scenes.slice(i + 1).forEach((x, j) => {
   if (s.bronnen?.some((b) => new URL(b.url).pathname !== '/' && x.bronnen?.some((y) => y.url === b.url))) letOp.push(`Bericht ${i + 1} en ${i + j + 2} delen een bron. Gaat het om twee verschillende gebeurtenissen?`);
 }));
 if (scenes.length > 2 && scenes[1].overgang?.soort && scenes.slice(1).every((s) => s.overgang?.soort === scenes[1].overgang!.soort)) letOp.push(`Elke overgang is "${scenes[1].overgang.soort}".`);

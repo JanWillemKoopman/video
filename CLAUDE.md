@@ -2,7 +2,11 @@
 
 Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een lokale computerstem.
 
-Er zijn twee soorten afleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld, met ongeveer 88 tot 90 seconden als streefduur. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
+**Kies bij elke nieuwe productie eerst het format, vóór onderzoek of script.** `news` is de standaard en omvat The World This Week. `explainer` is The World Explained, een apart format dat er alleen komt als de gebruiker om een explainer, uitlegvideo of verdieping vraagt, of om het uitleggen van één onderwerp. Draai `node scripts/formatkeuze.ts "<opdracht>"`, zeg in één zin welk format het is en ga verder. Alleen bij echte twijfel stel je één korte vraag. De keuze staat daarna vast in `productie`. De regels staan in `docs/formatkeuze.md`.
+
+Wat hieronder over afleveringen, aantallen, duur, openingen en vluchten staat, geldt voor `news`. Voor een explainer gelden op die punten `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`. Alles over feiten, beeld, toestemming, stem en techniek geldt voor allebei.
+
+Er zijn twee soorten nieuwsafleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld, met ongeveer 88 tot 90 seconden als streefduur. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
 Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De documentatie, code en redactie blijven Nederlands. De naam voor in beeld is nog niet gekozen en komt in `config/merk.json`.
 
@@ -33,6 +37,11 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | Bestand | Bevat |
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
+| `docs/formatkeuze.md` | De keuze tussen `news` en `explainer`: de regels, de volgorde, hoe de keuze vast blijft staan en wat de formats delen |
+| `docs/explainer.md` | The World Explained: opdrachten van de gebruiker, vaste vorm, openingen, duur, structuren en wat er in het afleveringsbestand staat |
+| `docs/explainer-editorial.md` | Onderzoek, de centrale vraag, hardheid van beweringen, schrijven en de vier toetsen van een explainer |
+| `docs/explainer-regie.md` | De visuele regie van een explainer: de vorm per gedachte, opbouwen, camera, video en eerlijk tonen |
+| `docs/explainer-praktijktest-1.md` | De eerste film van The World Explained: de meting, de vier toetsen, wat nieuw en hergebruikt is, de bewijzen voor herbruikbaarheid en het oordeel |
 | `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
@@ -61,12 +70,14 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/mvp5-3-verslag.md` | MVP 5.3: ORBIT, de mix, de gewijzigde zinnen, de meting naast MVP 5.2 en het oordeel |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
+| `.claude/skills/nieuwe-explainer` | De productie van een explainer, stap voor stap |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
 
 Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere bestanden naar.
 
 | Je gaat | Lees |
 | --- | --- |
+| Een explainer maken | `docs/formatkeuze.md` en de skill `nieuwe-explainer`, die de rest noemt |
 | Een aflevering maken | De skill, `docs/visual-direction.md`, `docs/video-first.md`, `docs/format.md`, `docs/editorial.md`, `docs/verhaal.md`, `docs/regie.md`, `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` en `docs/camera.md` |
 | Aan het geluid werken | `docs/audio-branding.md` en Stem en geluid in `docs/regie.md` |
 | Aan een visual, effect, compositie of geografisch effect werken | `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md` of `docs/map-effects.md`, en de status in `docs/roadmap.md` |
@@ -134,6 +145,8 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `afleveringen/<naam>.json` bevat alle inhoud. Het schema met uitleg per veld staat in `src/aflevering.ts`.
 - `redactie/<naam>-longlist.json` en `-ranglijst.md` bevatten de gewogen nieuwskeuze van een internationale weekaflevering. `src/ranglijst.ts` rekent en controleert, `scripts/ranglijst.ts` maakt de tabel.
 - `redactie/<naam>.md` bevat de aangeleverde onderwerpen, de kandidaten, de reden van de selectie en het oordeel van de eindredacteur.
+- `src/formatkeuze.ts` kiest het format uit de opdracht en bewaakt het, `scripts/formatkeuze.ts` toont de keuze en `config/formatkeuze.json` bevat de voorbeelden die getest worden.
+- `config/explainer.json` bevat het format van de explainer, versie vanaf 101. `src/formaten.ts` legt beide formats naast elkaar, `src/uitleg.ts` bevat het schema en de keuring van `uitleg`, `src/doorloop.ts` laat de kaart over hoofdstukken heen doorlopen, `src/themas/nos/Uitleg.tsx` tekent de vraag en het antwoord en `scripts/explainer.ts` begint er een.
 - `config/format.json` bevat het vaste format van de weekaflevering, per versie. `src/format.ts` en `scripts/formaat.py` lezen het. `scripts/nieuw.ts` begint er een aflevering mee.
 - `config/audio-branding.json` bevat de audio-identiteit per versie, met de bestanden in `public/audio/branding/`. `src/branding.ts` plaatst en keurt haar, `scripts/branding.py` meet haar in de film.
 - `config/stemmen.json` bevat de twee stemmen voor nieuwe afleveringen en welke de standaard is. `src/stemmen.ts` leest dat. `scripts/stem.ts` maakt de stem en stemt de camera en alle tijden erop af, ook bij een andere stem voor dezelfde aflevering. `config/stem-en-kokoro.json` en `scripts/kokoro.py` horen bij Kokoro. `config/stem-en.json` is Piper, voor eerdere afleveringen en als terugval. `config/uitspraak-en.json` geldt voor alle Engelse stemmen. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
@@ -171,6 +184,8 @@ pip install -r requirements.txt
 pip install -r requirements-redactie.txt
 npm test
 npx tsc --noEmit
+node scripts/formatkeuze.ts "Maak een explainer over Taiwan"
+node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdracht "Maak een explainer over Taiwan"
 node scripts/nieuw.ts
 node scripts/nieuw.ts 2026-12-24 --stem vrouw
 node scripts/stem.ts <naam>
@@ -202,6 +217,7 @@ python scripts/kijkblad.py <naam>
 - `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
 - `--van` en `--tot` bij `render.ts` renderen een fragment.
 - `--diagnose` bij `render.ts`, samen met `--beelden`, laat zien waarom de camera daar staat. `--controle` bij `camera.ts` meet ook een oude film na.
+- `--opening merk` of `--opening vraag` bij `render.ts`, samen met `--tot` of `--beelden`, laat de andere opening van een explainer zien.
 - `--publicatie` hoort achter `render.ts` én `controle.py`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
 - In de cloudomgeving van Claude Code is al een browser aanwezig. Zet in elke opdracht die rendert `export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)`.

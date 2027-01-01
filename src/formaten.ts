@@ -11,7 +11,7 @@ export const UITLEG_VANAF = 101;
 export const isUitleg = (a: {formaat?: number}): boolean => (a.formaat ?? 0) >= UITLEG_VANAF;
 type Uitlegrij = (typeof uitleg.uitleg)[number];
 /** Wat alleen een explainer kent. */
-export type Uitlegformaat = Pick<Uitlegrij, 'hoofdstukken' | 'wens' | 'versie'> & {omvang: Record<Omvang, number[]>; overgang: {adem: number}; beeld: {perAard: Record<Aard, number[]>}};
+export type Uitlegformaat = Pick<Uitlegrij, 'hoofdstukken' | 'wens' | 'versie' | 'spraakPerZin'> & {omvang: Record<Omvang, number[]>; overgang: {adem: number}; openingen: Record<string, {stem: number}>; beeld: {perAard: Record<Aard, number[]>}};
 export const OMVANG = ['eenvoudig', 'gemiddeld', 'complex'] as const;
 export type Omvang = (typeof OMVANG)[number];
 /** Waar het onderwerp om draait. Dat bepaalt hoeveel echt beeld er te verwachten is en hoeveel de kaart kan vertellen. */

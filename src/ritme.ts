@@ -1,6 +1,7 @@
 import {FPS} from './maten.ts';
 import {openingVan} from './opening.ts';
-import {KOP_NA} from './wissel.ts';
+import {KOP_NA, kopkaarten} from './wissel.ts';
+import {isUitleg} from './formaten.ts';
 import {botsingen, EFFECTEN, type Aandacht, type Effect, type KaartEffect} from './visuals/effecten.ts';
 import {eersteStart, leesvenster, RUST} from './visuals/leesvenster.ts';
 import {aardVan, COMPOSITIES, VERPLAATS, WACHT, zetOpRij} from './visuals/composities.ts';
@@ -60,9 +61,14 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     const op = (m: string) => zoekMoment(tijd, m);
     const duur = (o: {bij: string; eerder: number; tot?: string}): [number, number] => [op(o.bij) - o.eerder, o.tot ? op(o.tot) : tijd.eind];
     // Tijdens een wissel vliegt de camera en staat de kop er. Dat is bewust het enige wat er gebeurt.
-    if (s.wissel) for (const rij of [tweede, handeling]) rij.push([tijd.begin, tijd.zinnen[0].begin + KOP_NA]);
+    if (s.wissel) for (const rij of [tweede, handeling]) rij.push([tijd.begin, isUitleg(a) ? kopkaarten(a, t)[i].tot / FPS : tijd.zinnen[0].begin + KOP_NA]);
     if (s.wissel) nieuw.push(tijd.begin, tijd.zinnen[0].begin);
     for (const o of [...s.vensters, ...s.kaartjes, ...s.visuals]) tweede.push(duur(o));
+    // In een explainer legt een grafiek, tijdlijn of document zelf uit, en dan mag de kaart rusten. Dat er steeds iets
+    // bijkomt, blijft de eis: een grafiek die stilstaat valt hieronder alsnog op bij "niets nieuws in beeld".
+    if (isUitleg(a)) for (const v of s.visuals) if (v.soort !== 'foto') handeling.push(duur(v));
+    const slot = i === a.scenes.length - 1 ? a.uitleg?.slotkaart : undefined;
+    if (slot) { for (const rij of [tweede, handeling]) rij.push([op(slot.bij), slot.tot ? op(slot.tot) : tijd.eind]); nieuw.push(op(slot.bij), ...slot.regels.map((g) => op(g.bij))); }
     // Lopend nieuwsbeeld is zelf de handeling. Een foto, artikel of grafiek telt hier nooit mee.
     for (const v of s.visuals) if (v.soort === 'video') clips.push(duur(v));
     for (const o of s.alleenKaart) tweede.push([op(o.bij), o.tot ? op(o.tot) : tijd.eind]);

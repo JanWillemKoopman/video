@@ -1,4 +1,5 @@
 import {volgMoment, zoekMoment, type Aflevering, type Tijdlijn} from '../aflevering.ts';
+import {isUitleg} from '../formaten.ts';
 import type {Bestanden} from '../geo/plan.ts';
 import type {Atlas} from '../kaart/atlas.ts';
 import {weglengte, type Stand} from '../kaart/camera.ts';
@@ -276,8 +277,8 @@ export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera
       vorige = gezet;
       return {
         op: shot.op, ...(shot.toon ? {toon: shot.toon} : {}), naar: afgerond(gezet), duur, eerder: shot.eerder,
-        // Een vergelijking staat muurvast. Verder duwt de camera in een heel shot hooguit vijf procent door, zodat de kern binnen beeld blijft.
-        zweef: vergelijk ? {zoom: 0, draai: 0} : {zoom: rond(Math.min(0.012, 0.05 / Math.max(1, rustig)), 4), draai: 0, ...(oost ? {oost} : {})}, aankomst: false, berekend,
+        // Een vergelijking staat muurvast. Verder duwt de camera in een heel shot hooguit vijf procent door, en in een explainer met zijn lange shots veertien, zodat de kern binnen beeld blijft.
+        zweef: vergelijk ? {zoom: 0, draai: 0} : {zoom: rond(Math.min(0.012, (isUitleg(a) ? 0.14 : 0.05) / Math.max(1, rustig)), 4), draai: 0, ...(oost ? {oost} : {})}, aankomst: false, berekend,
       };
     });
   });

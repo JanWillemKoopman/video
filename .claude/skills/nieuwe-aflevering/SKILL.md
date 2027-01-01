@@ -1,9 +1,11 @@
 ---
 name: nieuwe-aflevering
-description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, in ongeveer 88 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt.
+description: Maakt een nieuwe internationale weekaflevering van The World This Week (vier berichten met het grootste wereldnieuws, in ongeveer 88 tot 90 seconden) of een aflevering van Nederland in 60 seconden (zes berichten), in het Engels, van nieuwsselectie en beeldresearch tot gecontroleerde render, met eigen artikelen van de gebruiker, automatische selectie of een combinatie, en hervat een bestaande editie met een goedgekeurd beeld. Gebruik dit als de gebruiker vraagt om een nieuwe aflevering, het (Nederlandse) nieuws of nieuwsoverzicht van vandaag of deze week, een internationale weekaflevering of wereldnieuws, een periode opgeeft, nieuwslinks, geplakte artikelen of bijlagen aanlevert voor een aflevering, of toestemming voor een beeld meldt. Dit is de standaard bij elke nieuwe aflevering of nieuwsvideo. Niet voor een explainer, uitlegvideo of verdieping over één onderwerp, ook niet als die over nieuws van deze week gaat.
 ---
 
 # Nieuwe aflevering
+
+**Eerst het format.** Draai bij een nieuwe productie `node scripts/formatkeuze.ts "<opdracht>"` en zeg in één zin welk format het is. Deze skill is voor `news`. Is het `explainer`, ga dan naar de skill `nieuwe-explainer`. Zie `docs/formatkeuze.md`.
 
 De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de rest zelfstandig en vraag geen beeldmateriaal. Dit bestand geeft de volgorde. De vaste afspraken staan in `CLAUDE.md`, de vorm in `docs/verhaal.md` en de smaak in `docs/regie.md`. De vormen boven de kaart staan in `docs/visuals.md` en de effecten in `docs/effects.md`. De nieuwskeuze van een internationale weekaflevering en de controle op gegevens staan in `docs/editorial.md`. Lees ze alle eerst.
 
@@ -55,8 +57,8 @@ Kijk eerst hoe laat het is met `TZ=Europe/Amsterdam date`.
 | --- | --- | --- | --- |
 | Een datum of periode | `periode`, of `dag` bij één datum | Precies wat er gevraagd is, dit gaat voor alles | `<laatste dag>-periode` of `<datum>-dag` |
 | Vandaag, dagelijks, dageditie | `dag` | Vandaag en gisteren, voor het nieuws van de afgelopen 24 uur | `<datum>-dag` |
-| Een internationale weekaflevering, wereldnieuws of het nieuws van de week uit de wereld | `week`, met `"bereik": "wereld"` | Vandaag en de zes dagen ervoor | `<datum>-wereldweek` |
-| Deze week, weekoverzicht of niets bijzonders | `week` | Vandaag en de zes dagen ervoor | `<datum>-week` |
+| Een internationale weekaflevering, wereldnieuws, deze week, een weekoverzicht of niets bijzonders | `week`, met `"bereik": "wereld"` | Vandaag en de zes dagen ervoor | `<datum>-wereldweek` |
+| Een week met Nederlands nieuws, of zes berichten | `week` | Vandaag en de zes dagen ervoor | `<datum>-week` |
 
 - Zoek bij een dag nooit verder terug, ook niet als er weinig nieuws is. Vind je geen zes goede berichten, meld dat dan en vraag of de periode ruimer mag.
 - `datum` is de laatste dag van de periode. Loopt een gevraagde periode door in de toekomst, dan eindigt ze vandaag.

@@ -16,7 +16,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 
 | Fase | Onderwerp | Status op 1 januari 2027 |
 | --- | --- | --- |
-| 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
+| 1 | Visualisatiebibliotheek | Gebouwd. 17 van de 36 vormen getest, alle 17 ook in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
@@ -31,6 +31,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | MVP 6 | Volledig zelfstandige productie vanuit één korte opdracht | Gepland. De gebruiker start hem in een nieuwe sessie |
 | MVP 7 | Productie-efficiëntie | Gepland, na MVP 6 |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
+| **Explainer 1.0** | **Een tweede format naast het nieuws, The World Explained, `docs/explainer.md`** | Gebouwd en getest op 1 januari 2027 met `2027-01-01-explainer-venezuela`, op tak `claude/explainer-1-0`. Het oordeel van de gebruiker volgt nog. Zie `docs/explainer-praktijktest-1.md` en The World Explained hieronder |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepauzeerd |
@@ -49,7 +50,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** Vaste vormen waarmee elk soort nieuws te vertellen is, los boven de kaart.
 - **Gerealiseerd.** 36 vormen naar ontwerp van een designer van de gebruiker, in `NOS` en `default`. Keuze per zin met reden, controle op rekenwerk en herhaling, en een proefbank.
-- **Open.** 22 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
+- **Open.** 19 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
 - **Keuzes.** De kaart vult altijd het hele scherm. Eén hoofdvisual tegelijk, sinds fase 2A.5 met hooguit één tweede ernaast. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
 
 ## Fase 1.5. Kwaliteit en optimalisatie
@@ -164,6 +165,28 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **Later, in deze volgorde te kiezen door de gebruiker.** Een betaalde stem, geavanceerde kaarttechnieken, fase 2C.2 en verder, de 3D-wereld met straatniveau en de overige plannen hieronder.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.
+
+## The World Explained
+
+Een eigen traject naast de nieuwsafleveringen. Het verandert niets aan MVP 6, MVP 7 of de fasen hieronder.
+
+| Stap | Onderwerp | Status |
+| --- | --- | --- |
+| Explainer 1.0 | Format, keuze tussen de formats, skill, opening `merk` en `vraag`, doorlopende kaart, slotkaart, vier toetsen en een eerste film | Gebouwd en getest met één film. Vijf andere onderwerpen zijn alleen tot en met het skelet getest |
+| Explainer 1.1 | Wat de gebruiker na de eerste film kiest | Gepland, niet vrijgegeven |
+
+**Gemaakte keuzes.** Eén technische motor en twee sets redactieregels. Een hoofdstuk is een scène zonder vlucht. Hoe een verhaal is opgebouwd, is redactie en geen code. Opening `vraag` is de voorlopige standaard tot de gebruiker kiest.
+
+**Ideeën voor later, niet bouwen zonder vrijgave.**
+
+- Kaartvormen en grafieken die in elkaar overgaan, zoals een cirkel die een staaf wordt. Dat is fase 2C.4.
+- Een proces in lagen of doorsnede, voor onderwerpen als een tsunami of een chip. De kaart kan dat niet tekenen en `object` heeft maar één stilstaand voorwerp.
+- Een grafiek die over de grens van een hoofdstuk blijft staan, zoals de kaart dat al doet.
+- Een persoon, land of begrip dat één keer wordt voorgesteld en daarna dezelfde kleur en naam houdt.
+- Een kijktoets op een goedkope proeffilm vóór de definitieve render, want in praktijktest 1 kwam de beste kritiek pas daarna.
+- Per explainer één gewone inwoner of deskundige die zelf praat, als vast zoekpunt in het beeldonderzoek.
+- Hooguit één tekstkaart of grafiek tussen twee clips, met een melding als er meer op elkaar volgen.
+- Een langere verdieping voor YouTube met dezelfde hoofdstukken.
 
 ## Fase 2C. Kaart, camera en visuals in elkaar
 

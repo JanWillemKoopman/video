@@ -130,7 +130,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** De oppervlakte klopt met het getal, niet de doorsnede. Zeg met `rest` dat er meer landen zijn.
 - **Techniek.** Een naam staat alleen in de cirkel als hij er helemaal in past, anders eronder.
 - **Voorbeeld.** `--soort G02` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-week-v3`, `2026-12-30-wereldweek` en `2027-01-01-explainer-venezuela`.
 
 ### G03 Geographic numbers
 
@@ -282,7 +282,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4` en `2026-12-30-wereldweek-v5`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5` en `2027-01-01-explainer-venezuela`.
 
 ## Ontwikkelingen in de tijd
 
@@ -344,7 +344,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
 - **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In echte afleveringen, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4` en `2026-12-30-wereldweek-v5`.
+- **Status.** In echte afleveringen, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5` en `2027-01-01-explainer-venezuela`.
 
 ### G17 Geographic reconstruction
 

@@ -6,11 +6,13 @@
       "zegt": "The world, explained.",
       "slotzin": "That's the world, explained.",
       "volgzin": "Follow for the next one.",
+      "onderregel": "One question at a time",
       "bronregel": "Sources in the description",
       "hoofdstukken": {"min": 3, "max": 7},
       "duur": {"min": 60, "doel": [80, 100], "max": 120, "ruim": 120, "uiterst": 130},
       "omvang": {"eenvoudig": [60, 75], "gemiddeld": [75, 95], "complex": [95, 120]},
       "wens": 0.08,
+      "spraakPerZin": -0.1,
       "bericht": {"min": 7, "eenvoudig": 12, "ideaal": 24, "max": 30, "ruim": 36, "hooguitLang": 2},
       "titel": {"min": 1.5, "max": 2, "gewoon": 1.7},
       "direct": {"min": 0.2, "max": 1.5, "gewoon": 1.35},
@@ -36,7 +38,7 @@
       "stand": {
         "van": {"plaats": [0, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.67},
         "intro": {"plaats": [-55, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69},
-        "outro": {"plaats": [18, -22], "breedte": 6700, "kanteling": 0, "draaiing": 0, "hoogte": 0.69}
+        "outro": {"plaats": [18, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.7}
       }
     }
   ]
