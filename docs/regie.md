@@ -77,7 +77,7 @@ Zoek eerst bewegend beeld, volgens `docs/video-first.md`. Kies het moment waarop
 - De nieuwslezer is levendig door de tekst. Wissel lange en korte zinnen af en geef elk bericht een eigen ritme.
 - Geef een gevolg een langzamere zin, een woord extra kracht en een zichtbaar antwoord een korte pauze ervoor.
 - Klopt het tempo niet, verander dan eerst de formulering, daarna de uitspraak en dan de montage. Sneller praten is geen oplossing.
-- **Accenten komen vanzelf** bij een vlucht, een nieuw beeld en een getal, zie Geluid in `docs/verhaal.md`.
+- **Accenten komen vanzelf** bij een vlucht, een nieuw beeld en een getal, zie Geluid in `docs/verhaal.md`. Vanaf versie 3 van het format heeft elke soort vlucht zijn eigen geluid en is een rustige vlucht stil.
 - **De stem staat vooraan.** Een accent ligt duidelijk onder de stem en mag een zacht woord ernaast niet opslokken. Zet het liever iets zachter dan net hoorbaar te hard. Er is geen muziek.
 - **Een accent is vormgeving en geen bewijs.** Maak nooit een knal, brand, trein, sirene of menigte na. Bij geweld, rampen en slachtoffers blijft het moment zelf zonder accent. Een woosh voor de reis ernaartoe kan wel.
 - **Origineel geluid krijgt de ruimte** en vervangt een accent. Hoe je het beoordeelt en gebruikt en hoe je een uitspraak van een betrokkene kiest, staat in `docs/video-first.md`.
@@ -108,14 +108,15 @@ De gebruiker heeft de stemmen op 31 december 2026 gekozen. **Vraag er nooit naar
 
 ## Controlevragen
 
-De eindredacteur beantwoordt deze zeven vragen aan de hand van de echte film.
+De eindredacteur doet eerst de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze acht vragen aan de hand van de echte film.
 
-1. Welk concreet beeld of welke zin maakt de eerste twee seconden interessant?
+1. Staat de wereldbol er meteen, zonder venster, en weet je na drie seconden waar het is en wat er gebeurde?
 2. Kun je elk bericht navertellen met het geluid uit en de ondertitels afgedekt?
 3. Bouwt elke stap op de kaart voort op de vorige, en blijft het gevolg zichtbaar?
-4. Draagt echt nieuwsbeeld de film, en is er nergens langer dan een seconde niets in beweging?
+4. Heeft elk bericht echt nieuwsbeeld op een passende maat, en is er buiten een bewust stil moment nergens langer dan een seconde niets in beweging?
 5. Kloppen de aantallen, bronbeelden, voorbehouden, labels en beeldstatus?
 6. Zijn de zes berichten onderling echt anders en wisselt het gevoel?
 7. Welke passage zou een kijker overslaan? Kort die in of verbeter de regie.
+8. Legt de kaart in elk bericht minstens één keer zelf iets uit? Zie `docs/visual-direction.md`.
 
 Kijk daarnaast of namen, stempels en voorwerpen elkaar niet bedekken en of alles vrij blijft van de knoppen van Reels en TikTok.

@@ -51,7 +51,7 @@ const Media: React.FC<{v: Van<'video'> | Van<'foto'>}> = ({v: heel}) => {
     <div style={{position: 'relative', alignSelf: 'flex-start'}}>
       <Fotokader hoofd={!knip} start={knip?.van} b={b} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} naar={v.naar} />
       {vn && h.beelden[vn.beeld] && <>
-        <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${100 * deel}%)`}}><Fotokader hoofd b={h.beelden[vn.beeld]} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} merk={false} /></div>
+        <div style={{position: 'absolute', inset: 0, clipPath: `inset(0 0 0 ${100 * deel}%)`}}><Fotokader hoofd b={h.beelden[vn.beeld]} breed={breed} hoog={hoog} focus={v.focus} zoom={v.zoom} /></div>
         {vn.p > 0 && deel > 0.01 && <div style={{position: 'absolute', top: 0, bottom: 0, left: `calc(${100 * deel}% - 2px)`, width: 4, background: s.kleur.kader, boxShadow: s.schaduw}} />}
         <Strook toon="label" stijl={{position: 'absolute', left: 12, top: b.concept ? 36 : 12, fontSize: 16, opacity: Math.min(1, deel * 4)}}>{vn.voor}</Strook>
         <Strook toon="accent" stijl={{position: 'absolute', right: 12, top: 12, fontSize: 16, opacity: Math.max(0, vn.p * 2 - 1)}}>{vn.na}</Strook>
@@ -413,7 +413,7 @@ const Aandeel: V<'aandeel'> = ({v}) => {
     <Kaart>
       <Kop>{v.boven}</Kop>
       <div style={{margin: '6px 0'}}><Groot tekst={`${v.deel} of ${v.totaal}`} eind={`${v.deel} of ${v.totaal}`} breed={400} maat={54} /></div>
-      <Rij stijl={{gap: 4}}>{Array.from({length: v.totaal}, (_, i) => <svg key={i} viewBox="0 0 30 53" width={breed} style={{flex: 'none'}} fill={i < tel ? s.kleur.accent : s.kleur.rest}><circle cx={15} cy={7} r={6.5} /><path d="M2 32V22Q2 15 10 15H20Q28 15 28 22V32H23V52H16V34H14V52H7V32Z" /></svg>)}</Rij>
+      <Rij stijl={{gap: 4}}>{Array.from({length: v.totaal}, (_, i) => <svg key={i} viewBox="0 0 30 53" width={breed} style={{flex: 'none'}} fill={i < tel ? s.kleur.accent : s.kleur.rest}>{v.teken === 'vat' ? <path fillRule="evenodd" d="M1 8Q15 2 29 8V15L27 17V27L29 29V31L27 33V43L29 45V49Q15 54 1 49V45L3 43V33L1 31V29L3 27V17L1 15ZM15 20Q21 29 21 33A6 6 0 0 1 9 33Q9 29 15 20Z" /> : <><circle cx={15} cy={7} r={6.5} /><path d="M2 32V22Q2 15 10 15H20Q28 15 28 22V32H23V52H16V34H14V52H7V32Z" /></>}</svg>)}</Rij>
       <Bron>{v.bron}</Bron>
     </Kaart>
   );

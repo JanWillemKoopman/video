@@ -5,6 +5,8 @@ import {gegevensSchema, vulGegevens} from './geo/gegevens.ts';
 import {bestandenVan, geoSchema, keurGeo, woordenVan} from './geo/soorten.ts';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
+import {afstand} from './geo/rekenen.ts';
+import {KAARTROLLEN, OPENINGEN, STREEK_MAX, VLUCHTEN} from './opening.ts';
 import {leesThema} from './themas/namen.ts';
 import {kaartEffectSchema} from './visuals/effecten.ts';
 import {keurSamen} from './visuals/composities.ts';
@@ -198,7 +200,8 @@ const basisSchema = z.object({
   /** De vaste opening en afsluiting van de serie, zie docs/verhaal.md. De intro duurt `aanloop` seconden, daarna vliegt de camera naar het eerste bericht. */
   intro: z.object({naam: z.string().max(40).describe('serienaam in beeld, met \n tussen de twee regels. De outro toont dezelfde naam'), regel: z.string().max(36).describe('periode van de editie, bijvoorbeeld 24\u201330 December 2026'),
     zegt: z.string().max(60).optional().describe('de serienaam zoals de stem die uitspreekt'), van: standpunt.describe('beginstand van de draaiende bol'), camera: standpunt.describe('stand waarin de serietitel boven de horizon staat'),
-    direct: z.number().min(0.3).max(1.5).optional().describe('de film begint meteen met het eerste nieuwsbeeld en zoveel seconden origineel geluid, daarna de stem. De serietitel staat er bovenin bij. Dit is de standaard vanaf versie 2 van config/format.json')}).optional(),
+    opening: z.enum(OPENINGEN).optional().describe('opening met de draaiende wereldbol, vanaf versie 3 van config/format.json. De standaard staat daar'),
+    direct: z.number().min(0.2).max(1.5).optional().describe('de film begint meteen met het eerste nieuwsbeeld en zoveel seconden origineel geluid, daarna de stem. De serietitel staat er bovenin bij. Dit is de standaard vanaf versie 2 van config/format.json')}).optional(),
   outro: z.object({regel: z.string().max(60).optional().describe('kleine regel bij de volgknop, bijvoorbeeld waar de bronnen staan. Laat hem weg als de bronnen niet in de beschrijving komen'), knopBij: moment.default('Follow').describe('op dit woord komt de volgknop'), camera: standpunt.optional().describe('zonder waarde de stand van de intro')}).optional(),
   afsluiting: z.object({regel: z.string(), bij: moment}).optional().describe('bronregel in het laatste nieuwsbeeld, in plaats van een los eindscherm'),
   scenes: z.array(z.object({
@@ -230,6 +233,8 @@ const basisSchema = z.object({
     wissel: z.object({
       plek: z.string().max(24).describe('waar het is, in het rode vlak'), kop: z.string().max(34).describe('het nieuws in twee tot vijf woorden'),
       rust: z.number().min(0.3).max(2).optional().describe('zoveel seconden blijft het vorige beeld staan na de laatste zin. Zonder waarde die van het format'), vlucht: z.number().min(1).max(3).optional().describe('zoveel seconden vliegt de camera voordat de stem begint. Laat dit weg: scripts/formaat.py rekent het uit de afstand uit. Vul het alleen in bij een omschakeling die meer tijd vraagt'),
+      soort: z.enum(VLUCHTEN).optional().describe('hoe de camera vliegt, vanaf versie 3 van het format. Zie VLUCHTEN in src/opening.ts'),
+      punt: plaats.optional().describe('plek van dit bericht op de bol in de opening. Zonder waarde de eerste markering'),
       tot: moment.optional().describe('de kop blijft staan tot dit woord. Zonder waarde ruim een seconde na het begin van de stem'),
     }).optional().describe('de vaste wissel naar dit bericht: rust, vlucht met kop, dan de stem. Hoort bij een aflevering met intro'),
     zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen'),
@@ -255,6 +260,12 @@ const basisSchema = z.object({
     })).default([]),
     kaartjes: z.array(kaartje).default([]),
     vensters: z.array(venster).default([]),
+    regieplan: z.array(z.object({
+      bij: moment, kijker: z.string().min(12).describe('wat de kijker hier moet begrijpen'),
+      blik: z.enum(['kaart', 'video', 'persoon', 'grafiek', 'citaat', 'satelliet']).describe('waar hij dan naar kijkt. Dat is er altijd één'),
+      kaartrol: z.enum(KAARTROLLEN).describe('context: de kaart is rustige achtergrond. steun: kaart en beeld vertellen samen. hoofdrol: de kaart legt het zelf uit'),
+      bron: z.string().optional().describe('waarop een animatie of plek rust, als dat niet uit het object zelf blijkt'),
+    }).strict()).default([]).describe('vanaf versie 3 van het format: per passage de regie, zie docs/visual-direction.md'),
     visuals: z.array(visualSchema).default([]).describe('werkwijze 3: de beelden boven de kaart, gekozen volgens docs/visuals.md. Vervangt vensters en kaartjes'),
     rustpunten: z.array(z.object({bij: moment, tot: moment, waarom: z.string().min(20)})).max(2).default([]).describe('hier staat een sterk beeld of een belangrijke uitspraak bewust even alleen, zonder nieuwe animatie. Hooguit drie seconden'),
     alleenKaart: z.array(z.object({bij: moment, tot: moment.optional(), waarom: z.string().min(20)})).default([]).describe('stukken waarin de kaart het hele verhaal vertelt en er bewust niets boven staat'),
@@ -425,6 +436,24 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
     for (const o of s.objecten) if (o.soort === 'eenheden' && ['aankomst', 'stroom'].includes(o.beweging) && !o.vanaf) fout(`Eenheden in "${s.id}": bij ${o.beweging} hoort "vanaf".`);
   }
 }
+/** De regie vanaf versie 3 van het format. De redenen staan in docs/visual-direction.md. */
+export const keurRegie = (a: Pick<z.infer<typeof basisSchema>, 'scenes'>): string[] => a.scenes.flatMap((s, i) => {
+  const uit: string[] = [];
+  if (s.regieplan.length < 2) uit.push(`Bericht "${s.id}" heeft geen regieplan. Leg per passage vast wat de kijker moet begrijpen, waar hij kijkt en welke rol de kaart heeft.`);
+  for (const v of s.visuals) if (v.soort === 'video' && !v.samen && (!v.compositie || [v.compositie, ...v.compositie.dan].some((c) => c.vorm !== 'venster'))) uit.push(`Clip "${v.beeld}" in "${s.id}" staat niet in compositie venster. Kies een maat en een plek.`);
+  if (i && !s.wissel?.soort) uit.push(`Bericht "${s.id}" noemt in "wissel" geen "soort". Kies ${VLUCHTEN.join(', ')}.`);
+  const soorten = a.scenes.slice(Math.max(1, i - 2), i + 1).map((x) => x.wissel?.soort);
+  if (soorten.length === 3 && soorten[0] && new Set(soorten).size === 1) uit.push(`De wissel naar "${s.id}" is de derde van dezelfde soort op rij.`);
+  // De vlucht begint waar de camera het vorige bericht verlaat, en dat is niet altijd waar dat bericht begon. Is de camera
+  // nog niet uitgerekend, dan is dat onbekend en keurt de render het later.
+  const laatste = a.scenes[i - 1]?.camera.at(-1)?.naar;
+  const daar = typeof laatste === 'object' ? laatste.plaats : undefined;
+  const hier = s.wissel?.punt ?? s.markeringen[0]?.plaats;
+  const ver = hier && daar ? afstand(daar as [number, number], hier as [number, number]) : 0;
+  if (i && s.wissel?.soort === 'streek' && ver > STREEK_MAX) uit.push(`De wissel naar "${s.id}" gaat laag over de kaart, maar de afstand is ${Math.round(ver)} km. Kies "uit" of "bol".`);
+  return uit;
+});
+
 /** Het vaste format: vier berichten, een vastgelegde periode en geen los begin- of eindscherm. */
 function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (m: string) => void) {
   const {berichten} = formatVan(a);
@@ -432,6 +461,7 @@ function controleerFormat(a: z.infer<typeof basisSchema>, dagen: number, fout: (
   if (a.datum! > '2026-12-30' && a.werkwijze === 3 && !a.cameravoering) fout('Een nieuwe aflevering gebruikt de automatische camera. Zet "cameravoering": {"versie": 2} erin en draai node scripts/camera.ts, zie docs/camera.md.');
   if (a.selectie?.bereik === 'wereld' && a.datum! > '2026-12-30' && a.formaat === undefined) fout(`Een nieuwe internationale weekaflevering noemt in "formaat" de versie uit config/format.json, nu ${HUIDIG.versie}. Begin met node scripts/nieuw.ts.`);
   for (const m of keurFormaat(a)) fout(m);
+  if ((a.formaat ?? 0) >= 3) for (const m of keurRegie(a)) fout(m);
   if (a.selectie?.bereik === 'wereld' && (a.selectie.soort !== 'week' || berichten < 4)) fout('Een internationale weekaflevering gaat over precies zeven dagen en heeft vier of vijf berichten.');
   if (a.scenes.length !== berichten || a.scenes.some((s) => !s.kop)) fout(`Een aflevering heeft precies ${berichten} berichten met elk een kop. Dit zijn er ${a.scenes.filter((s) => s.kop).length}, in ${a.scenes.length} scènes.`);
   if (new Set(a.scenes.map((s) => s.id)).size !== a.scenes.length || new Set(a.scenes.map((s) => s.kernclaim)).size !== a.scenes.length) fout('Twee berichten hebben dezelfde id of kernclaim.');
@@ -474,7 +504,7 @@ export type Scene = Aflevering['scenes'][number];
 export type Woord = {woord: string; begin: number; eind: number};
 export type Zin = {tekst: string; begin: number; eind: number; woorden: Woord[]; /** Een betrokkene zegt dit zelf. */ origineel?: {beeld: string; taal?: string}};
 export type TijdlijnScene = {id: string; begin: number; eind: number; zinnen: Zin[]};
-export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; /** De serietitel voor het eerste bericht, met de gesproken serienaam. */ intro?: {begin: number; eind: number; zinnen: Zin[]}; scenes: TijdlijnScene[]};
+export type Tijdlijn = {aflevering: string; stem: string; audio: string; /** Stem met montagegeluiden. Ontbreekt als er geen geluiden zijn. */ mix?: string; duur: number; /** De serietitel voor het eerste bericht, met de gesproken serienaam. */ intro?: {begin: number; eind: number; zinnen: Zin[]; /** Eerste seconde waarop een beeld over de kaart mag, zie src/opening.ts. */ venster?: number}; scenes: TijdlijnScene[]};
 
 const kaal = (s: string) => s.toLowerCase().replace(/^[^\p{L}\p{N}€]+|[^\p{L}\p{N}%]+$/gu, '');
 

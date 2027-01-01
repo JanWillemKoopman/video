@@ -21,8 +21,8 @@ const alleBeelden = (v: Visual, r: number): Beelden => ('beeld' in v && v.beeld 
 const rek = (f: (a: ReturnType<typeof lees>) => void) => { const a = lees(NIEUW); f(a); return afleveringSchema.parse(a) as Aflevering; };
 const c = (vorm: Vorm, extra = {}) => ({vorm, waarom: 'Een reden die lang genoeg is voor de test', ...extra});
 
-test('veertien composities, elk met een terugval en uitleg in de documentatie', () => {
-  assert.deepEqual(LIJST.map((x) => x.nr), Array.from({length: 14}, (_, i) => `C${String(i + 1).padStart(2, '0')}`));
+test('vijftien composities, elk met een terugval en uitleg in de documentatie', () => {
+  assert.deepEqual(LIJST.map((x) => x.nr), Array.from({length: 15}, (_, i) => `C${String(i + 1).padStart(2, '0')}`));
   const uitleg = readFileSync('docs/compositions.md', 'utf8');
   for (const x of LIJST) assert.match(uitleg, new RegExp(`^\\| ${x.nr} \\| ${x.naam} \\| \`${x.vorm}\` \\|`, 'm'), x.nr);
   for (const v of VORMNAMEN) for (const a of COMPOSITIES[v].hoofd) assert.ok(COMPOSITIES[COMPOSITIES[v].terugval].hoofd.includes(a), `${v} valt terug op iets dat ${a} aankan`);

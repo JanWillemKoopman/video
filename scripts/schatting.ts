@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import type {Aflevering, Tijdlijn, Woord} from '../src/aflevering.ts';
 import {formaatVan} from '../src/format.ts';
+import {openingVan} from '../src/opening.ts';
 
 export type SchatZin = {tekst: string; uitspraak?: Record<string, string>; pauze?: number; voordracht?: string | number};
 type Film = {taal?: string; formaat?: number; stem?: {tempo?: number; pauzeTussenZinnen?: number}; uitspraak?: Record<string, string>};
@@ -31,12 +32,14 @@ export const wisselduur = (a: Film, i: number) => {
 /** Een tijdlijn met geschatte woordtijden. Goed genoeg om te plannen, nooit om te renderen. */
 export const schatTijdlijn = (a: Aflevering): Tijdlijn => {
   const schat = maakSchat(a);
-  let nu = a.intro ? 1.7 : (a.aanloop ?? 0.6);
+  const opening = openingVan(a);
+  let nu = opening ? 0 : a.intro ? 1.7 : (a.aanloop ?? 0.6);
   const scenes = a.scenes.map((s, i) => {
     const begin = nu;
     // De rust hoort nog bij het vorige beeld, dus de scène zelf begint bij de vlucht.
     const vlucht = i ? wisselduur(a, i) - (formaatVan(a.formaat)?.overgang.rust ?? 0) : wisselduur(a, 0);
-    nu += Math.max(vlucht, a.werkwijze === 3 && s.wissel ? 1.4 : 0);
+    const vast = formaatVan(a.formaat)?.overgang as {soorten?: Record<string, number>} | undefined;
+    nu += !i && opening ? opening.stem : i && s.wissel?.soort && vast?.soorten ? vast.soorten[s.wissel.soort] : Math.max(vlucht, a.werkwijze === 3 && s.wissel ? 1.4 : 0);
     const zinnen = s.zinnen.map((z) => {
       const zin = {tekst: z.tekst, begin: nu, eind: nu, woorden: [] as Woord[]};
       const duur = schat(z);
@@ -51,5 +54,5 @@ export const schatTijdlijn = (a: Aflevering): Tijdlijn => {
     nu += i < a.scenes.length - 1 ? formaatVan(a.formaat)?.overgang.rust ?? 0 : 0;
     return {id: s.id, begin, eind: nu, zinnen};
   });
-  return {aflevering: 'schatting', stem: '', audio: '', duur: nu + (a.uitloop ?? 1.5), scenes};
+  return {aflevering: 'schatting', stem: '', audio: '', duur: nu + (a.uitloop ?? 1.5), ...(opening ? {intro: {begin: 0, eind: 0, zinnen: [], venster: opening.venster}} : {}), scenes};
 };

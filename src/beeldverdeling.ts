@@ -14,7 +14,7 @@ import {filmdelen} from './wissel.ts';
  * De streefwaarden staan in config/format.json en blokkeren niets.
  */
 export type Wat = 'video' | 'foto' | 'grafiek en tekst' | 'kaart' | 'titel';
-/** Een visual telt als belangrijkste beeld vanaf dit deel van het scherm. De compacte vorm haalt het net. */
+/** Een visual telt als belangrijkste beeld vanaf dit deel van het scherm. De compacte vorm haalt het net. Geldt tot en met versie 2 van het format. */
 export const DOMINANT = 0.13;
 type Fragment = {beeld: string; van: number; tot: number; label?: string};
 export type Verdeling = {
@@ -38,6 +38,7 @@ export const meetBeeld = (a: Aflevering, t: Tijdlijn, beelden: Beelden, lengtes:
     return {scene: a.scenes[i].id, beeld, van, tot};
   })));
   const per: Wat[] = [];
+  const klein = (a.formaat ?? 0) >= 3;
   let zichtbaar = 0;
   for (let f = 0; f < eind; f++) {
     if (f < begin || f >= slot) { per.push('titel'); continue; }
@@ -47,7 +48,9 @@ export const meetBeeld = (a: Aflevering, t: Tijdlijn, beelden: Beelden, lengtes:
       return {wat: soortVan(r.v.soort), deel: (Math.max(0, Math.min(1080, d[2]) - Math.max(0, d[0])) * Math.max(0, Math.min(1920, d[3]) - Math.max(0, d[1]))) / (1080 * 1920)};
     }).sort((x, y) => y.deel - x.deel);
     if (nu.some((x) => x.wat === 'video')) zichtbaar++;
-    per.push(nu.length && (nu[0].wat !== 'video' || nu[0].deel >= DOMINANT) ? nu[0].wat : 'kaart');
+    // Vanaf versie 3 van het format staat video bewust ook klein. Dan telt hoe lang de kijker echt beeld ziet. Hoe groot het is,
+    // meet src/regiemeting.ts apart.
+    per.push(nu.length && (klein || nu[0].wat !== 'video' || nu[0].deel >= DOMINANT) ? nu[0].wat : 'kaart');
   }
   const tel = (wat: Wat, van = 0, tot = eind) => per.slice(van, tot).filter((x) => x === wat).length / FPS;
   let langste = {duur: 0, van: 0};

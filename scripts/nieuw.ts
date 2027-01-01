@@ -33,7 +33,7 @@ export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = k
     // De camera volgt uit de inhoud. scripts/camera.ts rekent hem uit en vult hem in.
     cameravoering: {versie: CAMERAVERSIE},
     aanloop: f.titel.gewoon, uitloop: f.outro.uitloop,
-    intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, ...(f.direct ? {direct: f.direct.gewoon} : {}), van: f.stand.van, camera: f.stand.intro},
+    intro: {naam: f.serie.join('\n'), regel: perioderegel(van, datum), zegt: f.zegt, ...('opening' in f ? {opening: f.opening} : f.direct ? {direct: f.direct.gewoon} : {}), van: f.stand.van, camera: f.stand.intro},
     outro: {regel: f.bronregel, knopBij: 'Follow', camera: f.stand.outro},
     volg: {bij: f.slotzin.split(' ').slice(0, 3).join(' '), eerder: f.outro.eerder},
     scenes: Array.from({length: f.berichten}, (_, i) => ({
@@ -57,6 +57,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem), null, 2)}\n`);
   const f = HUIDIG;
   console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen ongeveer ${f.duur.doel} seconden, stijl NOS.`);
-  console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent direct met het sterkste nieuwsbeeld, zie De eerste seconden in docs/format.md.`);
+  console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent met de draaiende wereldbol, zonder venster in de eerste twee seconden. De regie staat in docs/visual-direction.md.`);
   console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
 }

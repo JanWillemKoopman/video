@@ -18,6 +18,10 @@ const kandidaat = z.object({
   id: z.string().regex(/^[\w-]+$/), onderwerp: z.string().min(5), datum: z.iso.date().describe('datum van de belangrijkste ontwikkeling in de periode'),
   nieuw: z.string().min(20).describe('wat er deze week veranderde'), relevantie: z.string().min(20).describe('waarom dit buiten het eigen land telt'),
   bronnen: z.array(z.object({uitgever: z.string(), url: z.url(), herkomst: z.string().optional().describe('persbureau of instantie waar dit bericht op rust. Twee keer dezelfde herkomst telt als één bevestiging')}).strict()).min(1),
+  terug: z.object({
+    vorige: z.string().min(8).describe('naam van de eerdere aflevering'), toen: z.string().min(20).describe('wat de kijker daar al hoorde'),
+    nu: z.string().min(20).describe('wat er sindsdien echt veranderde en wat hij nu leert'), alternatief: z.string().min(20).describe('welk ander onderwerp in de buurt kwam en waarom dit toch voorgaat'),
+  }).strict().nullable().optional().describe('stond dit onderwerp in de vorige aflevering? null als dat niet zo is. Verplicht bij elk gekozen bericht vanaf versie 3 van het format'),
   scores: scores, reden: z.string().min(20).describe('waarom wel of niet gekozen'),
 }).strict();
 export const ranglijstSchema = z.object({
@@ -34,7 +38,7 @@ export const gerangschikt = (r: Ranglijst) => r.kandidaten.map((k) => ({...k, sc
 export const onafhankelijk = (k: Pick<Kandidaat, 'bronnen'>) => new Set(k.bronnen.map((b) => b.herkomst ?? b.uitgever)).size;
 
 /** Is de keuze te volgen? `scenes` zijn de ids en datums uit het afleveringsbestand, als dat er al is. */
-export const keurRanglijst = (r: Ranglijst, scenes?: string[]): string[] => {
+export const keurRanglijst = (r: Ranglijst, scenes?: string[], formaat = 0): string[] => {
   const uit: string[] = [];
   const rij = gerangschikt(r);
   if (new Set(rij.map((k) => k.id)).size !== rij.length) uit.push('twee kandidaten hebben dezelfde id');
@@ -43,6 +47,7 @@ export const keurRanglijst = (r: Ranglijst, scenes?: string[]): string[] => {
   for (const id of r.gekozen) {
     const k = rij.find((x) => x.id === id);
     if (!k) uit.push(`"${id}" is gekozen maar staat niet in de longlist`);
+    else if (formaat >= 3 && k.terug === undefined) uit.push(`"${id}" mist "terug". Kijk of het onderwerp in de vorige aflevering stond. Vul null in, of wat er nieuw is`);
     else if (onafhankelijk(k) < 2) uit.push(`"${id}" is gekozen met één onafhankelijke bron. Een artikel dat een persbureau overneemt, telt niet als tweede`);
   }
   const laagste = Math.min(...rij.filter((k) => r.gekozen.includes(k.id)).map((k) => k.score));
@@ -57,5 +62,5 @@ export const alsTabel = (r: Ranglijst): string => [
   `Prominentie: ${r.prominentie}`, '', ...(r.afwijking ? [`Afwijking van de volgorde: ${r.afwijking}`, ''] : []),
   `| Plek | Onderwerp | Datum | ${(Object.keys(WEGING) as Onderdeel[]).map((o) => `${o} ${WEGING[o] * 100}%`).join(' | ')} | Score | Gekozen |`, `| --- | --- | --- | ${Object.keys(WEGING).map(() => '---').join(' | ')} | --- | --- |`,
   ...gerangschikt(r).map((k, i) => `| ${i + 1} | ${k.onderwerp} | ${k.datum} | ${(Object.keys(WEGING) as Onderdeel[]).map((o) => k.scores[o]).join(' | ')} | ${k.score.toFixed(2)} | ${r.gekozen.includes(k.id) ? `Ja, bericht ${r.gekozen.indexOf(k.id) + 1}` : 'Nee'} |`), '',
-  ...gerangschikt(r).flatMap((k, i) => [`**${i + 1}. ${k.onderwerp}.** ${k.nieuw} Internationaal: ${k.relevantie} Keuze: ${k.reden} Bronnen: ${k.bronnen.map((b) => `[${b.uitgever}](${b.url})${b.herkomst ? ` (${b.herkomst})` : ''}`).join(', ')}.`, '']),
+  ...gerangschikt(r).flatMap((k, i) => [`**${i + 1}. ${k.onderwerp}.** ${k.nieuw} Internationaal: ${k.relevantie} Keuze: ${k.reden}${k.terug ? ` Terugkerend onderwerp, eerder in ${k.terug.vorige}. Toen: ${k.terug.toen} Nu: ${k.terug.nu} Alternatief: ${k.terug.alternatief}` : ''} Bronnen: ${k.bronnen.map((b) => `[${b.uitgever}](${b.url})${b.herkomst ? ` (${b.herkomst})` : ''}`).join(', ')}.`, '']),
 ].join('\n');

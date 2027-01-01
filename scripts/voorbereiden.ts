@@ -38,12 +38,12 @@ export const statusTekst = (b: Beeldregel) => {
 };
 
 /** Een internationale weekaflevering staat of valt met de nieuwskeuze. Zonder ranglijst die klopt met de berichten is er geen film. */
-export const keuzefouten = (naam: string, a: {selectie?: {bereik?: string}; scenes?: {id?: string}[]}): string[] => {
+export const keuzefouten = (naam: string, a: {formaat?: number; selectie?: {bereik?: string}; scenes?: {id?: string}[]}): string[] => {
   if (a.selectie?.bereik !== 'wereld') return [];
   const pad = `redactie/${naam}-longlist.json`;
   if (!existsSync(pad)) return [`een internationale weekaflevering vraagt eerst een ranglijst in ${pad}, zie docs/editorial.md`];
   const r = ranglijstSchema.safeParse(JSON.parse(readFileSync(pad, 'utf8')));
-  return r.success ? keurRanglijst(r.data, (a.scenes ?? []).map((s) => s.id ?? '')) : r.error.issues.map((i) => `${pad}: ${i.path.join('.')}: ${i.message}`);
+  return r.success ? keurRanglijst(r.data, (a.scenes ?? []).map((s) => s.id ?? ''), a.formaat) : r.error.issues.map((i) => `${pad}: ${i.path.join('.')}: ${i.message}`);
 };
 
 /** Voorkeursbeelden uit een publicatie die niet meer in beeld komen. Dat mag alleen bewust, dus elke versie meldt het. */

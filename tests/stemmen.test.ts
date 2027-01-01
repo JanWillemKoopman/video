@@ -20,9 +20,9 @@ test('zonder wens spreekt Fenrir en alleen op verzoek Heart', () => {
   assert.throws(() => kiesStem('robot'), /Kies man of vrouw/);
 });
 
-test('een nieuwe weekaflevering opent direct en houdt de outro', () => {
+test('een nieuwe weekaflevering opent met de wereldbol en houdt de outro', () => {
   const n = raamwerk('2027-01-06');
-  assert.equal(n.intro.direct, HUIDIG.direct!.gewoon);
+  assert.equal((n.intro as {opening?: string}).opening, HUIDIG.opening);
   assert.ok(n.outro && n.volg);
   assert.deepEqual([n.taal, n.theme, n.scenes.length], ['en', 'NOS', 4]);
   assert.match(keurFormaat({...n, stem: undefined}).join(' '), /noemt haar stem/);

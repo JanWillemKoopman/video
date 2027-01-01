@@ -3,6 +3,7 @@ import {Easing} from 'remotion';
 import type {Aflevering, Standpunt, Tijdlijn} from '../aflevering.ts';
 import {volgMoment, zoekMoment} from '../aflevering.ts';
 import {afstand, tussen} from '../geo/rekenen.ts';
+import {openingStanden, openingVan, type Vlucht} from '../opening.ts';
 import {DIRECT} from '../wissel.ts';
 
 export type Stand = {lon: number; lat: number; breedte: number; kanteling: number; hoogte: number; draaiing: number};
@@ -52,14 +53,28 @@ const draai = (a: Stand, b: Stand) => (p: number): Stand => Object.fromEntries((
 /** Zo breed is het beeld als de hele aardbol erin past, met wat lucht eromheen. */
 const HELE_BOL = 14200;
 /** De vlucht tussen twee berichten gaat altijd via de hele aardbol, ook als de plekken dicht bij elkaar liggen. Zo voelt elke wissel hetzelfde. */
-const overDeBol = (a: Stand, b: Stand, weg = beweging) => {
+const overDeBol = (a: Stand, b: Stand, weg = beweging, top = HELE_BOL) => {
   const recht = weg(a, b);
   const hoogst = Math.max(...Array.from({length: 41}, (_, i) => recht(i / 40).breedte * Math.sin((Math.PI * i) / 40) ** 2));
   return (p: number): Stand => {
     const s = recht(p);
     const boven = Math.sin(Math.PI * p) ** 2;
-    return {...s, breedte: s.breedte * (HELE_BOL / hoogst) ** boven, hoogte: s.hoogte + (0.54 - s.hoogte) * boven, kanteling: s.kanteling * (1 - boven)};
+    return {...s, breedte: s.breedte * (top / hoogst) ** boven, hoogte: s.hoogte + (0.54 - s.hoogte) * boven, kanteling: s.kanteling * (1 - boven)};
   };
+};
+
+/** De lage vlucht naar een plek in de buurt volgt gewoon de kortste weg. De andere zoomen uit, tot de hele bol of net genoeg voor twee plekken. */
+const vluchtweg = (soort: Vlucht, weg: typeof beweging) => (a: Stand, b: Stand) => {
+  const ver = afstand([a.lon, a.lat], [b.lon, b.lat]);
+  if (soort === 'bol') return overDeBol(a, b, weg);
+  if (soort === 'streek') return weg(a, b);
+  return overDeBol(a, b, weg, Math.min(HELE_BOL * 0.78, Math.max(1.3 * ver, 1.5 * a.breedte, 1.5 * b.breedte)));
+};
+
+/** De bol draait tijdens het eerste deel van de vlucht nog door. Zo zit er geen hapering tussen draaien en vertrekken. */
+const draaitUit = (volg: (p: number) => Stand, oost: number, duur: number) => (p: number): Stand => {
+  const s = volg(p);
+  return {...s, lon: s.lon + oost * 0.5 * (1 - Math.exp((-p * duur) / 0.5)) * (1 - p) ** 3};
 };
 
 type Zweef = {zoom: number; draai: number; /** Graden per seconde naar het oosten. */ oost?: number};
@@ -99,8 +114,10 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
       const op = zoekMoment(tijdlijn.scenes[i], c.op) - c.eerder - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
       // In het vaste format duurt de vlucht precies tot de stem begint, dus de camera kan niet te vroeg of te laat zijn.
       const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin';
+      const start = vlucht && !i ? openingVan(aflevering) : undefined;
+      if (start) return {scene: i, op: c.op, van: start.van, tot: start.tot, naar: naarStand(c.naar!, 0.36), zweef: c.zweef ?? LEVENDIG, bol: undefined};
       if (vlucht) c = {...c, aankomst: false, duur: !i && aflevering.intro?.direct ? DIRECT.vlucht : tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
-      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && !!scene.wissel && c.op === 'begin'};
+      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && scene.wissel && c.op === 'begin' ? (scene.wissel.soort ?? 'bol') : undefined};
     }),
   );
   if (zelf) for (const [i, s] of aflevering.scenes.entries()) if (!s.camera.length) throw new Error(`Bericht ${i + 1} heeft nog geen camera. Draai node scripts/camera.ts.`);
@@ -108,14 +125,17 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
   // De outro gaat terug naar de stand van de intro, dus de film eindigt met hetzelfde beeld als waarmee hij begon.
   if (aflevering.outro) {
     const van = volgMoment(aflevering, tijdlijn);
-    stappen.push({scene: aflevering.scenes.length - 1, op: aflevering.volg!.bij, van, tot: van + 1.6, naar: naarStand(aflevering.outro.camera ?? aflevering.intro!.camera, 0.6), zweef: LEVENDIG, bol: false});
+    stappen.push({scene: aflevering.scenes.length - 1, op: aflevering.volg!.bij, van, tot: van + 1.6, naar: naarStand(aflevering.outro.camera ?? aflevering.intro!.camera, 0.6), zweef: LEVENDIG, bol: undefined});
   }
   // Met een intro is de vlucht naar het eerste bericht een gewone beweging. Daarvoor draait de bol rustig uit onder de serietitel.
   const {intro} = aflevering;
-  const [eerste, ...rest] = intro ? [{...stappen[0], naar: naarStand(intro.camera, 0.6), zweef: RUSTIG}, ...stappen] : stappen;
+  const opening = openingVan(aflevering);
+  const [bolVan, bolTot] = opening ? openingStanden(aflevering) : [intro && naarStand(intro.van, 0.6), intro && naarStand(intro.camera, 0.6)];
+  const [eerste, ...rest] = intro ? [{...stappen[0], naar: bolTot!, zweef: RUSTIG}, ...stappen] : stappen;
   const vertrek: Camerapad['vertrek'] = [];
   const delen: {van: number; tot: number; volg: (p: number) => Stand; eind: Stand; zweef: Zweef; tempo?: (p: number) => number}[] = [
-    intro ? {van: 0, tot: tijdlijn.scenes[0].begin, volg: draai(naarStand(intro.van, 0.6), eerste.naar), eind: eerste.naar, zweef: eerste.zweef, tempo: Easing.out(Easing.cubic)}
+    opening ? {van: 0, tot: opening.van, volg: draai(bolVan!, eerste.naar), eind: eerste.naar, zweef: RUSTIG, tempo: (p: number) => p}
+      : intro ? {van: 0, tot: tijdlijn.scenes[0].begin, volg: draai(bolVan!, eerste.naar), eind: eerste.naar, zweef: eerste.zweef, tempo: Easing.out(Easing.cubic)}
       : {van: 0, tot: 0, volg: () => eerste.naar, eind: eerste.naar, zweef: eerste.zweef},
   ];
   for (const stap of rest) {
@@ -123,7 +143,9 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
     const van = Math.max(stap.van, vorig.tot);
     if (stap.tot - van < 0.8) throw new Error(`Te weinig tijd voor de camerabeweging rond ${stap.tot.toFixed(1)} s. Kort de vorige beweging in.`);
     vertrek.push({scene: stap.scene, op: stap.op, van});
-    delen.push({van, tot: stap.tot, volg: (stap.bol ? (a: Stand, b: Stand) => overDeBol(a, b, weg) : weg)(rust(vorig.eind, van - vorig.tot, vorig.zweef, zelf ? van - vorig.tot : undefined), stap.naar), eind: stap.naar, zweef: stap.zweef});
+    const pad = (stap.bol ? vluchtweg(stap.bol, weg) : weg)(rust(vorig.eind, van - vorig.tot, vorig.zweef, zelf ? van - vorig.tot : undefined), stap.naar);
+    const oost = opening && vertrek.length === 1 && opening.van > 0 ? (bolTot!.lon - bolVan!.lon) / opening.van : 0;
+    delen.push({van, tot: stap.tot, volg: oost ? draaitUit(pad, oost, stap.tot - van) : pad, eind: stap.naar, zweef: stap.zweef});
   }
   return {
     vertrek, delen: delen.map(({van, tot}) => ({van, tot})),

@@ -71,7 +71,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
         const nagekeken = nodig.every((b) => !beelden[b.beeld]?.versie || beelden[b.beeld].versie === b.uitsnedeVoor);
         const zonder = {...v, effecten: v.effecten.filter((e) => !('doel' in e && ('punt' in e.doel || 'vak' in e.doel)) || e.soort === 'duw')};
         const toon = (nagekeken ? v : (v.soort === 'foto' || v.soort === 'video') && v.naar ? {...zonder, naar: {...v.naar, kring: undefined}} : zonder) as Visual;
-        return {v: toon, van: !i && aflevering.intro?.direct && v.bij === 'begin' ? -8 : Math.max(opent(v, 8), schoon && !opening ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
+        return {v: toon, van: !i && aflevering.intro?.direct && !aflevering.intro.opening && v.bij === 'begin' ? -8 : Math.max(opent(v, 8), schoon && !opening ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
       }),
       effecten: s.effecten.map((e) => ({...e, van: Math.max(op(e.bij) - frame(e.eerder), eersteStart(tijdlijn, i)), tot: binnen(e.tot ? op(e.tot) : eindVenster)})),
       geo: geoOpKlok(aflevering, tijdlijn, i),

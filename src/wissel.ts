@@ -1,6 +1,7 @@
 import {volgMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 import {zoekMoment} from './aflevering.ts';
 import {FPS} from './maten.ts';
+import {openingVan} from './opening.ts';
 
 /**
  * De vaste wissel tussen twee berichten, voor afleveringen met een intro. De stem maakt de zin af, het beeld blijft `rust`
@@ -23,7 +24,7 @@ export const kopkaarten = (a: Aflevering, t: Tijdlijn): Kopkaart[] => a.scenes.f
   const tijd = t.scenes[i];
   const f = (sec: number) => Math.round(sec * FPS);
   // Opent de film meteen met nieuws, dan staat eerst de serietitel bovenin en neemt de kop daarna die plek over.
-  const van = !i && a.intro?.direct ? f(DIRECT.titel) : f(tijd.begin) + (i ? NA_VERTREK.wissel : f(NA_VERTREK.intro * (tijd.zinnen[0].begin - tijd.begin)));
+  const van = !i && a.intro?.opening ? f(openingVan(a)!.kop) : !i && a.intro?.direct ? f(DIRECT.titel) : f(tijd.begin) + (i ? NA_VERTREK.wissel : f(NA_VERTREK.intro * (tijd.zinnen[0].begin - tijd.begin)));
   return [{plek: s.wissel.plek, kop: s.wissel.kop, nummer: i + 1, aantal: a.scenes.length, begin: f(tijd.begin) - 15, van, tot: s.wissel.tot ? f(zoekMoment(tijd, s.wissel.tot)) : Math.max(f(tijd.zinnen[0].begin + KOP_NA), van + f(KOP_MINSTENS))}];
 });
 

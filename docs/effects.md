@@ -208,14 +208,14 @@ Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met 
 
 | Effect | Demonstratie met | Aflevering |
 | --- | --- | --- |
-| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart. `2026-12-30-wereldweek`, werf in Havana op de kaart |
+| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart. `2026-12-30-wereldweek`, werf in Havana op de kaart. `2026-12-17-wereldweek-mvp5`, fabriek in Barič op satellietbeeld. Hij houdt op waar `voorna` begint, want samen vragen ze te veel |
 | E02 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, in de clip van de Kīlauea, op het bord in Seoul en twee keer op Antelope Reef |
 | E03 | Archieffoto's en Kaliningrad op de kaart | Nog niet |
 | E04 | Archieffoto uit 1977 | Nog niet |
 | E07 | Portret uit 2019 | `2026-12-30-dag-v2`, Alexander Stubb. `2026-12-30-week`, Alexandr Wang |
 | E08 | Foto van de haven van Havana | Nog niet als effect, wel als `naar` |
 | E09 | Polygoonfilm van het hoogwater in Limburg | `2026-12-30-week`, lavafontein met de hoogte |
-| E11 | Luchtfoto's uit 2016 en 2025 van PDOK | `2026-12-17-wereldweek`, satellietbeeld van de fabriek in Barič. In compositie `groot` valt het label rechts buiten de veilige rand en stopt de render, in `laag` past het |
+| E11 | Luchtfoto's uit 2016 en 2025 van PDOK | `2026-12-17-wereldweek` en `2026-12-17-wereldweek-mvp5`, satellietbeeld van de fabriek in Barič. In compositie `groot` valt het label rechts buiten de veilige rand en stopt de render, in `laag` past het |
 | E13 | Kop van 30 december 2026 | `2026-12-30-dag-v2`, CNN en Nail Olpak. `2026-12-30-week`, bericht op X. `2026-12-30-wereldweek`, citaat van António Guterres |
 | E15 | Verklaring van de Europese Commissie | `2026-12-30-week`, citaat van Alexandr Wang |
 | E16 | Verklaring van de Europese Commissie | Nog niet |

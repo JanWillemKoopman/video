@@ -91,7 +91,13 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
   const maker = (b: Beeldregel) => [b.maker, b.persbureau].filter(Boolean).join(', ') || 'maker onbekend';
   const open = rijen.filter(({v, b}, i) => v.gebruik === 'beeld' && !(b && isVrij(b) && !inConcept(klaar[v.beeld])) && rijen.findIndex((x) => x.v.beeld === v.beeld) === i);
   const r = [`# Beeldverslag bij ${a.titel}`, '', publicatie ? 'Publicatieversie. Elk beeld is vrijgegeven of heeft een passende licentie.' : 'Conceptversie, niet bedoeld om te publiceren.', '', '## Toestemming die jij nog regelt', ''];
-  if (open.length) for (const {s, v, b} of open) r.push(`- ${s.kop ?? s.id}: ${b ? `${maker(b)}. ${statusTekst(b)}` : `${v.beeld} is nog niet vastgelegd`}`);
+  // Per rechthebbende bij elkaar, want de gebruiker vraagt toestemming per partij en niet per fragment.
+  const partijen = new Map<string, string[]>();
+  for (const {s, v, b} of open) {
+    const wie = b ? b.rechthebbende || maker(b) : 'nog niet vastgelegd';
+    partijen.set(wie, [...(partijen.get(wie) ?? []), b ? `${b.toont ?? b.titel} (${s.kop ?? s.id}). ${statusTekst(b)}` : `${v.beeld} (${s.kop ?? s.id})`]);
+  }
+  if (open.length) for (const [wie, beelden] of partijen) r.push(`- **${wie}**`, ...beelden.map((x) => `  - ${x}`));
   else r.push('Niets, alle beelden zijn vrij te gebruiken.');
   r.push('');
   if (weg.length) r.push('## Voorkeursbeelden die niet in beeld komen', '', ...weg.map((w) => `- ${w}`), '');

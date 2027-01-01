@@ -4,7 +4,7 @@ Een visual bepaalt wat je ziet, een effect waar je naar kijkt en een compositie 
 
 Claude kiest de compositie zelf en legt de keuze met een reden vast in het afleveringsbestand. De render kiest nooit iets. Een visual zonder `compositie` staat op de vaste plek van vóór fase 2A.5, zodat eerdere afleveringen gelijk blijven.
 
-## De veertien composities
+## De vijftien composities
 
 `node scripts/composities.ts` zet ze op één blad en met `--film` achter elkaar. `--lijst` toont per compositie welke van de 36 visuals erin kunnen.
 
@@ -24,6 +24,7 @@ Claude kiest de compositie zelf en legt de keuze met een reden vast in het aflev
 | C12 | Hero object | `voorwerp` | het nieuws om een voorwerp of toestel draait | hetzelfde voorwerp al op de kaart staat | Object | Geen |
 | C13 | Compact video | `compact` | de kaart nu het verhaal vertelt en het nieuwsbeeld door mag lopen | het beeld zelf het nieuws is | Foto, video | Geen |
 | C14 | Vertical video | `staand` | je telefoonbeeld of ander staand beeld van de gebeurtenis hebt | het beeld liggend is | Foto, video | Geen |
+| C15 | News window | `venster` | er echt nieuwsbeeld is. Verplicht voor elke clip vanaf versie 3 van het format, met `maat` en `plek` | het geen video is | Video | Geen |
 
 Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combinatie die niet kan, wordt al bij het lezen van het bestand geweigerd, met een lijst van composities die wel kunnen.
 
@@ -160,6 +161,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | C04 | `2026-12-30-wereldweek`, de roeiboot in Asunción en de vrijgelaten krijgsgevangene | Ja |
 | C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3`. Ook in `2026-12-17-wereldweek`, met zes keer `compact` en drie keer `staand` | Nee |
 | C10 | `2026-12-31-wereldweek-mvp3`, de boot in Asunción met het aantal gezinnen, in NOS | Ja |
+| C15 | `2026-12-17-wereldweek-mvp5`, met vier maten en drie plekken, liggend, vierkant en staand | Nee |
 | C05, C09, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
 In Default zijn de composities met tests doorgerekend en in de demonstratie bekeken, maar nog niet in een aflevering gebruikt.

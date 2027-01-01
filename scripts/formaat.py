@@ -15,6 +15,12 @@ def formaat(aflevering: dict) -> dict | None:
     return None if versie is None else next(f for f in TABEL["wereld"] if f["versie"] == versie)
 
 
+def stilte(aflevering: dict) -> float | None:
+    """Seconden stilte voor de eerste zin als de serienaam niet wordt uitgesproken, zie src/opening.ts."""
+    intro = aflevering.get("intro") or {}
+    return formaat(aflevering)["openingen"][intro["opening"]]["stem"] if intro.get("opening") else intro.get("direct")
+
+
 def grens(aflevering: dict) -> float:
     """Grootste duur in seconden. Een vraag van de gebruiker in selectie.duur gaat voor."""
     f = formaat(aflevering)
@@ -50,6 +56,9 @@ def wissel(aflevering: dict, nummer: int) -> dict:
     o = f["overgang"]
     if nummer == 0:
         vlucht = o["eerste"]
+    elif soort := scene["wissel"].get("soort"):
+        # Vanaf versie 3 kiest de regie de vlucht en hoort daar een vaste duur bij.
+        vlucht = o["soorten"][soort]
     elif not all(c and "naar" in c[0] and "naar" in c[-1] for c in (aflevering["scenes"][nummer - 1].get("camera"), scene.get("camera"))):
         # De camera is nog niet uitgerekend. Draai eerst scripts/camera.ts, dan weet de stem hoe ver de vlucht is.
         vlucht = o["min"]

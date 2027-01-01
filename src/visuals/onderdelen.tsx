@@ -235,11 +235,14 @@ export const Naamlabel: React.FC<{naam: string; onder: {tekst: string; toon: 'la
   // Een lange naam in een smal vak krijgt twee regels in plaats van kleine letters.
   const past = pas(s, naam, breed - 18, maat, s.letter.kop, 0, ruimte ? 0 : 12.5);
   const twee = !!ruimte && past < 15;
+  // Past het langste woord van de credit niet naast de datum, dan komt de credit eronder. Dat gebeurt alleen in een smal staand venster.
+  const breedte = (tekst: string) => tekst.length * klein * 0.56 + 18;
+  const stapel = onder.length > 1 && breedte(onder.at(-1)!.tekst.split(' ').reduce((a, b) => (b.length > a.length ? b : a))) > breed - onder.slice(0, -1).reduce((n, o) => n + breedte(o.tekst), 0);
   return (
     <div style={{clipPath: p < 1 ? `inset(-6px ${100 * (1 - p)}% -6px 0)` : undefined, filter: s.objectschaduw, maxWidth: breed}}>
       <Strook toon="vlak" stijl={{fontSize: twee ? Math.min(maat, 16.5) : past, fontWeight: s.letter.kop, letterSpacing: `${s.letter.spatie}em`, whiteSpace: twee ? 'normal' : 'nowrap'}}>{naam}</Strook>
       {/* Een lange credit loopt door op een tweede regel. Hij wordt nooit afgekapt. */}
-      <div style={{display: 'flex', maxWidth: breed}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', fontSize: klein, ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
+      <div style={{display: 'flex', maxWidth: breed, ...(stapel ? {flexDirection: 'column' as const, alignItems: 'flex-start'} : {})}}>{onder.map((o, i) => <Strook key={i} toon={o.toon} stijl={{display: 'block', fontSize: klein, ...(i < onder.length - 1 ? {whiteSpace: 'nowrap', flex: 'none'} : {minWidth: 0})}}>{o.tekst}</Strook>)}</div>
     </div>
   );
 };

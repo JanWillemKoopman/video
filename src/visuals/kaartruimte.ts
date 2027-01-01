@@ -111,16 +111,18 @@ export const mogelijkheden = (a: Aflevering, t: Tijdlijn, i: number, vak: Vak, b
   }),
 }));
 
+/** Een venster in een andere maat of op een andere plek is een ander beeld voor de kijker. */
+const naamVan = (c: {vorm: Vorm; maat?: string; plek?: string}) => (c.vorm === 'venster' ? `venster ${c.maat} ${c.plek}` : c.vorm);
 /** Vragen over herhaling. Een passende herhaling mag, dus dit stopt nooit een render. */
 export const herhaling = (a: Pick<Aflevering, 'scenes'>): string[] => {
-  const rij = a.scenes.flatMap((s, i) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie.vorm, ...v.compositie.dan.map((d) => d.vorm)] : [])).map((vorm) => ({i, vorm})));
+  const rij = a.scenes.flatMap((s, i) => s.visuals.flatMap((v) => (v.compositie ? [v.compositie, ...v.compositie.dan].map(naamVan) : [])).map((vorm) => ({i, vorm})));
   const uit: string[] = [];
   let reeks = 1;
   rij.forEach((r, k) => {
     reeks = k && rij[k - 1].vorm === r.vorm ? reeks + 1 : 1;
     if (reeks === 3) uit.push(`Drie keer achter elkaar compositie ${r.vorm}, tot en met bericht ${r.i + 1}. Vraagt de inhoud daar om, of is het gewoonte?`);
   });
-  const telling = new Map<Vorm, number>();
+  const telling = new Map<string, number>();
   for (const r of rij) telling.set(r.vorm, (telling.get(r.vorm) ?? 0) + 1);
   for (const [vorm, n] of telling) if (rij.length >= 5 && n > rij.length / 2) uit.push(`${n} van de ${rij.length} plekken zijn compositie ${vorm}. Vertelt een andere plek een van die momenten beter?`);
   return uit;

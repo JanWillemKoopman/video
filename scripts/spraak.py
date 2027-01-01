@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 import geluid as montage
-from formaat import formaat, grens, wissel
+from formaat import formaat, grens, stilte, wissel
 
 BASIS = Path(__file__).resolve().parent.parent
 # Tempo van een zin, als factor op de stem. De toon volgt uit de tekst. Gemeten bij deze stem: met een vraagteken stijgt
@@ -175,7 +175,7 @@ def vingerafdruk(aflevering: dict) -> str:
     # De tijd van een wissel zit in de stem zelf. Afleveringen zonder intro en wissels houden hun oude vingerafdruk.
     tijd = lambda i, s: {"wissel": list(wissel(aflevering, i).values())} if "wissel" in s else {}
     deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
-            **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}), **({"direct": aflevering["intro"]["direct"]} if aflevering.get("intro", {}).get("direct") else {}),
+            **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}), **({"direct": stilte(aflevering)} if stilte(aflevering) else {}),
             "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **tijd(i, s), "zinnen": [zin(z) for z in s["zinnen"]]} for i, s in enumerate(aflevering["scenes"])]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
@@ -340,9 +340,8 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
     if "intro" in aflevering:
         # De intro duurt zo lang als "aanloop" en nooit korter dan de gesproken serienaam.
         intro = {"begin": 0, "eind": 0, "zinnen": []}
-        direct = aflevering["intro"].get("direct")
-        if direct:
-            # Het eerste nieuwsbeeld staat er meteen. De serienaam wordt niet uitgesproken.
+        if stilte(aflevering):
+            # De film begint meteen met de wereldbol of het nieuwsbeeld. De serienaam wordt niet uitgesproken.
             stukken = []
         elif zegt := aflevering["intro"].get("zegt"):
             voor = stil(0.15)
@@ -350,13 +349,15 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
             stukken = [voor, audio, stil(max(0.25, aflevering.get("aanloop", 0.6) - (len(voor) + len(audio)) / hz))]
             intro["zinnen"].append(op_klok(zegt, audio, woorden, len(voor)))
         intro["eind"] = round(sum(map(len, stukken)) / hz, 3)
+        if opening := aflevering["intro"].get("opening"):
+            intro["venster"] = formaat(aflevering)["openingen"][opening]["venster"]
     plek = sum(map(len, stukken))
     for nummer, scene in enumerate(aflevering["scenes"]):
         scene_begin = plek / hz
         zinnen = []
         if "wissel" in scene:
             # De camera vliegt en de kop komt op. Pas daarna begint de stem aan het nieuwe bericht.
-            stukken.append(stil((aflevering["intro"].get("direct") if nummer == 0 else None) or wissel(aflevering, nummer)["vlucht"]))
+            stukken.append(stil((stilte(aflevering) if nummer == 0 else None) or wissel(aflevering, nummer)["vlucht"]))
             plek += len(stukken[-1])
         volgende = aflevering["scenes"][nummer + 1] if nummer + 1 < len(aflevering["scenes"]) else {}
         for nr, (zin, (audio, woorden)) in enumerate(zip(scene["zinnen"], spreek_alles(scene["zinnen"]))):

@@ -5,6 +5,7 @@ import {VORM} from '../../lagen/Verhaal.tsx';
 import type {Ondertitel} from '../../ondertitels.ts';
 import type {Plan} from '../../plan.ts';
 import {FPS} from '../../maten.ts';
+import {bol, projecteer, type Lens} from '../../kaart/projectie.ts';
 import {beweging, kleuren, letter, maten, raster, vorm, zone} from './tokens.ts';
 
 /** De schermlagen van het thema NOS: effen vlakken, zwarte letters, één rood accent en links één vaste lijn. */
@@ -95,12 +96,12 @@ export const Teken: React.FC<Plan['tekens'][number]> = ({teken, verbod, tekst, v
  * De serietitel van de intro en de outro. Hij staat achter de aardbol, net als in de eerste aflevering van de serie: bij de duik
  * schuift de horizon ervoor en aan het eind komt hij er weer achter vandaan. Deze laag hoort daarom onder de kaart.
  */
-export const Serietitel: React.FC<{naam: string; regel: string; van: number; tot: number}> = ({naam, regel, van, tot}) => {
+export const Serietitel: React.FC<{naam: string; regel: string; van: number; tot: number; /** Lost aan het eind op in plaats van achter de aarde te blijven. */ zacht?: boolean}> = ({naam, regel, van, tot, zacht}) => {
   const f = useCurrentFrame();
   if (f < van || f >= tot) return null;
   // In de intro al op het eerste frame leesbaar. In de outro komt hij achter de bol vandaan omhoog.
   const y = interpolate(f, [van, van + (van ? 22 : 16)], [van ? 190 : 34, 0], {...vast, easing: beweging.in});
-  const op = van ? interpolate(f, [van, van + 8], [0, 1], vast) : 1;
+  const op = van ? interpolate(f, [van, van + 8], [0, 1], vast) : zacht ? interpolate(f, [tot - 7, tot], [1, 0], vast) : 1;
   const regels = naam.split('\n');
   const maat = Math.min(...regels.map((t) => passend(t, 952, 230, 90)));
   return (
@@ -111,6 +112,24 @@ export const Serietitel: React.FC<{naam: string; regel: string; van: number; tot
       </div>
     </div>
   );
+};
+
+/** De berichten van deze week als genummerde stippen op de bol, één voor één. De eerste blijft staan tot de camera er is. */
+export const Weekpunten: React.FC<{punten: [number, number][]; lens: Lens; tot: number}> = ({punten, lens, tot}) => {
+  const f = useCurrentFrame();
+  if (f >= tot) return null;
+  return <>{punten.map((p, i) => {
+    const q = projecteer(lens, bol(...p));
+    if (!q) return null;
+    const van = 2 + i * 5;
+    const op = interpolate(f, [van, van + 4], [0, 1], vast) * interpolate(f, i ? [28, 36] : [tot - 12, tot - 2], [1, 0], vast);
+    const schaal = interpolate(f, [van, van + 9], [0.3, 1], {...vast, easing: beweging.in});
+    const ring = interpolate(f, [van + 3, van + 22], [0, 1], {...vast, easing: beweging.in});
+    return <div key={i} style={{position: 'absolute', left: q[0], top: q[1], opacity: op}}>
+      <div style={{position: 'absolute', width: 190 * ring, height: 190 * ring, marginLeft: -95 * ring, marginTop: -95 * ring, boxSizing: 'border-box', borderRadius: '50%', border: `5px solid ${kleuren.rood}`, opacity: 1 - ring}} />
+      <div style={{...basis, position: 'absolute', width: 66, height: 66, margin: -33, borderRadius: '50%', background: kleuren.rood, color: kleuren.wit, border: `5px solid ${kleuren.wit}`, boxSizing: 'border-box', boxShadow: vorm.schaduw, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: letter.kop, fontSize: 38, lineHeight: 1, transform: `scale(${schaal})`}}>{i + 1}</div>
+    </div>;
+  })}</>;
 };
 
 const Volgknop: React.FC<{van: number; druk: number}> = ({van, druk}) => {
