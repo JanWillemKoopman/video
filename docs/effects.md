@@ -208,7 +208,7 @@ Een nieuw effect krijgt een plek in het schema, het register, een voorbeeld met 
 
 | Effect | Demonstratie met | Aflevering |
 | --- | --- | --- |
-| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart. `2026-12-30-wereldweek`, werf in Havana op de kaart. `2026-12-17-wereldweek-mvp5` en `-mvp5-1`, fabriek in Barič op satellietbeeld. Hij houdt op waar `voorna` begint, want samen vragen ze te veel |
+| E01 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, stuk land bij Soubré op de kaart. `2026-12-30-wereldweek`, werf in Havana op de kaart. `2026-12-17-wereldweek-mvp5`, `-mvp5-1` en `-mvp5-2`, fabriek in Barič op satellietbeeld. Hij houdt op waar `voorna` begint, want samen vragen ze te veel |
 | E02 | Archieffoto's en Kaliningrad op de kaart | `2026-12-30-week`, in de clip van de Kīlauea, op het bord in Seoul en twee keer op Antelope Reef |
 | E03 | Archieffoto's en Kaliningrad op de kaart | Nog niet |
 | E04 | Archieffoto uit 1977 | Nog niet |

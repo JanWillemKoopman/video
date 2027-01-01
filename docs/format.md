@@ -12,8 +12,8 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Belofte | Wie zeven dagen geen nieuws zag, weet daarna wat er in de wereld gebeurde en waarom het ertoe doet |
 | Doelgroep | 14 tot en met 20 jaar, op TikTok, Instagram Reels en YouTube Shorts |
 | Berichten | 4 |
-| Duur | 80 tot 90 seconden, met 85 als doel |
-| Per bericht | 16 tot 22 seconden, naar wat het verhaal vraagt |
+| Duur | 80 tot 95 seconden, het liefst 85 tot 90 |
+| Per bericht | 15 tot 27 seconden, naar wat het verhaal vraagt |
 | Opening | De wereldbol met de serietitel. Geen venster in de eerste 2 seconden |
 | Overgang | 1.2 tot 2.1 seconden, naar de soort en de afstand |
 | Outro | 3 tot 4.5 seconden |
@@ -23,7 +23,23 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Stem | Kokoro Fenrir, een man. Alleen op verzoek Kokoro Heart, een vrouw. Zie De stem in `docs/regie.md` |
 | Uitspraken | Bij voorkeur 1 tot 3 betrokkenen aan het woord, als er goed materiaal is |
 
-**De duur is een richtlijn en het verhaal gaat voor.** Het liefst 82 tot 86 seconden. Alleen meer dan 90 seconden stopt de render. De rest geeft een regel met LET OP. Is een afwijking bewust, schrijf dan in de redactie waarom. Past het niet, schrap dan eerst tekst en informatie. Versnel nooit de stem.
+## Duur
+
+**De lengte stopt nooit een render.** Dat geldt vanaf versie 5 van het format. Begrijpelijk nieuws gaat voor een vaste lengte.
+
+| De film duurt | Wat je doet |
+| --- | --- |
+| 85 tot 90 seconden | Ideaal |
+| 80 tot 95 seconden | Gewoon goed |
+| 95 tot 100 seconden | Mag als het nieuws dat vraagt. Zet de reden in `selectie.duurReden` |
+| Meer dan 100 seconden | Er komt een WAARSCHUWING. Beoordeel de tekst opnieuw en zet in `duurReden` en in de redactie waarom de extra tijd nodig blijft |
+
+- **Niet elk bericht hoeft even lang te duren.** Een eenvoudig bericht is in 15 seconden verteld, een ingewikkeld conflict vraagt er 24 tot 27. Verdeel naar nieuwswaarde, ingewikkeldheid, gevolgen, beeld en uitspraken.
+- **Schrap eerst** herhaling, bijzaken en omslachtige zinnen.
+- **Schrap nooit voor de tijd** een land of partij waar het om gaat, context die de kijker nodig heeft, een voorbehoud of een bron. Versnel de stem en de camera niet, kap geen uitspraak af, kort geen leestijd in en laat geen bericht abrupt ophouden.
+- **Maak een film ook niet langer** omdat er tijd over is.
+
+Afleveringen met versie 1 tot en met 4 houden hun harde grens van 90 seconden. Vraagt de gebruiker zelf om een lengte, dan staat die in `selectie.duur` en is dat wel een grens.
 
 ## De opbouw
 
@@ -46,7 +62,7 @@ Vraag je bij elk bericht dit af. Niet elke vraag hoeft een zin te krijgen.
 - Wat zijn de gevolgen?
 - Waarom doet het ertoe voor de kijker?
 
-Eén bericht heeft één hoofdgedachte en hooguit twee sprekers. Een zin die de kaart al vertelt, vervalt. Een zwaar beeld of een belangrijke uitspraak krijgt daarna een stilte.
+Eén bericht heeft één hoofdgedachte en hooguit twee sprekers. De stem noemt altijd het land en de partijen, ook als de kaart ze laat zien, zie Te volgen zonder beeld in `docs/editorial.md`. Een bijzaak die de kaart al vertelt, vervalt. Een zwaar beeld of een belangrijke uitspraak krijgt daarna een stilte.
 
 Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vorm bij het onderwerp en herhaal ze niet als vast recept.
 
@@ -114,7 +130,8 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 6. De ranglijst van het nieuws.
 7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.
    Noem daarbij het originele geluid en de uitspraken, met tijdcode en duur.
-8. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
+8. De gesproken tekst uit `node scripts/gesproken.ts <naam>` en de uitkomst van de toetsen Alleen luisteren en Alleen kijken.
+9. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 

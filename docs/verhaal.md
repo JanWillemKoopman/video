@@ -86,7 +86,7 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 - Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Zo breekt de ondertitel een getal nooit in tweeën.
 - Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
-- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 180 tot 200 woorden, 35 tot 60 per stuk.
+- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 190 tot 225 woorden, 35 tot 70 per stuk. De landen en partijen horen daarbij, zie Te volgen zonder beeld in `docs/editorial.md`.
 - Eén tot drie korte zinnen per bericht, en in de weekaflevering vier tot zes. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
 - Verbind berichten waar dat klopt, met And of The same group. Verzin geen verband.
 - Is iets niet bewezen, dan zegt de zin wie het beweert. Investigators say, allegedly, as a suspect.

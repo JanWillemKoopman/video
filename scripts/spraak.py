@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 import geluid as montage
-from formaat import formaat, grens, stilte, wissel
+from formaat import formaat, grens, keur_duur, stilte, wissel
 
 BASIS = Path(__file__).resolve().parent.parent
 # Tempo van een zin, als factor op de stem. De toon volgt uit de tekst. Gemeten bij deze stem: met een vraagteken stijgt
@@ -209,8 +209,10 @@ def rond_af(invoer: Path, aflevering: dict, stemnaam: str, segmenten: list, duur
             raise SystemExit("Alleen een gewone nieuwe aflevering krijgt een vaste stem.")
         return
     print("Per bericht: " + ", ".join(f"{s['id']} {s['eind'] - s['begin']:.1f} s" for s in segmenten))
-    if duur > grens(aflevering):
-        raise SystemExit(f"Te lang, hooguit {grens(aflevering)} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
+    if regel := keur_duur(aflevering, duur):
+        print(regel)
+    if (hooguit := grens(aflevering)) and duur > hooguit:
+        raise SystemExit(f"Te lang, hooguit {hooguit} s. Schrap inhoud bij het bericht dat het minst verliest en verhoog niet het tempo.")
     if vast and not hergebruikt:
         opname.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "flac", "-compression_level", "8", "-map_metadata", "-1", opname / "voice-over.flac"], check=True)

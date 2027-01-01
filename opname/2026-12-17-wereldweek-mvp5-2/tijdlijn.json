@@ -1,0 +1,1404 @@
+{
+ "vingerafdruk": "5e0ef4a821c107a3826a0e5bbd5d0d6bd364221dd2cf7e1eda4dd96366cdb6e8",
+ "stem": "Kokoro am_fenrir",
+ "duur": 99.875,
+ "intro": {
+  "begin": 0,
+  "eind": 0.0,
+  "zinnen": [],
+  "venster": 3.0
+ },
+ "scenes": [
+  {
+   "id": "oekraine",
+   "begin": 0.0,
+   "eind": 18.753,
+   "zinnen": [
+    {
+     "tekst": "Russia and Ukraine exchanged more than 2,000 prisoners of war in two days.",
+     "begin": 1.35,
+     "eind": 6.275,
+     "woorden": [
+      {
+       "woord": "Russia",
+       "begin": 1.4,
+       "eind": 1.725
+      },
+      {
+       "woord": "and",
+       "begin": 1.775,
+       "eind": 1.85
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 1.9,
+       "eind": 2.475
+      },
+      {
+       "woord": "exchanged",
+       "begin": 2.55,
+       "eind": 3.15
+      },
+      {
+       "woord": "more",
+       "begin": 3.2,
+       "eind": 3.375
+      },
+      {
+       "woord": "than",
+       "begin": 3.425,
+       "eind": 3.55
+      },
+      {
+       "woord": "2,000",
+       "begin": 3.65,
+       "eind": 4.3
+      },
+      {
+       "woord": "prisoners",
+       "begin": 4.35,
+       "eind": 4.8
+      },
+      {
+       "woord": "of",
+       "begin": 4.825,
+       "eind": 4.9
+      },
+      {
+       "woord": "war",
+       "begin": 4.975,
+       "eind": 5.225
+      },
+      {
+       "woord": "in",
+       "begin": 5.275,
+       "eind": 5.375
+      },
+      {
+       "woord": "two",
+       "begin": 5.45,
+       "eind": 5.6
+      },
+      {
+       "woord": "days.",
+       "begin": 5.65,
+       "eind": 6.225
+      }
+     ]
+    },
+    {
+     "tekst": "It's the biggest swap of the war.",
+     "begin": 6.575,
+     "eind": 8.488,
+     "woorden": [
+      {
+       "woord": "It's",
+       "begin": 6.625,
+       "eind": 6.775
+      },
+      {
+       "woord": "the",
+       "begin": 6.825,
+       "eind": 6.9
+      },
+      {
+       "woord": "biggest",
+       "begin": 6.975,
+       "eind": 7.3
+      },
+      {
+       "woord": "swap",
+       "begin": 7.375,
+       "eind": 7.675
+      },
+      {
+       "woord": "of",
+       "begin": 7.7,
+       "eind": 7.787
+      },
+      {
+       "woord": "the",
+       "begin": 7.787,
+       "eind": 7.875
+      },
+      {
+       "woord": "war.",
+       "begin": 7.95,
+       "eind": 8.425
+      }
+     ]
+    },
+    {
+     "tekst": "But hours after the first exchange, Russian missiles killed at least 12 people in Kyiv.",
+     "begin": 8.838,
+     "eind": 13.988,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 8.887,
+       "eind": 8.988
+      },
+      {
+       "woord": "hours",
+       "begin": 9.062,
+       "eind": 9.438
+      },
+      {
+       "woord": "after",
+       "begin": 9.488,
+       "eind": 9.713
+      },
+      {
+       "woord": "the",
+       "begin": 9.738,
+       "eind": 9.787
+      },
+      {
+       "woord": "first",
+       "begin": 9.863,
+       "eind": 10.137
+      },
+      {
+       "woord": "exchange,",
+       "begin": 10.188,
+       "eind": 10.787
+      },
+      {
+       "woord": "Russian",
+       "begin": 10.912,
+       "eind": 11.238
+      },
+      {
+       "woord": "missiles",
+       "begin": 11.287,
+       "eind": 11.688
+      },
+      {
+       "woord": "killed",
+       "begin": 11.762,
+       "eind": 12.012
+      },
+      {
+       "woord": "at",
+       "begin": 12.062,
+       "eind": 12.113
+      },
+      {
+       "woord": "least",
+       "begin": 12.162,
+       "eind": 12.363
+      },
+      {
+       "woord": "12",
+       "begin": 12.412,
+       "eind": 12.688
+      },
+      {
+       "woord": "people",
+       "begin": 12.738,
+       "eind": 13.062
+      },
+      {
+       "woord": "in",
+       "begin": 13.113,
+       "eind": 13.213
+      },
+      {
+       "woord": "Kyiv.",
+       "begin": 13.287,
+       "eind": 13.912
+      }
+     ]
+    },
+    {
+     "tekst": "Now both countries support three short holiday ceasefires.",
+     "begin": 14.387,
+     "eind": 18.252,
+     "woorden": [
+      {
+       "woord": "Now",
+       "begin": 14.438,
+       "eind": 14.613
+      },
+      {
+       "woord": "both",
+       "begin": 14.688,
+       "eind": 14.912
+      },
+      {
+       "woord": "countries",
+       "begin": 14.963,
+       "eind": 15.412
+      },
+      {
+       "woord": "support",
+       "begin": 15.463,
+       "eind": 15.838
+      },
+      {
+       "woord": "three",
+       "begin": 15.912,
+       "eind": 16.163
+      },
+      {
+       "woord": "short",
+       "begin": 16.262,
+       "eind": 16.512
+      },
+      {
+       "woord": "holiday",
+       "begin": 16.562,
+       "eind": 16.962
+      },
+      {
+       "woord": "ceasefires.",
+       "begin": 17.038,
+       "eind": 18.113
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "begin": 18.753,
+   "eind": 45.17,
+   "zinnen": [
+    {
+     "tekst": "At the G20 summit of big economies in the US, Russian President Vladimir Putin joined by video and denied that his war in Ukraine is an invasion.",
+     "begin": 20.453,
+     "eind": 30.19,
+     "woorden": [
+      {
+       "woord": "At",
+       "begin": 20.503,
+       "eind": 20.578
+      },
+      {
+       "woord": "the",
+       "begin": 20.602,
+       "eind": 20.677
+      },
+      {
+       "woord": "G20",
+       "begin": 20.777,
+       "eind": 21.328
+      },
+      {
+       "woord": "summit",
+       "begin": 21.402,
+       "eind": 21.703
+      },
+      {
+       "woord": "of",
+       "begin": 21.753,
+       "eind": 21.828
+      },
+      {
+       "woord": "big",
+       "begin": 21.902,
+       "eind": 22.078
+      },
+      {
+       "woord": "economies",
+       "begin": 22.128,
+       "eind": 22.727
+      },
+      {
+       "woord": "in",
+       "begin": 22.777,
+       "eind": 22.865
+      },
+      {
+       "woord": "the",
+       "begin": 22.865,
+       "eind": 22.953
+      },
+      {
+       "woord": "US,",
+       "begin": 23.027,
+       "eind": 23.677
+      },
+      {
+       "woord": "Russian",
+       "begin": 23.828,
+       "eind": 24.177
+      },
+      {
+       "woord": "President",
+       "begin": 24.253,
+       "eind": 24.677
+      },
+      {
+       "woord": "Vladimir",
+       "begin": 24.727,
+       "eind": 25.203
+      },
+      {
+       "woord": "Putin",
+       "begin": 25.277,
+       "eind": 25.703
+      },
+      {
+       "woord": "joined",
+       "begin": 25.777,
+       "eind": 26.078
+      },
+      {
+       "woord": "by",
+       "begin": 26.128,
+       "eind": 26.277
+      },
+      {
+       "woord": "video",
+       "begin": 26.352,
+       "eind": 26.828
+      },
+      {
+       "woord": "and",
+       "begin": 26.902,
+       "eind": 26.977
+      },
+      {
+       "woord": "denied",
+       "begin": 27.027,
+       "eind": 27.453
+      },
+      {
+       "woord": "that",
+       "begin": 27.503,
+       "eind": 27.602
+      },
+      {
+       "woord": "his",
+       "begin": 27.652,
+       "eind": 27.802
+      },
+      {
+       "woord": "war",
+       "begin": 27.878,
+       "eind": 28.152
+      },
+      {
+       "woord": "in",
+       "begin": 28.203,
+       "eind": 28.277
+      },
+      {
+       "woord": "Ukraine",
+       "begin": 28.328,
+       "eind": 28.878
+      },
+      {
+       "woord": "is",
+       "begin": 28.953,
+       "eind": 29.078
+      },
+      {
+       "woord": "an",
+       "begin": 29.128,
+       "eind": 29.177
+      },
+      {
+       "woord": "invasion.",
+       "begin": 29.227,
+       "eind": 30.128
+      }
+     ]
+    },
+    {
+     "tekst": "When EU chief Ursula von der Leyen asked him to end it, he'd left the call.",
+     "begin": 30.49,
+     "eind": 35.48,
+     "woorden": [
+      {
+       "woord": "When",
+       "begin": 30.54,
+       "eind": 30.69
+      },
+      {
+       "woord": "EU",
+       "begin": 30.765,
+       "eind": 31.115
+      },
+      {
+       "woord": "chief",
+       "begin": 31.215,
+       "eind": 31.49
+      },
+      {
+       "woord": "Ursula",
+       "begin": 31.54,
+       "eind": 31.99
+      },
+      {
+       "woord": "von",
+       "begin": 32.04,
+       "eind": 32.24
+      },
+      {
+       "woord": "der",
+       "begin": 32.29,
+       "eind": 32.49
+      },
+      {
+       "woord": "Leyen",
+       "begin": 32.565,
+       "eind": 32.89
+      },
+      {
+       "woord": "asked",
+       "begin": 32.965,
+       "eind": 33.215
+      },
+      {
+       "woord": "him",
+       "begin": 33.24,
+       "eind": 33.34
+      },
+      {
+       "woord": "to",
+       "begin": 33.39,
+       "eind": 33.465
+      },
+      {
+       "woord": "end",
+       "begin": 33.54,
+       "eind": 33.715
+      },
+      {
+       "woord": "it,",
+       "begin": 33.765,
+       "eind": 33.915
+      },
+      {
+       "woord": "he'd",
+       "begin": 34.015,
+       "eind": 34.165
+      },
+      {
+       "woord": "left",
+       "begin": 34.215,
+       "eind": 34.415
+      },
+      {
+       "woord": "the",
+       "begin": 34.465,
+       "eind": 34.515
+      },
+      {
+       "woord": "call.",
+       "begin": 34.59,
+       "eind": 35.34
+      }
+     ]
+    },
+    {
+     "tekst": "So you can end it any day. Why not today?",
+     "begin": 35.73,
+     "eind": 40.03,
+     "woorden": [
+      {
+       "woord": "So",
+       "begin": 35.73,
+       "eind": 36.09
+      },
+      {
+       "woord": "you",
+       "begin": 36.09,
+       "eind": 36.27
+      },
+      {
+       "woord": "can",
+       "begin": 36.27,
+       "eind": 36.51
+      },
+      {
+       "woord": "end",
+       "begin": 36.51,
+       "eind": 36.89
+      },
+      {
+       "woord": "it",
+       "begin": 36.89,
+       "eind": 37.21
+      },
+      {
+       "woord": "any",
+       "begin": 37.21,
+       "eind": 37.91
+      },
+      {
+       "woord": "day.",
+       "begin": 37.91,
+       "eind": 38.19
+      },
+      {
+       "woord": "Why",
+       "begin": 38.19,
+       "eind": 38.83
+      },
+      {
+       "woord": "not",
+       "begin": 38.83,
+       "eind": 39.39
+      },
+      {
+       "woord": "today?",
+       "begin": 39.39,
+       "eind": 40.03
+      }
+     ],
+     "origineel": {
+      "beeld": "vraag"
+     }
+    },
+    {
+     "tekst": "Ukraine wasn't invited, or even named in the final declaration.",
+     "begin": 40.43,
+     "eind": 44.67,
+     "woorden": [
+      {
+       "woord": "Ukraine",
+       "begin": 40.48,
+       "eind": 40.955
+      },
+      {
+       "woord": "wasn't",
+       "begin": 41.005,
+       "eind": 41.28
+      },
+      {
+       "woord": "invited,",
+       "begin": 41.305,
+       "eind": 41.905
+      },
+      {
+       "woord": "or",
+       "begin": 42.03,
+       "eind": 42.155
+      },
+      {
+       "woord": "even",
+       "begin": 42.23,
+       "eind": 42.48
+      },
+      {
+       "woord": "named",
+       "begin": 42.53,
+       "eind": 42.83
+      },
+      {
+       "woord": "in",
+       "begin": 42.855,
+       "eind": 42.943
+      },
+      {
+       "woord": "the",
+       "begin": 42.943,
+       "eind": 43.03
+      },
+      {
+       "woord": "final",
+       "begin": 43.105,
+       "eind": 43.43
+      },
+      {
+       "woord": "declaration.",
+       "begin": 43.48,
+       "eind": 44.53
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "servie",
+   "begin": 45.17,
+   "eind": 65.81,
+   "zinnen": [
+    {
+     "tekst": "In Serbia, an explosives factory near Belgrade blew up in the middle of the night.",
+     "begin": 46.42,
+     "eind": 51.02,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 46.47,
+       "eind": 46.57
+      },
+      {
+       "woord": "Serbia,",
+       "begin": 46.645,
+       "eind": 47.145
+      },
+      {
+       "woord": "an",
+       "begin": 47.245,
+       "eind": 47.295
+      },
+      {
+       "woord": "explosives",
+       "begin": 47.345,
+       "eind": 47.97
+      },
+      {
+       "woord": "factory",
+       "begin": 48.045,
+       "eind": 48.495
+      },
+      {
+       "woord": "near",
+       "begin": 48.545,
+       "eind": 48.72
+      },
+      {
+       "woord": "Belgrade",
+       "begin": 48.77,
+       "eind": 49.32
+      },
+      {
+       "woord": "blew",
+       "begin": 49.395,
+       "eind": 49.57
+      },
+      {
+       "woord": "up",
+       "begin": 49.62,
+       "eind": 49.77
+      },
+      {
+       "woord": "in",
+       "begin": 49.795,
+       "eind": 49.87
+      },
+      {
+       "woord": "the",
+       "begin": 49.87,
+       "eind": 49.945
+      },
+      {
+       "woord": "middle",
+       "begin": 49.995,
+       "eind": 50.195
+      },
+      {
+       "woord": "of",
+       "begin": 50.22,
+       "eind": 50.295
+      },
+      {
+       "woord": "the",
+       "begin": 50.295,
+       "eind": 50.37
+      },
+      {
+       "woord": "night.",
+       "begin": 50.42,
+       "eind": 50.945
+      }
+     ]
+    },
+    {
+     "tekst": "At least 14 people were killed and more than 1,700 injured.",
+     "begin": 51.62,
+     "eind": 55.457,
+     "woorden": [
+      {
+       "woord": "At",
+       "begin": 51.67,
+       "eind": 51.745
+      },
+      {
+       "woord": "least",
+       "begin": 51.795,
+       "eind": 52.02
+      },
+      {
+       "woord": "14",
+       "begin": 52.095,
+       "eind": 52.47
+      },
+      {
+       "woord": "people",
+       "begin": 52.52,
+       "eind": 52.795
+      },
+      {
+       "woord": "were",
+       "begin": 52.82,
+       "eind": 52.92
+      },
+      {
+       "woord": "killed",
+       "begin": 52.995,
+       "eind": 53.37
+      },
+      {
+       "woord": "and",
+       "begin": 53.42,
+       "eind": 53.495
+      },
+      {
+       "woord": "more",
+       "begin": 53.545,
+       "eind": 53.72
+      },
+      {
+       "woord": "than",
+       "begin": 53.745,
+       "eind": 53.87
+      },
+      {
+       "woord": "1,700",
+       "begin": 53.945,
+       "eind": 54.845
+      },
+      {
+       "woord": "injured.",
+       "begin": 54.895,
+       "eind": 55.395
+      }
+     ]
+    },
+    {
+     "tekst": "The town next to it, Barič, had to evacuate.",
+     "begin": 55.758,
+     "eind": 58.407,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 55.807,
+       "eind": 55.858
+      },
+      {
+       "woord": "town",
+       "begin": 55.907,
+       "eind": 56.182
+      },
+      {
+       "woord": "next",
+       "begin": 56.233,
+       "eind": 56.458
+      },
+      {
+       "woord": "to",
+       "begin": 56.508,
+       "eind": 56.608
+      },
+      {
+       "woord": "it,",
+       "begin": 56.657,
+       "eind": 56.758
+      },
+      {
+       "woord": "Barič,",
+       "begin": 56.833,
+       "eind": 57.145
+      },
+      {
+       "woord": "had",
+       "begin": 57.145,
+       "eind": 57.333
+      },
+      {
+       "woord": "to",
+       "begin": 57.333,
+       "eind": 57.458
+      },
+      {
+       "woord": "evacuate.",
+       "begin": 57.508,
+       "eind": 58.333
+      }
+     ]
+    },
+    {
+     "tekst": "Satellite images show the factory in ruins one day later.",
+     "begin": 58.807,
+     "eind": 62.445,
+     "woorden": [
+      {
+       "woord": "Satellite",
+       "begin": 58.858,
+       "eind": 59.307
+      },
+      {
+       "woord": "images",
+       "begin": 59.358,
+       "eind": 59.833
+      },
+      {
+       "woord": "show",
+       "begin": 59.907,
+       "eind": 60.083
+      },
+      {
+       "woord": "the",
+       "begin": 60.108,
+       "eind": 60.157
+      },
+      {
+       "woord": "factory",
+       "begin": 60.233,
+       "eind": 60.733
+      },
+      {
+       "woord": "in",
+       "begin": 60.782,
+       "eind": 60.883
+      },
+      {
+       "woord": "ruins",
+       "begin": 60.958,
+       "eind": 61.407
+      },
+      {
+       "woord": "one",
+       "begin": 61.483,
+       "eind": 61.657
+      },
+      {
+       "woord": "day",
+       "begin": 61.708,
+       "eind": 61.883
+      },
+      {
+       "woord": "later.",
+       "begin": 61.932,
+       "eind": 62.383
+      }
+     ]
+    },
+    {
+     "tekst": "The cause is still unknown.",
+     "begin": 63.095,
+     "eind": 65.31,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 63.145,
+       "eind": 63.195
+      },
+      {
+       "woord": "cause",
+       "begin": 63.27,
+       "eind": 63.62
+      },
+      {
+       "woord": "is",
+       "begin": 63.67,
+       "eind": 63.745
+      },
+      {
+       "woord": "still",
+       "begin": 63.82,
+       "eind": 64.12
+      },
+      {
+       "woord": "unknown.",
+       "begin": 64.22,
+       "eind": 65.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hormuz",
+   "begin": 65.81,
+   "eind": 98.975,
+   "zinnen": [
+    {
+     "tekst": "In the US-Israeli war with Iran, at least eight oil tankers were hit around the Persian Gulf in 24 hours, the most so far.",
+     "begin": 67.31,
+     "eind": 75.073,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 67.36,
+       "eind": 67.435
+      },
+      {
+       "woord": "the",
+       "begin": 67.435,
+       "eind": 67.51
+      },
+      {
+       "woord": "US-Israeli",
+       "begin": 67.585,
+       "eind": 68.61
+      },
+      {
+       "woord": "war",
+       "begin": 68.685,
+       "eind": 68.885
+      },
+      {
+       "woord": "with",
+       "begin": 68.935,
+       "eind": 69.035
+      },
+      {
+       "woord": "Iran,",
+       "begin": 69.085,
+       "eind": 69.51
+      },
+      {
+       "woord": "at",
+       "begin": 69.61,
+       "eind": 69.685
+      },
+      {
+       "woord": "least",
+       "begin": 69.735,
+       "eind": 69.96
+      },
+      {
+       "woord": "eight",
+       "begin": 70.035,
+       "eind": 70.235
+      },
+      {
+       "woord": "oil",
+       "begin": 70.31,
+       "eind": 70.56
+      },
+      {
+       "woord": "tankers",
+       "begin": 70.635,
+       "eind": 71.085
+      },
+      {
+       "woord": "were",
+       "begin": 71.135,
+       "eind": 71.235
+      },
+      {
+       "woord": "hit",
+       "begin": 71.285,
+       "eind": 71.46
+      },
+      {
+       "woord": "around",
+       "begin": 71.51,
+       "eind": 71.835
+      },
+      {
+       "woord": "the",
+       "begin": 71.86,
+       "eind": 71.91
+      },
+      {
+       "woord": "Persian",
+       "begin": 71.985,
+       "eind": 72.36
+      },
+      {
+       "woord": "Gulf",
+       "begin": 72.41,
+       "eind": 72.66
+      },
+      {
+       "woord": "in",
+       "begin": 72.71,
+       "eind": 72.81
+      },
+      {
+       "woord": "24",
+       "begin": 72.86,
+       "eind": 73.36
+      },
+      {
+       "woord": "hours,",
+       "begin": 73.435,
+       "eind": 73.86
+      },
+      {
+       "woord": "the",
+       "begin": 73.935,
+       "eind": 73.985
+      },
+      {
+       "woord": "most",
+       "begin": 74.035,
+       "eind": 74.21
+      },
+      {
+       "woord": "so",
+       "begin": 74.26,
+       "eind": 74.46
+      },
+      {
+       "woord": "far.",
+       "begin": 74.535,
+       "eind": 75.01
+      }
+     ]
+    },
+    {
+     "tekst": "Before the war, about a fifth of the world's oil left through the Strait of Hormuz.",
+     "begin": 75.373,
+     "eind": 79.672,
+     "woorden": [
+      {
+       "woord": "Before",
+       "begin": 75.422,
+       "eind": 75.722
+      },
+      {
+       "woord": "the",
+       "begin": 75.772,
+       "eind": 75.847
+      },
+      {
+       "woord": "war,",
+       "begin": 75.922,
+       "eind": 76.222
+      },
+      {
+       "woord": "about",
+       "begin": 76.297,
+       "eind": 76.472
+      },
+      {
+       "woord": "a",
+       "begin": 76.498,
+       "eind": 76.547
+      },
+      {
+       "woord": "fifth",
+       "begin": 76.647,
+       "eind": 76.847
+      },
+      {
+       "woord": "of",
+       "begin": 76.873,
+       "eind": 76.96
+      },
+      {
+       "woord": "the",
+       "begin": 76.96,
+       "eind": 77.047
+      },
+      {
+       "woord": "world's",
+       "begin": 77.097,
+       "eind": 77.448
+      },
+      {
+       "woord": "oil",
+       "begin": 77.522,
+       "eind": 77.823
+      },
+      {
+       "woord": "left",
+       "begin": 77.897,
+       "eind": 78.123
+      },
+      {
+       "woord": "through",
+       "begin": 78.172,
+       "eind": 78.323
+      },
+      {
+       "woord": "the",
+       "begin": 78.373,
+       "eind": 78.422
+      },
+      {
+       "woord": "Strait",
+       "begin": 78.472,
+       "eind": 78.722
+      },
+      {
+       "woord": "of",
+       "begin": 78.748,
+       "eind": 78.797
+      },
+      {
+       "woord": "Hormuz.",
+       "begin": 78.847,
+       "eind": 79.597
+      }
+     ]
+    },
+    {
+     "tekst": "This radio call is reportedly from one of the tankers.",
+     "begin": 80.022,
+     "eind": 83.587,
+     "woorden": [
+      {
+       "woord": "This",
+       "begin": 80.073,
+       "eind": 80.248
+      },
+      {
+       "woord": "radio",
+       "begin": 80.323,
+       "eind": 80.797
+      },
+      {
+       "woord": "call",
+       "begin": 80.873,
+       "eind": 81.198
+      },
+      {
+       "woord": "is",
+       "begin": 81.272,
+       "eind": 81.373
+      },
+      {
+       "woord": "reportedly",
+       "begin": 81.422,
+       "eind": 81.972
+      },
+      {
+       "woord": "from",
+       "begin": 82.022,
+       "eind": 82.147
+      },
+      {
+       "woord": "one",
+       "begin": 82.198,
+       "eind": 82.297
+      },
+      {
+       "woord": "of",
+       "begin": 82.323,
+       "eind": 82.385
+      },
+      {
+       "woord": "the",
+       "begin": 82.385,
+       "eind": 82.448
+      },
+      {
+       "woord": "tankers.",
+       "begin": 82.498,
+       "eind": 83.448
+      }
+     ]
+    },
+    {
+     "tekst": "Still missing three crew members in the engine room.",
+     "begin": 83.838,
+     "eind": 86.938,
+     "woorden": [
+      {
+       "woord": "Still",
+       "begin": 83.838,
+       "eind": 84.317
+      },
+      {
+       "woord": "missing",
+       "begin": 84.317,
+       "eind": 84.877
+      },
+      {
+       "woord": "three",
+       "begin": 84.877,
+       "eind": 85.397
+      },
+      {
+       "woord": "crew",
+       "begin": 85.397,
+       "eind": 85.597
+      },
+      {
+       "woord": "members",
+       "begin": 85.597,
+       "eind": 85.998
+      },
+      {
+       "woord": "in",
+       "begin": 85.998,
+       "eind": 86.358
+      },
+      {
+       "woord": "the",
+       "begin": 86.358,
+       "eind": 86.457
+      },
+      {
+       "woord": "engine",
+       "begin": 86.457,
+       "eind": 86.737
+      },
+      {
+       "woord": "room.",
+       "begin": 86.737,
+       "eind": 86.938
+      }
+     ],
+     "origineel": {
+      "beeld": "radio"
+     }
+    },
+    {
+     "tekst": "Security sources blame Iran. Iran says some ships hit sea mines.",
+     "begin": 87.338,
+     "eind": 91.988,
+     "woorden": [
+      {
+       "woord": "Security",
+       "begin": 87.388,
+       "eind": 87.888
+      },
+      {
+       "woord": "sources",
+       "begin": 87.963,
+       "eind": 88.388
+      },
+      {
+       "woord": "blame",
+       "begin": 88.463,
+       "eind": 88.787
+      },
+      {
+       "woord": "Iran.",
+       "begin": 88.838,
+       "eind": 89.412
+      },
+      {
+       "woord": "Iran",
+       "begin": 89.562,
+       "eind": 89.912
+      },
+      {
+       "woord": "says",
+       "begin": 89.987,
+       "eind": 90.188
+      },
+      {
+       "woord": "some",
+       "begin": 90.237,
+       "eind": 90.412
+      },
+      {
+       "woord": "ships",
+       "begin": 90.513,
+       "eind": 90.763
+      },
+      {
+       "woord": "hit",
+       "begin": 90.812,
+       "eind": 90.987
+      },
+      {
+       "woord": "sea",
+       "begin": 91.088,
+       "eind": 91.287
+      },
+      {
+       "woord": "mines.",
+       "begin": 91.338,
+       "eind": 91.912
+      }
+     ]
+    },
+    {
+     "tekst": "Oil prices jumped about four percent.",
+     "begin": 92.287,
+     "eind": 94.537,
+     "woorden": [
+      {
+       "woord": "Oil",
+       "begin": 92.338,
+       "eind": 92.562
+      },
+      {
+       "woord": "prices",
+       "begin": 92.612,
+       "eind": 93.037
+      },
+      {
+       "woord": "jumped",
+       "begin": 93.112,
+       "eind": 93.388
+      },
+      {
+       "woord": "about",
+       "begin": 93.412,
+       "eind": 93.662
+      },
+      {
+       "woord": "four",
+       "begin": 93.737,
+       "eind": 93.938
+      },
+      {
+       "woord": "percent.",
+       "begin": 93.987,
+       "eind": 94.487
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world this week.",
+     "begin": 95.338,
+     "eind": 96.75,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 95.388,
+       "eind": 95.612
+      },
+      {
+       "woord": "the",
+       "begin": 95.662,
+       "eind": 95.737
+      },
+      {
+       "woord": "world",
+       "begin": 95.787,
+       "eind": 96.062
+      },
+      {
+       "woord": "this",
+       "begin": 96.112,
+       "eind": 96.287
+      },
+      {
+       "woord": "week.",
+       "begin": 96.362,
+       "eind": 96.688
+      }
+     ]
+    },
+    {
+     "tekst": "Follow for the next one.",
+     "begin": 97.05,
+     "eind": 98.715,
+     "woorden": [
+      {
+       "woord": "Follow",
+       "begin": 97.1,
+       "eind": 97.4
+      },
+      {
+       "woord": "for",
+       "begin": 97.45,
+       "eind": 97.54
+      },
+      {
+       "woord": "the",
+       "begin": 97.54,
+       "eind": 97.6
+      },
+      {
+       "woord": "next",
+       "begin": 97.65,
+       "eind": 97.9
+      },
+      {
+       "woord": "one.",
+       "begin": 97.95,
+       "eind": 98.575
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

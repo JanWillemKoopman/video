@@ -16,7 +16,8 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, geobestanden, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
-import {meetFormaat} from '../src/format.ts';
+import {keurDuur, meetFormaat} from '../src/format.ts';
+import {toetsvragen} from './gesproken.ts';
 import {controleerRitme} from '../src/ritme.ts';
 import {kiesThema, uitvoernaam} from '../src/themas/namen.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
@@ -65,8 +66,11 @@ if (aflevering.werkwijze === 3) {
   for (const g of gaten) console.log(`RITME ${g}`);
   if (gaten.length && !values.beelden && isStandaard(aflevering)) throw new Error('Het beeld valt ergens stil. Los eerst de regels met RITME op.');
 }
-// Richtlijnen uit config/format.json. Het verhaal gaat voor, dus alleen de grootste duur stopt de render.
-for (const m of meetFormaat(aflevering, tijdlijn)) if (!m.goed) console.log(`LET OP ${m.deel} duurt ${m.waarde.toFixed(1)} s, de richtlijn is ${m.min} tot ${m.max} s. Is dat bewust?`);
+// Richtlijnen uit config/format.json. Het verhaal gaat voor, dus vanaf versie 5 stopt ook de duur de render niet.
+for (const v of toetsvragen(naam, aflevering.formaat)) console.log(`LET OP ${v}`);
+const overDuur = keurDuur(aflevering, tijdlijn.duur);
+for (const regel of overDuur) console.log(regel);
+for (const m of meetFormaat(aflevering, tijdlijn)) if (!m.goed && !(overDuur.length && m.deel === 'Hele film')) console.log(`LET OP ${m.deel} duurt ${m.waarde.toFixed(1)} s, de richtlijn is ${m.min} tot ${m.max} s. Is dat bewust?`);
 const beelden = bereidBeeldenVoor(naam, aflevering, values.publicatie);
 if (aflevering.werkwijze === 3) {
   const fouten = controleerCompositie(aflevering, tijdlijn, VAKKEN[thema], beelden);

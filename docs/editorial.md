@@ -92,9 +92,26 @@ Twee percentages die toevallig gelijk zijn, bevestigen elkaar niet.
 Een kijker van 14 jaar hoort het één keer. Daarna moet hij kunnen zeggen wat er gebeurde, waar, waarom het telt en wat het gevolg kan zijn.
 
 - Schrijf die vier antwoorden eerst op. Wat daar niet in past, gaat eruit, ook als het klopt.
-- Hooguit twee namen, twee landen en twee getallen in één bericht.
+- Hooguit twee namen en twee getallen in één bericht, en alleen de landen die nodig zijn. Een land of partij waar het om gaat, laat je nooit weg.
 - Eén oorzaak of gevolg per zin. Leg een politiek begrip uit of laat het weg.
 - Eindig op het belangrijkste en niet op een bijzaak.
+
+## Te volgen zonder beeld
+
+Veel kijkers luisteren half en kennen de landen, leiders en organisaties niet. De stem zegt daarom zelf waar het is en wie erbij betrokken zijn, liefst in de eerste of tweede zin van elk bericht.
+
+| Nieuws | De stem noemt |
+| --- | --- |
+| Een conflict of ruil | De landen of partijen die tegenover elkaar staan |
+| Een ongeluk, ramp of aanslag | Het land, en bij een onbekende plaats een grote stad of streek in de buurt |
+| Een top of bijeenkomst | Waar hij is, wat het voor club is en uit welk land de leider komt |
+| Schepen, handel of natuur | De zee of streek en de landen die het raakt |
+| Een minder bekende persoon of organisatie | In een paar woorden de functie of wat het is |
+
+- Zo werd "In two days, more than 2,000 prisoners of war went free." in MVP 5.2 "Russia and Ukraine exchanged more than 2,000 prisoners of war in two days."
+- **Niet overdrijven.** Is de plek of partij genoemd, dan gaat de tekst gewoon door. Een landnaam in elke zin klinkt onnatuurlijk.
+- Elk bericht staat op zichzelf. `That war`, `both sides`, `here` en `they` werken pas nadat is gezegd wie of wat dat is.
+- Een zin die naar het scherm wijst, zoals `This is the factory`, zegt een luisteraar niets.
 
 ## Het script en het beeld samen
 
@@ -109,7 +126,7 @@ Schrijf per bericht één storyboard voordat de tekst vaststaat, in `redactie/<n
 7. Hoe gaat het over in het volgende bericht?
 
 - Het grootste nieuws opent. Zet daarna geen berichten met dezelfde toon en dezelfde kaart direct achter elkaar.
-- Zegt de kaart het al, schrap dan de zin of het cijfer.
+- Zegt de kaart een bijzaak al, schrap dan de zin of het cijfer. Waar het is en wie erbij betrokken zijn, zegt de stem altijd zelf.
 - Een woord in de tekst mag geen twijfel laten over wie het gaat. Lees elk `its`, `they` en `there` apart na.
 
 ## Vlak voor de definitieve render
@@ -121,6 +138,36 @@ Nieuws verandert terwijl je werkt. Doe dit na de laatste stilstaande beelden en 
 3. Zet het tijdstip in `bronnenGeraadpleegd` en schrijf in de redactie wat je nakeek.
 4. Kijk bij een prijs of koers waardoor hij vandaag bewoog. Noem geen sprong die door ander nieuws komt dan het bericht vertelt.
 5. Schrijf bij de oplevering welke zinnen verlopen als de film later wordt geplaatst.
+
+## Twee toetsen
+
+De kern van elk bericht moet overkomen met alleen geluid én met alleen beeld en ondertitel. Doe de eerste toets op de tekst, voordat je de montage maakt, en de tweede op de film. Zet de uitkomst per bericht in `redactie/<naam>.md` onder de koppen `## Alleen luisteren` en `## Alleen kijken`, met wat je verbeterde. Ontbreken die koppen, dan meldt de render dat.
+
+**Alleen luisteren.** `node scripts/gesproken.ts <naam>` geeft de kale gesproken tekst. Laat die bij voorkeur beoordelen door een lezer die het afleveringsbestand en de beelden niet kent, zoals een subagent die alleen deze tekst en deze vragen krijgt. Kan dat niet, lees hem dan zelf opnieuw en zeg dat erbij.
+
+1. Is duidelijk wat er is gebeurd?
+2. In welk land of welke streek?
+3. Welke landen of partijen zijn erbij betrokken?
+4. Wie zijn de belangrijkste personen?
+5. Waarom is dit belangrijk?
+6. Mist er iets dat alleen op de kaart of in beeld staat?
+7. Is het te volgen zonder voorkennis?
+8. Is bij elk `the war`, `the country`, `both sides`, `here` en `they` al gezegd wat het is?
+
+Het is een toets op de tekst. Hoe de stem klinkt, hoor je er niet mee, dus zeg dat bij de oplevering.
+
+**Alleen kijken.** Bekijk de film of het kijkblad op telefoonmaat, zonder de tekst ernaast.
+
+1. Is duidelijk wat er gebeurt?
+2. Zijn de belangrijkste plekken te herkennen?
+3. Is de ondertitel op zichzelf te begrijpen?
+4. Zijn de personen te herkennen, met naam en functie?
+5. Staan de kerncijfers in beeld?
+6. Klopt de ondertitel bij een uitspraak of vertaling?
+7. Is te zien wat onzeker of schematisch is?
+8. Dragen de kaart en de visuals het verhaal?
+
+Is een antwoord nee of half, verbeter dan de tekst of de montage. Blijft iets half omdat een bron meer niet draagt, schrijf dat dan op.
 
 ## Journalistieke eindcontrole
 

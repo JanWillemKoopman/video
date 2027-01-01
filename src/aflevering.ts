@@ -188,6 +188,7 @@ const basisSchema = z.object({
     bereik: z.enum(['wereld']).optional().describe('wereld: de internationale weekaflevering met de vier of vijf belangrijkste gebeurtenissen ter wereld. Vraagt een ranglijst in redactie/<naam>-longlist.json, zie docs/editorial.md'),
     berichten: z.number().int().min(3).max(5).optional().describe('alleen als de gebruiker voor deze ene editie zelf om minder berichten vroeg, zet die vraag ook in opdracht. Zonder waarde geldt het vaste aantal'),
     duur: z.number().min(30).max(120).optional().describe('grootste duur in seconden, alleen als de gebruiker voor deze ene editie zelf om een langere film vroeg, zet die vraag ook in opdracht'),
+    duurReden: z.string().min(20).optional().describe('waarom de film inhoudelijk meer tijd nodig heeft dan de gewone bandbreedte van config/format.json, zie Duur in docs/format.md'),
   }).optional(),
   bronnenGeraadpleegd: z.string().optional(),
   stem: z.record(z.string(), z.unknown()).optional().describe('de stem van deze aflevering, uit config/stemmen.json. Wisselen gaat met scripts/stem.ts. Zonder waarde de oude stem uit config/stem-en.json'),
@@ -393,10 +394,10 @@ export function zoekActie(s: z.infer<typeof basisSchema>['scenes'][number], acti
 }
 /** Aantal berichten en grootste duur in seconden, per werkwijze. scripts/formaat.py gebruikt dezelfde getallen. `wereld` geldt voor de eerste weekafleveringen, van vóór config/format.json. */
 export const FORMAT = {2: {berichten: 4, duur: 60}, 3: {berichten: 6, duur: 75}, wereld: {berichten: 5, duur: 75}} as const;
-/** Het vaste format. Een internationale weekaflevering volgt de versie van config/format.json die ze in `formaat` noemt. Alleen een uitdrukkelijke vraag van de gebruiker in `selectie` verandert voor één editie het aantal of de duur. */
+/** Het vaste format. Zonder grootste duur is `duur` oneindig, zie keurDuur in src/format.ts. Een internationale weekaflevering volgt de versie van config/format.json die ze in `formaat` noemt. Alleen een uitdrukkelijke vraag van de gebruiker in `selectie` verandert voor één editie het aantal of de duur. */
 export const formatVan = (a: {werkwijze: number; formaat?: number; selectie?: {berichten?: number; bereik?: string; duur?: number}}): {berichten: number; duur: number} => {
   const eigen = formaatVan(a.formaat);
-  const vast = eigen ? {berichten: eigen.berichten, duur: eigen.duur.max} : FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
+  const vast = eigen ? {berichten: eigen.berichten, duur: 'ruim' in eigen.duur ? Infinity : eigen.duur.max} : FORMAT[a.werkwijze === 3 ? (a.selectie?.bereik === 'wereld' ? 'wereld' : 3) : 2];
   return {berichten: a.selectie?.berichten ?? vast.berichten, duur: a.selectie?.duur ?? vast.duur};
 };
 type Vorm = {soort: string; werkwijze: number; proefscene?: unknown};

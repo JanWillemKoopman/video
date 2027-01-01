@@ -75,7 +75,7 @@ export const beeldvragen = (a: Aflevering, m: Verdeling): string[] => {
   if (!doel) return [];
   const uit: string[] = [];
   const met = m.berichten.filter((b) => b.video > 0).length;
-  if (m.aandeelNieuws < doel.videoAandeel[0]) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Het streven is ${Math.round(100 * doel.videoAandeel[0])} tot ${Math.round(100 * doel.videoAandeel[1])}%. Is er per bericht in de lokale taal gezocht?`);
+  if (m.aandeelNieuws < doel.videoAandeel[0]) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Het streven is ${Math.round(100 * doel.videoAandeel[0])} tot ${Math.round(100 * doel.videoAandeel[1])}%. Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt. Is er anders per bericht in de lokale taal gezocht?`);
   if (m.aandeelNieuws > doel.videoAandeel[1] + 0.05) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Legt de kaart nog genoeg uit?`);
   if (met < doel.berichtenMetVideo) uit.push(`Maar ${met} van de ${m.berichten.length} berichten hebben echt nieuwsbeeld. Het streven is ${doel.berichtenMetVideo}.`);
   for (const b of m.berichten) {

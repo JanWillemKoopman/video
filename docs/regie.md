@@ -23,7 +23,7 @@ De kaart speelt het nieuws na op de echte plek. Hoe spannender dat eruitziet, ho
 
 ## Stem en beeld hebben elk een eigen taak
 
-- **De stem vertelt.** Kort, met wie het deed en een sterk werkwoord. Gebruik alleen spanning die de bronnen dragen.
+- **De stem vertelt.** Kort, met waar het is, wie het deed en een sterk werkwoord, zodat het ook zonder beeld te volgen is. Gebruik alleen spanning die de bronnen dragen.
 - **De kaart laat het gebeuren.** Zie Zo vertel je met de kaart in `docs/verhaal.md`.
 - **Het tweede beeld bewijst.** Bij voorkeur echt bewegend nieuwsbeeld, zie `docs/video-first.md`. Anders een echte foto, kop of een echt getal.
 
@@ -108,7 +108,7 @@ De gebruiker heeft de stemmen op 31 december 2026 gekozen. **Vraag er nooit naar
 
 ## Controlevragen
 
-De eindredacteur doet eerst de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze acht vragen aan de hand van de echte film.
+De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze acht vragen aan de hand van de echte film.
 
 1. Staat de wereldbol er meteen, zonder venster, en weet je na drie seconden waar het is en wat er gebeurde?
 2. Kun je elk bericht navertellen met het geluid uit en de ondertitels afgedekt?

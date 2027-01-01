@@ -12,6 +12,16 @@ export type Formaat = Omit<Rij, 'direct'> & {direct?: {min: number; max: number;
 export const HUIDIG: Formaat = tabel.wereld.at(-1)!;
 export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : tabel.wereld.find((f) => f.versie === versie));
 
+/** Wat de duur van de film vraagt. Vanaf versie 5 heeft het format `ruim` en stopt de lengte nooit de render, want het verhaal gaat voor. */
+export const keurDuur = (a: {formaat?: number; selectie?: {bereik?: string; duur?: number; duurReden?: string}}, duur: number): string[] => {
+  const d = formaatVan(a.formaat)?.duur as {min: number; max: number; ruim?: number} | undefined;
+  const reden = a.selectie?.duurReden;
+  if (!d?.ruim || a.selectie?.duur || duur <= d.max) return [];
+  const lang = `De film duurt ${duur.toFixed(1)} s`;
+  if (duur > d.ruim) return [`WAARSCHUWING ${lang}, langer dan ${d.ruim} s. Beoordeel de tekst opnieuw. Schrap herhaling en bijzaken en houd landen, partijen en voorbehoud. ${reden ? `De reden in "duurReden" is nu: ${reden}` : 'Zet in "selectie" bij "duurReden" waarom de extra tijd nodig is.'}`];
+  return [reden ? `De film is bewust langer dan ${d.max} s. ${reden}` : `LET OP ${lang}. Boven ${d.max} s hoort een inhoudelijke reden in "selectie" bij "duurReden".`];
+};
+
 type Vaste = {formaat?: number; aanloop?: number; stem?: Record<string, unknown>; intro?: {naam: string; zegt?: string; opening?: string; direct?: number}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
 /** Wat in elke aflevering van dit format hetzelfde moet zijn. Het schema stopt hierop. */
 export const keurFormaat = (a: Vaste): string[] => {
@@ -34,7 +44,7 @@ export const keurFormaat = (a: Vaste): string[] => {
 };
 
 export type Meting = {deel: string; waarde: number; min: number; max: number; goed: boolean};
-/** De gemeten tijden naast de richtlijn. Dit zijn richtlijnen: alleen de grootste duur stopt de render, zie formatVan in src/aflevering.ts. */
+/** De gemeten tijden naast de richtlijn. Dit zijn richtlijnen. Alleen vóór versie 5 stopt de grootste duur de render, zie formatVan in src/aflevering.ts. Daarna oordeelt keurDuur. */
 export const meetFormaat = (a: Aflevering, t: Tijdlijn): Meting[] => {
   const f = formaatVan(a.formaat);
   if (!f || !a.intro || !a.outro) return [];

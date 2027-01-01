@@ -87,7 +87,7 @@ test('de stem rekent met hetzelfde format en een verdere vlucht duurt langer', (
 test('docs/format.md noemt dezelfde getallen als config/format.json', () => {
   const uitleg = readFileSync('docs/format.md', 'utf8');
   const f = HUIDIG;
-  for (const rij of [`| Serienaam | ${f.serie.join(' ')},`, `| Berichten | ${f.berichten} |`, `| Duur | ${f.duur.min} tot ${f.duur.max} seconden, met ${f.duur.doel} als doel |`,
+  for (const rij of [`| Serienaam | ${f.serie.join(' ')},`, `| Berichten | ${f.berichten} |`, `| Duur | ${f.duur.min} tot ${f.duur.max} seconden, het liefst ${[f.duur.doel].flat().join(' tot ')} |`, `| Meer dan ${f.duur.ruim} seconden |`,
     `| Per bericht | ${f.bericht.min} tot ${f.bericht.max} seconden`, `| Serietitel | ${f.titel.min} tot ${f.titel.max} seconden |`, `| Eerste nieuwszin | Tussen ${f.nieuws.min} en ${f.nieuws.max} seconden |`,
     `| Overgang | ${f.overgang.min} tot ${f.overgang.max} seconden`, `| Outro | ${f.outro.min} tot ${f.outro.max} seconden |`, `| Opening | De wereldbol met de serietitel. Geen venster in de eerste ${f.vensterVrij} seconden |`]) assert.ok(uitleg.includes(rij), rij);
   for (const zin of [f.zegt, f.bronregel, `${f.slotzin} ${f.volgzin}`]) assert.ok(uitleg.includes(zin), zin);

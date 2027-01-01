@@ -2,13 +2,13 @@
 
 Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een lokale computerstem.
 
-Er zijn twee soorten afleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld in ongeveer 85 seconden. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
+Er zijn twee soorten afleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld, het liefst in 85 tot 90 seconden. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
 Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De documentatie, code en redactie blijven Nederlands. De naam voor in beeld is nog niet gekozen en komt in `config/merk.json`.
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
-**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 en 4 zijn af. MVP 5 bracht een actievere kaart. MVP 5.1 geeft de film rust met één stabiel venster, is gemaakt op 1 januari 2027 en wacht op het oordeel van de gebruiker, zie `docs/mvp5-1-praktijktest.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3, 4 en 5 zijn af. MVP 5 bracht een actievere kaart, 5.1 rust met één stabiel venster en 5.2 een ruimere speelduur en een tekst die ook zonder beeld te volgen is. De gebruiker keurde de visuele richting definitief goed, zie `docs/mvp5-2-afronding.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
 
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
@@ -55,6 +55,7 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/mvp4-praktijktest-3.md` | Praktijktest 3 van MVP 4: een weekaflevering uit een nieuwe sessie, met productietijd, tokens, controles, beperkingen en drie voorstellen |
 | `docs/mvp5-praktijktest.md` | MVP 5 naast MVP 4: dezelfde week opnieuw geregisseerd, met de meting, de drie openingen, de journalistieke bevindingen en het oordeel |
 | `docs/mvp5-1-praktijktest.md` | MVP 5.1 naast MVP 4 en 5: grotere en stabiele vensters, opening A, de meting, de onzekerheden en het oordeel |
+| `docs/mvp5-2-afronding.md` | MVP 5.2: de redactionele afronding, met de gewijzigde zinnen, de twee toetsen, de vaste instellingen en wat open blijft |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -75,13 +76,13 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 ### Format
 
-- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) volgt `config/format.json`: vier berichten en 80 tot 90 seconden. Begin die met `node scripts/nieuw.ts` en vraag niet naar naam, duur of aantal. Alleen als de gebruiker voor één editie zelf iets anders vraagt, staat dat in `selectie.berichten` of `selectie.duur`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
+- Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) volgt `config/format.json`: vier berichten, het liefst 85 tot 90 seconden en gewoon 80 tot 95. De lengte stopt daar nooit een render, maar boven 95 seconden hoort een inhoudelijke reden in `selectie.duurReden`, zie Duur in `docs/format.md`. Begin die met `node scripts/nieuw.ts` en vraag niet naar naam, duur of aantal. Alleen als de gebruiker voor één editie zelf iets anders vraagt, staat dat in `selectie.berichten` of `selectie.duur`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
 - Elke video is in de stijl `NOS`. Dat gaat vanzelf, dus vraag er niet naar en render, vergelijk of beoordeel nooit in `default`. Die eerste stijl blijft alleen in de code zodat historische afleveringen te renderen zijn.
 - Vraagt de gebruiker om een internationale weekaflevering, dan kiest Claude het belangrijkste wereldnieuws met een ranglijst volgens `docs/editorial.md`, vóór het zoeken naar beeld. Beeld en kaart tellen niet mee in die keuze. Eigen onderwerpen, een land, regio of thema van de gebruiker gaan voor.
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
 - `selectie` legt vast of het een dag, een week of een opgegeven periode is, met de peildatum. Een opgegeven periode is altijd leidend.
-- **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, rond 60 procent van de nieuwstijd en binnen drie seconden na de eerste zin van een bericht. Lang te zien is iets anders dan groot in beeld. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
+- **VIDEO FIRST.** Zoek bij elk gekozen bericht actief naar echt bewegend nieuwsbeeld en geef dat de ruimte. Streef naar video in alle vier de berichten, meestal 55 tot 70 procent van de nieuwstijd en binnen drie seconden na de eerste zin van een bericht. Lang te zien is iets anders dan groot in beeld. De nieuwskeuze ligt dan al vast en verandert er niet door. De regels staan in `docs/video-first.md`.
 - **Nieuwsbeeld mag ook klinken.** Beoordeel van elke clip het eigen geluid en zoek per bericht naar een korte uitspraak van een betrokkene. Gebruik ze alleen als ze echt zijn en iets toevoegen. Zie `docs/video-first.md`.
 - **De stem ligt vast, dus vraag er nooit naar.** Zonder wens spreekt Kokoro Fenrir, een man. Vraagt de gebruiker om een vrouwenstem, dan is het Kokoro Heart, alleen voor die aflevering. `config/stemmen.json` is de bron, de werkwijze staat bij De stem in `docs/regie.md`.
 - **De weekaflevering opent met de wereldbol en de serietitel.** De gebruiker koos opening `titel` definitief, dus maak geen varianten. In de eerste twee seconden staat er geen venster, foto of kaart overheen. De eerste zin is elke week anders. Zie De opening in `docs/visual-direction.md`.
@@ -93,6 +94,11 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - Cijfers op de kaart en in een visual komen uit hetzelfde blok `gegevens`. Elk geografisch effect heeft een herkomst met bron en peildatum. Wat niet gemeten is, krijgt in beeld een label.
 - Past er geen animatie uit de bibliotheek, dan wordt er een gebouwd en aan de bibliotheek in `docs/verhaal.md` toegevoegd.
 - Elke film opent met de serietitel (`intro`), heeft vóór elk bericht dezelfde herkenbare vlucht met kop (`wissel`) en sluit met de serietitel en de volgknop (`outro`). De stem begint nooit aan een nieuw onderwerp terwijl het vorige beeld er nog staat. De bronnen staan in de bronnenlijst voor de beschrijving.
+
+### Te volgen zonder beeld en zonder geluid
+
+- **De stem noemt zelf het land en de partijen**, liefst in de eerste of tweede zin van elk bericht. De regels staan onder Te volgen zonder beeld in `docs/editorial.md`.
+- **Elke weekaflevering krijgt twee toetsen**, Alleen luisteren op de kale gesproken tekst en Alleen kijken op de film. De vragen staan onder Twee toetsen in `docs/editorial.md` en de uitkomst komt in `redactie/<naam>.md`.
 
 ### Feiten
 
@@ -125,6 +131,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `config/stemmen.json` bevat de twee stemmen voor nieuwe afleveringen en welke de standaard is. `src/stemmen.ts` leest dat. `scripts/stem.ts` maakt de stem en stemt de camera en alle tijden erop af, ook bij een andere stem voor dezelfde aflevering. `config/stem-en-kokoro.json` en `scripts/kokoro.py` horen bij Kokoro. `config/stem-en.json` is Piper, voor eerdere afleveringen en als terugval. `config/uitspraak-en.json` geldt voor alle Engelse stemmen. De bestanden zonder `-en` horen bij de Nederlandse afleveringen. `config/merk.json` bevat de naam voor in beeld.
 - `src/themas/nos/` bevat de ontwerpstijl en `src/plan.ts` het tijdplan. `src/themas/default/` en `src/lagen/` zijn er voor historische afleveringen. `src/lagen/Verhaal.tsx`, `src/visuals/`, `src/geo/` en `src/kaart/` worden gedeeld, dus ruim ze niet op.
 - `public/kaart/atlas.json` is de vectorkaart van het thema NOS, gemaakt met `scripts/atlas.py`.
+- `scripts/gesproken.ts` geeft alleen de gesproken tekst, voor de toets Alleen luisteren, en zoekt zinnen die zonder beeld niet te volgen zijn.
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `src/vensters.ts` leest de maten, de vaste plek en de grenzen van het videovenster uit `config/format.json`, per versie van het format. `vensterloop` in `src/visuals/kaartruimte.ts` volgt het venster door de film.
 - `src/opening.ts` bevat de openingen, de soorten overgang en de rollen van de kaart. `src/regiemeting.ts` meet de regie en `scripts/regie.ts` toont haar, ook van twee films naast elkaar.
@@ -160,6 +167,7 @@ node scripts/nieuw.ts 2026-12-24 --stem vrouw
 node scripts/stem.ts <naam>
 node scripts/ranglijst.ts <naam>
 node scripts/overzicht.ts <naam>
+node scripts/gesproken.ts <naam>
 node scripts/beeldverdeling.ts <naam>
 node scripts/regie.ts <naam> --momenten
 node scripts/visuals.ts --soort quote

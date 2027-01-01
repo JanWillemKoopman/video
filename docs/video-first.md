@@ -28,12 +28,14 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 | --- | --- |
 | Berichten met echte video | 4 van 4 |
 | Verschillende fragmenten per bericht | 2 tot 4, als ze er zijn |
-| Echte video in beeld | 55 tot 70 procent van de nieuwstijd, het liefst rond de 60 |
+| Echte video in beeld | Meestal 55 tot 70 procent van de nieuwstijd |
 | Eerste nieuwsbeeld van een bericht | Binnen 3 seconden |
 
 `node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Vanaf versie 3 van het format telt elke clip die te zien is, want een klein venster is dan een bewuste keuze. Hoe groot hij staat, meet `node scripts/regie.ts` apart. In oudere afleveringen telt een clip kleiner dan 13 procent van het scherm niet als belangrijkste beeld.
 
 De gebruiker heeft deze waarden op 31 december 2026 bijgesteld, na de eerste aflevering met VIDEO FIRST. Het blijven richtlijnen. Een sterk bericht kan met minder video beter zijn.
+
+**Het percentage keurt nooit een film af.** Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt, zoals in `2026-12-17-wereldweek-mvp5-1` met 54 procent. Meer mag als het nieuwsbeeld uitzonderlijk sterk is. Voeg geen clip toe om een getal te halen.
 
 Haal je een waarde niet, schrijf dan in de redactie waarom. Vul het percentage nooit met beeld dat misleidt, niet klopt of niets toevoegt. Zit je erboven, controleer dan of de kaart nog genoeg uitlegt.
 

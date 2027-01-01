@@ -56,7 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const pad = `afleveringen/${naam}.json`;
   writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem), null, 2)}\n`);
   const f = HUIDIG;
-  console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen ongeveer ${f.duur.doel} seconden, stijl NOS.`);
+  console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen het liefst ${[f.duur.doel].flat().join(' tot ')} seconden, stijl NOS. Langer mag als het verhaal dat vraagt, zie Duur in docs/format.md.`);
   console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent met de draaiende wereldbol, zonder venster in de eerste twee seconden. De regie staat in docs/visual-direction.md.`);
   console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
 }
