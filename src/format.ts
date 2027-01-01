@@ -17,11 +17,13 @@ export const formaatVan = (versie: number | undefined): Formaat | undefined => (
 
 /** Wat de duur van de film vraagt. Vanaf versie 5 heeft het format `ruim` en stopt de lengte nooit de render, want het verhaal gaat voor. */
 export const keurDuur = (a: {formaat?: number; selectie?: {bereik?: string; duur?: number; duurReden?: string}}, duur: number): string[] => {
-  const d = formaatVan(a.formaat)?.duur as {min: number; max: number; ruim?: number} | undefined;
+  const d = formaatVan(a.formaat)?.duur as {min: number; max: number; ruim?: number; uiterst?: number} | undefined;
   const reden = a.selectie?.duurReden;
   if (!d?.ruim || a.selectie?.duur || duur <= d.max) return [];
   const lang = `De film duurt ${duur.toFixed(1)} s`;
-  if (duur > d.ruim) return [`WAARSCHUWING ${lang}, langer dan ${d.ruim} s. Beoordeel de tekst opnieuw. Schrap herhaling en bijzaken en houd landen, partijen en voorbehoud. ${reden ? `De reden in "duurReden" is nu: ${reden}` : 'Zet in "selectie" bij "duurReden" waarom de extra tijd nodig is.'}`];
+  const nu = reden ? `De reden in "duurReden" is nu: ${reden}` : 'Zet in "selectie" bij "duurReden" waarom de extra tijd nodig is.';
+  if (d.uiterst && duur > d.uiterst) return [`WAARSCHUWING ${lang}, langer dan ${d.uiterst} s. Beoordeel de tekst opnieuw en redigeer hem eerst, ook als er al een reden staat. ${nu}`];
+  if (duur > d.ruim) return [`WAARSCHUWING ${lang}, langer dan ${d.ruim} s. Beoordeel de tekst opnieuw. Schrap herhaling en bijzaken en houd landen, partijen en voorbehoud. ${nu}`];
   return [reden ? `De film is bewust langer dan ${d.max} s. ${reden}` : `LET OP ${lang}. Boven ${d.max} s hoort een inhoudelijke reden in "selectie" bij "duurReden".`];
 };
 
@@ -61,6 +63,8 @@ export const meetFormaat = (a: Aflevering, t: Tijdlijn): Meting[] => {
     if (d.soort === 'intro') { if (a.intro!.direct || a.intro!.opening) { if (f.direct) uit.push(m('Stilte voor de eerste zin', t.scenes[0].zinnen[0].begin, f.direct)); } else uit.push(m('Serietitel', s, f.titel), m('Begin van het nieuws', t.scenes[0].zinnen[0].begin, f.nieuws)); }
     // De eerste vlucht hoort bij het begin en wordt daar al gemeten.
     else if (d.soort === 'overgang') { if (i > 1) uit.push(m(`Overgang ${d.naam}`, s, f.overgang)); }
+    // Vanaf versie 7 meet src/tijdsbudget.ts de berichten, met de vlucht erbij.
+    else if (d.soort === 'bericht' && 'ideaal' in f.bericht) return;
     else uit.push(m(d.soort === 'outro' ? 'Outro' : `Bericht ${d.naam}`, s, d.soort === 'outro' ? f.outro : f.bericht));
   });
   return uit;

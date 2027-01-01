@@ -151,6 +151,10 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 - **MVP 5.3, audio-identiteit en afronding van het format. Gemaakt op 1 januari 2027.** Dezelfde week als `2026-12-17-wereldweek-mvp5-3`, met versie 6 van het format.
   - **Gekozen door de gebruiker.** ORBIT in intro en outro, geleverd als twee geluidsbestanden. Geen muziek onder het nieuws. Het liefst 80 tot 90 seconden. Korte gesproken zinnen die ook werken voor wie Engels als tweede taal heeft. Het bericht over Servië is het referentievoorbeeld.
   - **Wat er is gebouwd.** `audiobranding` in de aflevering, `config/audio-branding.json`, een mix in stereo, een outro die aan de volgknop hangt en de controle `scripts/branding.py`.
+- **Redactionele lengte. Gemaakt op 1 januari 2027, tussen MVP 5.3 en MVP 6.** Geen nieuwe aflevering, wel versie 7 van het format.
+  - **Gekozen door de gebruiker.** Een streefduur van 88 tot 90 seconden en 18 tot 23 seconden als ideaal per bericht. Het zijn richtlijnen en geen grens voor de render. Langer kan met een inhoudelijke reden.
+  - **Wat er is gebouwd.** Een tijdsbudget per bericht, `scripts/tijdsbudget.ts`, een controle in `scripts/stem.ts` vóór de opname en een schatting die op de echte opnames is geijkt. Getest op de bestaande afleveringen, nog niet met een nieuwe week.
+  - **Voor later.** Een apart explainerformat voor achtergrondverhalen. Nog niet vrijgegeven om te bouwen.
 - **MVP 6, volledig zelfstandige productie. Gepland.** Een nieuwe sessie vanaf `main` krijgt alleen de opdracht om een aflevering te maken, zonder uitleg uit eerdere gesprekken.
   - Claude kiest de vier berichten, onderzoekt de bronnen, zoekt beeld, maakt script, stem en montage en levert de hele conceptaflevering op.
   - Daarna beoordelen we of de kwaliteit te herhalen is. Alle films van MVP 5 gingen over dezelfde week, dus dat is nog niet bewezen.

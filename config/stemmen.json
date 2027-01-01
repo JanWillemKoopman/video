@@ -1,7 +1,8 @@
 {
   "standaard": "man",
+  "woordenPerSeconde": 2.5,
   "stemmen": {
-    "man": {"naam": "Kokoro Fenrir", "instelling": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}},
-    "vrouw": {"naam": "Kokoro Heart", "instelling": {"motor": "kokoro", "stem": "af_heart", "tempo": 0.94}}
+    "man": {"naam": "Kokoro Fenrir", "instelling": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}, "spraak": {"perLetter": 0.0596, "perZin": 0.4}},
+    "vrouw": {"naam": "Kokoro Heart", "instelling": {"motor": "kokoro", "stem": "af_heart", "tempo": 0.94}, "spraak": {"perLetter": 0.0573, "perZin": 0.42}}
   }
 }

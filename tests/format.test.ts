@@ -7,6 +7,7 @@ import {formaatVan, HUIDIG, keurFormaat, meetFormaat} from '../src/format.ts';
 import {maakCamerapad} from '../src/kaart/camera.ts';
 import {kopkaarten} from '../src/wissel.ts';
 import {perioderegel, raamwerk} from '../scripts/nieuw.ts';
+import {grenzenVan} from '../src/tijdsbudget.ts';
 
 const NAAM = '2026-12-30-wereldweek-v3';
 const ruw = () => JSON.parse(readFileSync(`afleveringen/${NAAM}.json`, 'utf8'));
@@ -87,8 +88,9 @@ test('de stem rekent met hetzelfde format en een verdere vlucht duurt langer', (
 test('docs/format.md noemt dezelfde getallen als config/format.json', () => {
   const uitleg = readFileSync('docs/format.md', 'utf8');
   const f = HUIDIG;
+  const g = grenzenVan(f.versie)!;
   for (const rij of [`| Serienaam | ${f.serie.join(' ')},`, `| Berichten | ${f.berichten} |`, `| Duur | ${f.duur.min} tot ${f.duur.max} seconden, het liefst ${[f.duur.doel].flat().join(' tot ')} |`, `| Meer dan ${f.duur.ruim} seconden |`,
-    `| Per bericht | ${f.bericht.min} tot ${f.bericht.max} seconden`, `| Serietitel | ${f.titel.min} tot ${f.titel.max} seconden |`, `| Eerste nieuwszin | Tussen ${f.nieuws.min} en ${f.nieuws.max} seconden |`,
+    `| Per bericht | ${g.eenvoudig} tot ${g.ideaal} seconden is ideaal, ${g.min} tot ${g.max} is gewoon |`, `| ${g.min} tot ${g.eenvoudig} seconden |`, `| ${g.ideaal} tot ${g.max} seconden |`, `| ${g.max} tot ${g.ruim} seconden |`, `| Meer dan ${g.ruim} seconden |`, `| ${f.duur.max} tot ${f.duur.ruim} seconden |`, `| Meer dan ${(f.duur as {uiterst: number}).uiterst} seconden |`, `| Serietitel | ${f.titel.min} tot ${f.titel.max} seconden |`, `| Eerste nieuwszin | Tussen ${f.nieuws.min} en ${f.nieuws.max} seconden |`,
     `| Overgang | ${f.overgang.min} tot ${f.overgang.max} seconden`, `| Outro | ${f.outro.min} tot ${f.outro.max} seconden |`, `| Opening | De wereldbol met de serietitel. Geen venster in de eerste ${f.vensterVrij} seconden |`]) assert.ok(uitleg.includes(rij), rij);
   for (const zin of [f.zegt, f.bronregel, `${f.slotzin} ${f.volgzin}`]) assert.ok(uitleg.includes(zin), zin);
 });

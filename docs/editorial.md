@@ -68,6 +68,10 @@ Een oorlog mag weken achter elkaar terugkomen als het nieuws dat vraagt. Kies no
 - Een eigen berekening of meting staat in beeld afgerond, met `about` of `over`, en klopt ook als een andere bron iets anders rekent.
 - Spreken bronnen elkaar tegen, zoek dan welke het dichtst bij de meting staat. Een krant kan een verwachting als stand van nu opschrijven.
 
+**Bij elk cijfer.** Leg plaats, periode en eenheid naast de bron, woord voor woord. In MVP 5.2 stond het dodental van heel Oekraïne bij de stad Kyiv. Noem alle drie in `kernclaim`.
+
+**Bij twee partijen die elkaar tegenspreken.** Kijk of ze op dezelfde gebeurtenis en dezelfde periode reageren, en schrijf van beide de datum in de redactie. Een ontkenning van vóór de gebeurtenis is nooit een antwoord erop. In MVP 5.3 volgt op "Iran says some ships hit sea mines" de zin "The US disputes that", maar Washington ontkende op 13 december, dus vóór deze aanvallen. Zoek dan een reactie op de gebeurtenis zelf. Is die er niet, zeg dan wanneer de ontkenning kwam of laat haar weg.
+
 **Voordat je twee gegevens naast elkaar zet**, in stem, grafiek of kaart, controleer je deze acht punten.
 
 1. Gaat het over hetzelfde gebied?
@@ -122,9 +126,9 @@ Schrijf alsof een goede nieuwsredacteur rechtstreeks tegen een jonge kijker praa
 - **Een persoon krijgt eerst een functie, dan een handeling, dan het woord.** Zeg vlak voor een uitspraak wie er spreekt en waarover het gaat.
 - **Actieve werkwoorden.** Geen ambtelijke of politieke taal.
 - **Pas op met krantenkoppentaal.** `Back`, `urge` en `slam` werken op papier. Op het gehoor klinkt `now back` als weer terug.
-- **Een voorbehoud staat in de zin zelf.** Spreken twee partijen elkaar tegen, geef ze dan elk een korte zin. "Iran says some ships hit sea mines. The US disputes that."
+- **Een voorbehoud staat in de zin zelf.** Spreken twee partijen elkaar tegen, geef ze dan elk een korte zin. Dat mag alleen als ze op dezelfde gebeurtenis reageren, zie Controle van feiten.
 - **Een cijfer moet iets uitleggen.** De olieprijs verviel in MVP 5.3. Het cijfer klopte, maar de prijs kwam net van zijn laagste punt in vier maanden en de zin suggereerde een oorzaak die niet vaststond.
-- **Kijk bij aantallen waar ze over gaan.** In MVP 5.2 stond het landelijke dodental van Oekraïne bij de stad Kyiv. Noem plaats, peildatum en bron bij elk aantal in `kernclaim`.
+- **Kort is ook duidelijk.** Losse zinnen kosten tijd. Splits waar het de kijker helpt en schrap tegelijk wat hij niet nodig heeft. Het tijdsbudget staat onder Duur in `docs/format.md`.
 
 ## Referentie: Servië
 
@@ -227,6 +231,8 @@ Een film kan technisch kloppen en toch iets verkeerds vertellen. Bekijk daarom d
 13. Welk tegenbewijs of welk ander standpunt is weggelaten, en verandert dat het verhaal?
 14. Zijn volgorde en tijd in de zin juist? Let op `then`, `after` en `now`.
 15. Wie zegt de stem dat iets heeft afgesproken, en hebben ze dat allebei gedaan?
+16. Hoort elk cijfer bij de plaats, de periode en de eenheid die de bron noemt?
+17. Reageren twee partijen die elkaar tegenspreken op dezelfde gebeurtenis en dezelfde periode?
 
 Kon je iets niet nakijken, schrijf dan op wat en waarom. Een zoekresultaat, een samenvatting of een pagina die niet opende is geen controle.
 

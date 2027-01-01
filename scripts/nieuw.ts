@@ -4,6 +4,7 @@ import {parseArgs} from 'node:util';
 import {CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {BRANDING} from '../src/branding.ts';
 import {HUIDIG, type Formaat} from '../src/format.ts';
+import {grenzenVan} from '../src/tijdsbudget.ts';
 import {kiesStem, STEMMEN, type Stemkeuze} from '../src/stemmen.ts';
 
 /**
@@ -40,7 +41,7 @@ export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = k
     outro: {regel: f.bronregel, knopBij: 'Follow', camera: f.stand.outro},
     volg: {bij: f.slotzin.split(' ').slice(0, 3).join(' '), eerder: f.outro.eerder},
     scenes: Array.from({length: f.berichten}, (_, i) => ({
-      id: `bericht-${i + 1}`, kop: '', kernclaim: '', keuze: {door: 'claude'}, wissel: {plek: '', kop: ''}, bronnen: [],
+      id: `bericht-${i + 1}`, kop: '', kernclaim: '', keuze: {door: 'claude'}, ...(grenzenVan(f.versie) ? {budget: {seconden: 0, waarom: ''}} : {}), wissel: {plek: '', kop: ''}, bronnen: [],
       // De laatste gedachte krijgt een rust voordat de camera naar de outro vertrekt. Zet diezelfde pauze op de laatste nieuwszin.
       zinnen: i === f.berichten - 1 ? [{tekst: f.slotzin, pauze: 0.3}, {tekst: f.volgzin}] : [],
       camera: [], visuals: [],
@@ -59,7 +60,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const pad = `afleveringen/${naam}.json`;
   writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem), null, 2)}\n`);
   const f = HUIDIG;
-  console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten van ${f.bericht.min} tot ${f.bericht.max} seconden, samen het liefst ${[f.duur.doel].flat().join(' tot ')} seconden, stijl NOS. Langer mag als het verhaal dat vraagt, zie Duur in docs/format.md.`);
+  console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten, samen het liefst ${[f.duur.doel].flat().join(' tot ')} seconden, stijl NOS.`);
+  const g = grenzenVan(f.versie)!;
+  console.log(`Geef elk bericht een tijdsbudget in "budget" vóór je schrijft. ${g.eenvoudig} tot ${g.ideaal} seconden is ideaal, korter mag bij eenvoudig nieuws en boven ${g.max} hoort een reden. Draai dan node scripts/tijdsbudget.ts ${naam}. Zie Duur in docs/format.md.`);
   console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent met de draaiende wereldbol, zonder venster in de eerste twee seconden. De regie staat in docs/visual-direction.md.`);
   console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
 }
