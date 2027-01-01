@@ -12,11 +12,12 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Belofte | Wie zeven dagen geen nieuws zag, weet daarna wat er in de wereld gebeurde en waarom het ertoe doet |
 | Doelgroep | 14 tot en met 20 jaar, op TikTok, Instagram Reels en YouTube Shorts |
 | Berichten | 4 |
-| Duur | 80 tot 95 seconden, het liefst 85 tot 90 |
+| Duur | 80 tot 95 seconden, het liefst 80 tot 90 |
 | Per bericht | 15 tot 27 seconden, naar wat het verhaal vraagt |
 | Opening | De wereldbol met de serietitel. Geen venster in de eerste 2 seconden |
 | Overgang | 1.2 tot 2.1 seconden, naar de soort en de afstand |
-| Outro | 3 tot 4.5 seconden |
+| Outro | 3 tot 5 seconden |
+| Geluid | ORBIT in intro en outro, verder geen muziek. Zie `docs/audio-branding.md` |
 | Beeld | Verticaal 9:16, 1080 bij 1920, 30 beelden per seconde |
 | Stijl | NOS, de enige actieve stijl |
 | Taal | Engels in stem en beeld, met de dynamische ondertitel |
@@ -29,24 +30,24 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 
 | De film duurt | Wat je doet |
 | --- | --- |
-| 85 tot 90 seconden | Ideaal |
-| 80 tot 95 seconden | Gewoon goed |
+| 80 tot 90 seconden | Ideaal |
+| 90 tot 95 seconden | Prima |
 | 95 tot 100 seconden | Mag als het nieuws dat vraagt. Zet de reden in `selectie.duurReden` |
 | Meer dan 100 seconden | Er komt een WAARSCHUWING. Beoordeel de tekst opnieuw en zet in `duurReden` en in de redactie waarom de extra tijd nodig blijft |
 
 - **Niet elk bericht hoeft even lang te duren.** Een eenvoudig bericht is in 15 seconden verteld, een ingewikkeld conflict vraagt er 24 tot 27. Verdeel naar nieuwswaarde, ingewikkeldheid, gevolgen, beeld en uitspraken.
 - **Schrap eerst** herhaling, bijzaken en omslachtige zinnen.
 - **Schrap nooit voor de tijd** een land of partij waar het om gaat, context die de kijker nodig heeft, een voorbehoud of een bron. Versnel de stem en de camera niet, kap geen uitspraak af, kort geen leestijd in en laat geen bericht abrupt ophouden.
-- **Maak een film ook niet langer** omdat er tijd over is.
+- **Maak een film ook niet langer** omdat er tijd over is. De 100 seconden is geen doel. Twee films eindigden er vlak omheen, en dat hoort een uitzondering te zijn.
 
 Afleveringen met versie 1 tot en met 4 houden hun harde grens van 90 seconden. Vraagt de gebruiker zelf om een lengte, dan staat die in `selectie.duur` en is dat wel een grens.
 
 ## De opbouw
 
-1. **Opening.** De wereldbol draait al op het eerste frame, met de periode in een rode strook en de serienaam erboven. De camera vliegt naar het eerste bericht. Na 1,35 seconde begint de stem, meteen met nieuws. Het eerste venster komt op zijn vroegst na 3 seconden, als de plek te zien is.
+1. **Opening.** ORBIT begint en de wereldbol draait al op het eerste frame, met de periode in een rode strook en de serienaam erboven. De camera vliegt naar het eerste bericht. Na 1,35 seconde begint de stem, meteen met nieuws. Het eerste venster komt op zijn vroegst na 3 seconden, als de plek te zien is.
 2. **Vier berichten.** Het belangrijkste nieuws opent. Daarna telt afwisseling en begrijpelijkheid.
 3. **Drie overgangen.** De laatste zin is af en het beeld blijft een halve seconde staan. Dan doven de namen en beelden, vliegt de camera naar de nieuwe plek. Hoe hij gaat kiest Claude bij de afstand en de toon, zie Overgangen in `docs/visual-direction.md`. Een balk toont het hoeveelste bericht het is, met de plek in rood en een korte kop. De stem begint als de camera er is.
-4. **Outro.** De bol en de serienaam in grote letters komen terug. De stem zegt "That's the world this week. Follow for the next one." Op Follow komt de volgknop.
+4. **Outro.** De bol en de serienaam in grote letters komen terug. De stem zegt "That's the world this week. Follow for the next one." Op Follow komt de volgknop. ORBIT sluit af, met het hoofdaccent op Following.
 
 De regel "Sources in the description" staat er alleen als de bronnenlijst bij het plaatsen echt in de beschrijving komt. Komt die er niet, haal dan `regel` uit `outro`.
 
@@ -77,7 +78,7 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
 - Echt bewegend nieuwsbeeld is te zien in 55 tot 70 procent van de nieuwstijd, in een venster van ongeveer 72 procent van de breedte dat zo veel mogelijk op zijn plaats blijft. De streefwaarden staan in `docs/video-first.md`.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
-- Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid.
+- Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid. De serie heeft haar eigen klank, ORBIT.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
 
 ## De eerste seconden
@@ -114,7 +115,7 @@ Beoordeel de opening als een kijker die doorveegt. Weet je na drie seconden waar
 node scripts/nieuw.ts
 ```
 
-Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de opening, de stem, de outro, de slotzinnen en vier lege berichten. Een eerdere week krijg je met de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Vraagt de gebruiker om een vrouwenstem, zet er dan `--stem vrouw` bij. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
+Dat maakt `afleveringen/<datum>-wereldweek.json` met de serienaam, de periode, de opening, de stem, de audio-identiteit, de outro, de slotzinnen en vier lege berichten. Een eerdere week krijg je met de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Vraagt de gebruiker om een vrouwenstem, zet er dan `--stem vrouw` bij. Volg daarna de skill `nieuwe-aflevering`. De keuze van het nieuws staat in `docs/editorial.md`.
 
 Laat `camera` leeg. `node scripts/camera.ts <naam>` kiest de standen uit de inhoud en de ruimte die de visuals laten, zie `docs/camera.md`. De opening, de overgang en de outro houden hun vaste beweging uit `config/format.json`.
 
@@ -131,7 +132,8 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.
    Noem daarbij het originele geluid en de uitspraken, met tijdcode en duur.
 8. De gesproken tekst uit `node scripts/gesproken.ts <naam>` en de uitkomst van de toetsen Alleen luisteren en Alleen kijken.
-9. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
+9. De metingen van ORBIT en de mix, uit `controle.py`.
+10. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 

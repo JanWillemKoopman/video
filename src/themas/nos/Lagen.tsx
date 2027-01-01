@@ -4,6 +4,7 @@ import merk from '../../../config/merk.json';
 import {VORM} from '../../lagen/Verhaal.tsx';
 import type {Ondertitel} from '../../ondertitels.ts';
 import type {Plan} from '../../plan.ts';
+import {DRUK} from '../../format.ts';
 import {FPS} from '../../maten.ts';
 import {bol, projecteer, type Lens} from '../../kaart/projectie.ts';
 import {beweging, kleuren, letter, maten, raster, vorm, zone} from './tokens.ts';
@@ -155,7 +156,7 @@ export const Outro: React.FC<{van: number; knopVan: number; regel?: string}> = (
   return (
     <>
       {regel && <div style={{...basis, position: 'absolute', left: raster.links, top: 1330, background: kleuren.wit, padding: '8px 20px 12px', fontWeight: letter.sterk, fontSize: 42, lineHeight: 1.1, whiteSpace: 'nowrap', boxShadow: '0 2px 12px rgba(32,44,56,.16)', opacity: op, transform: `translateY(${18 * (1 - op)}px)`}}>{regel}</div>}
-      {f >= knopVan && <Volgknop van={knopVan} druk={knopVan + 26} />}
+      {f >= knopVan && <Volgknop van={knopVan} druk={knopVan + DRUK} />}
     </>
   );
 };

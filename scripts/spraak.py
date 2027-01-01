@@ -24,6 +24,7 @@ from pathlib import Path
 import numpy as np
 
 import geluid as montage
+from branding import einde
 from formaat import formaat, grens, keur_duur, stilte, wissel
 
 BASIS = Path(__file__).resolve().parent.parent
@@ -174,7 +175,7 @@ def vingerafdruk(aflevering: dict) -> str:
     zin = lambda z: {k: z[k] for k in ("tekst", "uitspraak", "pauze", "voordracht", "nadruk", "origineel") if k in z}
     # De tijd van een wissel zit in de stem zelf. Afleveringen zonder intro en wissels houden hun oude vingerafdruk.
     tijd = lambda i, s: {"wissel": list(wissel(aflevering, i).values())} if "wissel" in s else {}
-    deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal") if k in aflevering},
+    deel = {**{k: aflevering[k] for k in ("stem", "uitspraak", "aanloop", "uitloop", "taal", "audiobranding") if k in aflevering},
             **({"intro": aflevering["intro"].get("zegt")} if "intro" in aflevering else {}), **({"direct": stilte(aflevering)} if stilte(aflevering) else {}),
             "scenes": [{"id": s["id"], "pauzeNa": s.get("pauzeNa"), **tijd(i, s), "zinnen": [zin(z) for z in s["zinnen"]]} for i, s in enumerate(aflevering["scenes"])]}
     return hashlib.sha256(json.dumps(deel, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -374,6 +375,9 @@ def main(invoer: Path, vast: bool = False, opnieuw: bool = False):
         segmenten.append({"id": scene["id"], "begin": round(scene_begin, 3), "eind": round(plek / hz, 3), "zinnen": zinnen})
 
     stukken.append(stil(aflevering.get("uitloop", 1.5)))
+    # Met een eigen audio-identiteit loopt de film door tot de outro is uitgeklonken, hoe snel de stem ook spreekt.
+    if (tekort := einde(aflevering, segmenten) - sum(map(len, stukken)) / hz) > 0:
+        stukken.append(stil(tekort))
     geluid = np.concatenate(stukken)
     geluid = geluid / max(1e-6, np.abs(geluid).max()) * 0.7
     ruw, wav = werk / "ruw.wav", werk / "voice-over.wav"

@@ -1,0 +1,529 @@
+{
+  "van": "2026-12-11",
+  "tot": "2026-12-17",
+  "vastgelegd": "2026-12-31T15:06:39+00:00",
+  "prominentie": "Telling van koppen op 11 tot en met 17 december in de dagarchieven van Al Jazeera (340), The New York Times (424), Euronews (490), Africanews (160) en The Guardian (149). Oekraïne 118, G20 91, Servië 47, Iran en Hormuz 43, Israëlische regering 41, Nvidia 36, Epstein 17, China 15. Het archief van de NOS gaf op elke dag dezelfde koppen en telt daarom niet mee.",
+  "gekozen": [
+    "oekraine",
+    "g20",
+    "servie",
+    "hormuz"
+  ],
+  "kandidaten": [
+    {
+      "id": "oekraine",
+      "onderwerp": "Grootste gevangenenruil van de oorlog, terwijl Rusland Kyiv raakt",
+      "datum": "2026-12-16",
+      "nieuw": "Rusland en Oekraïne ruilden op 15 en 16 december ruim duizend gevangenen per kant, de grootste ruil van de oorlog. Dinsdagavond doodden Russische raketten zeven mensen in Kyiv. Rusland zegde drie korte bestanden rond de feestdagen toe.",
+      "relevantie": "De grootste oorlog in Europa, met Amerikaanse gezanten bij de ruil en gevolgen voor heel Europa.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way"
+        },
+        {
+          "uitgever": "OPB",
+          "url": "https://opb.org/article/2026/12/16/russia-and-ukraine-swap-hundreds-more-prisoners-in-biggest-release-overseen-by-us-envoys",
+          "herkomst": "AP"
+        },
+        {
+          "uitgever": "Anadolu Agency",
+          "url": "https://aa.com.tr/en/world/russia-ukraine-complete-large-prisoner-exchange-returning-1-002-people-each/4161549"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 8,
+        "prominentie": 10,
+        "gevolgen": 8,
+        "nieuw": 8,
+        "publiek": 8
+      },
+      "reden": "Gekozen. Verreweg de meeste koppen, elke dag van de week en bij alle vijf getelde redacties.",
+      "terug": {
+        "vorige": "2026-12-10-wereldweek",
+        "toen": "Een drone raakte een winkelcentrum in Tsjernihiv en Trump en Zelensky kregen ruzie.",
+        "nu": "De grootste gevangenenruil van de oorlog, een zware aanval op Kyiv en drie toegezegde bestanden.",
+        "alternatief": "Nvidia met 6,75 en het akkoord tussen de EU en India met 6,70 scoren bijna twee punten lager."
+      }
+    },
+    {
+      "id": "g20",
+      "onderwerp": "G20 in Miami op het golfresort van Trump",
+      "datum": "2026-12-15",
+      "nieuw": "Op 14 en 15 december ontving Trump de G20 op zijn eigen resort. Putin sprak per video, Zelensky was niet uitgenodigd, India tekende een voorlopig handelsakkoord en Trump dineerde met Xi.",
+      "relevantie": "De grootste economieën ter wereld praten over oorlog, AI en handel, en Rusland zit weer half aan tafel.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/15/rebuke-over-absences-clashes-over-ukraine-key-takeaways-from-day-1-of-g20"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/14/european-leaders-at-g20-summit-confront-vladimir-putin-over-ukraine"
+        },
+        {
+          "uitgever": "South China Morning Post",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3378280/g20-summit-day-2-highlights-xi-trump-dinner-doral-declaration-minus-brazil-and-more"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 6,
+        "prominentie": 9,
+        "gevolgen": 7,
+        "nieuw": 8,
+        "publiek": 8
+      },
+      "reden": "Gekozen. Op één na de meeste koppen, bij vijf redacties en op elke dag.",
+      "terug": null
+    },
+    {
+      "id": "hormuz",
+      "onderwerp": "Meeste tankers op één dag geraakt sinds het begin van de Iran-oorlog",
+      "datum": "2026-12-17",
+      "nieuw": "In 24 uur zijn minstens acht tankers geraakt, het hoogste aantal op één dag sinds de oorlog begon. De olieprijs steeg op 17 december ongeveer 4 procent.",
+      "relevantie": "Een groot deel van de olie op zee gaat door de Straat van Hormuz. Prijzen bewegen wereldwijd mee.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+          "herkomst": "Reuters"
+        },
+        {
+          "uitgever": "InvestingLive",
+          "url": "https://investinglive.com/commodities/oil-recap-crude-jumps-circa-4-after-at-least-8-tanker-attacks-in-24-hours",
+          "herkomst": "InvestingLive"
+        },
+        {
+          "uitgever": "Foreign Exchanges",
+          "url": "https://www.foreignexchanges.news/p/world-roundup-december-17-2026",
+          "herkomst": "Reuters"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 7,
+        "prominentie": 8,
+        "gevolgen": 9,
+        "nieuw": 8,
+        "publiek": 9
+      },
+      "reden": "Gekozen. Een nieuw hoogtepunt in de crisis, met directe gevolgen voor de olieprijs.",
+      "terug": {
+        "vorige": "2026-12-10-wereldweek",
+        "toen": "Meerdere tankers geraakt in een week en Iran dat de straat wil beheersen.",
+        "nu": "Zeker acht tankers in 24 uur, het hoogste aantal op een dag in deze oorlog, en olie vier procent duurder.",
+        "alternatief": "Nvidia met 6,75 en het akkoord tussen de EU en India met 6,70 scoren ruim anderhalve punt lager."
+      }
+    },
+    {
+      "id": "servie",
+      "onderwerp": "Explosies in een Servische explosievenfabriek verwoesten Barič",
+      "datum": "2026-12-12",
+      "nieuw": "Op 12 december ontplofte de fabriek Prva Iskra bij Belgrado. Zeker veertien doden en ruim 1.700 gewonden, een heel stadje ontruimd en drie dagen nationale rouw.",
+      "relevantie": "Europa produceert volop munitie voor Oekraïne en meer fabrieken hadden dit jaar branden en explosies. De oorzaak is onbekend.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/14/serbia-blast-is-latest-at-a-european-arms-factory-whats-going-on"
+        },
+        {
+          "uitgever": "N1",
+          "url": "https://n1info.rs/english/news/baric-death-toll-rises-to-14-air-pollution-warning-issued/"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/12/huge-blast-at-serbian-explosives-factory-injures-hundreds-and-rips-through-industrial-area"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 6,
+        "impact": 7,
+        "prominentie": 8,
+        "gevolgen": 6,
+        "nieuw": 9,
+        "publiek": 6
+      },
+      "reden": "Gekozen. De grootste plotselinge gebeurtenis van de week in de telling, bij vijf redacties op zes dagen. Het verschil met Nvidia en het EU-akkoord met India is klein.",
+      "terug": null
+    },
+    {
+      "id": "nvidia",
+      "onderwerp": "Schandaal rond Nvidia en gesmokkelde AI-chips",
+      "datum": "2026-12-17",
+      "nieuw": "Minister Lutnick werd op 17 december in de Senaat ondervraagd over AI-chips die via tussenlanden in China kwamen. Het aandeel staat ver onder de top.",
+      "relevantie": "AI-chips zijn de kern van de strijd tussen Amerika en China.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/why-is-us-commerce-secretary-lutnick-testifying-on-ai-chip-exports"
+        },
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/17/us-commerce-chief-lutnick-says-alice-huang-will-be-indicted-very-soon"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 5,
+        "prominentie": 7,
+        "gevolgen": 8,
+        "nieuw": 6,
+        "publiek": 8
+      },
+      "reden": "Afgevallen op een klein verschil. Van de 36 koppen kwamen er 24 van één Amerikaanse krant, en de hoorzitting was een stap in een lopende zaak.",
+      "terug": null
+    },
+    {
+      "id": "eu-india",
+      "onderwerp": "Vrijhandelsakkoord tussen de EU en India getekend",
+      "datum": "2026-12-16",
+      "nieuw": "Na bijna twintig jaar onderhandelen tekenden de EU en India op 16 december in Brussel een vrijhandelsakkoord.",
+      "relevantie": "Samen een markt van ongeveer twee miljard mensen.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/will-the-mother-of-all-deals-solve-all-tensions-between-the-eu-and-india"
+        },
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/16/eu-and-india-sign-landmark-trade-deal-creating-a-market-of-2-billion-people"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 7,
+        "prominentie": 4,
+        "gevolgen": 8,
+        "nieuw": 7,
+        "publiek": 6
+      },
+      "reden": "Afgevallen op een klein verschil. Grote betekenis, maar weinig koppen buiten Europese media en het akkoord moet nog worden goedgekeurd.",
+      "terug": null
+    },
+    {
+      "id": "jemen",
+      "onderwerp": "Gevechten rond Taiz en een gezonken tanker bij Djibouti",
+      "datum": "2026-12-16",
+      "nieuw": "De Houthi’s verscherpten het beleg van Taiz en bij Djibouti zonk de tanker Lilac na een aanval. Bemanningsleden zijn vermist.",
+      "relevantie": "De tweede vaarroute voor olie en goederen komt ook onder druk.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia"
+        },
+        {
+          "uitgever": "Foreign Exchanges",
+          "url": "https://www.foreignexchanges.news/p/world-roundup-december-17-2026"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 7,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Afgevallen. Belangrijk, maar bijna alleen door Al Jazeera groot gebracht.",
+      "terug": null
+    },
+    {
+      "id": "israel",
+      "onderwerp": "Eerste week van de Israëlische premier Eisenkot",
+      "datum": "2026-12-16",
+      "nieuw": "De nieuwe regering stelde een onderzoek in naar 7 oktober en een Israëlische granaat doodde vier VN-militairen in Syrië.",
+      "relevantie": "Een andere koers van Israël raakt de hele regio.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 5,
+        "prominentie": 8,
+        "gevolgen": 6,
+        "nieuw": 6,
+        "publiek": 6
+      },
+      "reden": "Afgevallen. De machtswisseling zelf was op donderdag 10 december, een dag vóór de periode. Alleen de ontwikkelingen erna tellen mee.",
+      "terug": null
+    },
+    {
+      "id": "epstein",
+      "onderwerp": "Congres stemt veto van Trump over de Epstein-wet weg",
+      "datum": "2026-12-17",
+      "nieuw": "Het Huis (415 tegen 5) en de Senaat (98 tegen 1) maakten het veto ongedaan. Meer dossiers moeten openbaar worden.",
+      "relevantie": "Een zeldzame nederlaag van Trump bij zijn eigen partij.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/congress-overrides-trumps-epstein-files-veto-what-happens-next"
+        },
+        {
+          "uitgever": "Foreign Exchanges / BBC via Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_17"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 5,
+        "prominentie": 7,
+        "gevolgen": 8,
+        "nieuw": 8,
+        "publiek": 7
+      },
+      "reden": "Afgevallen. Groot in Amerika, internationaal minder gevolgen.",
+      "terug": null
+    },
+    {
+      "id": "soedan",
+      "onderwerp": "Droneaanval op een kamp van de RSF bij Nyala",
+      "datum": "2026-12-14",
+      "nieuw": "Volgens Soedanese functionarissen vielen bij een aanval op een trainingskamp zeker 160 doden.",
+      "relevantie": "Een van de dodelijkste oorlogen ter wereld dreigt zich uit te breiden.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/15/sudans-army-bombs-rsf-military-headquarters-in-nyala"
+        },
+        {
+          "uitgever": "Wikipedia, met AP als bron",
+          "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_15",
+          "herkomst": "AP"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 8,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 6,
+        "publiek": 5
+      },
+      "reden": "Afgevallen. Hoge impact, maar weinig redacties en het dodental komt van één partij.",
+      "terug": null
+    },
+    {
+      "id": "tiktok",
+      "onderwerp": "EU geeft TikTok een boete van 2 miljard",
+      "datum": "2026-12-17",
+      "nieuw": "De Europese Commissie legde een recordboete op voor verslavend ontwerp.",
+      "relevantie": "Raakt vrijwel elke jonge gebruiker in Europa.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design"
+        },
+        {
+          "uitgever": "Africanews",
+          "url": "https://www.africanews.com/2026/12/17/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 6,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 8,
+        "publiek": 9
+      },
+      "reden": "Afgevallen. Voor deze doelgroep dichtbij, maar op wereldschaal kleiner. Goede eerste reserve voor een gewone weekaflevering.",
+      "terug": null
+    },
+    {
+      "id": "beving-china",
+      "onderwerp": "Aardbeving in Gansu",
+      "datum": "2026-12-14",
+      "nieuw": "Een beving met magnitude 5,8 volgens China en 5,4 volgens de USGS doodde zeker 62 mensen in de vrieskou.",
+      "relevantie": "Duizenden mensen verloren hun huis in een van de armste streken van China.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/14/china-earthquake-kills-at-least-61-why-gansu-region-is-so-vulnerable"
+        },
+        {
+          "uitgever": "ITV News",
+          "url": "https://www.itv.com/news/2026-12-14/strong-earthquake-hits-chinas-gansu-province-killing-at-least-62-people"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 4,
+        "impact": 8,
+        "prominentie": 6,
+        "gevolgen": 5,
+        "nieuw": 8,
+        "publiek": 6
+      },
+      "reden": "Afgevallen. Meer doden dan in Servië, maar minder lang en minder breed in het nieuws en met minder gevolgen buiten het land.",
+      "terug": null
+    },
+    {
+      "id": "mijn-india",
+      "onderwerp": "Explosie in een kolenmijn in West-Bengalen",
+      "datum": "2026-12-17",
+      "nieuw": "Op 17 december stond het dodental op 33 en waren er nog tientallen mijnwerkers vermist.",
+      "relevantie": "Mogelijk de dodelijkste mijnramp in India sinds 1995.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/death-toll-rises-to-33-in-india-coal-mine-explosion",
+          "herkomst": "Reuters"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/15/india-coalmine-explosion-miners-trapped-chinakuri-mine"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 3,
+        "impact": 8,
+        "prominentie": 5,
+        "gevolgen": 5,
+        "nieuw": 8,
+        "publiek": 5
+      },
+      "reden": "Afgevallen. Grote ramp met vooral nationale gevolgen.",
+      "terug": null
+    },
+    {
+      "id": "cuba",
+      "onderwerp": "Druk op Cuba loopt op",
+      "datum": "2026-12-17",
+      "nieuw": "Colombia verbrak de banden met Cuba en Nicaragua. Cuba kondigde gratie aan voor 709 gevangenen, terwijl de brandstofblokkade doorgaat.",
+      "relevantie": "De spanning tussen de VS en Cuba raakt heel Latijns-Amerika.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave"
+        },
+        {
+          "uitgever": "Wikipedia, met AFP als bron",
+          "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_17",
+          "herkomst": "AFP"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 6,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 6,
+        "publiek": 5
+      },
+      "reden": "Afgevallen. Wat er later gebeurde, mag hier niet meetellen. In deze week zelf was het één van meer stappen.",
+      "terug": null
+    },
+    {
+      "id": "ebola",
+      "onderwerp": "Ebola in Congo voorbij 13.000 gevallen",
+      "datum": "2026-12-11",
+      "nieuw": "Het aantal gevallen in de Democratische Republiek Congo ging over de 13.000.",
+      "relevantie": "Een grote uitbraak met risico voor buurlanden.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/11/dr-congo-ebola-cases-top-13000-as-insecurity-plagues-affected-areas"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 8,
+        "prominentie": 4,
+        "gevolgen": 6,
+        "nieuw": 5,
+        "publiek": 6
+      },
+      "reden": "Afgevallen. Hoge impact, maar deze week geen omslag en weinig koppen.",
+      "terug": null
+    },
+    {
+      "id": "duterte",
+      "onderwerp": "Vicepresident Sara Duterte afgezet in de Filipijnen",
+      "datum": "2026-12-17",
+      "nieuw": "De Senaat veroordeelde haar met 15 tegen 4 en sluit haar uit van openbare ambten.",
+      "relevantie": "Zij was favoriet voor de presidentsverkiezing van 2028.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/philippine-senate-votes-to-impeach-vp-sarah-duterte"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/17/philippines-senate-convicts-sara-duterte-ends-her-2028-presidential-bid"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 5,
+        "prominentie": 4,
+        "gevolgen": 7,
+        "nieuw": 8,
+        "publiek": 4
+      },
+      "reden": "Afgevallen. Vooral van belang in de regio.",
+      "terug": null
+    },
+    {
+      "id": "haiti",
+      "onderwerp": "Offensief tegen bendes in Haïti",
+      "datum": "2026-12-15",
+      "nieuw": "De VN-mensenrechtenchef meldde bijna 300 doden bij het offensief en duizenden mensen werden geëvacueerd.",
+      "relevantie": "Een land zonder werkende staat, met een internationale troepenmacht.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive"
+        },
+        {
+          "uitgever": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 7,
+        "prominentie": 4,
+        "gevolgen": 5,
+        "nieuw": 6,
+        "publiek": 4
+      },
+      "reden": "Afgevallen. Weinig internationale aandacht deze week.",
+      "terug": null
+    },
+    {
+      "id": "milwaukee",
+      "onderwerp": "Aanslag op een moskee in Milwaukee",
+      "datum": "2026-12-11",
+      "nieuw": "Een 19-jarige neonazi schoot een bezoeker dood bij een islamitisch centrum en werd zelf gedood.",
+      "relevantie": "Haatgeweld en de rol van sociale media.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/11/police-responding-to-reported-shooting-at-milwaukee-islamic-centre"
+        },
+        {
+          "uitgever": "Wikipedia, dagoverzicht",
+          "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_11"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 4,
+        "impact": 5,
+        "prominentie": 5,
+        "gevolgen": 4,
+        "nieuw": 7,
+        "publiek": 6
+      },
+      "reden": "Afgevallen. Vooral Amerikaans nieuws.",
+      "terug": null
+    }
+  ]
+}

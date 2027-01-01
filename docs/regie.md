@@ -78,10 +78,10 @@ Zoek eerst bewegend beeld, volgens `docs/video-first.md`. Kies het moment waarop
 - Geef een gevolg een langzamere zin, een woord extra kracht en een zichtbaar antwoord een korte pauze ervoor.
 - Klopt het tempo niet, verander dan eerst de formulering, daarna de uitspraak en dan de montage. Sneller praten is geen oplossing.
 - **Accenten komen vanzelf** bij een vlucht, een nieuw beeld en een getal, zie Geluid in `docs/verhaal.md`. Vanaf versie 3 van het format heeft elke soort vlucht zijn eigen geluid en is een rustige vlucht stil.
-- **De stem staat vooraan.** Een accent ligt duidelijk onder de stem en mag een zacht woord ernaast niet opslokken. Zet het liever iets zachter dan net hoorbaar te hard. Er is geen muziek.
+- **De stem staat vooraan.** Een accent ligt duidelijk onder de stem en mag een zacht woord ernaast niet opslokken. Zet het liever iets zachter dan net hoorbaar te hard.
 - **Een accent is vormgeving en geen bewijs.** Maak nooit een knal, brand, trein, sirene of menigte na. Bij geweld, rampen en slachtoffers blijft het moment zelf zonder accent. Een woosh voor de reis ernaartoe kan wel.
 - **Origineel geluid krijgt de ruimte** en vervangt een accent. Hoe je het beoordeelt en gebruikt en hoe je een uitspraak van een betrokkene kiest, staat in `docs/video-first.md`.
-- **Muziek zit er niet in.** Echt geluid en stilte doen meer, zeker bij oorlog en slachtoffers. Wil de gebruiker het proberen, lever dan altijd ook de versie zonder.
+- **Muziek klinkt alleen in de intro en de outro** van de weekaflevering. Dat is ORBIT, zie `docs/audio-branding.md`. Onder het nieuws klinkt nooit muziek. Echt geluid en stilte doen daar meer, zeker bij oorlog en slachtoffers.
 
 ### De stem
 

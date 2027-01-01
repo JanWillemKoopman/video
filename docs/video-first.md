@@ -65,7 +65,7 @@ Bekijk elke clip met `bekijk --stap 0.5` en kies het stuk waarin het gebeurt.
 - **Een datum is geen bijzaak.** Is de opnamedatum onbekend, schrijf dan `Published 27 Dec`. Zegt de stem iets over vandaag, laat dan geen ouder beeld lopen alsof het van vandaag is.
 - **Monteer eerlijk.** Een snede zegt dat twee dingen bij elkaar horen. Zet nooit een oorzaak naast een gevolg dat ergens anders vandaan komt. Loop daarom elke snede na met de vraag welk verband de kijker legt, en of een bron dat bevestigt. Staat dat niet vast, zet er dan de kaart tussen, praat in het meervoud of zeg het in beeld. In `2026-12-31-wereldweek-mvp3-def` volgt een kapitein op een brandend schip dat misschien niet van hem is. De stem zegt daar `Ships are burning` en bij hem staat `May be another ship`.
 
-Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen.
+Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen. Is het bestand uit een groter beeld gesneden, zet dan met de hand `uitsnedeBron` erbij, het vak in pixels van de bron, en bij een stilstaand beeld uit een clip `stilstand` met de tijdcode. Dan is precies dezelfde uitsnede later weer te maken.
 
 ## In beeld
 
@@ -117,7 +117,7 @@ Gebruik `bronGeluid` op een van deze manieren.
 
 - Voeg nooit een geluid van een gebeurtenis toe dat niet bij de clip hoort. Bij een knal gaat het volume omlaag, niet omhoog.
 - `python scripts/geluid.py --controle <naam>` meet of de stem overal ruim erboven blijft en hoelang elk geluid vrij te horen is. De render stopt als de mix vervormt.
-- **Geen achtergrondmuziek.** De gebruiker wil voorlopig alleen het echte geluid en de vaste accenten bij de overgangen. Zit er al muziek onder een clip, laat hem dan stil of schrijf bij `--hoorbaar` hoe zacht ze is.
+- **Geen achtergrondmuziek.** Onder de berichten klinken alleen het echte geluid en de vaste accenten. ORBIT hoort bij de intro en de outro. Zit er al muziek onder een clip, laat hem dan stil of schrijf bij `--hoorbaar` hoe zacht ze is.
 - De toestemming moet ook het geluid dekken.
 
 ## Uitspraken van betrokkenen

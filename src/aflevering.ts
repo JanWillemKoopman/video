@@ -171,6 +171,7 @@ const basisSchema = z.object({
   titel: z.string(),
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   formaat: z.number().int().optional().describe('versie van het vaste format in config/format.json. Zo houdt een oude film haar eigen naam en duur'),
+  audiobranding: z.string().optional().describe('versie van de audio-identiteit in config/audio-branding.json, met de klank van intro en outro. scripts/nieuw.ts vult de actieve versie in. Verplicht vanaf versie 6 van het format en zonder deze regel blijft het geluid van een oude aflevering gelijk'),
   cameravoering: z.object({versie: z.number().int().min(1).max(CAMERAVERSIE), sleutel: z.string().optional().describe('ingevuld door scripts/camera.ts. Verandert er daarna iets wat de camera raakt, dan vraagt de render om een nieuwe berekening')}).strict().optional().describe('de automatische camera uit docs/camera.md. Zonder dit veld is elke stand handwerk, zoals in alle films tot en met 30 december 2026'),
   basis: z.string().regex(/^[\w-]+$/).optional().describe('eerdere aflevering waarvan de geodata en beelden worden hergebruikt'),
   proefscene: z.object({scene: z.string(), aanloop: z.number().min(0).max(5).default(2)}).optional().describe('rendert alleen deze scène, met een stukje van de vorige ervoor'),

@@ -12,7 +12,7 @@ De gebruiker koos vier reels van DeSanta News als voorbeeld voor tempo en vertel
 | Spreektempo met pauzes | 161 tot 170 woorden per minuut | Rond de 165 |
 | Kaart staat stil | 3 tot 8 procent van de tijd, nooit langer dan 1,6 seconde | In de proef onder 1 procent, nooit langer dan 0,8 seconde |
 | Wisseling van het tweede beeld | Om de 2 tot 4 seconden | Om de 2 tot 4 seconden |
-| Geluidsniveau | −14 LUFS, geen doorlopende muziek | Rond de −15,5 LUFS in de proef, geen muziek |
+| Geluidsniveau | −14 LUFS, geen doorlopende muziek | Rond de −15 LUFS. Alleen in intro en outro van de weekaflevering klinkt muziek, zie `docs/audio-branding.md` |
 
 ## Zo vertel je met de kaart
 
@@ -129,4 +129,4 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 
 ## Geluid
 
-Een vlucht krijgt vanzelf een `woosh`, een nieuw beeld een `tik` en een getal een `puls`. Kies alleen zelf een accent als er iets ontbreekt. Een explosie, raket of sirene krijgt nooit een nagemaakt geluid.
+Een vlucht krijgt vanzelf een `woosh`, een nieuw beeld een `tik` en een getal een `puls`. Kies alleen zelf een accent als er iets ontbreekt. Een explosie, raket of sirene krijgt nooit een nagemaakt geluid. In de weekaflevering klinken tijdens ORBIT geen accenten, zie `docs/audio-branding.md`.

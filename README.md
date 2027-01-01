@@ -29,7 +29,7 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World This Week heeft er vier, duurt het liefst 85 tot 90 seconden en gaat over het grootste wereldnieuws. Zeg alleen dat je een nieuwe internationale weekaflevering wilt, de rest ligt vast in [docs/format.md](docs/format.md). Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World This Week heeft er vier, duurt het liefst 80 tot 90 seconden en gaat over het grootste wereldnieuws. Zeg alleen dat je een nieuwe internationale weekaflevering wilt, de rest ligt vast in [docs/format.md](docs/format.md). Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
 
 ```text
 /nieuwe-aflevering internationale weekaflevering
