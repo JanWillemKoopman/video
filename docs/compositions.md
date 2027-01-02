@@ -25,8 +25,9 @@ Claude kiest de compositie zelf en legt de keuze met een reden vast in het aflev
 | C13 | Compact video | `compact` | de kaart nu het verhaal vertelt en het nieuwsbeeld door mag lopen | het beeld zelf het nieuws is | Foto, video | Geen |
 | C14 | Vertical video | `staand` | je telefoonbeeld of ander staand beeld van de gebeurtenis hebt | het beeld liggend is | Foto, video | Geen |
 | C15 | News window | `venster` | er echt nieuwsbeeld is. Verplicht voor elke clip vanaf versie 3 van het format. Zonder `maat` en `plek` staat hij op 72 procent, middenonder | het geen video is | Video | Geen |
+| C16 | Side card | `kaartje` | wat iemand zegt of één verhouding naast de kaart staat. Verplicht voor `uitspraak`. Ruim de helft van het scherm breed, met `plek` zoals bij `venster` | de spreker zelf in beeld is | Uitspraak, aandeel | Geen |
 
-Tekst betekent hier quote, post, artikel, document, kerncijfer en kop. Een combinatie die niet kan, wordt al bij het lezen van het bestand geweigerd, met een lijst van composities die wel kunnen.
+Tekst betekent hier uitspraak, quote, post, artikel, document, kerncijfer en kop. Een combinatie die niet kan, wordt al bij het lezen van het bestand geweigerd, met een lijst van composities die wel kunnen.
 
 **Afgeraden, ook al kan het**
 
@@ -163,6 +164,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3`. Ook in `2026-12-17-wereldweek`, met zes keer `compact` en drie keer `staand` | Nee |
 | C10 | `2026-12-31-wereldweek-mvp3`, de boot in Asunción met het aantal gezinnen, in NOS | Ja |
 | C15 | `2026-12-17-wereldweek-mvp5`, met vier maten en drie plekken, liggend, vierkant en staand. `2026-12-17-wereldweek-mvp5-1`, met de maten van versie 4, de titelbalk en één venster per reeks | Nee |
+| C16 | `2027-01-01-wereldweek-mvp6-2`, met drie instanties, een citaat en een aandeel | Nee |
 | C05, C09, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
 In Default zijn de composities met tests doorgerekend en in de demonstratie bekeken, maar nog niet in een aflevering gebruikt.

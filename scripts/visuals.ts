@@ -1,7 +1,7 @@
 /**
  * De proefbank: bekijk elke visual los, zonder aflevering te maken.
  *
- *   node scripts/visuals.ts                              (alle 36 op een blad, boven de echte kaart met ondertitel)
+ *   node scripts/visuals.ts                              (alle 37 op een blad, boven de echte kaart met ondertitel)
  *   node scripts/visuals.ts --soort quote,versus         (alleen deze, op volle grootte)
  *   node scripts/visuals.ts --grond neutraal             (of transparant, zonder kaart)
  *   node scripts/visuals.ts --ondertitel uit

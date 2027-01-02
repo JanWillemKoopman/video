@@ -22,6 +22,8 @@ export type Penseel = {
   schaduw: number;
   /** Rand om een voorwerp, van buiten naar binnen: breedte als deel van de gewone rand, en kleur. */
   rand: [number, string][];
+  /** Fijne tekenwijze, vanaf versie 9 van het format: een dunne rand, een zachte schaduw van het voorwerp zelf en rustig verschijnen. */
+  fijn?: boolean;
   /** Rand om de grotere, uitgewerkte voorwerpen. */
   contour: [number, string][];
   /** Rook: eerst de donkere wolk, dan de lichte bovenkant. */

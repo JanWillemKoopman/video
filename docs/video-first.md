@@ -28,7 +28,7 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 | --- | --- |
 | Berichten met echte video | 4 van 4 |
 | Verschillende fragmenten per bericht | 2 tot 4, als ze er zijn |
-| Echte video in beeld | Meestal 55 tot 70 procent van de nieuwstijd |
+| Echte video in beeld | Meestal 55 tot 70 procent van de nieuwstijd, het liefst 58 tot 65 |
 | Eerste nieuwsbeeld van een bericht | Binnen 3 seconden |
 
 `node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Vanaf versie 3 van het format telt elke clip die te zien is, want een klein venster is dan een bewuste keuze. Hoe groot hij staat, meet `node scripts/regie.ts` apart. In oudere afleveringen telt een clip kleiner dan 13 procent van het scherm niet als belangrijkste beeld.
@@ -91,7 +91,7 @@ Eerdere afleveringen gebruiken `groot` (92 procent), `laag` (81), `staand` (69) 
  ]}
 ```
 
-Hooguit drie sneden per venster. Elk fragment heeft zijn eigen titel, datum, `focus` en credit. Een venster met sneden heeft geen effect en verandert niet van plaats.
+Hooguit vier sneden per venster. Dat waren er drie, maar juist een venster dat blijft staan en vaker van inhoud wisselt is rustiger dan een tweede venster openen. Elk fragment heeft zijn eigen titel, datum, `focus` en credit. Een venster met sneden heeft geen effect en verandert niet van plaats.
 
 ## Montage
 

@@ -22,8 +22,16 @@ const KAART: Record<Themanaam, {regel: string; lijst: string[]}> = {
   },
 };
 
+const AARD: Record<string, string> = {gemeten: 'gemeten', berekend: 'berekend', illustratief: 'schematisch', prognose: 'gepland of verwacht', schatting: 'schatting'};
+type Herkomst = {bron: string; url?: string; peildatum?: string; aard?: string; onzeker?: string};
+/** Waar elk geografisch effect op steunt, uit de montage zelf. */
+const gegevensregels = (a: Aflevering) => a.scenes.flatMap((s) => (s.geo as {herkomst?: Herkomst}[]).flatMap(({herkomst: h}) => (h ? [`- ${s.kop ?? s.id}: ${h.url ? `[${h.bron}](${h.url})` : h.bron}${h.aard ? `, ${AARD[h.aard] ?? h.aard}` : ''}${h.peildatum ? `, peildatum ${h.peildatum}` : ''}${h.onzeker ? `. ${h.onzeker}` : ''}`] : [])));
+
 export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = kiesThema(undefined, a), stem = '') => {
   const kaart = KAART[thema];
+  const gegevens = gegevensregels(a);
+  // De licentie van OpenStreetMap vraagt altijd om deze naamsvermelding.
+  if (gegevens.some((g) => g.includes('OpenStreetMap')) && !geobronnen.some((g) => g.includes('OpenStreetMap'))) geobronnen = [...geobronnen, 'Wegen: OpenStreetMap-bijdragers, ODbL, https://www.openstreetmap.org/copyright'];
   const r = [`# Bronnen bij ${a.titel}`, ''];
   if (a.soort === 'demo') r.push('**Dit is een demo en geen nieuws.**', '');
   if (a.periode) r.push(`Nieuwsperiode: ${datum(a.periode.van)} tot en met ${datum(a.periode.tot)}`, '');
@@ -50,6 +58,7 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   r.push('## Vermelding voor de beschrijving', '', 'Neem deze regels over in de beschrijving van de video.', '', '```text',
     ...gebruikt.map(({id}) => `Beeld: ${lijst[id].titel.replace(/^File:|\.\w+$/g, '')}, ${lijst[id].credit}, bewerkt. ${lijst[id].licentieUrl} ${lijst[id].bronpagina}`),
     kaart.regel, ...(geobronnen.length ? [`Detailkaart: ${geobronnen.join('. ')}.`] : []), 'Voice-over met computerstem.', '```', '');
+  if (gegevens.length) r.push('## Gegevens op de kaart', '', ...gegevens, '');
   r.push('## Kaart en stem', '', ...kaart.lijst, ...geobronnen.map((g) => `- ${g}`), `- Stem: ${stem.startsWith('Kokoro') ? `${stem}, computerstem, Apache 2.0` : 'Piper, computerstem'}`, '');
   return r.join('\n');
 };

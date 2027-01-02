@@ -6,6 +6,7 @@ import {penseel, STANDAARD, pakPenseel} from '../kaart/penseel.ts';
 import {gebouwVlakken, vlakken, type Bouwsel, type Vorm} from '../kaart/vormen.ts';
 import {GEBOUWEN} from '../kaart/verhaalsoorten.ts';
 import {Blokje, Bron, Fotokader, Grafiek, Groot, Kaart, Klein, Kop, Lijn, maker, Naamlabel, pas, Persoon, Rij, Stift, Strook, Titel, Titelbalk, Txt, useKlok, Vak, vast, zacht} from './onderdelen.tsx';
+import {Uitspraak} from './Uitspraak.tsx';
 import {VOLGORDE} from './leesvenster.ts';
 import {datumEn, type Getoond} from './plan.ts';
 import {FPS} from '../maten.ts';
@@ -832,7 +833,7 @@ const Scenario: V<'scenario'> = ({v}) => {
 };
 
 const TEKEN: {[K in Soort]: V<K>} = {
-  video: Media, foto: Media, portret: Portret, duo: Duo, quote: Quote, object: Voorwerp, post: Post, artikel: Artikel, document: Document, bronnen: Bronnen, kop: Openingskop, tijdlijn: Tijdlijn,
+  video: Media, foto: Media, portret: Portret, duo: Duo, quote: Quote, uitspraak: Uitspraak, object: Voorwerp, post: Post, artikel: Artikel, document: Document, bronnen: Bronnen, kop: Openingskop, tijdlijn: Tijdlijn,
   kerncijfer: Kerncijfer, groei: Groei, trend: Trend, versus: Versus, ranglijst: Ranglijst, aandeel: Aandeel, reisroute: Reisroute, omleiding: Omleiding, bereik: Bereik, netwerk: Netwerk, geldstromen: Geldstromen, schaal: Schaal,
   ring: Ring, raming: Raming, intensiteit: Intensiteit, waterval: Waterval, positie: Positie, spreiding: Spreiding, deadline: Deadline, mijlpaal: Mijlpaal, audio: Audio, score: Score, feitencheck: Feitencheck, scenario: Scenario,
 };

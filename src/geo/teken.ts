@@ -2,6 +2,7 @@ import type {Atlas, Lijnstuk} from '../kaart/atlas.ts';
 import {kader, pad, type Doek, type Plat, type Scherm} from '../kaart/blok.ts';
 import {klem, toeval, verloop} from '../kaart/geo.ts';
 import {maakPen} from '../kaart/pen.ts';
+import {penseel} from '../kaart/penseel.ts';
 import {bol, bolHoog, projecteer, type Lens} from '../kaart/projectie.ts';
 import {pluim} from '../kaart/verhaal.ts';
 import {schaduwvlek, teken3d, VAART, VLIEGT, vlakken} from '../kaart/vormen.ts';
@@ -364,7 +365,9 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
     const op = veeg((f - dichtVan + 4) / 10);
     const r = koersOp(w, w.som[nr], maat * 0.3);
     x.globalAlpha = weg * klem((f - dichtVan + 4) / 5);
-    teken3d(x, vlakken('versperring', kader(lens, w.punten[nr], r, maat * (0.6 + 0.4 * op)), 0.5 * (1 - op), f), g.maat * 1.5 * BREED);
+    if (penseel.fijn) schaduwvlek(x, lens, w.punten[nr], r, maat, 'versperring', 0);
+    const begin = penseel.fijn ? 0.88 : 0.6;
+    teken3d(x, vlakken('versperring', kader(lens, w.punten[nr], r, maat * (begin + (1 - begin) * op)), 0.5 * (1 - op), f), g.maat * 1.5 * BREED);
     x.globalAlpha = 1;
   } else if (g.dicht && f >= dichtVan) {
     const s = punt(lens, g.dicht.plaats);

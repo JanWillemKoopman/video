@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {formaatVan, HUIDIG, keurFormaat} from './format.ts';
 import {berekendSchema, CAMERAVERSIE, toonSchema} from './camera/soorten.ts';
 import {gegevensSchema, vulGegevens} from './geo/gegevens.ts';
+import {vulMaten} from './kaart/schaal.ts';
 import {bestandenVan, geoSchema, keurGeo, woordenVan} from './geo/soorten.ts';
 import {GEBOUWEN, VERHAAL, VORMEN} from './kaart/verhaalsoorten.ts';
 import {metVlag} from './kaart/vlaggen.ts';
@@ -374,7 +375,7 @@ const gekeurd = basisSchema.superRefine((a, ctx) => {
   }
 });
 /** Vult eerst de visuals die naar `gegevens` verwijzen en controleert daarna alles, dus een grafiek kan nooit iets anders zeggen dan de kaart. */
-export const afleveringSchema = z.preprocess(vulGegevens, gekeurd);
+export const afleveringSchema = z.preprocess((ruw) => vulMaten(vulGegevens(ruw)), gekeurd);
 export type Aflevering = z.infer<typeof afleveringSchema>;
 /** Alle geobestanden van een bericht, uit objecten, geo-effecten en gegevens. */
 export const geobestanden = (s: Pick<Aflevering['scenes'][number], 'objecten' | 'geo' | 'gegevens'>): string[] => [...new Set([...s.objecten.flatMap((o) => ('data' in o ? [o.data] : [])), ...s.geo.flatMap(bestandenVan), ...s.gegevens.flatMap((g) => g.grenzen ?? [])])];

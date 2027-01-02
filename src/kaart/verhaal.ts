@@ -193,7 +193,7 @@ const eenheden = ({x, lens, f}: Teken, o: Eenheden) => {
   }
   for (const e of rij) {
     x.globalAlpha = e.zicht;
-    const groei = 0.5 + 0.5 * klem(e.zicht);
+    const groei = penseel.fijn ? 0.9 + 0.1 * klem(e.zicht) : 0.5 + 0.5 * klem(e.zicht);
     teken3d(x, vlakken(o.vorm, kader(lens, e.plaats, e.r, maat * groei), e.h, loop, e.i, o.kleur), px);
   }
   x.globalAlpha = 1;
@@ -243,12 +243,19 @@ const aanval = ({x, lens, f}: Teken, o: Aanval) => {
       return projecteer(lens, bolHoog(...q, h));
     });
     const dooft = klem(1 - (f - b.raak) / 10);
-    spoor(x, punten, 11, penseel.spoor.baan, 0.55 * dooft);
-    spoor(x, punten, 5, penseel.spoor.kern, 0.95 * dooft);
+    const dun = penseel.fijn ? 0.6 : 1;
+    spoor(x, punten, 11 * dun, penseel.spoor.baan, 0.55 * dooft);
+    spoor(x, punten, 5 * dun, penseel.spoor.kern, 0.95 * dooft * (penseel.fijn ? 0.8 : 1));
     if (f >= b.raak) continue;
     const {q, h} = bij(b, nu);
     const [u, v] = [bij(b, Math.max(0, nu - 0.02)).q, bij(b, Math.min(1, nu + 0.02)).q];
-    teken3d(x, vlakken(o.vorm, kader(lens, q, koers(u, v), maat * 0.8), h / (maat * 0.8), f, i, o.kleur), o.maat * BREED);
+    if (penseel.fijn) {
+      // In de fijne tekenwijze klopt de maat met die van andere toestellen en krijgt ook een naderende drone zijn schaduw.
+      x.globalAlpha = klem(p * 12);
+      schaduwvlek(x, lens, q, koers(u, v), maat, o.vorm, h / maat);
+      teken3d(x, vlakken(o.vorm, kader(lens, q, koers(u, v), maat), h / maat, f, i, o.kleur), o.maat * BREED);
+      x.globalAlpha = 1;
+    } else teken3d(x, vlakken(o.vorm, kader(lens, q, koers(u, v), maat * 0.8), h / (maat * 0.8), f, i, o.kleur), o.maat * BREED);
     gloed(x, punten[1] ?? null, 26, '255,190,110', 0.9);
   }
 };

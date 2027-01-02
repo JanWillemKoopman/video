@@ -1,6 +1,6 @@
 # Visuele regie
 
-Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 8 van het format, met dezelfde vensters en opening als versie 4 tot en met 7. Nieuw sinds MVP 6.1 zijn de drie niveaus van de kaart en het visuele plan. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
+Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 9 van het format, met dezelfde vensters en opening als versie 4 tot en met 8. Nieuw sinds MVP 6.1 zijn de drie niveaus van de kaart en het visuele plan, sinds MVP 6.2 de kijkvolgorde, de fijne voorwerpen en de uitspraakkaarten. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
 
 ## Wie doet wat
 
@@ -98,6 +98,20 @@ Loop per passage deze vragen na. Alleen de antwoorden die niet uit het bestand b
 5. Is er geluid of een uitspraak die meer zegt dan de stem?
 6. Welke bron draagt dit beeld of deze beweging?
 
+## Eén ding tegelijk
+
+Geef elke passage drie lagen. Weet je niet wat bovenaan staat, dan is de passage te vol.
+
+| Laag | Wat | Voorbeelden |
+| --- | --- | --- |
+| Eerste | Waar de kijker naar kijkt. Precies één, hetzelfde als `blik` | Een clip, een handeling op de kaart, een uitspraakkaart, een cijfer |
+| Tweede | Wat dat ene ding helpt begrijpen. Hooguit twee | De plek, een lijn, een gekleurd land |
+| Steun | Klein en stil | Ondertitel, datum, bron, `bijschrift` |
+
+**Komt er een nieuw eerste ding, laat het vorige dan gaan.** Gebruik `tot`. Een stempel, naam of cijfer dat zijn werk heeft gedaan, gaat weg. Vraag bij elk label of de stem of de kaart het al zegt.
+
+**Kaart en clip samen is onze kracht.** Laat de clip onderin lopen terwijl de kaart erboven rustig de plek of het verband toont. Geef de kaart het scherm alleen als de handeling de ruimte nodig heeft.
+
 ## Vensters
 
 **De inhoud van het videovenster mag regelmatig veranderen. Het videovenster zelf blijft zoveel mogelijk op zijn plaats.** Dit is de belangrijkste regel van dit hoofdstuk. De kijker hoeft dan nooit te zoeken waar het nieuwsbeeld staat.
@@ -141,7 +155,9 @@ Een animatie telt als hij antwoord geeft op waar, wat, hoe, hoe groot, waarheen,
 | Een aanval of ontploffing | `aanval`, `knal`, `bouwsel`. Laat de raket pas vlak bij de plek verschijnen als de route niet bekend is |
 | Een afstand | `straal` met `naar`, een meetlijn. Een kring lijkt op een getroffen gebied |
 | Een weg of grens die dichtgaat | `reis` met `dicht` en `"voorwerp": "versperring"` |
-| Partijen die elkaar tegenspreken | Per partij een `stempel` met `wie` en `tint` op `neutraal`, onder elkaar of bij hun eigen land |
+| Partijen die elkaar tegenspreken | Na elkaar een `uitspraak` op dezelfde plek, zie Uitspraken in `docs/visuals.md`. Nooit stapelen |
+| Landen die samenkomen of een band hebben | `reis` met `wijze` op `verbinding` en een lijn per land op haar eigen woord, met `uitlichten` per land. Geen vliegtuigen voor een aangekondigd bezoek |
+| Een verhouding | `aandeel` in `kaartje` onder de handeling, zoals vijf olievaten onder de tankers |
 | Scheepvaart of handel | `reis` over water, `stromen` als er cijfers zijn, `eenheden` met `tanker` |
 | Een verbinding die ontstaat of breekt | `boog` met `breekBij`, samen met `duo` |
 | Een ramp of verandering op de grond | `satelliet` met twee datums. Gebruik `"overgang": "schuif"` als de opnamen van dezelfde satelliet zijn en precies op elkaar liggen, zonder venster erbovenop |
@@ -151,7 +167,7 @@ Een animatie telt als hij antwoord geeft op waar, wat, hoe, hoe groot, waarheen,
 
 Een laag die rood blijft na het einde van het verhaal, vertelt iets verkeerds. Zet daarom bij `uitlichten`, `zone` en `knal` altijd een `tot` als het nieuws verandert.
 
-**Van bovenaf is een bus een streepje.** Zet bij elk voertuig en gebouw `kantel` in `toon` van de camera, meestal 25 tot 40. Vliegtuigen en drones zijn ook van boven goed te herkennen. Geef een hoofdrolspeler een `maat` van 0.12 tot 0.24 en een groep minstens 0.085. Bekijk ze op telefoonformaat.
+**Van bovenaf is een bus een streepje.** Zet bij elk voertuig en gebouw `kantel` in `toon` van de camera, meestal 25 tot 40. Vliegtuigen en drones zijn ook van boven goed te herkennen. Laat `maat` weg, dan krijgt elk voorwerp de gewone maat van zijn klasse, zie Maat en stand in `docs/kaartobjecten.md`. Groter is zelden beter: een groot voorwerp ligt als een sticker op de kaart.
 
 **Een voorwerp staat nooit achter een venster.** Laat het venster weg als het voorwerp het verhaal vertelt, of zet het voorwerp in de bovenste helft.
 
@@ -208,10 +224,10 @@ Gebruik niets omdat het er is. Een aflevering met vier soorten die kloppen is be
 
 `node scripts/regie.ts <naam>` meet breedte en oppervlak van de video, de tijd per maat, de rollen en niveaus van de kaart en de afwisseling. Camerabewegingen, markeringen, labels, lijnen, cijfers, animaties, voorwerpen en reconstructies telt hij apart, zodat versiering niet meetelt als uitleg. Hij telt ook hoe vaak het venster echt beweegt, los van gewone sneden. Met meer namen vergelijk je films met dezelfde maat, en met `--momenten` krijg je elke kaartanimatie met tijdcode.
 
-`tests/regie.test.ts` bewaakt de opening, de maten, het regieplan en de overgangen, en dat eerdere afleveringen gelijk blijven. De render stopt op een venster in de eerste twee seconden, een onrustig venster, een clip buiten `venster`, een ontbrekend regieplan en drie gelijke overgangen. Vanaf versie 8 stopt hij ook zonder `niveau`, `mist` of `bijschrift` en bij een voorwerp dat te klein is of achter een venster staat, zie `src/objectcontrole.ts`.
+`tests/regie.test.ts` bewaakt de opening, de maten, het regieplan en de overgangen, en dat eerdere afleveringen gelijk blijven. De render stopt op een venster in de eerste twee seconden, een onrustig venster, een clip buiten `venster`, een ontbrekend regieplan en drie gelijke overgangen. Vanaf versie 8 stopt hij ook zonder `niveau`, `mist` of `bijschrift` en bij een voorwerp dat achter een venster staat, zie `src/objectcontrole.ts`. Vanaf versie 9 ook bij een voorwerp dat te klein of te groot is, een stempel met `wie` en een uitspraakkaart die blijft staan terwijl iemand zelf spreekt.
 
 Kijk daarna zelf. De meting ziet niet of een fabriek herkenbaar is, of een gezicht onder een naambalk verdwijnt en of een beeld raakt. Bekijk de film op 360 bij 640 pixels en zet bij elk beeld de vraag waar je oog heen gaat.
 
 ## Teststatus
 
-Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage en `2026-12-17-wereldweek-mvp5-3` versie 6, met ORBIT. De drie niveaus en het visuele plan zijn getest in `2027-01-01-wereldweek-mvp6-1`, met versie 8. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.
+Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage en `2026-12-17-wereldweek-mvp5-3` versie 6, met ORBIT. De drie niveaus en het visuele plan zijn getest in `2027-01-01-wereldweek-mvp6-1`, met versie 8. De kijkvolgorde, de fijne voorwerpen en de uitspraakkaarten zijn getest in `2027-01-01-wereldweek-mvp6-2`, met versie 9. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.

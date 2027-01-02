@@ -9,7 +9,7 @@ import {filmdelen} from './wissel.ts';
  */
 type Rij = (typeof tabel.wereld)[number];
 /** `direct` is de stilte vóór de stem bij de directe opening. Staat het er, dan is dat de standaardopening van die versie. */
-export type Formaat = Omit<Rij, 'direct' | 'audiobranding'> & {direct?: {min: number; max: number; gewoon: number}; /** Dan hoort de audio-identiteit uit config/audio-branding.json erbij. */ audiobranding?: boolean};
+export type Formaat = Omit<Rij, 'direct' | 'audiobranding'> & {/** Wat iemand zegt staat op een uitspraakkaart, zie src/uitspraken.ts. */ uitspraakkaart?: boolean; /** De ondertitel houdt getallen en namen bij elkaar, zie src/woordgroepen.ts. */ woordgroepen?: boolean; direct?: {min: number; max: number; gewoon: number}; /** Dan hoort de audio-identiteit uit config/audio-branding.json erbij. */ audiobranding?: boolean};
 /** Zoveel frames na het woord Follow wordt de knop ingedrukt en staat er Following. scripts/branding.py rekent met hetzelfde getal. */
 export const DRUK = tabel.volgknop.drukFrames;
 export const HUIDIG: Formaat = tabel.wereld.at(-1)!;

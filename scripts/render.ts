@@ -30,6 +30,7 @@ import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
 import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
+import {knipVoor} from '../src/ondertitels.ts';
 import {bereidBeeldenVoor, inBeeld, keuzefouten, leesBeelden, verdrongen} from './voorbereiden.ts';
 
 const {positionals, values} = parseArgs({
@@ -183,7 +184,7 @@ if (values.beelden) {
   if (eerste || totS < Infinity) execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(eerste / composition.fps), '-t', String(totaal / composition.fps), '-i', `public/${tijdlijn.audio}`, '-c:a', 'pcm_s16le', `${uit}/${bestand}-voice-over.wav`]);
   else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${bestand}-voice-over.wav`);
   if (!proef) {
-    writeFileSync(`${uit}/${bestand}.srt`, maakSrt(tijdlijn, vanS, totS));
+    writeFileSync(`${uit}/${bestand}.srt`, maakSrt(tijdlijn, vanS, totS, knipVoor(aflevering.formaat, aflevering.taal, 2)));
     if (aflevering.regie) writeFileSync(`${uit}/${bestand}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
     const ids = [...new Set(inBeeld(aflevering).flatMap(geobestanden))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];

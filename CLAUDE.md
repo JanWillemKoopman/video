@@ -8,7 +8,7 @@ Nieuwe afleveringen zijn volledig in het Engels, in beeld en in de stem. De docu
 
 Voor jongeren van 14 tot en met 20 jaar op TikTok, Instagram Reels en YouTube Shorts. De belofte is nieuws dat zo snel en spannend kijkt als entertainment en waarvan elk feit, beeld en citaat te controleren is.
 
-**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 tot en met 6 zijn af, en MVP 6.1 liet de wereldkaart meer van het nieuws vertellen. MVP 5 bracht een actievere kaart, 5.1 rust met één stabiel venster, 5.2 een ruimere speelduur en een tekst die ook zonder beeld te volgen is, en 5.3 de audio-identiteit ORBIT en eenvoudiger gesproken Engels. De gebruiker keurde de visuele richting definitief goed, zie `docs/mvp5-2-afronding.md` en `docs/mvp5-3-verslag.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
+**Nu loopt de MVP, de eerste productieversie.** Alles draait om de kwaliteit van de video's met de techniek die er is. MVP 3 tot en met 6 zijn af, MVP 6.1 liet de wereldkaart meer van het nieuws vertellen en MVP 6.2 maakte dat kleiner, fijner en rustiger. MVP 5 bracht een actievere kaart, 5.1 rust met één stabiel venster, 5.2 een ruimere speelduur en een tekst die ook zonder beeld te volgen is, en 5.3 de audio-identiteit ORBIT en eenvoudiger gesproken Engels. De gebruiker keurde de visuele richting definitief goed, zie `docs/mvp5-2-afronding.md` en `docs/mvp5-3-verslag.md`. Fase 2C.2 en later staan stil tot de gebruiker anders zegt, zie `docs/roadmap.md`.
 
 Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig een complete video maakt. Claude kiest daarbij het nieuws, het verhaal, de kaart, de vormen, de effecten en de timing, en legt elke keuze uit in het afleveringsbestand. De gebruiker kiest de stijl, regelt de toestemming voor beeld en publiceert. Hoe ver we zijn, staat in `docs/roadmap.md`.
 
@@ -21,7 +21,7 @@ Het einddoel is een systeem waarmee Claude van een paar artikelen zelfstandig ee
 | 3 | Landen, namen, vlaggen, cijfers, routes en gebieden | `markeringen`, `geo`, `gegevens`, `docs/map-effects.md` |
 | 4 | Voorwerpen en gebeurtenissen op de kaart | `geo`, `objecten`, `docs/verhaal.md` |
 | 5 | Grote losse beelden, zoals een uitgeknipte persoon | `visuals`, `beeld.py vrijstaand` |
-| 6 | De 36 visuals, los boven de kaart, met hun plek en maat | `visuals`, `docs/visuals.md`, `compositie`, `docs/compositions.md` |
+| 6 | De 37 visuals, los boven de kaart, met hun plek en maat | `visuals`, `docs/visuals.md`, `compositie`, `docs/compositions.md` |
 | 7 | Effecten die de aandacht sturen | `effecten`, `docs/effects.md` |
 | 8 | Ondertitel, altijd leesbaar | Vanzelf, uit de woordtijden |
 | Geluid | Stem, origineel geluid, ORBIT in intro en outro, accenten | `docs/audio-branding.md`, `docs/regie.md` |
@@ -40,11 +40,11 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/visual-direction.md` | Visuele regie vanaf versie 3 van het format: de rolverdeling, de opening met de wereldbol, maten en plekken van vensters, de drie rollen en drie niveaus van de kaart, het visuele plan, het regieplan, kaartanimaties die iets uitleggen en de overgangen |
 | `docs/audio-branding.md` | ORBIT, het eigen geluid van de serie in intro en outro: bestanden, aansluiting op het beeld, voorrang van de stem, controle en vervangen |
 | `docs/kaartobjecten.md` | De voorwerpen en gebouwen voor op de kaart: welke er zijn, waar ze bij passen, hun maat en wat er nog ontbreekt |
-| `docs/visuals.md` | De 36 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
+| `docs/visuals.md` | De 37 visuals boven de kaart en hoe je per zin zelf de juiste kiest |
 | `docs/effects.md` | De 17 effecten binnen een visual of op de kaart, en wanneer je ze juist niet gebruikt |
 | `docs/map-effects.md` | De 29 geografische effecten: cijfers, routes, ontwikkeling in de tijd, grenzen en natuur, met de keuzevragen, herkomst en controle |
 | `docs/kaartbronnen.md` | Waar kaart- en geodata vandaan komen en onder welke voorwaarden |
-| `docs/compositions.md` | De 15 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
+| `docs/compositions.md` | De 16 composities: waar en hoe groot een visual staat, wanneer hij van plaats verandert en hoe de kaart zichtbaar blijft |
 | `docs/camera.md` | De automatische camera: hoe hij kiest, wat voorgaat, de grenswaarden, zelf sturen en de diagnose. Ook de plaatsing van namen en getallen, de overgang van satellietbeeld naar kaart en de controle op het scherm |
 | `docs/roadmap.md` | Het einddoel, de fasen met hun status en de gemaakte keuzes. Lees dit als je aan het systeem werkt |
 | `docs/3d-wereld.md` | Het plan voor 3D-steden, herkenbare gebouwen en een camera eromheen: wat er al is, bronnen, keuzes die nu al gelden. Nog niet vrijgegeven om te bouwen |
@@ -62,6 +62,7 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/mvp5-3-verslag.md` | MVP 5.3: ORBIT, de mix, de gewijzigde zinnen, de meting naast MVP 5.2 en het oordeel |
 | `docs/mvp6-1-inventarisatie.md` | MVP 6.1: alle beeldmiddelen met hun gebruik per aflevering, en waarom MVP 6 zo weinig voorwerpen had |
 | `docs/mvp6-1-verslag.md` | MVP 6.1 naast MVP 6: de meting, de 25 antwoorden en het oordeel |
+| `docs/mvp6-2-verslag.md` | MVP 6.2 naast MVP 6 en 6.1: de analyse, de meting, de 30 antwoorden en het oordeel |
 | `docs/themas.md` | De ontwerpstijl `NOS`: hoe hij werkt en hoe je hem aanpast. De eerste stijl `default` is gestopt |
 | `docs/regie.md` | Smaak en wat eerlijk is. Lees beide vóór elke keuze over tekst, stem, beeld, kaart, animatie, geluid of timing |
 | `.claude/skills/nieuwe-aflevering` | De productie van een nieuwe aflevering, stap voor stap. Geldt voor elke nieuwe dag- of weekaflevering |
@@ -96,7 +97,9 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - **De weekaflevering klinkt als ORBIT, alleen in de intro en de outro.** Dat gaat vanzelf via `audiobranding`, dus vraag er niet naar. Onder het nieuws klinkt nooit muziek. Zie `docs/audio-branding.md`.
 - **De weekaflevering opent met de wereldbol en de serietitel.** De gebruiker koos opening `titel` definitief, dus maak geen varianten. In de eerste twee seconden staat er geen venster, foto of kaart overheen. De eerste zin is elke week anders. Zie De opening in `docs/visual-direction.md`.
 - **De kaart vertelt een deel van het nieuws zelf.** Maak na de nieuwskeuze en vóór het zoeken naar clips per bericht het visuele plan uit `docs/visual-direction.md`, met herkenbare voorwerpen uit `docs/kaartobjecten.md`. Zoek eerst naar een handeling die het nieuws naspeelt, zoals schepen door een zeestraat of een weg die dichtgaat. Een rood land, een stip of een cirkel is nog geen uitleg. De gebruiker wil dat dit de serie onderscheidt.
-- **Een voorwerp zegt in beeld hoe zeker het is.** Illustratie, schema, bewering of gepland staat in `bijschrift` of in de stempel. Zie Herkomst en zekerheid in `docs/map-effects.md`.
+- **Voorwerpen zijn klein en fijn, en er is steeds één ding om naar te kijken.** Laat `maat` weg, dan kiest het format de juiste. Zie Maat en stand in `docs/kaartobjecten.md` en Eén ding tegelijk in `docs/visual-direction.md`.
+- **Wat iemand zegt, staat op één uitspraakkaart tegelijk**, nooit in een stempel en niet terwijl die persoon zelf spreekt. Een citaat, een standpunt en een instantie zien er verschillend uit. Zie Uitspraken in `docs/visuals.md`.
+- **Een voorwerp zegt in beeld hoe zeker het is.** Illustratie, schema, bewering of gepland staat in `bijschrift`. Zie Herkomst en zekerheid in `docs/map-effects.md`.
 - **De inhoud van het videovenster mag regelmatig veranderen. Het videovenster zelf blijft zoveel mogelijk op zijn plaats.** Een clip staat in compositie `venster`, standaard middenonder op 72 procent van de breedte. Clips die op elkaar volgen wisselen met `knippen` in hetzelfde venster. Een andere maat of plek vraagt een inhoudelijke reden. Zie Vensters in `docs/visual-direction.md`.
 - De kaart speelt elk bericht na op de echte plek, met minstens twee animaties die op elkaar voortbouwen. De kaart vult altijd het hele scherm en er is bijna nooit stilstand. Een lopende nieuwsclip telt als beweging, een foto niet.
 - Claude kiest per zin zelf de visual die het nieuws het best vertelt, of bewust alleen de kaart, en legt de reden vast in `waarom`. De werkwijze staat in `docs/visuals.md`. Vraag de gebruiker niet om een vorm te kiezen. `src/ritme.ts` controleert dat vóór de render. Datzelfde geldt voor effecten, en geen effect is de gewone keuze. Ook de compositie kiest Claude zelf, met een reden. De keuze staat in het afleveringsbestand en de render kiest nooit iets.
@@ -148,6 +151,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `scripts/overzicht.ts` zet de berichten naast elkaar vóór de stem, met geschatte duur, en noemt wat er nog mist.
 - `src/vensters.ts` leest de maten, de vaste plek en de grenzen van het videovenster uit `config/format.json`, per versie van het format. `vensterloop` in `src/visuals/kaartruimte.ts` volgt het venster door de film.
 - `src/opening.ts` bevat de openingen, de soorten overgang en de rollen van de kaart. `src/regiemeting.ts` meet de regie en `scripts/regie.ts` toont haar, ook van twee films naast elkaar.
+- `src/kaart/schaal.ts` bevat de maatklassen van de voorwerpen, `src/uitspraken.ts` de regels voor uitspraakkaarten en `src/woordgroepen.ts` wat in de ondertitel bij elkaar blijft.
 - `src/objectcontrole.ts` keurt de voorwerpen op de kaart vóór de render: maat, vrij zicht, kanteling en varen over water.
 - `src/beeldverdeling.ts` meet per frame hoeveel echte video, foto, kaart en grafiek de kijker ziet. `scripts/beeldverdeling.ts` toont het.
 - `scripts/beeld.py` leest publicaties uit, maakt een blad met tijdcodes van een clip en legt beeld en toestemming vast in `public/beeld/<naam>/beeld.json`. `scripts/voorbereiden.ts` controleert dat vlak voor de render.
@@ -158,7 +162,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `src/kaart/verhaal.ts` bevat de animaties van het verhaaltemplate en `src/kaart/vormen.ts` de voorwerpen en gebouwen. `src/kaart/acties.ts` bevat de eerdere, zoals de lokval en het dartbord.
 - `src/geo/` bevat de geografische effecten die beide thema's delen: het schema en register in `soorten.ts`, de cijfers in `gegevens.ts`, het rekenwerk in `rekenen.ts`, het tekenen in `teken.ts` en de controle in `controle.ts`. `scripts/geoeffecten.ts` toont ze.
 - `src/geo/plaatsing.ts` geeft alle namen en getallen samen een vaste plek, met de letterbreedtes uit `src/lettermaten.json`. `src/themas/nos/labelcontrole.ts` keurt dat vóór de render en `scripts/labels.ts` laat het zien. `src/kaart/satellietzicht.ts` laat een satellietbeeld op tijd oplossen.
-- `src/visuals/` bevat de 36 visuals en de effecten die beide thema's delen. `scripts/visuals.ts` toont de visuals los in de proefbank en `scripts/effecten.ts` de effecten met echt materiaal. `scripts/composities.ts` toont de composities. `src/visuals/composities.ts` bevat alle plekken en maten en `src/visuals/kaartruimte.ts` controleert of de kaart zichtbaar blijft. `src/visuals/leesvenster.ts` rekent de leestijd en de wissel tussen berichten uit.
+- `src/visuals/` bevat de 37 visuals en de effecten die beide thema's delen. `scripts/visuals.ts` toont de visuals los in de proefbank en `scripts/effecten.ts` de effecten met echt materiaal. `scripts/composities.ts` toont de composities. `src/visuals/composities.ts` bevat alle plekken en maten en `src/visuals/kaartruimte.ts` controleert of de kaart zichtbaar blijft. `src/visuals/leesvenster.ts` rekent de leestijd en de wissel tussen berichten uit.
 - `src/lagen/Verhaal.tsx` bevat de ondertitel, het venster, de headline, het getal, het begin en het volgscherm van werkwijze 3.
 - `public/vlag/` bevat de vlaggen van alle landen, uit flag-icons met MIT-licentie.
 - `src/kaart/vlag.ts` tekent de uitrollende vlag en het front, `src/kaart/vlaggen.ts` bevat de vlaggen zelf. Wanneer een vlag past, staat in `docs/regie.md`.

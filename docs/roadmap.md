@@ -16,7 +16,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 
 | Fase | Onderwerp | Status op 1 januari 2027 |
 | --- | --- | --- |
-| 1 | Visualisatiebibliotheek | Gebouwd. 14 van de 36 vormen getest, waarvan 12 in een aflevering |
+| 1 | Visualisatiebibliotheek | Gebouwd. 15 van de 37 vormen getest, waarvan 13 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
@@ -163,6 +163,10 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** De kaart moet een onderscheidend deel van de serie worden en zelf nieuws vertellen, met herkenbare voorwerpen. Twee tot drie betekenisvolle animaties per bericht en acht tot twaalf per film als richtlijn. De rust, de vensters en het echte beeld van MVP 6 blijven.
   - **Wat er is gebouwd.** Het visuele plan vóór het zoeken naar beeld, drie niveaus, `bijschrift`, `kantel`, de meetlijn, de versperring met een rij auto's, vijf vormen, een stempel met de naam van de spreker en de controle op voorwerpen.
   - **Voor later.** De ontbrekende voorwerpen staan in `docs/kaartobjecten.md`. Bouw ze pas als een bericht ze nodig heeft.
+- **MVP 6.2, grafische verfijning. Gemaakt op 2 januari 2027.** Dezelfde week, als `2027-01-01-wereldweek-mvp6-2`, met versie 9 van het format. Het verslag staat in `docs/mvp6-2-verslag.md`.
+  - **Gekozen door de gebruiker.** De hoeveelheid en functie van de animaties uit MVP 6.1, met de schaal en rust van MVP 6. Geen zwart-witte uitspraakbalken, geen gestapelde verklaringen, één duidelijk punt om naar te kijken. Liefst 58 tot 65 procent echt beeld.
+  - **Wat er is gebouwd.** Drie maatklassen met een boven- en ondergrens, dunne randen en zachte schaduwen, de uitspraakkaart in drie vormen, compositie `kaartje`, de kijkvolgorde en ondertitels die getallen en namen bij elkaar houden.
+  - **Voor later.** Plaatsnamen van de kaart die vanzelf wijken voor een voorwerp, en een vorm voor verkeer dat fijner is dan een rij auto's.
 - **MVP 7, productie-efficiëntie. Gepland.** Minder productietijd en tokens, waar dat te meten is.
   - Minder herhaald bronnenonderzoek, geen dubbel werk en slimmer kiezen tussen een proefbeeld, een fragment en een volledige render.
   - Alleen bewezen knelpunten oplossen. De journalistieke en visuele kwaliteit blijft gelijk.

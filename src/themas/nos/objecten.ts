@@ -1,9 +1,9 @@
 import {kader, pad, type Doek, type Scherm} from '../../kaart/blok.ts';
 import {klem, toeval, verloop} from '../../kaart/geo.ts';
-import type {Laag, Penseel} from '../../kaart/penseel.ts';
+import {penseel as huidig, type Laag, type Penseel} from '../../kaart/penseel.ts';
 import {bol, bolHoog, projecteer} from '../../kaart/projectie.ts';
 import {inKm, km, kring, pluim, pxPerKm, schuif, tussenpunt, vuurbal, type Boog, type Bouw, type Stempel, type Sterren, type Zone} from '../../kaart/verhaal.ts';
-import {gebouwVlakken, teken3d} from '../../kaart/vormen.ts';
+import {gebouwVlakken, teken3d, zachteSchaduw} from '../../kaart/vormen.ts';
 import {BREED, FPS} from '../../maten.ts';
 import {kleuren, letter, raster} from './tokens.ts';
 
@@ -42,7 +42,8 @@ const boog = ({x, lens, f}: Laag, o: Boog) => {
   const grond = x.globalAlpha * weg(f, o.tot, 10);
   x.globalAlpha = grond;
   x.lineCap = 'butt';
-  for (const [dik, k] of [[12, 'rgba(255,255,255,.95)'], [6, tint]] as const) {
+  const dun = huidig.fijn ? 0.66 : 1;
+  for (const [dik, k] of [[12 * dun, 'rgba(255,255,255,.95)'], [6 * dun, tint]] as const) {
     x.beginPath();
     let open = false;
     for (let i = 0; i <= N; i++) {
@@ -57,11 +58,11 @@ const boog = ({x, lens, f}: Laag, o: Boog) => {
   }
   x.lineCap = 'round';
   const begin = punt(0);
-  if (begin) stip(x, begin, 9, tint);
+  if (begin) stip(x, begin, 9 * (huidig.fijn ? 0.8 : 1), tint);
   const [kop, na] = [punt(p), punt(Math.max(0, p - 0.03))];
   if (kop && na && p > 0.05) {
     const h = Math.atan2(kop[1] - na[1], kop[0] - na[0]);
-    const pijl = ([[8, 0], [-20, -15], [-20, 15]] as const).map(([a, b]): Scherm => [kop[0] + a * Math.cos(h) - b * Math.sin(h), kop[1] + a * Math.sin(h) + b * Math.cos(h)]);
+    const pijl = ([[8, 0], [-20, -15], [-20, 15]].map((q) => q.map((n) => n * (huidig.fijn ? 0.78 : 1))) as [number, number][]).map(([a, b]): Scherm => [kop[0] + a * Math.cos(h) - b * Math.sin(h), kop[1] + a * Math.sin(h) + b * Math.cos(h)]);
     pad(x, pijl);
     x.strokeStyle = '#FFFFFF';
     x.lineWidth = 6;
@@ -72,11 +73,11 @@ const boog = ({x, lens, f}: Laag, o: Boog) => {
   if (!stuk && p >= 1) for (let k = 0; k < 3; k++) {
     const q = (f / 46 + k / 3) % 1;
     const s = q > 0.06 && q < 0.92 ? punt(q) : null;
-    if (s) stip(x, s, 7, tint);
+    if (s) stip(x, s, huidig.fijn ? 5 : 7, tint);
   }
   const m = stuk ? punt(0.5) : null;
   if (m) {
-    const r = 30 * verloop(f, o.breekVan, o.breekVan + 7);
+    const r = (huidig.fijn ? 25 : 30) * verloop(f, o.breekVan, o.breekVan + 7);
     x.beginPath();
     x.arc(...m, r, 0, 7);
     x.fillStyle = '#FFFFFF';
@@ -201,10 +202,11 @@ const bouwsel = ({x, lens, f}: Laag, o: Bouw) => {
   x.globalAlpha = klem((f - o.van) / 5) * weg(f, o.tot);
   const k = kader(lens, o.plaats, (o.richting * Math.PI) / 180, maat);
   const px = o.maat * BREED;
+  if (huidig.fijn) zachteSchaduw(x, gebouwVlakken(o.vorm, k, Math.max(0.02, op)), px, 'grond');
   const g = x.createRadialGradient(s[0] + 8, s[1] + 10, px * 0.2, s[0] + 8, s[1] + 10, px * 0.8);
   g.addColorStop(0, 'rgba(32,44,56,.3)');
   g.addColorStop(1, 'rgba(32,44,56,0)');
-  x.fillStyle = g;
+  x.fillStyle = huidig.fijn ? 'transparent' : g;
   x.save();
   x.translate(0, s[1] * 0.45);
   x.scale(1, 0.55);
@@ -311,3 +313,5 @@ export const penseel: Penseel = {
   rook: [['96,104,112', 0.6], ['206,211,216', 0.7]],
   eigen: {boog, zone, bouwsel, stempel, sterren, /* De vlag zelf staat bij de landnaam, het land krijgt kleur in de kaartlaag. */ vlag: () => {}},
 };
+/** Vanaf versie 9 van het format. Een haarlijn en een zachte schaduw in plaats van een dikke witte rand, zodat een voorwerp op de kaart staat en er niet op geplakt is. */
+export const penseelFijn: Penseel = {...penseel, fijn: true, rand: [[5.2, 'rgba(255,255,255,.55)'], [2.2, 'rgba(38,46,56,.62)']]};

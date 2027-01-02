@@ -24,8 +24,8 @@ const maak = (v: object) => visualSchema.parse({...vast, ...v}) as Visual;
 const van = (s: Soort) => VOORBEELDEN.find((v) => v.soort === s)!;
 const tijdlijn = JSON.parse(readFileSync(`opname/${NAAM}/tijdlijn.json`, 'utf8')) as Tijdlijn;
 
-test('het register heeft de 36 ontwerpen, elk met een nummer, een gebruik en een voorbeeld', () => {
-  assert.deepEqual(SOORTEN.map((s) => REGISTER[s].nr).sort((a, b) => a - b), Array.from({length: 36}, (_, i) => i + 1));
+test('het register heeft de 37 ontwerpen, elk met een nummer, een gebruik en een voorbeeld', () => {
+  assert.deepEqual(SOORTEN.map((s) => REGISTER[s].nr).sort((a, b) => a - b), Array.from({length: 37}, (_, i) => i + 1));
   for (const s of SOORTEN) assert.ok(REGISTER[s].gebruik && REGISTER[s].nodig && van(s), s);
   const tekening = readFileSync('src/visuals/Visuals.tsx', 'utf8');
   const uitleg = readFileSync('docs/visuals.md', 'utf8');

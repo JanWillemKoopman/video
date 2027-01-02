@@ -4,6 +4,7 @@ import {controleerGeo, type Uitslag} from '../src/geo/controle.ts';
 import {landVorm, type Bestanden} from '../src/geo/plan.ts';
 import {maakAtlas, type Atlas} from '../src/kaart/atlas.ts';
 import {keurVoorwerpen} from '../src/objectcontrole.ts';
+import {keurUitspraken} from '../src/uitspraken.ts';
 import type {Beelden} from '../src/visuals/kaartruimte.ts';
 import type {Vak} from '../src/visuals/stijl.ts';
 
@@ -21,5 +22,6 @@ export const keurKaart = (naam: string, a: Aflevering, t: Tijdlijn, vak: Vak, be
   const atlas = leesAtlas();
   const schepen = a.scenes.some((s) => s.objecten.some((o) => 'vorm' in o && (o.vorm === 'schip' || o.vorm === 'tanker')));
   const los = keurVoorwerpen(a, t, vak, beelden, schepen ? Object.keys(atlas.fijn.vlak).flatMap((c) => landVorm(atlas, c)?.ringen ?? []) : []);
-  return {fouten: [...uit.fouten, ...los.fouten], vragen: [...uit.vragen, ...los.vragen]};
+  const zegt = keurUitspraken(a, t);
+  return {fouten: [...uit.fouten, ...los.fouten, ...zegt.fouten], vragen: [...uit.vragen, ...los.vragen, ...zegt.vragen]};
 };

@@ -5,6 +5,7 @@ import {maakCamerapad} from './kaart/camera.ts';
 import {bol, maakLens, projecteer} from './kaart/projectie.ts';
 import {FPS} from './maten.ts';
 import {bezetting, type Beelden} from './visuals/kaartruimte.ts';
+import {keurMaat, type Schaal} from './kaart/schaal.ts';
 import type {Vak} from './visuals/stijl.ts';
 
 /**
@@ -12,7 +13,7 @@ import type {Vak} from './visuals/stijl.ts';
  * van venster en ondertitel, schuin genoeg om te herkennen en niet te veel tegelijk. Of het ook mooi en duidelijk is, zie je alleen
  * op het beeld zelf. De grenzen staan bij `kaart` in config/format.json.
  */
-type Kaartmaat = {perBericht: [number, number]; perFilm: [number, number]; voorwerp: number; kleinst: number; zichtbaar: number; kantel: [number, number]};
+type Kaartmaat = {perBericht: [number, number]; perFilm: [number, number]; voorwerp: number; kleinst: number; zichtbaar: number; kantel: [number, number]; /** Vanaf versie 9: dunne randen en zachte schaduwen. */ fijn?: boolean; /** Vanaf versie 9: drie klassen voor de grootte, zie src/kaart/schaal.ts. */ schaal?: Schaal};
 export const kaartmaten = (formaat?: number) => (formaatVan(formaat) as {kaart?: Kaartmaat} | undefined)?.kaart;
 export type Voorwerp = {bericht: string; naam: string; vorm: string; aantal: number; maat: number; van: number; tot: number; beweegt: boolean; plekken: Plek[]; /** Rijdt, vaart of staat op de grond, dus van recht boven slecht te herkennen. */ grond: boolean; schip: boolean; /** Alleen bij een aanval: zover kan een inslag van de plek liggen, als deel van de schermbreedte, en het moment. */ mis?: number; raak?: number};
 const LUCHT = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket'];
@@ -49,7 +50,11 @@ export const keurVoorwerpen = (a: Aflevering, t: Tijdlijn, vak: Vak, beelden: Be
   for (const v of rij) {
     const naam = `${v.bericht}: ${v.naam}`;
     const px = Math.round(v.maat * 360);
-    if (v.maat < k.kleinst) uit.fouten.push(`${naam} is ${px} van 360 pixels breed op een telefoon. Dat is te klein om te herkennen, maak hem minstens ${k.voorwerp}.`);
+    if (k.schaal) {
+      const q = keurMaat(v.vorm, v.aantal, v.maat, k.schaal);
+      if (q.fout) uit.fouten.push(`${naam} ${q.fout}`);
+      if (q.vraag) uit.vragen.push(`${naam} ${q.vraag}`);
+    } else if (v.maat < k.kleinst) uit.fouten.push(`${naam} is ${px} van 360 pixels breed op een telefoon. Dat is te klein om te herkennen, maak hem minstens ${k.voorwerp}.`);
     else if (v.maat < k.voorwerp) uit.vragen.push(`${naam} is ${px} van 360 pixels breed op een telefoon. Bekijk of je hem herkent, gewoon is minstens ${k.voorwerp}.`);
     if (v.schip) for (const p of v.plekken) if (ringen.some((r) => ligtIn(p, [r]))) uit.fouten.push(`${naam} vaart over land bij ${p.map((x) => x.toFixed(1)).join(', ')}.`);
     // Een voorwerp is zo groot als het scherm breed is. Verschijnt het terwijl de camera nog van ver komt, dan hangt het reusachtig over de bol.

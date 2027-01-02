@@ -9,7 +9,7 @@ import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {RAND} from '../../kaart/satellietzicht.ts';
 import {Geluid} from '../../lagen/Geluid.tsx';
 import {FPS} from '../../maten.ts';
-import {ENKEL, maakOndertitels} from '../../ondertitels.ts';
+import {knipVoor, maakOndertitels} from '../../ondertitels.ts';
 import {KaartEffecten} from '../../visuals/Effecten.tsx';
 import {OpKaart} from '../../visuals/OpKaart.tsx';
 import {maakVisuals} from '../../visuals/plan.ts';
@@ -23,7 +23,8 @@ import {Begin, Ondertitels, Outro, Serietitel, Slot, Teken, Weekpunten, Zones} f
 import {bezetTot, DIRECT} from '../../wissel.ts';
 import {openingVan, weekpunten} from '../../opening.ts';
 import {maakNadruk} from './nadruk.ts';
-import {penseel} from './objecten.ts';
+import {penseel, penseelFijn} from './objecten.ts';
+import {kaartmaten} from '../../objectcontrole.ts';
 import {kleuren, letter, visualstijl} from './tokens.ts';
 
 /** Zegt zolang het duurt dat een beweging op de kaart uitleg is en geen vastgelegde gebeurtenis. */
@@ -38,11 +39,12 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
   const metGeo = heeftGeo(plan.scenes);
+  const stift = kaartmaten(aflevering.formaat)?.fijn ? penseelFijn : penseel;
   const {nadruk, visuals, labels, geoplan, ondertitels, accent} = useMemo(() => {
     const visuals = maakVisuals(plan, true);
     const nadruk = maakNadruk(aflevering, plan, atlas, visuals);
     return {
-      nadruk, visuals, ...planLabels(aflevering, plan, atlas, nadruk, visuals, geo), ondertitels: maakOndertitels(tijdlijn, ENKEL),
+      nadruk, visuals, ...planLabels(aflevering, plan, atlas, nadruk, visuals, geo), ondertitels: maakOndertitels(tijdlijn, knipVoor(aflevering.formaat, aflevering.taal, 1)),
       accent: new Set(plan.woorden.flatMap((g) => g.woorden.filter((w) => w.accent).map((w) => w.van))),
     };
   }, [aflevering, tijdlijn, plan, atlas, geo]);
@@ -57,8 +59,8 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {titel && <Serietitel naam={intro.naam} regel={intro.regel} van={f < titelTot ? 0 : plan.volgVan} tot={f < titelTot ? titelTot : Infinity} zacht={!!opening} />}
       {!kaal && <><Kaart lens={lens} atlas={atlas} nadruk={nadruk} ringenVan={outro ? Infinity : plan.volgVan + 6} open={titel} />
       {lagen.length > 0 && <Grondlaag lens={lens} lagen={lagen} grond={grond} rand={samenGeplaatst(aflevering) ? RAND : undefined} />}
-      {metGeo && <GeoKaart levend={!!aflevering.cameravoering} scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={penseel} />}
-      <Kaartobjecten lens={lens} objecten={objecten} stijl={penseel} />
+      {metGeo && <GeoKaart levend={!!aflevering.cameravoering} scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} penseel={stift} />}
+      <Kaartobjecten lens={lens} objecten={objecten} stijl={stift} />
       </>}
       {!kaal && <KaartEffecten scenes={plan.scenes} lens={lens} stijl={visualstijl} />}
       <OpKaart rij={visuals} lens={lens} stijl={visualstijl} />

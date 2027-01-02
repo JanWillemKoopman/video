@@ -111,7 +111,13 @@ else:
         blokken = [b for b, t in zip(blokken, tijden) if t[0] >= zinnen[0]["begin"] - 0.06]
     tekst = " ".join(" ".join(b.split("\n")[2:]) for b in blokken)
     gesproken = ([] if fragment else tijdlijn.get("intro", {}).get("zinnen", [])) + zinnen
-    toets(tekst == " ".join(z["tekst"] for z in gesproken), "ondertitels bevatten exact de uitgesproken tekst")
+    # Vanaf versie 9 van het format staat een uitgesproken getal in cijfers. Alle andere woorden moeten nog steeds precies kloppen.
+    cijfers = (formaat(aflevering) or {}).get("woordgroepen")
+    verwacht = " ".join(z["tekst"] for z in gesproken)
+    if cijfers:
+        code = "import {inCijfers} from './src/woordgroepen.ts'; import {readFileSync} from 'node:fs'; console.log(readFileSync(0, 'utf8').trim().split('\\n').map((z) => inCijfers(z.split(' ').map((woord) => ({woord, begin: 0, eind: 1}))).map((w) => w.woord).join(' ')).join(' '));"
+        verwacht = subprocess.run(["node", "--input-type=module", "-e", code], input="\n".join(z["tekst"] for z in gesproken), capture_output=True, text=True, check=True).stdout.strip()
+    toets(tekst == verwacht, "ondertitels bevatten exact de uitgesproken tekst" + (", met getallen in cijfers" if cijfers else ""))
     bronnen = (uit / f"{bestand}-bronnen.md").read_text(encoding="utf-8")
     toets(len(re.findall(r"\]\(https://", bronnen)) >= (1 if fragment else 3) or aflevering["soort"] == "demo", "bronnenlijst met directe links aanwezig" if aflevering["soort"] != "demo" else "demo zonder nieuws, dus zonder bronnen")
     if "afsluiting" in aflevering and not fragment and not standaard:

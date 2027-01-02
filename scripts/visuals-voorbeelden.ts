@@ -46,6 +46,7 @@ export const VOORBEELDEN: Voorbeeld[] = [
   {soort: 'audio', beeld: 'geluid', spreker: 'Speaker name', toelichting: 'Phone interview, 30 Dec', transcript: 'Last week, a Russian missile flew into Finland', bronGeluid: {volume: 0.8, onderStem: 0.15}, bron: 'Own computer voice'},
   {soort: 'score', wedstrijd: 'Cup final', status: 'Final score', thuis: {naam: 'Home team', kort: 'HOM', punten: 2}, uit: {naam: 'Away team', kort: 'AWY', punten: 1}, bron},
   {soort: 'feitencheck', bewering: 'Prices have doubled in one year', markeer: 'doubled', wie: 'Name of speaker', oordeel: 'False', cijfer: '+18%', bewijs: 'Prices rose from 100 to 118 in that year.', bron, url},
+  {soort: 'uitspraak', vorm: 'instantie', tekst: 'Example statement in one short line', naam: 'Example ministry', rol: 'Statement', vlag: 'nl', bron, url},
   {soort: 'scenario', titel: 'What happens after the vote?', moment: 'Vote', takken: [{voorwaarde: 'Yes', gevolg: 'Work can start'}, {voorwaarde: 'No', gevolg: 'A new plan'}], onzeker: 'The date is not known', bron},
 ];
 
@@ -88,5 +89,8 @@ export const RANDGEVALLEN: Voorbeeld[] = [
   {soort: 'mijlpaal', titel: 'Goal passed', eenheid: 'tickets', nu: 112000, doel: 100000, maat: geen, peildatum: '2026-12-30', bron},
   {soort: 'score', wedstrijd: 'Second leg', status: 'After penalties', thuis: {naam: 'Sparta Rotterdam', kort: 'SPA', punten: 10}, uit: {naam: 'NEC', kort: 'NEC', punten: 10}, extra: '4–3 on penalties', bron},
   {soort: 'feitencheck', bewering: 'Everyone in the Netherlands will lose their student grant next year, without exception', wie: 'Post on X', oordeel: 'Not proven', bewijs: 'No plan or draft law says this. The ministry says the rules stay the same, but the budget talks have yet to start.', bron, url},
+  {soort: 'uitspraak', vorm: 'citaat', tekst: 'This is the longest example quote that still fits on one small card.', naam: 'A. Very Long Example Name', rol: 'Example role with a long description', bron, url},
+  {soort: 'uitspraak', vorm: 'standpunt', tekst: 'Wants the plan to wait until spring', naam: 'Example Person', rol: 'Party leader', bron, url},
+  {soort: 'uitspraak', vorm: 'instantie', tekst: 'The example report reached no conclusion', naam: 'ABC', rol: 'Assessment', via: 'Reported by media, citing officials', bron, url},
   {soort: 'scenario', titel: 'If the truce breaks', moment: 'Thursday, 22:01', takken: [{voorwaarde: 'Truce holds', gevolg: 'More prisoners go home'}, {voorwaarde: 'Attack', gevolg: 'Talks stop again'}], onzeker: 'Neither side has said what happens next', bron},
 ];

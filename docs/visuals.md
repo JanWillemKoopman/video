@@ -1,6 +1,6 @@
 # Visuals boven de kaart
 
-De kaart is de achtergrond van de hele film. Daarboven staat één hoofdvisual tegelijk, gekozen uit 36 vormen. Hooguit één tweede visual staat ernaast of eroverheen als hij bij de eerste hoort. Waar en hoe groot ze staan, bepaalt de compositie uit `docs/compositions.md`. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
+De kaart is de achtergrond van de hele film. Daarboven staat één hoofdvisual tegelijk, gekozen uit 37 vormen. Hooguit één tweede visual staat ernaast of eroverheen als hij bij de eerste hoort. Waar en hoe groot ze staan, bepaalt de compositie uit `docs/compositions.md`. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
 
 ## Zo kies je
 
@@ -20,7 +20,7 @@ Ga per zin deze vragen af en stop bij de eerste die beslist. Begin bij de inhoud
 | Er gebeurde iets en er is beeld van | `video`, anders `foto` | Echt beeld van de gebeurtenis gaat voor elke andere vorm |
 | Iemand komt in het verhaal | `portret` | Alleen de persoon over wie de stem het op dat moment heeft |
 | Twee mensen staan tegenover elkaar | `duo` | Alleen als ze echt tegenover elkaar staan |
-| Iemand zegt iets dat het verhaal verandert | `quote` | Letterlijk, met bron. Een bericht op sociale media zelf wordt `post` |
+| Iemand zegt iets dat het verhaal verandert | `uitspraak` in de weekaflevering, anders `quote` | Letterlijk, met bron, zie Uitspraken. Spreekt hij zelf in een clip, dan is die clip de uitspraak. Een bericht op sociale media zelf wordt `post` |
 | Een bron onthult, twijfelt of spreekt tegen | `artikel` | Zijn het er meer, dan `bronnen` |
 | Een wet, rapport of vonnis bepaalt het | `document` | Een letterlijke passage met pagina |
 | Een naam of begrip dat de stem niet uitlegt | `kop` | Hooguit vier woorden |
@@ -65,12 +65,38 @@ De kijker ziet het verschil tussen een feit en iets anders.
 
 | Het is | Zo zet je het neer |
 | --- | --- |
-| Een letterlijk citaat | `quote`, met aanhalingstekens |
+| Een letterlijk citaat | `uitspraak` met `"vorm": "citaat"`, of `quote` met aanhalingstekens |
+| Een standpunt in onze woorden | `uitspraak` met `"vorm": "standpunt"`. In beeld staat In our words |
+| Wat een leger, ministerie of dienst meldt | `uitspraak` met `"vorm": "instantie"`, met `via` als het langs een omweg naar buiten kwam |
 | Een citaat dat wij vertaalden | `"vorm": "vertaald"` met `uitTaal`. In beeld staat Translated from |
 | Een samenvatting van wat iemand zei | `"vorm": "parafrase"`. Zonder aanhalingstekens en met In our words |
 | Een prognose, schatting, bewering van één partij of voorlopig cijfer | `aard` met `Forecast`, `Estimate`, `Claim` of `Preliminary` |
 | Onze eigen samenvatting of duiding | `aard` met `Our summary` |
 | Een vastgesteld feit | Geen label, wel de bron |
+
+### Uitspraken
+
+Wat iemand zegt, staat op een uitspraakkaart (`uitspraak`) in compositie `kaartje`: wit, ruim de helft van het scherm breed, met de kaart ernaast. Nooit in een stempel. De render stopt daarop vanaf versie 9 van het format.
+
+| `vorm` | Voor | Herkenbaar aan |
+| --- | --- | --- |
+| `citaat` | Letterlijke woorden van een persoon, nagelezen in clip, transcript of artikel | Rood aanhalingsteken, vette letter, portret |
+| `standpunt` | Wat een persoon vindt, in onze woorden | Blauwe lijn, In our words, geen aanhalingstekens |
+| `instantie` | Een leger, ministerie, dienst of organisatie | Blauwe lijn, vlag of letters in plaats van een gezicht |
+
+- **Eén tegelijk.** Meer partijen komen na elkaar op dezelfde plek, of alleen de belangrijkste krijgt een kaart en de stem doet de rest. Meer dan twee per bericht is te veel.
+- **Spreekt iemand zelf, dan is de clip genoeg.** De kaart is weg vóór hij begint. Een kaart kan hem wel aankondigen.
+- **Iedere kant krijgt gewicht.** Krijgt de een een kaart, laat de ander dan ook zien, met een kaart, een clip of een handeling op de kaart. Gebruik voor twee partijen dezelfde vorm.
+- **Zet geen twee cijfers tegenover elkaar die iets anders meten**, zoals doden en schendingen.
+- `tekst` is één gedachte in hooguit drie regels, zonder hoofdletters als nadruk. Kort een citaat alleen in als de betekenis blijft.
+- `portret` is `vrijstaand` als de uitknip schoon is, dat is de eerste keuze. Anders `rond`. Neem het portret uit een clip die al in de film zit: `beeld.py kandidaat --soort foto`, daarna `beeld.py vrijstaand`, en bekijk de randen. Bron en toestemming liggen dan vast zoals bij elk beeld.
+- Laat de kaart staan tot hij gelezen is en niet langer. Kies `plek` zo dat hij niets op de kaart bedekt dat nu telt.
+
+```json
+{"soort": "uitspraak", "vorm": "instantie", "bij": "CIA's", "tot": "Cuba says", "tekst": "Cuban-made drones couldn't reach the US", "naam": "CIA",
+ "rol": "Intelligence assessment", "via": "Reported by US media, citing officials", "bron": "Source: CBS News, BBC", "url": "https://...",
+ "compositie": {"vorm": "kaartje", "plek": "linksonder", "waarom": "Smal genoeg om de kaart ernaast te laten doorvertellen"}, "waarom": "..."}
+```
 
 ### Voorbeeld van een keuze
 
@@ -83,7 +109,7 @@ Uit `2026-12-30-dag-v2`, over de laatste betaling uit het herstelfonds.
 | In Italy, it helped build railways | `foto` | `foto` | Echt beeld van de tunnel. Op de kaart rijdt de trein |
 | Paying it back takes until twenty fifty-eight | `kerncijfer`, `deadline`, `tijdlijn` | `tijdlijn` | Het jaartal zegt pas iets naast het begin in 2020 |
 
-## De 36 vormen
+## De 37 vormen
 
 De kolom Nodig is verplicht, het schema in `src/visuals/soorten.ts` dwingt het af. De laatste kolom zegt of de vorm voortkomt uit iets wat er al was.
 
@@ -125,6 +151,7 @@ De kolom Nodig is verplicht, het schema in `src/visuals/soorten.ts` dwingt het a
 | 34 | `score` | Score | een wedstrijduitslag | teams, stand en status | `versus` | Nieuw |
 | 35 | `feitencheck` | Feitencheck | een controleerbare bewering toetsen | bewering, bewijs, oordeel en bron | `artikel` | Nieuw |
 | 36 | `scenario` | Scenario's | wat er kan gebeuren na een beslissing | beslismoment, voorwaarden en gevolgen | `kop` | Nieuw |
+| 37 | `uitspraak` | Uitspraakkaart | wat één persoon of instantie zegt, compact naast de kaart | tekst, naam en bron, bij een persoon ook een portret | `kaart` | MVP 6.2 |
 
 ### Grenzen, instellingen en teststatus
 
@@ -175,6 +202,7 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 | 34 | score | de wedstrijd nog bezig is zonder tijd erbij | `extra` | geen | voorbeelddata |
 | 35 | feitencheck | je het bewijs niet zelf hebt gelezen | `cijfer`, `markeer` | tekst | voorbeelddata |
 | 36 | scenario | een gevolg onze eigen verwachting is | geen | geen | voorbeelddata |
+| 37 | uitspraak | de spreker zelf in beeld spreekt | `vorm`, `portret`, `vlag`, `via` | geen | aflevering, `standpunt` en `rond` met echt materiaal |
 
 ## In het afleveringsbestand
 

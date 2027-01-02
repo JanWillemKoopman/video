@@ -37,11 +37,11 @@ test('sneden wisselen het beeld zonder gat en zonder dubbel frame', () => {
   for (let i = 1; i < rij.length; i++) assert.equal(rij[i].van, rij[i - 1].tot);
 });
 
-test('een venster met sneden houdt zijn plek en heeft hooguit drie sneden', () => {
+test('een venster met sneden houdt zijn plek en heeft hooguit vier sneden', () => {
   const v = {soort: 'video', beeld: 'a', bij: 'begin', titel: 'Een', waarom: 'Een reden die lang genoeg is voor de test'};
   const knip = (n: number) => Array.from({length: n}, (_, i) => ({bij: `w${i}`, beeld: `b${i}`, titel: 'Twee'}));
   assert.deepEqual(beeldenVan(visualSchema.parse({...v, knippen: knip(2)})).map((b) => b.beeld), ['a', 'b0', 'b1']);
-  assert.throws(() => visualSchema.parse({...v, knippen: knip(4)}));
+  assert.throws(() => visualSchema.parse({...v, knippen: knip(5)}));
   assert.throws(() => visualSchema.parse({...v, knippen: []}));
 });
 

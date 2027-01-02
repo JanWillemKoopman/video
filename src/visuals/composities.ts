@@ -11,11 +11,11 @@ import {MAATNAMEN, PLEKNAMEN, vensterregels, type Venstermaat, type Vensterplek}
  * de compositie. Een visual met `samen` schuift aan in het tweede vak van diezelfde compositie.
  * Wanneer welke compositie past, staat in docs/compositions.md.
  */
-export const VORMNAMEN = ['laag', 'groot', 'midden', 'links', 'rechts', 'held', 'portretcitaat', 'tweetal', 'detail', 'stapel', 'voorwerp', 'compact', 'staand', 'venster'] as const;
+export const VORMNAMEN = ['laag', 'groot', 'midden', 'links', 'rechts', 'held', 'portretcitaat', 'tweetal', 'detail', 'stapel', 'voorwerp', 'compact', 'staand', 'venster', 'kaartje'] as const;
 export type Vorm = (typeof VORMNAMEN)[number];
 const venstervelden = {
   maat: z.enum(MAATNAMEN).optional().describe('alleen bij venster: hoe groot. De maten en de gewone keuze staan in config/format.json. Gaat over schermruimte en niet over hoe lang de video te zien is'),
-  plek: z.enum(PLEKNAMEN).optional().describe('alleen bij venster: waar. Zonder waarde de vaste plek uit config/format.json'),
+  plek: z.enum(PLEKNAMEN).optional().describe('bij venster en kaartje: waar. Zonder waarde de vaste plek uit config/format.json'),
 };
 const moment = z.string().min(1).describe('gesproken woord of woordgroep');
 const spiegel = z.boolean().default(false).describe('links en rechts omgedraaid, bijvoorbeeld als het onderwerp op de kaart aan de andere kant ligt');
@@ -30,7 +30,7 @@ export type Compositie = z.infer<typeof compositieSchema>;
 
 /** Hoe een soort zich gedraagt als hij een andere maat krijgt. */
 type Aard = 'beeld' | 'mens' | 'tekst' | 'grafiek' | 'voorwerp';
-export const aardVan = (s: Soort): Aard => s === 'foto' || s === 'video' ? 'beeld' : s === 'portret' || s === 'duo' ? 'mens' : s === 'object' ? 'voorwerp' : ['quote', 'post', 'artikel', 'document', 'kerncijfer', 'kop'].includes(s) ? 'tekst' : 'grafiek';
+export const aardVan = (s: Soort): Aard => s === 'foto' || s === 'video' ? 'beeld' : s === 'portret' || s === 'duo' ? 'mens' : s === 'object' ? 'voorwerp' : ['quote', 'post', 'artikel', 'document', 'kerncijfer', 'kop', 'uitspraak'].includes(s) ? 'tekst' : 'grafiek';
 
 /** Een plek in beeldpixels. `ax` en `ay` zeggen welk punt van de visual op x en y ligt, van 0 (links of boven) naar 1. */
 type Plek = {x: number; ax: number; y: number; ay: number; breed: number; hoog: number; /** De titel van een foto staat bovenin, omdat onderin iets anders komt. */ boven?: boolean};
@@ -72,7 +72,12 @@ export const COMPOSITIES: Record<Vorm, Regel> = {
   // De maat en de plek komen uit de stap zelf, zie vensterIn.
   venster: {nr: 'C15', naam: 'News window', gebruik: 'nieuwsbeeld naast een kaart die meevertelt, in vier maten en op vijf plekken', mijd: 'er geen echt beeld in staat', hoofd: ['beeld'], tweede: [], terugval: 'laag',
     plek: (v) => ({x: 540, ax: 0.5, y: v.onder, ay: 1, breed: 702, hoog: 394})},
+  // Smal genoeg om de kaart ernaast te laten doorvertellen. De plek komt uit de stap zelf.
+  kaartje: {nr: 'C16', naam: 'Side card', gebruik: 'wat iemand zegt of één verhouding, terwijl de kaart ernaast doorvertelt', mijd: 'de spreker zelf in beeld is', hoofd: ['tekst', 'grafiek'], tweede: [], terugval: 'laag',
+    plek: (v) => ({x: 540, ax: 0.5, y: v.onder, ay: 1, breed: KAARTJE, hoog: 420})},
 };
+/** Breedte van een uitspraakkaart in beeldpixels, ruim de helft van het scherm. */
+const KAARTJE = 590;
 /** Zoveel pixels blijven er vrij naast een venster dat tegen de rand staat. Rechts iets meer, want daar staan de knoppen van de apps. */
 const ZIJ = {links: 40, rechts: 1000};
 /** Zoveel hoger hangt een venster naast de kaart. */
@@ -129,6 +134,12 @@ export const standIn = (t: Te, {vorm, spiegel: omgedraaid, onder = 230, maat, pl
     const q = vensterIn(vak, w ? w.breedte / w.hoogte : 1.6, maat, plek, formaat);
     return {x: q.x, ax: q.ax, y: q.y, ay: q.ay, w: q.b / k0, h: q.h / k0, k: k0, label: 0, naam: vak.links, balk: q.balk / k0};
   }
+  if (vorm === 'kaartje') {
+    const hier = plek ?? 'middenonder';
+    const ax = hier.startsWith('links') ? 0 : hier.startsWith('rechts') ? 1 : 0.5;
+    const w = p.breed / k0;
+    return {x: [vak.links, 540, rechts(vak)][ax * 2], ax, y: vak.onder - (hier === 'links' || hier === 'rechts' ? HOGER : 0), ay: 1, w, h: schatHoog(t.v, w), k: k0, label: 0, naam: vak.links, balk: 0};
+  }
   let [w, h, k] = [p.breed / k0, p.hoog / k0, k0];
   // Een foto mag onder de kaart doorlopen, tekst niet. Die krijgt een smalle strook lucht.
   const ruimte = vorm === 'stapel' && rol === 'hoofd' ? onder * k0 + (aard === 'beeld' ? -OVERLAP : 24) : 0;
@@ -182,6 +193,7 @@ const HOOG: Partial<Record<Soort, number>> = {bronnen: 215, tijdlijn: 265, groei
 export const schatHoog = (v: Visual, w: number): number => {
   const regels = (t: string, maat: number) => Math.ceil((t.length * maat * 0.53) / (w - 38)) * maat * 1.18;
   if (v.soort === 'quote') return 130 + regels(v.citaat, v.citaat.length > 90 ? 24 : 28);
+  if (v.soort === 'uitspraak') return v.portret === 'vrijstaand' && v.beeld ? 190 : 118 + regels(v.tekst, 24) + (v.via ? 20 : 0) + (v.vorm === 'standpunt' ? 22 : 0);
   if (v.soort === 'post') return 128 + regels(v.bericht, v.bericht.length > 90 ? 19 : 22);
   if (v.soort === 'artikel') return 88 + regels(v.kop, v.kop.length > 95 ? 24 : 28);
   if (v.soort === 'document') return 150 + regels(v.passage, 22);
@@ -190,7 +202,7 @@ export const schatHoog = (v: Visual, w: number): number => {
 };
 
 /** De composities waarin een soort kan staan, voor de controle en als hulp bij het kiezen. */
-export const passend = (s: Soort, rol: Baan['rol'] = 'hoofd'): Vorm[] => VORMNAMEN.filter((n) => COMPOSITIES[n][rol].includes(aardVan(s)) && !(s === 'duo' && (rol === 'tweede' || !['laag', 'tweetal'].includes(n))));
+export const passend = (s: Soort, rol: Baan['rol'] = 'hoofd'): Vorm[] => VORMNAMEN.filter((n) => COMPOSITIES[n][rol].includes(aardVan(s)) && (s === 'uitspraak' ? n === 'kaartje' : n !== 'kaartje' || s === 'aandeel') && !(s === 'duo' && (rol === 'tweede' || !['laag', 'tweetal'].includes(n))));
 /** Klopt de compositie van deze visual met wat hij is? */
 export const keurCompositie = (v: Visual): string[] => {
   const c = v.compositie;
@@ -199,7 +211,7 @@ export const keurCompositie = (v: Visual): string[] => {
   if (v.samen) uit.push('een visual met samen volgt de compositie van de hoofdvisual en heeft er zelf geen');
   if (('groot' in v && v.groot) || ('bijschrift' in v && v.bijschrift)) uit.push('groot en bijschrift horen bij de oude vaste plek. Kies een compositie, en zet uitleg in een tweede visual');
   if (v.soort === 'quote' && v.beeld) uit.push('zet bij een compositie het portret en het citaat als twee visuals neer, met samen op het citaat');
-  for (const x of [c, ...c.dan]) if (x.vorm === 'venster' ? x.spiegel : x.maat || x.plek) uit.push('compositie venster heeft nooit spiegel. Andere composities hebben geen maat of plek');
+  for (const x of [c, ...c.dan]) if (x.vorm === 'venster' ? x.spiegel : x.maat || (x.plek && x.vorm !== 'kaartje') || (x.vorm === 'kaartje' && x.spiegel)) uit.push('compositie venster en kaartje hebben nooit spiegel. Alleen venster heeft een maat, en alleen die twee hebben een plek');
   const vormen = [c.vorm, ...c.dan.map((d) => d.vorm)];
   for (const n of new Set(vormen)) if (!passend(v.soort).includes(n)) uit.push(`${v.soort} kan niet in compositie ${n}. Kies uit ${passend(v.soort).join(', ')}`);
   if (!uit.length && aardVan(v.soort) === 'tekst') {

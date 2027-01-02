@@ -43,7 +43,7 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 
 ## Het tweede beeld
 
-Boven de kaart verschijnt een visual, het liefst echte video en anders een foto, citaat, getal of grafiek. Er zijn 36 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`. Hoe je daarbinnen de aandacht stuurt, staat in `docs/effects.md`.
+Boven de kaart verschijnt een visual, het liefst echte video en anders een foto, citaat, getal of grafiek. Er zijn 37 vormen. Hoe je per zin kiest en welke gegevens nodig zijn, staat in `docs/visuals.md`. Hoe je daarbinnen de aandacht stuurt, staat in `docs/effects.md`.
 
 - De kaart blijft altijd rondom zichtbaar. Er is nooit een vlak over de volle breedte of onderkant.
 - Tel nooit een selectie op tot een grafiek. Drie landen noemen betekent niet dat er drie tegen zijn.
@@ -84,7 +84,7 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 ## De tekst
 
-- Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Zo breekt de ondertitel een getal nooit in tweeën.
+- Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Getallen vanaf tien zet de ondertitel zelf in cijfers, en getallen, namen, datums en ontkenningen houdt hij bij elkaar, zie Ondertitel in `docs/regie.md`.
 - Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
 - 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 150 tot 180 woorden van de nieuwslezer, 35 tot 55 per stuk, met uitspraken van betrokkenen er los bij. Films met 152 tot 178 woorden duurden 85 tot 90 seconden, die met 213 en 217 duurden 100 en 104. Het aantal per bericht volgt uit het tijdsbudget, zie Duur in `docs/format.md`. De landen en partijen horen daarbij, zie Te volgen zonder beeld in `docs/editorial.md`.
 - Eén tot drie korte zinnen per bericht, en in de weekaflevering vier tot zes. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
@@ -113,7 +113,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Een land komt bij de EU of viert dat | Twaalf gouden sterren die zich om het land sluiten, of ruimte maken met `vanStraal` | `sterren` |
 | Een fabriek, stad, stadion, regering, haven of datacentrum | Gebouw dat omhoogkomt, kan branden of donker worden | `bouwsel` |
 | Een uitkomst in één of twee woorden | Stempel | `stempel` |
-| Wat één partij zegt | Stempel met de naam erboven, in een neutrale kleur | `stempel` met `wie` en `tint` op `neutraal` |
+| Wat één partij zegt | Uitspraakkaart naast de kaart, geen stempel | visual `uitspraak`, zie `docs/visuals.md` |
 | Een plek die maar ongeveer bekend is | Stille stippelrand, zonder puls | `zone` met `vulling` op `ongeveer` |
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |
 | Landen als partij | Vlag over het land. Alle landen kunnen | `vlag` |
@@ -123,7 +123,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 
 **Voorwerpen en gebouwen** staan met hun gebruik en beperkingen in `docs/kaartobjecten.md`.
 
-- `maat` is een deel van de schermbreedte. 0.12 tot 0.24 is een hoofdrolspeler, minstens 0.085 een groep.
+- Laat `maat` weg, dan kiest het format de maat, zie Maat en stand in `docs/kaartobjecten.md`.
 - **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.
 - Een nieuw voorwerp teken je in `src/kaart/vormen.ts`, een nieuwe handeling in `src/kaart/verhaal.ts`. Voeg de naam toe in `src/kaart/verhaalsoorten.ts` en de velden in `src/aflevering.ts`.
 - De automatische camera bewaakt de kleinste afstand zelf, zie `docs/camera.md`. Voor een stand met de hand geldt het volgende. Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag. Moet het dichterbij, haal dan een actuele opname van die plek op met `scripts/geodata.py opname`. Tien meter is daar het kleinste detail, dus een eiland of stad werkt en een gebouw niet. Neem het vak ruimer dan het camerabeeld, anders zie je de rand.

@@ -1,5 +1,5 @@
 import type {Tijdlijn} from '../src/aflevering.ts';
-import {maakOndertitels} from '../src/ondertitels.ts';
+import {knipVoor, maakOndertitels} from '../src/ondertitels.ts';
 
 const tijd = (s: number) => {
   const ms = Math.round(s * 1000);
@@ -8,9 +8,9 @@ const tijd = (s: number) => {
 };
 
 /** Dezelfde blokken en tijden als de ondertitels in beeld. */
-export const maakSrt = (tijdlijn: Tijdlijn, van = 0, tot = Infinity) =>
+export const maakSrt = (tijdlijn: Tijdlijn, van = 0, tot = Infinity, knip = knipVoor(undefined, 'en', 2)) =>
   // De gesproken serienaam staat in beeld als titel en hoort ook in het losse ondertitelbestand.
-  maakOndertitels(tijdlijn.intro ? {...tijdlijn, scenes: [{id: 'intro', ...tijdlijn.intro}, ...tijdlijn.scenes]} : tijdlijn)
+  maakOndertitels(tijdlijn.intro ? {...tijdlijn, scenes: [{id: 'intro', ...tijdlijn.intro}, ...tijdlijn.scenes]} : tijdlijn, knip)
     // Bij een fragment alleen de regels die daar beginnen, geteld vanaf het begin van het fragment.
     .filter((o) => o.begin >= van - 0.05 && o.begin < tot)
     .map((o) => ({...o, begin: Math.max(0, o.begin - van), eind: Math.min(o.eind, tot) - van}))

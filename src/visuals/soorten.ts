@@ -56,11 +56,15 @@ const basis = {
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();
 
 export const visualSchema = z.discriminatedUnion('soort', [
-  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional(), knippen: z.array(knip).min(1).max(3).optional().describe('volgende fragmenten in hetzelfde venster, elk vanaf een gesproken woord')}),
+  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional(), knippen: z.array(knip).min(1).max(4).optional().describe('volgende fragmenten in hetzelfde venster, elk vanaf een gesproken woord')}),
   S('foto', {...media, bijschrift: kort(90).optional().describe('kaart die over de rand van een staande foto valt'), groot: z.boolean().default(false).describe('hooguit één keer per film')}),
   S('portret', persoon.shape),
   S('duo', {links: persoon, rechts: persoon}),
   S('quote', {citaat: kort(130).describe('letterlijk, in het Engels zoals de bron het geeft'), vorm: z.enum(['letterlijk', 'vertaald', 'parafrase']).default('letterlijk').describe('vertaald: wij hebben het vertaald, dat staat erbij. parafrase: onze samenvatting van wat iemand zei, zonder aanhalingstekens'), uitTaal: kort(12).optional().describe('bij vertaald, bijvoorbeeld "Turkish"'), spreker: kort(30), rol: kort(44).optional(), beeld: z.string().optional(), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('er zijn woorden weggelaten, het citaat toont dan zelf …'), ...bron, ...link}),
+  S('uitspraak', {vorm: z.enum(['citaat', 'standpunt', 'instantie']).describe('citaat: letterlijk of door ons vertaald, met aanhalingsteken. standpunt: onze samenvatting van wat iemand vindt, nooit met aanhalingstekens. instantie: wat een organisatie, leger of regering meldt'),
+    tekst: kort(72).describe('één gedachte in hooguit drie korte regels, niet in hoofdletters'), naam: kort(30).describe('volledige naam, of de naam van de instantie'), rol: kort(40).optional().describe('functie, of bij een instantie wat voor bericht dit is'),
+    beeld: z.string().optional().describe('echt portret met een vastgelegde herkomst, bijvoorbeeld een stilstaand beeld uit een gebruikte clip'), portret: z.enum(['rond', 'vrijstaand']).default('rond'), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(),
+    vlag: z.string().regex(/^[a-z]{2}$/).optional().describe('bij een instantie: landcode van de vlag als herkenningsteken. Zonder vlag staan de eerste letters er'), via: kort(44).optional().describe('bij een instantie: langs welke weg dit naar buiten kwam, als ze het niet zelf bekendmaakte'), uitTaal: kort(12).optional().describe('bij een vertaald citaat'), ...bron, ...link}),
   S('object', {titel: kort(40).optional(), vorm: z.enum([...VORMEN, ...GEBOUWEN]).optional(), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), beeld: z.string().optional().describe('uitgeknipt beeld in plaats van een vorm'), labels: z.array(z.object({tekst: kort(26), punt: punt.describe('[van links, van boven] in het vak van het object'), ...bijOp})).min(1).max(4)}),
   S('post', {platform: kort(14), auteur: kort(30), account: kort(24).optional(), bericht: kort(220).describe('letterlijk'), datum: z.iso.date(), tijd: kort(12).optional(), markeer: z.string().optional(), beeld: z.string().optional(), ingekort: z.boolean().default(false), ...link}),
   S('artikel', {uitgever: kort(34), kop: kort(130).describe('letterlijk de kop. Een ingekorte kop toont met … waar iets is weggelaten'), datum: z.iso.date(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('alleen als de volledige kop te lang is om te lezen en de betekenis gelijk blijft'), beeld: z.string().optional().describe('alleen de foto die bij dit artikel hoort'), beeldlabel: kort(30).optional(), ...link}),
@@ -139,6 +143,7 @@ export const REGISTER: Record<Soort, Regel> = {
   audio: r(33, 'Audio', 'actueel', 'een geluidsfragment dat ertoe doet', 'clip met geluid, spreker, bron en transcript', 'quote'),
   score: r(34, 'Score', 'actueel', 'een wedstrijduitslag', 'teams, stand en status', 'versus'),
   feitencheck: r(35, 'Feitencheck', 'actueel', 'een controleerbare bewering toetsen', 'bewering, bewijs, oordeel en bron', 'artikel'),
+  uitspraak: r(37, 'Uitspraakkaart', 'beeld', 'wat één persoon of instantie zegt, compact naast de kaart', 'tekst, naam en bron, bij een persoon ook een portret', 'kaart'),
   scenario: r(36, "Scenario's", 'actueel', 'wat er kan gebeuren na een beslissing', 'beslismoment, voorwaarden en gevolgen', 'kop'),
 };
 export const SOORTEN = Object.keys(REGISTER) as Soort[];
@@ -179,6 +184,14 @@ export const keur = (v: Visual): string[] => {
   if (v.soort === 'quote') {
     eis((v.vorm === 'vertaald') === !!v.uitTaal, 'een vertaald citaat noemt de oorspronkelijke taal, en alleen een vertaald citaat doet dat');
     eis(v.vorm !== 'parafrase' || !/[“”"]/.test(v.citaat), 'een parafrase heeft geen aanhalingstekens');
+  }
+  if (v.soort === 'uitspraak') {
+    eis(v.vorm === 'citaat' || !v.uitTaal, 'alleen een citaat heeft een oorspronkelijke taal');
+    eis(!/[“”"]/.test(v.tekst), 'zet geen aanhalingstekens in de tekst. Een citaat krijgt ze vanzelf en een standpunt of instantie hoort ze niet te hebben');
+    eis(v.tekst !== v.tekst.toUpperCase() || !/[A-Z]{4}/.test(v.tekst), 'een uitspraak staat niet in hoofdletters');
+    eis(v.vorm === 'instantie' ? !v.beeld : !v.vlag && !v.via, 'een instantie heeft een vlag of letters en geen portret, een persoon heeft geen vlag en geen via');
+    eis(v.vorm === 'instantie' || v.rol, 'noem bij een persoon de functie in rol');
+    eis((!v.compositie || v.compositie.vorm === 'kaartje') && !v.samen, 'een uitspraakkaart staat alleen, in compositie kaartje');
   }
   uit.push(...keurEffecten(v), ...keurCompositie(v));
   if (v.soort === 'video' && v.knippen?.length) eis(!v.effecten.length && !v.naar, 'een clip met montagesneden heeft geen effect en geen beweging naar een detail, want die horen bij één fragment');
@@ -224,6 +237,7 @@ export const leestijd = (v: Visual): number => {
     case 'portret': return 1.6;
     case 'duo': return 2.2;
     case 'quote': return lezen(0.6, w(v.citaat), 2.2);
+    case 'uitspraak': return lezen(0.6, w(v.tekst), 2);
     case 'object': return 1.4 + 0.5 * v.labels.length;
     case 'post': return lezen(0.8, w(v.bericht), 2.4);
     case 'artikel': return lezen(0.6, w(v.kop), 2.2);

@@ -1,4 +1,5 @@
 import {blok, kader, pad, rechthoek, type Doek, type Kader, type Plat, type Scherm, type Vlak} from './blok.ts';
+import {BREED} from '../maten.ts';
 import {penseel} from './penseel.ts';
 import type {Lens} from './projectie.ts';
 import type {Bouwsel, Vorm} from './verhaalsoorten.ts';
@@ -230,6 +231,7 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
 
 /** Zachte slagschaduw op de grond, zodat een voorwerp los van de kaart staat. */
 export const schaduwvlek = (x: Doek, lens: Lens, plaats: Plat, richting: number, maat: number, vorm: Vorm, hoogte: number) => {
+  if (penseel.fijn) return zachteSchaduw(x, vlakken(vorm, kader(lens, plaats, richting, maat), VLIEGT.includes(vorm) ? hoogte : 0, 0), (maat / lens.stand.breedte) * BREED, VLIEGT.includes(vorm) ? 'lucht' : VAART.includes(vorm) ? 'water' : 'grond');
   const k = kader(lens, [plaats[0] + (hoogte * maat * 0.35) / 111, plaats[1] - (hoogte * maat * 0.35) / 111], richting, maat);
   const omtrek: Plat[] = ['vliegtuig', 'jet', 'drone', 'vleugeldrone'].includes(vorm) ? spiegel([[0.48, 0.02], [0.1, 0.06], [-0.2, 0.42], [-0.32, 0.42], [-0.28, 0.06], [-0.5, 0.16]]) : VAART.includes(vorm) ? spiegel([[0.52, 0.02], [0.3, 0.12], [-0.5, 0.12]]) : rechthoek(-0.45, 0.45, 0.4);
   const p = omtrek.map(([a, c]) => k(a, c, 0));
@@ -239,9 +241,38 @@ export const schaduwvlek = (x: Doek, lens: Lens, plaats: Plat, richting: number,
   x.fill();
 };
 
+/** Een vlak met een vaste draairichting. Zo telt elk vlak van een voorwerp mee in één silhouet, zonder gaten. */
+const rechtsom = (p: Scherm[]) => (p.reduce((som, [a, b], i) => som + a * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * b, 0) < 0 ? [...p].reverse() : p);
+const silhouet = (x: Doek, rij: Vlak[]) => {
+  x.beginPath();
+  for (const v of rij) {
+    rechtsom(v.punten).forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q)));
+    x.closePath();
+  }
+};
+/** Het licht komt altijd van linksboven. Hoe hoger iets boven de kaart hangt, hoe verder en zachter zijn schaduw. */
+const SCHADUW = {lucht: {ver: 0.085, zacht: 0.085, dek: 0.3}, water: {ver: 0.02, zacht: 0.04, dek: 0.34}, grond: {ver: 0.028, zacht: 0.035, dek: 0.42}} as const;
+/** De schaduw is het silhouet van het voorwerp zelf, vervaagd en een klein stukje verschoven op het scherm. Draait de camera, dan blijft het licht staan. */
+export const zachteSchaduw = (x: Doek, rij: Vlak[], px: number, waar: keyof typeof SCHADUW) => {
+  const s = SCHADUW[waar];
+  // Het silhouet zelf valt buiten beeld, alleen de vervaagde schaduw komt op de kaart.
+  const weg = 4000;
+  x.save();
+  x.shadowColor = `rgba(${penseel.rgb.schaduw},${s.dek})`;
+  x.shadowBlur = Math.max(3, px * s.zacht) * 1.6;
+  x.shadowOffsetX = weg + px * s.ver * 0.7;
+  x.shadowOffsetY = px * s.ver;
+  x.translate(-weg, 0);
+  silhouet(x, rij);
+  x.fillStyle = '#000';
+  x.fill();
+  x.restore();
+};
+
 /** Tekent de vlakken met een dunne donkere rand, zodat kleine voorwerpen op een telefoon scherp blijven. */
 export const teken3d = (x: Doek, rij: Vlak[], px: number) => {
-  const rand = Math.min(5, Math.max(1.6, px / 34));
+  // Fijn heeft één dikte voor elk voorwerp, zodat een groot gebouw geen dikkere rand krijgt dan een auto.
+  const rand = penseel.fijn ? 1 : Math.min(5, Math.max(1.6, px / 34));
   x.lineJoin = 'round';
   x.beginPath();
   for (const v of rij) {

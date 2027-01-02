@@ -113,6 +113,7 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
 - Echt bewegend nieuwsbeeld is te zien in 55 tot 70 procent van de nieuwstijd, in een venster van ongeveer 72 procent van de breedte dat zo veel mogelijk op zijn plaats blijft. De streefwaarden staan in `docs/video-first.md`.
+- Voorwerpen op de kaart zijn klein en fijn getekend, en wat iemand zegt staat op één witte uitspraakkaart tegelijk. Dat is versie 9 van het format.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
 - Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid. De serie heeft haar eigen klank, ORBIT.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
@@ -175,6 +176,8 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 
 ## Het format veranderen
+
+Versie 9 kwam op 2 januari 2027 met MVP 6.2: de klassen voor de maat van voorwerpen, dunne randen en zachte schaduwen, de uitspraakkaarten en de betekenisvolle ondertitelgroepen.
 
 - **De naam of een getal.** Zet in `config/format.json` een nieuwe versie onderaan de lijst en verander daar wat nodig is. Nieuwe afleveringen gebruiken vanzelf de laatste versie. Pas ook de tabel hierboven aan.
 - **Nooit een gebruikte versie wijzigen.** Een aflevering noemt in `formaat` met welke versie ze is gemaakt. Zo houdt een oude film haar naam en duur.

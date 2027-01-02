@@ -10,7 +10,7 @@ Zet voorwerpen met `eenheden` (groep), `aanval` (baan met inslag), of `reis` in 
 | --- | --- | --- | --- |
 | `tanker` | `eenheden`, `reis` | Olie, zeestraat, blokkade | Kantel 30 tot 40. Vaart alleen over een zeeroute uit `geodata.py` |
 | `schip` | `eenheden`, `reis` | Handel, marine in algemene zin | Zelfde regels |
-| `vliegtuig` | `eenheden`, `reis` | Reizen, diplomatie, evacuatie | Van boven goed. Gepland bezoek stopt vóór de bestemming |
+| `vliegtuig` | `eenheden`, `reis` | Reizen, diplomatie, evacuatie | Van boven goed. Nooit voor een aangekondigd bezoek, gebruik dan een `verbinding` |
 | `jet` | `eenheden`, `aanval` | Luchtmacht, aanval | Noem nooit een type |
 | `helikopter` | `eenheden` | Redding, leger | Nog nooit in een aflevering gebruikt |
 | `drone` | `eenheden`, `aanval` | Aanval of verkenning met drones | Van boven goed |
@@ -23,13 +23,24 @@ Zet voorwerpen met `eenheden` (groep), `aanval` (baan met inslag), of `reis` in 
 | `munt`, `doos`, `chip`, `bal` | `eenheden` | Geld, hulpgoederen, techniek, sport | Geen plek of route laten lijken |
 | `fabriek`, `werf`, `haven`, `datacentrum` | `bouwsel` | Industrie, scheepswerf, handel, techniek | Algemeen gebouw, dus Illustration in het bijschrift |
 | `parlement`, `ambassade`, `stad`, `stadion` | `bouwsel` | Besluiten, diplomatie, een stad, sport | Zelfde |
-| `azadi` | `bouwsel` | Teheran | Het enige echte herkenningspunt. Gebruik het alleen voor Teheran |
+| `azadi` | `bouwsel` | Teheran | Alleen voor Teheran, en alleen als er geen echt beeld van de stad is. Een clip werkt beter |
 
 Alles wat een voorwerp op de kaart verder kan doen, staat in de bibliotheek in `docs/verhaal.md`.
 
 ## Maat en stand
 
-- Minstens 0.085 van de schermbreedte voor een groep en 0.12 tot 0.24 voor een hoofdrol. Onder 0.065 stopt de render.
+**Laat `maat` weg.** Het systeem kiest dan de gewone maat van de klasse, en elk voorwerp oogt even zwaar naast de andere. De grenzen staan bij `kaart.schaal` in `config/format.json`, het rekenwerk in `src/kaart/schaal.ts`.
+
+| Klasse | Wat erin valt | Oogt op een telefoon |
+| --- | --- | --- |
+| Klein | Een groep of stroom: bussen, auto's, meer schepen, vijf of meer toestellen | 20 van de 360 pixels |
+| Middel | Eén voertuig, tot vier toestellen, een versperring | 31 |
+| Groot | Een gebouw dat zelf het onderwerp is. Hooguit één of twee per film | 54 |
+
+- Wijk alleen af als het voorwerp naast het beeld of de labels niet klopt, en bekijk beide maten in de kaart. Vlak buiten de klasse volgt een vraag, ver erbuiten stopt de render.
+- Zet om een voorwerp heen ruimte vrij voor namen en lijnen. Kies liever `spreiding` of een andere plek dan een andere maat.
+- Rand en schaduw zijn vanzelf fijn: een haarlijn en een zachte schaduw met licht van linksboven, verder weg bij een toestel in de lucht en dichtbij op de grond. Teken nooit zelf een dikke witte rand.
+- Kies `kleur` rustig en met contrast. Wit valt weg op de kaart, grijsblauw niet. Een kleur uit het echte beeld, zoals het oranje van een drone, helpt herkennen.
 - Zet bij voertuigen en gebouwen `kantel` in `toon` van de camera. Van recht boven is een bus een streep.
 - Laat een voorwerp verschijnen op een woord ná de aankomst van de camera, nooit op `begin`. Het is zo groot als het scherm breed is en hangt anders reusachtig over de bol.
 - Raakt een `aanval` één stad, zet dan `spreidingDoel` klein. Zo blijven de toestellen uit elkaar en vallen de inslagen toch daar.

@@ -106,9 +106,18 @@ De gebruiker heeft de stemmen op 31 december 2026 gekozen. **Vraag er nooit naar
 - Kokoro is gratis en draait lokaal. De woordtijden kloppen in 90 procent van de gevallen binnen 0,26 seconde, bij Piper binnen 0,15.
 - Aan de stemmen wordt niet verder gewerkt. Betaalde stemmen staan als mogelijkheid voor later in `docs/roadmap.md`.
 
+## Ondertitel
+
+De stijl en het meelopen met de stem liggen vast. Vanaf versie 9 van het format kiest `src/woordgroepen.ts` ook waar een regel of blok breekt.
+
+- **Wat samen één ding betekent, blijft bij elkaar.** Een getal met zijn eenheid of wat er geteld wordt, een datum, een duur, een bedrag, een volledige naam, een land van meer woorden en een ontkenning. `freed seven / hundred` leest even als zeven.
+- **Getallen vanaf tien staan in cijfers**, ook als de stem ze voluit zegt. Kleinere blijven een woord.
+- Een blok is nooit korter dan 0,7 seconde te zien en blijft binnen de gewone breedte. Lukt allebei niet, dan gaat de leestijd voor.
+- Kijk de ondertitels na in het `.srt`-bestand. Breekt er iets lelijk, verander dan de zin en niet de regels.
+
 ## Controlevragen
 
-De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze acht vragen aan de hand van de echte film.
+De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze negen vragen aan de hand van de echte film.
 
 1. Staat de wereldbol er meteen, zonder venster, en weet je na drie seconden waar het is en wat er gebeurde?
 2. Kun je elk bericht navertellen met het geluid uit en de ondertitels afgedekt?
@@ -118,5 +127,7 @@ De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole ui
 6. Zijn de zes berichten onderling echt anders en wisselt het gevoel?
 7. Welke passage zou een kijker overslaan? Kort die in of verbeter de regie.
 8. Legt de kaart in elk bericht minstens één keer zelf iets uit? Zie `docs/visual-direction.md`.
+
+9. Weet je op elk moment meteen waar je moet kijken, en is er nergens een voorwerp, label of kaart die groter is of langer blijft dan nodig?
 
 Kijk daarnaast of namen, stempels en voorwerpen elkaar niet bedekken en of alles vrij blijft van de knoppen van Reels en TikTok.
