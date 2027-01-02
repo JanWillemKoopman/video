@@ -68,6 +68,6 @@ Hetzelfde geldt voor `b3-a`. De clips staan niet in de repository, de namen en h
 
 Stijl B2 uit 1.1 kostte 10,9 seconden rekentijd per seconde film, B3 kost er 32,6.
 
-**Gecontroleerd:** `npm test` (220 van 220), de typecontrole, de 29 nieuwsafleveringen met dezelfde berekende uitkomsten als op main, verstaanbaarheid met spraakherkenning, mono, losse en opeenvolgende beelden, flikkering per beeld, en leesbaarheid op 540 en 360 beeldpunten breed. **Niet gecontroleerd:** afspelen op normale snelheid en luisteren.
+**Gecontroleerd:** `npm test` (220 van 220), de typecontrole, alle 30 nieuwsafleveringen op main, ook die van 1 januari 2027, met dezelfde berekende uitkomsten, verstaanbaarheid met spraakherkenning, mono, losse en opeenvolgende beelden, flikkering per beeld, en leesbaarheid op 540 en 360 beeldpunten breed. **Niet gecontroleerd:** afspelen op normale snelheid en luisteren.
 
 De explosieclip flitst vijf keer in ongeveer 1,6 seconde. Dat zit in de bron.
