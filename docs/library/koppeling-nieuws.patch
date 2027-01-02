@@ -1,0 +1,118 @@
+diff --git a/docs/kaartobjecten.md b/docs/kaartobjecten.md
+index 7c0d47f..b928190 100644
+--- a/docs/kaartobjecten.md
++++ b/docs/kaartobjecten.md
+@@ -23,6 +23,9 @@ Zet voorwerpen met `eenheden` (groep), `aanval` (baan met inslag), of `reis` in
+ | `munt`, `doos`, `chip`, `bal` | `eenheden` | Geld, hulpgoederen, techniek, sport | Geen plek of route laten lijken |
+ | `fabriek`, `werf`, `haven`, `datacentrum` | `bouwsel` | Industrie, scheepswerf, handel, techniek | Algemeen gebouw, dus Illustration in het bijschrift |
+ | `parlement`, `ambassade`, `stad`, `stadion` | `bouwsel` | Besluiten, diplomatie, een stad, sport | Zelfde |
++| `containerschip` | `eenheden`, `reis` | Wereldhandel, Suezkanaal, importheffingen | Uit `docs/library/README.md`. Vaart alleen over een zeeroute |
++| `boorplatform` | `bouwsel` | Olie- en gaswinning op zee | Uit de bibliotheek. Alleen op zee |
++| `havenkraan` | `bouwsel` | Overslag in een haven | Uit de bibliotheek. Draai de arm met `richting` naar het water |
+ | `azadi` | `bouwsel` | Teheran | Alleen voor Teheran, en alleen als er geen echt beeld van de stad is. Een clip werkt beter |
+ 
+ Alles wat een voorwerp op de kaart verder kan doen, staat in de bibliotheek in `docs/verhaal.md`.
+diff --git a/src/geo/teken.ts b/src/geo/teken.ts
+index 7ec92ed..9247152 100644
+--- a/src/geo/teken.ts
++++ b/src/geo/teken.ts
+@@ -257,7 +257,7 @@ const voertuig = (l: Geolaag, g: GeoVan<'reis'>, w: Lijn, km: number, hoogte: nu
+   const h = VLIEGT.includes(g.voertuig!) ? hoogte / maat + 0.12 : VAART.includes(g.voertuig!) ? Math.sin(f / 16) * 0.015 : 0;
+   x.globalAlpha = zichtbaar;
+   schaduwvlek(x, lens, p, r, maat, g.voertuig!, h);
+-  teken3d(x, vlakken(g.voertuig!, kader(lens, p, r, maat), h, f, penseel.vormen === 2 ? nr : 0, g.voertuigkleur), g.maat * BREED);
++  teken3d(x, vlakken(g.voertuig!, kader(lens, p, r, maat), h, f, (penseel.vormen ?? 1) >= 2 ? nr : 0, g.voertuigkleur), g.maat * BREED);
+   x.globalAlpha = 1;
+ };
+ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
+diff --git a/src/kaart/schaal.ts b/src/kaart/schaal.ts
+index 48fc6d3..49068d3 100644
+--- a/src/kaart/schaal.ts
++++ b/src/kaart/schaal.ts
+@@ -16,9 +16,10 @@ export const OMVANG: Record<Vorm | Bouwsel, [number, number]> = {
+   vrachtwagen: [1, 0.27], bus: [1, 0.25], auto: [1, 0.44], politieauto: [1, 0.44], trein: [1.04, 0.13], doos: [0.9, 0.9], munt: [0.9, 0.88], chip: [1.04, 1.04], bal: [0.99, 0.99],
+   vleugeldrone: [0.86, 1.28], versperring: [0.4, 1.12], touringcar: [1, 0.32],
+   fabriek: [1.1, 0.8], stad: [0.86, 0.86], stadion: [1.24, 0.99], parlement: [0.5, 1.3], datacentrum: [0.9, 1.05], ambassade: [1, 1], haven: [0.96, 1.2], werf: [1.3, 1.08], azadi: [0.9, 1.25],
++  containerschip: [1, 0.16], boorplatform: [1.13, 0.75], havenkraan: [1.04, 0.83],
+ };
+ type Naam = keyof typeof OMVANG;
+-const GEBOUW: string[] = ['fabriek', 'stad', 'stadion', 'parlement', 'datacentrum', 'ambassade', 'haven', 'werf', 'azadi'];
++const GEBOUW: string[] = ['fabriek', 'stad', 'stadion', 'parlement', 'datacentrum', 'ambassade', 'haven', 'werf', 'azadi', 'boorplatform', 'havenkraan'];
+ const VLIEGT: string[] = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket'];
+ /** Een gebouw is groot, want het is zelf het onderwerp. Eén voertuig of een paar toestellen is middel, een groep of een stroom is klein. */
+ export const klasseVan = (vorm: string, aantal: number): Schaalklasse => (GEBOUW.includes(vorm) ? 'groot' : vorm === 'versperring' || aantal <= (VLIEGT.includes(vorm) ? 4 : 1) ? 'middel' : 'klein');
+diff --git a/src/kaart/verhaalsoorten.ts b/src/kaart/verhaalsoorten.ts
+index b1e3943..a5912f0 100644
+--- a/src/kaart/verhaalsoorten.ts
++++ b/src/kaart/verhaalsoorten.ts
+@@ -1,6 +1,6 @@
+ /** De namen voor het afleveringsbestand, zonder tekencode, zodat de scripts ze ook kunnen lezen. */
+ export const VERHAAL = ['eenheden', 'aanval', 'knal', 'boog', 'zone', 'storm', 'bouwsel', 'stempel', 'meteoren', 'sterren'] as const;
+-export const VORMEN = ['jet', 'vliegtuig', 'drone', 'helikopter', 'raket', 'schip', 'tanker', 'tank', 'vrachtwagen', 'bus', 'auto', 'politieauto', 'trein', 'doos', 'munt', 'chip', 'bal', 'vleugeldrone', 'versperring', 'touringcar'] as const;
+-export const GEBOUWEN = ['fabriek', 'stad', 'stadion', 'parlement', 'datacentrum', 'ambassade', 'haven', 'werf', 'azadi'] as const;
++export const VORMEN = ['jet', 'vliegtuig', 'drone', 'helikopter', 'raket', 'schip', 'tanker', 'tank', 'vrachtwagen', 'bus', 'auto', 'politieauto', 'trein', 'doos', 'munt', 'chip', 'bal', 'vleugeldrone', 'versperring', 'touringcar', 'containerschip'] as const;
++export const GEBOUWEN = ['fabriek', 'stad', 'stadion', 'parlement', 'datacentrum', 'ambassade', 'haven', 'werf', 'azadi', 'boorplatform', 'havenkraan'] as const;
+ export type Vorm = (typeof VORMEN)[number];
+ export type Bouwsel = (typeof GEBOUWEN)[number];
+diff --git a/src/kaart/vormen.ts b/src/kaart/vormen.ts
+index 2b882b8..e4f4f97 100644
+--- a/src/kaart/vormen.ts
++++ b/src/kaart/vormen.ts
+@@ -2,6 +2,8 @@ import {blok, kader, pad, rechthoek, type Doek, type Kader, type Plat, type Sche
+ import {BREED} from '../maten.ts';
+ import {penseel} from './penseel.ts';
+ import type {Lens} from './projectie.ts';
++import {beeld} from '../library/geography/lichaam.ts';
++import {kaartmodel, type KaartId} from '../library/geography/modellen.ts';
+ import type {Bouwsel, Vorm} from './verhaalsoorten.ts';
+ 
+ /**
+@@ -11,7 +13,11 @@ import type {Bouwsel, Vorm} from './verhaalsoorten.ts';
+ export type {Bouwsel, Vorm};
+ /** Voorwerpen die vliegen. Ze krijgen een schaduw op de grond en een spoor. */
+ export const VLIEGT: readonly Vorm[] = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket'];
+-export const VAART: readonly Vorm[] = ['schip', 'tanker'];
++export const VAART: readonly Vorm[] = ['schip', 'tanker', 'containerschip'];
++/** Voorwerpen uit src/library. `tanker` en `vliegtuig` houden vóór tekenwijze 3 hun oude vorm. */
++const BIEB: Partial<Record<Vorm | Bouwsel, KaartId>> = {containerschip: 'container-ship', boorplatform: 'offshore-platform', havenkraan: 'harbour-crane'};
++const BIEB3: typeof BIEB = {...BIEB, tanker: 'oil-tanker', vliegtuig: 'passenger-aircraft'};
++const uitBieb = (naam: Vorm | Bouwsel) => ((penseel.vormen ?? 1) >= 3 ? BIEB3 : BIEB)[naam];
+ 
+ type Tint = {boven: string; zij: string; voor?: string};
+ const t = (boven: string, zij: string, voor?: string): Tint => ({boven, zij, voor});
+@@ -33,6 +39,8 @@ const rond = (straal: number, n = 14, plat = 1): Plat[] => Array.from({length: n
+ 
+ /** De vlakken van één voorwerp, van onder naar boven. `h` is de hoogte boven de grond, `i` geeft elk voorwerp zijn eigen slag. */
+ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur?: string): Vlak[] => {
++  const bieb = uitBieb(vorm);
++  if (bieb) return beeld(kaartmodel(bieb), k, {hoogte: h});
+   const b = (onder: Plat[], z0: number, z1: number, tint: Tint, boven?: Plat[]) => blok(k, onder, h + z0, h + z1, tint, boven);
+   if (vorm === 'jet') {
+     const verfje = kleur ? verf(kleur) : GRIJS;
+@@ -140,7 +148,7 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
+     ];
+   }
+   // Een auto met een motorkap, een schuine voorruit, een dak en een kofferbak. Het glas loopt rondom, dus van voren en van achteren zie je het verschil.
+-  if (vorm === 'auto' && penseel.vormen === 2) {
++  if (vorm === 'auto' && (penseel.vormen ?? 1) >= 2) {
+     const lak = kleur ? verf(kleur) : LAK[i % LAK.length];
+     const glas = t('#3A4854', '#2A3641', '#33414D');
+     const kap = (v0: number, v1: number, breed: number): Plat[] => [[v0, -breed / 2], [v1, -breed / 2], [v1, breed / 2], [v0, breed / 2]];
+@@ -182,6 +190,8 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
+ 
+ /** Een gebouw of plek van ongeveer één eenheid breed. `op` loopt van 0 naar 1 terwijl het omhoogkomt. */
+ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
++  const bieb = uitBieb(soort);
++  if (bieb) return beeld(kaartmodel(bieb), (v, r, h = 0) => k(v, r, h * op));
+   const b = (onder: Plat[], z0: number, z1: number, tint: Tint, boven?: Plat[]) => blok(k, onder, z0 * op, z1 * op, tint, boven);
+   const blokje = (v: number, r: number, l: number, br: number, h: number, tint: Tint, z = 0) => b(rechthoek(v - l / 2, v + l / 2, br, r), z, z + h, tint);
+   if (soort === 'fabriek') return [
+@@ -209,7 +219,7 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
+     ...[-0.27, 0, 0.27].flatMap((v) => [-0.26, 0.26].flatMap((r) => [...blokje(v, r, 0.2, 0.44, 0.2, t('#DCE3E8', '#80909C', '#9BAAB5'), 0.05), ...blokje(v, r, 0.05, 0.36, 0.05, t('#6FD3FF', '#2A7FA8'), 0.25)])),
+   ];
+   // De werf zonder grondplaat: een steiger met een havenkraan, een lage loods en een schip aan de kade. De kaart blijft eronder zichtbaar.
+-  if (soort === 'werf' && penseel.vormen === 2) {
++  if (soort === 'werf' && (penseel.vormen ?? 1) >= 2) {
+     const staal = t('#E3A13E', '#9A6A22', '#BC8430');
+     const poot = (v: number, r: number) => blokje(v, r, 0.05, 0.05, 0.4, staal, 0.05);
+     return [
