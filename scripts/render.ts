@@ -40,10 +40,11 @@ const {positionals, values} = parseArgs({
 const naam = positionals[0] ?? values.episode;
 if (!naam || !/^[\w-]+$/.test(naam)) throw new Error('Geef de naam van een aflevering, bijvoorbeeld proefshot-eindhoven.');
 const aflevering = afleveringSchema.parse(JSON.parse(readFileSync(`afleveringen/${naam}.json`, 'utf8')));
-const tijdlijn = JSON.parse(readFileSync(`public/werk/${naam}/tijdlijn.json`, 'utf8')) as Tijdlijn;
 const proef = aflevering.soort === 'proefshot';
 const thema = kiesThema(values.theme, aflevering);
 if (thema !== 'default' && aflevering.werkwijze !== 3) throw new Error(`Thema ${thema} hoort bij het verhaaltemplate. ${naam} heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
+if (!existsSync(`public/werk/${naam}/tijdlijn.json`)) throw new Error(`De stem van ${naam} staat hier nog niet klaar. Draai eerst python scripts/spraak.py afleveringen/${naam}.json. Die zet de vastgelegde opname terug en verandert niets.`);
+const tijdlijn = JSON.parse(readFileSync(`public/werk/${naam}/tijdlijn.json`, 'utf8')) as Tijdlijn;
 if (values.zones && !values.beelden) throw new Error('--zones is een hulpmiddel bij het ontwerpen en werkt alleen samen met --beelden.');
 if (values.diagnose && (!values.beelden || values.publicatie)) throw new Error('--diagnose is een technische weergave en werkt alleen samen met --beelden. De film zelf blijft schoon.');
 if (aflevering.cameravoering && !aflevering.cameravoering.sleutel) throw new Error(`De camera is nog niet uitgerekend. Draai node scripts/camera.ts ${naam}.`);

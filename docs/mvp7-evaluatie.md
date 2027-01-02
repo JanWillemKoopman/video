@@ -11,14 +11,14 @@ Alles hier komt uit een script. Neem het getal over en schat niets. Referentie i
 | Onderdeel | Waar het staat | 6.2 | 6.3 | Test |
 | --- | --- | --- | --- | --- |
 | Nieuwsperiode | `periode` in het bestand | 26 dec tot 1 jan | 26 dec tot 1 jan | |
-| Hele film | `montage-en-duur.txt` | 94,9 s | 95,6 s | |
-| Duur per bericht, vier keer | `montage-en-duur.txt` | 25,4 / 26,2 / 19,8 / 18,7 | 25,4 / 25,7 / 19,8 / 19,9 | |
-| Woorden van de nieuwslezer | `scripts/tijdsbudget.ts` | 182 | 180 | |
-| Spreektempo, woorden per minuut over de tijd dat zij praat | `woorden` in `opname/<naam>/tijdlijn.json`, zonder `origineel`, met slotzinnen | 161 | 160 | |
+| Hele film | `montage-en-duur.txt` | 94,9 s | 97,5 s | |
+| Duur per bericht, vier keer | `montage-en-duur.txt` | 25,4 / 26,2 / 19,8 / 18,7 | 25,8 / 26,8 / 20,2 / 19,9 | |
+| Woorden van de nieuwslezer | `scripts/tijdsbudget.ts` | 182 | 185 | |
+| Spreektempo, woorden per minuut over de tijd dat zij praat | `woorden` in `opname/<naam>/tijdlijn.json`, zonder `origineel`, met slotzinnen | 161 | 161 | |
 | Videofragmenten | `metingen-regie-en-kaartanimaties.txt` | 19 | 18 | |
 | Echt nieuwsbeeld | `metingen-beeld-en-kijktijd.txt` | 58% | 53% | |
 | Uitspraken van betrokkenen | zelfde als fragmenten | 2 | 2 | |
-| Omgevingsgeluid | `metingen-beeld-en-kijktijd.txt` | 25,8 s | 27,0 s | |
+| Omgevingsgeluid | `metingen-beeld-en-kijktijd.txt` | 25,8 s | 26,8 s | |
 | Zonder nieuwslezer | `metingen-beeld-en-kijktijd.txt` | 21,4 s | 22,7 s | |
 | Menselijke momenten (`mens`), met duur | `metingen-beeld-en-kijktijd.txt` | 1, 3,8 s | 1, 5,0 s | |
 | Betekenisvolle kaartanimaties | `metingen-regie-en-kaartanimaties.txt` | 9 | 9 | |
@@ -28,7 +28,7 @@ Alles hier komt uit een script. Neem het getal over en schat niets. Referentie i
 | Bewegende videovensters | zelfde | 0 | 0 | |
 | Fouten in de controles | `controle.txt` | 0 | 0 | |
 | Waarschuwingen | `controle.txt`, `scripts/camera.ts` | 2 | 1 | |
-| Rendertijd | Gemeten om de hele opdracht `render.ts` heen | 6,0 min | 5,7 min | |
+| Rendertijd | Gemeten om de hele opdracht `render.ts` heen | 6,0 min | 6,4 min | |
 | Gewijzigde bestanden in `src/`, `scripts/`, `config/` en `docs/` | `git diff --stat main -- src scripts config docs` | n.v.t. | n.v.t. | |
 | Productietijd | Eerste en laatste bericht van de sessie | | | |
 | Tokens | Alleen als de sessie ze laat zien, anders `onbekend` | | | |

@@ -69,8 +69,8 @@ if not controle.exists() or controle.stat().st_mtime < film.stat().st_mtime:
     mist.append("controle.txt is ouder dan de film of ontbreekt. Draai python scripts/controle.py opnieuw")
 
 zip_pad = uit.parent / f"{bestand}.zip"
-# De ruwe schermmeting is groot en alleen voor de controle.
-inhoud = sorted(p for p in uit.iterdir() if p.is_file() and not p.name.endswith("-meting.json"))
+# De ruwe schermmeting is groot en alleen voor de controle. Losse proefbeelden horen bij een eerdere stand.
+inhoud = sorted(p for p in uit.iterdir() if p.is_file() and not p.name.endswith("-meting.json") and not p.name.startswith("beeld-"))
 with zipfile.ZipFile(zip_pad, "w") as z:
     for p in inhoud:
         z.write(p, p.name, zipfile.ZIP_STORED if p.suffix in {".mp4", ".jpg", ".png"} else zipfile.ZIP_DEFLATED)

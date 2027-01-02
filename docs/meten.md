@@ -40,12 +40,12 @@ Toen stond er één getal, de tijd waarin de kaart zonder iets erboven uitlegt. 
 
 | Seconden | MVP 6 | MVP 6.1 | MVP 6.2 | MVP 6.3 |
 | --- | --- | --- | --- | --- |
-| Kaart legt iets uit, totaal | 61,6 | 66,8 | 55,1 | 63,8 |
-| Waarvan met niets erboven | 24,4 | 41,5 | 22,5 | 26,9 |
-| Waarvan met nieuwsbeeld | 37,2 | 25,4 | 23,9 | 27,5 |
+| Kaart legt iets uit, totaal | 61,6 | 66,8 | 55,1 | 64,9 |
+| Waarvan met niets erboven | 24,4 | 41,5 | 22,5 | 28,2 |
+| Waarvan met nieuwsbeeld | 37,2 | 25,4 | 23,9 | 27,9 |
 | Waarvan met een uitspraakkaart | 0 | 0 | 6,4 | 6,4 |
-| Waarvan met iets anders | 0 | 0 | 2,3 | 3,0 |
-| Bewegend nieuwsbeeld | 60,3 | 48,9 | 52,3 | 47,8 |
+| Waarvan met iets anders | 0 | 0 | 2,3 | 2,4 |
+| Bewegend nieuwsbeeld | 60,3 | 48,9 | 52,3 | 49,1 |
 
 In MVP 6.1 stonden uitspraken als stempel op de kaart en telden ze als kaart. In MVP 6.2 staan dezelfde woorden op een kaart erboven. De kaart legde daar nog steeds uit, maar viel uit het oude getal. Het gaat om 8,7 van de 19 seconden. De echte daling in uitleg is 11,7 seconde, vooral door drukte die is weggehaald.
 
@@ -62,7 +62,7 @@ De grenzen staan bij `beeld.keuze` in `config/format.json` en leveren alleen vra
 | Vraag | Grens | Hoe het script het weet |
 | --- | --- | --- |
 | Staat hetzelfde beeld te lang? | 5 seconden, dringend vanaf 7 | Clips met hetzelfde `tafereel` na elkaar. Eigen woorden van een betrokkene tellen niet mee |
-| Krijgt het menselijke moment tijd? | 4 seconden, elk fragment minstens 1 | Een clip met `mens` |
+| Krijgt het menselijke moment tijd? | 4 seconden, elk fragment minstens 1. Boven 6,5 zonder snede stopt `src/ritme.ts` | Een clip met `mens` |
 | Is het geluid beoordeeld? | Elk fragment | `hoorbaar` in `beeld.json` |
 
 ## Wat een mens beoordeelt
