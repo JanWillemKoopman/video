@@ -13,7 +13,7 @@ Gemeten op 2 januari 2027 met `node scripts/bibliotheekmeting.ts`. Omgeving: 4 k
 | 25 | 352 | 351 | 10,5 | 781 MB |
 | 50 | 368 | 449 | 13,5 | 789 MB |
 
-Tot tien voorwerpen valt de last weg in de ruis. Vijfentwintig kost ruwweg 120 tot 160 ms extra per frame. In de bekeken nieuwsfilms staan er hooguit veertien tegelijk.
+Tot tien voorwerpen valt de last weg in de ruis. Vijfentwintig kost ruwweg 120 tot 160 ms extra per frame. Geteld over alle 131 scènes in `afleveringen/` tekent een scène met voorwerpen er meestal een tot tien. De drukste, in de eerste dagafleveringen, heeft er 35 over de hele scène.
 
 ## In 3D
 
