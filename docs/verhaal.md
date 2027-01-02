@@ -38,7 +38,7 @@ Test het met de hand over de ondertitel. Begrijp je het bericht dan nog, dan klo
 - Elk voorwerp blijft bewegen zolang het in beeld is. Vliegtuigen vliegen door, schepen deinen, auto's rijden door. Dat zit in de animaties zelf.
 - Alleen als stilvallen het nieuws is, gebruik je `stilBij`.
 - De camera duwt na aankomst vanzelf licht door. De automatische camera regelt dat zelf, zie `docs/camera.md`. Bij een stand met de hand maakt een kleine `zweef` het rustiger.
-- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie op de kaart of een echte clip, behalve in een gekozen rustpunt. Een clip mag hooguit 5 seconden doorlopen zonder snede of iets nieuws op de kaart. Tot 31 december 2026 telde een clip niet mee, omdat er toen bijna geen video in de films zat. Een foto telt nog steeds niet.
+- `src/ritme.ts` rekent het na vóór elke render. Er is bijna altijd een tweede beeld, hooguit 1,6 seconde zonder. Vertelt de kaart de zin zelf, zet dat dan met de reden in `alleenKaart`. Een visual die te kort staat om te lezen, wordt gemeld. Hooguit 3,2 seconden zonder iets nieuws. Er loopt altijd een animatie op de kaart of een echte clip, behalve in een gekozen rustpunt. Een clip mag hooguit 5 seconden doorlopen zonder snede of iets nieuws op de kaart, met `mens` 6,5. Tot 31 december 2026 telde een clip niet mee, omdat er toen bijna geen video in de films zat. Een foto telt nog steeds niet.
 - **Een rustpunt** geeft een sterk beeld of een belangrijke uitspraak even de tijd om te landen. Zet het in `rustpunten` met `bij`, `tot` en de reden. Er moet een visual staan, het duurt hooguit drie seconden en een bericht heeft er hooguit twee. Een aflevering die zakt, wordt niet gerenderd.
 
 ## Het tweede beeld
@@ -95,7 +95,7 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 Kijk eerst in `docs/map-effects.md`. Gaat het om cijfers, een route, een gebied dat verandert, een claim of een natuurverschijnsel, dan staat het effect daar, met bron en controle. De animaties hieronder zijn voor alles daarbuiten, zoals een aankomst, een gebouw of een aanval.
 
-Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, bouw dan iets nieuws en zet het hier in de tabel, of bij een voorwerp in `docs/kaartobjecten.md`. Kijk ook welke animaties de laatste twee afleveringen gebruikten en wissel af.
+Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, kies dan bij een productie de dichtstbijzijnde vorm en schrijf het op als verbeterpunt. Iets nieuws bouwen is ontwikkelwerk, zie `docs/ontwikkeling.md`. Kijk ook welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
 | Het nieuws | Kies | In het bestand |
 | --- | --- | --- |

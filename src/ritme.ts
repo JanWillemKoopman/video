@@ -10,7 +10,8 @@ import {ACTIES, objectMomenten, volgMoment, zoekMoment, type Aflevering, type Ti
 
 /** Grenzen van het verhaaltemplate in seconden, afgeleid van de geanalyseerde voorbeelden. Zie docs/verhaal.md. */
 export const RITME = {zonderTweedeBeeld: 1.6, zonderNieuws: 3.2, zonderHandeling: 1.2, rustpunt: 3,
-  /** Zo lang mag één echte clip doorlopen zonder snede of iets nieuws op de kaart. Een lopende clip beweegt zelf, een foto niet. */ clip: 5};
+  /** Zo lang mag één echte clip doorlopen zonder snede of iets nieuws op de kaart. Een lopende clip beweegt zelf, een foto niet. */ clip: 5,
+  /** Een clip met `mens` is het gekozen menselijke moment. Dat duurt vier tot zes seconden en mag uit één beeld bestaan, zie docs/video-first.md. */ mens: 6.5};
 
 /**
  * Hoe lang elke visual van een bericht echt te lezen is, op de klok van de film. Een visual stopt als de volgende begint
@@ -50,7 +51,7 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
   const begin = a.opening ? zoekMoment(t.scenes[0], a.opening.tot) : a.intro ? t.scenes[0].begin : 0;
   const tweede: [number, number][] = [];
   const handeling: [number, number][] = [];
-  const clips: [number, number][] = [];
+  const clips: [number, number, boolean][] = [];
   const nieuw: number[] = [begin, einde];
   // In de eerste tellen vertelt de bol zelf. Een venster mag daar nog niet staan, zie src/opening.ts.
   const opening = openingVan(a);
@@ -64,7 +65,7 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     if (s.wissel) nieuw.push(tijd.begin, tijd.zinnen[0].begin);
     for (const o of [...s.vensters, ...s.kaartjes, ...s.visuals]) tweede.push(duur(o));
     // Lopend nieuwsbeeld is zelf de handeling. Een foto, artikel of grafiek telt hier nooit mee.
-    for (const v of s.visuals) if (v.soort === 'video') clips.push(duur(v));
+    for (const v of s.visuals) if (v.soort === 'video') clips.push([...duur(v), !!v.mens]);
     for (const o of s.alleenKaart) tweede.push([op(o.bij), o.tot ? op(o.tot) : tijd.eind]);
     // Een rustpunt is gekozen stilte: het beeld zelf is dan de handeling. Langer dan RITME.rustpunt valt het alsnog stil.
     for (const o of s.rustpunten) {
@@ -100,9 +101,12 @@ export const controleerRitme = (a: Aflevering, t: Tijdlijn): string[] => {
     }
   };
   gaten(tweede, RITME.zonderTweedeBeeld, 'staat er geen tweede beeld naast de kaart');
-  gaten([...handeling, ...clips], RITME.zonderHandeling, 'loopt er geen animatie op de kaart');
+  gaten([...handeling, ...clips.map(([b, e]): [number, number] => [b, e])], RITME.zonderHandeling, 'loopt er geen animatie op de kaart');
   const rij = nieuw.filter((n) => n >= begin && n <= einde).toSorted((x, y) => x - y);
-  const grens = (van: number, tot: number) => (clips.some(([b, e]) => b <= van + 0.1 && e >= tot - 0.1) ? RITME.clip : RITME.zonderNieuws);
+  const grens = (van: number, tot: number) => {
+    const loopt = clips.filter(([b, e]) => b <= van + 0.1 && e >= tot - 0.1);
+    return loopt.some((c) => c[2]) ? RITME.mens : loopt.length ? RITME.clip : RITME.zonderNieuws;
+  };
   rij.forEach((n, i) => { if (i && n - rij[i - 1] > grens(rij[i - 1], n)) uit.push(`${waar(rij[i - 1])}: van ${rij[i - 1].toFixed(1)} tot ${n.toFixed(1)} s komt er niets nieuws in beeld.`); });
   return uit;
 };

@@ -51,7 +51,7 @@ Alles wat een voorwerp op de kaart verder kan doen, staat in de bibliotheek in `
 
 ## Een nieuw voorwerp
 
-Bouw er alleen een als een bericht het nodig heeft en niets in de lijst klopt. Teken het in `src/kaart/vormen.ts`, in de stijl van de andere: wit of een rustige kleur, een donkere rand, een zijkant voor diepte en een zachte schaduw. Zet de naam in `src/kaart/verhaalsoorten.ts` en in deze tabel. Geen getekende mensen, losse huisjes, emoji of iconen.
+Dit is ontwikkelwerk en hoort niet bij een productie. Bouw er alleen een als een bericht het nodig heeft en niets in de lijst klopt. Teken het in `src/kaart/vormen.ts`, in de stijl van de andere: wit of een rustige kleur, een donkere rand, een zijkant voor diepte en een zachte schaduw. Zet de naam in `src/kaart/verhaalsoorten.ts` en in deze tabel. Geen getekende mensen, losse huisjes, emoji of iconen.
 
 ## Wat er nog niet is
 

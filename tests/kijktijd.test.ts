@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {afleveringSchema, type Aflevering, type Tijdlijn} from '../src/aflevering.ts';
+import {afleveringSchema, zoekMoment, type Aflevering, type Tijdlijn} from '../src/aflevering.ts';
 import {meetBeeld} from '../src/beeldverdeling.ts';
 import {beeldkeuze, meetKijktijd} from '../src/kijktijd.ts';
+import {controleerRitme} from '../src/ritme.ts';
 import {berichtduur, bewerkingVan, keurDocumenten, maakBeeldverslag, maakStoryboard, schermkop} from '../scripts/bronnenlijst.ts';
 
 const NAAM = '2027-01-01-wereldweek-mvp6-3';
@@ -56,4 +57,26 @@ test('de documenten noemen de kop uit de film en elke bewerking', () => {
   assert.match(bewerkingVan({bewerking: 'Bijgesneden.', vrijstaand: {}} as never), /^Bijgesneden\. De achtergrond is verwijderd/);
   assert.deepEqual(keurDocumenten(a, t, lijst, s, b), []);
   assert.ok(keurDocumenten(a, t, lijst, s.replaceAll(schermkop(a.scenes[0]), 'Oude kop'), b).length > 0, 'een verouderd storyboard valt op');
+});
+
+test('een menselijk moment mag uit één beeld bestaan en een gewone clip niet', () => {
+  const alleen = (mens: boolean, duur: number) => {
+    const a = lees();
+    const s = a.scenes[3];
+    const v = s.visuals.find((x: Clip) => x.mens);
+    delete v.knippen;
+    if (!mens) delete v.mens;
+    v.bij = 'free again';
+    // Schuif de slotzin en alles erna op, zodat de clip precies `duur` seconden zonder snede loopt.
+    const u = structuredClone(t);
+    const slot = zoekMoment(u.scenes[3], "That's the world");
+    const erbij = duur - (slot - zoekMoment(u.scenes[3], 'free again'));
+    for (const z of u.scenes[3].zinnen) for (const w of [...z.woorden, z]) { if (w.begin >= slot - 0.1) w.begin += erbij; if (w.eind >= slot - 0.1) w.eind += erbij; }
+    u.scenes[3].eind += erbij;
+    u.duur += erbij;
+    return controleerRitme(afleveringSchema.parse(a) as Aflevering, u).filter((x) => /oekraine.*niets nieuws/.test(x));
+  };
+  assert.equal(alleen(true, 6).length, 0, 'zes seconden thuiskomst past bij de richtlijn');
+  assert.ok(alleen(false, 6).length > 0, 'een gewone clip stopt nog steeds na vijf seconden');
+  assert.ok(alleen(true, 9).length > 0, 'ook een menselijk moment loopt niet eindeloos door');
 });

@@ -37,7 +37,7 @@ Alle vaste keuzes op één bladzijde: wat er geldt, waar je het verandert en wie
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 15 | Huisstijl | NOS, licht met rood accent | `src/themas/nos/` | `docs/themas.md` | ja | A | getest | |
 | 16 | Wereldbol | Draait in opening en slot | `stand` in `config/format.json` | `docs/format.md` | ja | A | getest | |
-| 17 | Wereldkaart | Vult altijd het hele scherm | `src/globe/` | `docs/regie.md` | ja | A | getest | |
+| 17 | Wereldkaart | Vult altijd het hele scherm | `src/kaart/` | `docs/regie.md` | ja | A | getest | |
 | 18 | Opening A | Titel op de bol, geen venster in de eerste twee seconden | `opening`, `vensterVrij` | `docs/format.md` | ja | A | getest | |
 | 19 | ORBIT-intro | Op de titel | `config/audio-branding.json` | `docs/audio-branding.md` | ja | A | getest | |
 | 20 | ORBIT-outro | Klinkt helemaal uit | `config/audio-branding.json` | `docs/audio-branding.md` | ja | A | getest | |
@@ -50,7 +50,7 @@ Alle vaste keuzes op één bladzijde: wat er geldt, waar je het verandert en wie
 | 29 | Namen op de kaart | In het eigen land, anders ernaast met een lijn | `kaart.naamplek` | `docs/camera.md` | ja | A op overlap, B, C | getest | Zeer kleine landen bij een venster |
 | 30 | Satellietbeeld | Gedateerd, van Copernicus | `scripts/geodata.py opname` | `docs/map-effects.md` | skill | A op datum en bron, C op wolken | gelezen | Vraagt toegang tot de server |
 | 31 | Cijfers in beeld | Eén keer in `gegevens`, kaart en grafiek lezen hetzelfde | `gegevens` | `docs/map-effects.md` | skill | A | gelezen | |
-| 32 | Uitspraakkaarten | Citaat, standpunt of instantie, één tegelijk, vorm van Cuba B | `uitspraakkaart` | `docs/visuals.md` | ja | A op stapelen en aanhalingstekens, C | getest | |
+| 32 | Uitspraakkaarten | Citaat, standpunt of instantie, één tegelijk, eerst met vrijstaand portret (Cuba B) | `uitspraakkaart` | `docs/visuals.md` | ja | A op stapelen en aanhalingstekens, C | getest | |
 | 33 | Portretten | Vrijstaand, uit een clip van de film zelf | `scripts/beeld.py vrijstaand` | `docs/visuals.md` | skill | A dat het bestand er is, C op de rand | gelezen | |
 | 34 | Ondertitel | Twee regels, getallen en namen blijven heel | `woordgroepen` | `docs/regie.md` | ja | A | getest | |
 | 38 | Herhaling in beeld | Vanaf 5 seconden een vraag, vanaf 7 dringend | `beeld.keuze` | `docs/video-first.md` | skill | B, op `tafereel` | getest | Ziet alleen wat de redactie zelf hetzelfde noemt |

@@ -23,12 +23,12 @@ Een wens van de gebruiker over periode, onderwerp, artikelen, lengte of stem gaa
 
 | Stap | Resultaat | Lees |
 | --- | --- | --- |
-| 1. Klaarzetten | Werkende omgeving, leeg afleveringsbestand | `docs/format.md` tot en met Duur |
+| 1. Klaarzetten | Werkende omgeving, leeg afleveringsbestand | `docs/format.md` tot en met De eerste seconden |
 | 2. Nieuwskeuze | Longlist, ranglijst en beoordeling van de samenstelling | `docs/editorial.md`, van Het kanaal tot en met Controle op herhaling |
 | 3. Feiten en boodschap | Per bericht de bronnen en één centrale boodschap | `docs/editorial.md`, Controle van feiten en Eén boodschap per bericht |
-| 4. Tijd en visueel plan | Budget per bericht en wat de kaart vertelt | `docs/visual-direction.md`, `docs/kaartobjecten.md`, `docs/map-effects.md` tot en met Kiezen, `docs/voorbeelden.md` |
+| 4. Tijd en visueel plan | Budget per bericht en wat de kaart vertelt | `docs/visual-direction.md`, `docs/kaartobjecten.md`, `docs/map-effects.md`, Kiezen, Herkomst en zekerheid en Controle; `docs/voorbeelden.md` |
 | 5. Beeld en geluid | Clips, uitspraken en eigen geluid, elk beoordeeld | `docs/video-first.md` |
-| 6. Script en storyboard | Tekst, kaart, beeld en camera samen | `docs/editorial.md`, Te volgen zonder beeld en Zo klinkt de tekst; `docs/visuals.md` tot en met Uitspraken; `docs/verhaal.md`, Zo vertel je met de kaart, Begin, wissel en eind en De bibliotheek |
+| 6. Script en storyboard | Tekst, kaart, beeld en camera samen | `docs/editorial.md`, Te volgen zonder beeld en Zo klinkt de tekst; `docs/visuals.md` tot en met De 37 vormen, en In het afleveringsbestand; `docs/regie.md`, Eerlijk animeren, Ernstig nieuws en Vlaggen over landen; `docs/verhaal.md`, Zo vertel je met de kaart, Nooit stil, Begin, wissel en eind en De bibliotheek |
 | 7. Het geheel | Volgorde, afwisseling en de toets Alleen luisteren | `docs/editorial.md`, Twee toetsen |
 | 8. Stem | Vastgelegde stem met woordtijden | `docs/regie.md`, Stem en geluid |
 | 9. Montage | Alles op zijn woord, camera berekend, geen FOUT | `docs/camera.md`, In het kort, Zelf sturen en Namen en getallen; `docs/compositions.md` tot en met de tabel |
@@ -36,7 +36,7 @@ Een wens van de gebruiker over periode, onderwerp, artikelen, lengte of stem gaa
 | 11. Render en controle | Film, metingen en journalistieke eindcontrole | `docs/editorial.md`, Vlak voor de definitieve render en Journalistieke eindcontrole |
 | 12. Oplevering | Pakket, commit en eerlijk verslag | `docs/format.md`, Wat je oplevert |
 
-`docs/effects.md` lees je alleen als je een effect overweegt, geen effect is de gewone keuze. Het beste voorbeeld van een compleet bestand is `afleveringen/2027-01-01-wereldweek-mvp6-3.json`. De velden staan met uitleg in `src/aflevering.ts`.
+`docs/effects.md` lees je alleen als je een effect overweegt, geen effect is de gewone keuze. Het beste voorbeeld van een compleet bestand is `afleveringen/2027-01-01-wereldweek-mvp6-3.json`. Neem de opbouw over en niet de maten: laat `maat` en `plek` zelf weg. De velden staan met uitleg in `src/aflevering.ts`.
 
 ## 1. Klaarzetten
 
@@ -52,7 +52,7 @@ node scripts/nieuw.ts
 - `nieuw.ts` zet alles klaar wat vastligt. Een eerdere week krijgt de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Een vrouwenstem vraagt `--stem vrouw`.
 - Ontbreekt `ffmpeg` of `jq`, installeer ze met `apt-get install -y ffmpeg jq`. Is er geen browser, draai dan `npx remotion browser ensure` en laat `REMOTION_BROWSER` leeg.
 - Het stemmodel (350 MB, van github.com) en het model voor meelezen (van huggingface.co) komen vanzelf binnen bij het eerste gebruik. Lukt dat niet, gebruik dan Piper volgens De stem in `docs/regie.md` en meld het.
-- **Netwerk.** Nieuwskeuze vraagt toegang tot de nieuwssites. Weigert de omgeving een site, lees dan hoe de gebruiker die kan toestaan, vraag het één keer en werk intussen met wat wel opent. Noem in de oplevering wat je niet kon lezen. Omzeil nooit een blokkade, inlog of betaalmuur.
+- **Netwerk.** Nieuwskeuze vraagt toegang tot de nieuwssites. Weigert de omgeving een site, vraag de gebruiker dan één keer om die toe te staan bij de netwerktoegang van de omgeving en werk intussen met wat wel opent. Noem in de oplevering wat je niet kon lezen. Omzeil nooit een blokkade, inlog of betaalmuur.
 - Zet de vraag van de gebruiker in `opdracht`. Bestaat de week al, dan krijgt de naam vanzelf een volgnummer.
 
 Jij schrijft als enige in het afleveringsbestand, `redactie/` en `beeld.json`. Onderzoek, beeld en de blik van een eindredacteur mag je aan hooguit drie subagents tegelijk geven. Geef de eindredacteur alleen de film, het kijkblad, het bestand, `redactie/<naam>.md`, `docs/editorial.md` en `docs/regie.md`.
@@ -126,7 +126,7 @@ Werk per zin, nooit eerst de hele tekst. Maak per bericht één tabel in `redact
 4. Zoek coördinaten en geodata op. `python scripts/geodata.py --help` toont alle bronnen. Cijfers gaan één keer in `gegevens`.
 5. Zet `wissel` met `plek`, `kop` en `soort` bij elk bericht. Kies `soort` volgens Overgangen in `docs/visual-direction.md`.
 6. Vul `verhaal` en `handeling` in, in het Nederlands. Alles in beeld is Engels.
-7. Gun het menselijke moment zijn tijd, met `mens` op de clip, een `rustpunt` en een `pauze` van 0,5 tot 3 seconden in de zin ervoor.
+7. Gun het menselijke moment zijn tijd, met `mens` op de clip en een `pauze` van 0,5 tot 3 seconden in de zin ervoor. Zo mag één beeld 6,5 seconden lopen.
 
 ## 7. Het geheel
 
@@ -136,7 +136,7 @@ node scripts/overzicht.ts <naam>
 node scripts/gesproken.ts <naam>
 ```
 
-Beslis welk bericht opent, waar twee berichten op elkaar lijken en of elke kaart iets vertelt. Een melding is een vraag en geen verbod. Is de film te lang, schrap dan zinnen volgens Duur. Doe nu de toets Alleen luisteren, liefst met een lezer die alleen de tekst krijgt, en vraag die ook elk bericht in één zin na te vertellen. Klopt dat niet met de boodschap, herschrijf dan.
+Beslis welk bericht opent, waar twee berichten op elkaar lijken en of elke kaart iets vertelt. Een melding is een vraag en geen verbod. Is de film te lang, schrap dan zinnen volgens Duur. Verandert de volgorde, zet `gekozen` in de longlist dan ook zo en draai `ranglijst.ts` opnieuw. Doe nu de toets Alleen luisteren, liefst met een lezer die alleen de tekst krijgt, en vraag die ook elk bericht in één zin na te vertellen. Klopt dat niet met de boodschap, herschrijf dan.
 
 ## 8. Stem
 
@@ -202,6 +202,6 @@ Dit maakt de preview en zet film, documenten, nieuwskeuze en metingen in één z
 
 Leg `afleveringen/<naam>.json`, `redactie/<naam>*`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer met `git status` dat er geen film en geen beeld zonder toestemming bij zit.
 
-Draai daarna `npm test`. Vraagt een test om een aflevering bij de status van een geografisch effect, zet die naam dan in `docs/map-effects.md`.
+Draai `npm test` vóór de commit en push naar de tak van de sessie. Mergen en een pull request doet de gebruiker. Vraagt een test om een aflevering bij de status van een geografisch effect, zet die naam dan in `docs/map-effects.md`.
 
-**Verander bij een productie de code, het format en de richtlijnen niet.** Loopt iets vast, zoek dan een andere vorm en schrijf het op als verbeterpunt. Alleen een fout die de film tegenhoudt, herstel je, met een test erbij.
+**Verander bij een productie de code, het format en de richtlijnen niet.** De status in `docs/map-effects.md` is de enige uitzondering. Loopt iets vast, zoek dan een andere vorm en schrijf het op als verbeterpunt. Alleen een fout die de film tegenhoudt, herstel je, met een test erbij.

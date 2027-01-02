@@ -18,6 +18,7 @@ test('de ranglijst van de eerste internationale weekaflevering klopt met de beri
   assert.deepEqual(keurRanglijst(r, r.gekozen), []);
   assert.deepEqual(new Set(r.gekozen), new Set(gerangschikt(r).slice(0, 5).map((k) => k.id)));
   assert.match(keurRanglijst(r, [...r.gekozen].reverse()).join(), /de ranglijst koos/);
+  assert.deepEqual(keurRanglijst(r, ['bericht-1', 'bericht-2', 'bericht-3', 'bericht-4']), [], 'net na scripts/nieuw.ts is er nog niets te vergelijken');
 });
 
 test('hetzelfde persbericht op twee sites is één bevestiging', () => {

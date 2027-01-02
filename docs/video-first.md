@@ -29,7 +29,7 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 | Berichten met echte video | 4 van 4 |
 | Verschillende fragmenten per bericht | 2 tot 4, als ze er zijn |
 | Echte video in beeld | Meestal 55 tot 70 procent van de nieuwstijd, het liefst 58 tot 65 |
-| Eerste nieuwsbeeld van een bericht | Binnen 3 seconden |
+| Eerste nieuwsbeeld van een bericht | Binnen 3 seconden, in het eerste bericht zodra de opening voorbij is |
 
 `node scripts/beeldverdeling.ts <naam>` meet dit per frame, zonder dubbel te tellen, en zegt per bericht wat er mist. Een foto met een zoom, een kaart, een satellietbeeld of een bewegende grafiek telt nooit als video. Vanaf versie 3 van het format telt elke clip die te zien is, want een klein venster is dan een bewuste keuze. Hoe groot hij staat, meet `node scripts/regie.ts` apart. In oudere afleveringen telt een clip kleiner dan 13 procent van het scherm niet als belangrijkste beeld.
 
@@ -126,10 +126,10 @@ Hooguit vier sneden per venster. Dat waren er drie, maar juist een venster dat b
 ## Montage
 
 - Het eerste beeld van een bericht komt zodra de plek te zien is. Speelt de kaart de gebeurtenis zelf na, dan gaat die voor. Zeg niet wat je al ziet, zeg wat je niet kunt zien.
-- Laat een gewoon fragment 1,5 tot 4 seconden lopen. Een uitspraak of menselijk moment mag langer, met een `rustpunt`. Zonder snede, rustpunt of iets nieuws op de kaart is 5 seconden de grens, `src/ritme.ts` bewaakt dat.
+- Laat een gewoon fragment 1,5 tot 4 seconden lopen. Zonder snede of iets nieuws op de kaart is 5 seconden de grens, `src/ritme.ts` bewaakt dat. Een clip met `mens` mag 6,5 seconden, en een uitspraak van een betrokkene telt zelf als iets nieuws.
 - Een lopende clip telt als beweging, dus de kaart hoeft er dan niet ook nog iets naast te doen. Laat haar liever rustig de plek aanwijzen.
 - Wissel af op inhoud: beeld, kaart, een tweede beeld, uitleg, een cijfer, terug naar beeld. Geef de vier berichten elk een andere opbouw. Drie sneden achter elkaar in het ene bericht vragen om één lang beeld in het andere.
-- Gun een gezicht rust met een `rustpunt`.
+- Gun een gezicht rust met een `rustpunt`. Dat vertelt de controle dat de kaart bewust stilstaat als er geen clip loopt, en duurt hooguit drie seconden. Een menselijk moment krijgt `mens` en heeft geen `rustpunt` nodig.
 
 ## Origineel geluid
 

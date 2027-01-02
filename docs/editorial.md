@@ -66,6 +66,8 @@ Vier conflicten mag als dat de week was. Beeld en kaart tellen ook hier niet mee
 
 ## Controle op herhaling
 
+De vorige aflevering is de laatste die over een eerdere week gaat. Meer versies van dezelfde week tellen als één. Overlapt de week met een eerdere aflevering, dan gaat ze gewoon door en zegt `terug` wat er nieuw is.
+
 Leg bij elk gekozen bericht in de longlist vast of het in de vorige aflevering stond. Stond het er niet in, dan is `terug` gelijk aan `null`. Stond het er wel in, vul dan vier dingen in.
 
 - `vorige` is de naam van die aflevering.

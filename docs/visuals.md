@@ -1,6 +1,6 @@
 # Visuals boven de kaart
 
-De kaart is de achtergrond van de hele film. Daarboven staat één hoofdvisual tegelijk, gekozen uit 37 vormen. Hooguit één tweede visual staat ernaast of eroverheen als hij bij de eerste hoort. Waar en hoe groot ze staan, bepaalt de compositie uit `docs/compositions.md`. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
+De kaart loopt door de hele film en vertelt zelf mee. Daarboven staat één hoofdvisual tegelijk, gekozen uit 37 vormen. Hooguit één tweede visual staat ernaast of eroverheen als hij bij de eerste hoort. Waar en hoe groot ze staan, bepaalt de compositie uit `docs/compositions.md`. De ontwerpen komen van een designer die de gebruiker inschakelde. Claude kiest per zin zelf, zonder dat de gebruiker een vorm hoeft te noemen. Effecten binnen een visual staan in `docs/effects.md`.
 
 ## Zo kies je
 
@@ -46,7 +46,7 @@ Vraag je bij elke zin eerst af of de kaart het zelf kan. Dat kan sinds fase 2B v
 ### Ritme
 
 - Echt nieuwsbeeld gaat voor, zie `docs/video-first.md`. Een bericht heeft meestal twee of drie visuals naast zijn video. Meer kan als de zinnen echt verschillende dingen vertellen. Sneden met `knippen` tellen als één visual.
-- Hooguit vier getallen in de hele film. De kijker onthoudt er één of twee.
+- Hooguit vier getallen groot in beeld in de hele film. De kijker onthoudt er één of twee. Voor de stem geldt hooguit twee per bericht, zie `docs/editorial.md`.
 - Een clip staat vanaf versie 3 van het format in compositie `venster` met een `maat`, zie `docs/visual-direction.md`. `groot` hoort bij eerdere afleveringen.
 - Wissel op het woord waar de inhoud wisselt. Geef onderdelen een eigen `bij`, zoals elk land in `geldstromen` op zijn naam. Dan bouwt de visual mee met de stem.
 - Tussen twee visuals is er altijd even alleen kaart. Dat regelt `src/visuals/plan.ts`.

@@ -53,7 +53,8 @@ export const keurRanglijst = (r: Ranglijst, scenes?: string[], formaat = 0): str
   const laagste = Math.min(...rij.filter((k) => r.gekozen.includes(k.id)).map((k) => k.score));
   const over = rij.filter((k) => !r.gekozen.includes(k.id) && k.score > laagste);
   if (over.length && !r.afwijking) uit.push(`${over.map((k) => `"${k.id}" (${k.score})`).join(' en ')} staat hoger dan een gekozen bericht. Leg in "afwijking" uit waarom die afviel`);
-  if (scenes && scenes.join() !== r.gekozen.join()) uit.push(`de aflevering heeft ${scenes.join(', ')} en de ranglijst koos ${r.gekozen.join(', ')}. Verander de keuze in de ranglijst, met een reden, of volg haar`);
+  // Net na scripts/nieuw.ts heten de berichten nog bericht-1, bericht-2 enzovoort. Dan is er nog niets om te vergelijken.
+  if (scenes && !scenes.every((s) => /^bericht-\d+$/.test(s)) && scenes.join() !== r.gekozen.join()) uit.push(`de aflevering heeft ${scenes.join(', ')} en de ranglijst koos ${r.gekozen.join(', ')}. Verander de keuze in de ranglijst, met een reden, of volg haar`);
   return uit;
 };
 /** De ranglijst als tabel voor het redactieverslag. */
