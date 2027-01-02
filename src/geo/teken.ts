@@ -249,7 +249,7 @@ const dichtheid = (l: Geolaag, t: Getimed<'dichtheid'>) => {
 };
 
 /** Eén voertuig op zijn plek, met schaduw. Dezelfde voorwerpen als in het verhaaltemplate. */
-const voertuig = (l: Geolaag, g: GeoVan<'reis'>, w: Lijn, km: number, hoogte: number, zichtbaar: number) => {
+const voertuig = (l: Geolaag, g: GeoVan<'reis'>, w: Lijn, km: number, hoogte: number, zichtbaar: number, nr = 0) => {
   const {x, lens, f} = l;
   const maat = g.maat * lens.stand.breedte;
   const [p, r] = [opLijn(w, km), koersOp(w, km, Math.max(w.lengte * 0.008, maat * 0.18))];
@@ -257,7 +257,7 @@ const voertuig = (l: Geolaag, g: GeoVan<'reis'>, w: Lijn, km: number, hoogte: nu
   const h = VLIEGT.includes(g.voertuig!) ? hoogte / maat + 0.12 : VAART.includes(g.voertuig!) ? Math.sin(f / 16) * 0.015 : 0;
   x.globalAlpha = zichtbaar;
   schaduwvlek(x, lens, p, r, maat, g.voertuig!, h);
-  teken3d(x, vlakken(g.voertuig!, kader(lens, p, r, maat), h, f, 0, g.voertuigkleur), g.maat * BREED);
+  teken3d(x, vlakken(g.voertuig!, kader(lens, p, r, maat), h, f, penseel.vormen === 2 ? nr : 0, g.voertuigkleur), g.maat * BREED);
   x.globalAlpha = 1;
 };
 const reis = (l: Geolaag, t: Getimed<'reis'>) => {
@@ -323,7 +323,7 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
       const wie = Array.from({length: g.aantal}, (_, n) => {
         const bijDicht = ((Math.max(0, dichtVan - stap[i]) / (g.rit * FPS) + n / g.aantal) % 1) * w.lengte;
         const vrij = ((f - stap[i]) / (g.rit * FPS) + n / g.aantal) % 1;
-        return {bijDicht, km: f < dichtVan ? vrij * w.lengte : bijDicht + ((f - dichtVan) / (g.rit * FPS)) * w.lengte};
+        return {nr: n, bijDicht, km: f < dichtVan ? vrij * w.lengte : bijDicht + ((f - dichtVan) / (g.rit * FPS)) * w.lengte};
       }).sort((p, q) => q.bijDicht - p.bijDicht);
       // De voorste remt vóór de versperring en rijdt nooit terug, de rest houdt afstand tot zijn voorganger.
       let voor = Infinity;
@@ -333,7 +333,7 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
         if (staat) voor = doel;
         const km = staat ? Math.min(q.km, doel) : q.km;
         if (km < 0 || km > w.lengte * Math.min(1, groei)) continue;
-        voertuig(l, g, w, km, 0, weg * klem((km / w.lengte) * 14) * klem((1 - km / w.lengte) * 14));
+        voertuig(l, g, w, km, 0, weg * klem((km / w.lengte) * 14) * klem((1 - km / w.lengte) * 14), q.nr);
       }
       return;
     }
@@ -341,7 +341,7 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
       const klok = Math.min(f, dichtVan) - stap[i];
       const p = (klok / (g.rit * FPS) + n / g.aantal) % 1;
       if (p > groei) continue;
-      voertuig(l, g, w, Math.min(w.lengte * p, dichtVan < f && p * w.lengte < stop ? stop : Infinity), Math.sin(p * Math.PI) * hoog(w), weg * klem(p * 14) * klem((1 - p) * 14) * (1 - om) * (dof > 0 && p * w.lengte > stop ? 1 - dof : 1));
+      voertuig(l, g, w, Math.min(w.lengte * p, dichtVan < f && p * w.lengte < stop ? stop : Infinity), Math.sin(p * Math.PI) * hoog(w), weg * klem(p * 14) * klem((1 - p) * 14) * (1 - om) * (dof > 0 && p * w.lengte > stop ? 1 - dof : 1), n);
     }
   });
   if (omleiding && f >= omVan) {
@@ -355,7 +355,7 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
     x.globalAlpha = 1;
     if (g.voertuig) for (let n = 0; n < g.aantal; n++) {
       const q = ((f - omVan) / (g.rit * FPS * (omleiding.lengte / lijnen[0].lengte)) + n / g.aantal) % 1;
-      if (q <= p) voertuig(l, g, omleiding, omleiding.lengte * q, 0, weg * klem(q * 14) * klem((1 - q) * 14));
+      if (q <= p) voertuig(l, g, omleiding, omleiding.lengte * q, 0, weg * klem(q * 14) * klem((1 - q) * 14), n);
     }
   }
   if (g.dicht?.voorwerp && f >= dichtVan - 4) {

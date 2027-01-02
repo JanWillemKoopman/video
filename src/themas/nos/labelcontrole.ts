@@ -20,6 +20,8 @@ export const controleerLabels = (a: Aflevering, t: Tijdlijn, atlas: Atlas, geo: 
   const plan = planLabels(a, tijdplan, atlas, maakNadruk(a, tijdplan, atlas, visuals), visuals, geo);
   const uit: Labeluitslag = {fouten: [], waarschuwingen: [], plan};
   for (const p of plan.verslag) {
+    // Een naam die grotendeels op de buren ligt, zegt iets verkeerds, hoe goed hij ook te lezen is.
+    if (!p.lijn && (p.vreemd ?? 0) > 0.5) uit.waarschuwingen.push(`"${p.stuk.naam}" ligt vanaf ${(p.stuk.van / 30).toFixed(1)} s voor ${Math.round(100 * p.vreemd!)}% op een ander land, zonder lijn. Kijk of de kijker begrijpt bij welk land hij hoort`);
     if (p.stuk.rang > 1 || p.kon < 0.5) continue;
     const m = `"${p.stuk.naam}" had vanaf ${(p.stuk.van / 30).toFixed(1)} s ${p.kon.toFixed(1)} s kunnen staan en staat er ${p.staat.toFixed(1)} s, door ${p.door.slice(0, 3).join(' en ') || 'de rand'}`;
     // Wat de aflevering zelf noemt, moet te lezen zijn. Een paar tellen wijken voor iets belangrijkers mag.

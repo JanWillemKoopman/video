@@ -1,5 +1,5 @@
 import type {Aflevering} from '../../aflevering.ts';
-import {bol, maakLens, projecteer, type Lens} from '../../kaart/projectie.ts';
+import {bol, grondpunt, maakLens, projecteer, type Lens} from '../../kaart/projectie.ts';
 import {tussenpunt} from '../../kaart/verhaal.ts';
 import {stempelHoogte, sterplekken, WIE} from './objecten.ts';
 import {vlagVan} from './vlag.ts';
@@ -9,10 +9,11 @@ import {tekstbreed} from '../../tekstmaat.ts';
 import type {Plan} from '../../plan.ts';
 import {bezetTot} from '../../wissel.ts';
 import {VAKKEN} from '../vakken.ts';
-import {alleKanten, alleLabels, labelsVan, naamkanten as kanten, strookDoos, strookVan, type Geolabel} from '../../geo/labels.ts';
+import {alleKanten, alleLabels, labelsVan, lijnkanten, naamkanten as kanten, strookDoos, strookVan, type Geolabel} from '../../geo/labels.ts';
 import {getalkanten, LUCHT, plaats, zetGetal, type Geoplan, type Geplaatst, type Rang, type Stuk} from '../../geo/plaatsing.ts';
-import {maakKlaar, type Bestanden} from '../../geo/plan.ts';
+import {landOp, maakKlaar, type Bestanden} from '../../geo/plan.ts';
 import {codeVan, type Atlas} from '../../kaart/atlas.ts';
+import {kaartmaten} from '../../objectcontrole.ts';
 import type {Nadruk} from './nadruk.ts';
 import {doosVan as vlakVan, standOp} from '../../visuals/composities.ts';
 import {letter, maten, raster, visualstijl, zone} from './tokens.ts';
@@ -26,7 +27,7 @@ type Doos = [number, number, number, number];
 export type Label = {
   id: string; soort: 'land' | 'stad' | 'context' | 'contextstad'; naam: string; plaats: Punt; vlag?: string; hoofdstad?: boolean;
   /** Een land dat kleiner is dan zijn naam. */ klein?: boolean;
-  onderregel?: string; onderregelVan?: number; breed: number; hoog: number;
+  onderregel?: string; onderregelVan?: number; /** Dan gaat alleen het bijschrift weg en blijft de naam staan. */ onderregelTot?: number; breed: number; hoog: number;
   /** Midden van de naam, gerekend vanaf de plek op de kaart. */ dx: number; dy: number; beurten: [number, number][];
   /** Laagste plek voor een naam in deze film. */ onder: number;
   /** Staat verderop, met een dunne lijn naar zijn plek. */ lijn?: boolean;
@@ -71,11 +72,11 @@ const doosVan = (l: Label, lens: Lens, f = Infinity): Doos | null => {
   if (q.punt[0] < 24 - ruim || q.punt[0] > 1056 + ruim || q.punt[1] < zone.boven - 20 - ruim || q.punt[1] > l.onder + ruim) return null;
   if (l.soort !== 'land' && (x - w < 24 || x + w > 1056 || y - h < zone.boven - 20 || y + h > l.onder)) return null;
   // De stip links van een plaatsnaam hoort bij de ruimte die hij inneemt.
-  return [x - w - (l.soort === 'contextstad' ? 24 : 0), y - h, x + w, l.kaal && f < l.onderregelVan! ? y - h + l.kaal : y + h];
+  return [x - w - (l.soort === 'contextstad' ? 24 : 0), y - h, x + w, l.kaal && (f < l.onderregelVan! || f >= (l.onderregelTot ?? Infinity)) ? y - h + l.kaal : y + h];
 };
 
 /** Plaats van de voorwerpen op de kaart, zodat een naam er niet onder of overheen komt. */
-const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.flatMap((s) => s.objecten).flatMap((o): Doos[] => {
+const voorwerpen = (plan: Plan, f: number, lens: Lens, heel = false): Doos[] => plan.scenes.flatMap((s) => s.objecten).flatMap((o): Doos[] => {
   if (f < o.van || f > o.tot || o.soort === 'vlag' || !('plaats' in o)) return [];
   const rond = (plaats: Punt, r: number): Doos[] => {
     const s = projecteer(lens, bol(...plaats));
@@ -94,7 +95,7 @@ const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.fl
     return [[p[0] - b, y - 42 - (o.wie ? WIE : 0), p[0] + b, y + 42]];
   }
   const r = 'maat' in o && typeof o.maat === 'number' && o.maat < 1 ? o.maat * 1080 * 0.62 : 60;
-  return [[p[0] - r, p[1] - r, p[0] + r, p[1] + r * 0.6]];
+  return [[p[0] - r, p[1] - r, p[0] + r, p[1] + r * (heel && o.soort === 'bouwsel' ? 1 : 0.6)]];
 });
 
 /** Ligt dit punt van het scherm op het land met deze code? */
@@ -114,6 +115,13 @@ const lijnvakken = (punten: Punt[], lens: Lens): Doos[] => Array.from({length: 1
 export type Labelplan = {labels: Label[]; /** Alleen vanaf versie 2 van de automatische camera: getallen en namen zijn samen geplaatst. */ geoplan?: Geoplan; verslag: Geplaatst[]};
 export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nadruk: Nadruk[], visuals: Getoond[], geo: Bestanden = {}): Labelplan => {
   const samen = samenGeplaatst(aflevering);
+  const thuis = samen && !!kaartmaten(aflevering.formaat)?.naamplek;
+  /** Op welk land een label ligt, gemeten op negen plekken in het label. Bij een stad weegt dat minder, want die heeft een stip. */
+  const grondVan = (code: string | null | undefined, stad?: Punt, weegt = 1) => (d: Doos, i: number) => {
+    const rij = [0.02, 0.5, 0.98].flatMap((k) => [0, 0.5, 1].map((h) => grondpunt(beeld[i].lens, [d[0] + (d[2] - d[0]) * k, d[1] + (d[3] - d[1]) * h]))).map((p) => p && landOp(atlas, p));
+    const p = stad && projecteer(beeld[i].lens, bol(...stad));
+    return {vreemd: (weegt * rij.filter((c) => c && c !== code).length) / 9, zee: stad ? 0 : rij.filter((c) => !c).length / 9, los: p && naast(p, d) > LOS ? 1 : 0};
+  };
   const effecten = plan.scenes.flatMap((s) => s.geo);
   const x = samen ? undefined : document.createElement('canvas').getContext('2d')!;
   const meet = (tekst: string, maat: number, dikte: number, spatie = 0) => {
@@ -157,7 +165,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const banen = samen ? effecten.flatMap((t) => (t.g.soort === 'reis' && f >= t.van && f < t.tot ? maakKlaar(t, atlas, geo) : null) ?? []).flatMap((k) => [...k.lijnen, ...(k.omleiding ? [k.omleiding] : [])]).map((l) => l.punten as Punt[]) : [];
     const lijnen = banen.flatMap((l) => lijnvakken(l, lens));
     const einden = banen.flatMap((l) => [l[0], l.at(-1)!]).flatMap((q) => { const s = projecteer(lens, bol(...q)); return s ? [[s[0], s[1]] as Punt] : []; });
-    return {einden, f, lens, vast: [...vast, ...dicht], dicht, zacht: [...voorwerpen(plan, f, lens), ...lijnen]};
+    return {einden, f, lens, vast: [...vast, ...dicht], dicht, zacht: [...voorwerpen(plan, f, lens, thuis), ...lijnen]};
   });
   const klaar: {label: Label; dozen: (Doos | null)[]}[] = [];
   const stukken: Stuk[] = [];
@@ -170,7 +178,10 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
       const hoog = l.soort === 'land' ? 62 : maten.stad * 1.08 + 11;
       const label: Label = {...l, dx: 0, dy: 0, beurten: [], onder: ONDER, hoog: hoog + (l.onderregel ? ONDERREGEL : 0), kaal: l.onderregel ? hoog : undefined};
       bijStuk.set(l.id, label);
-      stukken.push({id: l.id, naam: l.naam, rang, van: Math.max(0, van), tot, klein: l.klein, kanten: alleKanten(l.soort === 'land' ? 'land' : 'stad', label.breed, label.hoog),
+      const land = l.soort === 'land' ? codeVan(atlas, l.naam) : undefined;
+      const los = l.soort === 'land' && !land;
+      stukken.push({id: l.id, naam: l.naam, rang, van: Math.max(0, van), tot, klein: l.klein, kanten: thuis && los ? stadkanten(label.breed, label.hoog) : [...alleKanten(l.soort === 'land' ? 'land' : 'stad', label.breed, label.hoog), ...(thuis && l.klein ? lijnkanten(label.breed, label.hoog) : [])],
+        ...(!thuis ? {} : land ? {grond: grondVan(land)} : {grond: grondVan(landOp(atlas, l.plaats), l.soort === 'land' ? l.plaats : undefined, 0.3)}),
         doos: (i, kant) => doosVan({...label, dx: kant.d[0], dy: kant.d[1]}, beeld[i].lens, beeld[i].f),
         punt: l.soort === 'stad' ? (i) => projecteer(beeld[i].lens, bol(...l.plaats)) : undefined});
       return;
@@ -214,17 +225,19 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     if (beste) klaar.push(beste);
   };
 
-  for (const s of plan.scenes) {
+  // Dezelfde plaats die meteen doorloopt, bijvoorbeeld met een ander bijschrift, blijft één label. Anders verdwijnt hij even.
+  const scenes = thuis ? plan.scenes.map((s) => ({...s, markeringen: aaneen(s.markeringen)})) : plan.scenes;
+  for (const s of scenes) {
     const grens = Math.min(s.geoTot, eind);
     for (const m of s.markeringen.filter((q) => !codeVan(atlas, q.naam) && q.klein)) onderwerp({
-      id: `${s.id}-${m.naam}-${m.van}`, soort: 'stad', naam: m.naam, plaats: m.plaats, onderregel: m.onderregel, onderregelVan: m.onderregelVan,
+      id: `${s.id}-${m.naam}-${m.van}`, soort: 'stad', naam: m.naam, plaats: m.plaats, onderregel: m.onderregel, onderregelVan: m.onderregelVan, onderregelTot: (m as Mark).onderregelTot,
       hoofdstad: atlas.plaatsen.some((p) => p.hoofdstad && (p.en === m.naam || p.nl === m.naam)),
       breed: Math.max(meet(m.naam, maten.stad, letter.kop), m.onderregel ? meet(m.onderregel, maten.context, letter.gewoon) : 0) + 26, hoog: m.onderregel ? 82 : 48,
     }, m.van, Math.min(m.tot, grens));
     for (const m of s.markeringen.filter((q) => codeVan(atlas, q.naam) || !q.klein)) {
       const code = codeVan(atlas, m.naam);
       onderwerp({
-        id: `${s.id}-${m.naam}-${m.van}`, soort: 'land', naam: m.naam, plaats: m.plaats, klein: !!code && atlas.landen[code].maat < 6, vlag: code && vlagVan(atlas, code), onderregel: m.onderregel, onderregelVan: m.onderregelVan,
+        id: `${s.id}-${m.naam}-${m.van}`, soort: 'land', naam: m.naam, plaats: m.plaats, klein: !!code && atlas.landen[code].maat < 6, vlag: code && vlagVan(atlas, code), onderregel: m.onderregel, onderregelVan: m.onderregelVan, onderregelTot: (m as Mark).onderregelTot,
         breed: Math.max(meet(m.naam, maten.land, letter.kop) + 40 + (code && vlagVan(atlas, code) ? VLAG_BREED : 0), samen && m.onderregel ? meet(m.onderregel, maten.context, letter.gewoon) + 26 : 0), hoog: 62,
       }, m.van, Math.min(m.tot, grens), code && hoofd.has(code) ? 0 : 1);
     }
@@ -258,16 +271,18 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const getallen = new Map<string, (Geolabel | undefined)[]>();
     for (const t of effecten) beeld.forEach((b, i) => {
       if (b.f < t.van || b.f >= t.tot) return;
-      for (const l of labelsVan(t, b.f, b.lens, atlas, geo, true)) {
+      for (const l of labelsVan(t, b.f, b.lens, atlas, geo, true, thuis)) {
         if (l.dekking < 0.05) continue;
         if (!getallen.has(l.id)) getallen.set(l.id, []);
         getallen.get(l.id)![i] = l;
       }
     });
+    const landnaam = (id: string) => { const l = bijStuk.get(id); return l ? l.soort === 'land' && !!codeVan(atlas, l.naam) : getallen.get(id)!.some((q) => q?.land); };
     for (const [id, rij] of getallen) {
       const [eerste, laatste] = [rij.findIndex(Boolean), rij.length - 1];
       const l = rij[eerste]!;
-      stukken.push({id, naam: l.boven ? `${l.boven} ${l.tekst}` : l.tekst, rang: rij.some((q) => q?.nadruk) ? 0 : 1, van: eerste * STAP, tot: (laatste + 1) * STAP, kanten: getalkanten(l), hoort: (i) => (rij[i]?.dekking ?? 0) >= 0.5,
+      stukken.push({id, naam: l.boven ? `${l.boven} ${l.tekst}` : l.tekst, rang: rij.some((q) => q?.nadruk) ? 0 : 1, van: eerste * STAP, tot: (laatste + 1) * STAP, kanten: [...getalkanten(l), ...(l.land && (atlas.landen[l.land]?.maat ?? 9) < 9 ? lijnkanten(l.doos[2] - l.doos[0], l.doos[3] - l.doos[1]) : [])],
+        ...(l.land ? {grond: grondVan(l.land)} : {}), hoort: (i) => (rij[i]?.dekking ?? 0) >= 0.5,
         doos: (i, kant, nr) => {
           const d = rij[i] && zetGetal(rij[i]!, kant, nr).doos;
           return d && d[1] > zone.boven - 20 && d[3] < Math.max(ONDER, raster.visual - 20) ? d : null;
@@ -275,11 +290,16 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     }
     for (const p of plaats(stukken, beeld.map((b) => ({f: b.f, hard: b.vast, zacht: b.zacht, einden: b.einden})))) {
       verslag.push(p);
+      p.lijn = p.kant.lijn;
+      if (thuis && landnaam(p.stuk.id)) {
+        const rij = p.dozen.flatMap((d, i) => (d && i % 5 === 0 ? [p.stuk.grond!(d, i).vreemd] : []));
+        p.vreemd = rij.reduce((n, v) => n + v, 0) / Math.max(1, rij.length);
+      }
       const label = bijStuk.get(p.stuk.id);
       const code = label?.soort === 'land' && codeVan(atlas, label.naam);
       const gezien = p.dozen.flatMap((d, i) => (d ? [{d, lens: beeld[i].lens}] : []));
-      const eigen = !!code && [0, 0.5, 1].every((k) => { const g = gezien[Math.round((gezien.length - 1) * k)]; return !!g && opLand(atlas, code, g.lens, [(g.d[0] + g.d[2]) / 2, (g.d[1] + g.d[3]) / 2]); });
-      if (label) klaar.push({label: {...label, dx: p.kant.d[0], dy: p.kant.d[1], lijn: p.kant.lijn, eigen, beurten: p.beurten}, dozen: p.dozen});
+      const eigen = thuis ? !!code && gezien.length > 0 && gezien.filter(({d, lens}) => { const p = grondpunt(lens, [(d[0] + d[2]) / 2, (d[1] + d[3]) / 2]); return !!p && landOp(atlas, p) === code; }).length >= gezien.length * 0.75 : !!code && [0, 0.5, 1].every((k) => { const g = gezien[Math.round((gezien.length - 1) * k)]; return !!g && opLand(atlas, code, g.lens, [(g.d[0] + g.d[2]) / 2, (g.d[1] + g.d[3]) / 2]); });
+      if (label) klaar.push({label: {...label, dx: p.kant.d[0], dy: p.kant.d[1], lijn: p.lijn = p.kant.lijn || (thuis && label.soort === 'land' && (code ? !eigen && Math.hypot(...p.kant.d) > 60 : gezien.some(({d, lens}) => naast(projecteer(lens, bol(...label.plaats))!, d) > LOS))) || undefined, eigen, beurten: p.beurten}, dozen: p.dozen});
       else {
         geoplan.set(p.stuk.id, p);
         klaar.push({label: {beurten: []} as unknown as Label, dozen: p.dozen});
@@ -322,6 +342,19 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   }
   return {labels: klaar.map((k) => k.label).filter((l) => l.beurten.length), geoplan, verslag};
 };
+/** Hoe ver een label van zijn plek af staat, van rand tot punt. Verder dan LOS hoort er een lijn bij. */
+const naast = ([x, y]: Punt, d: Doos) => Math.hypot(Math.max(d[0] - x, 0, x - d[2]), Math.max(d[1] - y, 0, y - d[3]));
+const LOS = 45;
+/** Een grote plaatsnaam zonder eigen stip: op de plek zelf, er vlak naast, of verderop met een lijn. */
+const stadkanten = (b: number, h: number) => [{d: [0, 0] as Punt}, ...alleKanten('stad', b, h), ...alleKanten('land', b, h).filter((k) => !k.lijn && k.d.some(Boolean))];
+type Mark = Plan['scenes'][number]['markeringen'][number] & {onderregelTot?: number};
+const aaneen = (rij: Mark[]): Mark[] => [...rij].sort((a, b) => a.van - b.van).reduce<Mark[]>((uit, m) => {
+  const v = uit.findLast((q) => q.naam === m.naam);
+  const zelfde = v && !!v.klein === !!m.klein && Math.hypot(v.plaats[0] - m.plaats[0], v.plaats[1] - m.plaats[1]) < 0.05 && m.van - v.tot <= 15;
+  // Een tweede bijschrift na een eerste kan niet in hetzelfde label. Dan blijven het er twee.
+  if (!zelfde || (v.onderregel && m.onderregel && m.onderregel !== v.onderregel)) return [...uit, m];
+  return uit.map((q) => (q === v ? {...v, tot: Math.max(v.tot, m.tot), onderregel: v.onderregel ?? m.onderregel, onderregelVan: v.onderregel ? v.onderregelVan : Math.max(m.van, m.onderregelVan), ...(v.onderregel && !m.onderregel ? {onderregelTot: v.onderregelTot ?? m.van} : {})} : q));
+}, []);
 /** Films met versie 2 of later van de automatische camera plaatsen namen en getallen samen. Eerdere films houden precies hun eigen beeld. */
 export const samenGeplaatst = (a: Aflevering) => (a.cameravoering?.versie ?? 0) >= 2;
 /** Aaneengesloten stukken van minstens `min` stappen, in frames. */

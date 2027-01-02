@@ -29,11 +29,11 @@ export const GeoKaart: React.FC<Props & {penseel: Penseel; levend?: boolean}> = 
 };
 
 /** De getallen en namen bij een effect, en de strook met titel, tijd, zekerheid en bron. */
-export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: (f: number) => number; /** De vaste plekken van de getallen, als namen en getallen samen zijn geplaatst. */ geoplan?: Geoplan}> = ({scenes, lens, atlas, geo, stijl, vrijVan, geoplan}) => {
+export const GeoTekst: React.FC<Props & {/** Zolang de openingstitel er staat, wacht de strook. */ vrijVan: (f: number) => number; /** De vaste plekken van de getallen, als namen en getallen samen zijn geplaatst. */ geoplan?: Geoplan; /** Landnamen bij een lijn staan op hun land, vanaf versie 10 van het format. */ thuis?: boolean}> = ({scenes, lens, atlas, geo, stijl, vrijVan, geoplan, thuis}) => {
   const f = useCurrentFrame();
   const {letter, kleur} = stijl;
   const rij = useMemo(() => scenes.flatMap((s) => s.geo), [scenes]);
-  const labels = geoplan ? gezetteLabels(rij.flatMap((t) => labelsVan(t, f, lens, atlas, geo, true)), geoplan, f) : alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan(f)).reverse();
+  const labels = geoplan ? gezetteLabels(rij.flatMap((t) => labelsVan(t, f, lens, atlas, geo, true, thuis)), geoplan, f) : alleLabels(rij, f, lens, atlas, geo, stijl.vak.strook, vrijVan(f)).reverse();
   const s = strookVan(rij, f, vrijVan(f));
   const tint = s?.klassen && kleurschaal(stijl, s.klassen.schaal, s.klassen.grenzen.length + 1);
   const tekst = {fontFamily: letter.familie, letterSpacing: `${letter.spatie * 0.7}em`};

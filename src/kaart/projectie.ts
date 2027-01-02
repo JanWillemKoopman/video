@@ -53,6 +53,17 @@ export const projecteer = (lens: Lens, p: V3): [number, number] | null => {
   return [BREED / 2 + dot(d, lens.rechts) * s, lens.middenY - dot(d, lens.op) * s];
 };
 
+/** Andersom: de lengte- en breedtegraad onder een punt van het scherm, of null als daar lucht is. */
+export const grondpunt = (lens: Lens, [x, y]: [number, number]): [number, number] | null => {
+  const r = mix(mix(lens.rechts, (x - BREED / 2) / FOCUS, lens.op, (lens.middenY - y) / FOCUS), 1, lens.vooruit, 1);
+  const [a, b, c] = [dot(r, r), dot(r, lens.oog), dot(lens.oog, lens.oog) - 1];
+  const d = b * b - a * c;
+  if (d < 0) return null;
+  const s = (-b - Math.sqrt(d)) / a;
+  const p = mix(lens.oog, 1, r, s);
+  return s > 0 ? [Math.atan2(p[1], p[0]) / RAD, Math.asin(Math.max(-1, Math.min(1, p[2]))) / RAD] : null;
+};
+
 /** Schermhoogte van de aardhorizon, midden in beeld. */
 export const horizon = (lens: Lens): number => {
   const afstand = Math.hypot(...lens.oog);

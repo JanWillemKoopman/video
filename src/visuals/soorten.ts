@@ -33,6 +33,7 @@ const bronGeluid = z.object({volume: z.number().min(0).max(1).default(0.8), onde
 const knip = z.object({
   bij: moment, beeld: z.string(), titel: kort(48), label: z.enum(['File', 'Illustrative image']).optional(), uitleg: kort(24).optional(),
   focus: punt.default([0.5, 0.5]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), bronGeluid: bronGeluid.optional(),
+  tafereel: kort(50).optional().describe('wie of wat de kijker ziet, in een paar woorden. Fragmenten die voor de kijker hetzelfde beeld zijn krijgen hetzelfde tafereel, ook uit een andere bron'),
 }).strict();
 /** Seconden dat de snede voor het woord valt. Beeld dat net eerder wisselt dan de stem, voelt gelijk. */
 export const KNIP_EERDER = 0.1;
@@ -56,12 +57,12 @@ const basis = {
 const S = <N extends string, V extends z.core.$ZodShape>(soort: N, velden: V) => z.object({soort: z.literal(soort), ...basis, ...velden}).strict();
 
 export const visualSchema = z.discriminatedUnion('soort', [
-  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional(), knippen: z.array(knip).min(1).max(4).optional().describe('volgende fragmenten in hetzelfde venster, elk vanaf een gesproken woord')}),
+  S('video', {...media, groot: z.boolean().default(false), bronGeluid: bronGeluid.optional(), tafereel: kort(50).optional().describe('wie of wat de kijker ziet, in een paar woorden. Fragmenten die voor de kijker hetzelfde beeld zijn krijgen hetzelfde tafereel, ook uit een andere bron'), mens: z.string().min(20).optional().describe('dit is een menselijk moment dat tijd krijgt, met de reden. Dan zwijgt de stem even en blijft de kaart stil'), knippen: z.array(knip).min(1).max(4).optional().describe('volgende fragmenten in hetzelfde venster, elk vanaf een gesproken woord')}),
   S('foto', {...media, bijschrift: kort(90).optional().describe('kaart die over de rand van een staande foto valt'), groot: z.boolean().default(false).describe('hooguit één keer per film')}),
   S('portret', persoon.shape),
   S('duo', {links: persoon, rechts: persoon}),
   S('quote', {citaat: kort(130).describe('letterlijk, in het Engels zoals de bron het geeft'), vorm: z.enum(['letterlijk', 'vertaald', 'parafrase']).default('letterlijk').describe('vertaald: wij hebben het vertaald, dat staat erbij. parafrase: onze samenvatting van wat iemand zei, zonder aanhalingstekens'), uitTaal: kort(12).optional().describe('bij vertaald, bijvoorbeeld "Turkish"'), spreker: kort(30), rol: kort(44).optional(), beeld: z.string().optional(), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(), markeer: z.string().optional(), ingekort: z.boolean().default(false).describe('er zijn woorden weggelaten, het citaat toont dan zelf …'), ...bron, ...link}),
-  S('uitspraak', {vorm: z.enum(['citaat', 'standpunt', 'instantie']).describe('citaat: letterlijk of door ons vertaald, met aanhalingsteken. standpunt: onze samenvatting van wat iemand vindt, nooit met aanhalingstekens. instantie: wat een organisatie, leger of regering meldt'),
+  S('uitspraak', {vorm: z.enum(['citaat', 'standpunt', 'instantie', 'persoon']).describe('citaat: letterlijk of door ons vertaald, met aanhalingsteken. standpunt: onze samenvatting van wat iemand vindt, nooit met aanhalingstekens. instantie: wat een organisatie, leger of regering meldt. persoon: alleen wie iemand is en waarom hij ertoe doet, dus geen uitspraak'),
     tekst: kort(72).describe('één gedachte in hooguit drie korte regels, niet in hoofdletters'), naam: kort(30).describe('volledige naam, of de naam van de instantie'), rol: kort(40).optional().describe('functie, of bij een instantie wat voor bericht dit is'),
     beeld: z.string().optional().describe('echt portret met een vastgelegde herkomst, bijvoorbeeld een stilstaand beeld uit een gebruikte clip'), portret: z.enum(['rond', 'vrijstaand']).default('rond'), focus: punt.default([0.5, 0.35]), zoom: z.number().min(1).max(8).default(1), uitsnedeVoor: z.string().optional(),
     vlag: z.string().regex(/^[a-z]{2}$/).optional().describe('bij een instantie: landcode van de vlag als herkenningsteken. Zonder vlag staan de eerste letters er'), via: kort(44).optional().describe('bij een instantie: langs welke weg dit naar buiten kwam, als ze het niet zelf bekendmaakte'), uitTaal: kort(12).optional().describe('bij een vertaald citaat'), ...bron, ...link}),
@@ -191,6 +192,7 @@ export const keur = (v: Visual): string[] => {
     eis(v.tekst !== v.tekst.toUpperCase() || !/[A-Z]{4}/.test(v.tekst), 'een uitspraak staat niet in hoofdletters');
     eis(v.vorm === 'instantie' ? !v.beeld : !v.vlag && !v.via, 'een instantie heeft een vlag of letters en geen portret, een persoon heeft geen vlag en geen via');
     eis(v.vorm === 'instantie' || v.rol, 'noem bij een persoon de functie in rol');
+    eis(v.vorm !== 'persoon' || v.beeld, 'een kaart over een persoon heeft een echt portret. Is dat er niet, laat de stem hem dan noemen');
     eis((!v.compositie || v.compositie.vorm === 'kaartje') && !v.samen, 'een uitspraakkaart staat alleen, in compositie kaartje');
   }
   uit.push(...keurEffecten(v), ...keurCompositie(v));

@@ -567,6 +567,8 @@ def vrijstaand(a):
     uit.putalpha(masker)
     naam = str(Path(vast["bestand"]).with_name(f"{a.id}-vrij.png"))
     uit.crop(vak).save(pad.parent / naam)
+    if "chtergrond" not in b.get("bewerking", ""):
+        b["bewerking"] = (b.get("bewerking") or "Bijgesneden").rstrip(".") + ". De achtergrond is verwijderd, het portret staat los op de kaart"
     b["vrijstaand"] = {"bestand": naam, "sha256": hashlib.sha256((pad.parent / naam).read_bytes()).hexdigest(), "van": hashlib.sha256(bron.read_bytes()).hexdigest(),
                        # Plek in de hele foto, zodat het effect uitknip de persoon precies op zijn plaats kan losmaken.
                        "vak": [round((hoek[i % 2] + vak[i]) / heel[i % 2], 4) for i in range(4)]}

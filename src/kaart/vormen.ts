@@ -18,6 +18,8 @@ const t = (boven: string, zij: string, voor?: string): Tint => ({boven, zij, voo
 const GRIJS = t('#C9D2D9', '#7F8C97', '#95A2AC');
 const DONKER = t('#5E6B76', '#39434C', '#46525C');
 const WIT = t('#F6F8F9', '#B4C0C8', '#CBD5DB');
+/** Rustige autokleuren zonder rood, want rood is op deze kaart het accent. */
+const LAK = [t('#F3F5F6', '#A9B4BC', '#C3CCD2'), t('#8FA0AE', '#566571', '#687885'), t('#5B6F82', '#374654', '#455767'), t('#CBD2D6', '#8A959D', '#A0ABB2')];
 const LEGER = t('#7B8652', '#4A5230', '#5B653C');
 const spiegel = (p: Plat[]): Plat[] => [...p, ...p.toReversed().map(([a, b]): Plat => [a, -b])];
 /** Eén kleur, lichter boven en donkerder opzij. */
@@ -137,6 +139,22 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
       ...b(rechthoek(-0.3, 0.1, 0.13), 0.4, 0.43, t('#FFFFFF', '#AEB8C0')),
     ];
   }
+  // Een auto met een motorkap, een schuine voorruit, een dak en een kofferbak. Het glas loopt rondom, dus van voren en van achteren zie je het verschil.
+  if (vorm === 'auto' && penseel.vormen === 2) {
+    const lak = kleur ? verf(kleur) : LAK[i % LAK.length];
+    const glas = t('#3A4854', '#2A3641', '#33414D');
+    const kap = (v0: number, v1: number, breed: number): Plat[] => [[v0, -breed / 2], [v1, -breed / 2], [v1, breed / 2], [v0, breed / 2]];
+    return [
+      ...[-0.3, 0.31].flatMap((v) => [-1, 1].flatMap((z) => b(rechthoek(v - 0.085, v + 0.085, 0.06, z * 0.2), 0, 0.15, t('#2F363C', '#22282D')))),
+      // De carrosserie heeft afgeronde hoeken en is voor smaller dan in het midden.
+      ...b(spiegel([[0.5, 0.11], [0.45, 0.19], [0.2, 0.22], [-0.42, 0.22], [-0.49, 0.18]]), 0.06, 0.21, lak, spiegel([[0.485, 0.1], [0.44, 0.175], [0.2, 0.205], [-0.41, 0.205], [-0.475, 0.17]])),
+      ...[-1, 1].flatMap((z) => b(rechthoek(0.452, 0.487, 0.07, z * 0.125), 0.15, 0.214, t('#FFF6D8', '#E8DCB0'))),
+      ...[-1, 1].flatMap((z) => b(rechthoek(-0.487, -0.462, 0.07, z * 0.13), 0.15, 0.214, t('#C4463C', '#A2352C'))),
+      // Het glas loopt naar boven smaller toe. De voorruit ligt schuin over de motorkap, de achterruit staat steiler.
+      ...b(kap(-0.35, 0.2, 0.4), 0.21, 0.36, glas, kap(-0.25, 0.05, 0.33)),
+      ...b(kap(-0.25, 0.05, 0.33), 0.36, 0.385, lak, kap(-0.235, 0.035, 0.31)),
+    ];
+  }
   if (vorm === 'auto' || vorm === 'politieauto') return [
     ...b(rechthoek(-0.5, 0.5, 0.44), 0.05, 0.24, vorm === 'politieauto' ? WIT : kleur ? verf(kleur) : verf(['#C9D2D9', '#D8483E', '#3E7CB1', '#F0F2F3'][i % 4])),
     ...b(rechthoek(-0.34, 0.22, 0.4), 0.24, 0.42, t(vorm === 'politieauto' ? '#F6F8F9' : '#DDE4E8', '#1E2C38', '#24323F'), rechthoek(-0.26, 0.1, 0.34)),
@@ -190,6 +208,26 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
     ...blokje(0, 0, 0.9, 1.05, 0.05, t('#59656F', '#343D45')),
     ...[-0.27, 0, 0.27].flatMap((v) => [-0.26, 0.26].flatMap((r) => [...blokje(v, r, 0.2, 0.44, 0.2, t('#DCE3E8', '#80909C', '#9BAAB5'), 0.05), ...blokje(v, r, 0.05, 0.36, 0.05, t('#6FD3FF', '#2A7FA8'), 0.25)])),
   ];
+  // De werf zonder grondplaat: een steiger met een havenkraan, een lage loods en een schip aan de kade. De kaart blijft eronder zichtbaar.
+  if (soort === 'werf' && penseel.vormen === 2) {
+    const staal = t('#E3A13E', '#9A6A22', '#BC8430');
+    const poot = (v: number, r: number) => blokje(v, r, 0.05, 0.05, 0.4, staal, 0.05);
+    return [
+      ...b(rechthoek(-0.56, 0.5, 0.2, -0.06), 0, 0.05, t('#C3CBD1', '#8A959E', '#9BA6AE')),
+      ...b(rechthoek(-0.5, 0.02, 0.24, -0.33), 0, 0.17, t('#AEBBC5', '#6C7B88', '#8493A0'), rechthoek(-0.5, 0.02, 0.05, -0.33)),
+      // De romp ligt langs de kade, met een opbouw achterop.
+      ...b(spiegel([[0.5, 0.01], [0.34, 0.095], [-0.44, 0.095], [-0.48, 0.07]]).map(([v, r]): Plat => [v + 0.02, r + 0.2]), 0, 0.13, t('#8C98A3', '#4D5964', '#606D79'), spiegel([[0.53, 0.01], [0.35, 0.105], [-0.44, 0.1], [-0.48, 0.075]]).map(([v, r]): Plat => [v + 0.02, r + 0.2])),
+      ...blokje(-0.28, 0.2, 0.18, 0.13, 0.12, WIT, 0.13),
+      ...blokje(-0.32, 0.2, 0.05, 0.05, 0.1, DONKER, 0.25),
+      // De kraan: vier poten op de kade, een draaihuis en een giek die over het schip hangt.
+      ...[0.1, 0.26].flatMap((v) => [-0.13, 0.01].flatMap((r) => poot(v, r))),
+      ...b(rechthoek(0.06, 0.3, 0.2, -0.06), 0.45, 0.5, staal),
+      ...blokje(0.18, -0.06, 0.13, 0.13, 0.13, t('#F4F6F7', '#9BA7B0', '#B9C3CA'), 0.5),
+      ...b([[0.155, -0.2], [0.205, -0.2], [0.205, 0.42], [0.155, 0.42]], 0.63, 0.67, staal),
+      ...blokje(0.18, -0.06, 0.04, 0.04, 0.16, staal, 0.67),
+      ...blokje(0.18, 0.36, 0.014, 0.014, 0.28, DONKER, 0.35),
+    ];
+  }
   // Een scheepswerf: een droogdok met een romp erin, loodsen ernaast en een portaalkraan eroverheen.
   if (soort === 'werf') return [
     ...blokje(0, 0, 1.3, 1.05, 0.05, t('#9AA4AC', '#56616A')),

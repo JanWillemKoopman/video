@@ -6,7 +6,7 @@ import {RUST} from './leesvenster.ts';
 import type {Visual} from './soorten.ts';
 
 /** Een visual met zijn frames. `op` geeft het frame van elk woord waarop binnen de visual iets verandert. */
-export type Getoond = {v: Visual; scene: string; van: number; tot: number; op: Record<string, number>; beelden: Record<string, Beeld>; anker?: [number, number]; /** De plekken waar hij achtereenvolgens staat. Zonder waarde de vaste plek onderin. */ baan?: Baan; /** Staat naast een portret van dezelfde persoon. */ naast?: boolean};
+export type Getoond = {v: Visual; scene: string; van: number; tot: number; op: Record<string, number>; beelden: Record<string, Beeld>; anker?: [number, number]; /** De plekken waar hij achtereenvolgens staat. Zonder waarde de vaste plek onderin. */ baan?: Baan; /** Staat naast een portret van dezelfde persoon. */ naast?: boolean; /** Versie van het format, voor visuals die later zijn verfijnd. */ formaat?: number};
 export {RUST};
 /** Zo kort is een beeld alleen een flits. */
 const KORTST = 24;
@@ -57,7 +57,7 @@ export const maakVisuals = (plan: Plan, metVensters: boolean): Getoond[] => {
   const op = zetOpRij(rij, (h) => h.v.samen, RUST).map((h) => ({...h, tot: Math.min(h.tot, plan.volgVan)}));
   return maakBanen(op, (h, m) => h.op[m], plan.formaat).map((h) => {
     const gast = h.v.samen ? op[h.gast!].v : undefined;
-    return {...h, naast: gast?.soort === 'portret' && ((h.v.soort === 'quote' && h.v.spreker === gast.naam) || (h.v.soort === 'post' && h.v.auteur === gast.naam))};
+    return {...h, formaat: plan.formaat, naast: gast?.soort === 'portret' && ((h.v.soort === 'quote' && h.v.spreker === gast.naam) || (h.v.soort === 'post' && h.v.auteur === gast.naam))};
   }).filter((h) => h.tot > h.van);
 };
 /** Duur in seconden, zoals de kijker hem ziet. */

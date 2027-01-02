@@ -18,9 +18,10 @@ import {berekenCamera} from '../src/camera/plan.ts';
 import {CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {controleerLabels} from '../src/themas/nos/labelcontrole.ts';
 import type {Bestanden} from '../src/geo/plan.ts';
+import {HUIDIG} from '../src/format.ts';
 import {FPS} from '../src/maten.ts';
 import {VAKKEN} from '../src/themas/vakken.ts';
-import {CAMERAVOORBEELDEN, LABELVOORBEELDEN, type Cameravoorbeeld} from './camerademo-voorbeelden.ts';
+import {CAMERAVOORBEELDEN, LABELVOORBEELDEN, NAAMVOORBEELDEN, type Cameravoorbeeld} from './camerademo-voorbeelden.ts';
 import {keurKaart, leesAtlas} from './geocontrole.ts';
 import {blad, ff, maakKlok, openProefbank, opschrift, zetKlaar} from './proefbank.ts';
 
@@ -28,7 +29,7 @@ const GEO = ['maas-2016', 'maas-2025'];
 const GEOMAP = 'public/geo/2026-12-29-v3';
 const HERKOMST = {poetin: 'proef-composities', toscane: 'proef-verhaal'};
 /** Rekent de camera van de voorbeelden uit. De test gebruikt dit ook, zonder beeld. */
-export const maakDemo = (naam: string, rij: Cameravoorbeeld[], beelden: Record<string, Beeld>) => {
+export const maakDemo = (naam: string, rij: Cameravoorbeeld[], beelden: Record<string, Beeld>, formaat?: number) => {
   const tijdlijn: Tijdlijn = maakKlok(naam, rij.map((d) => ({...d, nr: d.id})), 1.8);
   const waarom = 'Voorbeeld uit de demonstratie van de camera';
   const ruw = {
@@ -44,13 +45,14 @@ export const maakDemo = (naam: string, rij: Cameravoorbeeld[], beelden: Record<s
   const inv = {t: tijdlijn, atlas: leesAtlas(), geo, vak: VAKKEN.NOS, beelden};
   const camera = berekenCamera({a: afleveringSchema.parse(ruw), ...inv});
   ruw.scenes.forEach((s, i) => { s.camera = camera[i]; });
-  const aflevering: Aflevering = afleveringSchema.parse(ruw);
+  // Het format wordt na de keuring gezet, want een losse demo heeft geen intro, ranglijst of vaste slotzin.
+  const aflevering: Aflevering = {...afleveringSchema.parse(ruw), ...(formaat ? {formaat} : {})};
   return {aflevering, tijdlijn, controle: controleerCamera({a: aflevering, ...inv}), labels: controleerLabels(aflevering, tijdlijn, inv.atlas, geo, beelden)!};
 };
 
 const hoofd = async () => {
   const {values} = parseArgs({options: {soort: {type: 'string'}, uit: {type: 'string', default: 'uitvoer/camerademo'}, film: {type: 'boolean', default: false}, keur: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}, set: {type: 'string', default: 'camera'}, schaal: {type: 'string', default: '1'}}});
-  const SET = values.set === 'labels' ? LABELVOORBEELDEN : CAMERAVOORBEELDEN;
+  const SET = values.set === 'namen' ? NAAMVOORBEELDEN : values.set === 'labels' ? LABELVOORBEELDEN : CAMERAVOORBEELDEN;
   const wens = values.soort?.split(',');
   const rij = SET.filter((d) => !wens || wens.includes(d.id));
   if (!rij.length) throw new Error(`Geen voorbeeld gevonden. Kies uit ${SET.map((d) => d.id).join(', ')}.`);
@@ -67,7 +69,7 @@ const hoofd = async () => {
     if (b.vrijstaand) cpSync(`${van}/${b.vrijstaand.bestand}`, `public/werk/${NAAM}/${id}-vrij.png`);
     return [id, {...deel, pad: `werk/${NAAM}/${id}.jpg`, ...(b.vrijstaand ? {vrij: {pad: `werk/${NAAM}/${id}-vrij.png`, vak: b.vrijstaand.vak}} : {})}];
   }));
-  const {aflevering, tijdlijn, controle, labels} = maakDemo(NAAM, rij, beelden);
+  const {aflevering, tijdlijn, controle, labels} = maakDemo(NAAM, rij, beelden, values.set === 'namen' ? HUIDIG.versie : undefined);
   const kaart = keurKaart(NAAM, aflevering, tijdlijn, VAKKEN.NOS, beelden);
   const cams = aflevering.scenes.map((s) => [...new Set(s.camera.flatMap((c) => c.berekend!.cam))].sort());
   const regels = ['| Voorbeeld | Wat het test | Camera | Mogelijkheden | Oordeel |', '| --- | --- | --- | --- | --- |', ...rij.map((d, i) => {

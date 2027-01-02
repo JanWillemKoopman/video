@@ -24,6 +24,8 @@ export type Penseel = {
   rand: [number, string][];
   /** Fijne tekenwijze, vanaf versie 9 van het format: een dunne rand, een zachte schaduw van het voorwerp zelf en rustig verschijnen. */
   fijn?: boolean;
+  /** De tekening van de voorwerpen. Vanaf versie 10 van het format is dat 2, met een herkenbare auto en een scheepswerf zonder grondplaat. */
+  vormen?: number;
   /** Rand om de grotere, uitgewerkte voorwerpen. */
   contour: [number, string][];
   /** Rook: eerst de donkere wolk, dan de lichte bovenkant. */

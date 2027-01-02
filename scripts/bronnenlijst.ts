@@ -3,6 +3,7 @@ import {kiesThema, type Themanaam} from '../src/themas/namen.ts';
 import {beeldenVan, REGISTER, type Visual} from '../src/visuals/soorten.ts';
 import {meetBeeld} from '../src/beeldverdeling.ts';
 import {FPS} from '../src/maten.ts';
+import {filmdelen} from '../src/wissel.ts';
 import {inBeeld, isVrij, statusTekst, type Beeldregel} from './voorbereiden.ts';
 
 const datum = (d: string) => new Intl.DateTimeFormat('nl-NL', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(`${d}T00:00:00Z`));
@@ -25,7 +26,7 @@ const KAART: Record<Themanaam, {regel: string; lijst: string[]}> = {
 const AARD: Record<string, string> = {gemeten: 'gemeten', berekend: 'berekend', illustratief: 'schematisch', prognose: 'gepland of verwacht', schatting: 'schatting'};
 type Herkomst = {bron: string; url?: string; peildatum?: string; aard?: string; onzeker?: string};
 /** Waar elk geografisch effect op steunt, uit de montage zelf. */
-const gegevensregels = (a: Aflevering) => a.scenes.flatMap((s) => (s.geo as {herkomst?: Herkomst}[]).flatMap(({herkomst: h}) => (h ? [`- ${s.kop ?? s.id}: ${h.url ? `[${h.bron}](${h.url})` : h.bron}${h.aard ? `, ${AARD[h.aard] ?? h.aard}` : ''}${h.peildatum ? `, peildatum ${h.peildatum}` : ''}${h.onzeker ? `. ${h.onzeker}` : ''}`] : [])));
+const gegevensregels = (a: Aflevering) => a.scenes.flatMap((s) => (s.geo as {herkomst?: Herkomst}[]).flatMap(({herkomst: h}) => (h ? [`- ${schermkop(s)}: ${h.url ? `[${h.bron}](${h.url})` : h.bron}${h.aard ? `, ${AARD[h.aard] ?? h.aard}` : ''}${h.peildatum ? `, peildatum ${h.peildatum}` : ''}${h.onzeker ? `. ${h.onzeker}` : ''}`] : [])));
 
 export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel> = {}, klaar: Record<string, Beeld> = {}, geobronnen: string[] = [], thema: Themanaam = kiesThema(undefined, a), stem = '') => {
   const kaart = KAART[thema];
@@ -40,17 +41,17 @@ export const maakBronnenlijst = (a: Aflevering, lijst: Record<string, Beeldregel
   if (a.scenes.some((s) => s.keuze)) r.push(`Onderwerpen: ${eigen} zelf gekozen, ${a.scenes.filter((s) => s.keuze?.door === 'claude').length} aangevuld door Claude`, '');
   if (a.bronnenGeraadpleegd) r.push(`Bronnen geraadpleegd: ${a.bronnenGeraadpleegd}`, '');
   for (const s of a.scenes.filter((x) => x.bronnen.length)) {
-    r.push(`## ${s.kop ?? s.id}`, '', `Kernclaim: ${s.kernclaim}`, '', ...(s.keuze ? [`Gekozen door: ${wie(s.keuze)}`, ''] : []), `Datum gebeurtenis: ${datum(s.gebeurtenisdatum!)}${s.toelichtingDatum ? `. ${s.toelichtingDatum}` : ''}`, '');
+    r.push(`## ${schermkop(s)}`, '', `Kernclaim: ${s.kernclaim}`, '', ...(s.keuze ? [`Gekozen door: ${wie(s.keuze)}`, ''] : []), `Datum gebeurtenis: ${datum(s.gebeurtenisdatum!)}${s.toelichtingDatum ? `. ${s.toelichtingDatum}` : ''}`, '');
     for (const b of s.bronnen) r.push(`- ${b.soort === 'primair' ? 'Primaire bron' : 'Nieuwsmedium'}, ${b.uitgever}: [${b.titel}](${b.url}), gepubliceerd ${datum(b.gepubliceerd)}${b.opmerking ? `. ${b.opmerking}` : ''}`);
     r.push('');
   }
-  const gebruikt = a.scenes.flatMap((s) => beeldgebruik(s).map((v) => ({scene: s.kop ?? s.id, label: v.label, id: v.beeld}))).filter((v, i, rij) => klaar[v.id] && !inConcept(klaar[v.id]) && lijst[v.id] && rij.findIndex((x) => x.id === v.id) === i);
+  const gebruikt = a.scenes.flatMap((s) => beeldgebruik(s).map((v) => ({scene: schermkop(s), label: v.label, id: v.beeld}))).filter((v, i, rij) => klaar[v.id] && !inConcept(klaar[v.id]) && lijst[v.id] && rij.findIndex((x) => x.id === v.id) === i);
   if (gebruikt.length) {
     r.push('## Foto en video', '');
     for (const {scene, label, id} of gebruikt) {
       const b = lijst[id];
       r.push(`### ${scene}`, '', `- Beeld: [${b.titel.replace(/^File:/, '')}](${b.bronpagina})${label ? `, getoond als ${label.toLowerCase()}` : ''}`, `- Maker: ${b.maker}`, `- Licentie: ${b.licentieUrl ? `[${b.licentie}](${b.licentieUrl})` : b.licentie}`,
-        `- Bewerking: ${b.bewerking}`, `- Passage: ${b.passage}`, `- Keuze: ${b.reden}`, `- Bestand: ${b.bestandsUrl}`, '');
+        `- Bewerking: ${bewerkingVan(b)}`, `- Passage: ${b.passage}`, `- Keuze: ${b.reden}`, `- Bestand: ${b.bestandsUrl}`, '');
     }
   }
   const wacht = Object.entries(klaar).filter(([, b]) => inConcept(b)).map(([id]) => id);
@@ -74,15 +75,43 @@ export const maakOverzicht = (a: Concept, lijst: Record<string, Beeldregel>, dur
     })].join('\n');
 };
 
+/** De kop die de kijker leest. `kop` is de werktitel van de redactie en kan anders zijn. */
+export const schermkop = (s: Aflevering['scenes'][number]) => s.wissel?.kop.replace(/\n/g, ' ') ?? s.kop ?? s.id;
+/** Hoelang elk bericht duurt zoals overal geteld: met de vlucht ernaartoe en zonder de outro. */
+export const berichtduur = (a: Aflevering, t: Tijdlijn) => {
+  const slot = filmdelen(a, t).find((d) => d.soort === 'outro')?.van ?? t.duur;
+  return t.scenes.map((s) => Math.min(s.eind, slot) - s.begin);
+};
+/** Wat er met een beeld is gedaan, met alles wat de montage zelf weet. */
+export const bewerkingVan = (b: Beeldregel & {vrijstaand?: unknown}) => [b.bewerking.replace(/\.$/, ''), ...(b.vrijstaand && !b.bewerking.includes('chtergrond') ? ['De achtergrond is verwijderd, het portret staat los op de kaart'] : [])].join('. ');
+/**
+ * Kloppen de documenten bij de film? Elke kop die de kijker leest hoort in het storyboard, elk beeld dat te zien is in het
+ * beeldverslag met zijn eigen tijd, en van een uitgeknipt portret staat er dat de achtergrond weg is.
+ */
+export const keurDocumenten = (a: Aflevering, t: Tijdlijn, lijst: Record<string, Beeldregel>, storyboard: string, beeldverslag: string): string[] => {
+  const uit: string[] = [];
+  const duren = berichtduur(a, t);
+  a.scenes.forEach((s, i) => {
+    if (!storyboard.includes(schermkop(s))) uit.push(`Het storyboard mist de kop "${schermkop(s)}" die in beeld staat.`);
+    if (!storyboard.includes(`${duren[i].toFixed(1)} s`)) uit.push(`Het storyboard noemt niet de duur van ${s.id}, ${duren[i].toFixed(1)} s.`);
+    for (const {beeld} of s.visuals.flatMap((v) => beeldenVan(v))) {
+      const b = lijst[beeld] as (Beeldregel & {vrijstaand?: unknown}) | undefined;
+      if (!b) uit.push(`${beeld} zit in de film maar is niet vastgelegd met scripts/beeld.py.`);
+      else if (!beeldverslag.includes(`- Te zien: ${b.toont ?? b.titel}`)) uit.push(`Het beeldverslag mist ${beeld}.`);
+      else if (b.vrijstaand && s.visuals.some((v) => 'portret' in v && v.portret === 'vrijstaand' && 'beeld' in v && v.beeld === beeld) && !/chtergrond/.test(beeldverslag)) uit.push(`Het beeldverslag zegt niet dat de achtergrond van ${beeld} is verwijderd.`);
+    }
+  });
+  return uit;
+};
 /** Het draaiboek als leesbaar storyboard, met de werkelijke tijden uit de voice-over. */
 export const maakStoryboard = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Record<string, Beeldregel> = {}) => {
   const tijd = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
-  const r = [`# Storyboard bij ${a.titel}`, '', ...(isStandaard(a) ? [maakOverzicht(a, lijst, tijdlijn.scenes.map((t) => t.eind - t.begin), a.scenes.map((s, i) => s.verhaal?.antwoordBij && zoekMoment(tijdlijn.scenes[i], s.verhaal.antwoordBij) - tijdlijn.scenes[i].begin).map((x) => x || undefined)), ''] : [])];
+  const r = [`# Storyboard bij ${a.titel}`, '', 'Dit is de film zoals hij is gerenderd: de koppen in beeld en de gemeten tijden van de stem. Het plan van vóór de montage staat in `redactie/`. De duur van een bericht telt de vlucht ernaartoe mee en de outro niet.', '', ...(isStandaard(a) ? [maakOverzicht({...a, scenes: a.scenes.map((s) => ({...s, kop: schermkop(s)}))}, lijst, berichtduur(a, tijdlijn), a.scenes.map((s, i) => s.verhaal?.antwoordBij && zoekMoment(tijdlijn.scenes[i], s.verhaal.antwoordBij) - tijdlijn.scenes[i].begin).map((x) => x || undefined)), ''] : [])];
   a.scenes.forEach((s, i) => {
     const t = tijdlijn.scenes[i];
-    if (s.visuals.length && inBeeld(a).includes(s)) r.push(`## Visuals bij ${s.kop ?? s.id}`, '', '| Tijd | Visual | Waarom |', '| --- | --- | --- |', ...s.visuals.map((v) => `| ${tijd(zoekMoment(t, v.bij))} | ${REGISTER[v.soort].nr}. ${REGISTER[v.soort].naam} | ${v.waarom} |`), ...s.alleenKaart.map((k) => `| ${tijd(zoekMoment(t, k.bij))} | Alleen kaart | ${k.waarom} |`), '');
+    if (s.visuals.length && inBeeld(a).includes(s)) r.push(`## Visuals bij ${schermkop(s)}`, '', '| Tijd | Visual | Waarom |', '| --- | --- | --- |', ...s.visuals.map((v) => `| ${tijd(zoekMoment(t, v.bij))} | ${REGISTER[v.soort].nr}. ${REGISTER[v.soort].naam} | ${v.waarom} |`), ...s.alleenKaart.map((k) => `| ${tijd(zoekMoment(t, k.bij))} | Alleen kaart | ${k.waarom} |`), '');
     if (!s.draaiboek.length || !inBeeld(a).includes(s)) return;
-    r.push(`## ${s.kop ?? s.id} (${tijd(t.begin)} tot ${tijd(t.eind)})`, '', ...(s.idee ? [s.idee, ''] : []),
+    r.push(`## ${schermkop(s)} (${tijd(t.begin)} tot ${tijd(t.eind)})`, '', ...(s.idee ? [s.idee, ''] : []),
       ...(s.verhaal ? [`- Mogelijke kijkersvraag: ${s.verhaal.vraag}`, `- Verrassend feit: ${s.verhaal.feit}`, `- Direct gevolg: ${s.verhaal.gevolg}`, `- De stem opent met: ${s.verhaal.opening}`,
         ...(s.verhaal.moment ? [`- Het moment: ${s.verhaal.moment}`] : []), ...(s.verhaal.antwoordBij ? [`- Antwoord bij "${s.verhaal.antwoordBij}" (${tijd(zoekMoment(t, s.verhaal.antwoordBij))})`] : []), ...(s.verhaal.speelrichting ? [`- Speelrichting: ${s.verhaal.speelrichting}. Gevoel: ${s.verhaal.gevoel}`] : [])] : []),
       ...(s.overgang ? [`- Overgang: ${s.overgang.soort}. ${s.overgang.waarom}`] : []),
@@ -104,7 +133,7 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
   const partijen = new Map<string, string[]>();
   for (const {s, v, b} of open) {
     const wie = b ? b.rechthebbende || maker(b) : 'nog niet vastgelegd';
-    partijen.set(wie, [...(partijen.get(wie) ?? []), b ? `${b.toont ?? b.titel} (${s.kop ?? s.id}). ${statusTekst(b)}` : `${v.beeld} (${s.kop ?? s.id})`]);
+    partijen.set(wie, [...(partijen.get(wie) ?? []), b ? `${b.toont ?? b.titel} (${schermkop(s)}). ${statusTekst(b)}` : `${v.beeld} (${schermkop(s)})`]);
   }
   if (open.length) for (const [wie, beelden] of partijen) r.push(`- **${wie}**`, ...beelden.map((x) => `  - ${x}`));
   else r.push('Niets, alle beelden zijn vrij te gebruiken.');
@@ -117,13 +146,14 @@ export const maakBeeldverslag = (a: Aflevering, tijdlijn: Tijdlijn, lijst: Recor
     const tot = echt ? echt.tot / FPS : v.tot ? zoekMoment(tijd, v.tot) : tijd.eind;
     const zegt = s.zinnen.filter((z) => z.origineel?.beeld === v.beeld);
     const klank = 'bronGeluid' in v && v.bronGeluid ? v.bronGeluid : undefined;
-    r.push(`## ${s.kop ?? s.id}`, '', `- Te zien: ${b.toont ?? b.titel}`,
+    r.push(`## ${schermkop(s)}`, '', `- Te zien: ${b.toont ?? b.titel}`,
       `- Link: [${b.artikel ? `${b.artikel.titel}` : b.titel.replace(/^File:/, '')}](${b.bronpagina})${b.bestandsUrl && b.bestandsUrl !== b.bronpagina ? `, [direct naar het bestand](${b.bestandsUrl})` : ''}`,
       ...(b.artikel ? [`- Getoond door: ${b.artikel.uitgever}, ${datum(b.artikel.gepubliceerd)}`] : []),
       ...(b.rechthebbende ? [`- Rechthebbende: ${b.rechthebbende}`] : []),
       ...(b.voorwaarden ? [`- Bekende voorwaarden: ${b.voorwaarden}`] : []),
       `- Maker: ${maker(b)}${b.vroegsteBron ? `. Vroegst gevonden bron: ${b.vroegsteBron}` : ''}`,
       ...(b.soort === 'video' ? [`- Fragment: ${b.fragment ? fragmentTekst(b.fragment) : b.bewerking}`] : []),
+      `- Bewerking: ${bewerkingVan(b)}`,
       ...(b.locatie ? [`- Plek: ${b.locatie}`] : []),
       ...(b.verificatie ? [`- Verificatie: ${b.verificatie}`] : []),
       ...(b.archief || b.datumOpname || v.label === 'Archiefbeeld' || v.label === 'File' ? [`- Opname: ${b.datumOpname || 'datum onbekend'}${b.archief ? `. ${b.archief}` : ''}`] : []),

@@ -4,7 +4,7 @@ import type {Geo as Geobestand} from '../kaart/geo.ts';
 import {bol, type V3} from '../kaart/projectie.ts';
 import type {Gegevens, Waarde} from './gegevens.ts';
 import {heeftGegevens, type Geo, type VlakBron} from './soorten.ts';
-import {cirkel, maakLijn, middenVan, type Lijn, type Plek} from './rekenen.ts';
+import {cirkel, ligtIn, maakLijn, middenVan, type Lijn, type Plek} from './rekenen.ts';
 
 /**
  * Zet een geo-effect uit de aflevering om naar iets dat elk frame te tekenen is: frames in plaats van woorden, en vormen in
@@ -43,6 +43,19 @@ export const landVorm = (atlas: Atlas, code: string): Vorm | undefined => {
   landvormen.set(atlas, al);
   if (!al.has(code)) al.set(code, {ringen: (atlas.grof.vlak[code] ?? atlas.fijn.vlak[code]).map(uitAtlas), stukken: atlas.fijn.vlak[code], open: false, midden: atlas.landen[code]?.plek ?? [0, 0]});
   return al.get(code);
+};
+const vakken = new WeakMap<Atlas, {code: string; vak: [number, number, number, number]; ringen: Plek[][]}[]>();
+const gevonden = new WeakMap<Atlas, Map<string, string | null>>();
+/** In welk land een plek ligt, of null op zee. Op een twintigste graad nauwkeurig, want dit dient alleen om een naam te plaatsen. */
+export const landOp = (atlas: Atlas, [lon, lat]: Plek): string | null => {
+  if (!vakken.has(atlas)) {
+    vakken.set(atlas, Object.keys(atlas.fijn.vlak).flatMap((code) => (landVorm(atlas, code)?.ringen ?? []).map((r) => ({code, ringen: [r], vak: [Math.min(...r.map((p) => p[0])), Math.min(...r.map((p) => p[1])), Math.max(...r.map((p) => p[0])), Math.max(...r.map((p) => p[1]))] as [number, number, number, number]}))));
+    gevonden.set(atlas, new Map());
+  }
+  const al = gevonden.get(atlas)!;
+  const sleutel = `${Math.round(lon * 20)},${Math.round(lat * 20)}`;
+  if (!al.has(sleutel)) al.set(sleutel, vakken.get(atlas)!.find(({vak: [w, z, o, n], ringen}) => lon >= w && lon <= o && lat >= z && lat <= n && ligtIn([lon, lat], ringen))?.code ?? null);
+  return al.get(sleutel)!;
 };
 export const landcode = (atlas: Atlas, naam: string) => (/^[A-Z]{3}$/.test(naam) && atlas.fijn.vlak[naam] ? naam : codeVan(atlas, naam));
 

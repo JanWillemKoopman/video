@@ -27,7 +27,7 @@ import {controleerLabels} from '../src/themas/nos/labelcontrole.ts';
 import {maatVan, sleutelVan} from './camerasleutel.ts';
 import {keurKaart, leesAtlas, leesGeo} from './geocontrole.ts';
 import {controleerCompositie} from '../src/visuals/kaartruimte.ts';
-import {maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
+import {keurDocumenten, maakBeeldverslag, maakBronnenlijst, maakStoryboard} from './bronnenlijst.ts';
 import {mengGeluid} from './geluid.ts';
 import {maakSrt} from './srt.ts';
 import {knipVoor} from '../src/ondertitels.ts';
@@ -185,7 +185,12 @@ if (values.beelden) {
   else copyFileSync(`public/${tijdlijn.audio}`, `${uit}/${bestand}-voice-over.wav`);
   if (!proef) {
     writeFileSync(`${uit}/${bestand}.srt`, maakSrt(tijdlijn, vanS, totS, knipVoor(aflevering.formaat, aflevering.taal, 2)));
-    if (aflevering.regie) writeFileSync(`${uit}/${bestand}-storyboard.md`, maakStoryboard(aflevering, tijdlijn, lijst));
+    if (aflevering.regie) {
+      const storyboard = maakStoryboard(aflevering, tijdlijn, lijst);
+      writeFileSync(`${uit}/${bestand}-storyboard.md`, storyboard);
+      // Alleen een hele film heeft alle beelden. Het beeldverslag staat er dan al.
+      if (!eerste && totS === Infinity) for (const m of keurDocumenten(aflevering, tijdlijn, lijst, storyboard, readFileSync(`${uit}/${bestand}-beeldverslag.md`, 'utf8'))) console.log(`DOCUMENT ${m}`);
+    }
     const ids = [...new Set(inBeeld(aflevering).flatMap(geobestanden))];
     const geobronnen = [...new Set(ids.map((id) => JSON.parse(readFileSync([naam, aflevering.basis].map((m) => `public/geo/${m}/${id}.json`).find((p) => existsSync(p))!, 'utf8')).bron as string))];
     writeFileSync(`${uit}/${bestand}-bronnen.md`, maakBronnenlijst({...aflevering, scenes: inBeeld(aflevering)}, lijst, beelden, geobronnen, thema, tijdlijn.stem));

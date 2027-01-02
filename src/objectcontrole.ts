@@ -13,7 +13,7 @@ import type {Vak} from './visuals/stijl.ts';
  * van venster en ondertitel, schuin genoeg om te herkennen en niet te veel tegelijk. Of het ook mooi en duidelijk is, zie je alleen
  * op het beeld zelf. De grenzen staan bij `kaart` in config/format.json.
  */
-type Kaartmaat = {perBericht: [number, number]; perFilm: [number, number]; voorwerp: number; kleinst: number; zichtbaar: number; kantel: [number, number]; /** Vanaf versie 9: dunne randen en zachte schaduwen. */ fijn?: boolean; /** Vanaf versie 9: drie klassen voor de grootte, zie src/kaart/schaal.ts. */ schaal?: Schaal};
+type Kaartmaat = {perBericht: [number, number]; perFilm: [number, number]; voorwerp: number; kleinst: number; zichtbaar: number; kantel: [number, number]; /** Vanaf versie 9: dunne randen en zachte schaduwen. */ fijn?: boolean; /** Vanaf versie 9: drie klassen voor de grootte, zie src/kaart/schaal.ts. */ schaal?: Schaal; /** Vanaf versie 10: een naam staat op zijn eigen land of hangt er met een korte lijn aan. */ naamplek?: boolean; /** Vanaf versie 10: de nieuwe tekening van de auto en de werf. */ vormen?: number};
 export const kaartmaten = (formaat?: number) => (formaatVan(formaat) as {kaart?: Kaartmaat} | undefined)?.kaart;
 export type Voorwerp = {bericht: string; naam: string; vorm: string; aantal: number; maat: number; van: number; tot: number; beweegt: boolean; plekken: Plek[]; /** Rijdt, vaart of staat op de grond, dus van recht boven slecht te herkennen. */ grond: boolean; schip: boolean; /** Alleen bij een aanval: zover kan een inslag van de plek liggen, als deel van de schermbreedte, en het moment. */ mis?: number; raak?: number};
 const LUCHT = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket'];

@@ -47,7 +47,7 @@ export const Labels: React.FC<{labels: Label[]; lens: Lens}> = ({labels, lens}) 
               {l.naam}
             </div>
           )}
-          {l.onderregel && <div data-meet={`naam|${l.naam}`} style={{display: 'table', whiteSpace: 'nowrap', fontWeight: letter.gewoon, fontSize: maten.context, lineHeight: 1.1, color: kleuren.wit, background: kleuren.donker, padding: '4px 13px 6px', margin: l.dx > 8 ? 0 : l.dx < -8 ? '0 0 0 auto' : '0 auto', opacity: interpolate(f, [l.onderregelVan!, l.onderregelVan! + 8], [0, 1], vast)}}>{l.onderregel}</div>}
+          {l.onderregel && <div data-meet={`naam|${l.naam}`} style={{display: 'table', whiteSpace: 'nowrap', fontWeight: letter.gewoon, fontSize: maten.context, lineHeight: 1.1, color: kleuren.wit, background: kleuren.donker, padding: '4px 13px 6px', margin: l.dx > 8 ? 0 : l.dx < -8 ? '0 0 0 auto' : '0 auto', opacity: interpolate(f, [l.onderregelVan!, l.onderregelVan! + 8], [0, 1], vast) * (l.onderregelTot === undefined ? 1 : interpolate(f, [l.onderregelTot, l.onderregelTot + 6], [1, 0], vast))}}>{l.onderregel}</div>}
         </div>
       </div>
     );

@@ -39,7 +39,8 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
   const kaal = proef && proef.grond !== 'kaart';
   const atlas = data as Atlas;
   const metGeo = heeftGeo(plan.scenes);
-  const stift = kaartmaten(aflevering.formaat)?.fijn ? penseelFijn : penseel;
+  const maten = kaartmaten(aflevering.formaat);
+  const stift = useMemo(() => (maten?.fijn ? {...penseelFijn, vormen: maten.vormen} : penseel), [maten]);
   const {nadruk, visuals, labels, geoplan, ondertitels, accent} = useMemo(() => {
     const visuals = maakVisuals(plan, true);
     const nadruk = maakNadruk(aflevering, plan, atlas, visuals);
@@ -66,7 +67,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       <OpKaart rij={visuals} lens={lens} stijl={visualstijl} />
       {opening?.naam === 'punten' && !kaal && <Weekpunten punten={weekpunten(aflevering)} lens={lens} tot={Math.round(opening.tot * FPS)} />}
       {!kaal && <Labels labels={labels} lens={lens} />}
-      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} geoplan={geoplan} vrijVan={(n) => bezetTot(plan.koppen, plan.openingTot, n)} />}
+      {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} geoplan={geoplan} thuis={kaartmaten(aflevering.formaat)?.naamplek} vrijVan={(n) => bezetTot(plan.koppen, plan.openingTot, n)} />}
       {!kaal && <Bijschrift plan={plan} metStrook={metGeo ? (n) => !!strookVan(plan.scenes.flatMap((s) => s.geo), n, bezetTot(plan.koppen, plan.openingTot, n)) : () => false} />}
       <Visuals rij={visuals} stijl={visualstijl} />
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}

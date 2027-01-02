@@ -1,12 +1,12 @@
-import type {Atlas} from '../kaart/atlas.ts';
+import {codeVan, type Atlas} from '../kaart/atlas.ts';
 import {verloop} from '../kaart/geo.ts';
 import {bol, projecteer, type Lens} from '../kaart/projectie.ts';
 import {FPS} from '../maten.ts';
 import {tekstbreed} from '../tekstmaat.ts';
 import {toon} from '../visuals/getal.ts';
 import {AARD} from './gegevens.ts';
-import {helderheid, inFocus, maakKlaar, stapOp, type Bestanden, type GeoGetimed, type Vorm} from './plan.ts';
-import {cirkel, opLijn, symboolStraal, tussen, type Plek} from './rekenen.ts';
+import {helderheid, inFocus, landOp, maakKlaar, stapOp, type Bestanden, type GeoGetimed, type Vorm} from './plan.ts';
+import {afstand, cirkel, opLijn, symboolStraal, tussen, type Plek} from './rekenen.ts';
 import {zekerheid} from './soorten.ts';
 
 /**
@@ -14,7 +14,7 @@ import {zekerheid} from './soorten.ts';
  * uitgerekend, zodat de namen op de kaart en de controle precies weten welke ruimte bezet is.
  */
 export type Doos = [number, number, number, number];
-export type Geolabel = {id: string; boven?: string; tekst: string; klein?: string; /** Midden van het label. */ x: number; y: number; doos: Doos; vorm: 'kaart' | 'wit' | 'los'; dekking: number; nadruk: boolean; plaats: Plek;
+export type Geolabel = {/** De naam van dit land. Die hoort op of vlak bij dat land te staan. */ land?: string; id: string; boven?: string; tekst: string; klein?: string; /** Midden van het label. */ x: number; y: number; doos: Doos; vorm: 'kaart' | 'wit' | 'los'; dekking: number; nadruk: boolean; plaats: Plek;
   /** De plek op het scherm waar het label bij hoort. */ punt: [number, number]; /** Een dunne lijn naar die plek, als het label er niet tegenaan kan staan. */ lijn?: [number, number, number, number]};
 /** Kleinste letters in beeld, in pixels van 1080 breed. Op een telefoon van 360 breed is dat een derde. */
 export const LETTER = {waarde: 36, naam: 27, titel: 33, regel: 27, tijd: 46};
@@ -33,6 +33,8 @@ const echtbreed = (tekst: string, maat: number, dikte: number, kolom = false) =>
  * aan, dan aan de andere kant en pas daarna verderop met een dunne lijn. Het midden van het label, gerekend vanaf de plek.
  */
 export type Kant = {d: [number, number]; lijn?: boolean};
+/** Extra plekken aan een korte lijn voor een land dat kleiner is dan zijn naam, zoals Qatar of Luxemburg. */
+export const lijnkanten = (b: number, h: number): Kant[] => [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => ([[b / 2 + 34, h / 2 + 96], [b / 2 + 110, h / 2 + 26], [b / 4, h / 2 + 130]] as [number, number][]).map(([p, q]): Kant => ({d: [x * p, y * q], lijn: true}))));
 export const alleKanten = (soort: 'land' | 'stad' | 'getal', b: number, h: number): Kant[] => {
   const los = (d: [number, number][], lijn?: boolean): Kant[] => d.map((q) => (lijn ? {d: q, lijn} : {d: q}));
   const schuin: [number, number][] = [[b / 2 + 60, -h / 2 - 50], [-b / 2 - 60, -h / 2 - 50], [b / 2 + 60, h / 2 + 50], [-b / 2 - 60, h / 2 + 50], [0, -h / 2 - 90], [0, h / 2 + 90], [b / 2 + 120, 0], [-b / 2 - 120, 0]];
@@ -46,6 +48,12 @@ export const labelmaat = (q: {tekst: string; boven?: string; klein?: string}): [
   (LETTER.waarde + (q.boven ? LETTER.naam : 0) + (q.klein ? LETTER.naam : 0)) * 1.12 + 12,
 ];
 
+/** Noemt een lijn een land, dan is dit het eind dat in dat land ligt. */
+const eindVan = (atlas: Atlas, naam: string, punten: Plek[]): {code: string; plaats: Plek} | undefined => {
+  const code = codeVan(atlas, naam);
+  const plaats = code && [punten[0], punten.at(-1)!].find((p) => landOp(atlas, p) === code || (atlas.landen[code] && afstand(p, atlas.landen[code].plek) < 150 + atlas.landen[code].maat * 30));
+  return code && plaats ? {code, plaats} : undefined;
+};
 const maakLabel = (precies: boolean) => (id: string, plaats: Plek, s: [number, number], dekking: number, q: Partial<Geolabel> & {tekst: string}, dy = 0): Geolabel => {
   const [eb, eh] = precies ? labelmaat(q) : [0, 0];
   const b = eb || Math.max(breedte(q.tekst, LETTER.waarde), breedte(q.boven ?? '', LETTER.naam), breedte(q.klein ?? '', LETTER.naam)) + 26;
@@ -65,7 +73,7 @@ const onder = (vormen: Vorm[], lens: Lens, [naast, midden]: [number, number]) =>
   return laag - midden < 480 ? laag - midden + 46 : 0;
 };
 /** Alle labels van een effect op dit frame. */
-export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, geo: Bestanden, precies = false): Geolabel[] => {
+export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, geo: Bestanden, precies = false, thuis = false): Geolabel[] => {
   if (f < t.van || f >= t.tot) return [];
   const maak = maakLabel(precies);
   const k = maakKlaar(t, atlas, geo);
@@ -90,13 +98,20 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
       // In een grote cirkel past het getal erin. Anders staat het eronder, zodat de cirkel zelf vrij blijft.
       const past = r > (precies ? labelmaat({tekst, boven: q.w.naam})[0] - 26 : Math.max(breedte(tekst, LETTER.waarde), breedte(q.w.naam, LETTER.naam))) / 2 + 14;
       const dy = g.soort === 'stromen' ? 66 : g.soort === 'waarden' && g.vorm === 'getal' ? -58 : past ? 0 : r ? r + 48 : g.soort === 'waarden' && g.vorm === 'symbool' ? 62 : 0;
-      uit.push(maak(`${d.id}-${q.w.naam}`, q.plaats, s, aan, {boven: q.w.naam, tekst, klein: aard || undefined, nadruk: nu, vorm: past ? 'wit' : 'kaart'}, dy));
+      uit.push(maak(`${d.id}-${q.w.naam}`, q.plaats, s, aan, {...(thuis && q.code ? {land: q.code} : {}), boven: q.w.naam, tekst, klein: aard || undefined, nadruk: nu, vorm: past ? 'wit' : 'kaart'}, dy));
     }
   }
   if (g.soort === 'reis') {
     g.trajecten.forEach((q, i) => {
       if (!q.naam || f < k.stap[i]) return;
       const w = k.lijnen[i];
+      // Een landnaam hoort bij het land en niet halverwege de lijn, want daar ligt vaak een ander land.
+      const land = thuis ? eindVan(atlas, q.naam, w.punten) : undefined;
+      if (land) {
+        const e = p(land.plaats);
+        if (binnen(e)) uit.push(maak(`reis-${i}`, land.plaats, e, verloop(f, k.stap[i] + 4, k.stap[i] + 12) * weg, {tekst: q.naam, land: land.code}, -46));
+        return;
+      }
       const s = p(opLijn(w, w.lengte / 2), g.wijze === 'vlucht' ? Math.min(420, w.lengte * 0.05) : g.wijze === 'verbinding' ? Math.min(800, w.lengte * 0.12) : 0);
       const oud = g.omleiding ? 1 - 0.65 * verloop(f, t.op[g.omleiding.bij], t.op[g.omleiding.bij] + 12) : 1;
       if (binnen(s)) uit.push(maak(`reis-${i}`, opLijn(w, w.lengte / 2), s, verloop(f, k.stap[i] + 14, k.stap[i] + 22) * weg * oud, {tekst: q.naam}, -46));

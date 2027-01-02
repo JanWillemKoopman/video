@@ -69,3 +69,29 @@ export const LABELVOORBEELDEN: Cameravoorbeeld[] = [
     punten: ([['Duisburg', 6.76, 51.43], ['Oberhausen', 6.86, 51.47], ['Mülheim', 6.88, 51.43], ['Essen', 7.01, 51.46], ['Bottrop', 6.93, 51.52], ['Gladbeck', 6.99, 51.57], ['Gelsenkirchen', 7.1, 51.51], ['Herne', 7.22, 51.54], ['Bochum', 7.22, 51.48], ['Witten', 7.34, 51.44], ['Castrop-Rauxel', 7.31, 51.55], ['Dortmund', 7.47, 51.51]] as [string, number, number][]).map(([n, x, y]) => stad(n, [x, y])),
     camera: [{op: 'begin', toon: {kern: [{plaats: [7.11, 51.49], km: 45, naam: 'Ruhr area'}], waarom: 'Het hele gebied, ook al past niet elke naam erin'}}]},
 ];
+
+const OVERLEG = {bron: 'Test links', maker: 'scripts/camerademo.ts', aard: 'illustratief', peildatum: '2026', onzeker: 'Bedachte verbindingen voor een test', voorwaarden: 'Eigen werk'} as const;
+const naar = (doel: Plek, rij: [string, Plek, string][]) => rij.map(([naam, plek, bij]) => ({punten: [plek, doel], naam, bij}));
+/** Waar hoort een naam te staan als landen klein zijn, dicht op elkaar liggen of deels bedekt zijn? Vanaf versie 10 van het format. Draai ze met --set namen. */
+export const NAAMVOORBEELDEN: Cameravoorbeeld[] = [
+  {id: 'golf', naam: 'Small Gulf states', test: 'Qatar en Bahrein zijn kleiner dan hun naam', zin: 'Qatar, Bahrain and the United Arab Emirates are close neighbours on the same coast.',
+    punten: [{naam: 'Qatar', plaats: [51.14, 25.24]}, {naam: 'Bahrain', plaats: [50.55, 26.06]}, {naam: 'United Arab Emirates', plaats: [54.55, 23.47]}]},
+  {id: 'benelux', naam: 'Benelux', test: 'Drie buren, waarvan Luxemburg heel klein is', zin: 'The Netherlands, Belgium and Luxembourg signed the same agreement this week.',
+    punten: [{naam: 'Netherlands', plaats: [5.6, 52.3]}, {naam: 'Belgium', plaats: [4.6, 50.6]}, {naam: 'Luxembourg', plaats: [6.08, 49.73]}]},
+  {id: 'hormuz', naam: 'Around a strait', test: 'Drie landen rond een zeestraat die zelf ook een naam heeft', zin: 'Iran, Oman and the Emirates all lie around the narrow Strait of Hormuz.',
+    punten: [{naam: 'Iran', plaats: [54.93, 32.17]}, {naam: 'Oman', plaats: [56.1, 20.6]}, {naam: 'United Arab Emirates', plaats: [54.55, 23.47]}, stad('Strait of Hormuz', [56.45, 26.55])]},
+  {id: 'overleg', naam: 'Talks in one capital', test: 'Vijf landen met een lijn naar dezelfde stad. Elke naam hoort bij zijn eigen land', zin: 'Turkey, Saudi Arabia, Qatar, Egypt and Pakistan are all sending people to Tehran.', na: 1,
+    punten: [{naam: 'Tehran', plaats: [51.39, 35.69]}],
+    geo: [{soort: 'reis', titel: 'Talks in Tehran', wijze: 'verbinding', weg: 'schematisch', herkomst: OVERLEG, bij: 'begin',
+      trajecten: naar([51.39, 35.69], [['Turkey', [32.86, 39.93], 'Turkey'], ['Saudi Arabia', [46.68, 24.71], 'Saudi'], ['Qatar', [51.53, 25.29], 'Qatar'], ['Egypt', [31.24, 30.04], 'Egypt'], ['Pakistan', [73.05, 33.68], 'Pakistan']])}]},
+  {id: 'ruhr', naam: 'Ruhr area', test: 'Veel steden op een klein stuk kaart', zin: 'Duisburg, Essen, Bochum and Dortmund grew into one enormous city.',
+    punten: [stad('Duisburg', [6.76, 51.43]), stad('Essen', [7.01, 51.46]), stad('Bochum', [7.22, 51.48]), stad('Dortmund', [7.47, 51.51])],
+    camera: [{op: 'begin', toon: {kern: [{plaats: [7.11, 51.49], km: 45, naam: 'Ruhr area'}], waarom: 'Het hele gebied in beeld'}}]},
+  {id: 'eilanden', naam: 'Small islands', test: 'Eilandstaten die op deze schaal een stip zijn', zin: 'Malta and Cyprus are two small island countries in the same sea.',
+    punten: [{naam: 'Malta', plaats: [14.43, 35.89]}, {naam: 'Cyprus', plaats: [33.1, 35.0]}]},
+  {id: 'venster', naam: 'Beside a window', test: 'Een klein land vlak boven een groot beeld', zin: 'In Lebanon a photo covers the lower half of the map while the name has to stay readable.', na: 1,
+    punten: [{naam: 'Lebanon', plaats: [35.87, 33.92]}, {naam: 'Israel', plaats: [34.9, 31.4]}],
+    visuals: [{v: {soort: 'foto', beeld: 'toscane', titel: 'Test image', label: 'File', focus: [0.5, 0.5], bij: 'photo'}, in: {vorm: 'laag'}}]},
+  {id: 'voorwerp', naam: 'Object in the way', test: 'Op de plek van de naam staat al een gebouw', zin: 'In Havana there is a large shipyard right where the name would normally be.', na: 1,
+    punten: [{naam: 'Havana', plaats: [-82.3348, 23.1443]}], objecten: [{soort: 'bouwsel', vorm: 'werf', richting: 180, plaats: [-82.3348, 23.1443], maat: 0.15, bij: 'begin', tot: 'eind'}]},
+];

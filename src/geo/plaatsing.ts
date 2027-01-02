@@ -19,6 +19,10 @@ const NET_GENOEMD = 75;
 /** Wat het kost om een stip of het eind van een lijn te bedekken, en om van kant te wisselen als dezelfde naam opnieuw begint. */
 const STIP = 1.4;
 const WISSEL = 12;
+/** Wat het per moment kost als een naam zonder lijn helemaal op een ander land ligt. Meer dan een lijn, en minder dan helemaal geen naam. */
+const VREEMD = 1.1;
+/** Om de zoveel momenten wordt gekeken op welk land een naam ligt. */
+const METING = 5;
 
 export type Moment = {f: number; /** Hier mag nooit een label over. */ hard: Doos[]; /** Liever niet, zoals een lijn of voorwerp. */ zacht: Doos[]; /** Waar een lijn begint en eindigt. Bedek je dat, dan is niet te zien waar hij heen gaat. */ einden?: [number, number][]};
 export type Stuk = {
@@ -26,10 +30,12 @@ export type Stuk = {
   /** Waar het label op moment i staat. Null als zijn plek dan niet in beeld is. */ doos: (i: number, kant: Kant, nr: number) => Doos | null;
   /** De plek op de kaart zelf, die vrij moet blijven van andere labels. */ punt?: (i: number) => [number, number] | null;
   /** Een klein land mag niet achter zijn eigen naam verdwijnen. */ klein?: boolean;
+  /** Vanaf versie 10 van het format: welk deel van het label op een ander land ligt, en welk deel op zee. Zo lijkt een naam nooit bij de buren te horen. */
+  grond?: (d: Doos, i: number) => {vreemd: number; zee: number; /** 1 als het label los van zijn plek staat en er dus een lijn bij moet. */ los: number};
   /** De momenten waarop dit label er hoort te zijn, ook als zijn plek dan buiten beeld of achter een beeld ligt. Geldt voor getallen. */ hoort?: (i: number) => boolean;
 };
 export type Geplaatst = {stuk: Stuk; kant: Kant; nr: number; beurten: [number, number][]; dozen: (Doos | null)[];
-  /** Seconden dat het label er had moeten staan, dat het er staat, en waardoor de rest wegvalt. */ kon: number; staat: number; door: string[]};
+  /** Seconden dat het label er had moeten staan, dat het er staat, en waardoor de rest wegvalt. */ kon: number; staat: number; door: string[]; /** Hangt met een lijn aan zijn plek. */ lijn?: boolean; /** Deel van het label dat gemiddeld op een ander land ligt, alleen bij landnamen vanaf versie 10 van het format. */ vreemd?: number};
 
 export const raakt = (a: Doos, b: Doos, lucht = LUCHT) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
 const deel = (a: Doos, b: Doos) => (Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]))) / Math.max(1, (a[2] - a[0]) * (a[3] - a[1]));
@@ -77,12 +83,21 @@ export const plaats = (stukken: Stuk[], momenten: Moment[]): Geplaatst[] => {
   const eigen = (r: R, k: number) => {
     if (r.eigen.has(k)) return r.eigen.get(k)!;
     // De voorkeur voor een kant vlak bij de plek is klein. Een lijn ernaartoe kost meer, want dat is een extra ding om te zien.
-    let som = (r.b - r.a) * (k * 0.02 + (r.s.kanten[k].lijn ? 0.35 : 0));
+    let som = (r.b - r.a) * (k * (r.s.grond ? 0.004 : 0.02) + (r.s.kanten[k].lijn ? 0.35 : 0));
+    if (r.s.grond) {
+      const {d: [dx, dy], lijn} = r.s.kanten[k];
+      // Meten op een paar momenten is genoeg, want de camera beweegt rustig. Aan een lijn mag een naam op de buren liggen, maar liever niet.
+      const rij = r.dozen(k).flatMap((d, j) => (d && j % METING === 0 ? [r.s.grond!(d, r.a + j)] : []));
+      som += METING * rij.reduce((n, g) => n + g.vreemd * (lijn ? 0.2 : VREEMD) + (lijn ? 0 : g.zee * 0.25 + g.los * 0.3), 0);
+      // Hoe langer de lijn, hoe langer de kijker zoekt.
+      som += (r.b - r.a) * (Math.hypot(dx, dy) / 1000);
+    }
     r.dozen(k).forEach((d, j) => {
       const m = momenten[r.a + j];
       if (!d || m.hard.some((h) => raakt(d, h, KRAP))) { som += r.weegt(r.a + j); return; }
       if (r.s.klein && Math.abs(r.s.kanten[k].d[0]) < d[2] - d[0] && Math.abs(r.s.kanten[k].d[1]) < 60) som += 0.7;
-      for (const z of m.zacht) som += 0.6 * deel(d, z);
+      // Een naam die over een voorwerp ligt, verbergt precies waar de stem het over heeft. Vanaf versie 10 weegt dat zwaarder.
+      for (const z of m.zacht) som += (r.s.grond ? 2 : 0.6) * deel(d, z);
       const p = r.punten[j];
       for (const e of m.einden ?? []) if (!(p && Math.hypot(p[0] - e[0], p[1] - e[1]) < 20) && opStip(d, e)) som += STIP;
     });
