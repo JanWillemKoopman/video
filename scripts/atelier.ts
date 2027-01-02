@@ -15,12 +15,12 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 
-const {positionals: [id], values: v} = parseArgs({allowPositionals: true, options: {beelden: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, geluid: {type: 'string'}, schaal3d: {type: 'string', default: '1'}, schaduw: {type: 'string', default: '1'}, frames: {type: 'string'}, opnieuw: {type: 'string'}}});
+const {positionals: [id], values: v} = parseArgs({allowPositionals: true, options: {beelden: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, geluid: {type: 'string'}, schaal3d: {type: 'string', default: '1'}, schaduw: {type: 'string'}, frames: {type: 'string'}, opnieuw: {type: 'string'}}});
 if (!id) throw new Error('Geef de naam van een scène, bijvoorbeeld ProefB.');
 const uit = v.uit ?? `uitvoer/atelier/${id}`;
 mkdirSync(uit, {recursive: true});
 const begin = Date.now();
-const inputProps = {schaal3d: Number(v.schaal3d), schaduw: Number(v.schaduw)};
+const inputProps = {schaal3d: Number(v.schaal3d), schaduw: Number(v.schaduw ?? (id?.startsWith('explainer-') ? 0.5 : 1))};
 const tijd = () => `${((Date.now() - begin) / 1000).toFixed(0)} s`;
 const serveUrl = await bundle({entryPoint: 'src/atelier/index.tsx'});
 process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));

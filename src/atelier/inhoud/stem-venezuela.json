@@ -1,4 +1,4 @@
-{"soort": "proef", "taal": "en", "stem": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.9}, "uitspraak": {"Maduro": "[[mədˈʊɹoʊ]]"}, "aanloop": 0.2, "uitloop": 0.3,
+{"soort": "proef", "taal": "en", "stem": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.9}, "uitspraak": {"Maduro":"[[mədˈʊɹoʊ]]","Maduro's":"[[mədˈʊɹoʊz]]"}, "aanloop": 0.2, "uitloop": 0.3,
  "scenes": [{"id": "film", "zinnen": [
   {"tekst": "Why did the US attack Venezuela?", "pauze": 0.3},
   {"tekst": "Officially, to arrest one man on drug charges.", "pauze": 0.3},

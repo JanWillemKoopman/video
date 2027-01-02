@@ -1,14 +1,14 @@
 {
- "kenmerk": "29e580a08a80aa5f",
+ "kenmerk": "6b41a198dcf446d3",
  "aflevering": "stem-venezuela",
  "stem": "Kokoro am_fenrir",
  "audio": "werk/stem-venezuela/voice-over.wav",
- "duur": 105.862,
+ "duur": 105.838,
  "scenes": [
   {
    "id": "film",
    "begin": 0.2,
-   "eind": 105.562,
+   "eind": 105.537,
    "zinnen": [
     {
      "tekst": "Why did the US attack Venezuela?",
@@ -1116,7 +1116,7 @@
     {
      "tekst": "Delcy Rodríguez, Maduro's deputy, said it was about resources.",
      "begin": 68.955,
-     "eind": 72.392,
+     "eind": 72.367,
      "woorden": [
       {
        "woord": "Delcy",
@@ -1130,532 +1130,532 @@
       },
       {
        "woord": "Maduro's",
-       "begin": 70.055,
-       "eind": 70.555
+       "begin": 70.03,
+       "eind": 70.505
       },
       {
        "woord": "deputy,",
-       "begin": 70.605,
-       "eind": 70.98
+       "begin": 70.555,
+       "eind": 70.955
       },
       {
        "woord": "said",
-       "begin": 71.055,
-       "eind": 71.18
+       "begin": 71.03,
+       "eind": 71.155
       },
       {
        "woord": "it",
-       "begin": 71.205,
-       "eind": 71.255
+       "begin": 71.18,
+       "eind": 71.23
       },
       {
        "woord": "was",
-       "begin": 71.28,
-       "eind": 71.38
+       "begin": 71.255,
+       "eind": 71.355
       },
       {
        "woord": "about",
-       "begin": 71.405,
-       "eind": 71.63
+       "begin": 71.38,
+       "eind": 71.605
       },
       {
        "woord": "resources.",
-       "begin": 71.68,
-       "eind": 72.355
+       "begin": 71.655,
+       "eind": 72.33
       }
      ]
     },
     {
      "tekst": "But oil is also power.",
-     "begin": 72.692,
-     "eind": 74.495,
+     "begin": 72.668,
+     "eind": 74.47,
      "woorden": [
       {
        "woord": "But",
-       "begin": 72.73,
-       "eind": 72.83
+       "begin": 72.705,
+       "eind": 72.805
       },
       {
        "woord": "oil",
-       "begin": 72.905,
-       "eind": 73.105
+       "begin": 72.88,
+       "eind": 73.08
       },
       {
        "woord": "is",
-       "begin": 73.155,
-       "eind": 73.23
+       "begin": 73.13,
+       "eind": 73.205
       },
       {
        "woord": "also",
-       "begin": 73.28,
-       "eind": 73.58
+       "begin": 73.255,
+       "eind": 73.555
       },
       {
        "woord": "power.",
-       "begin": 73.655,
-       "eind": 74.355
+       "begin": 73.63,
+       "eind": 74.33
       }
      ]
     },
     {
      "tekst": "In 2025, about three quarters of Venezuela's oil exports went to China.",
-     "begin": 74.795,
-     "eind": 79.383,
+     "begin": 74.77,
+     "eind": 79.358,
      "woorden": [
       {
        "woord": "In",
-       "begin": 74.845,
-       "eind": 74.92
+       "begin": 74.82,
+       "eind": 74.895
       },
       {
        "woord": "2025,",
-       "begin": 74.97,
-       "eind": 76.045
+       "begin": 74.945,
+       "eind": 76.02
       },
       {
        "woord": "about",
-       "begin": 76.095,
-       "eind": 76.32
+       "begin": 76.07,
+       "eind": 76.295
       },
       {
        "woord": "three",
-       "begin": 76.395,
-       "eind": 76.57
+       "begin": 76.37,
+       "eind": 76.545
       },
       {
        "woord": "quarters",
-       "begin": 76.62,
-       "eind": 77.02
+       "begin": 76.595,
+       "eind": 76.995
       },
       {
        "woord": "of",
-       "begin": 77.045,
-       "eind": 77.095
+       "begin": 77.02,
+       "eind": 77.07
       },
       {
        "woord": "Venezuela's",
-       "begin": 77.145,
-       "eind": 77.695
+       "begin": 77.12,
+       "eind": 77.67
       },
       {
        "woord": "oil",
-       "begin": 77.77,
-       "eind": 77.97
+       "begin": 77.745,
+       "eind": 77.945
       },
       {
        "woord": "exports",
-       "begin": 78.02,
-       "eind": 78.495
+       "begin": 77.995,
+       "eind": 78.47
       },
       {
        "woord": "went",
-       "begin": 78.545,
-       "eind": 78.67
+       "begin": 78.52,
+       "eind": 78.645
       },
       {
        "woord": "to",
-       "begin": 78.695,
-       "eind": 78.745
+       "begin": 78.67,
+       "eind": 78.72
       },
       {
        "woord": "China.",
-       "begin": 78.795,
-       "eind": 79.295
+       "begin": 78.77,
+       "eind": 79.27
       }
      ]
     },
     {
      "tekst": "Russia sold it weapons.",
-     "begin": 79.683,
-     "eind": 81.133,
+     "begin": 79.657,
+     "eind": 81.108,
      "woorden": [
       {
        "woord": "Russia",
-       "begin": 79.733,
-       "eind": 80.032
+       "begin": 79.707,
+       "eind": 80.007
       },
       {
        "woord": "sold",
-       "begin": 80.108,
-       "eind": 80.332
+       "begin": 80.082,
+       "eind": 80.308
       },
       {
        "woord": "it",
-       "begin": 80.358,
-       "eind": 80.407
+       "begin": 80.332,
+       "eind": 80.382
       },
       {
        "woord": "weapons.",
-       "begin": 80.457,
-       "eind": 81.058
+       "begin": 80.433,
+       "eind": 81.032
       }
      ]
     },
     {
      "tekst": "Secretary of state Marco Rubio said US rivals wouldn't control that oil.",
-     "begin": 81.433,
-     "eind": 85.37,
+     "begin": 81.407,
+     "eind": 85.345,
      "woorden": [
       {
        "woord": "Secretary",
-       "begin": 81.483,
-       "eind": 81.933
+       "begin": 81.457,
+       "eind": 81.907
       },
       {
        "woord": "of",
-       "begin": 81.957,
-       "eind": 82.007
+       "begin": 81.933,
+       "eind": 81.983
       },
       {
        "woord": "state",
-       "begin": 82.058,
-       "eind": 82.257
+       "begin": 82.032,
+       "eind": 82.233
       },
       {
        "woord": "Marco",
-       "begin": 82.308,
-       "eind": 82.582
+       "begin": 82.282,
+       "eind": 82.558
       },
       {
        "woord": "Rubio",
-       "begin": 82.632,
-       "eind": 83.007
+       "begin": 82.608,
+       "eind": 82.983
       },
       {
        "woord": "said",
-       "begin": 83.058,
-       "eind": 83.207
+       "begin": 83.032,
+       "eind": 83.183
       },
       {
        "woord": "US",
-       "begin": 83.257,
-       "eind": 83.582
+       "begin": 83.233,
+       "eind": 83.558
       },
       {
        "woord": "rivals",
-       "begin": 83.632,
-       "eind": 84.007
+       "begin": 83.608,
+       "eind": 83.983
       },
       {
        "woord": "wouldn't",
-       "begin": 84.058,
-       "eind": 84.233
+       "begin": 84.032,
+       "eind": 84.207
       },
       {
        "woord": "control",
-       "begin": 84.257,
-       "eind": 84.657
+       "begin": 84.233,
+       "eind": 84.632
       },
       {
        "woord": "that",
-       "begin": 84.707,
-       "eind": 84.858
+       "begin": 84.683,
+       "eind": 84.832
       },
       {
        "woord": "oil.",
-       "begin": 84.907,
-       "eind": 85.308
+       "begin": 84.882,
+       "eind": 85.282
       }
      ]
     },
     {
      "tekst": "So, why?",
-     "begin": 85.67,
-     "eind": 86.295,
+     "begin": 85.645,
+     "eind": 86.27,
      "woorden": [
       {
        "woord": "So,",
-       "begin": 85.72,
-       "eind": 85.895
+       "begin": 85.695,
+       "eind": 85.87
       },
       {
        "woord": "why?",
-       "begin": 85.97,
-       "eind": 86.245
+       "begin": 85.945,
+       "eind": 86.22
       }
      ]
     },
     {
      "tekst": "Officially, to arrest one man.",
-     "begin": 86.595,
-     "eind": 88.282,
+     "begin": 86.57,
+     "eind": 88.257,
      "woorden": [
       {
        "woord": "Officially,",
-       "begin": 86.645,
-       "eind": 87.12
+       "begin": 86.62,
+       "eind": 87.095
       },
       {
        "woord": "to",
-       "begin": 87.195,
-       "eind": 87.295
+       "begin": 87.17,
+       "eind": 87.27
       },
       {
        "woord": "arrest",
-       "begin": 87.345,
-       "eind": 87.695
+       "begin": 87.32,
+       "eind": 87.67
       },
       {
        "woord": "one",
-       "begin": 87.745,
-       "eind": 87.92
+       "begin": 87.72,
+       "eind": 87.895
       },
       {
        "woord": "man.",
-       "begin": 87.97,
-       "eind": 88.245
+       "begin": 87.945,
+       "eind": 88.22
       }
      ]
     },
     {
      "tekst": "In Trump's own words, also for oil, and for power.",
-     "begin": 88.582,
-     "eind": 91.12,
+     "begin": 88.558,
+     "eind": 91.095,
      "woorden": [
       {
        "woord": "In",
-       "begin": 88.62,
-       "eind": 88.72
+       "begin": 88.595,
+       "eind": 88.695
       },
       {
        "woord": "Trump's",
-       "begin": 88.77,
-       "eind": 88.995
+       "begin": 88.745,
+       "eind": 88.97
       },
       {
        "woord": "own",
-       "begin": 89.045,
-       "eind": 89.195
+       "begin": 89.02,
+       "eind": 89.17
       },
       {
        "woord": "words,",
-       "begin": 89.245,
-       "eind": 89.545
+       "begin": 89.22,
+       "eind": 89.52
       },
       {
        "woord": "also",
-       "begin": 89.595,
-       "eind": 89.895
+       "begin": 89.57,
+       "eind": 89.87
       },
       {
        "woord": "for",
-       "begin": 89.945,
-       "eind": 90.045
+       "begin": 89.92,
+       "eind": 90.02
       },
       {
        "woord": "oil,",
-       "begin": 90.095,
-       "eind": 90.345
+       "begin": 90.07,
+       "eind": 90.32
       },
       {
        "woord": "and",
-       "begin": 90.395,
-       "eind": 90.47
+       "begin": 90.37,
+       "eind": 90.445
       },
       {
        "woord": "for",
-       "begin": 90.52,
-       "eind": 90.595
+       "begin": 90.495,
+       "eind": 90.57
       },
       {
        "woord": "power.",
-       "begin": 90.645,
-       "eind": 91.07
+       "begin": 90.62,
+       "eind": 91.045
       }
      ]
     },
     {
      "tekst": "Which reason mattered most?",
-     "begin": 91.42,
-     "eind": 92.77,
+     "begin": 91.395,
+     "eind": 92.745,
      "woorden": [
       {
        "woord": "Which",
-       "begin": 91.47,
-       "eind": 91.645
+       "begin": 91.445,
+       "eind": 91.62
       },
       {
        "woord": "reason",
-       "begin": 91.695,
-       "eind": 92.02
+       "begin": 91.67,
+       "eind": 91.995
       },
       {
        "woord": "mattered",
-       "begin": 92.07,
-       "eind": 92.37
+       "begin": 92.045,
+       "eind": 92.345
       },
       {
        "woord": "most?",
-       "begin": 92.42,
-       "eind": 92.72
+       "begin": 92.395,
+       "eind": 92.695
       }
      ]
     },
     {
      "tekst": "Some experts say oil. Others say dominance.",
-     "begin": 93.07,
-     "eind": 95.96,
+     "begin": 93.045,
+     "eind": 95.935,
      "woorden": [
       {
        "woord": "Some",
-       "begin": 93.12,
-       "eind": 93.295
+       "begin": 93.095,
+       "eind": 93.27
       },
       {
        "woord": "experts",
-       "begin": 93.345,
-       "eind": 93.77
+       "begin": 93.32,
+       "eind": 93.745
       },
       {
        "woord": "say",
-       "begin": 93.82,
-       "eind": 93.995
+       "begin": 93.795,
+       "eind": 93.97
       },
       {
        "woord": "oil.",
-       "begin": 94.045,
-       "eind": 94.37
+       "begin": 94.02,
+       "eind": 94.345
       },
       {
        "woord": "Others",
-       "begin": 94.47,
-       "eind": 94.745
+       "begin": 94.445,
+       "eind": 94.72
       },
       {
        "woord": "say",
-       "begin": 94.795,
-       "eind": 94.92
+       "begin": 94.77,
+       "eind": 94.895
       },
       {
        "woord": "dominance.",
-       "begin": 94.995,
-       "eind": 95.82
+       "begin": 94.97,
+       "eind": 95.795
       }
      ]
     },
     {
      "tekst": "One year later, the US controls Venezuela's oil money.",
-     "begin": 96.26,
-     "eind": 99.848,
+     "begin": 96.235,
+     "eind": 99.823,
      "woorden": [
       {
        "woord": "One",
-       "begin": 96.31,
-       "eind": 96.485
+       "begin": 96.285,
+       "eind": 96.46
       },
       {
        "woord": "year",
-       "begin": 96.535,
-       "eind": 96.685
+       "begin": 96.51,
+       "eind": 96.66
       },
       {
        "woord": "later,",
-       "begin": 96.735,
-       "eind": 97.035
+       "begin": 96.71,
+       "eind": 97.01
       },
       {
        "woord": "the",
-       "begin": 97.11,
-       "eind": 97.185
+       "begin": 97.085,
+       "eind": 97.16
       },
       {
        "woord": "US",
-       "begin": 97.26,
-       "eind": 97.61
+       "begin": 97.235,
+       "eind": 97.585
       },
       {
        "woord": "controls",
-       "begin": 97.66,
-       "eind": 98.235
+       "begin": 97.635,
+       "eind": 98.21
       },
       {
        "woord": "Venezuela's",
-       "begin": 98.31,
-       "eind": 99.06
+       "begin": 98.285,
+       "eind": 99.035
       },
       {
        "woord": "oil",
-       "begin": 99.135,
-       "eind": 99.335
+       "begin": 99.11,
+       "eind": 99.31
       },
       {
        "woord": "money.",
-       "begin": 99.385,
-       "eind": 99.785
+       "begin": 99.36,
+       "eind": 99.76
       }
      ]
     },
     {
      "tekst": "And Venezuelans are still waiting for an election.",
-     "begin": 100.147,
-     "eind": 102.897,
+     "begin": 100.123,
+     "eind": 102.873,
      "woorden": [
       {
        "woord": "And",
-       "begin": 100.198,
-       "eind": 100.272
+       "begin": 100.172,
+       "eind": 100.248
       },
       {
        "woord": "Venezuelans",
-       "begin": 100.323,
-       "eind": 101.123
+       "begin": 100.297,
+       "eind": 101.097
       },
       {
        "woord": "are",
-       "begin": 101.172,
-       "eind": 101.222
+       "begin": 101.147,
+       "eind": 101.198
       },
       {
        "woord": "still",
-       "begin": 101.297,
-       "eind": 101.522
+       "begin": 101.272,
+       "eind": 101.498
       },
       {
        "woord": "waiting",
-       "begin": 101.597,
-       "eind": 101.897
+       "begin": 101.573,
+       "eind": 101.873
       },
       {
        "woord": "for",
-       "begin": 101.948,
-       "eind": 102.067
+       "begin": 101.922,
+       "eind": 102.043
       },
       {
        "woord": "an",
-       "begin": 102.067,
-       "eind": 102.147
+       "begin": 102.043,
+       "eind": 102.123
       },
       {
        "woord": "election.",
-       "begin": 102.198,
-       "eind": 102.847
+       "begin": 102.172,
+       "eind": 102.823
       }
      ]
     },
     {
      "tekst": "That's the world, explained.",
-     "begin": 103.198,
-     "eind": 105.263,
+     "begin": 103.172,
+     "eind": 105.237,
      "woorden": [
       {
        "woord": "That's",
-       "begin": 103.248,
-       "eind": 103.472
+       "begin": 103.222,
+       "eind": 103.448
       },
       {
        "woord": "the",
-       "begin": 103.522,
-       "eind": 103.597
+       "begin": 103.498,
+       "eind": 103.573
       },
       {
        "woord": "world,",
-       "begin": 103.647,
-       "eind": 104.022
+       "begin": 103.623,
+       "eind": 103.998
       },
       {
        "woord": "explained.",
-       "begin": 104.123,
-       "eind": 105.123
+       "begin": 104.097,
+       "eind": 105.097
       }
      ]
     }

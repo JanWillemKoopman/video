@@ -90,17 +90,17 @@ Officieel vielen de VS aan om Nicolás Maduro te arresteren voor drugssmokkel. T
 | 1:14,2 | Delcy Rodríguez, Maduro's deputy, said it was about resources. | Rodríguez antwoordt; Waar het haar om gaat, in haar woorden |
 | 1:17,7 | *We will never be a colony again.* | Haar eigen stem |
 | 1:20,2 | But oil is also power. | Een Amerikaans oorlogsschip |
-| 1:22,2 | In 2025, about three quarters of Venezuela's oil exports went to China. | Vier schepen met olie; Drie worden rood; Ze varen naar China |
-| 1:26,9 | Russia sold it weapons. | Poetin ontvangt Maduro |
-| 1:28,5 | Secretary of state Marco Rubio said US rivals wouldn't control that oil. | Rubio over de rivalen; Xi |
+| 1:22,1 | In 2025, about three quarters of Venezuela's oil exports went to China. | Vier schepen met olie; Drie worden rood; Ze varen naar China |
+| 1:26,8 | Russia sold it weapons. | Poetin ontvangt Maduro |
+| 1:28,4 | Secretary of state Marco Rubio said US rivals wouldn't control that oil. | Rubio over de rivalen; Xi |
 | 1:32,5 | *American dominance in the Western Hemisphere will never be questioned again.* | Trump over macht, met eigen stem; Dominance, groot in beeld; Never, groot in beeld |
 | 1:37,9 | So, why? | De vraag komt terug |
-| 1:38,8 | Officially, to arrest one man. | Een arrestatie |
+| 1:38,7 | Officially, to arrest one man. | Een arrestatie |
 | 1:40,6 | In Trump's own words, also for oil, and for power. | Olie; Macht |
-| 1:43,3 | Which reason mattered most? | Loopt door |
-| 1:44,8 | Some experts say oil. Others say dominance. | Twee deskundigen, twee antwoorden |
+| 1:43,2 | Which reason mattered most? | Loopt door |
+| 1:44,7 | Some experts say oil. Others say dominance. | Twee deskundigen, twee antwoorden |
 | 1:48,0 | One year later, the US controls Venezuela's oil money. | Een gasfakkel; Een raffinaderij |
-| 1:51,8 | And Venezuelans are still waiting for an election. | Protest voor verkiezingen; De wereldbol en de serietitel |
+| 1:51,7 | And Venezuelans are still waiting for an election. | Protest voor verkiezingen; De wereldbol en de serietitel |
 | 1:55,3 | That's the world, explained. | De volgknop |
 
 ## Vier toetsen

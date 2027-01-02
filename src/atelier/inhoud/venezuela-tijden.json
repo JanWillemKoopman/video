@@ -115,51 +115,51 @@
    },
    {
     "nr": 25,
-    "op": 80.224
+    "op": 80.199
    },
    {
     "nr": 26,
-    "op": 82.157
+    "op": 82.131
    },
    {
     "nr": 27,
-    "op": 86.875
+    "op": 86.849
    },
    {
     "nr": 28,
-    "op": 88.455
+    "op": 88.43
    },
    {
     "nr": 29,
-    "op": 97.892
+    "op": 97.868
    },
    {
     "nr": 30,
-    "op": 98.767
+    "op": 98.743
    },
    {
     "nr": 31,
-    "op": 100.584
+    "op": 100.56
    },
    {
     "nr": 32,
-    "op": 103.252
+    "op": 103.227
    },
    {
     "nr": 33,
-    "op": 104.752
+    "op": 104.727
    },
    {
     "nr": 34,
-    "op": 108.042
+    "op": 108.017
    },
    {
     "nr": 35,
-    "op": 111.76
+    "op": 111.735
    },
    {
     "nr": 36,
-    "op": 115.31
+    "op": 115.285
    }
   ]
  },
@@ -224,7 +224,7 @@
    "clip": "delcy.mp4",
    "van": 4.14,
    "vertaald": true,
-   "op": 77.724
+   "op": 77.699
   },
   {
    "tekst": "American dominance in the Western Hemisphere will never be questioned again.",
@@ -244,7 +244,7 @@
    ],
    "clip": "trump-macht.mp4",
    "van": 1.1,
-   "op": 92.542
+   "op": 92.518
   }
  ],
  "nadruk": [],
@@ -284,25 +284,25 @@
   69.369,
   69.595,
   72.882,
-  76.912,
-  81.187,
-  83.757,
-  83.982,
-  86.157,
-  87.649,
-  90.654,
-  98.192,
-  99.517,
-  102.097,
-  102.647,
-  105.727,
-  106.677,
-  109.442,
-  113.811,
+  76.887,
+  81.161,
+  83.731,
+  83.956,
+  86.131,
+  87.625,
+  90.631,
+  98.168,
+  99.493,
+  102.072,
+  102.622,
+  105.702,
+  106.652,
+  109.417,
+  113.784,
   27.828,
-  78.224,
-  79.024,
-  93.042
+  78.199,
+  78.999,
+  93.018
  ],
  "momenten": {
   "duik": 7.525,
@@ -335,23 +335,23 @@
   "overzicht": 66.944,
   "terug": 70.182,
   "schim": 72.682,
-  "vloot": 82.007,
-  "schepen": 83.707,
-  "naarchina": 86.007,
-  "slotvraag": 97.742,
-  "sokkel1": 98.667,
-  "sokkel2": 101.947,
-  "sokkel3": 102.497,
-  "kenners": 104.552,
-  "bol": 114.56,
-  "merk": 114.96,
-  "volgknop": 116.41,
-  "gevolgd": 117.31,
+  "vloot": 81.981,
+  "schepen": 83.681,
+  "naarchina": 85.981,
+  "slotvraag": 97.718,
+  "sokkel1": 98.643,
+  "sokkel2": 101.922,
+  "sokkel3": 102.472,
+  "kenners": 104.527,
+  "bol": 114.535,
+  "merk": 114.935,
+  "volgknop": 116.385,
+  "gevolgd": 117.285,
   "gevlogen": 13.663,
   "kern1": 44.282,
-  "kern2": 92.992,
-  "kern3": 96.292,
-  "grondstof": 76.587
+  "kern2": 92.968,
+  "kern3": 96.268,
+  "grondstof": 76.562
  },
  "hoofdstukken": [
   {
@@ -385,21 +385,21 @@
   {
    "id": "macht",
    "naam": "Power",
-   "op": 80.074,
+   "op": 80.049,
    "budget": 16,
    "begrijpt": "De olie ging vooral naar een rivaal van de VS"
   },
   {
    "id": "antwoord",
    "naam": "The answer",
-   "op": 97.742,
+   "op": 97.718,
    "budget": 17,
    "begrijpt": "Wat vaststaat, wat Trump zelf zei en wat omstreden blijft"
   },
   {
    "id": "merk",
    "naam": "Outro",
-   "op": 114.56,
+   "op": 114.535,
    "budget": 5,
    "begrijpt": "Van wie deze film is"
   }
@@ -701,9 +701,9 @@
   {
    "id": "v-delcy",
    "bestand": "delcy.mp4",
-   "van": 0.616,
+   "van": 0.641,
    "op": 74.2,
-   "tot": 80.06666666666666,
+   "tot": 80.03333333333333,
    "x": 0.53,
    "bron": "Video: Diario AS",
    "y": 0.9,
@@ -728,8 +728,8 @@
    "id": "v-marine",
    "bestand": "gravely.mp4",
    "van": 1.8,
-   "op": 80.06666666666666,
-   "tot": 82,
+   "op": 80.03333333333333,
+   "tot": 81.96666666666667,
    "x": 0.55,
    "bron": "Video: Euronews",
    "herkomst": {
@@ -754,8 +754,8 @@
    "id": "v-poetin",
    "bestand": "poetin.mp4",
    "van": 0.9,
-   "op": 86.76666666666667,
-   "tot": 88.36666666666666,
+   "op": 86.73333333333333,
+   "tot": 88.33333333333333,
    "x": 0.475,
    "bron": "Video: Al Jazeera",
    "herkomst": {
@@ -775,8 +775,8 @@
    "id": "v-rubio2",
    "bestand": "rubio.mp4",
    "van": 5.3,
-   "op": 88.36666666666666,
-   "tot": 90.56666666666666,
+   "op": 88.33333333333333,
+   "tot": 90.53333333333333,
    "x": 0.52,
    "bron": "Video: CBS News",
    "y": 0.5,
@@ -801,7 +801,7 @@
    "id": "v-xi",
    "bestand": "xi.mp4",
    "van": 4.1,
-   "op": 90.56666666666666,
+   "op": 90.53333333333333,
    "tot": 92.43333333333334,
    "x": 0.45,
    "bron": "Video: Al Jazeera",
@@ -821,7 +821,7 @@
   {
    "id": "v-trump3",
    "bestand": "trump-macht.mp4",
-   "van": 0.991,
+   "van": 1.015,
    "op": 92.43333333333334,
    "tot": 97.73333333333333,
    "x": 0.49,
@@ -886,7 +886,7 @@
    "bestand": "protest.mp4",
    "van": 1.5,
    "op": 111.66666666666667,
-   "tot": 114.56666666666666,
+   "tot": 114.53333333333333,
    "x": 0.7,
    "bron": "Video: Al Jazeera",
    "db": -3,
@@ -905,7 +905,7 @@
   }
  ],
  "orbit": 0,
- "orbitUit": 114.44,
+ "orbitUit": 114.415,
  "effecten": [
   {
    "soort": "val",
@@ -1028,34 +1028,34 @@
   },
   {
    "soort": "water",
-   "op": 82.007,
-   "tot": 86.775,
+   "op": 81.981,
+   "tot": 86.749,
    "db": -14
   },
   {
    "soort": "tik",
-   "op": 86.007,
+   "op": 85.981,
    "db": -13
   },
   {
    "soort": "stoot",
-   "op": 98.667,
+   "op": 98.643,
    "db": -10
   },
   {
    "soort": "stoot",
-   "op": 101.947,
+   "op": 101.922,
    "db": -10
   },
   {
    "soort": "stoot",
-   "op": 102.497,
+   "op": 102.472,
    "db": -10
   },
   {
    "soort": "ruimte",
-   "op": 114.56,
-   "tot": 116.16,
+   "op": 114.535,
+   "tot": 116.135,
    "db": -12
   }
  ],
@@ -1305,124 +1305,124 @@
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 76.587,
+   "op": 76.562,
    "wat": "Waar het haar om gaat, in haar woorden",
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 77.724,
+   "op": 77.699,
    "wat": "Haar eigen stem",
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 80.074,
+   "op": 80.049,
    "wat": "Een Amerikaans oorlogsschip",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 82.007,
+   "op": 81.981,
    "wat": "Vier schepen met olie",
    "groot": true,
    "soort": "grafiek"
   },
   {
-   "op": 83.707,
+   "op": 83.681,
    "wat": "Drie worden rood",
    "soort": "grafiek"
   },
   {
-   "op": 86.007,
+   "op": 85.981,
    "wat": "Ze varen naar China",
    "soort": "grafiek"
   },
   {
-   "op": 86.775,
+   "op": 86.749,
    "wat": "Poetin ontvangt Maduro",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 88.355,
+   "op": 88.33,
    "wat": "Rubio over de rivalen",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 90.554,
+   "op": 90.531,
    "wat": "Xi",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 92.442,
+   "op": 92.418,
    "wat": "Trump over macht, met eigen stem",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 92.992,
+   "op": 92.968,
    "wat": "Dominance, groot in beeld",
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 96.292,
+   "op": 96.268,
    "wat": "Never, groot in beeld",
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 97.742,
+   "op": 97.718,
    "wat": "De vraag komt terug",
    "groot": true,
    "soort": "3d"
   },
   {
-   "op": 98.667,
+   "op": 98.643,
    "wat": "Een arrestatie",
    "soort": "3d"
   },
   {
-   "op": 101.947,
+   "op": 101.922,
    "wat": "Olie",
    "soort": "3d"
   },
   {
-   "op": 102.497,
+   "op": 102.472,
    "wat": "Macht",
    "soort": "3d"
   },
   {
-   "op": 104.552,
+   "op": 104.527,
    "wat": "Twee deskundigen, twee antwoorden",
    "soort": "3d",
    "groot": true
   },
   {
-   "op": 107.842,
+   "op": 107.817,
    "wat": "Een gasfakkel",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 109.442,
+   "op": 109.417,
    "wat": "Een raffinaderij",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 111.68,
+   "op": 111.655,
    "wat": "Protest voor verkiezingen",
    "groot": true,
    "soort": "nieuwsbeeld"
   },
   {
-   "op": 114.56,
+   "op": 114.535,
    "wat": "De wereldbol en de serietitel",
    "groot": true,
    "soort": "kaart"
   },
   {
-   "op": 116.41,
+   "op": 116.385,
    "wat": "De volgknop",
    "soort": "kaart"
   }
@@ -1444,8 +1444,8 @@
    "waarom": "De hele grafiek in één keer"
   },
   {
-   "op": 107.042,
-   "tot": 108.042,
+   "op": 107.017,
+   "tot": 108.017,
    "waarom": "De nuance krijgt tijd"
   }
  ]
