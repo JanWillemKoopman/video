@@ -10,11 +10,11 @@ const regel = (t: number, op: number, i = 0) => uit3(klem((t - op - i * 0.1) / 0
 const Rij: React.FC<{u: number; children: React.ReactNode; stijl?: React.CSSProperties}> = ({u, children, stijl}) => <div style={{overflow: 'hidden', paddingBottom: '0.14em', marginBottom: '-0.14em', ...stijl}}><div style={{transform: `translateY(${(1 - u) * 115}%)`}}>{children}</div></div>;
 
 /** De centrale vraag van de explainer, met de serienaam klein in rood erboven. */
-export const Vraagkop: React.FC<Tijd & {serie?: string; regels: string[]; y?: number; maat?: number}> = ({serie = 'The World Explained', regels, op, tot, y = 166, maat = 158}) => {
+export const Vraagkop: React.FC<Tijd & {serie?: string; regels: string[]; y?: number; maat?: number; /** Witte letters, voor de vraag over donker nieuwsbeeld. */ licht?: boolean}> = ({serie = 'The World Explained', regels, op, tot, y = 166, maat = 158, licht}) => {
   const t = useT(); if (t < op || t >= tot) return null; const weg = loop(t, tot - 0.3, tot);
   return <div style={{...basis, left: 64, top: y, opacity: 1 - weg, transform: `translateY(${-30 * weg}px)`}}>
     <div style={{display: 'inline-block', background: kleuren.rood, color: kleuren.wit, fontWeight: letter.kop, fontSize: 42, lineHeight: 1, padding: '11px 22px 14px', clipPath: `inset(0 ${100 - 100 * regel(t, op)}% 0 0)`}}>{serie}</div>
-    <div style={{fontWeight: 800, fontSize: maat, lineHeight: 0.97, letterSpacing: '-0.05em', marginTop: 20, marginLeft: -6}}>{regels.map((r, i) => <Rij key={r} u={regel(t, op + 0.06, i + 1)}>{i === regels.length - 1 && r.endsWith('?') ? <>{r.slice(0, -1)}<span style={{color: kleuren.rood}}>?</span></> : r}</Rij>)}</div>
+    <div style={{fontWeight: 800, fontSize: maat, lineHeight: 0.97, letterSpacing: '-0.05em', marginTop: 20, marginLeft: -6, color: licht ? kleuren.wit : undefined}}>{regels.map((r, i) => <Rij key={r} u={regel(t, op + 0.06, i + 1)}>{i === regels.length - 1 && r.endsWith('?') ? <>{r.slice(0, -1)}<span style={{color: licht ? undefined : kleuren.rood}}>?</span></> : r}</Rij>)}</div>
   </div>;
 };
 /** Een kerncijfer. Boven staat waarvan het een deel is, daaronder het cijfer in rood en dan in gewone taal wat het betekent. */

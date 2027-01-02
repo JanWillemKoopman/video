@@ -37,6 +37,8 @@ Een artikel van de gebruiker is een begin. Zoek elke belangrijke bewering zelf o
 | Bronnen spreken elkaar tegen | Beide kanten | `omstreden` |
 
 - Twee artikelen die hetzelfde persbureau overschrijven, zijn samen één bron. Zet dat in `opmerking`.
+- **Zijn er meer verklaringen, maak er dan geen lijst van gelijke bewijzen van.** Houd in tekst en beeld apart: wat vaststaat, wat de ene partij verklaart, wat de andere partij verklaart, een aanklacht zonder uitspraak, een aantoonbaar belang, de uitleg van deskundigen en wat open blijft. "Officially", "is accused of", "in his own words" en "experts disagree" doen dat in twee of drie woorden.
+- **Laat elke partij zelf aan het woord**, liefst in haar eigen stem en taal met een vertaling. Meld het als een vertaling eigen werk is.
 - **Een verklaard motief is geen bewezen motief.** Zeg wie het zegt. Een belang dat iemand heeft, is nog geen reden waarom hij handelde.
 - Houd apart: voorraad en productie, aangekondigd en uitgevoerd, procent en procentpunt, oorzaak en samenhang, toen en nu.
 - Kijk bij elke reactie of ze over deze gebeurtenis gaat, en bij elk beeld of plek en datum kloppen.
@@ -62,7 +64,7 @@ Een explainer is één korte documentaire. Het eerste hoofdstuk stelt de vraag e
 
 - **Toets de lijn met "maar" en "dus".** Passen die woorden tussen twee hoofdstukken, dan loopt het verhaal. Past alleen "en ook", dan zijn het losse berichten.
 - Geschiedenis komt pas als de kijker haar nodig heeft, met hooguit drie jaartallen.
-- **Tel hardop.** Heeft het antwoord meer delen, zeg dan "Reason one", "Reason two" in de stem en zet hetzelfde in de kop. In de eerste praktijktest zei de film "a third reason" zonder dat de luisteraar er twee had geteld.
+- **Tel hardop, als de delen vaststaan.** Is dat zo, zeg dan "Reason one", "Reason two" in de stem en zet hetzelfde in de kop. In de eerste praktijktest zei de film "a third reason" zonder dat de luisteraar er twee had geteld.
 - **Het antwoord bevat niets nieuws over het waarom.** Schrijf je in de conclusie iets aan iemand toe, dan heeft de kijker hem dat eerder horen zeggen.
 - Bij "the government", "it" en "their" hoort een naam als er twee landen in het verhaal zitten.
 - Zet halverwege een omslag, bijvoorbeeld een feit dat het eerste antwoord te simpel maakt.
@@ -71,7 +73,7 @@ Een explainer is één korte documentaire. Het eerste hoofdstuk stelt de vraag e
 
 ## De tekst
 
-Zinnen van gemiddeld acht tot twaalf woorden, in internationaal Engels. Leg een moeilijk woord meteen uit of vermijd het. Spreek de kijker volwassen aan. De regels onder Te volgen zonder beeld in `docs/editorial.md` gelden voor het hele verhaal: het eerste hoofdstuk noemt zelf het land en de partijen, daarna mag de tekst daarop voortbouwen.
+Zinnen van gemiddeld zes tot tien woorden, in internationaal Engels. Schrijf zoals iemand praat die het net ontdekt heeft: actief, direct, met een werkwoord vooraan. Past de tekst niet in het tempo, schrap dan woorden en versnel de stem niet. Leg een moeilijk woord meteen uit of vermijd het. Spreek de kijker volwassen aan. De regels onder Te volgen zonder beeld in `docs/editorial.md` gelden voor het hele verhaal: het eerste hoofdstuk noemt zelf het land en de partijen, daarna mag de tekst daarop voortbouwen.
 
 Schrijf beeld en tekst tegelijk, in een tabel met de zin, wat de kijker ziet en wat hij daardoor begrijpt. Zegt het beeld al iets, dan hoeft de stem het niet te herhalen.
 

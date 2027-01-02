@@ -2,11 +2,9 @@
 
 Hoe een explainer eruitziet, en waarom dat hetzelfde merk is als The World This Week. De basis staat in `docs/themas.md` en `src/themas/nos/tokens.ts` en geldt voor beide formats. Hier staat alleen wat een explainer daarbovenop doet. Regie en verhaal staan in `docs/explainer-regie.md`.
 
-| Status | Betekent |
-| --- | --- |
-| **Vast** | Door de gebruiker goedgekeurd. Geldt voor elke film |
-| **Kandidaat B3** | Gemaakt voor Explainer 1.2, wacht op het oordeel van de gebruiker. Gebruik het in proefscènes, nog niet vanzelf in een aflevering |
-| **Later** | Idee, niet bouwen zonder vrijgave |
+**B3 is de vaste stijl van elke explainer.** De gebruiker keurde haar op 2 januari 2027 definitief goed. Ze geldt vanzelf, dus vraag er niet naar en maak geen stijlvarianten. `config/explainer.json` noemt haar, `scripts/explainer.ts` zet een nieuwe film er meteen in. Stijl B1 en de donkere B2 zijn gestopt en staan alleen nog in de code om oude proeven te kunnen renderen.
+
+Wat met **Later** is gemerkt, is een idee. Bouw het niet zonder vrijgave.
 
 ## Het merk in één alinea
 
@@ -14,9 +12,9 @@ Een kijker herkent de maker aan zes dingen die in elke scène gelijk zijn: de li
 
 ## Kleur en letters
 
-**Vast.** Kleuren, lettermaten, zones en schaduw komen uit `tokens.ts`. Typ nooit een eigen kleurcode in een scène.
+Kleuren, lettermaten, zones en schaduw komen uit `tokens.ts`. Typ nooit een eigen kleurcode in een scène.
 
-**Kandidaat B3.** Extra kleuren staan in `B3` in `src/atelier/b3/licht.ts`.
+Extra kleuren staan in `B3` in `src/atelier/b3/licht.ts`.
 
 | Kleur | Betekenis |
 | --- | --- |
@@ -27,15 +25,13 @@ Een kijker herkent de maker aan zes dingen die in elke scène gelijk zijn: de li
 | Bijna zwart en amber | Zware en lichte olie |
 | Geel | Alleen een helm, zodat een mens op afstand leesbaar is |
 
-- Een kop is zwart met een gewicht van 750 tot 800, strak gespatieerd. De laatste `?` van een vraag is rood.
+- Een kop is zwart met een gewicht van 750 tot 800, strak gespatieerd. De laatste `?` van een vraag is rood. Op donker nieuwsbeeld zijn letters en vraagteken wit.
 - Een kerncijfer is groot en rood. Erboven staat waarvan het een deel is, met het jaar. Eronder staat in gewone taal wat het betekent, en de bron klein in grijs.
 - **Geen schaduw achter letters.** Witte letters staan alleen op echt beeld.
 - Zet tekst direct op de achtergrond als die rustig is. Een wit vlak is er alleen voor een label op de kaart of op een druk oppervlak.
 - Een cijfer in beeld is altijd het echte cijfer. Het telt niet op.
 
 ## Licht, schaduw en materiaal
-
-**Kandidaat B3.**
 
 - De vloer is de achtergrond. Er is geen horizon, lucht of wolk. Een voorwerp staat op zijn eigen schaduw.
 - Eén zon van linksboven voor, een witte studio als omgeving, een zachte slagschaduw in blauwgrijs op ongeveer 20 procent en een smalle contactschaduw in hoeken en naden.
@@ -48,41 +44,23 @@ Bekijk eerst wat er al is: `node scripts/atelier.ts b3-voorwerpen --beelden 0`.
 
 ## Beweging
 
-**Kandidaat B3.**
+Tempo, montage en wanneer de camera beweegt, staan in `docs/explainer-regie.md`. Voor de vorm van een beweging geldt:
 
-1. Beweeg de camera alleen als er iets nieuws te zien moet komen. Daarna staat hij bijna stil, met hooguit een lichte doorloop.
-2. Eén ding tegelijk. Eerst komt de camera aan, dan verandert het voorwerp, dan verschijnt het cijfer.
-3. Alles start op een gesproken woord. De tijden staan in het plan van de scène en in `src/atelier/inhoud/`.
-4. Reis door één ruimte in plaats van te knippen. De camera zakt langs de put, rijdt langs de grafiek en kijkt aan het eind terug.
-5. Laat vormen in elkaar overgaan als ze op elkaar lijken: een ronde vergroting wordt een rond deksel.
-6. Houd een leeg beeld tijdens een reis onder een halve seconde. Zet de volgende plek dichterbij als het langer duurt.
-7. Controleer een beweging op begin, versnelling, overgang en eind met opeenvolgende beelden, niet met losse momenten.
+- Snel vertrekken en zacht landen. Geen veer, geen stuiter en geen schok.
+- Reis binnen één ruimte liever dan te knippen. Knip hard tussen echt beeld en tekening.
+- Laat vormen in elkaar overgaan als ze op elkaar lijken.
+- Houd een leeg beeld tijdens een reis onder een halve seconde.
+- Controleer een beweging met opeenvolgende beelden op begin, versnelling en eind.
 
-## Technieken die er zijn
+## Technieken
 
-**Kandidaat B3.** Alle onderdelen weten niets van Venezuela. De inhoud staat in het plan van de scène.
+De index met functie, grens en voorbeeld per techniek staat in `docs/explainer-technieken.md`.
 
-| Techniek | Onderdeel | Ook bruikbaar voor |
-| --- | --- | --- |
-| Vraag boven de lichte bol | `Vraagkop`, `aarde` | De vaste opening van elke explainer |
-| Afdalen van wereld naar stad | `aarde` met `stad`, daarna `stad` | Elke stad met open hoogte- en gebouwdata, zie `scripts/atelierstad.py` |
-| Plaats en terrein aanwijzen | `stad` met `plekken`, `Wijs` | Fronten, rampen, infrastructuur |
-| Verbinding tussen twee plaatsen | `aarde` met `vlucht` | Handel, migratie, diplomatie |
-| Van echt beeld naar tekening | `Beeldvullend` en daarna een scène met dezelfde camerahoek | Elke machine, elk gebouw |
-| Van plek op de kaart naar echt beeld | Een cirkel die vanaf dat punt opengaat, zie `scene-a.tsx` | Elk bericht met een locatie |
-| Doorsnede | `olie` | Put, mijn, tunnel, grondwater |
-| Vergroting | `olie` met `lens` | Gesteente, filter, weefsel |
-| Aantal tellen | `studio` met `vaten` | Elk aandeel van honderd |
-| Twee stoffen naast elkaar | `studio` met `glazen` | Water, brandstof, bloed |
-| Grafiek waar je langs rijdt, met de oorzaken ernaast | `studio` met `reeks` | Prijzen, bevolking, uitstoot |
-
-**Later.** Een doorgezaagd gebouw of schip, een stroom van goederen op de kaart, een exploded view, een kustlijn die verandert en meer voorwerpen dan nodig zijn voor de film die je maakt.
+**Later.** Een doorgezaagd gebouw of schip, een exploded view, een kustlijn die verandert en meer voorwerpen dan nodig zijn voor de film die je maakt.
 
 ## Echt beeld
 
-**Vast.** Bron en `CONCEPT` in beeld, niets zonder toestemming in git, zie `docs/video-first.md`.
-
-**Kandidaat B3.**
+Bron en `CONCEPT` in beeld, niets zonder toestemming in git, zie `docs/video-first.md`.
 
 - Vul het scherm alleen als de bron daarvoor hooguit ongeveer twee keer vergroot wordt. Anders staat hij in een vast venster op de lichte achtergrond (`Venster` in `scene-a.tsx`).
 - Een foto blijft een foto: bronregel `Photo:` en geen nagemaakte beweging behalve een trage zoom.

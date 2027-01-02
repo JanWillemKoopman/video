@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {FullScreenQuad} from 'three/examples/jsm/postprocessing/Pass.js';
 import {kaart as kaartkleuren, kleuren} from '../../themas/nos/tokens.ts';
 import {doek, plaat, ruis, wolk} from '../gereedschap.ts';
+import {KWALITEIT} from '../kwaliteit.ts';
 
 /**
  * Het licht en de materialen van stijl B3: daglicht, een lichte omgeving, zachte schaduwen en weinig glans.
@@ -29,7 +30,7 @@ export const omgeving = (r: THREE.WebGLRenderer, sterkte = 1) => {
 
 /** Zon van linksboven voor, met een zachte schaduw. `volg` houdt de schaduwkaart scherp rond het punt waar de camera kijkt. */
 export const daglicht = (scene: THREE.Scene, {kracht = 2.5, vul = 0.55, zacht = 7, maat = 4096, richting = [-0.55, 0.85, 0.5] as [number, number, number]} = {}) => {
-  const zon = new THREE.DirectionalLight('#fff8ee', kracht); zon.castShadow = true; zon.shadow.mapSize.set(maat, maat); zon.shadow.radius = zacht; zon.shadow.blurSamples = 16; zon.shadow.bias = -0.0002; zon.shadow.normalBias = 0.03;
+  const zon = new THREE.DirectionalLight('#fff8ee', kracht); zon.castShadow = true; const s = KWALITEIT.schaduw; zon.shadow.mapSize.set(maat * s, maat * s); zon.shadow.radius = zacht * s; zon.shadow.blurSamples = 16; zon.shadow.bias = -0.0002; zon.shadow.normalBias = 0.03;
   const hemel = new THREE.HemisphereLight('#ffffff', '#dfe4e8', vul); scene.add(zon, zon.target, hemel);
   const volg = ([x, y, z]: [number, number, number], wijd: number, diep = 120) => { zon.target.position.set(x, y, z); const d = new THREE.Vector3(...richting).normalize().multiplyScalar(diep / 2); zon.position.set(x + d.x, y + d.y, z + d.z); Object.assign(zon.shadow.camera, {left: -wijd, right: wijd, top: wijd, bottom: -wijd, near: 1, far: diep}); zon.shadow.camera.updateProjectionMatrix(); zon.target.updateMatrixWorld(); };
   return {zon, hemel, volg};

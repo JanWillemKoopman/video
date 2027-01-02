@@ -7,91 +7,88 @@ description: Maakt een explainer van The World Explained, een Engelstalige verti
 
 **Eerst het format.** Draai `node scripts/formatkeuze.ts "<opdracht>"` en zeg in één zin welk format het is. Deze skill is voor `explainer`. Is het `news`, ga dan naar de skill `nieuwe-aflevering`. Zie `docs/formatkeuze.md`.
 
-De gebruiker noemt een onderwerp. Doe de rest zelfstandig. Dit bestand geeft de volgorde. Lees eerst `docs/explainer.md`, `docs/explainer-editorial.md`, `docs/explainer-regie.md` en `docs/explainer-stijl.md`, daarna `docs/regie.md`, `docs/visual-direction.md`, `docs/video-first.md`, `docs/visuals.md`, `docs/effects.md`, `docs/map-effects.md`, `docs/compositions.md` en `docs/camera.md`.
+De gebruiker noemt een onderwerp. Doe de rest zelfstandig en vraag onderweg geen toestemming. Dit bestand geeft de volgorde, de regels staan in:
 
-Alles wat met het maken zelf te maken heeft, zoals beeld vastleggen, montage, camera, stem, geluid en vrijgeven, staat in `.claude/skills/nieuwe-aflevering/SKILL.md` en is hier hetzelfde. Waar daar een aantal berichten, een periode, een ranglijst, een vlucht of 55 tot 70 procent video staat, geldt `docs/explainer.md`.
+| Lees | Voor |
+| --- | --- |
+| `docs/explainer.md` | Vaste vorm, duur, bestanden en opdrachten |
+| `docs/explainer-editorial.md` | Onderzoek, vraag, antwoord, tekst en de vier toetsen |
+| `docs/explainer-regie.md` | Tempo, camera, rust, geluid en echt beeld |
+| `docs/explainer-stijl.md` | B3, de vaste stijl |
+| `docs/explainer-technieken.md` | Welke vormen er zijn en wanneer ze passen |
+| `docs/regie.md` en `docs/video-first.md` | Smaak, eerlijkheid en het zoeken van beeld |
+
+**Vast, dus niet vragen of kiezen.** Stijl B3, verticaal, Engels, Kokoro Fenrir en alleen op verzoek Kokoro Heart, ORBIT in opening en outro, de ondertitel, geen muziek onder het verhaal, en geen publicatie zonder toestemming voor elk beeld en geluid.
+
+**Richting, dus afwijken mag met een reden.** Tempo, spreeksnelheid, aandeel echt beeld, lengte en aantal animaties.
+
+**Per onderwerp opnieuw te bedenken.** De opbouw en de vormen. Kopieer de voorbeeldfilm niet.
 
 | Stap | Resultaat |
 | --- | --- |
 | 1. Opdracht lezen | Onderwerp, context, vragen, bronnen, lengte en stem |
-| 2. Onderzoek | `redactie/<naam>.md` met feiten, bronnen en wat onzeker is |
-| 3. Vraag en antwoord | `uitleg` ingevuld, vóór de eerste zin |
-| 4. Hoofdstukken en tijd | Drie tot zeven hoofdstukken met `budget` |
-| 5. Beeld zoeken | Gekozen clips en foto's, grafieken en geodata |
-| 6. Script en regie samen | Per zin wat de kijker ziet en begrijpt |
-| 7. Stem en montage | Gemeten woordtijden, alles op zijn woord |
-| 8. Opening en proefrender | De eerste acht seconden en de drukste momenten |
-| 9. Film en controle | Film, kijkblad, beeldverslag en vier toetsen |
+| 2. Onderzoek | `redactie/explainer-<naam>.md` met feiten, bronnen en wat onzeker is |
+| 3. Vraag en antwoord | Het antwoord in twee zinnen, vóór de eerste zin van het script |
+| 4. Hoofdstukken en tijd | Drie tot zeven hoofdstukken met `budget` en `begrijpt` |
+| 5. Beeld en geluid zoeken | Clips, uitspraken en omgevingsgeluid, met herkomst |
+| 6. Script en storyboard samen | Per zin wat de kijker ziet en begrijpt |
+| 7. Stem, ankers en 3D | Alles op zijn woord, met proefbeelden |
+| 8. Snelle proeffilm | De hele film klein, bekeken en verbeterd |
+| 9. Definitief en toetsen | Film, kijkblad, bronnen, beeldverslag en vier toetsen |
 
 ## 1. Opdracht lezen
 
 Gebruik de tabel Wat de gebruiker zegt in `docs/explainer.md`. Vraag alleen iets als het onderwerp echt twee verschillende films kan betekenen. Noem in één zin welke vraag je gaat beantwoorden en begin.
 
 ```bash
-node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdracht "Maak een explainer over waarom China Taiwan wil inlijven"
+node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdracht "Maak een explainer over waarom China Taiwan wil inlijven" --aard ontwikkeling
 ```
 
-Voeg alleen toe wat de gebruiker zei: `--duur 75`, `--stem vrouw`, `--bron <link>` en `--wens "..."`. Met `--aard` en `--omvang` leg je vast hoe het onderwerp in elkaar zit. De vraag mag na het onderzoek nog veranderen, pas dan ook `titel` en de eerste zin aan.
+Voeg alleen toe wat de gebruiker zei: `--duur 75`, `--stem vrouw`, `--bron <link>` en `--wens "..."`. Met `--aard` zeg je of het een gebeurtenis, ontwikkeling of proces is. Het script maakt vijf bestanden die meteen renderen: alleen de vraag en de outro. De vraag mag na het onderzoek nog veranderen, pas dan `vraag` in het filmbestand, de eerste zin van de stem en de kop in de scène aan.
 
 Is er een artikel meegegeven, lees dat dan eerst en maak daar de vraag uit. Opent de link niet, zoek dan de oorspronkelijke bron of een bevestiging en meld het. Omzeil geen betaalmuur. Een nieuwe omgeving heeft vóór deze scripts `npm ci` nodig en voor de stem en controle dezelfde installatie als in `nieuwe-aflevering`.
 
 ## 2. Onderzoek
 
-Volg Onderzoek in `docs/explainer-editorial.md`. Toets eerst of de aanname van de gebruiker klopt. Schrijf per bewering de bron, de datum en hoe hard ze is. Zoek ook wat je antwoord tegenspreekt. Een feit dat hier niet staat, komt er later niet alsnog in zonder bron.
+Volg Onderzoek in `docs/explainer-editorial.md`. Toets eerst of de aanname van de gebruiker klopt. Schrijf per bewering de bron, de datum en hoe hard ze is. Zoek ook wat je antwoord tegenspreekt. Noteer de peildatum. Een feit dat hier niet staat, komt er later niet alsnog in zonder bron.
 
 Onderzoek van feiten en het zoeken naar beeld kunnen naast elkaar lopen. Geef een subagent dan het onderwerp, de vragen en de eisen aan bronnen, niet jouw verwachte antwoord.
 
 ## 3. Vraag en antwoord
 
-Vul `uitleg` in met de tien antwoorden uit `docs/explainer-editorial.md`. Schrijf het antwoord in twee zinnen. Lukt dat niet, dan is het onderzoek niet af of de vraag te groot.
+Beantwoord de tien vragen uit `docs/explainer-editorial.md` en zet het antwoord in `antwoord`. Lukt dat niet in twee zinnen, dan is het onderzoek niet af of de vraag te groot.
 
 ## 4. Hoofdstukken en tijd
 
-Kies een of twee opbouwen. Toets de lijn met "maar" en "dus". Zet per hoofdstuk `budget` met seconden en reden.
+Kies een of twee opbouwen. Toets de lijn met "maar" en "dus". Zet per hoofdstuk `budget` in `hoofdstukken`, met `begrijpt`. Reken op 175 woorden per minuut en houd vijf seconden voor de outro vrij.
+
+## 5. Beeld en geluid zoeken
+
+Zoek volgens `docs/video-first.md`, met de verwachting per soort onderwerp uit `docs/explainer-regie.md`. Zoek per hoofdstuk: wat bewijst dat dit echt is, wie zegt het zelf, en is er geluid van de plek zelf? Zoek ook één clip met een vast standpunt als je van echt beeld naar tekening wilt. Meet clips met licht of vuur met `scripts/flitsen.py`. Zet downloads in `public/beeld/atelier/prive/bron/`, buiten git, en vul `herkomst` volledig in.
+
+## 6. Script en storyboard samen
+
+1. Schrijf de tabel in het redactiebestand: de zin, wat de kijker ziet en wat hij daardoor begrijpt. Kies de vorm met Kies op de gedachte in `docs/explainer-technieken.md`.
+2. Zet elk nieuw inzicht in `onthullingen`. Zit er meer dan drie seconden tussen twee, dan mist er iets of is het rust met een reden in `rust`.
+3. Mist er een vorm, bouw dan één onderdeel dat niets van je onderwerp weet en zet het in de index. Bouw geen motor.
+4. Doe de toets Alleen luisteren met een lezer die niets weet. Verbeter vóór de stem.
+
+## 7. Stem, ankers en 3D
 
 ```bash
-node scripts/tijdsbudget.ts <naam>
-```
-
-Haal hoofdstukken weg of voeg ze toe, het skelet geeft alleen een begin. Laat de laatste twee zinnen staan, dat is de outro.
-
-## 5. Beeld zoeken
-
-Zoek volgens `docs/video-first.md`, met de verwachting per soort onderwerp uit `docs/explainer-regie.md`. Maak per hoofdstuk een lijst: wat bewijst een clip, wat legt de kaart uit en wat legt een grafiek uit. Leg elk gekozen beeld vast met `scripts/beeld.py kandidaat`. Niets zonder toestemming komt in git.
-
-## 6. Script en regie samen
-
-1. Schrijf de tabel in `redactie/<naam>.md`: de zin, wat de kijker ziet en wat hij daardoor begrijpt. Kies de vorm met Kies per gedachte de vorm in `docs/explainer-regie.md`.
-2. Kijk of een gedachte pas duidelijk wordt met een eigen tekening. Wat er al is, staat onder Technieken die er zijn in `docs/explainer-stijl.md`. Die stijl is kandidaat: maak er een proefscène mee als de gebruiker daarom vraagt, en zet haar niet vanzelf in een aflevering.
-3. Zet cijfers in `gegevens`, zodat kaart en grafiek hetzelfde zeggen.
-4. Laat wat van belang blijft doorstaan in het volgende hoofdstuk, zie Bouw op.
-5. Vul `slotkaart` in.
-6. Doe de toets Alleen luisteren, het liefst met een lezer die niets weet. Verbeter vóór de stem.
-
-```bash
-node scripts/camera.ts <naam>
-node scripts/overzicht.ts <naam>
-node scripts/gesproken.ts <naam>
-```
-
-## 7. Stem en montage
-
-`node scripts/stem.ts <naam>` maakt en bewaart de stem en rekent de camera uit. Werk daarna volgens 6 en 7 in `nieuwe-aflevering`.
-
-## 8. Opening en proefrender
-
-Bekijk eerst beelden en korte stukken, daarna pas de hele film.
-
-```bash
+node scripts/film.ts <naam> --meting
 export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
-node scripts/render.ts <naam> --beelden 0,1,2.5,4,8
-node scripts/render.ts <naam> --van 0 --tot 8
+node scripts/atelier.ts explainer-<naam> --beelden 0,2,5.5 --schaal .5 --uit uitvoer/atelier/<naam>
 ```
 
-Kijk op telefoongrootte. Staat de vraag in de eerste seconde leesbaar in beeld, en is de plek te zien voordat het eerste venster komt?
+Luister na met spraakherkenning of namen kloppen, en zet een verkeerde naam in `uitspraak` van het stembestand. Bekijk van elke scène eerst stilstaande beelden. Zet het eerste beeld naast een frame van The World This Week.
 
-## 9. Film en controle
+## 8. Snelle proeffilm
 
-Render en controleer zoals onder 8 in `nieuwe-aflevering`, met alle scripts die daar staan. Doe daarna de vier toetsen uit `docs/explainer-editorial.md` en zoek vlak voor de definitieve render de laatste stand van het onderwerp op.
+Render de hele film klein, zie Renderen zonder wachten in `docs/explainer.md`. Bekijk hem als bladen met een beeld per seconde, en elke overgang met tien beelden per seconde. Kijk of de vraag meteen leesbaar is, of de uitsneden kloppen, waar het stilvalt en of alles op 360 bij 640 te lezen is. Draai `python3 scripts/flitsen.py <film>`. Verbeter en render alleen de gewijzigde seconden opnieuw.
 
-Lever op: de film, de ondertitels, het kijkblad, de bronnenlijst en het beeldverslag. Zeg erbij wat het antwoord is, wat onzeker blijft, waar de gebruiker nog toestemming voor regelt en dat je het geluid hebt gemeten en niet gehoord. Publiceren doet de gebruiker.
+## 9. Definitief en toetsen
+
+Zoek vlak voor de definitieve render de laatste stand van het onderwerp op. Render op volle maat, doe de vier toetsen uit `docs/explainer-editorial.md` op de echte film en schrijf ze in het redactiebestand.
+
+Lever op: de film, een versie voor de telefoon, een kijkblad, de Engelse tekst, de bronnenlijst en het beeld- en geluidsverslag. Zeg erbij wat het antwoord is, wat onzeker blijft, waar de gebruiker nog toestemming voor regelt en wat je alleen hebt gemeten en niet gezien of gehoord. Publiceren doet de gebruiker.

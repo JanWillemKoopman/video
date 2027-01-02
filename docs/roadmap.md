@@ -174,10 +174,12 @@ Een eigen traject naast de nieuwsafleveringen. Het verandert niets aan MVP 6, MV
 | --- | --- | --- |
 | Explainer 1.0 | Format, keuze tussen de formats, skill, opening `merk` en `vraag`, doorlopende kaart, slotkaart, vier toetsen en een eerste film | Gebouwd en getest met één film. Vijf andere onderwerpen zijn alleen tot en met het skelet getest |
 | Explainer 1.1 | Twee proefscènes met filmische 3D, beeldvullend nieuwsbeeld en eigen geluid, zie `docs/explainer-1-1-proefscenes.md` | Gebouwd en getest op 2 januari 2027. De gebruiker vond het een grote verbetering en koos opening A1. De filmische stijl is niet gekozen, want ze raakte te ver van de huisstijl |
-| Explainer 1.2 | Dezelfde twee scènes in stijl B3, lichte 3D binnen de huisstijl, zie `docs/explainer-stijl.md` en `docs/explainer-1-2-onderzoek.md` | Gebouwd en getest op 2 januari 2027. Het oordeel van de gebruiker volgt nog, dus B3 is kandidaat en niets is al verplicht |
-| Explainer 1.3 | De hele Venezuela-explainer opnieuw in de gekozen stijl | Gepland, niet vrijgegeven |
+| Explainer 1.2 | Dezelfde twee scènes in stijl B3, lichte 3D binnen de huisstijl, zie `docs/explainer-stijl.md` en `docs/explainer-1-2-onderzoek.md` | Gebouwd en getest op 2 januari 2027. De gebruiker keurde B3 goed als vaste stijl en vond het tempo te traag voor TikTok en Reels |
+| Explainer 1.3 | De eerste volledige film in B3, `explainer-venezuela`, met een hoger tempo. De filmroute, de keuring, de index met technieken en de vaste regels voor elke volgende explainer | Gebouwd en getest op 2 januari 2027, zie `docs/explainer-1-3-verslag.md`. Het oordeel van de gebruiker volgt |
+| Explainer 1.4 | Gerichte verbeteringen na het oordeel over de hele film, definitieve verfijning van het format, eenvoudiger instructies en wat technisch nog openstaat | Gepland, niet vrijgegeven |
+| Explainer 2.0 | Drie onafhankelijke praktijktesten in nieuwe sessies met alleen een korte opdracht: een geopolitiek, een wetenschappelijk of technisch en een economisch of maatschappelijk onderwerp. Meet per test wat de sessie zelf vond, waar ze vastliep en of de kwaliteit gelijk blijft | Gepland, niet vrijgegeven |
 
-**Gemaakte keuzes.** Eén technische motor en twee sets redactieregels. Een hoofdstuk is een scène zonder vlucht. Hoe een verhaal is opgebouwd, is redactie en geen code. Opening `vraag` is de voorlopige standaard tot de gebruiker kiest.
+**Gemaakte keuzes.** Eén technische motor en twee sets redactieregels. Een hoofdstuk is een scène zonder vlucht. Hoe een verhaal is opgebouwd, is redactie en geen code. Sinds 1.3 opent een film met de gebeurtenis zelf en de vraag erover. Een nieuwe explainer is altijd een film in stijl B3. Versie 101, op de platte kaart, blijft alleen bestaan voor de eerste film.
 
 **Ideeën voor later, niet bouwen zonder vrijgave.**
 

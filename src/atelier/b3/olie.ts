@@ -1,15 +1,16 @@
 import * as THREE from 'three';
 import {opTijd, zetCamera, type Stand} from '../camera.ts';
 import type {Bouwer} from '../drie.tsx';
-import {doek, klem, loop, meng, plaat, rol, ruis, toeval, uit3, vorm, wolk} from '../gereedschap.ts';
+import {buis, doek, doos, klem, loop, meng, plaat, rol, ruis, toeval, uit3, vorm, wolk} from '../gereedschap.ts';
 import {maakJaknikker, MAAT} from '../jaknikker.ts';
+import {maakVakman} from './voorwerpen.ts';
 import {B3, daglicht, omgeving, schaduwvloer, stof, tekenaar, verfB3} from './licht.ts';
 
 /**
  * Een oliepomp op een schoon uitgesneden blok aarde. De camera kan zonder snede langs de put naar beneden, tot in een vergroting van het
  * gesteente. De lagen zijn schematisch: de diepte staat niet op schaal en dat hoort in beeld te staan.
  */
-export type OlieRegie = {camera: Stand[]; slag: number; fase: number; /** De vergroting van het gesteente klapt open. */ lens?: number; /** De binnenkant van de put is te zien vanaf dit moment. */ };
+export type OlieRegie = {camera: Stand[]; slag: number; fase: number; /** De vergroting van het gesteente klapt open. */ lens?: number; /** De binnenkant van de put is te zien vanaf dit moment. */ /** Zet het terrein eromheen: tanks, leidingen, een hek en twee mensen voor de schaal. */ omgeving?: boolean};
 const [L, R, V, A, D] = [-7, 14, 2.6, -7, -27]; const LAAG: [number, string][] = [[-1.1, '#CBBFA3'], [-6.2, '#E6DCC8'], [-11.5, '#D5D9DC'], [-16.8, '#E9DFCB'], [-18.6, '#AEBBC4'], [-24.2, '#D9BC8C'], [-27, '#C6CED4']];
 export const LENS = {plek: [3.35, -20.4, 3.9] as [number, number, number], straal: 2.5, rand: 2.72};
 
@@ -40,6 +41,16 @@ export const olie = (plan: OlieRegie): Bouwer => (r, b, h) => {
   // De pomp en twee opslagtanks erachter, als enige context.
   const pomp = maakJaknikker(verfB3()); scene.add(pomp.groep); const staal = stof(B3.staal, 'metaal'), blank = stof('#E9EEF2', 'metaal');
   for (const z of [-1.04, 1.04]) { scene.add(rol(0.27, 0.1, staal, [MAAT.kruk[0], MAAT.kruk[1], z], 'z')); for (let i = 0; i < 6; i++) scene.add(rol(0.035, 0.06, blank, [MAAT.kruk[0] + 0.19 * Math.cos(i * 1.047), MAAT.kruk[1] + 0.19 * Math.sin(i * 1.047), z + Math.sign(z) * 0.06], 'z', 0.035, 6)); }
+  if (plan.omgeving) {
+    const wit = stof('#F1F4F6', 'lak'), grijs = stof(B3.blauw2, 'lak'), donker = stof(B3.blauw3, 'lak'), struik = stof('#A9BC92');
+    // Twee tanks met een trap en een ringleiding, zoals bij een echte put staat. Ze staan achteraan, zodat de pomp de hoofdrol houdt.
+    for (const [x, z] of [[-4.6, -4.4], [-1.9, -4.6]] as const) { scene.add(rol(1.15, 2.3, wit, [x, 1.15, z], 'y', 1.15, 56), rol(1.19, 0.09, grijs, [x, 2.3, z], 'y', 1.19, 56), rol(1.19, 0.07, grijs, [x, 0.9, z], 'y', 1.19, 56), rol(0.5, 0.14, grijs, [x, 2.42, z], 'y', 0.3, 32)); for (let i = 0; i < 7; i++) scene.add(doos(0.34, 0.04, 0.16, donker, [x + 1.2 * Math.cos(1 + i * 0.16), 0.3 + i * 0.3, z + 1.2 * Math.sin(1 + i * 0.16)], 0.01)); }
+    scene.add(buis([[0.5, 0.55, 0.3], [0.5, 0.55, -3.1], [-3, 0.55, -3.1], [-3, 0.55, -4.2]], 0.085, grijs, 20), buis([[-3, 0.3, -3.1], [-6.9, 0.3, -3.1]], 0.085, grijs, 10)); for (const x of [-6, -4.4, -1.4, 0]) scene.add(doos(0.12, 0.55, 0.12, donker, [x, 0.26, -3.1], 0.02));
+    for (const [x, z] of [[0.5, -0.9], [0.5, -2.1]] as const) scene.add(rol(0.15, 0.1, donker, [x, 0.55, z], 'z'), rol(0.13, 0.03, stof(B3.rood, 'lak'), [x, 0.84, z]), rol(0.025, 0.24, staal, [x, 0.72, z]));
+    for (let x = -6.6; x < 13.9; x += 1.25) scene.add(rol(0.03, 1.15, staal, [x, 0.57, -6.7])); for (const y of [0.35, 0.75, 1.1]) scene.add(rol(0.014, 20.2, staal, [3.4, y, -6.7], 'x', 0.014, 8));
+    const k = toeval(31); for (let i = 0; i < 34; i++) { const [x, z] = i % 3 ? [-6.6 + 20 * k(), -5.9 - 0.5 * k()] : [-6.6 + 1.4 * k(), 2.1 - 7 * k()]; const s = 0.12 + 0.2 * k(); const o = vorm(new THREE.IcosahedronGeometry(s, 1), struik, [x, s * 0.55, z]); o.scale.y = 0.75; scene.add(o); }
+    for (const [h0, x, z, d0] of [[1, 2.35, 1.75, 0.25], [0, 3.15, 1.85, -0.35]] as const) { const m = maakVakman(h0); m.position.set(x, 0, z); m.rotation.y = d0; scene.add(m); }
+  }
   // De put: cement, een stalen wand, de buis waar de olie door omhoog komt en de stang die op en neer gaat. De voorkant is open.
   const halve = (r0: number, top: number, onder: number, m: THREE.Material) => { const o = vorm(new THREE.CylinderGeometry(r0, r0, top - onder, 40, 1, true, Math.PI / 2, Math.PI), m, [0, (top + onder) / 2, 0]); (m as THREE.MeshStandardMaterial).side = THREE.DoubleSide; scene.add(o); return o; };
   halve(0.62, 0, -6, stof('#D9DCDC')); halve(0.5, 0, -21.8, stof(B3.blauw2, 'metaal')); halve(0.26, 0, -21.5, stof(B3.blauw1, 'metaal'));

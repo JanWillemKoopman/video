@@ -41,5 +41,16 @@
         "outro": {"plaats": [18, -22], "breedte": 7600, "kanteling": 0, "draaiing": 0, "hoogte": 0.7}
       }
     }
-  ]
+  ],
+  "film": {
+    "versie": 102,
+    "stijl": "B3",
+    "stem": {"man": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.9}, "vrouw": {"motor": "kokoro", "stem": "af_heart", "tempo": 0.9}},
+    "duur": {"min": 60, "max": 120, "kort": 90},
+    "tempo": {"woordenPerMinuut": [165, 185], "vraagBinnen": 2.5, "onthulling": 3, "groot": 7},
+    "echtBeeld": {"gebeurtenis": [0.3, 0.5], "ontwikkeling": [0.2, 0.45], "proces": [0.05, 0.4]},
+    "outro": 5,
+    "proef": {"schaal": 0.3333333, "schaal3d": 0.5, "schaduw": 0.25},
+    "eind": {"schaal": 1, "schaal3d": 1, "schaduw": 0.5}
+  }
 }

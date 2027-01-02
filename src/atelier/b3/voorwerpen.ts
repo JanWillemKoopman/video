@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import {bundel, buis, doos, plat, rol, staaf, vatvorm, vorm} from '../gereedschap.ts';
+import {bundel, buis, doos, plat, richt, rol, staaf, vatvorm, vorm} from '../gereedschap.ts';
 import {B3, stof} from './licht.ts';
 
 /** Losse voorwerpen in B3. Ze weten niets van het onderwerp en zijn overal te gebruiken. Maten in meters, met de voet op nul. */
@@ -28,6 +28,28 @@ export const maakMens = () => {
   const kap = vorm(new THREE.SphereGeometry(0.135, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), helm, [0, 1.685, 0]); kap.scale.y = 0.95; g.add(kap, rol(0.158, 0.014, helm, [0, 1.685, 0.014], 'y', 0.158, 28), doos(0.03, 0.02, 0.24, helm, [0, 1.812, 0], 0.01));
   return bundel(g);
 };
+/**
+ * Een vakman als figuur uit een architectenmaquette: echte verhoudingen, een houding, een jas met banden en een helm, en bewust geen gezicht.
+ * Het is een telteken, geen persoon. `houding` 0 staat recht, 1 heeft een hand in de zij, 2 stapt.
+ */
+export const maakVakman = (houding: 0 | 1 | 2 | number = 0) => {
+  const g = new THREE.Group(); const broek = stof(B3.blauw4), jas = stof('#DDE4EA'), band = stof('#F4F7F9', 'lak'), hes = stof(B3.blauw3), huid = stof('#B99A84'), helm = stof(B3.helm, 'lak'), laars = stof('#2A3138');
+  const huls = (pr: [number, number, number][], m: THREE.Material, dik = 1, n = 26) => { const punten = pr.map(([, y]) => y); const o = vorm(new THREE.CylinderGeometry(1, 1, 1, n, pr.length - 1, false), m); const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const k = Math.round((0.5 - q.getY(i)) * (pr.length - 1)); const [r, y, z] = pr[k]; const l = Math.hypot(q.getX(i), q.getZ(i)) > 0.5 ? 1 : 0; const a = Math.atan2(q.getZ(i), q.getX(i)); q.setXYZ(i, l * r * Math.cos(a), y, z + l * r * dik * Math.sin(a)); } void punten; o.geometry.computeVertexNormals(); return o; };
+  // Romp: schouders breder dan de heup, jas die onderaan licht uitloopt.
+  g.add(huls([[0.055, 1.52, 0], [0.085, 1.49, 0], [0.19, 1.44, 0], [0.212, 1.37, 0.005], [0.2, 1.24, 0.01], [0.182, 1.1, 0.01], [0.178, 1, 0.005], [0.19, 0.88, 0], [0.19, 0.84, 0]], hes, 0.6)); g.add(huls([[0.196, 1.17, 0.01], [0.192, 1.11, 0.01]], band, 0.62), huls([[0.193, 1.03, 0.006], [0.191, 0.975, 0.004]], band, 0.62));
+  const stap = houding === 2 ? 0.17 : 0;
+  for (const k of [-1, 1]) {
+    const knie: [number, number, number] = [k * 0.1, 0.49, stap ? k * 0.1 + 0.05 : 0.015], voet: [number, number, number] = [k * 0.108, 0.1, k * stap], heup: [number, number, number] = [k * 0.088, 0.86, 0];
+    g.add(tak(heup, knie, 0.092, 0.066, broek), tak(knie, voet, 0.064, 0.05, broek), vorm(new THREE.SphereGeometry(0.066, 18, 14), broek, knie)); const schoen = doos(0.1, 0.085, 0.27, laars, [voet[0], 0.045, voet[2] + 0.05], 0.035); schoen.rotation.y = k * 0.16; g.add(schoen, tak([voet[0], 0.2, voet[2] * 0.95], voet, 0.058, 0.056, laars));
+    const schouder: [number, number, number] = [k * 0.205, 1.4, 0]; const elleboog: [number, number, number] = houding === 1 && k > 0 ? [0.4, 1.17, -0.05] : [k * 0.262, 1.12, stap ? -k * 0.11 : -0.01]; const hand: [number, number, number] = houding === 1 && k > 0 ? [0.235, 0.99, 0.07] : [k * 0.262, 0.88, stap ? -k * 0.13 + 0.08 : 0.07];
+    g.add(vorm(new THREE.SphereGeometry(0.066, 18, 14), jas, schouder), tak(schouder, elleboog, 0.064, 0.05, jas), vorm(new THREE.SphereGeometry(0.05, 16, 12), jas, elleboog), tak(elleboog, hand, 0.049, 0.037, jas)); const h0 = vorm(new THREE.SphereGeometry(0.044, 16, 12), huid, hand); h0.scale.set(0.8, 1.25, 0.9); g.add(h0);
+  }
+  g.add(tak([0, 1.48, 0], [0, 1.58, 0.012], 0.052, 0.05, huid)); const hoofd = vorm(new THREE.SphereGeometry(0.1, 28, 22), huid, [0, 1.665, 0.015]); hoofd.scale.set(0.84, 1.16, 1); g.add(hoofd);
+  const kap = vorm(new THREE.SphereGeometry(0.126, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), helm, [0, 1.7, 0.008]); kap.scale.set(0.94, 0.92, 1.12); g.add(kap); const klep = vorm(new THREE.CylinderGeometry(0.13, 0.136, 0.014, 32), helm, [0, 1.702, 0.03]); klep.scale.set(0.95, 1, 1.24); g.add(klep, doos(0.026, 0.02, 0.2, helm, [0, 1.813, 0.008], 0.009));
+  return bundel(g);
+};
+/** Een taps toelopende staaf tussen twee punten, voor armen en benen. */
+const tak = (a: [number, number, number], b: [number, number, number], ra: number, rb: number, m: THREE.Material) => richt(vorm(new THREE.CylinderGeometry(rb, ra, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), 18), m), a, b);
 /** Een boortoren: vier poten die naar elkaar lopen, kruisverband, een boorvloer en de boorstang. Ongeveer 5 meter hoog, in verhouding verkleind. */
 export const maakBoortoren = () => {
   const g = new THREE.Group(); const s = stof(B3.blauw3, 'lak'), l = stof(B3.blauw1, 'lak'), d = stof(B3.blauw4, 'lak'); const [b, t, H, v] = [0.72, 0.17, 4.9, 0.62];

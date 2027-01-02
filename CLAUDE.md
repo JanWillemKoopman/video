@@ -4,7 +4,7 @@ Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een lokale com
 
 **Kies bij elke nieuwe productie eerst het format, vóór onderzoek of script.** `news` is de standaard en omvat The World This Week. `explainer` is The World Explained, een apart format dat er alleen komt als de gebruiker om een explainer, uitlegvideo of verdieping vraagt, of om het uitleggen van één onderwerp. Draai `node scripts/formatkeuze.ts "<opdracht>"`, zeg in één zin welk format het is en ga verder. Alleen bij echte twijfel stel je één korte vraag. De keuze staat daarna vast in `productie`. De regels staan in `docs/formatkeuze.md`.
 
-Wat hieronder over afleveringen, aantallen, duur, openingen en vluchten staat, geldt voor `news`. Voor een explainer gelden op die punten `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`. Alles over feiten, beeld, toestemming, stem en techniek geldt voor allebei.
+Wat hieronder over afleveringen, aantallen, duur, openingen en vluchten staat, geldt voor `news`. Voor een explainer gelden op die punten `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`. Een nieuwe explainer is altijd een film in stijl B3, met een hoger tempo dan het nieuws. Alles over feiten, beeld, toestemming, stem en techniek geldt voor allebei.
 
 Er zijn twee soorten nieuwsafleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld, met ongeveer 88 tot 90 seconden als streefduur. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
@@ -38,11 +38,13 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | --- | --- |
 | `CLAUDE.md` | De vaste afspraken en de weg in de code |
 | `docs/formatkeuze.md` | De keuze tussen `news` en `explainer`: de regels, de volgorde, hoe de keuze vast blijft staan en wat de formats delen |
-| `docs/explainer.md` | The World Explained: opdrachten van de gebruiker, vaste vorm, openingen, duur, structuren en wat er in het afleveringsbestand staat |
+| `docs/explainer.md` | The World Explained: opdrachten van de gebruiker, de filmroute, vaste vorm, duur en de bestanden |
 | `docs/explainer-editorial.md` | Onderzoek, de centrale vraag, hardheid van beweringen, schrijven en de vier toetsen van een explainer |
-| `docs/explainer-regie.md` | De visuele regie van een explainer: de vorm per gedachte, opbouwen, camera, video en eerlijk tonen |
+| `docs/explainer-regie.md` | De regie van een explainer: tempo voor een telefoon, camera, rust, geluid, de vorm per gedachte, video en eerlijk tonen |
 | `docs/explainer-praktijktest-1.md` | De eerste film van The World Explained: de meting, de vier toetsen, wat nieuw en hergebruikt is, de bewijzen voor herbruikbaarheid en het oordeel |
-| `docs/explainer-stijl.md` | De stijl van een explainer binnen het merk: kleur, letters, licht, materiaal, beweging, technieken en wat News en Explainer delen. Stijl B3 is kandidaat tot de gebruiker heeft beoordeeld |
+| `docs/explainer-stijl.md` | B3, de vaste en goedgekeurde stijl van elke explainer: kleur, letters, licht, materiaal, beweging en wat News en Explainer delen |
+| `docs/explainer-technieken.md` | De index van herbruikbare vormen voor een explainer: functie, wanneer wel en niet, grens en voorbeeld |
+| `docs/explainer-1-3-verslag.md` | Explainer 1.3: de eerste volledige film in B3, de meting, de keuzes, de antwoorden en wat open blijft |
 | `docs/explainer-1-2-onderzoek.md` | Explainer 1.2: ons eerdere onderzoek naar de huisstijl, de bekeken voorbeelden, opnieuw renderen en de meting |
 | `docs/explainer-1-1-proefscenes.md` | De twee proefscènes van Explainer 1.1 in filmische 3D. De techniek leeft verder in 1.2, de stijl is niet gekozen |
 | `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
@@ -177,7 +179,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.
 - `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/schermcontrole.py` hoort daarbij en beoordeelt wat er echt op het scherm stond, met de metingen van `src/Meting.tsx`. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
-- `src/atelier/` bevat de proefscènes van Explainer 1.1 en 1.2 in three.js, los van de afleveringen. `b3/` is de lichte stijl van 1.2, met kleur en letter uit `tokens.ts`. Daarbuiten staan de gedeelde onderdelen en versie 1.1: de jaknikker, het opengesneden olieveld, de bol, het landschap en de montage per scène in `inhoud/`. `scripts/atelierbouw.py` mengt het geluid, `scripts/atelier.ts` rendert. Het nieuwsformat gebruikt hier niets van.
+- `src/atelier/` bevat de films van The World Explained in three.js, los van de afleveringen. `inhoud/film-<naam>.json` is de film met ankers op woorden, `films/` de 3D-regie per film met `register.ts`, `b3/` de stijl en de herbruikbare onderdelen, `anker.ts` rekent de tijden uit, `filmkeuring.ts` keurt en meet. `scripts/film.ts` maakt stem, tijden en geluid, `scripts/atelier.ts` rendert, `scripts/flitsen.py` zoekt lichtflitsen. De rest van de map is van de proefscènes 1.1 en 1.2. Het nieuwsformat gebruikt hier niets van.
 - `tests/` bewaakt het format, de periodes en de omgang met toestemming.
 
 ## Opdrachten
@@ -190,6 +192,9 @@ npm test
 npx tsc --noEmit
 node scripts/formatkeuze.ts "Maak een explainer over Taiwan"
 node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdracht "Maak een explainer over Taiwan"
+node scripts/film.ts <naam> --meting
+node scripts/atelier.ts explainer-<naam> --beelden 0,2,5 --schaal .5
+python3 scripts/flitsen.py <film>
 node scripts/nieuw.ts
 node scripts/nieuw.ts 2026-12-24 --stem vrouw
 node scripts/stem.ts <naam>

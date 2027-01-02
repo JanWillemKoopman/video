@@ -17,7 +17,7 @@ import {maakVliegtuig} from './vliegtuig.ts';
 type LL = [number, number];
 type Vak = {lon: [number, number]; lat: [number, number]; breed: number; grens: number; rand: number; fijn: boolean};
 export type AardeRegie = {
-  camera: BolStand[]; land: string;
+  camera: BolStand[]; /** De landcode van het land dat kleurt, leeg als er geen is. */ land: string;
   /** Het land kleurt en komt omhoog, en zakt weer weg voordat de camera landt. */
   plaat: {op: number; weg?: [number, number]}[];
   /** Een tweede land dat licht blauwgrijs kleurt. */
@@ -70,7 +70,7 @@ export const aarde = (plan: AardeRegie): Bouwer => async (r, b, h) => {
   };
   /** Een land als plaat: een bovenkant die de bol volgt en een rand van een paar kilometer hoog. */
   const landplaat = (iso: string, vlak: string, rand: string) => {
-    const ringen = (atlas.fijn.vlak[iso] ?? atlas.grof.vlak[iso]) as Lijnstuk[]; const groep = new THREE.Group(); const mat = new THREE.MeshStandardMaterial({color: vlak, roughness: 0.8, transparent: true}); const zij = new THREE.MeshStandardMaterial({color: rand, roughness: 0.8, transparent: true, side: THREE.DoubleSide});
+    const ringen = (atlas.fijn.vlak[iso] ?? atlas.grof.vlak[iso] ?? []) as Lijnstuk[]; const groep = new THREE.Group(); const mat = new THREE.MeshStandardMaterial({color: vlak, roughness: 0.8, transparent: true}); const zij = new THREE.MeshStandardMaterial({color: rand, roughness: 0.8, transparent: true, side: THREE.DoubleSide});
     for (const q of ringen) {
       const v: THREE.Vector2[] = []; for (let i = 0; i < q.ll.length; i += 2) v.push(new THREE.Vector2(q.ll[i] / 1000, q.ll[i + 1] / 1000)); if (v.length > 2 && v[0].equals(v[v.length - 1])) v.pop(); if (v.length < 3) continue; if (THREE.ShapeUtils.area(v) < 0) v.reverse();
       let ge: THREE.BufferGeometry = new THREE.BufferGeometry(); const pp: number[] = []; for (const t of THREE.ShapeUtils.triangulateShape(v, [])) for (const i of t) pp.push(v[i].x, v[i].y, 0); ge.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); ge = new TessellateModifier(1.1, 7).modify(ge);
@@ -91,7 +91,7 @@ export const aarde = (plan: AardeRegie): Bouwer => async (r, b, h) => {
   const stippen = (plan.punten ?? []).map((p) => { const g = new THREE.Group(); const ring = (x: number, k: string, y: number) => { const o = new THREE.Mesh(new THREE.CircleGeometry(x, 48), new THREE.MeshBasicMaterial({color: k, depthTest: false, transparent: true})); o.position.z = y; o.renderOrder = 8 + y * 1000; return o; }; g.add(ring(1, '#ffffff', 0), ring(0.66, B3.rood, 0.001)); const v = new THREE.Vector3(...opBol(p.plek, 0.0006)); g.position.copy(v); g.lookAt(v.clone().multiplyScalar(3)); scene.add(g); return {g, p}; });
   const camera = new THREE.PerspectiveCamera(30, b / h, 0.005, 120); const te = tekenaar(r, scene, camera, b, h, {straal: 0.12, sterkte: 0.55, max: 60, grond: null});
   return {scene, camera, teken: te.teken, zet: (t) => {
-    const s = bolCamera(plan.camera, t); camera.up.set(...s.op); const van = new THREE.Vector3(...s.van); const ver = van.length() - STRAAL; camera.near = klem(ver * 0.15, 0.004, 2); camera.far = ver + STRAAL * 2.4; const dy = schuifOp(plan.schuif, t); if (dy) camera.setViewOffset(b, h, 0, -dy, b, h); else camera.clearViewOffset(); zetCamera(camera, s); u.oog.value.copy(van); u.gloed.value = klem((ver - 2) / 6); u.stad.value = 1 - loop(ver, 0.12, 0.5);
+    const s = bolCamera(plan.camera, t); camera.up.set(...s.op); const van = new THREE.Vector3(...s.van); const ver = van.length() - STRAAL; camera.near = klem(ver * 0.15, 0.004, 2); camera.far = ver + STRAAL * 2.4; const dy = schuifOp(plan.schuif, t); if (dy) camera.setViewOffset(b, h, 0, (-dy * h) / 1920, b, h); else camera.clearViewOffset(); zetCamera(camera, s); u.oog.value.copy(van); u.gloed.value = klem((ver - 2) / 6); u.stad.value = 1 - loop(ver, 0.12, 0.5);
     const kijk = new THREE.Vector3(); camera.getWorldDirection(kijk); const rechts = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), omhoog = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const doel = new THREE.Vector3(...s.naar); const afstand = van.distanceTo(doel); const wijd = klem(afstand * 0.6, 0.3, 11); zon.target.position.copy(ver > 12 ? new THREE.Vector3() : doel); zon.position.copy(zon.target.position).addScaledVector(rechts, -13).addScaledVector(omhoog, 15).addScaledVector(kijk, -24); Object.assign(zon.shadow.camera, {left: -wijd, right: wijd, top: wijd, bottom: -wijd, near: 1, far: 60}); zon.shadow.camera.updateProjectionMatrix();
     schaduw.position.copy(kijk).multiplyScalar(6).addScaledVector(omhoog, -1.5); schaduw.quaternion.copy(camera.quaternion); schaduw.visible = ver > 10;
