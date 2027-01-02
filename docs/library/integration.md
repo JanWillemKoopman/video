@@ -67,8 +67,11 @@ Zie `docs/library/catalog.md`. Een verwijzing naar `docs/library/README.md` in `
 `docs/library/koppeling-nieuws.patch` koppelt de voorwerpen aan het afleveringsbestand, in `src/kaart/vormen.ts`, `src/kaart/verhaalsoorten.ts`, `src/kaart/schaal.ts`, `src/geo/teken.ts` en `docs/kaartobjecten.md`.
 
 ```bash
+git apply --check docs/library/koppeling-nieuws.patch
 git apply docs/library/koppeling-nieuws.patch
 ```
+
+Het voorstel is gemaakt op `main` bij `fb59aa0` met deze branch erop. Is `src/kaart/vormen.ts` sindsdien veranderd, dan meldt de eerste regel dat, en zijn het ongeveer vijftien regels om met de hand over te nemen.
 
 Daarna kent een aflevering `containerschip` (bij `eenheden` en `reis`) en `boorplatform` en `havenkraan` (bij `bouwsel`). De gewone `tanker` en het gewone `vliegtuig` krijgen hun nieuwe tekening pas als het format `"vormen": 3` heeft. Zet die in een nieuwe versie in `config/format.json`, dan houden eerdere afleveringen hun oude tekening.
 
