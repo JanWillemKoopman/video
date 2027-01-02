@@ -10,7 +10,7 @@ Eén vraag, in hooguit tien gewone woorden, die een zestienjarige zelf zou stell
 - Een vraag met "why" belooft een oorzaak. Weet niemand die zeker, maak er dan de eerlijke versie van: welke redenen werden gegeven en wat klopt ervan.
 - Een vraag mag geen antwoord verraden dat de bronnen niet geven.
 
-Schrijf daarna tien antwoorden op, vóór de eerste zin van het script. Ze gaan naar `uitleg` en `redactie/<naam>.md`.
+Schrijf daarna tien antwoorden op, vóór de eerste zin van het script. Ze gaan naar `redactie/explainer-<naam>.md`, het antwoord ook naar `antwoord` in het filmbestand.
 
 1. Wat wil de kijker weten?
 2. Wat is het belangrijkste antwoord, in twee zinnen?
@@ -44,13 +44,13 @@ Een artikel van de gebruiker is een begin. Zoek elke belangrijke bewering zelf o
 - Kijk bij elke reactie of ze over deze gebeurtenis gaat, en bij elk beeld of plek en datum kloppen.
 - Zoek actief naar wat je antwoord onderuithaalt. Vind je niets, zoek dan nog een keer met de woorden van de tegenpartij.
 - Is het onderwerp nog in beweging, zoek dan de laatste stand op vlak voor de render.
-- Kun je iets niet bevestigen, laat het dan weg of noem de onzekerheid in `onzeker` én in de stem.
+- Kun je iets niet bevestigen, laat het dan weg of noem de onzekerheid in het redactiebestand én in de stem.
 
 ## Vijf manieren om het te vertellen
 
-Dit zijn hulpmiddelen en geen mallen. Combineer ze als het verhaal daar beter van wordt en zet ze in `structuur`.
+Dit zijn hulpmiddelen en geen mallen. Combineer ze als het verhaal daar beter van wordt en noem ze in het redactiebestand.
 
-| `structuur` | Voor | De stappen |
+| Opbouw | Voor | De stappen |
 | --- | --- | --- |
 | `waarom` | Conflict en geopolitiek | Wat gebeurt er, wie doen mee, hoe kwam het zo, welke belangen, wat is bevestigd en wat betwist, wat volgt |
 | `werking` | Economie, techniek en natuur | Wat is het, hoe werkt het stap voor stap, wat verandert er als één onderdeel verandert, waarom merk je het |
@@ -79,7 +79,7 @@ Schrijf beeld en tekst tegelijk, in een tabel met de zin, wat de kijker ziet en 
 
 ## Vier toetsen
 
-Doe ze op de echte tekst en de echte film en zet de uitkomst in `redactie/<naam>.md`, onder een kopje met dezelfde naam. Laat zo mogelijk een lezer oordelen die niets van de productie weet en alleen de tekst uit `node scripts/gesproken.ts <naam>` krijgt.
+Doe ze op de echte tekst en de echte film en zet de uitkomst in `redactie/explainer-<naam>.md`, onder een kopje met dezelfde naam. Laat zo mogelijk een lezer oordelen die niets van de productie weet en alleen de tekst uit `python3 scripts/filmoplevering.py <naam> --tekst` krijgt.
 
 **Alleen luisteren.** Zonder beeld. Waar gaat het over, wie doen mee, hoe is het ontstaan, welke verklaringen zijn er en wat is het antwoord?
 

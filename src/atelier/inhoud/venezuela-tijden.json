@@ -180,6 +180,7 @@
    ],
    "clip": "rubio.mp4",
    "van": 2.32,
+   "wie": "Marco Rubio, 4 januari 2026",
    "op": 25.468
   },
   {
@@ -207,6 +208,7 @@
    ],
    "clip": "trump-olie-cbs.mp4",
    "van": 2.79,
+   "wie": "Donald Trump, 3 januari 2026",
    "op": 43.292
   },
   {
@@ -224,6 +226,7 @@
    "clip": "delcy.mp4",
    "van": 4.14,
    "vertaald": true,
+   "wie": "Delcy Rodríguez, 3 januari 2026",
    "op": 77.699
   },
   {
@@ -244,6 +247,7 @@
    ],
    "clip": "trump-macht.mp4",
    "van": 1.1,
+   "wie": "Donald Trump, 3 januari 2026",
    "op": 92.518
   }
  ],

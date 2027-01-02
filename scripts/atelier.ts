@@ -6,8 +6,9 @@
  *   node scripts/atelier.ts ProefB                          (de hele scène)
  *   node scripts/atelier.ts explainer-venezuela --schaal .333 --schaal3d .333 --schaduw .25    (snelle voorvertoning)
  *   node scripts/atelier.ts explainer-venezuela --frames <map> --opnieuw 58-62,90-91           (alleen die passages opnieuw)
+ *   node scripts/atelier.ts explainer-venezuela --publicatie                                   (weigert tot alles is vrijgegeven, en laat dan CONCEPT weg)
  */
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {cpus, tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -15,12 +16,16 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 
-const {positionals: [id], values: v} = parseArgs({allowPositionals: true, options: {beelden: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, geluid: {type: 'string'}, schaal3d: {type: 'string', default: '1'}, schaduw: {type: 'string'}, frames: {type: 'string'}, opnieuw: {type: 'string'}}});
+const {positionals: [id], values: v} = parseArgs({allowPositionals: true, options: {beelden: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, geluid: {type: 'string'}, schaal3d: {type: 'string', default: '1'}, schaduw: {type: 'string'}, frames: {type: 'string'}, opnieuw: {type: 'string'}, publicatie: {type: 'boolean'}}});
 if (!id) throw new Error('Geef de naam van een scène, bijvoorbeeld ProefB.');
+if (v.publicatie) {
+  if (!id.startsWith('explainer-')) throw new Error('Alleen een film is te publiceren, een proefscène niet.');
+  const r = spawnSync('node', ['scripts/ateliertijden.ts', id.slice(10), '--publicatie'], {stdio: 'inherit'}); if (r.status !== 0) { console.error('Geen publicatieversie: eerst moet alles hierboven geregeld zijn.'); process.exit(1); }
+}
 const uit = v.uit ?? `uitvoer/atelier/${id}`;
 mkdirSync(uit, {recursive: true});
 const begin = Date.now();
-const inputProps = {schaal3d: Number(v.schaal3d), schaduw: Number(v.schaduw ?? (id?.startsWith('explainer-') ? 0.5 : 1))};
+const inputProps = {schaal3d: Number(v.schaal3d), schaduw: Number(v.schaduw ?? (id?.startsWith('explainer-') ? 0.5 : 1)), ...(v.publicatie ? {publicatie: true} : {})};
 const tijd = () => `${((Date.now() - begin) / 1000).toFixed(0)} s`;
 const serveUrl = await bundle({entryPoint: 'src/atelier/index.tsx'});
 process.on('exit', () => rmSync(serveUrl, {recursive: true, force: true}));

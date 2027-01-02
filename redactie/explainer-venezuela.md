@@ -14,7 +14,7 @@ Officieel vielen de VS aan om Nicolás Maduro te arresteren voor drugssmokkel. T
 2. **Het antwoord.** Zie boven.
 3. **Voorkennis die ontbreekt.** Waar Venezuela ligt, wie Maduro is, waarom een land met zoveel olie zo weinig oppompt.
 4. **Deelvragen.** Wat gebeurde er? Wat is de officiële reden? Wat heeft olie ermee te maken? Wat heeft macht ermee te maken?
-5. **Cijfers.** 17 procent van de opgegeven reserves, 1 procent van de productie, van 3,1 naar 1,0 miljoen vaten per dag, drie van de vier vaten naar China.
+5. **Cijfers.** 17 procent van de opgegeven reserves, 1 procent van de productie, van 3,1 naar 0,97 miljoen vaten per dag, drie van de vier vaten naar China.
 6. **Plekken.** Caracas met La Guaira en La Carlota, New York.
 7. **Geschiedenis.** Alleen wat de olie-industrie brak: ontslagen, boortorens, sancties.
 8. **Beter te tonen.** Voorraad tegenover productie, de stroperige olie, de daling.

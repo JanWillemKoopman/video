@@ -1,4 +1,4 @@
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import config from '../config/explainer.json' with {type: 'json'};
@@ -62,8 +62,13 @@ export const raamwerkUitleg = (datum: string, w: Wens, f: Formaat = UITLEG, prod
 /** Waar alles van een film staat. */
 export const filmpaden = (naam: string) => ({film: `src/atelier/inhoud/film-${naam}.json`, stem: `src/atelier/inhoud/stem-${naam}.json`, plan: `src/atelier/films/${naam}-plan.ts`, scene: `src/atelier/films/${naam}.tsx`, redactie: `redactie/explainer-${naam}.md`});
 export const REGISTER = 'src/atelier/films/register.ts';
+/** Zet een film in het register. Dat doet scripts/film.ts zodra de tijden er zijn, want een half begin in het register breekt de render van elke andere film. */
+export const inRegister = (r: string, naam: string): string => {
+  if (r.includes(`'explainer-${naam}'`)) return r; const Naam = naam.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join('');
+  return `import {DUUR as duur${Naam}} from './${naam}-plan.ts';\nimport {${Naam}} from './${naam}.tsx';\n${r.replace(/\n\];/, `\n  {id: 'explainer-${naam}', component: ${Naam}, duur: duur${Naam}},\n];`)}`;
+};
 const F = config.film;
-/** Het begin van een film: alleen de vraag en de outro, maar wel met alles erop en eraan. Dit rendert meteen en groeit daarna per hoofdstuk. */
+/** Het begin van een film: alleen de vraag en de outro, maar wel met alles erop en eraan. Met een antwoord en één keer scripts/film.ts rendert dit, en daarna groeit het per hoofdstuk. */
 export const raamwerkFilm = (naam: string, w: Wens, productie: Productie): Record<string, string> => {
   const p = filmpaden(naam); const Naam = naam.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join(''); const u = UITLEG as unknown as {slotzin: string};
   const woorden = w.vraag.split(' '); const per = Math.ceil(woorden.length / 3); const regels = [0, 1, 2].map((i) => woorden.slice(i * per, (i + 1) * per).join(' ')).filter(Boolean);
@@ -157,10 +162,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const bestaat = Object.values(filmpaden(kort)).filter((x) => existsSync(x)); if (bestaat.length) throw new Error(`${bestaat.join(', ')} bestaat al. Kies een andere naam, een film wordt nooit overschreven.`);
     const stem = v.stem ? kiesStem(v.stem) : kiesStem();
     for (const [pad, tekst] of Object.entries(raamwerkFilm(kort, {vraag: v.vraag, opdracht: v.opdracht, duur, stem, wens: v.wens, bronnen: v.bron, aard: keus('aard', v.aard, AARD)}, productie))) { writeFileSync(pad, tekst); console.log(`  ${pad}`); }
-    const Naam = kort.split('-').map((x) => x[0].toUpperCase() + x.slice(1)).join(''); const r = readFileSync(REGISTER, 'utf8');
-    writeFileSync(REGISTER, `import {DUUR as duur${Naam}} from './${kort}-plan.ts';\nimport {${Naam}} from './${kort}.tsx';\n${r.replace(/\n\];/, `\n  {id: 'explainer-${kort}', component: ${Naam}, duur: duur${Naam}},\n];`)}`);
     console.log(`Format: explainer, ${productie.waarom}.\n${UITLEG.serie.join(' ')}, "${v.vraag}", stijl ${F.stijl}, stem ${STEMMEN[stem].naam}, ${duur ? `ongeveer ${duur} seconden op verzoek` : `${F.duur.min} tot ${F.duur.max} seconden`}.`);
     console.log(`Begin met het onderzoek in ${filmpaden(kort).redactie}. De volgorde staat in .claude/skills/nieuwe-explainer.`);
+    console.log(`Vul daarna "antwoord" in en draai node scripts/film.ts ${kort}. Vanaf dan bestaat de film en kun je renderen.`);
     process.exit(0);
   }
   const datum = v.datum ?? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam'}).format(new Date());

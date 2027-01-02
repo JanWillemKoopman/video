@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter/index.css';
+import {CONCEPT} from './kwaliteit.ts';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {kleuren, letter} from '../themas/nos/tokens.ts';
 import {klem, loop, uit3} from './gereedschap.ts';
@@ -45,7 +46,7 @@ export const Verloop: React.FC<{boven?: number; onder?: number; hoogte?: number}
   <div style={{position: 'absolute', inset: `auto 0 0 0`, height: 640, background: `linear-gradient(rgba(6,10,16,0), rgba(6,10,16,${onder}))`}} />
 </AbsoluteFill>;
 /** Een beeldvullende clip, uit losse frames die scripts/atelierbouw.py klaarzet. Een langzame, doorlopende zoom en verder niets. */
-export const Beeldvullend: React.FC<{clip: Clip; concept?: boolean; /** Hoogte van de bronregel, als bovenin het onderwerp staat. */ y?: number}> = ({clip, concept = true, y = 60}) => {
+export const Beeldvullend: React.FC<{clip: Clip; concept?: boolean; /** Hoogte van de bronregel, als bovenin het onderwerp staat. */ y?: number}> = ({clip, concept = CONCEPT, y = 60}) => {
   const t = useT(); if (t < clip.op - 1e-6 || t >= clip.tot - 1e-6) return null;
   const n = Math.round((t - clip.op) * 30) + 1; const u = (t - clip.op) / (clip.tot - clip.op); const s = (clip.schaal ?? 1) * (clip.zoom ? clip.zoom[0] + (clip.zoom[1] - clip.zoom[0]) * u : 1 + 0.035 * u);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>

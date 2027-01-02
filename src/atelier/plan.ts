@@ -6,10 +6,10 @@ export type Clip = {id: string; bestand: string; van: number; op: number; tot: n
   /** Waar het beeld vandaan komt en of het gebruikt mag worden. Verplicht in een film, zie `scripts/ateliertijden.ts`. */ herkomst?: Herkomst};
 export type Herkomst = {url: string; maker: string; tijdcode: string; opname: string; plaats: string; toont: string; functie: string; zekerheid: string; geluid: string; toestemming: 'nog te vragen' | 'gevraagd' | 'vrijgegeven'};
 /** Een uitspraak van een betrokkene met zijn eigen geluid. `woorden` zijn de begintijden binnen het fragment. Bij `vertaald` staat de vertaling in beeld. */
-export type Citaat = {tekst: string; op: number; duur: number; woorden: number[]; clip?: string; van?: number; vertaald?: boolean};
+export type Citaat = {tekst: string; op: number; duur: number; woorden: number[]; clip?: string; van?: number; vertaald?: boolean; /** Wie dit zegt en wanneer, voor het geluidsverslag. */ wie?: string};
 export type Montage = {
   naam: string; duur: number; stem: {bestand: string; zinnen: {nr: number; op: number}[]};
-  citaat?: Citaat; citaten?: Citaat[]; /** Tijden van woorden die rood worden, als ze aan een woord hangen. */ accenten?: number[]; productie?: {format: string; waarom: string}; vraag?: string; antwoord?: string; aard?: 'gebeurtenis' | 'ontwikkeling' | 'proces'; lengte?: number; momenten?: Record<string, number>; onthullingen?: {op: number; wat: string; groot?: boolean; soort: string}[]; rust?: {op: number; tot: number; waarom: string}[]; hoofdstukken?: {id: string; naam: string; op: number; budget: number; begrijpt: string}[];
+  citaat?: Citaat; citaten?: Citaat[]; /** Tijden van woorden die rood worden, als ze aan een woord hangen. */ accenten?: number[]; productie?: {format: string; waarom: string}; vraag?: string; antwoord?: string; aard?: 'gebeurtenis' | 'ontwikkeling' | 'proces'; lengte?: number; proef?: boolean; momenten?: Record<string, number>; onthullingen?: {op: number; wat: string; groot?: boolean; soort: string}[]; rust?: {op: number; tot: number; waarom: string}[]; hoofdstukken?: {id: string; naam: string; op: number; budget: number; begrijpt: string}[];
   nadruk: string[]; beelden: Clip[]; orbit?: number; orbitUit?: number; effecten: {soort: string; op: number; tot?: number; db: number}[];
 };
 /** Zet de vaste opname op de tijden van de montage en maakt er ondertitels van. */

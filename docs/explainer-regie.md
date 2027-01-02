@@ -102,6 +102,7 @@ De kaart loopt door over de grens van een hoofdstuk. Gebruik dat.
 - **Wat blijft staan, schrijf je in beide hoofdstukken hetzelfde op**, in het tweede met `"bij": "begin"`. Dan ziet de kijker het doorstaan en dooft het niet. Dat geldt voor `uitlichten`, `markeringen` en `geo`.
 - Zet er per keer één ding bij. Nieuw krijgt de kleur, oud wordt rustig.
 - Haal weg wat niet meer helpt. Vier namen tegelijk op de kaart is het meeste.
+- **Het label en de stem zeggen hetzelfde.** Zegt de stem "under one", dan staat er 0,97 en geen afgeronde 1,0.
 - Bouw een grafiek op met een woord per onderdeel. Laat haar staan terwijl de stem uitlegt wat ze betekent.
 - Blijft het onderwerp in hetzelfde gebied, laat de camera daar dan. Een beweging zegt dat er iets nieuws komt.
 
@@ -111,20 +112,20 @@ Alleen voor een explainer op de platte kaart, zie Twee bouwwijzen in `docs/expla
 
 De automatische camera van `docs/camera.md` werkt ook hier. Tussen hoofdstukken beweegt hij gewoon verder in plaats van te vliegen. Ga van groot naar klein en één keer terug, bijvoorbeeld wereld, land, stad, satelliet en weer ruim voor de gevolgen. De hele wereldbol zie je alleen in de opening en de outro. Zet in `outro.camera` de plaats aan de kant van de wereld waar het verhaal speelde, want `scripts/explainer.ts` vult een vaste stand in. Tijdens een grafiek of een uitspraak gaat de camera nergens heen, hij duwt alleen heel licht door. Bij een vergelijking van satellietbeelden staat hij helemaal stil. Blijft één beeld langer dan vijftien seconden nodig, geef de camera dan een tweede standpunt op het woord waar het verhaal van plek verandert. In de eerste film bewoog anders veertien keer alleen de ondertitel.
 
-**Onderwerpen zonder plek.** Bij inflatie of kunstmatige intelligentie is de kaart rustige achtergrond. Kies één ruim beeld, laat het staan en geef de grafiek de ruimte. Kleur geen land waar het niet over gaat. Zet in `zonderKaartactie` waarom de kaart niets uitlegt.
+**Onderwerpen zonder plek.** Bij inflatie of kunstmatige intelligentie is de kaart rustige achtergrond. Kies één ruim beeld, laat het staan en geef de grafiek de ruimte. Kleur geen land waar het niet over gaat.
 
 ## Echte video
 
 Een explainer mag geen presentatie worden. Verwacht ongeveer dit, als hulp bij je oordeel en nooit als doel.
 
-| `uitleg.aard` | Echt bewegend beeld | Wat je zoekt |
+| `aard` | Echt bewegend beeld | Wat je zoekt |
 | --- | --- | --- |
 | `gebeurtenis` | 30 tot 50 procent | De gebeurtenis, de mensen, de sprekers en de dag erna |
 | `ontwikkeling` | 20 tot 45 procent | De plek vandaag, gedateerd archief en de hoofdpersonen |
 | `proces` | 5 tot 40 procent | Het verschijnsel zelf en een mens die ermee te maken heeft |
 
 - Zoeken, beoordelen, origineel geluid en uitspraken gaan volgens `docs/video-first.md`. Eén tot drie uitspraken van betrokkenen is gewoon bij een gebeurtenis.
-- Archiefbeeld krijgt zijn jaar in `uitleg` en label `File`.
+- Archiefbeeld krijgt zijn jaar in beeld, met het woord `File`.
 - Een clip vult het scherm als de bron dat kan hebben, anders staat hij in één vast venster. Wissel niet van maat of plek binnen een reeks clips.
 - Een clip duurt meestal anderhalf tot drie seconden. Alleen een uitspraak in de eigen stem mag langer.
 - **Wissel de hoofdrol op inhoud.** Eerst bewijst een clip dat iets gebeurde, dan legt de kaart of grafiek uit waarom. Niet tegelijk.

@@ -10,16 +10,16 @@ import stemmen from '../config/stemmen.json' with {type: 'json'};
 import {reken, type Film} from '../src/atelier/anker.ts';
 import {telNummer, telPlek, type Telveld} from '../src/atelier/b3/onderdelen.ts';
 import {reeksHoogte, reeksJaar} from '../src/atelier/b3/studio.ts';
-import {FILM, keurFilm, meetFilm} from '../src/atelier/filmkeuring.ts';
+import {FILM, keurFilm, keurRedactie, meetFilm} from '../src/atelier/filmkeuring.ts';
 import type {Montage} from '../src/atelier/plan.ts';
 import type {Tijdlijn} from '../src/aflevering.ts';
 import {kleuren} from '../src/themas/nos/tokens.ts';
-import {filmpaden, raamwerkFilm, REGISTER} from '../scripts/explainer.ts';
+import {filmpaden, inRegister, raamwerkFilm, REGISTER} from '../scripts/explainer.ts';
 import {stemkenmerk} from '../scripts/film.ts';
 
 const MAP = 'src/atelier/inhoud'; const lees = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
-/** Elke film in de repository. De test kent geen onderwerp. */
-const FILMS = readdirSync(MAP).filter((f) => /^film-.*\.json$/.test(f)).map((f) => f.slice(5, -5));
+/** Elke film in de repository die een stem en tijden heeft. De test kent geen onderwerp. */
+const FILMS = readdirSync(MAP).filter((f) => /^film-.*\.json$/.test(f)).map((f) => f.slice(5, -5)).filter((n) => existsSync(`${MAP}/${n}-tijden.json`));
 const laad = (n: string) => { const f = lees(`${MAP}/film-${n}.json`) as Film; const o = lees(`${MAP}/${f.stem.bestand}-tijdlijn.json`) as Tijdlijn; return {f, o, m: reken(f, o) as Montage}; };
 const wens = {vraag: 'How does a tsunami form?', opdracht: 'Maak een explainer over hoe een tsunami ontstaat'}; const productie = {format: 'explainer', waarom: 'test'} as never;
 
@@ -46,6 +46,13 @@ test('een lege nieuwe film valt door de keuring tot antwoord er is, en stopt noo
   const {fouten, meldingen} = keurFilm(reken(f, o) as Montage, o, {publicatie: false}); assert.deepEqual(fouten, ['Het antwoord op de centrale vraag ontbreekt.']); assert.ok(meldingen.length);
 });
 
+test('een proef of een leeg redactiebestand is nooit te publiceren, en het register blijft heel', () => {
+  const leeg = raamwerkFilm('tsunami', wens, productie)[filmpaden('tsunami').redactie]; assert.ok(keurRedactie(leeg).length >= 4);
+  const vol = 'Peildatum van de feiten: 2 januari 2027.\n## Beweringen\n| a | b | c | d |\n| - | - | - | - |\n| x | feit | [bron](https://x.nl) | 2026 |\n## Vier toetsen\ngedaan\n## Oordeel\ngoed\n'; assert.deepEqual(keurRedactie(vol), []);
+  assert.match(keurRedactie(vol.replace('[bron](https://x.nl)', '')).join(' '), /geen bron/);
+  const r = readFileSync(REGISTER, 'utf8'); const n = inRegister(r, 'zee-kabel'); assert.match(n, /ZeeKabel, duur: duurZeeKabel/); assert.equal(inRegister(n, 'zee-kabel'), n);
+});
+
 for (const naam of FILMS) {
   test(`film ${naam}: de keuring slaagt, de tijden kloppen met de stem en het tijdenbestand is bij`, () => {
     const {f, o, m} = laad(naam); assert.deepEqual(keurFilm(m, o, {publicatie: false}).fouten, []);
@@ -54,12 +61,13 @@ for (const naam of FILMS) {
   });
   test(`film ${naam}: zonder toestemming geen publicatie, en geen nieuwsbeeld in git`, () => {
     const {o, m} = laad(naam); const open = m.beelden.filter((b) => b.herkomst?.toestemming !== 'vrijgegeven');
-    assert.equal(keurFilm(m, o, {publicatie: true}).fouten.length, open.length);
+    assert.equal(keurFilm(m, o, {publicatie: true}).fouten.length, open.length + (m.proef ? 1 : 0));
+    if (open.length) assert.equal(spawnSync('node', ['scripts/atelier.ts', `explainer-${naam}`, '--publicatie']).status, 1);
     for (const b of m.beelden) assert.equal(execFileSync('git', ['ls-files', `public/beeld/atelier/prive/bron/${b.bestand}`], {encoding: 'utf8'}), '');
   });
   test(`film ${naam}: de keuring vindt een ontbrekende herkomst, een spreker buiten beeld en dubbel spreken`, () => {
     const {o, m} = laad(naam); const k = (x: Montage) => keurFilm(x, o, {publicatie: false}).fouten.join(' '); const kopie = () => structuredClone(m);
-    const a = kopie(); a.beelden[0].herkomst!.maker = ''; assert.match(k(a), /mist in de herkomst: maker/);
+    if (m.beelden.length) { const a = kopie(); a.beelden[0].herkomst!.maker = ''; assert.match(k(a), /mist in de herkomst: maker/); }
     const c = kopie(); c.stem.zinnen[1].op = c.stem.zinnen[0].op + 0.1; assert.match(k(c), /begint voordat/);
     if (m.citaten?.length) { const b = kopie(); const q = b.citaten![0]; b.beelden = b.beelden.filter((x) => !(x.op <= q.op && x.tot > q.op)); assert.match(k(b), /staat de spreker niet/); }
     const d = kopie(); d.onthullingen = []; assert.match(k(d), /storyboard/);

@@ -1,5 +1,7 @@
 # Explainer 1.2: terug naar de eigen huisstijl
 
+> Dit verslag is van vóór de goedkeuring. Sinds 1.3 is B3 de vaste stijl, zie `docs/explainer-stijl.md`.
+
 Werk van 2 januari 2027. De gebruiker vond versie 1.1 een grote stap vooruit en miste er de eigen grafische identiteit in. Deze ronde zet stijl B3 neer: de ruimte en camera van 1.1 in het licht, de letter en het rood van The World This Week. **B3 is een kandidaat tot de gebruiker heeft beoordeeld.** De regels staan in `docs/explainer-stijl.md`, script, bronnen en beeldverslag in `redactie/proefscenes-1-2.md`.
 
 Versie 1.0 staat in commit `748b92d`, versie 1.1 in `680b57e`. De scènes van 1.1 zijn nog steeds te renderen.

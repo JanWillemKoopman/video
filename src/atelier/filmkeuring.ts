@@ -38,11 +38,20 @@ const herkomstFouten = (b: Clip, publicatie: boolean): string[] => {
   return [...(mist.length ? [`Clip ${b.id} mist in de herkomst: ${mist.join(', ')}.`] : []), ...(h.url && !/^https:\/\//.test(h.url) ? [`Clip ${b.id} heeft geen geldig webadres.`] : []), ...(publicatie && h.toestemming !== VRIJ ? [`Clip ${b.id} is niet vrijgegeven (${h.toestemming}).`] : [])];
 };
 
+/** De publicatiekeuring van het redactiebestand. Ze ziet of het onderzoek is vastgelegd, niet of het klopt. Dat blijft werk van een mens. */
+export const keurRedactie = (tekst: string): string[] => {
+  const deel = (kop: string) => tekst.split(new RegExp(`^## ${kop}.*$`, 'm'))[1]?.split(/^## /m)[0].trim() ?? '';
+  const rijen = deel('Beweringen').split('\n').filter((r) => r.startsWith('|')).slice(2).map((r) => r.split('|').slice(1, -1).map((c) => c.trim()));
+  return [...(/Peildatum[^\n]*\d{4}/.test(tekst) ? [] : ['Het redactiebestand noemt geen peildatum.']), ...(rijen.length ? [] : ['Het redactiebestand heeft geen beweringen.']), ...rijen.filter((c) => !c[2]).map((c) => `Bij "${c[0]}" staat geen bron.`),
+    ...(/https:\/\//.test(deel('Beweringen')) || !rijen.length ? [] : ['Geen enkele bewering heeft een link naar een bron.']), ...(deel('Vier toetsen') ? [] : ['De vier toetsen zijn niet ingevuld.']), ...(deel('Oordeel') ? [] : ['Het oordeel ontbreekt.'])];
+};
+
 export const keurFilm = (m: Montage, o: Tijdlijn, {publicatie}: {publicatie: boolean}) => {
   const fouten: string[] = [], meldingen: string[] = []; const r = meetFilm(m, o); const s = spraak(m, o); const F = FILM;
   if (m.productie?.format !== 'explainer') fouten.push('Een film legt het format vast met "productie": {"format": "explainer", ...}.');
   if (!m.vraag?.trim().endsWith('?')) fouten.push('De film heeft geen centrale vraag.');
   if (!m.antwoord?.trim()) fouten.push('Het antwoord op de centrale vraag ontbreekt.');
+  if (publicatie && m.proef) fouten.push('Dit is een technische proef en geen film om te publiceren.');
   for (const [i, x] of s.entries()) if (i && x.op < s[i - 1].eind - 0.01) fouten.push(`"${x.tekst}" begint voordat "${s[i - 1].tekst}" klaar is.`);
   for (const b of m.beelden) { fouten.push(...herkomstFouten(b, publicatie)); if (!(b.tot > b.op) || b.tot > m.duur + 0.05) fouten.push(`Clip ${b.id} loopt van ${b.op} tot ${b.tot}.`); }
   const op = [...m.beelden].sort((a, b) => a.op - b.op); for (const [i, b] of op.entries()) if (i && b.op < op[i - 1].tot - 0.001) fouten.push(`Clip ${b.id} begint terwijl ${op[i - 1].id} nog loopt.`);
@@ -54,7 +63,9 @@ export const keurFilm = (m: Montage, o: Tijdlijn, {publicatie}: {publicatie: boo
   if (m.aard) { const [lo, hi] = F.echtBeeld[m.aard].map((x) => 100 * x); if (r.beeld < lo || r.beeld > hi) meldingen.push(`${r.beeld.toFixed(0)} procent echt beeld, bij een ${m.aard} is ${lo} tot ${hi} gewoon.`); }
   const [a, b] = F.tempo.woordenPerMinuut; if (r.perMinuut < a || r.perMinuut > b) meldingen.push(`De stem spreekt ${r.perMinuut} woorden per minuut, gewoon is ${a} tot ${b}. Verbeter eerst de zinnen.`);
   if (r.vraagUit > F.tempo.vraagBinnen) meldingen.push(`De vraag is pas na ${r.vraagUit.toFixed(1)} s uitgesproken.`);
-  const uitgelegd = (g: {op: number; duur: number}) => r.rust.some((x) => x.op < g.op + g.duur && x.tot > g.op); for (const g of r.gaten) if (g.duur > F.tempo.onthulling && !uitgelegd(g)) meldingen.push(`Na "${g.wat}" op ${g.op.toFixed(1)} s komt er ${g.duur.toFixed(1)} s niets nieuws.`);
+  const H = m.hoofdstukken ?? []; if (H.length - 1 < 3 || H.length - 1 > 7) meldingen.push(`De film heeft ${Math.max(0, H.length - 1)} hoofdstukken naast de outro, drie tot zeven is gewoon.`);
+  for (const h of H) if (!h.begrijpt?.trim()) meldingen.push(`Bij "${h.naam}" staat niet wat de kijker daarna begrijpt.`);
+  const outro = H.at(-1)?.op ?? m.duur; const uitgelegd = (g: {op: number; duur: number}) => g.op >= outro - 0.1 || r.rust.some((x) => x.op < g.op + g.duur && x.tot > g.op); for (const g of r.gaten) if (g.duur > F.tempo.onthulling && !uitgelegd(g)) meldingen.push(`Na "${g.wat}" op ${g.op.toFixed(1)} s komt er ${g.duur.toFixed(1)} s niets nieuws.`);
   if (r.grootLangst > F.tempo.groot) meldingen.push(`Het beeld blijft ${r.grootLangst.toFixed(1)} s in dezelfde wereld.`);
   for (const h of r.hoofdstukken) if (h.duur > h.budget * 1.15) meldingen.push(`"${h.naam}" duurt ${h.duur.toFixed(1)} s, het budget was ${h.budget}.`);
   return {fouten, meldingen};

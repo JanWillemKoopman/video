@@ -14,7 +14,7 @@ import type {Citaat, Clip, Montage} from './plan.ts';
 export type Anker = string | number;
 type Los<T> = {[K in keyof T]: K extends 'op' | 'tot' ? Anker : T[K]};
 export type Film = {
-  naam: string; /** Het format ligt vast vanaf het begin, zie docs/formatkeuze.md. */ productie: {format: 'explainer'; waarom: string; opdracht?: string}; vraag: string; /** Het antwoord in een of twee zinnen, geschreven vóór het script. */ antwoord: string; /** Alleen wat de gebruiker zelf extra vroeg of meegaf. */ invalshoek?: string; aangeleverd?: string[]; aard?: 'gebeurtenis' | 'ontwikkeling' | 'proces'; /** De gewenste lengte in seconden. */ lengte?: number; stem: {bestand: string};
+  naam: string; /** Het format ligt vast vanaf het begin, zie docs/formatkeuze.md. */ productie: {format: 'explainer'; waarom: string; opdracht?: string}; vraag: string; /** Het antwoord in een of twee zinnen, geschreven vóór het script. */ antwoord: string; /** Alleen wat de gebruiker zelf extra vroeg of meegaf. */ invalshoek?: string; aangeleverd?: string[]; aard?: 'gebeurtenis' | 'ontwikkeling' | 'proces'; /** De gewenste lengte in seconden. */ lengte?: number; /** Een technische proef zonder echte bronnen. Die kan nooit gepubliceerd worden. */ proef?: boolean; stem: {bestand: string};
   /** Wat er na elkaar klinkt. `na` is de stilte ervoor in seconden. */
   verloop: ({zin: number; id: string; na?: number} | {citaat: string; na?: number})[];
   citaten: Record<string, Omit<Citaat, 'op'>>;
@@ -52,7 +52,7 @@ export const reken = (f: Film, opname: Tijdlijn): Montage => {
   };
   const op = <T extends {op: Anker; tot?: Anker}>(x: T) => ({...x, op: tijd(x.op), ...(x.tot === undefined ? {} : {tot: tijd(x.tot)})});
   return {
-    naam: f.naam, productie: f.productie, vraag: f.vraag, antwoord: f.antwoord, aard: f.aard, lengte: f.lengte, duur: Math.round(tijd(f.einde) * 30) / 30, stem: {bestand: f.stem.bestand, zinnen}, citaten, nadruk: [], accenten: f.nadruk.map((a) => tijd(a)),
+    naam: f.naam, productie: f.productie, vraag: f.vraag, antwoord: f.antwoord, aard: f.aard, lengte: f.lengte, ...(f.proef ? {proef: true} : {}), duur: Math.round(tijd(f.einde) * 30) / 30, stem: {bestand: f.stem.bestand, zinnen}, citaten, nadruk: [], accenten: f.nadruk.map((a) => tijd(a)),
     momenten: Object.fromEntries(Object.keys(f.momenten).map((k) => [k, tijd(`@${k}`)])), hoofdstukken: f.hoofdstukken.map(op) as Montage['hoofdstukken'],
     // Een clip begint en eindigt op een heel beeld, zodat twee clips altijd precies op elkaar aansluiten.
     beelden: f.beelden.map((b) => { const {bijCitaat, ...c} = op(b); const o = Math.round(c.op * 30) / 30; const q = bijCitaat ? citaten.find((x) => x.op === stuk.get(bijCitaat)?.begin) : undefined; if (bijCitaat && !q) throw new Error(`Clip ${b.id} noemt een onbekend citaat ${bijCitaat}.`); const van = q ? rond(q.van! - (q.op - o)) : c.van; if (van < 0) throw new Error(`Clip ${b.id} begint ${-van} s voor het begin van het bestand.`); return {...c, van, op: o, tot: Math.round(c.tot! * 30) / 30}; }) as Clip[],

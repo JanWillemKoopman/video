@@ -4,7 +4,7 @@ Verticale nieuwsvideo's met Remotion, een eigen globe in WebGL en een lokale com
 
 **Kies bij elke nieuwe productie eerst het format, vóór onderzoek of script.** `news` is de standaard en omvat The World This Week. `explainer` is The World Explained, een apart format dat er alleen komt als de gebruiker om een explainer, uitlegvideo of verdieping vraagt, of om het uitleggen van één onderwerp. Draai `node scripts/formatkeuze.ts "<opdracht>"`, zeg in één zin welk format het is en ga verder. Alleen bij echte twijfel stel je één korte vraag. De keuze staat daarna vast in `productie`. De regels staan in `docs/formatkeuze.md`.
 
-Wat hieronder over afleveringen, aantallen, duur, openingen en vluchten staat, geldt voor `news`. Voor een explainer gelden op die punten `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`. Een nieuwe explainer is altijd een film in stijl B3, met een hoger tempo dan het nieuws. Alles over feiten, beeld, toestemming, stem en techniek geldt voor allebei.
+Wat hieronder over afleveringen, aantallen, duur, openingen en vluchten staat, geldt voor `news`. Voor een explainer gelden op die punten `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`. Een nieuwe explainer is altijd een film in stijl B3, met een hoger tempo dan het nieuws. Een vast videovenster, een kaart over het hele scherm, de automatische camera, VIDEO FIRST en het schema met `soort` gelden daar niet. Alles over feiten, beeld, toestemming, stem en techniek geldt voor allebei.
 
 Er zijn twee soorten nieuwsafleveringen. **The World This Week** is de internationale weekaflevering met de vier belangrijkste gebeurtenissen ter wereld, met ongeveer 88 tot 90 seconden als streefduur. Zij hoort bij elke vraag om internationaal of wereldnieuws, en het vaste format staat in `docs/format.md`. De gewone dag- of weekaflevering heeft zes berichten voor kijkers in Nederland.
 
@@ -43,6 +43,7 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/explainer-regie.md` | De regie van een explainer: tempo voor een telefoon, camera, rust, geluid, de vorm per gedachte, video en eerlijk tonen |
 | `docs/explainer-praktijktest-1.md` | De eerste film van The World Explained: de meting, de vier toetsen, wat nieuw en hergebruikt is, de bewijzen voor herbruikbaarheid en het oordeel |
 | `docs/explainer-stijl.md` | B3, de vaste en goedgekeurde stijl van elke explainer: kleur, letters, licht, materiaal, beweging en wat News en Explainer delen |
+| `docs/explainer-film-schrijven.md` | De handleiding bij de bestanden van een film: ankers op woorden, clips, geluid, een eigen 3D-scène, opleveren en publiceren |
 | `docs/explainer-technieken.md` | De index van herbruikbare vormen voor een explainer: functie, wanneer wel en niet, grens en voorbeeld |
 | `docs/explainer-1-3-verslag.md` | Explainer 1.3: de eerste volledige film in B3, de meting, de keuzes, de antwoorden en wat open blijft |
 | `docs/explainer-1-2-onderzoek.md` | Explainer 1.2: ons eerdere onderzoek naar de huisstijl, de bekeken voorbeelden, opnieuw renderen en de meting |
@@ -98,7 +99,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 
 - Een nieuwe aflevering heeft `"werkwijze": 3`, precies zes nieuwsberichten in het Engels en duurt hooguit 75 seconden. Het schema dwingt dit af. Een internationale weekaflevering (`selectie.bereik` is `wereld`) volgt `config/format.json`: vier berichten en een streefduur van 88 tot 90 seconden. De lengte stopt daar nooit een render, maar boven 95 seconden hoort een inhoudelijke reden in `selectie.duurReden`. Begin die met `node scripts/nieuw.ts` en vraag niet naar naam, duur of aantal. Alleen als de gebruiker voor één editie zelf iets anders vraagt, staat dat in `selectie.berichten` of `selectie.duur`. Eerdere afleveringen houden hun eigen werkwijze, taal en aantal.
 - **Elk bericht van de weekaflevering krijgt een tijdsbudget vóór het schrijven.** Ideaal is 18 tot 23 seconden. Boven 26 hoort een reden en boven 30 heroverweeg je eerst. Zonder budget neemt `scripts/stem.ts` geen stem op. De richtlijnen staan onder Duur in `docs/format.md`, verander ze alleen daar en in `config/format.json`.
-- Elke video is in de stijl `NOS`. Dat gaat vanzelf, dus vraag er niet naar en render, vergelijk of beoordeel nooit in `default`. Die eerste stijl blijft alleen in de code zodat historische afleveringen te renderen zijn.
+- Elke nieuwsvideo is in de stijl `NOS`. Een explainer is in B3, die daarop is gebouwd. Dat gaat vanzelf, dus vraag er niet naar en render, vergelijk of beoordeel nooit in `default`. Die eerste stijl blijft alleen in de code zodat historische afleveringen te renderen zijn.
 - Vraagt de gebruiker om een internationale weekaflevering, dan kiest Claude het belangrijkste wereldnieuws met een ranglijst volgens `docs/editorial.md`, vóór het zoeken naar beeld. Beeld en kaart tellen niet mee in die keuze. Eigen onderwerpen, een land, regio of thema van de gebruiker gaan voor.
 - In een gewone aflevering past internationaal nieuws als het aantoonbaar relevant is voor dit publiek. Verzin nooit een Nederlandse invalshoek.
 - Artikelen die de gebruiker aanlevert, zijn gekozen onderwerpen. Claude vult aan tot zes en vervangt zo'n keuze alleen in overleg.
@@ -195,6 +196,7 @@ node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdrach
 node scripts/film.ts <naam> --meting
 node scripts/atelier.ts explainer-<naam> --beelden 0,2,5 --schaal .5
 python3 scripts/flitsen.py <film>
+python3 scripts/filmoplevering.py <naam> <film>
 node scripts/nieuw.ts
 node scripts/nieuw.ts 2026-12-24 --stem vrouw
 node scripts/stem.ts <naam>
@@ -227,6 +229,6 @@ python scripts/kijkblad.py <naam>
 - `--van` en `--tot` bij `render.ts` renderen een fragment.
 - `--diagnose` bij `render.ts`, samen met `--beelden`, laat zien waarom de camera daar staat. `--controle` bij `camera.ts` meet ook een oude film na.
 - `--opening merk` of `--opening vraag` bij `render.ts`, samen met `--tot` of `--beelden`, laat de andere opening van een explainer zien.
-- `--publicatie` hoort achter `render.ts` én `controle.py`.
+- `--publicatie` hoort achter `render.ts` én `controle.py`. Bij een film hoort het achter `scripts/atelier.ts`.
 - Draai `npm test` en `npx tsc --noEmit` na elke wijziging in `src/` of `scripts/`. Bekijk vóór een oplevering zelf stilstaande beelden.
 - In de cloudomgeving van Claude Code is al een browser aanwezig. Zet in elke opdracht die rendert `export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)`.

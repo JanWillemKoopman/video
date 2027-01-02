@@ -66,7 +66,7 @@ export const LENSPLEK = LENS.plek;
 const M = 1, H = 3.4; export const X = (jaar: number) => (jaar - 1998) * M;
 export const REEKS: StudioRegie = {
   ver: 130,
-  reeks: {x: 0, z: 0, begin: 1998, waarden: PRODUCTIE.map((x) => x / 1000), maat: M, hoog: H, asOp: T.overzicht + 0.3, as: [[1, '1 million'], [2, '2 million'], [3, '3 million']],
+  reeks: {x: 0, z: 0, begin: 1998, waarden: PRODUCTIE.map((x) => x / 1000), maat: M, hoog: H, as: [[1, ''], [2, ''], [3, '']],
     loop: [[T.reeks, 2000], [T.ontslag + 0.35, 2004.5], [T.torens + 0.25, 2017.5], [T.sancties + 0.35, 2021], [T.overzicht + 0.7, 2025]],
     ploeg: {jaar: 2003, aantal: 20, weg: T.ontslag + 0.05, fijn: true, tempo: 1.5}, torens: {jaar: 2014.5, aantal: 74, over: 32, weg: T.torens + 0.1, tempo: 2, rijen: 6, maat: 0.8}, schip: {jaar: 2020.5, dicht: T.sancties + 0.3, z: 14.5}},
   camera: [

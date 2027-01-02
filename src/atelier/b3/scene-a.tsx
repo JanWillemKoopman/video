@@ -2,6 +2,7 @@ import {AbsoluteFill, Img, staticFile} from 'remotion';
 import type {Tijdlijn} from '../../aflevering.ts';
 import {Ondertitels} from '../../themas/nos/Lagen.tsx';
 import {kleuren, letter, vorm} from '../../themas/nos/tokens.ts';
+import {CONCEPT} from '../kwaliteit.ts';
 import {opScherm, opTijd} from '../camera.ts';
 import {Drie} from '../drie.tsx';
 import {loop, uit3} from '../gereedschap.ts';
@@ -23,7 +24,7 @@ export const Venster: React.FC<{clip: Clip; bron: [number, number]; uit: [number
   const t = useT(); if (t < k.op - 1e-6 || t >= k.tot - 1e-6) return null; const s = breed / ub; const u = loop(t, k.op, k.op + 0.4, uit3); const n = Math.round((t - k.op) * 30) + 1;
   return <div style={{position: 'absolute', left: x - breed / 2, top: y, width: breed, height: uh * s, overflow: 'hidden', background: '#111', boxShadow: vorm.schaduw, opacity: Math.min(1, u * 2), transform: `translateY(${(1 - u) * 60}px)`}}>
     <Img src={staticFile(`beeld/atelier/prive/${k.id}/${String(n).padStart(4, '0')}.jpg`)} style={{position: 'absolute', left: -ux * s, top: -uy * s, width: bron[0] * s, height: bron[1] * s}} />
-    <div style={{position: 'absolute', right: 16, top: 14, textAlign: 'right', fontFamily: letter.familie, fontSize: 24, color: '#fff', fontWeight: letter.sterk}}><span style={{background: '#F2A93B', color: '#181A1D', padding: '3px 10px 5px', fontWeight: letter.kop}}>CONCEPT</span><br /><span style={{display: 'inline-block', marginTop: 8, background: 'rgba(24,26,29,.55)', padding: '3px 8px 4px'}}>{k.bron}</span></div>
+    <div style={{position: 'absolute', right: 16, top: 14, textAlign: 'right', fontFamily: letter.familie, fontSize: 24, color: '#fff', fontWeight: letter.sterk}}>{CONCEPT && <><span style={{background: '#F2A93B', color: '#181A1D', padding: '3px 10px 5px', fontWeight: letter.kop}}>CONCEPT</span><br /></>}<span style={{display: 'inline-block', marginTop: 8, background: 'rgba(24,26,29,.55)', padding: '3px 8px 4px'}}>{k.bron}</span></div>
   </div>;
 };
 export const SceneA: React.FC = () => {

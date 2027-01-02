@@ -11,6 +11,7 @@ import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {inRegister, REGISTER} from './explainer.ts';
 
 const MAP = 'src/atelier/inhoud';
 /** Het kenmerk van een opname: alles in het stembestand waar de stem van verandert. */
@@ -28,5 +29,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     writeFileSync(pad, `${JSON.stringify({kenmerk, ...JSON.parse(readFileSync(`public/werk/${bron}/tijdlijn.json`, 'utf8'))}, null, 1)}\n`);
   } else console.log('De vastgelegde stem is gebruikt.');
   doe('node', 'scripts/ateliertijden.ts', naam, ...mee.filter((x) => x === '--meting' || x === '--publicatie'));
+  const r = readFileSync(REGISTER, 'utf8'); if (inRegister(r, naam) !== r) { writeFileSync(REGISTER, inRegister(r, naam)); console.log(`explainer-${naam} staat in het register en is te renderen.`); }
   doe('python3', 'scripts/atelierbouw.py', naam);
 }

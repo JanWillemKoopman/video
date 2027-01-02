@@ -15,6 +15,7 @@ De gebruiker noemt een onderwerp. Doe de rest zelfstandig en vraag onderweg geen
 | `docs/explainer-editorial.md` | Onderzoek, vraag, antwoord, tekst en de vier toetsen |
 | `docs/explainer-regie.md` | Tempo, camera, rust, geluid en echt beeld |
 | `docs/explainer-stijl.md` | B3, de vaste stijl |
+| `docs/explainer-film-schrijven.md` | Ankers, clips, geluid, een eigen 3D-scène en de oplevering |
 | `docs/explainer-technieken.md` | Welke vormen er zijn en wanneer ze passen |
 | `docs/regie.md` en `docs/video-first.md` | Smaak, eerlijkheid en het zoeken van beeld |
 
@@ -44,7 +45,7 @@ Gebruik de tabel Wat de gebruiker zegt in `docs/explainer.md`. Vraag alleen iets
 node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdracht "Maak een explainer over waarom China Taiwan wil inlijven" --aard ontwikkeling
 ```
 
-Voeg alleen toe wat de gebruiker zei: `--duur 75`, `--stem vrouw`, `--bron <link>` en `--wens "..."`. Met `--aard` zeg je of het een gebeurtenis, ontwikkeling of proces is. Het script maakt vijf bestanden die meteen renderen: alleen de vraag en de outro. De vraag mag na het onderzoek nog veranderen, pas dan `vraag` in het filmbestand, de eerste zin van de stem en de kop in de scène aan.
+Voeg alleen toe wat de gebruiker zei: `--duur 75`, `--stem vrouw`, `--bron <link>` en `--wens "..."`. Met `--aard` zeg je of het een gebeurtenis, ontwikkeling of proces is. Het script maakt vijf bestanden met alleen de vraag en de outro. Ze renderen zodra `antwoord` is ingevuld en `scripts/film.ts` één keer heeft gedraaid. De stem haalt de eerste keer haar model van internet. De vraag mag na het onderzoek nog veranderen, pas dan `vraag` in het filmbestand, de eerste zin van de stem en de kop in de scène aan.
 
 Is er een artikel meegegeven, lees dat dan eerst en maak daar de vraag uit. Opent de link niet, zoek dan de oorspronkelijke bron of een bevestiging en meld het. Omzeil geen betaalmuur. Een nieuwe omgeving heeft vóór deze scripts `npm ci` nodig en voor de stem en controle dezelfde installatie als in `nieuwe-aflevering`.
 
@@ -70,7 +71,7 @@ Zoek volgens `docs/video-first.md`, met de verwachting per soort onderwerp uit `
 
 1. Schrijf de tabel in het redactiebestand: de zin, wat de kijker ziet en wat hij daardoor begrijpt. Kies de vorm met Kies op de gedachte in `docs/explainer-technieken.md`.
 2. Zet elk nieuw inzicht in `onthullingen`. Zit er meer dan drie seconden tussen twee, dan mist er iets of is het rust met een reden in `rust`.
-3. Mist er een vorm, bouw dan één onderdeel dat niets van je onderwerp weet en zet het in de index. Bouw geen motor.
+3. Mist er een vorm, bouw dan één onderdeel volgens `docs/explainer-film-schrijven.md`. Kan een ander onderwerp het ook gebruiken, zet het dan in `b3/` en in de index. Bouw geen motor.
 4. Doe de toets Alleen luisteren met een lezer die niets weet. Verbeter vóór de stem.
 
 ## 7. Stem, ankers en 3D
@@ -91,4 +92,9 @@ Render de hele film klein, zie Renderen zonder wachten in `docs/explainer.md`. B
 
 Zoek vlak voor de definitieve render de laatste stand van het onderwerp op. Render op volle maat, doe de vier toetsen uit `docs/explainer-editorial.md` op de echte film en schrijf ze in het redactiebestand.
 
-Lever op: de film, een versie voor de telefoon, een kijkblad, de Engelse tekst, de bronnenlijst en het beeld- en geluidsverslag. Zeg erbij wat het antwoord is, wat onzeker blijft, waar de gebruiker nog toestemming voor regelt en wat je alleen hebt gemeten en niet gezien of gehoord. Publiceren doet de gebruiker.
+```bash
+node scripts/atelier.ts explainer-<naam> --frames uitvoer/atelier/<map>/frames --uit uitvoer/atelier/<map>
+python3 scripts/filmoplevering.py <naam> uitvoer/atelier/<map>/explainer-<naam>.mp4
+```
+
+Dat geeft de film, een versie voor de telefoon, een kijkblad, de Engelse tekst, de bronnenlijst en het beeld- en geluidsverslag, en meet de film na. Zeg erbij wat het antwoord is, wat onzeker blijft, waar de gebruiker nog toestemming voor regelt en wat je alleen hebt gemeten en niet gezien of gehoord. Publiceren doet de gebruiker.
