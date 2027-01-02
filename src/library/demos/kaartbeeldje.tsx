@@ -24,7 +24,7 @@ export const Kaartbeeldje: React.FC<BeeldjeProps> = ({breed, hoog, zoom = 1, kan
     x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = grond ?? (water ? PALET.water : PALET.land); x.fillRect(0, 0, breed * dicht, hoog * dicht);
     const [cx, cy] = projecteer(lens, bol(...HART))!, z = zoom * dicht;
     x.setTransform(z, 0, 0, z, (breed / 2 + dx) * dicht - cx * z, (hoog / 2 + dy) * dicht - cy * z);
-    pakPenseel(penseelFijn);
+    pakPenseel({...penseelFijn, vormen: 2});
     if (nieuw) { const schaduw = x.shadowBlur; tekenObjecten(schaal(x, z), lens, [{...nieuw, plaats: HART} as Kaartobject]); x.shadowBlur = schaduw; }
     if (oud) tekenOud(schaal(x, z), lens, oud, f);
   });
