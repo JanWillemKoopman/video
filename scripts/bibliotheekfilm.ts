@@ -54,15 +54,16 @@ for (const id of positionals) {
   const eerste = Math.round(Number(v.van ?? 0) * composition.fps);
   const totaal = Math.min(composition.durationInFrames, Math.round(Number(v.tot ?? 1e6) * composition.fps)) - eerste;
   const n = aantal(totaal), map = mkdtempSync(join(tmpdir(), 'bieb-')), start = Date.now();
-  let klaar = 0;
+  // Korte blokken in een wachtrij, want een druk shot kost meer dan een rustig. Zo wacht er geen browser op een andere.
+  const BLOK = 30; let klaar = 0, volgend = 0;
   await Promise.all(Array.from({length: n}, async (_, i) => {
     const eigen = i ? await openBrowser('chrome', basis) : browser;
-    await renderFrames({
+    for (let b0 = volgend; b0 < totaal; b0 = volgend) { volgend = b0 + BLOK; await renderFrames({
       serveUrl, composition, inputProps: {}, puppeteerInstance: eigen, ...basis, concurrency: 1, imageFormat: 'jpeg', jpegQuality: 95, scale: Number(v.schaal), muted: true, outputDir: null,
-      frameRange: [eerste + Math.floor((i * totaal) / n), eerste + Math.floor(((i + 1) * totaal) / n) - 1], onStart: () => undefined, onBrowserLog: meld,
+      frameRange: [eerste + b0, eerste + Math.min(totaal, b0 + BLOK) - 1], onStart: () => undefined, onBrowserLog: meld,
       onFrameBuffer: (b, f) => writeFileSync(join(map, `${String(f - eerste).padStart(5, '0')}.jpg`), b),
       onFrameUpdate: () => { if (++klaar % 90 === 0) console.log(`${id}: ${klaar} van ${totaal} frames na ${tijd()}`); },
-    });
+    }); }
     if (i) await eigen.close({silent: true});
   }));
   if (readdirSync(map).length !== totaal) throw new Error(`Er ontbreken frames in ${map}.`);
