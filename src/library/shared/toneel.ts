@@ -17,6 +17,15 @@ export const water = (straal: number, {kleur = '#82ABC6', golf = 60, dekking = 1
   const vlak = new THREE.Mesh(g, m); vlak.receiveShadow = true;
   return {vlak, zet: (t: number) => { reliëf.offset.set(t * 0.004, t * 0.0025); }};
 };
+/** Een uitgesneden blok zee met bodem, als een maquette. Het wateroppervlak ligt op nul, de bodem op `-diepte`. */
+export const zeeblok = (diepte: number, [lang, breed]: [number, number] = [150, 118], bodemdik = 22) => {
+  const g = new THREE.Group(), glas = (opacity: number) => new THREE.MeshStandardMaterial({color: '#7DB3D6', roughness: 0.5, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide});
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(lang, breed).rotateX(-Math.PI / 2), glas(0.5)); top.renderOrder = 4;
+  const zijden = new THREE.Mesh(new THREE.BoxGeometry(lang, diepte, breed).translate(0, -diepte / 2, 0), [0.26, 0.26, 0, 0, 0.26, 0.26].map((o) => glas(o))); zijden.renderOrder = 3;
+  const laag = (y: number, h: number, kleur: string) => { const m = new THREE.Mesh(new THREE.BoxGeometry(lang, h, breed).translate(0, y - h / 2, 0), new THREE.MeshStandardMaterial({color: kleur, roughness: 0.95})); m.receiveShadow = true; return m; };
+  g.add(laag(-diepte, bodemdik * 0.32, '#DDCFB4'), laag(-diepte - bodemdik * 0.32, bodemdik * 0.68, '#C3B598'), zijden, top);
+  return g;
+};
 /** Kielzog en boeggolf van een varend schip, als lichte banen op het water. De boeg ligt op x = lengte / 2. */
 export const zog = (lengte: number, breedte: number, {staart = 1.1, val = 8} = {}) => {
   const n = 60, p: number[] = [], kl: number[] = [], ix: number[] = [], ach = -lengte / 2;
@@ -33,10 +42,10 @@ export const zog = (lengte: number, breedte: number, {staart = 1.1, val = 8} = {
  * Een lichte studio in stijl B3 voor voorwerpen op ware grootte. `schaal` is ruwweg de halve breedte van wat er te zien is, in meters:
  * daar volgen de scherpte van de schaduw en de contactschaduwen uit.
  */
-export const studio = (r: THREE.WebGLRenderer, breed: number, hoog: number, {schaal, vloer = true, grond, contact = 0.9, kaartmaat = 4096}: {schaal: number; vloer?: boolean; grond?: Achtergrond; contact?: number; kaartmaat?: number}) => {
+export const studio = (r: THREE.WebGLRenderer, breed: number, hoog: number, {schaal, vloer = true, grond, contact = 0.9, kaartmaat = 2048}: {schaal: number; vloer?: boolean; grond?: Achtergrond; contact?: number; /** Breedte van de schaduwkaart. Die kost op een machine zonder grafische kaart de meeste tijd: 4096 is meer dan twee keer zo traag als 2048 en op een telefoon niet te onderscheiden. */ kaartmaat?: number}) => {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, breed / hoog, schaal / 60, schaal * 60);
   scene.environment = omgeving(r, 0.9); scene.environmentIntensity = 0.62;
-  const licht = daglicht(scene, {maat: kaartmaat, zacht: 5, richting: [-0.5, 0.9, 0.62]});
+  const licht = daglicht(scene, {maat: kaartmaat, zacht: (5 * kaartmaat) / 4096, richting: [-0.5, 0.9, 0.62]});
   licht.zon.shadow.normalBias = schaal / 600; licht.zon.shadow.bias = -0.0004;
   if (vloer) { const v = schaduwvloer(schaal * 30, 0.2); scene.add(v); }
   const t = tekenaar(r, scene, camera, breed, hoog, {straal: schaal * 0.035, sterkte: contact, max: schaal * 14, grond: grond ?? {boven: PALET.studio, onder: PALET.studio}});

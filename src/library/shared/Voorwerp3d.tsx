@@ -5,14 +5,14 @@ import type {Stand} from './b3/camera.ts';
 import {Drie, type Bouwer} from './b3/drie.tsx';
 import {schaduwvloer, type Achtergrond} from './b3/licht.ts';
 import type {Model, Nadruk3d} from './model.ts';
-import {rond, studio, water, zog} from './toneel.ts';
+import {rond, studio, water, zeeblok, zog} from './toneel.ts';
 
 /** Hoe de camera kijkt, in graden om het voorwerp heen. Zonder `kader` past het hele voorwerp precies in beeld. */
 export type Kijk = {/** 0 is recht van voren, 90 is van rechts. */ draai: number; /** Graden omhoog. */ op: number; /** Waar de camera naar kijkt, in meters. */ naar?: [number, number, number]; /** Breedte van het beeld op dat punt, in meters. */ kader?: number; hoek?: number; /** Ruimte om het voorwerp heen, 1 is krap. */ ruimte?: number};
 export type Voorwerp3dProps<I extends ModelId = ModelId> = {
   id: I; kijk: Kijk; opties?: Opties<I>; toestand?: Toestand<I>; nadruk?: Nadruk3d | null; verberg?: string[];
   /** Waar het staat. Zonder waarde kiest het voorwerp zelf: een schip op zee, een kraan op de vloer. */
-  grond?: 'zee' | 'vloer' | 'geen';
+  grond?: 'zee' | 'vloer' | 'geen' | 'zeeblok'; /** Diepte van het uitgesneden blok zee bij `grond="zeeblok"`, in meters. */ diepte?: number;
   /** Kielzog van een varend schip, van 0 tot 1. */ vaart?: number;
   achtergrond?: Achtergrond; breed?: number; hoog?: number;
   /** Naam van het doek. Alleen nodig als er twee voorwerpen tegelijk in beeld zijn. */ doek?: string;
@@ -27,12 +27,13 @@ const passend = (m: Model['maat'], naar: number[], y0: number, k: Kijk, verhoudi
   let d = 0; for (const a of [-0.5, 0.5]) for (const b of [0, 1]) for (const c of [-0.5, 0.5]) { const p = new THREE.Vector3(a * m.lengte - naar[0], y0 + b * m.hoogte - naar[1], c * m.breedte - naar[2]); d = Math.max(d, p.dot(z) + Math.max(Math.abs(p.dot(x)) / th, Math.abs(p.dot(y)) / tv)); }
   return d * (k.ruimte ?? 1.08);
 };
-type Zaal = {bouw: Bouwer; nu: Voorwerp3dProps};
+export type Zaal = {bouw: Bouwer; nu: Voorwerp3dProps};
 const zalen = new Map<string, Zaal>();
-const maakZaal = (): Zaal => {
+/** Eén studio waarin elk voorwerp kan staan. `nu` zegt wat er bij het volgende beeld te zien is. */
+export const maakZaal = (): Zaal => {
   const zaal = {nu: null as unknown as Voorwerp3dProps} as Zaal;
   zaal.bouw = (r, b, h) => {
-    const s = studio(r, b, h, {schaal: 190, vloer: false}), zee = water(1500), vloer = schaduwvloer(3000, 0.2), modellen = new Map<string, Model<never>>(), zoggen = new Map<string, THREE.Mesh>();
+    const s = studio(r, b, h, {schaal: 190, vloer: false}), zee = water(1500), vloer = schaduwvloer(3000, 0.2), modellen = new Map<string, Model<never>>(), zoggen = new Map<string, THREE.Mesh>(), blokken = new Map<number, THREE.Group>();
     s.scene.add(zee.vlak, vloer);
     return s.toneel((t) => {
       const q = zaal.nu, thuis = THUIS[q.id], sleutel = `${q.id}|${JSON.stringify(q.opties ?? {})}`;
@@ -41,6 +42,8 @@ const maakZaal = (): Zaal => {
       for (const [k, v] of modellen) v.groep.visible = k === sleutel;
       m.zet(q.toestand as never); m.nadruk(q.nadruk); m.verberg(q.verberg ?? []);
       const grond = q.grond ?? thuis.grond; zee.vlak.visible = grond === 'zee'; vloer.visible = grond === 'vloer'; zee.zet(t);
+      const diep = grond === 'zeeblok' ? (q.diepte ?? 75) : 0; if (diep && !blokken.has(diep)) { const z = zeeblok(diep); s.scene.add(z); blokken.set(diep, z); }
+      for (const [d, z] of blokken) z.visible = d === diep;
       if (q.vaart && !zoggen.has(q.id)) { const z = zog(m.maat.lengte, m.maat.breedte, {val: thuis.val}); s.scene.add(z); zoggen.set(q.id, z); }
       for (const [k, z] of zoggen) { z.visible = k === q.id && !!q.vaart; (z.material as THREE.Material).opacity = q.vaart ?? 0; }
       const k = q.kijk, naar = k.naar ?? [0, thuis.midden, 0], tan = Math.tan(((k.hoek ?? 24) * Math.PI) / 360) * (b / h);

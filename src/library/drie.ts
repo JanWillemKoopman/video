@@ -28,4 +28,4 @@ export const maakModel = <I extends ModelId>(id: I, opties?: Opties<I>): ReturnT
 export {Voorwerp3d, type Kijk} from './shared/Voorwerp3d.tsx';
 export {overslag, OVERSLAG_DUUR, FASEN} from './animations/overslag.ts';
 export {verschijn, type Model, type Nadruk3d} from './shared/model.ts';
-export {rond, studio, water, zog} from './shared/toneel.ts';
+export {rond, studio, water, zeeblok, zog} from './shared/toneel.ts';

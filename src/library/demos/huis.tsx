@@ -1,10 +1,13 @@
 import '@fontsource-variable/inter/index.css';
+import {createContext, useContext} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {kleuren, letter, vorm} from '../../themas/nos/tokens.ts';
 import {klem, uit3} from '../shared/b3/gereedschap.ts';
 
 /** Teksten voor de demonstraties, met de letter en kleuren van de huisstijl. */
-export const useT = () => useCurrentFrame() / useVideoConfig().fps;
+/** Zet de tijd vast, zodat een blad meer momenten naast elkaar kan tonen. */
+export const Moment = createContext<number | null>(null);
+export const useT = () => { const vast = useContext(Moment), t = useCurrentFrame() / useVideoConfig().fps; return vast ?? t; };
 export const in_ = (t: number, op: number, duur = 0.45) => uit3(klem((t - op) / duur));
 const basis: React.CSSProperties = {position: 'absolute', fontFamily: letter.familie, color: kleuren.tekst, letterSpacing: letter.spatie};
 export const Titel: React.FC<{label: string; naam: string; sub?: string; op?: number; y?: number; maat?: number}> = ({label, naam, sub, op = 0, y = 150, maat = 104}) => {

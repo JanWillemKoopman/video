@@ -44,7 +44,7 @@ export const samenstel = () => {
           const g = m.gewoon as THREE.MeshStandardMaterial;
           if (!n || n.u <= 0 || !g.color) { m.mesh.material = g; continue; }
           const e = (m.eigen ??= g.clone()) as THREE.MeshStandardMaterial, aan = m.naam === n.deel, u = klem(n.u);
-          e.color.copy(g.color).lerp(new THREE.Color(aan ? PALET.rood : '#E4E9ED'), aan ? u * 0.92 : u * 0.6);
+          e.color.copy(g.color).lerp(new THREE.Color(aan ? PALET.rood : '#E4E9ED'), aan ? u * 0.92 : u * 0.45);
           m.mesh.material = e;
         }
       },

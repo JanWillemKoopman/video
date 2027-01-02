@@ -71,7 +71,7 @@ const motor = (z: number, wit: THREE.Material, verf: THREE.Material) => {
 const wiel = (x: number, y: number, z: number, r: number, b: number) => [rol(r, b, stof(K.rubber, 'rubber'), [x, y, z], 'z', r, 28), rol(r * 0.55, b + 0.03, stof(K.staal, 'metaal'), [x, y, z], 'z', r * 0.55, 20)];
 
 export const maakVliegtuig = ({variant}: Modelopties = {}): Model<Vliegstand> => {
-  const s = samenstel(), wit = stof('#E3E8EC', 'lak'), buik = stof(K.blauw1, 'lak'), verf = hoofdverf(K.blauw3, variant), lijn = stof('#8FA0AD', 'lak'), vl = stof('#C5D0D9', 'lak'), donker = stof(K.blauw4, 'lak');
+  const s = samenstel(), wit = stof('#E3E8EC', 'lak'), buik = stof(K.blauw1, 'lak'), verf = hoofdverf(K.blauw3, variant), lijn = stof('#8FA0AD', 'lak'), vl = stof('#AEBCC8', 'lak'), donker = stof(K.blauw4, 'lak');
   // Romp: boven wit, onder lichtgrijsblauw.
   const xs = [...Array.from({length: 24}, (_, i) => NEUS - 6.4 * (i / 24) ** 1.8), ...Array.from({length: 12}, (_, i) => meng(NEUS - 6.4, STAART + 13.5, i / 12)), ...Array.from({length: 21}, (_, i) => meng(STAART + 13.5, STAART, i / 20))], n = 64;
   const p: number[] = [], boven: number[] = [], onder: number[] = [];
