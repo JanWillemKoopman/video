@@ -94,6 +94,8 @@ node scripts/bibliotheekfilm.ts haven
 
 De uitvoer komt in `uitvoer/bibliotheek/` en gaat niet mee in git.
 
+Een nieuwe demonstratie is een component in `src/library/demos/` met een regel `<Composition ... />` in `src/library/demos/index.tsx`. Kopieer `voorbeeld.tsx` als begin.
+
 ## Testen
 
 ```bash
