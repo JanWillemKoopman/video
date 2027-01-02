@@ -26,12 +26,12 @@ const Deel: React.FC<{i: number}> = ({i}) => {
   return <AbsoluteFill style={{background: kleuren.achtergrond}}>
     <div style={{position: 'absolute', left: 0, top: 400, width: 1080, height: 620, overflow: 'hidden'}}>
       <Kaartbeeldje breed={1080} hoog={620} zoom={klasse === 'groot' ? 2.2 : v.id === 'offshore-platform' ? 2.6 : 3.1} kanteling={52} nieuw={{id: v.id, koers, klasse}} dx={130} dy={klasse === 'groot' ? 80 : v.id === 'offshore-platform' ? 70 : 20} />
-      <div style={{position: 'absolute', left: 64, bottom: 30, width: 280, height: 220, outline: '3px solid #fff'}}><Kaartbeeldje breed={280} hoog={220} nieuw={{id: v.id, koers, klasse}} kanteling={52} /></div>
+      <div style={{position: 'absolute', left: 64, bottom: 30, width: 290, height: 250, outline: '3px solid #fff'}}><Kaartbeeldje breed={290} hoog={250} nieuw={{id: v.id, koers, klasse}} kanteling={52} dx={klasse === 'groot' ? -14 : 0} dy={klasse === 'groot' ? 38 : 0} /></div>
     </div>
     <div style={{position: 'absolute', left: 0, top: 1030, width: 1080, height: 890, overflow: 'hidden'}}><Voorwerp3d id={v.id} breed={1080} hoog={890} kijk={{draai, op: 24, ruimte: 1.04}} toestand={(v.id === 'harbour-crane' ? {kar: 30, hijs: 22} : undefined) as never} achtergrond={boven ? LUCHT : undefined} /></div>
     <Titel label="Levels of detail" naam={v.naam} maat={92} op={-9} />
     <Label x={64} y={424} tekst="Map" /><Tekst x={200} y={430} maat={32} dik={650}>{WAT[v.id].weg}</Tekst>
-    <Tekst x={64} y={722} maat={26} dik={650}>Real size</Tekst>
+    <Tekst x={64} y={690} maat={26} dik={650}>Real size</Tekst>
     <Label x={64} y={1054} tekst="Detailed" /><Tekst x={290} y={1060} maat={32} dik={650}>{WAT[v.id].erbij}</Tekst>
   </AbsoluteFill>;
 };

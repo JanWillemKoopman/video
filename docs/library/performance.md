@@ -32,7 +32,21 @@ Tekenopdrachten en driehoeken tellen de schaduwronde mee. `container-ship` is de
 
 **De studio is duur, het voorwerp bijna niet.** Zonder grafische kaart gaat de tijd naar pixels, licht en schaduw. Een detail erbij kost weinig, een tweede `Voorwerp3d` in hetzelfde beeld kost een hele studio extra. Zet meerdere voorwerpen dus in één scène met `maakModel`.
 
-Met meer browsers tegelijk gaat een film sneller. `scripts/bibliotheekfilm.ts` gebruikt er standaard vier.
+## Hele films
+
+Gemeten tijd voor de demonstraties op 1080 bij 1920 met vier browsers, inclusief bundelen en coderen. Er liep soms ander werk naast. Een tweede keer duurde `voorna` 54 en `niveaus` ongeveer 200 s, dus reken op een ruime marge.
+
+| Film | Lengte | Rendertijd |
+| --- | --- | --- |
+| `kaartobjecten`, alleen kaart | 26 s | 106 s |
+| `voorna`, alleen kaart | 15 s | 29 s |
+| `detail`, 3D | 25 s | 283 s |
+| `overzicht`, 3D | 28 s | 328 s |
+| `niveaus`, kaart en 3D | 17 s | 161 s |
+| `haven`, één schip, drie kranen en een kade | 24 s | 740 s |
+| Alle acht bladen | | 67 s |
+
+Na `haven` en `kaartobjecten` is de verdeling van het werk over de browsers verbeterd, met een wachtrij van korte blokken. De andere 3D-films zijn daarmee gemaakt, op 306 tot 385 ms per frame.
 
 ## Wat de grootste winst gaf
 
