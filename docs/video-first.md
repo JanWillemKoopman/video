@@ -1,5 +1,7 @@
 # VIDEO FIRST
 
+> Geschreven voor het nieuws. Een explainer gebruikt alleen Zoeken, Het fragment kiezen, Origineel geluid en Uitspraken van betrokkenen.
+
 Elk bericht heeft echt bewegend nieuwsbeeld. De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt. Het visuele plan van de kaart ligt er al als je gaat zoeken, zie `docs/visual-direction.md`. Je zoekt dus beeld voor de momenten waar een clip sterker is dan de kaart.
 
 De kijker moet voelen dat hij naar een gemonteerde nieuwsproductie kijkt, met mensen, actie en gevolgen, en niet naar een kaart met plaatjes.

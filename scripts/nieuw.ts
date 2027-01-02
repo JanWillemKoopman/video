@@ -4,6 +4,7 @@ import {parseArgs} from 'node:util';
 import {CAMERAVERSIE} from '../src/camera/soorten.ts';
 import {BRANDING} from '../src/branding.ts';
 import {HUIDIG, type Formaat} from '../src/format.ts';
+import {legFormatVast, type Productie} from '../src/formatkeuze.ts';
 import {grenzenVan} from '../src/tijdsbudget.ts';
 import {kiesStem, STEMMEN, type Stemkeuze} from '../src/stemmen.ts';
 
@@ -13,6 +14,7 @@ import {kiesStem, STEMMEN, type Stemkeuze} from '../src/stemmen.ts';
  *   node scripts/nieuw.ts               (de week tot en met vandaag, in de tijd van Amsterdam)
  *   node scripts/nieuw.ts 2027-01-06    (de week tot en met die dag)
  *   node scripts/nieuw.ts --stem vrouw  (alleen als de gebruiker om een vrouwenstem vraagt, anders de standaard uit config/stemmen.json)
+ *   --opdracht "..."                    (de letterlijke vraag van de gebruiker. Hoort die bij een explainer, dan stopt het script)
  */
 const MAAND = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** De periode op de rode strook. Over twee maanden heen met korte maandnamen, anders past ze niet naast de rand. */
@@ -23,15 +25,15 @@ export const perioderegel = (van: string, tot: string): string => {
   return `${d1} ${kort(m1)}${j1 === j2 ? '' : ` ${j1}`} – ${d2} ${kort(m2)} ${j2}`;
 };
 
-export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = kiesStem()) => {
+export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = kiesStem(), opdracht = '', productie: Productie = legFormatVast('news', opdracht)) => {
   const begin = new Date(`${datum}T12:00:00Z`);
   begin.setUTCDate(begin.getUTCDate() - 6);
   const van = begin.toISOString().slice(0, 10);
   return {
-    soort: 'nieuws', werkwijze: 3, formaat: f.versie, theme: 'NOS', regie: true, taal: 'en', titel: f.serie.join(' '), datum,
+    soort: 'nieuws', productie, werkwijze: 3, formaat: f.versie, theme: 'NOS', regie: true, taal: 'en', titel: f.serie.join(' '), datum,
     periode: {van, tot: datum},
     stem: {...STEMMEN[stem].instelling},
-    selectie: {soort: 'week', peildatum: datum, opdracht: '', bereik: 'wereld'},
+    selectie: {soort: 'week', peildatum: datum, opdracht, bereik: 'wereld'},
     // De camera volgt uit de inhoud. scripts/camera.ts rekent hem uit en vult hem in.
     cameravoering: {versie: CAMERAVERSIE},
     aanloop: f.titel.gewoon, uitloop: f.outro.uitloop,
@@ -50,7 +52,9 @@ export const raamwerk = (datum: string, f: Formaat = HUIDIG, stem: Stemkeuze = k
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const {values, positionals} = parseArgs({allowPositionals: true, options: {stem: {type: 'string'}}});
+  const {values, positionals} = parseArgs({allowPositionals: true, options: {stem: {type: 'string'}, opdracht: {type: 'string'}, keuze: {type: 'string'}}});
+  // Hier valt de keuze voor het format, vóór er iets wordt geschreven.
+  const productie = legFormatVast('news', values.opdracht, values.keuze);
   const datum = positionals[0] ?? new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam'}).format(new Date());
   if (!/^\d{4}-\d{2}-\d{2}$/.test(datum)) throw new Error('Geef de laatste dag van de week als jjjj-mm-dd.');
   const stem = kiesStem(values.stem);
@@ -58,8 +62,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const vrij = (n: number): string => { const x = `${datum}-wereldweek${n > 1 ? `-v${n}` : ''}`; return existsSync(`afleveringen/${x}.json`) ? vrij(n + 1) : x; };
   const naam = vrij(1);
   const pad = `afleveringen/${naam}.json`;
-  writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem), null, 2)}\n`);
+  writeFileSync(pad, `${JSON.stringify(raamwerk(datum, HUIDIG, stem, values.opdracht, productie), null, 2)}\n`);
   const f = HUIDIG;
+  console.log(`Format: news, ${productie.waarom}.`);
   console.log(`${pad} staat klaar: ${f.serie.join(' ')}, ${f.berichten} berichten, samen het liefst ${[f.duur.doel].flat().join(' tot ')} seconden, stijl NOS.`);
   const g = grenzenVan(f.versie)!;
   console.log(`Geef elk bericht een tijdsbudget in "budget" vóór je schrijft. ${g.eenvoudig} tot ${g.ideaal} seconden is ideaal, korter mag bij eenvoudig nieuws en boven ${g.max} hoort een reden. Draai dan node scripts/tijdsbudget.ts ${naam}. Zie Duur in docs/format.md.`);

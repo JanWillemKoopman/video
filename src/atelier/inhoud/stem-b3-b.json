@@ -1,0 +1,13 @@
+{"soort": "proef", "taal": "en", "stem": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}, "aanloop": 0.3, "uitloop": 0.3,
+ "scenes": [{"id": "b", "zinnen": [
+  {"tekst": "Venezuela reports the largest oil reserves in the world.", "pauze": 0.3},
+  {"tekst": "Picture all the reported reserves on Earth as a hundred barrels.", "pauze": 0.25},
+  {"tekst": "About seventeen are Venezuela's.", "pauze": 0.4},
+  {"tekst": "But of every hundred barrels pumped worldwide in 2025, about one was Venezuelan.", "pauze": 0.4},
+  {"tekst": "Why? Most of its oil is extra heavy. It's thick, like syrup, and hard to pump.", "pauze": 0.3},
+  {"tekst": "But the industry was shrinking too.", "pauze": 0.25},
+  {"tekst": "Around 2003, thousands of skilled workers were fired.", "pauze": 0.25},
+  {"tekst": "Later, investment dried up, and most drilling rigs stopped.", "pauze": 0.25},
+  {"tekst": "And in 2019, US sanctions hit its oil exports.", "pauze": 0.4},
+  {"tekst": "So the oil is there. Getting it out is the hard part.", "pauze": 0.4},
+  {"tekst": "Was oil the reason for the attack? Experts disagree on how much it mattered.", "pauze": 0.3}]}]}

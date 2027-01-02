@@ -1,0 +1,3019 @@
+{
+  "soort": "nieuws",
+  "productie": {
+    "format": "explainer",
+    "waarom": "de opdracht vraagt om \"explainer\""
+  },
+  "werkwijze": 3,
+  "formaat": 101,
+  "theme": "NOS",
+  "regie": true,
+  "taal": "en",
+  "titel": "Why did the US attack Venezuela?",
+  "datum": "2027-01-01",
+  "stem": {
+    "motor": "kokoro",
+    "stem": "am_fenrir",
+    "tempo": 0.94
+  },
+  "selectie": {
+    "soort": "onderwerp",
+    "peildatum": "2027-01-01",
+    "opdracht": "Maak een explainer over de Amerikaanse aanval op Venezuela",
+    "bereik": "uitleg"
+  },
+  "uitleg": {
+    "vraag": "Why did the US attack Venezuela?",
+    "regels": [
+      "Why did the US",
+      "attack Venezuela?"
+    ],
+    "antwoord": "Officieel om Maduro te arresteren, die is aangeklaagd voor cocaïnesmokkel. Dat verklaart niet alles: Trump noemde op dezelfde dag zelf ook de olie en de Amerikaanse macht in de regio. Welke reden het zwaarst woog, is omstreden.",
+    "antwoordBij": "Officially",
+    "structuur": [
+      "waarom",
+      "geschiedenis"
+    ],
+    "aard": "gebeurtenis",
+    "omvang": "complex",
+    "voorkennis": "Wie Maduro is, dat Venezuela veel olie heeft, dat de olie vroeger deels in handen van Amerikaanse bedrijven was en dat fentanyl de dodelijkste drug in de VS is",
+    "deelvragen": [
+      {
+        "vraag": "Wat gebeurde er op 3 januari 2026?",
+        "hoofdstuk": "aanval"
+      },
+      {
+        "vraag": "Wat is de officiële reden, klopt die en mocht dit?",
+        "hoofdstuk": "drugs"
+      },
+      {
+        "vraag": "Welke rol speelt olie?",
+        "hoofdstuk": "olie"
+      },
+      {
+        "vraag": "Van wie is die olie?",
+        "hoofdstuk": "geschiedenis"
+      },
+      {
+        "vraag": "Wat wilden de VS nog meer?",
+        "hoofdstuk": "macht"
+      }
+    ],
+    "onzeker": [
+      "Het hoofdmotief. Amerikaanse functionarissen gaven meer redenen tegelijk, een volgorde is uitleg van anderen. De film zegt still disputed",
+      "Het aantal doden. Ongeveer 75 volgens Amerikaanse functionarissen, 83 volgens Venezuela. De film zegt around 80, officials say",
+      "Of Maduro schuldig is. Er is geen proces geweest en dat zegt de stem",
+      "Hoe groot de reserves echt zijn. Landen melden ze zelf, de stem zegt reports",
+      "Wie het oliegeld uiteindelijk krijgt. Bijna alles ging terug naar Venezuela, de film zegt daarom controls en niet took"
+    ],
+    "navertellen": "Officieel was het een arrestatie voor drugs, maar Trump zei zelf dat het ook om olie en macht ging. Wat het belangrijkste was, weet niemand zeker.",
+    "beweringen": [
+      {
+        "bewering": "Op 3 januari 2026 bombardeerden de VS doelen in Caracas en aan de kust",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "aanval",
+        "bronnen": [
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "https://www.wral.com/archive/22295210/",
+          "https://www.csis.org/analysis/imagery-venezuela-shows-surgical-strike-not-shock-and-awe"
+        ]
+      },
+      {
+        "bewering": "Maduro werd gevangengenomen op Fuerte Tiuna en naar New York gebracht",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "aanval",
+        "bronnen": [
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "https://www.cbsnews.com/news/fuerte-tiuna-satellite-images-after-maduro-captured/"
+        ]
+      },
+      {
+        "bewering": "Er vielen ongeveer 80 doden, onder wie minstens twee burgers",
+        "hardheid": "schatting",
+        "hoofdstuk": "aanval",
+        "bronnen": [
+          "https://www.aljazeera.com/news/2026/1/17/nearly-50-venezuelan-soldiers-killed-in-us-abduction-of-president-maduro",
+          "https://www.bellingcat.com/news/2026/01/07/inside-the-strike-the-us-munition-that-hit-a-residential-building-in-venezuela/",
+          "https://www.csis.org/analysis/imagery-venezuela-shows-surgical-strike-not-shock-and-awe"
+        ],
+        "opmerking": "83 volgens Venezuela, ongeveer 75 volgens Amerikaanse functionarissen"
+      },
+      {
+        "bewering": "De VS noemen het een arrestatie en geen oorlog",
+        "hardheid": "officieel",
+        "hoofdstuk": "drugs",
+        "bronnen": [
+          "https://www.nbcnews.com/politics/trump-administration/secretary-state-marco-rubio-us-capture-maduro-war-venezuela-elections-rcna252111",
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm"
+        ]
+      },
+      {
+        "bewering": "Maduro hielp tonnen cocaïne naar de VS smokkelen",
+        "hardheid": "omstreden",
+        "hoofdstuk": "drugs",
+        "bronnen": [
+          "https://www.justice.gov/opa/media/1422326/dl",
+          "https://www.aljazeera.com/news/2026/12/17/where-does-maduros-trial-stand-and-is-he-immune-from-us-prosecution"
+        ],
+        "opmerking": "Aanklacht. Maduro pleit onschuldig, er is nog geen proces"
+      },
+      {
+        "bewering": "Trump gaf Maduro de schuld van Amerikaanse overdosesdoden",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "drugs",
+        "bronnen": [
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "https://www.cbsnews.com/news/trump-maduro-overdose-deaths-of-americans/"
+        ]
+      },
+      {
+        "bewering": "Bij de meeste dodelijke overdoses in de VS is fentanyl betrokken, en dat wordt vooral in Mexico gemaakt",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "drugs",
+        "bronnen": [
+          "https://www.cbsnews.com/news/trump-maduro-overdose-deaths-of-americans/",
+          "https://www.politifact.com/factchecks/2026/jan/07/donald-trump/Maduro-fentanyl-venezuela-mexico-trump/"
+        ],
+        "opmerking": "Cijfer van de CDC over 2024, herkomst volgens de DEA"
+      },
+      {
+        "bewering": "Trump zei op 3 januari dat de VS de olie terugneemt",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "olie",
+        "bronnen": [
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm"
+        ]
+      },
+      {
+        "bewering": "Venezuela meldt de grootste bewezen oliereserves, ongeveer 17,5 procent van de wereld",
+        "hardheid": "schatting",
+        "hoofdstuk": "olie",
+        "bronnen": [
+          "https://www.aljazeera.com/news/2025/9/4/venezuela-has-the-worlds-most-oil-why-doesnt-it-earn-more-from-exports"
+        ],
+        "opmerking": "Eigen opgave van landen. Het percentage is onze berekening"
+      },
+      {
+        "bewering": "Venezuela pompt ongeveer 1,1 procent van alle olie op",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "olie",
+        "bronnen": [
+          "https://api.eia.gov/bulk/INTL.zip"
+        ],
+        "opmerking": "Onze berekening uit de jaarcijfers over 2025, dus van vlak vóór de aanval. Sindsdien steeg de productie volgens de regering naar ruim 1,3 miljoen vaten per dag"
+      },
+      {
+        "bewering": "De olie was altijd van Venezuela, in 2007 nam de staat de meerderheid in buitenlandse projecten",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "geschiedenis",
+        "bronnen": [
+          "https://www.factcheck.org/2026/01/explaining-trumps-claim-that-venezuela-stole-u-s-oil/",
+          "https://www.lawfaremedia.org/article/explaining-trump-s-oil-grab"
+        ]
+      },
+      {
+        "bewering": "De productie stortte in door wanbeleid, corruptie en later sancties",
+        "hardheid": "deskundigen",
+        "hoofdstuk": "geschiedenis",
+        "bronnen": [
+          "https://www.lawfaremedia.org/article/explaining-trump-s-oil-grab",
+          "https://api.eia.gov/bulk/INTL.zip"
+        ],
+        "opmerking": "Hoe zwaar elke oorzaak weegt is omstreden. De daling begon vóór de sancties van 2017 en 2019"
+      },
+      {
+        "bewering": "Trump zei op 3 januari dat de Amerikaanse dominantie in de regio nooit meer ter discussie zal staan",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "macht",
+        "bronnen": [
+          "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm"
+        ]
+      },
+      {
+        "bewering": "De VS willen rivalen als China en Rusland uit de regio",
+        "hardheid": "officieel",
+        "hoofdstuk": "macht",
+        "bronnen": [
+          "https://www.nbcnews.com/politics/trump-administration/secretary-state-marco-rubio-us-capture-maduro-war-venezuela-elections-rcna252111"
+        ]
+      },
+      {
+        "bewering": "De verkiezing van 2024 was volgens waarnemers niet democratisch",
+        "hardheid": "deskundigen",
+        "hoofdstuk": "macht",
+        "bronnen": [
+          "https://www.voanews.com/a/carter-center-says-venezuela-election-cannot-be-considered-democratic-/7723954.html"
+        ]
+      },
+      {
+        "bewering": "Volgens het VN-mensenrechtenkantoor schond de aanval het internationaal recht",
+        "hardheid": "officieel",
+        "hoofdstuk": "drugs",
+        "bronnen": [
+          "https://news.un.org/en/story/2026/01/1166707"
+        ],
+        "opmerking": "Oordeel van een VN-kantoor en geen uitspraak van een rechter. De VS bestrijden het"
+      },
+      {
+        "bewering": "De VS beheren het geld uit de verkoop van Venezolaanse olie",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "antwoord",
+        "bronnen": [
+          "https://www.americanprogress.org/article/nearly-one-year-after-maduros-capture-trump-administration-allies-are-cashing-in-on-venezuelan-oil/",
+          "https://kuwaittimes.com/article/56528/world/a-year-after-maduros-capture-venezuelans-see-little-change/"
+        ],
+        "opmerking": "Van ongeveer 12,3 miljard dollar ging 12,1 miljard door naar Venezuela of leveranciers"
+      },
+      {
+        "bewering": "Delcy Rodríguez leidt het land nu. Er is nog geen datum voor verkiezingen",
+        "hardheid": "bevestigd",
+        "hoofdstuk": "antwoord",
+        "bronnen": [
+          "https://www.riotimesonline.com/venezuela-leader-hails-us-ties-skips-vote-new-year-address/",
+          "https://kuwaittimes.com/article/56528/world/a-year-after-maduros-capture-venezuelans-see-little-change/"
+        ]
+      }
+    ],
+    "slotkaart": {
+      "bij": "Officially",
+      "tot": "One year",
+      "regels": [
+        {
+          "tekst": "Officially: drugs",
+          "bij": "smuggling drugs"
+        },
+        {
+          "tekst": "Trump added: oil, power",
+          "bij": "named oil"
+        },
+        {
+          "tekst": "Main reason: disputed",
+          "bij": "is still"
+        }
+      ]
+    }
+  },
+  "cameravoering": {
+    "versie": 2,
+    "sleutel": "ea633e371ce252d9"
+  },
+  "aanloop": 1.7,
+  "uitloop": 0.9,
+  "audiobranding": "orbit-1",
+  "intro": {
+    "naam": "The World\nExplained",
+    "regel": "One question at a time",
+    "zegt": "The world, explained.",
+    "opening": "vraag",
+    "van": {
+      "plaats": [
+        0,
+        -22
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.67
+    },
+    "camera": {
+      "plaats": [
+        -55,
+        -22
+      ],
+      "breedte": 6700,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.69
+    }
+  },
+  "outro": {
+    "regel": "Sources in the description",
+    "knopBij": "Follow",
+    "camera": {
+      "plaats": [
+        -62,
+        -16
+      ],
+      "breedte": 7600,
+      "kanteling": 0,
+      "draaiing": 0,
+      "hoogte": 0.7
+    }
+  },
+  "volg": {
+    "bij": "That's the world",
+    "eerder": 0.5
+  },
+  "scenes": [
+    {
+      "id": "aanval",
+      "kop": "US forces seize Maduro",
+      "kernclaim": "Op 3 januari 2026 bombardeerden de VS doelen in en rond Caracas. Ze namen president Maduro gevangen en brachten hem naar New York. Er vielen ongeveer 75 tot 83 doden, onder wie minstens twee burgers.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 20,
+        "waarom": "Zonder het voorval zelf heeft de vraag geen gewicht. Plek, gevangenneming en doden horen er alle drie in"
+      },
+      "wissel": {
+        "plek": "CARACAS, VENEZUELA",
+        "kop": "US forces seize Maduro"
+      },
+      "bronnen": [
+        {
+          "titel": "The President's News Conference in Palm Beach, Florida",
+          "uitgever": "US Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Officieel transcript. Operatie, tijden, New York"
+        },
+        {
+          "titel": "Visualizing the US assault on Venezuela",
+          "uitgever": "CNN via WRAL",
+          "url": "https://www.wral.com/archive/22295210/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "CNN controleerde zelf beelden van zeker zeven plekken"
+        },
+        {
+          "titel": "Imagery from Venezuela Shows a Surgical Strike, Not Shock and Awe",
+          "uitgever": "CSIS",
+          "url": "https://www.csis.org/analysis/imagery-venezuela-shows-surgical-strike-not-shock-and-awe",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-09",
+          "opmerking": "Satellietstudie. Noemt Fort Tiuna, La Carlota, de haven van La Guaira en Higuerote"
+        },
+        {
+          "titel": "Photos show damage at Fuerte Tiuna, the military base where Maduro was captured",
+          "uitgever": "CBS News",
+          "url": "https://www.cbsnews.com/news/fuerte-tiuna-satellite-images-after-maduro-captured/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Plek van de gevangenneming, via AP"
+        },
+        {
+          "titel": "Nearly 50 Venezuelan soldiers killed in US abduction of President Maduro",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/1/17/nearly-50-venezuelan-soldiers-killed-in-us-abduction-of-president-maduro",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-17",
+          "opmerking": "83 doden volgens de Venezolaanse minister van Defensie"
+        },
+        {
+          "titel": "Inside the Strike: The US Munition That Hit a Residential Building in Venezuela",
+          "uitgever": "Bellingcat",
+          "url": "https://www.bellingcat.com/news/2026/01/07/inside-the-strike-the-us-munition-that-hit-a-residential-building-in-venezuela/",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-07",
+          "opmerking": "Flat in Catia La Mar, ongeveer 75 doden volgens Amerikaanse functionarissen"
+        }
+      ],
+      "verhaal": {
+        "moment": "Een flits boven de slapende stad",
+        "vraag": "Waarom vielen de VS Venezuela aan?",
+        "feit": "Een land haalde in één nacht de president van een ander land op",
+        "gevolg": "Ongeveer 80 doden, en een vraag die een jaar later nog open is",
+        "opening": "vraag",
+        "antwoordBij": "flew him",
+        "gevoel": "spanning",
+        "speelrichting": "Nieuwsgierig bij de vraag, strak bij de aanval, zachter bij de doden"
+      },
+      "handeling": {
+        "eerst": "De wereldbol duikt naar een satellietbeeld van Caracas",
+        "verandert": "De geraakte plekken lichten één voor één op",
+        "eind": "Een lijn loopt van Caracas naar New York"
+      },
+      "zinnen": [
+        {
+          "tekst": "Why did the US attack Venezuela?",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "On January 3rd, 2026, American forces bombed targets around Caracas, the capital.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "They captured President Nicolás Maduro, and flew him to New York.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Officials say around 80 people were killed: soldiers, but also civilians.",
+          "pauze": 0.3
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Welke vraag deze film beantwoordt en waar Venezuela ligt",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol"
+        },
+        {
+          "bij": "On January",
+          "kijker": "Hoe de aanval eruitzag voor wie daar woonde",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Plekken volgens CSIS en CNN. De clips zijn van 3 januari"
+        },
+        {
+          "bij": "targets",
+          "kijker": "Waar de bommen vielen en waar Maduro werd gepakt",
+          "blik": "satelliet",
+          "kaartrol": "hoofdrol",
+          "bron": "CSIS, CNN en CBS"
+        },
+        {
+          "bij": "and flew",
+          "kijker": "Hoe ver hij van huis werd gebracht",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "Gen. Caine en Trump, transcript. De lijn is geen vliegroute"
+        },
+        {
+          "bij": "Officials say",
+          "kijker": "Dat er ook gewone mensen geraakt zijn",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Bellingcat plaatste deze flat op de kaart"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Eerst het land. De kijker ziet waar Venezuela ligt terwijl de vraag in beeld staat"
+          },
+          "naar": {
+            "plaats": [
+              -67.096,
+              5.786
+            ],
+            "breedte": 1413,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.5062
+          },
+          "duur": 3,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              534,
+              1000,
+              1410
+            ],
+            "oordeel": 0.97,
+            "reden": "Venezuela in de vrije ruimte naast video, 1410 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "On January",
+          "naar": {
+            "plaats": [
+              -66.895,
+              10.505
+            ],
+            "breedte": 21,
+            "kanteling": 0,
+            "hoogte": 0.5,
+            "draaiing": 0
+          },
+          "duur": 1.1,
+          "eerder": 0,
+          "aankomst": false,
+          "handmatig": "Het satellietbeeld is maar 61 kilometer breed. In deze uitsnede passen de haven, het vliegveld en Fuerte Tiuna samen boven de ondertitel"
+        },
+        {
+          "op": "and flew",
+          "toon": {
+            "kern": [
+              "Caracas",
+              "New York"
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Beide eindpunten van de lijn, zodat de afstand te zien is. Het volgende hoofdstuk begint in hetzelfde beeld"
+          },
+          "naar": {
+            "plaats": [
+              -84.435,
+              27.477
+            ],
+            "breedte": 6148,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2651
+          },
+          "duur": 2.07,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Caracas",
+              "New York"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              858
+            ],
+            "oordeel": 0.95,
+            "reden": "Caracas, New York in de vrije ruimte naast video, 6150 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "On January",
+          "beeld": "vuur",
+          "titel": "Eyewitness video, Venezuela",
+          "uitsnedeVoor": "08242b9a",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "3 Jan 2026",
+          "bronGeluid": {
+            "volume": 0.7,
+            "onderStem": 0.16
+          },
+          "waarom": "De aanval zoals omwonenden hem zagen. Dat bewijst de eerste zin sterker dan elke tekening",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "targets"
+        },
+        {
+          "soort": "video",
+          "bij": "and flew",
+          "beeld": "maduro",
+          "titel": "Maduro in US custody, New York",
+          "uitsnedeVoor": "9cac16c6",
+          "focus": [
+            0.55,
+            0.4
+          ],
+          "uitleg": "3 Jan 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.08
+          },
+          "waarom": "De president loopt als gevangene tussen agenten, hetzelfde etmaal. Daarna wisselt het beeld naar wat er in Venezuela achterbleef",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "knippen": [
+            {
+              "bij": "Officials say",
+              "beeld": "flat",
+              "titel": "Apartment block, Catia La Mar",
+              "uitsnedeVoor": "a18c265a",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "4 Jan 2026",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.1
+              }
+            },
+            {
+              "bij": "people",
+              "beeld": "puin",
+              "titel": "Residents, Catia La Mar",
+              "uitsnedeVoor": "f66e55e8",
+              "focus": [
+                0.35,
+                0.4
+              ],
+              "uitleg": "4 Jan 2026",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.1
+              }
+            },
+            {
+              "bij": "but also",
+              "beeld": "kamer",
+              "titel": "Inside the building",
+              "uitsnedeVoor": "b7935274",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "4 Jan 2026",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.1
+              }
+            }
+          ]
+        }
+      ],
+      "accent": [
+        "attack",
+        "Caracas",
+        "captured",
+        "New York",
+        "80",
+        "civilians"
+      ],
+      "markeringen": [
+        {
+          "naam": "Fuerte Tiuna",
+          "plaats": [
+            -66.9107,
+            10.437
+          ],
+          "bij": "targets",
+          "klein": true,
+          "tot": "and flew",
+          "onderregel": "Maduro captured here",
+          "onderregelBij": "captured"
+        },
+        {
+          "naam": "La Guaira port",
+          "plaats": [
+            -66.939,
+            10.602
+          ],
+          "bij": "the capital",
+          "klein": true,
+          "tot": "and flew",
+          "boven": true
+        },
+        {
+          "naam": "La Carlota air base",
+          "plaats": [
+            -66.8423,
+            10.4845
+          ],
+          "bij": "Caracas",
+          "klein": true,
+          "tot": "and flew"
+        },
+        {
+          "naam": "Caracas",
+          "plaats": [
+            -66.9036,
+            10.488
+          ],
+          "bij": "and flew",
+          "klein": false
+        },
+        {
+          "naam": "New York",
+          "plaats": [
+            -74.006,
+            40.7128
+          ],
+          "bij": "New York",
+          "klein": false,
+          "tot": "people"
+        }
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "satelliet",
+          "titel": "Caracas, from space",
+          "beelden": [
+            {
+              "data": "caracas",
+              "tijd": "12 Feb 2026",
+              "bij": "2026"
+            }
+          ],
+          "bij": "2026",
+          "tot": "and flew",
+          "overgang": "wissel",
+          "herkomst": {
+            "bron": "Copernicus Sentinel-2",
+            "url": "https://dataspace.copernicus.eu",
+            "peildatum": "12 Feb 2026",
+            "aard": "gemeten",
+            "maker": "ESA",
+            "nauwkeurig": "10 meter per pixel",
+            "voorwaarden": "Vrij te gebruiken met bronvermelding"
+          },
+          "waarom": "De stad ligt in een dal achter de bergen, vlak bij zee. Zo zie je in een blik waar de geraakte plekken liggen"
+        },
+        {
+          "soort": "reis",
+          "titel": "Flown to New York",
+          "wijze": "verbinding",
+          "weg": "abstract",
+          "trajecten": [
+            {
+              "data": "newyork"
+            }
+          ],
+          "duur": 1.1,
+          "bij": "and flew",
+          "tot": "people",
+          "herkomst": {
+            "bron": "US transcript, 3 Jan 2026",
+            "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+            "peildatum": "3 Jan 2026",
+            "aard": "illustratief",
+            "maker": "scripts/geodata.py verbinding",
+            "voorwaarden": "Publiek domein",
+            "onzeker": "Een rechte verbinding over de bol. Geen gevolgde route"
+          },
+          "waarom": "De afstand laat zien hoe uitzonderlijk dit is: de president van een land zit een etmaal later in een cel aan de andere kant van de zee"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "begin",
+          "tot": "On January",
+          "waarom": "De opening houdt de wereldbol vrij"
+        },
+        {
+          "bij": "targets",
+          "tot": "and flew",
+          "waarom": "Het satellietbeeld met de geraakte plekken vertelt dit deel zelf, een venster zou ze bedekken"
+        }
+      ],
+      "gebeurtenisdatum": "2026-01-03"
+    },
+    {
+      "id": "drugs",
+      "kop": "Reason 1: drugs",
+      "kernclaim": "De VS noemen het een arrestatie. Maduro is aangeklaagd voor het helpen smokkelen van cocaïne en zegt dat hij onschuldig is. Fentanyl, betrokken bij de meeste dodelijke overdoses in de VS, komt vooral uit Mexico.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 22,
+        "waarom": "De officiële reden moet eerlijk en volledig aan bod komen, met de verdediging en met wat er niet aan klopt"
+      },
+      "wissel": {
+        "plek": "WHAT THE US SAYS",
+        "kop": "Reason 1: drugs",
+        "soort": "door"
+      },
+      "bronnen": [
+        {
+          "titel": "The President's News Conference in Palm Beach, Florida",
+          "uitgever": "US Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Trump legt de schuld van overdoses bij Maduro"
+        },
+        {
+          "titel": "United States v. Nicolás Maduro Moros, superseding indictment S4 11 Cr. 205",
+          "uitgever": "US Department of Justice",
+          "url": "https://www.justice.gov/opa/media/1422326/dl",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "De aanklacht zelf. Cocaïne 67 keer, fentanyl 0 keer"
+        },
+        {
+          "titel": "Marco Rubio says U.S. capture of Maduro isn't a war against Venezuela",
+          "uitgever": "NBC News",
+          "url": "https://www.nbcnews.com/politics/trump-administration/secretary-state-marco-rubio-us-capture-maduro-war-venezuela-elections-rcna252111",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-04",
+          "opmerking": "Rubio: arrestatie en geen oorlog"
+        },
+        {
+          "titel": "Venezuela's people must be heard, insists UN human rights chief",
+          "uitgever": "UN News",
+          "url": "https://news.un.org/en/story/2026/01/1166707",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-06",
+          "opmerking": "VN-mensenrechtenkantoor: in strijd met het VN-Handvest. Noemt ook de eigen staat van dienst van Venezuela slecht"
+        },
+        {
+          "titel": "Trump blames Maduro for overdose deaths of \"countless Americans,\" but experts say analysis doesn't back it up",
+          "uitgever": "CBS News",
+          "url": "https://www.cbsnews.com/news/trump-maduro-overdose-deaths-of-americans/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-06",
+          "opmerking": "CDC: fentanyl bij 65 procent van de overdosesdoden in 2024. DEA: vooral gemaakt in Mexico"
+        },
+        {
+          "titel": "Maduro didn't flood the US with fentanyl",
+          "uitgever": "PolitiFact",
+          "url": "https://www.politifact.com/factchecks/2026/jan/07/donald-trump/Maduro-fentanyl-venezuela-mexico-trump/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-07",
+          "opmerking": "Geen enkel DEA-rapport van 2017 tot en met 2025 noemt Venezuela als bron van fentanyl"
+        },
+        {
+          "titel": "Where does Maduro's trial stand, and is he immune from US prosecution?",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/17/where-does-maduros-trial-stand-and-is-he-immune-from-us-prosecution",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-17",
+          "opmerking": "Pleit onschuldig. Uitspraak over immuniteit open, proces op zijn vroegst juni 2027"
+        }
+      ],
+      "verhaal": {
+        "moment": "De lijn begint in Mexico en niet in Venezuela",
+        "vraag": "Ging het echt om drugs?",
+        "feit": "De dodelijkste drug in de VS komt vooral uit een ander land",
+        "gevolg": "De officiële reden verklaart niet alles",
+        "opening": "feit",
+        "antwoordBij": "fentanyl",
+        "gevoel": "verbazing",
+        "speelrichting": "Zakelijk bij de aanklacht, een kleine wending bij but"
+      },
+      "handeling": {
+        "eerst": "Maduro wordt naar de rechtbank gebracht",
+        "verandert": "De aandacht schuift van de aanklacht naar een ander getal",
+        "eind": "Een lijn loopt van Mexico naar de VS, niet vanuit Venezuela"
+      },
+      "zinnen": [
+        {
+          "tekst": "Reason one: drugs. The US called this an arrest, not a war.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "But the UN human rights office says the attack broke international law.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Maduro is charged with helping to smuggle tons of cocaine into America.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "He says he is not guilty, and awaits trial.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Trump blamed him for American overdose deaths. But most of those involve fentanyl, mostly made in Mexico.",
+          "pauze": 0.3
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat de VS dit als politiewerk presenteren",
+          "blik": "video",
+          "kaartrol": "context",
+          "bron": "Rubio, NBC, 4 januari"
+        },
+        {
+          "bij": "But the UN",
+          "kijker": "Dat de aanval zelf ook omstreden is",
+          "blik": "citaat",
+          "kaartrol": "context",
+          "bron": "VN-mensenrechtenkantoor, 6 januari"
+        },
+        {
+          "bij": "Maduro is",
+          "kijker": "Wat er precies in de aanklacht staat",
+          "blik": "citaat",
+          "kaartrol": "context",
+          "bron": "De aanklacht zelf"
+        },
+        {
+          "bij": "most of those",
+          "kijker": "Welke drug de meeste slachtoffers maakt",
+          "blik": "grafiek",
+          "kaartrol": "steun",
+          "bron": "CDC via CBS, 2024"
+        },
+        {
+          "bij": "mostly made",
+          "kijker": "Dat die drug uit een ander land komt",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "DEA via CBS en PolitiFact"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het land van de verdachte. De rechtszaak zelf is in de clips te zien, en daarna zoomt het beeld uit naar Mexico"
+          },
+          "naar": {
+            "plaats": [
+              -66.297,
+              6.464
+            ],
+            "breedte": 1797,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3011
+          },
+          "duur": 1.16,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0102,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              996
+            ],
+            "oordeel": 0.91,
+            "reden": "Venezuela in de vrije ruimte naast video en quote en document, 1800 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Trump blamed",
+          "toon": {
+            "kern": [
+              "Caracas",
+              {
+                "land": "Mexico"
+              }
+            ],
+            "erbij": [
+              "New York"
+            ],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Nu gaat het over een ander land. Mexico en Venezuela staan samen in beeld, zodat het verschil te zien is"
+          },
+          "naar": {
+            "plaats": [
+              -86.138,
+              27.698
+            ],
+            "breedte": 6147,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3263
+          },
+          "duur": 1.17,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM06",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Caracas",
+              "Mexico"
+            ],
+            "erbij": [
+              "New York"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              1093
+            ],
+            "oordeel": 0.96,
+            "reden": "Caracas, Mexico in de vrije ruimte naast kerncijfer, 6150 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "court",
+          "titel": "Maduro taken to court, New York",
+          "uitsnedeVoor": "b24a96b9",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "5 Jan 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          },
+          "waarom": "Je ziet letterlijk een arrestatie, dus waarom de VS dat woord gebruiken",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "But the UN"
+        },
+        {
+          "soort": "quote",
+          "bij": "But the UN",
+          "tot": "Maduro is",
+          "citaat": "violates the fundamental principle of international law …",
+          "vorm": "letterlijk",
+          "ingekort": true,
+          "bron": "UN News",
+          "url": "https://news.un.org/en/story/2026/01/1166707",
+          "spreker": "Ravina Shamdasani",
+          "rol": "UN human rights office, 6 Jan 2026",
+          "waarom": "Dit is een oordeel van de VN en niet van ons. De letterlijke woorden met de naam erbij laten dat zien",
+          "effecten": [
+            {
+              "soort": "stift",
+              "bij": "broke",
+              "doel": {
+                "tekst": "violates"
+              },
+              "waarom": "Het oordeel zelf licht op als de stem broke zegt"
+            }
+          ],
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          }
+        },
+        {
+          "soort": "document",
+          "bij": "Maduro is",
+          "tot": "not guilty",
+          "organisatie": "US Department of Justice",
+          "titel": "Indictment of Nicolás Maduro",
+          "datum": "2026-01-03",
+          "passage": "… corrupted once-legitimate institutions to import tons of cocaine into the United States.",
+          "pagina": "p. 1",
+          "markeer": "tons of cocaine",
+          "ingekort": true,
+          "url": "https://www.justice.gov/opa/media/1422326/dl",
+          "aard": "Claim",
+          "waarom": "De zin gaat over wat er op papier staat. De passage met het label Claim maakt duidelijk dat het een beschuldiging is",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          },
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "tons of cocaine"
+              },
+              "bij": "tons",
+              "waarom": "De woorden van de stem lichten op in het echte document"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "bij": "not guilty",
+          "beeld": "wagen",
+          "titel": "Maduro in custody, New York",
+          "uitsnedeVoor": "d5bd9934",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "5 Jan 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          },
+          "waarom": "Hij zit vast en wacht op zijn proces. Het beeld past bij de zin dat er nog geen uitspraak is",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "American overdose"
+        },
+        {
+          "soort": "kerncijfer",
+          "bij": "deaths",
+          "tot": "mostly made",
+          "gegevens": "overdoses",
+          "gegevensDeel": "Fentanyl",
+          "boven": "Overdose deaths involving fentanyl",
+          "eenheid": "of US overdose deaths, 2024",
+          "waarom": "Eén getal maakt meteen duidelijk om welke drug het in Amerika echt draait",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De kaart met Mexico en de VS blijft erboven zichtbaar"
+          }
+        }
+      ],
+      "accent": [
+        "drugs",
+        "arrest",
+        "UN",
+        "international law",
+        "cocaine",
+        "not guilty",
+        "fentanyl",
+        "Mexico"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        },
+        {
+          "gebied": "Mexico",
+          "bij": "mostly made"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Caracas",
+          "plaats": [
+            -66.9036,
+            10.488
+          ],
+          "bij": "begin",
+          "klein": false
+        },
+        {
+          "naam": "New York",
+          "plaats": [
+            -74.006,
+            40.7128
+          ],
+          "bij": "arrest",
+          "klein": false
+        },
+        {
+          "naam": "Mexico",
+          "plaats": [
+            -102.5,
+            23.6
+          ],
+          "bij": "mostly made",
+          "klein": false
+        }
+      ],
+      "gegevens": [
+        {
+          "id": "overdoses",
+          "titel": "Drugs in US overdose deaths",
+          "soort": "percentage",
+          "eenheid": "% of overdose deaths",
+          "periode": "2024",
+          "maat": {
+            "na": "%"
+          },
+          "rest": true,
+          "herkomst": {
+            "bron": "CDC, via CBS News",
+            "url": "https://www.cbsnews.com/news/trump-maduro-overdose-deaths-of-americans/",
+            "peildatum": "2024",
+            "aard": "gemeten",
+            "onzeker": "Bij één overlijden kunnen meer drugs betrokken zijn. De percentages tellen dus niet op"
+          },
+          "waarden": [
+            {
+              "naam": "Fentanyl",
+              "waarde": 65
+            }
+          ]
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Where most US fentanyl is made",
+          "wijze": "verbinding",
+          "weg": "abstract",
+          "trajecten": [
+            {
+              "data": "fentanyl"
+            }
+          ],
+          "duur": 0.8,
+          "bij": "mostly made",
+          "tot": "eind",
+          "herkomst": {
+            "bron": "DEA, via CBS News",
+            "url": "https://www.cbsnews.com/news/trump-maduro-overdose-deaths-of-americans/",
+            "peildatum": "2025",
+            "aard": "illustratief",
+            "maker": "scripts/geodata.py verbinding",
+            "voorwaarden": "Publiek domein",
+            "onzeker": "Een rechte verbinding over de bol. Geen gevolgde route"
+          },
+          "waarom": "De lijn begint in Mexico en niet in Venezuela. Dat is precies het punt van deze zin"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "mostly made",
+          "tot": "eind",
+          "waarom": "De kaart laat zien dat het om een ander land gaat. Een venster zou Venezuela of Mexico bedekken"
+        }
+      ],
+      "gebeurtenisdatum": "2026-01-05"
+    },
+    {
+      "id": "olie",
+      "kop": "Reason 2: oil",
+      "kernclaim": "Op dezelfde dag zei Trump dat de VS de olie terugneemt. Venezuela meldt de grootste bewezen reserves ter wereld, ongeveer 17,5 procent, maar pompt ongeveer 1,1 procent van de wereldproductie.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 18,
+        "waarom": "Hier kantelt het verhaal. De uitspraak van Trump en het verschil tussen voorraad en productie vragen allebei kijktijd"
+      },
+      "wissel": {
+        "plek": "TRUMP, THE SAME DAY",
+        "kop": "Reason 2: oil",
+        "soort": "door"
+      },
+      "bronnen": [
+        {
+          "titel": "The President's News Conference in Palm Beach, Florida",
+          "uitgever": "US Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Trump over olie, letterlijk"
+        },
+        {
+          "titel": "Venezuela has the world's most oil: Why doesn't it earn more from exports?",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2025/9/4/venezuela-has-the-worlds-most-oil-why-doesnt-it-earn-more-from-exports",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2025-09-04",
+          "opmerking": "303 miljard vaten in 2023, wereld ongeveer 1,73 biljoen"
+        },
+        {
+          "titel": "International Energy Statistics, crude oil including lease condensate",
+          "uitgever": "US EIA",
+          "url": "https://api.eia.gov/bulk/INTL.zip",
+          "soort": "primair",
+          "gepubliceerd": "2026-07-02",
+          "opmerking": "Venezuela 973 en wereld 84.675 duizend vaten per dag in 2025"
+        }
+      ],
+      "verhaal": {
+        "moment": "Trump zegt zelf we should have taken back",
+        "vraag": "Waar ging het dan nog meer om?",
+        "feit": "Trump noemt op dezelfde dag zelf de olie",
+        "gevolg": "Het land met de meeste olie pompt er bijna niets van op",
+        "opening": "vraag",
+        "antwoordBij": "two: oil",
+        "gevoel": "verbazing",
+        "speelrichting": "Nieuwsgierig bij two, daarna Trump alleen laten spreken"
+      },
+      "handeling": {
+        "eerst": "Een olieterrein in Venezuela",
+        "verandert": "Trump zegt dat de VS de olie terugneemt",
+        "eind": "Twee balken naast elkaar: veel voorraad, weinig productie"
+      },
+      "zinnen": [
+        {
+          "tekst": "Reason two: oil. President Trump, that day:",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "We're going to take back the oil that, frankly, we should have taken back a long time ago.",
+          "pauze": 0.4,
+          "origineel": {
+            "beeld": "trump",
+            "van": 0.1,
+            "duur": 3.9,
+            "woorden": [
+              0,
+              0.36,
+              0.5,
+              0.62,
+              0.76,
+              0.98,
+              1.14,
+              1.36,
+              1.88,
+              2.44,
+              2.52,
+              2.64,
+              2.76,
+              2.98,
+              3.22,
+              3.38,
+              3.52,
+              3.72
+            ],
+            "letterlijk": "We're going to take back the oil that, frankly, we should have taken back a long time ago.",
+            "context": "Persconferentie van 3 januari 2026 over de toekomst van Venezuela. Ervoor zegt hij dat oliemaatschappijen er geld in steken, erna dat er veel geld uit de grond komt. De zin is heel gebruikt"
+          }
+        },
+        {
+          "tekst": "Venezuela reports the largest reserves on Earth: over 17 percent.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Yet it pumped only about one percent of the world's oil.",
+          "pauze": 0.3
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat er nog een verklaring is",
+          "blik": "video",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "We're going",
+          "kijker": "Dat Trump de olie zelf noemt",
+          "blik": "persoon",
+          "kaartrol": "context",
+          "bron": "Officieel transcript"
+        },
+        {
+          "bij": "Venezuela reports",
+          "kijker": "Dat Venezuela meer olie meldt dan elk ander land",
+          "blik": "grafiek",
+          "kaartrol": "steun",
+          "bron": "Al Jazeera, reserves 2023"
+        },
+        {
+          "bij": "17 percent",
+          "kijker": "Dat veel in de grond niet hetzelfde is als veel oppompen",
+          "blik": "grafiek",
+          "kaartrol": "context",
+          "bron": "Eigen berekening uit Al Jazeera en EIA"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het hele land met de plek van de clip erin"
+          },
+          "naar": {
+            "plaats": [
+              -67.096,
+              5.786
+            ],
+            "breedte": 1413,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.22,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              858
+            ],
+            "oordeel": 0.94,
+            "reden": "Venezuela in de vrije ruimte naast video, 1410 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "Venezuela reports",
+          "toon": {
+            "kern": [
+              "Caracas",
+              {
+                "stad": "Riyadh"
+              },
+              {
+                "stad": "Ottawa"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "nabij": "bol",
+            "vergelijk": false,
+            "waarom": "Alle landen uit de lijst tegelijk op de bol, zodat je de cirkels kunt vergelijken"
+          },
+          "naar": {
+            "plaats": [
+              -11.079,
+              53.031
+            ],
+            "breedte": 13348,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3336
+          },
+          "duur": 1.4,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0,
+            "oost": 0.92
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM01",
+              "CAM05",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Caracas",
+              "Riyadh",
+              "Ottawa"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              289,
+              1000,
+              992
+            ],
+            "oordeel": 0.99,
+            "reden": "Caracas, Riyadh, Ottawa in de vrije ruimte naast ranglijst en versus, 13350 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "fakkels",
+          "titel": "Oil site, Cabimas",
+          "uitsnedeVoor": "841d351a",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "1 Sep 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          },
+          "waarom": "Het olieland zelf, met de fakkels boven de muur. Dat zet het tweede motief klaar",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "knippen": [
+            {
+              "bij": "that day",
+              "beeld": "caracas",
+              "titel": "Caracas during the attack",
+              "uitsnedeVoor": "f823e29d",
+              "focus": [
+                0.5,
+                0.5
+              ],
+              "uitleg": "3 Jan 2026",
+              "bronGeluid": {
+                "volume": 0.6,
+                "onderStem": 0.14
+              }
+            },
+            {
+              "bij": "We're going",
+              "beeld": "trump",
+              "titel": "Donald Trump",
+              "uitsnedeVoor": "36db057a",
+              "focus": [
+                0.5,
+                0.4
+              ],
+              "uitleg": "US President, 3 Jan 2026",
+              "bronGeluid": {
+                "volume": 0.95,
+                "onderStem": 0.02
+              }
+            }
+          ],
+          "tot": "Venezuela reports"
+        },
+        {
+          "soort": "ranglijst",
+          "bij": "Venezuela reports",
+          "tot": "17 percent",
+          "gegevens": "reserves",
+          "volgorde": "grootte",
+          "effecten": [
+            {
+              "soort": "focus",
+              "bij": "largest",
+              "tot": "Earth",
+              "doel": {
+                "deel": "Venezuela"
+              },
+              "waarom": "Op het woord largest licht Venezuela op in de lijst en op de kaart"
+            }
+          ],
+          "waarom": "De stem zegt dat Venezuela bovenaan staat. In de lijst zie je ook met welke landen je het vergelijkt",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De cirkels op de kaart tonen dezelfde cijfers en blijven erboven zichtbaar"
+          }
+        },
+        {
+          "soort": "versus",
+          "bij": "17 percent",
+          "tot": "eind",
+          "gegevens": "aandeel",
+          "waarom": "Voorraad en productie worden vaak verward. Naast elkaar in dezelfde eenheid is het verschil meteen duidelijk",
+          "aard": "Estimate",
+          "effecten": [
+            {
+              "soort": "focus",
+              "bij": "one percent",
+              "doel": {
+                "deel": "Pumped up"
+              },
+              "waarom": "De blik gaat naar het kleine getal op het moment dat de stem het noemt"
+            }
+          ],
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Zelfde plek als de lijst ervoor, zodat de blik niet hoeft te zoeken"
+          }
+        }
+      ],
+      "accent": [
+        "oil",
+        "take back",
+        "largest",
+        "17 percent",
+        "one percent"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Cabimas",
+          "plaats": [
+            -71.446,
+            10.388
+          ],
+          "bij": "begin",
+          "klein": false,
+          "tot": "Venezuela reports"
+        },
+        {
+          "naam": "Caracas",
+          "plaats": [
+            -66.9036,
+            10.488
+          ],
+          "bij": "begin",
+          "klein": true,
+          "tot": "Venezuela reports"
+        }
+      ],
+      "gegevens": [
+        {
+          "id": "reserves",
+          "titel": "Reported oil reserves",
+          "soort": "aantal",
+          "eenheid": "billion barrels",
+          "periode": "2023",
+          "rest": true,
+          "herkomst": {
+            "bron": "Al Jazeera, OPEC data",
+            "url": "https://www.aljazeera.com/news/2025/9/4/venezuela-has-the-worlds-most-oil-why-doesnt-it-earn-more-from-exports",
+            "peildatum": "2023",
+            "aard": "gemeten",
+            "onzeker": "Landen melden hun reserves zelf. Veel van de Venezolaanse olie is zwaar en duur om te winnen"
+          },
+          "waarden": [
+            {
+              "naam": "Venezuela",
+              "gebied": "Venezuela",
+              "waarde": 303
+            },
+            {
+              "naam": "Saudi Arabia",
+              "gebied": "Saudi Arabia",
+              "waarde": 267
+            },
+            {
+              "naam": "Iran",
+              "gebied": "Iran",
+              "waarde": 209
+            },
+            {
+              "naam": "Canada",
+              "gebied": "Canada",
+              "plaats": [
+                -106,
+                54
+              ],
+              "waarde": 164
+            },
+            {
+              "naam": "United States",
+              "gebied": "United States",
+              "plaats": [
+                -98.5,
+                39
+              ],
+              "waarde": 55
+            }
+          ]
+        },
+        {
+          "id": "aandeel",
+          "titel": "Venezuela's share of world oil",
+          "soort": "percentage",
+          "eenheid": "of world total",
+          "periode": "2023 and 2025",
+          "maat": {
+            "na": "%",
+            "decimalen": 1
+          },
+          "rest": true,
+          "herkomst": {
+            "bron": "Al Jazeera 2023, EIA 2025",
+            "url": "https://api.eia.gov/bulk/INTL.zip",
+            "peildatum": "2023 and 2025",
+            "aard": "berekend",
+            "onzeker": "Eigen berekening: 303 van 1.730 miljard vaten, en 973 van 84.675 duizend vaten per dag"
+          },
+          "waarden": [
+            {
+              "naam": "In the ground",
+              "waarde": 17.5,
+              "bij": "17 percent"
+            },
+            {
+              "naam": "Pumped up",
+              "waarde": 1.1,
+              "bij": "pumped"
+            }
+          ]
+        }
+      ],
+      "geo": [
+        {
+          "soort": "waarden",
+          "gegevens": "reserves",
+          "vorm": "symbool",
+          "bij": "Venezuela reports",
+          "tot": "eind",
+          "maxStraal": 70,
+          "waarom": "Op de kaart is de cirkel van Venezuela ruim vijf keer zo groot als die van de VS. Zo zie je waarom dit land opvalt"
+        }
+      ],
+      "gebeurtenisdatum": "2026-01-03"
+    },
+    {
+      "id": "geschiedenis",
+      "kop": "Whose oil is it?",
+      "kernclaim": "Dat Venezuela Amerikaanse olie stal is te simpel. De olie was altijd van Venezuela. Amerikaanse bedrijven bouwden mee en in 2007 nam de staat de meerderheid in hun projecten. Later stortte de productie in door wanbeleid, corruptie en sancties.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 20,
+        "waarom": "De uitspraak van Trump vraagt controle, en zonder 2007 en de instorting begrijpt niemand waarom olie hier zo gevoelig ligt"
+      },
+      "wissel": {
+        "plek": "FACT CHECK",
+        "kop": "Whose oil is it?",
+        "soort": "door"
+      },
+      "bronnen": [
+        {
+          "titel": "Explaining Trump's Claim That Venezuela 'Stole' U.S. Oil",
+          "uitgever": "FactCheck.org",
+          "url": "https://www.factcheck.org/2026/01/explaining-trumps-claim-that-venezuela-stole-u-s-oil/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-14",
+          "opmerking": "Te simpel. Olie was van Venezuela. 1976 met vergoeding, 2007 meerderheid voor de staat"
+        },
+        {
+          "titel": "Explaining Trump's Oil Grab",
+          "uitgever": "Lawfare",
+          "url": "https://www.lawfaremedia.org/article/explaining-trump-s-oil-grab",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-13",
+          "opmerking": "Emily Meierding: wanbeleid, corruptie, verval en later sancties. Meer motieven dan alleen olie"
+        },
+        {
+          "titel": "International Energy Statistics, crude oil including lease condensate",
+          "uitgever": "US EIA",
+          "url": "https://api.eia.gov/bulk/INTL.zip",
+          "soort": "primair",
+          "gepubliceerd": "2026-07-02",
+          "opmerking": "Jaarreeks productie Venezuela"
+        }
+      ],
+      "verhaal": {
+        "moment": "De lijn valt van drie naar een half miljoen",
+        "vraag": "Had Venezuela olie van Amerika gestolen?",
+        "feit": "De olie was altijd van Venezuela",
+        "gevolg": "Beide landen voelen zich tekortgedaan, en de industrie stortte in",
+        "opening": "situatie",
+        "antwoordBij": "too simple",
+        "gevoel": "nieuwsgierigheid",
+        "speelrichting": "Uitleggend en rustig, met nadruk op always en 2007"
+      },
+      "handeling": {
+        "eerst": "De kop van een feitencheck",
+        "verandert": "Het jaar 2007 verschijnt op de lijn",
+        "eind": "De grafiek valt van drie naar een half miljoen vaten"
+      },
+      "zinnen": [
+        {
+          "tekst": "Trump says Venezuela stole America's oil.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Fact checkers say that's too simple: the oil always belonged to Venezuela.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "American companies helped build the industry, but in 2007, Venezuela took control of their projects.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "Later, production collapsed, after bad management, corruption and US sanctions.",
+          "pauze": 0.3
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Dat deze uitspraak is nagekeken",
+          "blik": "citaat",
+          "kaartrol": "context",
+          "bron": "FactCheck.org"
+        },
+        {
+          "bij": "too simple",
+          "kijker": "Dat het om olie in Venezolaanse grond gaat",
+          "blik": "video",
+          "kaartrol": "steun"
+        },
+        {
+          "bij": "American companies",
+          "kijker": "Wat er in 1976 en 2007 gebeurde",
+          "blik": "grafiek",
+          "kaartrol": "context",
+          "bron": "FactCheck.org"
+        },
+        {
+          "bij": "Later",
+          "kijker": "Hoe diep de productie viel",
+          "blik": "grafiek",
+          "kaartrol": "context",
+          "bron": "EIA, jaarcijfers"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het land staat stil terwijl de tijdlijn en de grafiek eronder opbouwen"
+          },
+          "naar": {
+            "plaats": [
+              -66.268,
+              6.465
+            ],
+            "breedte": 1986,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2825
+          },
+          "duur": 1.32,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.0076,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              925
+            ],
+            "oordeel": 1,
+            "reden": "Venezuela in de vrije ruimte naast artikel en video en tijdlijn en trend, 1990 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "artikel",
+          "bij": "begin",
+          "tot": "too simple",
+          "uitgever": "FactCheck.org",
+          "kop": "Explaining Trump's Claim That Venezuela 'Stole' U.S. Oil",
+          "datum": "2026-01-14",
+          "url": "https://www.factcheck.org/2026/01/explaining-trumps-claim-that-venezuela-stole-u-s-oil/",
+          "waarom": "De kop laat zien dat een onafhankelijke redactie juist deze uitspraak heeft uitgezocht",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Een kop leest het best op de vaste plek onderin"
+          },
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "'Stole' U.S. Oil"
+              },
+              "bij": "stole",
+              "waarom": "Het omstreden woord licht op als de stem het zegt"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "bij": "too simple",
+          "beeld": "straat",
+          "titel": "Oil town of Cabimas, Venezuela",
+          "uitsnedeVoor": "06d58fa3",
+          "focus": [
+            0.5,
+            0.55
+          ],
+          "uitleg": "1 Sep 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.1
+          },
+          "waarom": "De olie zit onder een gewone Venezolaanse stad. Dat maakt van wie ze is tastbaar",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "American companies"
+        },
+        {
+          "soort": "tijdlijn",
+          "bij": "American companies",
+          "tot": "Later",
+          "titel": "Who ran Venezuela's oil?",
+          "punten": [
+            {
+              "tijd": "Before",
+              "tekst": "Foreign companies run it",
+              "bij": "American companies"
+            },
+            {
+              "tijd": "1976",
+              "tekst": "State takes over the industry",
+              "bij": "helped build"
+            },
+            {
+              "tijd": "2007",
+              "tekst": "State takes control of foreign projects",
+              "bij": "2007"
+            }
+          ],
+          "nu": 2,
+          "waarom": "Drie momenten op een lijn. De stem hoeft 1976 dan niet apart uit te leggen",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          }
+        },
+        {
+          "soort": "trend",
+          "bij": "Later",
+          "tot": "eind",
+          "gegevens": "productie",
+          "effecten": [
+            {
+              "soort": "pijl",
+              "bij": "US sanctions",
+              "doel": {
+                "deel": "2019"
+              },
+              "tekst": "Sanctions, 2019",
+              "waarom": "De pijl laat zien dat de sancties kwamen toen de productie al ver was gedaald"
+            }
+          ],
+          "waarom": "De stem zegt dat de productie instortte. De lijn laat zien wanneer en hoe diep, en dat zij al daalde vóór de sancties van 2019",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "De kaart met Venezuela blijft erboven staan"
+          }
+        }
+      ],
+      "accent": [
+        "stole",
+        "too simple",
+        "always",
+        "2007",
+        "collapsed",
+        "sanctions"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Orinoco Belt",
+          "plaats": [
+            -64.5,
+            8.5
+          ],
+          "bij": "the oil always",
+          "klein": false,
+          "onderregel": "Most oil and foreign projects",
+          "onderregelBij": "took control"
+        }
+      ],
+      "gegevens": [
+        {
+          "id": "productie",
+          "titel": "Venezuela's oil production",
+          "soort": "aantal",
+          "eenheid": "million barrels a day",
+          "periode": "1998–2025",
+          "maat": {
+            "decimalen": 1
+          },
+          "rest": true,
+          "herkomst": {
+            "bron": "US EIA",
+            "url": "https://api.eia.gov/bulk/INTL.zip",
+            "peildatum": "2025",
+            "aard": "gemeten",
+            "nauwkeurig": "Afgerond op duizend vaten per dag"
+          },
+          "waarden": [
+            {
+              "naam": "1998",
+              "waarde": 3.119
+            },
+            {
+              "naam": "1999",
+              "waarde": 2.785
+            },
+            {
+              "naam": "2000",
+              "waarde": 2.894
+            },
+            {
+              "naam": "2001",
+              "waarde": 2.807
+            },
+            {
+              "naam": "2002",
+              "waarde": 2.435
+            },
+            {
+              "naam": "2003",
+              "waarde": 2.303
+            },
+            {
+              "naam": "2004",
+              "waarde": 2.564
+            },
+            {
+              "naam": "2005",
+              "waarde": 2.84
+            },
+            {
+              "naam": "2006",
+              "waarde": 2.785
+            },
+            {
+              "naam": "2007",
+              "waarde": 2.82
+            },
+            {
+              "naam": "2008",
+              "waarde": 2.51
+            },
+            {
+              "naam": "2009",
+              "waarde": 2.52
+            },
+            {
+              "naam": "2010",
+              "waarde": 2.41
+            },
+            {
+              "naam": "2011",
+              "waarde": 2.5
+            },
+            {
+              "naam": "2012",
+              "waarde": 2.5
+            },
+            {
+              "naam": "2013",
+              "waarde": 2.5
+            },
+            {
+              "naam": "2014",
+              "waarde": 2.5
+            },
+            {
+              "naam": "2015",
+              "waarde": 2.489,
+              "bij": "production"
+            },
+            {
+              "naam": "2016",
+              "waarde": 2.254
+            },
+            {
+              "naam": "2017",
+              "waarde": 1.997
+            },
+            {
+              "naam": "2018",
+              "waarde": 1.486
+            },
+            {
+              "naam": "2019",
+              "waarde": 0.878
+            },
+            {
+              "naam": "2020",
+              "waarde": 0.527,
+              "bij": "collapsed"
+            },
+            {
+              "naam": "2021",
+              "waarde": 0.595
+            },
+            {
+              "naam": "2022",
+              "waarde": 0.724
+            },
+            {
+              "naam": "2023",
+              "waarde": 0.771
+            },
+            {
+              "naam": "2024",
+              "waarde": 0.863
+            },
+            {
+              "naam": "2025",
+              "waarde": 0.973
+            }
+          ]
+        }
+      ],
+      "zonderKaartactie": "Dit hoofdstuk gaat over eigendom en tijd, niet over een beweging op de kaart. De tijdlijn en de grafiek leggen dat beter uit. De kaart houdt Venezuela en de Orinoco vast"
+    },
+    {
+      "id": "macht",
+      "kop": "Reason 3: power",
+      "kernclaim": "De VS willen rivalen als China en Rusland uit de regio. Ze noemden Maduro onwettig, en waarnemers noemden zijn laatste verkiezing niet democratisch.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 17,
+        "waarom": "Het derde motief en het tegenwicht horen samen: wat de VS wilden, en wat er mis was met Maduro"
+      },
+      "wissel": {
+        "plek": "INFLUENCE IN THE REGION",
+        "kop": "Reason 3: power",
+        "soort": "door"
+      },
+      "bronnen": [
+        {
+          "titel": "The President's News Conference in Palm Beach, Florida",
+          "uitgever": "US Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Trump over dominantie in het westelijk halfrond, en illegitimate dictator"
+        },
+        {
+          "titel": "Marco Rubio says U.S. capture of Maduro isn't a war against Venezuela",
+          "uitgever": "NBC News",
+          "url": "https://www.nbcnews.com/politics/trump-administration/secretary-state-marco-rubio-us-capture-maduro-war-venezuela-elections-rcna252111",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-04",
+          "opmerking": "Geen basis voor rivalen. Noemt China, Rusland en Iran"
+        },
+        {
+          "titel": "Maduro's laatste publieke optreden afgelopen vrijdag",
+          "uitgever": "NOS",
+          "url": "https://nos.nl/collectie/14009/video/2596877-maduro-s-laatste-publieke-optreden-afgelopen-vrijdag",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Ontmoeting met de Chinese gezant op 2 januari"
+        },
+        {
+          "titel": "Carter Center says Venezuela election 'cannot be considered democratic'",
+          "uitgever": "VOA",
+          "url": "https://www.voanews.com/a/carter-center-says-venezuela-election-cannot-be-considered-democratic-/7723954.html",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2024-07-31",
+          "opmerking": "Waarnemers van het Carter Center over juli 2024"
+        },
+        {
+          "titel": "Explaining Trump's Oil Grab",
+          "uitgever": "Lawfare",
+          "url": "https://www.lawfaremedia.org/article/explaining-trump-s-oil-grab",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-13",
+          "opmerking": "Noemt macht in de regio, een onwettige leider en olie als motieven naast elkaar"
+        }
+      ],
+      "verhaal": {
+        "moment": "De lijnen uit China en Rusland komen over de horizon",
+        "vraag": "Wat wilden de VS nog meer bereiken?",
+        "feit": "Uren voor de aanval zat China nog bij Maduro",
+        "gevolg": "Maduro was volgens waarnemers niet eerlijk gekozen",
+        "opening": "feit",
+        "antwoordBij": "power",
+        "gevoel": "spanning",
+        "speelrichting": "Strak en iets lager bij power, feitelijk bij de waarnemers"
+      },
+      "handeling": {
+        "eerst": "Lijnen van China en Rusland naar Caracas",
+        "verandert": "De gezant van China loopt naast Maduro",
+        "eind": "Waarnemers noemen de verkiezing niet democratisch"
+      },
+      "zinnen": [
+        {
+          "tekst": "Reason three: power.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Trump said American dominance in the region would never be questioned again.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "His government wants rivals like China and Russia out.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "It also said Maduro was not the rightful president. Observers called his election undemocratic.",
+          "pauze": 0.3
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Hoe groot de Amerikaanse aanwezigheid was",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "US Navy, 19 november 2025"
+        },
+        {
+          "bij": "Trump said",
+          "kijker": "Dat Trump dit zelf zo zei",
+          "blik": "citaat",
+          "kaartrol": "context",
+          "bron": "Officieel transcript, 3 januari"
+        },
+        {
+          "bij": "His government",
+          "kijker": "Dat de VS andere grootmachten weg willen houden",
+          "blik": "kaart",
+          "kaartrol": "hoofdrol",
+          "bron": "Rubio, NBC, 4 januari"
+        },
+        {
+          "bij": "It also",
+          "kijker": "Hoe dichtbij die rivalen waren",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "NOS, 2 januari"
+        },
+        {
+          "bij": "Observers",
+          "kijker": "Wie de waarnemers waren en wat ze zeiden",
+          "blik": "citaat",
+          "kaartrol": "context",
+          "bron": "Carter Center via VOA"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Het land waar het om draait, in hetzelfde beeld als het vorige hoofdstuk"
+          },
+          "naar": {
+            "plaats": [
+              -66.296,
+              6.464
+            ],
+            "breedte": 1803,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.3005
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              994
+            ],
+            "oordeel": 0.97,
+            "reden": "Venezuela in de vrije ruimte naast video en quote, 1800 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "His government",
+          "toon": {
+            "kern": [
+              "Caracas",
+              "China",
+              "Russia"
+            ],
+            "erbij": [],
+            "steun": [],
+            "nabij": "bol",
+            "vergelijk": false,
+            "waarom": "De twee rivalen en Venezuela tegelijk op de bol, zodat je ziet van hoe ver die banden komen"
+          },
+          "naar": {
+            "plaats": [
+              -41.315,
+              84
+            ],
+            "breedte": 13881,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.4089
+          },
+          "duur": 1.38,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0,
+            "oost": 1.4
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM01",
+              "CAM04",
+              "CAM06",
+              "CAM12",
+              "CAM15"
+            ],
+            "kern": [
+              "Caracas",
+              "China",
+              "Russia"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              289,
+              1000,
+              1410
+            ],
+            "oordeel": 0.84,
+            "reden": "Caracas, China, Russia in de vrije ruimte naast video, 13880 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "It also",
+          "toon": {
+            "kern": [
+              {
+                "land": "Venezuela"
+              }
+            ],
+            "erbij": [],
+            "steun": [],
+            "vergelijk": false,
+            "waarom": "Terug naar Venezuela voor de laatste twee beweringen"
+          },
+          "naar": {
+            "plaats": [
+              -66.303,
+              6.464
+            ],
+            "breedte": 1753,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.317
+          },
+          "duur": 1.39,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": false,
+            "cam": [
+              "CAM03",
+              "CAM12",
+              "CAM14"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              160,
+              1000,
+              1057
+            ],
+            "oordeel": 0.99,
+            "reden": "Venezuela in de vrije ruimte naast video en quote, 1750 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "begin",
+          "beeld": "ford",
+          "titel": "US aircraft carrier, Caribbean",
+          "uitsnedeVoor": "fd3376a2",
+          "focus": [
+            0.5,
+            0.4
+          ],
+          "uitleg": "19 Nov 2025",
+          "bronGeluid": {
+            "volume": 0,
+            "onderStem": 0
+          },
+          "waarom": "Zes weken voor de aanval lag dit schip al in de regio. Macht krijgt zo een vorm die je herkent",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "Trump said"
+        },
+        {
+          "soort": "quote",
+          "bij": "Trump said",
+          "tot": "His government",
+          "citaat": "American dominance in the Western Hemisphere will never be questioned again.",
+          "vorm": "letterlijk",
+          "bron": "Official transcript",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "spreker": "Donald Trump",
+          "rol": "US President, 3 Jan 2026",
+          "waarom": "Dit zijn zijn eigen woorden op de dag van de aanval. Letterlijk in beeld kan niemand denken dat wij het hem in de mond leggen",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          },
+          "effecten": [
+            {
+              "soort": "stift",
+              "bij": "dominance",
+              "doel": {
+                "tekst": "American dominance"
+              },
+              "waarom": "Het kernwoord van deze reden licht op als de stem het zegt"
+            },
+            {
+              "soort": "stift",
+              "bij": "never be",
+              "doel": {
+                "tekst": "never"
+              },
+              "waarom": "Het woord dat laat zien hoe stellig hij is"
+            }
+          ]
+        },
+        {
+          "soort": "video",
+          "bij": "It also",
+          "beeld": "china",
+          "titel": "Maduro with China's envoy, Caracas",
+          "uitsnedeVoor": "7a3f10df",
+          "focus": [
+            0.45,
+            0.3
+          ],
+          "uitleg": "2 Jan 2026",
+          "bronGeluid": {
+            "volume": 0.5,
+            "onderStem": 0.08
+          },
+          "waarom": "Een dag voor zijn gevangenneming loopt hij nog naast de gezant van China. Dat maakt rivalen in een beeld concreet",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "tot": "Observers"
+        },
+        {
+          "soort": "quote",
+          "bij": "Observers",
+          "tot": "eind",
+          "citaat": "… cannot be considered democratic.",
+          "vorm": "letterlijk",
+          "ingekort": true,
+          "bron": "VOA",
+          "url": "https://www.voanews.com/a/carter-center-says-venezuela-election-cannot-be-considered-democratic-/7723954.html",
+          "spreker": "The Carter Center",
+          "rol": "Election observers, July 2024",
+          "waarom": "De stem zegt alleen observers. Dit laat zien wie dat waren en wat ze letterlijk zeiden",
+          "compositie": {
+            "vorm": "laag",
+            "waarom": "Tekst leest het best op de vaste plek onderin"
+          },
+          "effecten": [
+            {
+              "soort": "stift",
+              "doel": {
+                "tekst": "democratic"
+              },
+              "bij": "undemocratic",
+              "waarom": "Het oordeel licht op als de stem het samenvat"
+            }
+          ]
+        }
+      ],
+      "accent": [
+        "power",
+        "dominance",
+        "China",
+        "Russia",
+        "rightful",
+        "undemocratic"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        },
+        {
+          "gebied": "Volksrepubliek China",
+          "bij": "rivals",
+          "tot": "It also"
+        },
+        {
+          "gebied": "Rusland",
+          "bij": "rivals",
+          "tot": "It also"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Caracas",
+          "plaats": [
+            -66.9036,
+            10.488
+          ],
+          "bij": "begin",
+          "klein": false
+        },
+        {
+          "naam": "China",
+          "plaats": [
+            103,
+            36
+          ],
+          "bij": "rivals",
+          "klein": false,
+          "tot": "It also"
+        },
+        {
+          "naam": "Russia",
+          "plaats": [
+            92,
+            62
+          ],
+          "bij": "rivals",
+          "klein": false,
+          "tot": "It also"
+        }
+      ],
+      "geo": [
+        {
+          "soort": "reis",
+          "titel": "Allies from across the world",
+          "wijze": "verbinding",
+          "weg": "abstract",
+          "trajecten": [
+            {
+              "data": "china",
+              "bij": "rivals"
+            },
+            {
+              "data": "rusland",
+              "bij": "rivals"
+            }
+          ],
+          "duur": 1.0,
+          "bij": "His government",
+          "tot": "It also",
+          "herkomst": {
+            "bron": "NBC News interview",
+            "url": "https://www.nbcnews.com/politics/trump-administration/secretary-state-marco-rubio-us-capture-maduro-war-venezuela-elections-rcna252111",
+            "peildatum": "4 Jan 2026",
+            "aard": "illustratief",
+            "maker": "scripts/geodata.py verbinding",
+            "voorwaarden": "Publiek domein",
+            "onzeker": "Een rechte verbinding over de bol. Geen gevolgde route"
+          },
+          "waarom": "De lijnen komen van over de horizon deze regio in. Dat is wat Washington stoort"
+        }
+      ],
+      "alleenKaart": [
+        {
+          "bij": "His government",
+          "tot": "It also",
+          "waarom": "De kaart laat zien wat met regio en rivalen wordt bedoeld. Daarna komt het echte beeld"
+        }
+      ],
+      "gebeurtenisdatum": "2026-01-04"
+    },
+    {
+      "id": "antwoord",
+      "kop": "So, why?",
+      "kernclaim": "Officieel ging het om een arrestatie voor drugs. Trump noemde zelf ook olie en macht. Welke reden het zwaarst woog, is omstreden. Een jaar later beheren de VS het oliegeld en is er nog geen verkiezingsdatum.",
+      "keuze": {
+        "door": "gebruiker",
+        "aangeleverd": [
+          "Maak een explainer over de Amerikaanse aanval op Venezuela"
+        ]
+      },
+      "budget": {
+        "seconden": 18,
+        "waarom": "De vraag moet echt worden beantwoord, met de onzekerheid erbij en met wat het voor Venezolanen betekent"
+      },
+      "wissel": {
+        "plek": "THE ANSWER",
+        "kop": "So, why?",
+        "soort": "door"
+      },
+      "bronnen": [
+        {
+          "titel": "The President's News Conference in Palm Beach, Florida",
+          "uitgever": "US Government Publishing Office",
+          "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+          "soort": "primair",
+          "gepubliceerd": "2026-01-03",
+          "opmerking": "Arrestatie, olie en dominantie in een en dezelfde toespraak"
+        },
+        {
+          "titel": "Explaining Trump's Oil Grab",
+          "uitgever": "Lawfare",
+          "url": "https://www.lawfaremedia.org/article/explaining-trump-s-oil-grab",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-01-13",
+          "opmerking": "Experts zien meer motieven naast elkaar"
+        },
+        {
+          "titel": "Nearly One Year After Maduro's Capture, Trump Administration Allies Are Cashing in on Venezuelan Oil",
+          "uitgever": "Center for American Progress",
+          "url": "https://www.americanprogress.org/article/nearly-one-year-after-maduros-capture-trump-administration-allies-are-cashing-in-on-venezuelan-oil/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-12-21",
+          "opmerking": "Order 14373 zet het oliegeld op een rekening van de VS. Kritische denktank, met KPMG als bron"
+        },
+        {
+          "titel": "Venezuela's Leader Hails US Ties, Gives No Vote Date",
+          "uitgever": "The Rio Times",
+          "url": "https://www.riotimesonline.com/venezuela-leader-hails-us-ties-skips-vote-new-year-address/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Nieuwjaarstoespraak zonder datum voor verkiezingen"
+        },
+        {
+          "titel": "A year after Maduro's capture, Venezuelans see little change",
+          "uitgever": "AFP via Kuwait Times",
+          "url": "https://kuwaittimes.com/article/56528/world/a-year-after-maduros-capture-venezuelans-see-little-change/",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2027-01-01",
+          "opmerking": "Stand van nu, geen verkiezingen"
+        },
+        {
+          "titel": "Venezuelans protest interim leader Delcy Rodriguez at UN headquarters",
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+          "soort": "nieuwsmedium",
+          "gepubliceerd": "2026-09-23",
+          "opmerking": "Demonstranten vragen om een datum"
+        }
+      ],
+      "verhaal": {
+        "moment": "Een bord met set the date",
+        "vraag": "Waarom dus?",
+        "feit": "Officieel drugs, maar Trump noemde zelf ook olie en macht",
+        "gevolg": "De VS gaan nu over het oliegeld en Venezolanen wachten nog op verkiezingen",
+        "opening": "vraag",
+        "antwoordBij": "Officially",
+        "gevoel": "ernst",
+        "speelrichting": "Rustig samenvatten, een adem voor still disputed, zacht bij de laatste zin"
+      },
+      "handeling": {
+        "eerst": "De vraag keert terug",
+        "verandert": "Het antwoord bouwt zich regel voor regel op",
+        "eind": "Demonstranten houden een bord met Set the date omhoog"
+      },
+      "zinnen": [
+        {
+          "tekst": "So, why did the US attack?",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Officially, to arrest a man accused of smuggling drugs.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "But Trump also named oil, and power.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Which mattered most is still disputed.",
+          "pauze": 0.3
+        },
+        {
+          "tekst": "One year later, Venezuela's oil money goes to a US-run account.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "And Maduro's deputy leads the country, with no election date.",
+          "pauze": 0.9
+        },
+        {
+          "tekst": "That's the world, explained.",
+          "pauze": 0.25
+        },
+        {
+          "tekst": "Follow for the next one."
+        }
+      ],
+      "regieplan": [
+        {
+          "bij": "begin",
+          "kijker": "Het antwoord in drie korte regels",
+          "blik": "grafiek",
+          "kaartrol": "context"
+        },
+        {
+          "bij": "One year",
+          "kijker": "Wie er nu over de olie gaat",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Order 14373, via Center for American Progress"
+        },
+        {
+          "bij": "And Maduro's",
+          "kijker": "Wat Venezolanen nog missen",
+          "blik": "video",
+          "kaartrol": "steun",
+          "bron": "Al Jazeera, AFP"
+        }
+      ],
+      "camera": [
+        {
+          "op": "begin",
+          "naar": {
+            "plaats": [
+              -66.285,
+              6.465
+            ],
+            "breedte": 1872,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.5245
+          },
+          "duur": 0.9,
+          "eerder": 0,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM03"
+            ],
+            "kern": [
+              "Venezuela"
+            ],
+            "erbij": [],
+            "kader": [
+              44,
+              604,
+              1000,
+              1410
+            ],
+            "oordeel": 1,
+            "reden": "Venezuela in de vrije ruimte, 1870 kilometer breed",
+            "meldingen": []
+          }
+        },
+        {
+          "op": "One year",
+          "naar": {
+            "plaats": [
+              -66.236,
+              6.466
+            ],
+            "breedte": 2204,
+            "kanteling": 0,
+            "draaiing": 0,
+            "hoogte": 0.2651
+          },
+          "duur": 0.9,
+          "eerder": 0.27,
+          "zweef": {
+            "zoom": 0.012,
+            "draai": 0
+          },
+          "aankomst": false,
+          "berekend": {
+            "versie": 2,
+            "zelf": true,
+            "cam": [
+              "CAM06",
+              "CAM12"
+            ],
+            "kern": [
+              "Caracas"
+            ],
+            "erbij": [
+              "Venezuela"
+            ],
+            "kader": [
+              44,
+              160,
+              1000,
+              858
+            ],
+            "oordeel": 1,
+            "reden": "Caracas in de vrije ruimte naast video, 2200 kilometer breed",
+            "meldingen": []
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "soort": "video",
+          "bij": "One year",
+          "beeld": "pijp",
+          "titel": "State oil pipeline, Venezuela",
+          "uitsnedeVoor": "eab8f256",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "uitleg": "Published Aug 2026",
+          "bronGeluid": {
+            "volume": 0,
+            "onderStem": 0
+          },
+          "waarom": "Op de pijp staat PDVSA, het staatsbedrijf. Dit is het oliegeld waar de zin over gaat",
+          "compositie": {
+            "vorm": "venster",
+            "maat": "standard",
+            "plek": "middenonder",
+            "waarom": "Hetzelfde venster als in de rest van de film, zodat alleen het beeld verandert"
+          },
+          "knippen": [
+            {
+              "bij": "oil money",
+              "beeld": "deal",
+              "titel": "US energy secretary near Caracas",
+              "uitsnedeVoor": "018e1f22",
+              "focus": [
+                0.5,
+                0.35
+              ],
+              "uitleg": "1 Sep 2026",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.06
+              }
+            },
+            {
+              "bij": "And Maduro's",
+              "beeld": "protest",
+              "titel": "Venezuelans protest in New York",
+              "uitsnedeVoor": "d7f156f0",
+              "focus": [
+                0.5,
+                0.4
+              ],
+              "uitleg": "22 Sep 2026",
+              "bronGeluid": {
+                "volume": 0.5,
+                "onderStem": 0.1
+              }
+            }
+          ],
+          "tot": "That's the world"
+        }
+      ],
+      "accent": [
+        "drugs",
+        "oil",
+        "power",
+        "disputed",
+        "oil money",
+        "US-run account",
+        "no election date"
+      ],
+      "uitlichten": [
+        {
+          "gebied": "Venezuela",
+          "bij": "begin"
+        }
+      ],
+      "markeringen": [
+        {
+          "naam": "Caracas",
+          "plaats": [
+            -66.9036,
+            10.488
+          ],
+          "bij": "One year",
+          "klein": false,
+          "tot": "That's the world"
+        }
+      ],
+      "zonderKaartactie": "Hier staat het antwoord in beeld, met de vraag erboven. Een beweging op de kaart zou daar de aandacht van afleiden",
+      "gebeurtenisdatum": "2026-09-01"
+    }
+  ],
+  "bronnenGeraadpleegd": "2027-01-01T21:49:00+01:00"
+}

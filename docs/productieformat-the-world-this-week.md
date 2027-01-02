@@ -16,7 +16,7 @@ Alle vaste keuzes op één bladzijde: wat er geldt, waar je het verandert en wie
 
 | Nr | Onderdeel | Vaste keuze | Instelling | Uitleg | Vanzelf | Controle | Schoon | Blijft onzeker |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Formatkeuze | Zonder verdere uitleg altijd deze weekaflevering | Skill `nieuwe-aflevering` | `CLAUDE.md` | ja | C | gelezen | Een sessie die de skill overslaat |
+| 1 | Formatkeuze | Zonder verdere uitleg altijd deze weekaflevering | `src/formatkeuze.ts`, skill `nieuwe-aflevering` | `docs/formatkeuze.md` | ja | A en C | getest met voorbeeldzinnen | Een sessie die de skill overslaat |
 | 2 | Nieuwsperiode | Vandaag en de zes dagen ervoor | `scripts/nieuw.ts` | `docs/format.md` | ja | A | getest | |
 | 3 | Nieuwskeuze | 15 tot 20 kandidaten, zes wegingen, vóór beeld en kaart | `scripts/ranglijst.ts` | `docs/editorial.md` | skill | A op de ranglijst, C op de cijfers | gelezen | De cijfers zijn een inschatting |
 | 4 | Aantal berichten | Vier | `berichten` in `config/format.json` | `docs/format.md` | ja | A | getest | |
@@ -80,7 +80,7 @@ Alle vaste keuzes op één bladzijde: wat er geldt, waar je het verandert en wie
 | 47 | Documenten | Gemaakt uit de montage zelf | `keurDocumenten` in `scripts/bronnenlijst.ts` | `docs/format.md` | ja | B, regel `DOCUMENT` | getest | |
 | 48 | Opleverbestanden | Film, preview, tekst, bronnen, metingen en één zip | `scripts/oplevering.py` | `docs/format.md` | skill | A als iets mist | getest | |
 | 49 | Oude afleveringen | Houden hun eigen versie van het format | `formaat` | `docs/format.md` | ja | A | getest | |
-| 50 | News en Explainer | Eigen skill, eigen instellingen, versie vanaf 101 | `formaat` | `CLAUDE.md` | ja | A | getest | De explainer staat nog op een eigen tak |
+| 50 | News en Explainer | Eigen skill, eigen instellingen, versie vanaf 101 | `productie`, `formaat` | `docs/ontwikkeling.md` | ja | A | getest | Gedeelde code die voor beide verandert |
 
 ## Wat buiten de repository ligt
 

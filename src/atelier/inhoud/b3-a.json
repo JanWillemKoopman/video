@@ -1,0 +1,142 @@
+{
+ "naam": "b3-a",
+ "duur": 27.3,
+ "stem": {
+  "bestand": "stem-b3-a",
+  "zinnen": [
+   {
+    "nr": 0,
+    "op": 0.75
+   },
+   {
+    "nr": 1,
+    "op": 4.75
+   },
+   {
+    "nr": 2,
+    "op": 6.5
+   },
+   {
+    "nr": 3,
+    "op": 13.3
+   },
+   {
+    "nr": 4,
+    "op": 17.5
+   },
+   {
+    "nr": 5,
+    "op": 19.7
+   }
+  ]
+ },
+ "citaat": {
+  "tekst": "We're going to take back the oil that, frankly, we should have taken back a long time ago.",
+  "op": 22.89,
+  "woorden": [
+   0.05,
+   0.41,
+   0.47,
+   0.57,
+   0.71,
+   0.93,
+   1.09,
+   1.33,
+   1.55,
+   2.21,
+   2.43,
+   2.57,
+   2.71,
+   2.93,
+   3.15,
+   3.33,
+   3.45,
+   3.69
+  ],
+  "duur": 4.07,
+  "clip": "trump-olie-cbs.mp4",
+  "van": 2.79
+ },
+ "nadruk": [
+  "captured",
+  "Why?",
+  "Caracas,",
+  "New",
+  "York,",
+  "arrest.",
+  "oil.",
+  "oil…"
+ ],
+ "beelden": [
+  {
+   "id": "b3a-explosie",
+   "bestand": "explosie-higuerote.mp4",
+   "van": 0.15,
+   "op": 0,
+   "tot": 2.55,
+   "db": 4,
+   "bron": "Video: X"
+  },
+  {
+   "id": "b3a-maduro",
+   "bestand": "foto-maduro-frontaal.jpg",
+   "van": 0,
+   "op": 2.55,
+   "tot": 4.1,
+   "x": 0.333,
+   "y": 0,
+   "bron": "Photo: Reuters",
+   "bronvlak": true
+  },
+  {
+   "id": "b3a-carlota",
+   "bestand": "explosie-caracas-lacarlota.mp4",
+   "van": 0.35,
+   "op": 12.3,
+   "tot": 13.6,
+   "db": -4,
+   "bron": "Video: Al Jazeera"
+  },
+  {
+   "id": "b3a-heliport",
+   "bestand": "maduro-heliport-boven-schoon.mp4",
+   "van": 0,
+   "op": 16.35,
+   "tot": 18.6,
+   "x": 0.546,
+   "bron": "Video: ARD"
+  },
+  {
+   "id": "b3a-heliport2",
+   "bestand": "maduro-heliport-grond.mp4",
+   "van": 2.2,
+   "op": 18.6,
+   "tot": 20.1,
+   "x": 0.44,
+   "bron": "Video: ZDF"
+  },
+  {
+   "id": "b3a-trump",
+   "bestand": "trump-olie-cbs.mp4",
+   "van": 0,
+   "op": 20.1,
+   "tot": 27.3,
+   "bron": "Video: CBS News"
+  }
+ ],
+ "orbit": 4.1,
+ "effecten": [
+  {
+   "soort": "ruimte",
+   "op": 6.4,
+   "tot": 8.9,
+   "db": -8
+  },
+  {
+   "soort": "ruimte",
+   "op": 13.7,
+   "tot": 16.5,
+   "db": -7
+  }
+ ]
+}

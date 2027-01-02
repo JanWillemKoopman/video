@@ -3,7 +3,7 @@ import {Easing} from 'remotion';
 import type {Aflevering, Standpunt, Tijdlijn} from '../aflevering.ts';
 import {volgMoment, zoekMoment} from '../aflevering.ts';
 import {afstand, tussen} from '../geo/rekenen.ts';
-import {openingStanden, openingVan, type Vlucht} from '../opening.ts';
+import {DOOR, openingStanden, openingVan, type Vlucht} from '../opening.ts';
 import {DIRECT} from '../wissel.ts';
 
 export type Stand = {lon: number; lat: number; breedte: number; kanteling: number; hoogte: number; draaiing: number};
@@ -113,11 +113,13 @@ export const maakCamerapad = (aflevering: Aflevering, tijdlijn: Tijdlijn): Camer
       if (!c.naar) throw new Error(`De camera op "${c.op}" in "${scene.id}" is nog niet berekend. Draai node scripts/camera.ts.`);
       const op = zoekMoment(tijdlijn.scenes[i], c.op) - c.eerder - (verhaal && i > 0 && c.op === 'begin' && !c.aankomst && !scene.wissel ? 0.4 : 0);
       // In het vaste format duurt de vlucht precies tot de stem begint, dus de camera kan niet te vroeg of te laat zijn.
-      const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin';
+      // Tussen twee hoofdstukken van een explainer is er geen vlucht. De camera beweegt dan gewoon verder, zo lang als scripts/camera.ts uitrekende.
+      const door = i > 0 && scene.wissel?.soort === DOOR;
+      const vlucht = aflevering.formaat !== undefined && scene.wissel && c.op === 'begin' && !door;
       const start = vlucht && !i ? openingVan(aflevering) : undefined;
       if (start) return {scene: i, op: c.op, van: start.van, tot: start.tot, naar: naarStand(c.naar!, 0.36), zweef: c.zweef ?? LEVENDIG, bol: undefined};
       if (vlucht) c = {...c, aankomst: false, duur: !i && aflevering.intro?.direct ? DIRECT.vlucht : tijdlijn.scenes[i].zinnen[0].begin - tijdlijn.scenes[i].begin + 0.15};
-      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && scene.wissel && c.op === 'begin' ? (scene.wissel.soort ?? 'bol') : undefined};
+      return {scene: i, op: c.op, van: c.aankomst ? op - c.duur : op, tot: c.aankomst ? op : op + c.duur, naar: naarStand(c.naar!, verhaal ? 0.36 : 0.44), zweef: c.zweef ?? (verhaal ? LEVENDIG : RUSTIG), bol: i > 0 && scene.wissel && scene.wissel.soort !== DOOR && c.op === 'begin' ? (scene.wissel.soort ?? 'bol') : undefined};
     }),
   );
   if (zelf) for (const [i, s] of aflevering.scenes.entries()) if (!s.camera.length) throw new Error(`Bericht ${i + 1} heeft nog geen camera. Draai node scripts/camera.ts.`);

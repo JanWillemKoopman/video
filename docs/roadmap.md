@@ -1,6 +1,6 @@
 # Roadmap
 
-Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het begin van een sessie die aan het systeem zelf werkt. De regels voor een aflevering staan in de andere documenten.
+Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het begin van een sessie die aan het systeem zelf werkt. De regels voor een aflevering staan in de andere documenten. Het traject van de explainer staat apart in `docs/roadmap-explainer.md`.
 
 **Het doel.** De gebruiker geeft een dag, week of een paar artikelen op. Claude maakt daar zelfstandig een verticale nieuwsvideo van die snel en spannend kijkt, waarin elk feit klopt en elk beeld iets toevoegt. Claude is daarbij redacteur, datajournalist, vormgever en regisseur tegelijk. De gebruiker regelt de toestemming voor beeld en publiceert.
 
@@ -16,7 +16,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 
 | Fase | Onderwerp | Status op 2 januari 2027 |
 | --- | --- | --- |
-| 1 | Visualisatiebibliotheek | Gebouwd. 15 van de 37 vormen getest, waarvan 13 in een aflevering |
+| 1 | Visualisatiebibliotheek | Gebouwd. 18 van de 37 vormen getest, alle 18 ook in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
 | 2A | Algemene effecten | Getest. 11 van de 17 ook in een aflevering |
 | 2A.5 | Dynamische compositie en visuele regie | Getest in NOS. 8 van de 12 composities ook in een aflevering. Goedgekeurd door de gebruiker |
@@ -34,6 +34,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | MVP 6.3 | Eén boodschap per bericht, namen op hun plek en alle keuzes vastgelegd, `docs/productieformat-the-world-this-week.md` | Gebouwd en getest op 2 januari 2027 met `2027-01-01-wereldweek-mvp6-3`, op tak `claude/mvp-6-3-productieformat`. Het oordeel van de gebruiker volgt. Zie `docs/mvp6-3-verslag.md` |
 | MVP 7 | Drie onafhankelijke praktijktests, `docs/mvp7-evaluatie.md` | Gepland. Begint pas als de gebruiker dat zegt |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
+| The World Explained | Het tweede format, met een eigen traject | Zie `docs/roadmap-explainer.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
 | 2C.4 | Kaartvormen die overgaan in een grafiek, uit dezelfde gegevens | Gepauzeerd |
@@ -52,7 +53,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** Vaste vormen waarmee elk soort nieuws te vertellen is, los boven de kaart.
 - **Gerealiseerd.** 36 vormen naar ontwerp van een designer van de gebruiker, in `NOS` en `default`. Keuze per zin met reden, controle op rekenwerk en herhaling, en een proefbank.
-- **Open.** 22 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
+- **Open.** 19 vormen zijn alleen met voorbeelddata bekeken. De stand per vorm staat in `docs/visuals.md`.
 - **Keuzes.** De kaart vult altijd het hele scherm. Eén hoofdvisual tegelijk, sinds fase 2A.5 met hooguit één tweede ernaast. Een ontbrekend gegeven wordt nooit verzonnen, dan komt er een andere vorm.
 
 ## Fase 1.5. Kwaliteit en optimalisatie

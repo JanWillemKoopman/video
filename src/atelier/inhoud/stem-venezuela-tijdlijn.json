@@ -1,0 +1,1665 @@
+{
+ "kenmerk": "6b41a198dcf446d3",
+ "aflevering": "stem-venezuela",
+ "stem": "Kokoro am_fenrir",
+ "audio": "werk/stem-venezuela/voice-over.wav",
+ "duur": 105.838,
+ "scenes": [
+  {
+   "id": "film",
+   "begin": 0.2,
+   "eind": 105.537,
+   "zinnen": [
+    {
+     "tekst": "Why did the US attack Venezuela?",
+     "begin": 0.2,
+     "eind": 1.975,
+     "woorden": [
+      {
+       "woord": "Why",
+       "begin": 0.25,
+       "eind": 0.4
+      },
+      {
+       "woord": "did",
+       "begin": 0.425,
+       "eind": 0.525
+      },
+      {
+       "woord": "the",
+       "begin": 0.55,
+       "eind": 0.6
+      },
+      {
+       "woord": "US",
+       "begin": 0.65,
+       "eind": 0.9
+      },
+      {
+       "woord": "attack",
+       "begin": 0.925,
+       "eind": 1.225
+      },
+      {
+       "woord": "Venezuela?",
+       "begin": 1.275,
+       "eind": 1.925
+      }
+     ]
+    },
+    {
+     "tekst": "Officially, to arrest one man on drug charges.",
+     "begin": 2.275,
+     "eind": 4.85,
+     "woorden": [
+      {
+       "woord": "Officially,",
+       "begin": 2.325,
+       "eind": 2.8
+      },
+      {
+       "woord": "to",
+       "begin": 2.875,
+       "eind": 2.975
+      },
+      {
+       "woord": "arrest",
+       "begin": 3.025,
+       "eind": 3.35
+      },
+      {
+       "woord": "one",
+       "begin": 3.4,
+       "eind": 3.575
+      },
+      {
+       "woord": "man",
+       "begin": 3.625,
+       "eind": 3.85
+      },
+      {
+       "woord": "on",
+       "begin": 3.875,
+       "eind": 3.975
+      },
+      {
+       "woord": "drug",
+       "begin": 4.025,
+       "eind": 4.25
+      },
+      {
+       "woord": "charges.",
+       "begin": 4.3,
+       "eind": 4.8
+      }
+     ]
+    },
+    {
+     "tekst": "But hours later, Donald Trump was talking about oil.",
+     "begin": 5.15,
+     "eind": 7.875,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 5.2,
+       "eind": 5.3
+      },
+      {
+       "woord": "hours",
+       "begin": 5.375,
+       "eind": 5.675
+      },
+      {
+       "woord": "later,",
+       "begin": 5.725,
+       "eind": 6
+      },
+      {
+       "woord": "Donald",
+       "begin": 6.075,
+       "eind": 6.375
+      },
+      {
+       "woord": "Trump",
+       "begin": 6.425,
+       "eind": 6.65
+      },
+      {
+       "woord": "was",
+       "begin": 6.675,
+       "eind": 6.775
+      },
+      {
+       "woord": "talking",
+       "begin": 6.825,
+       "eind": 7.125
+      },
+      {
+       "woord": "about",
+       "begin": 7.15,
+       "eind": 7.325
+      },
+      {
+       "woord": "oil.",
+       "begin": 7.375,
+       "eind": 7.8
+      }
+     ]
+    },
+    {
+     "tekst": "January 3rd, 2026.",
+     "begin": 8.175,
+     "eind": 10.438,
+     "woorden": [
+      {
+       "woord": "January",
+       "begin": 8.225,
+       "eind": 8.625
+      },
+      {
+       "woord": "3rd,",
+       "begin": 8.7,
+       "eind": 8.925
+      },
+      {
+       "woord": "2026.",
+       "begin": 9,
+       "eind": 10.375
+      }
+     ]
+    },
+    {
+     "tekst": "American bombs hit targets around Caracas, the capital.",
+     "begin": 10.738,
+     "eind": 13.913,
+     "woorden": [
+      {
+       "woord": "American",
+       "begin": 10.787,
+       "eind": 11.213
+      },
+      {
+       "woord": "bombs",
+       "begin": 11.262,
+       "eind": 11.588
+      },
+      {
+       "woord": "hit",
+       "begin": 11.637,
+       "eind": 11.787
+      },
+      {
+       "woord": "targets",
+       "begin": 11.838,
+       "eind": 12.213
+      },
+      {
+       "woord": "around",
+       "begin": 12.262,
+       "eind": 12.588
+      },
+      {
+       "woord": "Caracas,",
+       "begin": 12.637,
+       "eind": 13.113
+      },
+      {
+       "woord": "the",
+       "begin": 13.162,
+       "eind": 13.213
+      },
+      {
+       "woord": "capital.",
+       "begin": 13.262,
+       "eind": 13.838
+      }
+     ]
+    },
+    {
+     "tekst": "US forces capture president Nicolás Maduro, and take him to New York.",
+     "begin": 14.213,
+     "eind": 18,
+     "woorden": [
+      {
+       "woord": "US",
+       "begin": 14.262,
+       "eind": 14.613
+      },
+      {
+       "woord": "forces",
+       "begin": 14.662,
+       "eind": 15.062
+      },
+      {
+       "woord": "capture",
+       "begin": 15.113,
+       "eind": 15.438
+      },
+      {
+       "woord": "president",
+       "begin": 15.488,
+       "eind": 15.887
+      },
+      {
+       "woord": "Nicolás",
+       "begin": 15.912,
+       "eind": 16.337
+      },
+      {
+       "woord": "Maduro,",
+       "begin": 16.387,
+       "eind": 16.704
+      },
+      {
+       "woord": "and",
+       "begin": 16.704,
+       "eind": 16.863
+      },
+      {
+       "woord": "take",
+       "begin": 16.913,
+       "eind": 17.087
+      },
+      {
+       "woord": "him",
+       "begin": 17.113,
+       "eind": 17.212
+      },
+      {
+       "woord": "to",
+       "begin": 17.262,
+       "eind": 17.312
+      },
+      {
+       "woord": "New",
+       "begin": 17.363,
+       "eind": 17.488
+      },
+      {
+       "woord": "York.",
+       "begin": 17.538,
+       "eind": 17.938
+      }
+     ]
+    },
+    {
+     "tekst": "Around 80 people are killed.",
+     "begin": 18.3,
+     "eind": 20.265,
+     "woorden": [
+      {
+       "woord": "Around",
+       "begin": 18.35,
+       "eind": 18.7
+      },
+      {
+       "woord": "80",
+       "begin": 18.775,
+       "eind": 19
+      },
+      {
+       "woord": "people",
+       "begin": 19.05,
+       "eind": 19.3
+      },
+      {
+       "woord": "are",
+       "begin": 19.325,
+       "eind": 19.4
+      },
+      {
+       "woord": "killed.",
+       "begin": 19.475,
+       "eind": 20.125
+      }
+     ]
+    },
+    {
+     "tekst": "Rosa González was killed when her home was hit.",
+     "begin": 20.565,
+     "eind": 23.39,
+     "woorden": [
+      {
+       "woord": "Rosa",
+       "begin": 20.615,
+       "eind": 20.94
+      },
+      {
+       "woord": "González",
+       "begin": 20.99,
+       "eind": 21.59
+      },
+      {
+       "woord": "was",
+       "begin": 21.64,
+       "eind": 21.765
+      },
+      {
+       "woord": "killed",
+       "begin": 21.84,
+       "eind": 22.19
+      },
+      {
+       "woord": "when",
+       "begin": 22.24,
+       "eind": 22.315
+      },
+      {
+       "woord": "her",
+       "begin": 22.34,
+       "eind": 22.44
+      },
+      {
+       "woord": "home",
+       "begin": 22.49,
+       "eind": 22.715
+      },
+      {
+       "woord": "was",
+       "begin": 22.765,
+       "eind": 22.89
+      },
+      {
+       "woord": "hit.",
+       "begin": 22.94,
+       "eind": 23.34
+      }
+     ]
+    },
+    {
+     "tekst": "The US says this wasn't a war.",
+     "begin": 23.69,
+     "eind": 25.728,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 23.74,
+       "eind": 23.79
+      },
+      {
+       "woord": "US",
+       "begin": 23.84,
+       "eind": 24.165
+      },
+      {
+       "woord": "says",
+       "begin": 24.24,
+       "eind": 24.465
+      },
+      {
+       "woord": "this",
+       "begin": 24.515,
+       "eind": 24.69
+      },
+      {
+       "woord": "wasn't",
+       "begin": 24.765,
+       "eind": 25.04
+      },
+      {
+       "woord": "a",
+       "begin": 25.09,
+       "eind": 25.14
+      },
+      {
+       "woord": "war.",
+       "begin": 25.215,
+       "eind": 25.665
+      }
+     ]
+    },
+    {
+     "tekst": "Maduro is accused of helping to smuggle tons of cocaine.",
+     "begin": 26.027,
+     "eind": 29.427,
+     "woorden": [
+      {
+       "woord": "Maduro",
+       "begin": 26.078,
+       "eind": 26.552
+      },
+      {
+       "woord": "is",
+       "begin": 26.602,
+       "eind": 26.677
+      },
+      {
+       "woord": "accused",
+       "begin": 26.727,
+       "eind": 27.128
+      },
+      {
+       "woord": "of",
+       "begin": 27.152,
+       "eind": 27.203
+      },
+      {
+       "woord": "helping",
+       "begin": 27.253,
+       "eind": 27.628
+      },
+      {
+       "woord": "to",
+       "begin": 27.677,
+       "eind": 27.753
+      },
+      {
+       "woord": "smuggle",
+       "begin": 27.828,
+       "eind": 28.177
+      },
+      {
+       "woord": "tons",
+       "begin": 28.253,
+       "eind": 28.578
+      },
+      {
+       "woord": "of",
+       "begin": 28.602,
+       "eind": 28.677
+      },
+      {
+       "woord": "cocaine.",
+       "begin": 28.727,
+       "eind": 29.378
+      }
+     ]
+    },
+    {
+     "tekst": "He says he's innocent.",
+     "begin": 29.727,
+     "eind": 31.002,
+     "woorden": [
+      {
+       "woord": "He",
+       "begin": 29.777,
+       "eind": 29.878
+      },
+      {
+       "woord": "says",
+       "begin": 29.953,
+       "eind": 30.128
+      },
+      {
+       "woord": "he's",
+       "begin": 30.152,
+       "eind": 30.328
+      },
+      {
+       "woord": "innocent.",
+       "begin": 30.378,
+       "eind": 30.953
+      }
+     ]
+    },
+    {
+     "tekst": "His trial is set for June.",
+     "begin": 31.302,
+     "eind": 33.252,
+     "woorden": [
+      {
+       "woord": "His",
+       "begin": 31.352,
+       "eind": 31.503
+      },
+      {
+       "woord": "trial",
+       "begin": 31.578,
+       "eind": 31.977
+      },
+      {
+       "woord": "is",
+       "begin": 32.028,
+       "eind": 32.102
+      },
+      {
+       "woord": "set",
+       "begin": 32.178,
+       "eind": 32.377
+      },
+      {
+       "woord": "for",
+       "begin": 32.428,
+       "eind": 32.528
+      },
+      {
+       "woord": "June.",
+       "begin": 32.602,
+       "eind": 33.178
+      }
+     ]
+    },
+    {
+     "tekst": "The UN's human rights office says the attack broke international law.",
+     "begin": 33.553,
+     "eind": 37.992,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 33.602,
+       "eind": 33.678
+      },
+      {
+       "woord": "UN's",
+       "begin": 33.727,
+       "eind": 34.178
+      },
+      {
+       "woord": "human",
+       "begin": 34.227,
+       "eind": 34.528
+      },
+      {
+       "woord": "rights",
+       "begin": 34.578,
+       "eind": 34.803
+      },
+      {
+       "woord": "office",
+       "begin": 34.852,
+       "eind": 35.178
+      },
+      {
+       "woord": "says",
+       "begin": 35.252,
+       "eind": 35.453
+      },
+      {
+       "woord": "the",
+       "begin": 35.502,
+       "eind": 35.678
+      },
+      {
+       "woord": "attack",
+       "begin": 35.727,
+       "eind": 36.053
+      },
+      {
+       "woord": "broke",
+       "begin": 36.127,
+       "eind": 36.403
+      },
+      {
+       "woord": "international",
+       "begin": 36.453,
+       "eind": 37.102
+      },
+      {
+       "woord": "law.",
+       "begin": 37.153,
+       "eind": 37.852
+      }
+     ]
+    },
+    {
+     "tekst": "And on the day of the attack, Trump also said this.",
+     "begin": 38.292,
+     "eind": 41.132,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 38.343,
+       "eind": 38.417
+      },
+      {
+       "woord": "on",
+       "begin": 38.468,
+       "eind": 38.542
+      },
+      {
+       "woord": "the",
+       "begin": 38.542,
+       "eind": 38.617
+      },
+      {
+       "woord": "day",
+       "begin": 38.667,
+       "eind": 38.843
+      },
+      {
+       "woord": "of",
+       "begin": 38.867,
+       "eind": 38.968
+      },
+      {
+       "woord": "the",
+       "begin": 38.968,
+       "eind": 39.068
+      },
+      {
+       "woord": "attack,",
+       "begin": 39.093,
+       "eind": 39.517
+      },
+      {
+       "woord": "Trump",
+       "begin": 39.617,
+       "eind": 39.843
+      },
+      {
+       "woord": "also",
+       "begin": 39.892,
+       "eind": 40.193
+      },
+      {
+       "woord": "said",
+       "begin": 40.242,
+       "eind": 40.417
+      },
+      {
+       "woord": "this.",
+       "begin": 40.468,
+       "eind": 40.992
+      }
+     ]
+    },
+    {
+     "tekst": "Venezuela claims 17 percent of the world's oil reserves.",
+     "begin": 41.432,
+     "eind": 45.247,
+     "woorden": [
+      {
+       "woord": "Venezuela",
+       "begin": 41.483,
+       "eind": 42.083
+      },
+      {
+       "woord": "claims",
+       "begin": 42.133,
+       "eind": 42.458
+      },
+      {
+       "woord": "17",
+       "begin": 42.532,
+       "eind": 42.983
+      },
+      {
+       "woord": "percent",
+       "begin": 43.032,
+       "eind": 43.458
+      },
+      {
+       "woord": "of",
+       "begin": 43.508,
+       "eind": 43.583
+      },
+      {
+       "woord": "the",
+       "begin": 43.583,
+       "eind": 43.657
+      },
+      {
+       "woord": "world's",
+       "begin": 43.708,
+       "eind": 44.032
+      },
+      {
+       "woord": "oil",
+       "begin": 44.108,
+       "eind": 44.307
+      },
+      {
+       "woord": "reserves.",
+       "begin": 44.358,
+       "eind": 45.108
+      }
+     ]
+    },
+    {
+     "tekst": "But it pumps only about one percent of the world's oil.",
+     "begin": 45.547,
+     "eind": 48.837,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 45.597,
+       "eind": 45.697
+      },
+      {
+       "woord": "it",
+       "begin": 45.722,
+       "eind": 45.773
+      },
+      {
+       "woord": "pumps",
+       "begin": 45.822,
+       "eind": 46.123
+      },
+      {
+       "woord": "only",
+       "begin": 46.197,
+       "eind": 46.597
+      },
+      {
+       "woord": "about",
+       "begin": 46.648,
+       "eind": 46.898
+      },
+      {
+       "woord": "one",
+       "begin": 46.972,
+       "eind": 47.172
+      },
+      {
+       "woord": "percent",
+       "begin": 47.222,
+       "eind": 47.572
+      },
+      {
+       "woord": "of",
+       "begin": 47.597,
+       "eind": 47.66
+      },
+      {
+       "woord": "the",
+       "begin": 47.66,
+       "eind": 47.722
+      },
+      {
+       "woord": "world's",
+       "begin": 47.773,
+       "eind": 48.072
+      },
+      {
+       "woord": "oil.",
+       "begin": 48.123,
+       "eind": 48.697
+      }
+     ]
+    },
+    {
+     "tekst": "How is that possible?",
+     "begin": 49.138,
+     "eind": 50.553,
+     "woorden": [
+      {
+       "woord": "How",
+       "begin": 49.188,
+       "eind": 49.337
+      },
+      {
+       "woord": "is",
+       "begin": 49.388,
+       "eind": 49.462
+      },
+      {
+       "woord": "that",
+       "begin": 49.487,
+       "eind": 49.612
+      },
+      {
+       "woord": "possible?",
+       "begin": 49.663,
+       "eind": 50.413
+      }
+     ]
+    },
+    {
+     "tekst": "Most of it is as thick as syrup.",
+     "begin": 50.852,
+     "eind": 52.767,
+     "woorden": [
+      {
+       "woord": "Most",
+       "begin": 50.903,
+       "eind": 51.127
+      },
+      {
+       "woord": "of",
+       "begin": 51.153,
+       "eind": 51.203
+      },
+      {
+       "woord": "it",
+       "begin": 51.252,
+       "eind": 51.303
+      },
+      {
+       "woord": "is",
+       "begin": 51.352,
+       "eind": 51.428
+      },
+      {
+       "woord": "as",
+       "begin": 51.477,
+       "eind": 51.578
+      },
+      {
+       "woord": "thick",
+       "begin": 51.627,
+       "eind": 51.803
+      },
+      {
+       "woord": "as",
+       "begin": 51.828,
+       "eind": 51.903
+      },
+      {
+       "woord": "syrup.",
+       "begin": 51.977,
+       "eind": 52.627
+      }
+     ]
+    },
+    {
+     "tekst": "Getting it out takes money, machines and experts.",
+     "begin": 53.068,
+     "eind": 55.693,
+     "woorden": [
+      {
+       "woord": "Getting",
+       "begin": 53.117,
+       "eind": 53.367
+      },
+      {
+       "woord": "it",
+       "begin": 53.392,
+       "eind": 53.443
+      },
+      {
+       "woord": "out",
+       "begin": 53.492,
+       "eind": 53.617
+      },
+      {
+       "woord": "takes",
+       "begin": 53.667,
+       "eind": 53.892
+      },
+      {
+       "woord": "money,",
+       "begin": 53.968,
+       "eind": 54.242
+      },
+      {
+       "woord": "machines",
+       "begin": 54.292,
+       "eind": 54.792
+      },
+      {
+       "woord": "and",
+       "begin": 54.818,
+       "eind": 54.892
+      },
+      {
+       "woord": "experts.",
+       "begin": 54.943,
+       "eind": 55.642
+      }
+     ]
+    },
+    {
+     "tekst": "The government fired thousands of oil workers.",
+     "begin": 55.992,
+     "eind": 58.218,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 56.042,
+       "eind": 56.093
+      },
+      {
+       "woord": "government",
+       "begin": 56.142,
+       "eind": 56.517
+      },
+      {
+       "woord": "fired",
+       "begin": 56.568,
+       "eind": 56.892
+      },
+      {
+       "woord": "thousands",
+       "begin": 56.943,
+       "eind": 57.343
+      },
+      {
+       "woord": "of",
+       "begin": 57.367,
+       "eind": 57.417
+      },
+      {
+       "woord": "oil",
+       "begin": 57.468,
+       "eind": 57.667
+      },
+      {
+       "woord": "workers.",
+       "begin": 57.718,
+       "eind": 58.167
+      }
+     ]
+    },
+    {
+     "tekst": "Drilling rigs stopped.",
+     "begin": 58.517,
+     "eind": 59.692,
+     "woorden": [
+      {
+       "woord": "Drilling",
+       "begin": 58.568,
+       "eind": 58.867
+      },
+      {
+       "woord": "rigs",
+       "begin": 58.917,
+       "eind": 59.142
+      },
+      {
+       "woord": "stopped.",
+       "begin": 59.193,
+       "eind": 59.642
+      }
+     ]
+    },
+    {
+     "tekst": "Then came US sanctions.",
+     "begin": 59.992,
+     "eind": 61.443,
+     "woorden": [
+      {
+       "woord": "Then",
+       "begin": 60.042,
+       "eind": 60.218
+      },
+      {
+       "woord": "came",
+       "begin": 60.267,
+       "eind": 60.417
+      },
+      {
+       "woord": "US",
+       "begin": 60.468,
+       "eind": 60.767
+      },
+      {
+       "woord": "sanctions.",
+       "begin": 60.818,
+       "eind": 61.392
+      }
+     ]
+    },
+    {
+     "tekst": "Output fell from three million barrels a day, to under one.",
+     "begin": 61.742,
+     "eind": 64.63,
+     "woorden": [
+      {
+       "woord": "Output",
+       "begin": 61.792,
+       "eind": 62.093
+      },
+      {
+       "woord": "fell",
+       "begin": 62.142,
+       "eind": 62.318
+      },
+      {
+       "woord": "from",
+       "begin": 62.367,
+       "eind": 62.517
+      },
+      {
+       "woord": "three",
+       "begin": 62.593,
+       "eind": 62.767
+      },
+      {
+       "woord": "million",
+       "begin": 62.818,
+       "eind": 63.142
+      },
+      {
+       "woord": "barrels",
+       "begin": 63.193,
+       "eind": 63.517
+      },
+      {
+       "woord": "a",
+       "begin": 63.542,
+       "eind": 63.568
+      },
+      {
+       "woord": "day,",
+       "begin": 63.617,
+       "eind": 63.818
+      },
+      {
+       "woord": "to",
+       "begin": 63.892,
+       "eind": 63.968
+      },
+      {
+       "woord": "under",
+       "begin": 64.017,
+       "eind": 64.192
+      },
+      {
+       "woord": "one.",
+       "begin": 64.243,
+       "eind": 64.567
+      }
+     ]
+    },
+    {
+     "tekst": "Some experts say Venezuela's real reserves are a third of what it claims.",
+     "begin": 64.93,
+     "eind": 68.655,
+     "woorden": [
+      {
+       "woord": "Some",
+       "begin": 64.98,
+       "eind": 65.155
+      },
+      {
+       "woord": "experts",
+       "begin": 65.205,
+       "eind": 65.63
+      },
+      {
+       "woord": "say",
+       "begin": 65.68,
+       "eind": 65.805
+      },
+      {
+       "woord": "Venezuela's",
+       "begin": 65.855,
+       "eind": 66.405
+      },
+      {
+       "woord": "real",
+       "begin": 66.455,
+       "eind": 66.705
+      },
+      {
+       "woord": "reserves",
+       "begin": 66.755,
+       "eind": 67.205
+      },
+      {
+       "woord": "are",
+       "begin": 67.255,
+       "eind": 67.305
+      },
+      {
+       "woord": "a",
+       "begin": 67.33,
+       "eind": 67.38
+      },
+      {
+       "woord": "third",
+       "begin": 67.48,
+       "eind": 67.68
+      },
+      {
+       "woord": "of",
+       "begin": 67.705,
+       "eind": 67.755
+      },
+      {
+       "woord": "what",
+       "begin": 67.78,
+       "eind": 67.88
+      },
+      {
+       "woord": "it",
+       "begin": 67.905,
+       "eind": 67.955
+      },
+      {
+       "woord": "claims.",
+       "begin": 68.005,
+       "eind": 68.58
+      }
+     ]
+    },
+    {
+     "tekst": "Delcy Rodríguez, Maduro's deputy, said it was about resources.",
+     "begin": 68.955,
+     "eind": 72.367,
+     "woorden": [
+      {
+       "woord": "Delcy",
+       "begin": 69.005,
+       "eind": 69.355
+      },
+      {
+       "woord": "Rodríguez,",
+       "begin": 69.405,
+       "eind": 69.98
+      },
+      {
+       "woord": "Maduro's",
+       "begin": 70.03,
+       "eind": 70.505
+      },
+      {
+       "woord": "deputy,",
+       "begin": 70.555,
+       "eind": 70.955
+      },
+      {
+       "woord": "said",
+       "begin": 71.03,
+       "eind": 71.155
+      },
+      {
+       "woord": "it",
+       "begin": 71.18,
+       "eind": 71.23
+      },
+      {
+       "woord": "was",
+       "begin": 71.255,
+       "eind": 71.355
+      },
+      {
+       "woord": "about",
+       "begin": 71.38,
+       "eind": 71.605
+      },
+      {
+       "woord": "resources.",
+       "begin": 71.655,
+       "eind": 72.33
+      }
+     ]
+    },
+    {
+     "tekst": "But oil is also power.",
+     "begin": 72.668,
+     "eind": 74.47,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 72.705,
+       "eind": 72.805
+      },
+      {
+       "woord": "oil",
+       "begin": 72.88,
+       "eind": 73.08
+      },
+      {
+       "woord": "is",
+       "begin": 73.13,
+       "eind": 73.205
+      },
+      {
+       "woord": "also",
+       "begin": 73.255,
+       "eind": 73.555
+      },
+      {
+       "woord": "power.",
+       "begin": 73.63,
+       "eind": 74.33
+      }
+     ]
+    },
+    {
+     "tekst": "In 2025, about three quarters of Venezuela's oil exports went to China.",
+     "begin": 74.77,
+     "eind": 79.358,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 74.82,
+       "eind": 74.895
+      },
+      {
+       "woord": "2025,",
+       "begin": 74.945,
+       "eind": 76.02
+      },
+      {
+       "woord": "about",
+       "begin": 76.07,
+       "eind": 76.295
+      },
+      {
+       "woord": "three",
+       "begin": 76.37,
+       "eind": 76.545
+      },
+      {
+       "woord": "quarters",
+       "begin": 76.595,
+       "eind": 76.995
+      },
+      {
+       "woord": "of",
+       "begin": 77.02,
+       "eind": 77.07
+      },
+      {
+       "woord": "Venezuela's",
+       "begin": 77.12,
+       "eind": 77.67
+      },
+      {
+       "woord": "oil",
+       "begin": 77.745,
+       "eind": 77.945
+      },
+      {
+       "woord": "exports",
+       "begin": 77.995,
+       "eind": 78.47
+      },
+      {
+       "woord": "went",
+       "begin": 78.52,
+       "eind": 78.645
+      },
+      {
+       "woord": "to",
+       "begin": 78.67,
+       "eind": 78.72
+      },
+      {
+       "woord": "China.",
+       "begin": 78.77,
+       "eind": 79.27
+      }
+     ]
+    },
+    {
+     "tekst": "Russia sold it weapons.",
+     "begin": 79.657,
+     "eind": 81.108,
+     "woorden": [
+      {
+       "woord": "Russia",
+       "begin": 79.707,
+       "eind": 80.007
+      },
+      {
+       "woord": "sold",
+       "begin": 80.082,
+       "eind": 80.308
+      },
+      {
+       "woord": "it",
+       "begin": 80.332,
+       "eind": 80.382
+      },
+      {
+       "woord": "weapons.",
+       "begin": 80.433,
+       "eind": 81.032
+      }
+     ]
+    },
+    {
+     "tekst": "Secretary of state Marco Rubio said US rivals wouldn't control that oil.",
+     "begin": 81.407,
+     "eind": 85.345,
+     "woorden": [
+      {
+       "woord": "Secretary",
+       "begin": 81.457,
+       "eind": 81.907
+      },
+      {
+       "woord": "of",
+       "begin": 81.933,
+       "eind": 81.983
+      },
+      {
+       "woord": "state",
+       "begin": 82.032,
+       "eind": 82.233
+      },
+      {
+       "woord": "Marco",
+       "begin": 82.282,
+       "eind": 82.558
+      },
+      {
+       "woord": "Rubio",
+       "begin": 82.608,
+       "eind": 82.983
+      },
+      {
+       "woord": "said",
+       "begin": 83.032,
+       "eind": 83.183
+      },
+      {
+       "woord": "US",
+       "begin": 83.233,
+       "eind": 83.558
+      },
+      {
+       "woord": "rivals",
+       "begin": 83.608,
+       "eind": 83.983
+      },
+      {
+       "woord": "wouldn't",
+       "begin": 84.032,
+       "eind": 84.207
+      },
+      {
+       "woord": "control",
+       "begin": 84.233,
+       "eind": 84.632
+      },
+      {
+       "woord": "that",
+       "begin": 84.683,
+       "eind": 84.832
+      },
+      {
+       "woord": "oil.",
+       "begin": 84.882,
+       "eind": 85.282
+      }
+     ]
+    },
+    {
+     "tekst": "So, why?",
+     "begin": 85.645,
+     "eind": 86.27,
+     "woorden": [
+      {
+       "woord": "So,",
+       "begin": 85.695,
+       "eind": 85.87
+      },
+      {
+       "woord": "why?",
+       "begin": 85.945,
+       "eind": 86.22
+      }
+     ]
+    },
+    {
+     "tekst": "Officially, to arrest one man.",
+     "begin": 86.57,
+     "eind": 88.257,
+     "woorden": [
+      {
+       "woord": "Officially,",
+       "begin": 86.62,
+       "eind": 87.095
+      },
+      {
+       "woord": "to",
+       "begin": 87.17,
+       "eind": 87.27
+      },
+      {
+       "woord": "arrest",
+       "begin": 87.32,
+       "eind": 87.67
+      },
+      {
+       "woord": "one",
+       "begin": 87.72,
+       "eind": 87.895
+      },
+      {
+       "woord": "man.",
+       "begin": 87.945,
+       "eind": 88.22
+      }
+     ]
+    },
+    {
+     "tekst": "In Trump's own words, also for oil, and for power.",
+     "begin": 88.558,
+     "eind": 91.095,
+     "woorden": [
+      {
+       "woord": "In",
+       "begin": 88.595,
+       "eind": 88.695
+      },
+      {
+       "woord": "Trump's",
+       "begin": 88.745,
+       "eind": 88.97
+      },
+      {
+       "woord": "own",
+       "begin": 89.02,
+       "eind": 89.17
+      },
+      {
+       "woord": "words,",
+       "begin": 89.22,
+       "eind": 89.52
+      },
+      {
+       "woord": "also",
+       "begin": 89.57,
+       "eind": 89.87
+      },
+      {
+       "woord": "for",
+       "begin": 89.92,
+       "eind": 90.02
+      },
+      {
+       "woord": "oil,",
+       "begin": 90.07,
+       "eind": 90.32
+      },
+      {
+       "woord": "and",
+       "begin": 90.37,
+       "eind": 90.445
+      },
+      {
+       "woord": "for",
+       "begin": 90.495,
+       "eind": 90.57
+      },
+      {
+       "woord": "power.",
+       "begin": 90.62,
+       "eind": 91.045
+      }
+     ]
+    },
+    {
+     "tekst": "Which reason mattered most?",
+     "begin": 91.395,
+     "eind": 92.745,
+     "woorden": [
+      {
+       "woord": "Which",
+       "begin": 91.445,
+       "eind": 91.62
+      },
+      {
+       "woord": "reason",
+       "begin": 91.67,
+       "eind": 91.995
+      },
+      {
+       "woord": "mattered",
+       "begin": 92.045,
+       "eind": 92.345
+      },
+      {
+       "woord": "most?",
+       "begin": 92.395,
+       "eind": 92.695
+      }
+     ]
+    },
+    {
+     "tekst": "Some experts say oil. Others say dominance.",
+     "begin": 93.045,
+     "eind": 95.935,
+     "woorden": [
+      {
+       "woord": "Some",
+       "begin": 93.095,
+       "eind": 93.27
+      },
+      {
+       "woord": "experts",
+       "begin": 93.32,
+       "eind": 93.745
+      },
+      {
+       "woord": "say",
+       "begin": 93.795,
+       "eind": 93.97
+      },
+      {
+       "woord": "oil.",
+       "begin": 94.02,
+       "eind": 94.345
+      },
+      {
+       "woord": "Others",
+       "begin": 94.445,
+       "eind": 94.72
+      },
+      {
+       "woord": "say",
+       "begin": 94.77,
+       "eind": 94.895
+      },
+      {
+       "woord": "dominance.",
+       "begin": 94.97,
+       "eind": 95.795
+      }
+     ]
+    },
+    {
+     "tekst": "One year later, the US controls Venezuela's oil money.",
+     "begin": 96.235,
+     "eind": 99.823,
+     "woorden": [
+      {
+       "woord": "One",
+       "begin": 96.285,
+       "eind": 96.46
+      },
+      {
+       "woord": "year",
+       "begin": 96.51,
+       "eind": 96.66
+      },
+      {
+       "woord": "later,",
+       "begin": 96.71,
+       "eind": 97.01
+      },
+      {
+       "woord": "the",
+       "begin": 97.085,
+       "eind": 97.16
+      },
+      {
+       "woord": "US",
+       "begin": 97.235,
+       "eind": 97.585
+      },
+      {
+       "woord": "controls",
+       "begin": 97.635,
+       "eind": 98.21
+      },
+      {
+       "woord": "Venezuela's",
+       "begin": 98.285,
+       "eind": 99.035
+      },
+      {
+       "woord": "oil",
+       "begin": 99.11,
+       "eind": 99.31
+      },
+      {
+       "woord": "money.",
+       "begin": 99.36,
+       "eind": 99.76
+      }
+     ]
+    },
+    {
+     "tekst": "And Venezuelans are still waiting for an election.",
+     "begin": 100.123,
+     "eind": 102.873,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 100.172,
+       "eind": 100.248
+      },
+      {
+       "woord": "Venezuelans",
+       "begin": 100.297,
+       "eind": 101.097
+      },
+      {
+       "woord": "are",
+       "begin": 101.147,
+       "eind": 101.198
+      },
+      {
+       "woord": "still",
+       "begin": 101.272,
+       "eind": 101.498
+      },
+      {
+       "woord": "waiting",
+       "begin": 101.573,
+       "eind": 101.873
+      },
+      {
+       "woord": "for",
+       "begin": 101.922,
+       "eind": 102.043
+      },
+      {
+       "woord": "an",
+       "begin": 102.043,
+       "eind": 102.123
+      },
+      {
+       "woord": "election.",
+       "begin": 102.172,
+       "eind": 102.823
+      }
+     ]
+    },
+    {
+     "tekst": "That's the world, explained.",
+     "begin": 103.172,
+     "eind": 105.237,
+     "woorden": [
+      {
+       "woord": "That's",
+       "begin": 103.222,
+       "eind": 103.448
+      },
+      {
+       "woord": "the",
+       "begin": 103.498,
+       "eind": 103.573
+      },
+      {
+       "woord": "world,",
+       "begin": 103.623,
+       "eind": 103.998
+      },
+      {
+       "woord": "explained.",
+       "begin": 104.097,
+       "eind": 105.097
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

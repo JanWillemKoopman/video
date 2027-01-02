@@ -1,4 +1,5 @@
 import tabel from '../config/format.json' with {type: 'json'};
+import {isUitleg, RIJEN} from './formaten.ts';
 
 /**
  * De regels voor een nieuwsvenster. Ze staan per versie van het format in config/format.json, zodat een oudere film haar eigen
@@ -18,4 +19,4 @@ export type Vensterregels = {
 };
 const regels = tabel.wereld.flatMap((f) => ('vensters' in f ? [[f.versie, f.vensters as Vensterregels] as const] : []));
 /** Zonder versie gelden de regels van nu, bijvoorbeeld in een proefbank. Een versie van voor de vensters krijgt de eerste. */
-export const vensterregels = (formaat?: number): Vensterregels => (regels.find(([v]) => v >= (formaat ?? Infinity)) ?? regels.at(-1)!)[1];
+export const vensterregels = (formaat?: number): Vensterregels => isUitleg({formaat}) ? (RIJEN.find((f) => f.versie === formaat) as unknown as {vensters: Vensterregels}).vensters : (regels.find(([v]) => v >= (formaat ?? Infinity)) ?? regels.at(-1)!)[1];

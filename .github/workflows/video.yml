@@ -48,8 +48,8 @@ jobs:
           elif [ -n "$KEUZE" ]; then
             naam="$KEUZE"
           else
-            # De laatste datum telt. Op dezelfde datum gaat de nieuwste werkwijze voor. Proefscènes doen niet mee.
-            naam=$(jq -r 'select(.soort == "nieuws" and .proefscene == null) | [.datum, (.werkwijze // 1), (input_filename | split("/") | last | rtrimstr(".json"))] | @tsv' afleveringen/*.json | LC_ALL=C sort | tail -1 | cut -f3)
+            # De laatste datum telt. Op dezelfde datum gaat de nieuwste werkwijze voor. Proefscènes en explainers doen niet mee.
+            naam=$(jq -r 'select(.soort == "nieuws" and .proefscene == null and (.formaat // 0) < 101) | [.datum, (.werkwijze // 1), (input_filename | split("/") | last | rtrimstr(".json"))] | @tsv' afleveringen/*.json | LC_ALL=C sort | tail -1 | cut -f3)
           fi
           if ! [[ "$naam" =~ ^[A-Za-z0-9_-]+$ ]] || [ ! -f "afleveringen/$naam.json" ]; then
             echo "::error::Deze aflevering bestaat niet. Beschikbaar: $(ls afleveringen | sed 's/\.json$//' | tr '\n' ' ')"

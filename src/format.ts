@@ -1,6 +1,7 @@
 import tabel from '../config/format.json' with {type: 'json'};
 import type {Aflevering, Tijdlijn} from './aflevering.ts';
 import {BRANDING} from './branding.ts';
+import {isUitleg, NIEUWSTE_UITLEG, RIJEN, uitlegformaat, type Omvang} from './formaten.ts';
 import {filmdelen} from './wissel.ts';
 
 /**
@@ -13,12 +14,15 @@ export type Formaat = Omit<Rij, 'direct' | 'audiobranding'> & {/** Wat iemand ze
 /** Zoveel frames na het woord Follow wordt de knop ingedrukt en staat er Following. scripts/branding.py rekent met hetzelfde getal. */
 export const DRUK = tabel.volgknop.drukFrames;
 export const HUIDIG: Formaat = tabel.wereld.at(-1)!;
-export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : tabel.wereld.find((f) => f.versie === versie));
+/** Het format voor een nieuwe explainer, uit config/explainer.json. HUIDIG blijft altijd het nieuwsformat. */
+export const UITLEG: Formaat = NIEUWSTE_UITLEG;
+export const formaatVan = (versie: number | undefined): Formaat | undefined => (versie === undefined ? undefined : RIJEN.find((f) => f.versie === versie));
 
 /** Wat de duur van de film vraagt. Vanaf versie 5 heeft het format `ruim` en stopt de lengte nooit de render, want het verhaal gaat voor. */
-export const keurDuur = (a: {formaat?: number; selectie?: {bereik?: string; duur?: number; duurReden?: string}}, duur: number): string[] => {
+export const keurDuur = (a: {formaat?: number; uitleg?: {omvang?: Omvang}; selectie?: {bereik?: string; duur?: number; duurReden?: string}}, duur: number): string[] => {
   const d = formaatVan(a.formaat)?.duur as {min: number; max: number; ruim?: number; uiterst?: number} | undefined;
   const reden = a.selectie?.duurReden;
+  if (isUitleg(a)) return keurUitlegduur(a, duur);
   if (!d?.ruim || a.selectie?.duur || duur <= d.max) return [];
   const lang = `De film duurt ${duur.toFixed(1)} s`;
   const nu = reden ? `De reden in "duurReden" is nu: ${reden}` : 'Zet in "selectie" bij "duurReden" waarom de extra tijd nodig is.';
@@ -27,12 +31,27 @@ export const keurDuur = (a: {formaat?: number; selectie?: {bereik?: string; duur
   return [reden ? `De film is bewust langer dan ${d.max} s. ${reden}` : `LET OP ${lang}. Boven ${d.max} s hoort een inhoudelijke reden in "selectie" bij "duurReden".`];
 };
 
+/** Een explainer volgt het onderwerp: eerst de lengte die de gebruiker noemde, anders de band van `omvang` in config/explainer.json. Ook hier stopt niets de render. */
+const keurUitlegduur = (a: {formaat?: number; uitleg?: {omvang?: Omvang}; selectie?: {duur?: number; duurReden?: string}}, duur: number): string[] => {
+  const f = uitlegformaat(a.formaat)!;
+  const grens = (formaatVan(a.formaat)!.duur as {max: number}).max;
+  const reden = a.selectie?.duurReden;
+  const nu = reden ? `De reden in "duurReden" is nu: ${reden}` : 'Zet in "selectie" bij "duurReden" waarom dat nodig is.';
+  const lang = `De explainer duurt ${duur.toFixed(1)} s`;
+  const wens = a.selectie?.duur;
+  if (wens) return Math.abs(duur - wens) <= wens * f.wens ? [] : [`LET OP ${lang}. De gebruiker vroeg om ongeveer ${wens} s. ${duur > wens ? 'Schrap een deelvraag voordat je zinnen inkort.' : 'Korter mag alleen als het antwoord compleet is.'}`];
+  if (duur > grens) return [`WAARSCHUWING ${lang}, langer dan ${grens} s. Redigeer de inhoud opnieuw: welke deelvraag kan weg? ${nu}`];
+  const band = f.omvang[a.uitleg?.omvang ?? 'gemiddeld'];
+  if (duur > band[1] + 1) return [reden ? `De explainer is bewust langer dan ${band[1]} s. ${reden}` : `LET OP ${lang}. Voor een onderwerp van deze omvang is ${band.join(' tot ')} s gewoon. Is het onderwerp echt zo ingewikkeld, pas dan "omvang" aan. Anders schrap je.`];
+  return duur < band[0] - 1 ? [`LET OP ${lang}, korter dan de gewone ${band.join(' tot ')} s. Dat is goed als het antwoord compleet is.`] : [];
+};
+
 type Vaste = {formaat?: number; audiobranding?: string; aanloop?: number; stem?: Record<string, unknown>; intro?: {naam: string; zegt?: string; opening?: string; direct?: number}; outro?: {regel?: string}; volg?: {bij: string}; scenes: {zinnen: {tekst: string}[]}[]};
 /** Wat in elke aflevering van dit format hetzelfde moet zijn. Het schema stopt hierop. */
 export const keurFormaat = (a: Vaste): string[] => {
   if (a.formaat === undefined) return [];
   const f = formaatVan(a.formaat);
-  if (!f) return [`Formaat ${a.formaat} staat niet in config/format.json.`];
+  if (!f) return [`Formaat ${a.formaat} staat niet in config/format.json of config/explainer.json.`];
   const uit: string[] = [];
   if (a.intro?.naam !== f.serie.join('\n') || a.intro.zegt !== f.zegt) uit.push(`De serienaam in "intro" is niet die van config/format.json: "${f.serie.join(' ')}".`);
   const slot = (a.scenes.at(-1)?.zinnen ?? []).slice(-2).map((z) => z.tekst);

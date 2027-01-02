@@ -22,6 +22,7 @@ import {BIJSCHRIFT, bijschriftOp, planLabels, samenGeplaatst} from './labels.ts'
 import {Begin, Ondertitels, Outro, Serietitel, Slot, Teken, Weekpunten, Zones} from './Lagen.tsx';
 import {bezetTot, DIRECT} from '../../wissel.ts';
 import {openingVan, weekpunten} from '../../opening.ts';
+import {Antwoord, Vraag} from './Uitleg.tsx';
 import {maakNadruk} from './nadruk.ts';
 import {penseel, penseelFijn} from './objecten.ts';
 import {kaartmaten} from '../../objectcontrole.ts';
@@ -73,7 +74,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}
       {intro?.direct && !intro.opening && <Begin bovenregel={intro.regel} kop={intro.naam.replace('\n', ' ')} klok={false} tot={Math.round(DIRECT.titel * FPS)} />}
-      {plan.koppen.map((k) => <Begin key={k.nummer} bovenregel={k.plek} kop={k.kop} klok={false} van={k.van} tot={k.tot} voortgang={k} />)}
+      {plan.koppen.map((k) => k.soort === 'vraag' ? <Vraag key={k.nummer} {...k} groot={opening?.naam === 'vraag'} vlucht={Math.round((opening?.van ?? 0) * FPS)} /> : k.soort === 'antwoord' ? <Antwoord key={k.nummer} {...k} /> : <Begin key={k.nummer} bovenregel={k.plek} kop={k.kop} klok={false} van={k.van} tot={k.tot} voortgang={k} />)}
       {proef?.ondertitel !== false && <Ondertitels blokken={ondertitels} accent={accent} van={plan.openingTot - 4} tot={plan.volgVan} />}
       {outro ? <Outro van={plan.volgVan} knopVan={plan.knopVan} regel={outro.regel} /> : <Slot van={plan.volgVan} volgnaam={aflevering.volg?.naam} />}
       {aflevering.soort === 'demo' && !proef && <div style={{position: 'absolute', top: 96, right: 40, background: kleuren.donker, color: kleuren.wit, fontFamily: letter.familie, fontWeight: letter.kop, fontSize: 30, padding: '4px 16px 7px'}}>STYLE TEST</div>}

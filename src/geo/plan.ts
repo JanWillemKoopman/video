@@ -12,7 +12,7 @@ import {cirkel, ligtIn, maakLijn, middenVan, type Lijn, type Plek} from './reken
  */
 export type Bestanden = Record<string, Geobestand>;
 export type Focus = {deel: string; van: number; tot: number};
-export type GeoGetimed = {g: Geo; van: number; tot: number; /** Frame van elk woord waarop er iets gebeurt. */ op: Record<string, number>; d?: Gegevens; focus: Focus[]};
+export type GeoGetimed = {g: Geo; van: number; tot: number; /** Frame van elk woord waarop er iets gebeurt. */ op: Record<string, number>; d?: Gegevens; focus: Focus[]; /** Staat er al sinds het vorige hoofdstuk en wordt daar getekend, zie src/doorloop.ts. */ vervolg?: boolean};
 /** Een vlak of open lijn, met de coördinaten voor het rekenen en de punten op de bol voor het tekenen. */
 export type Vorm = {ringen: Plek[][]; stukken: Lijnstuk[]; open: boolean; midden: Plek};
 export type Post = {w: Waarde; code?: string; vorm?: Vorm; plaats: Plek; van: number};

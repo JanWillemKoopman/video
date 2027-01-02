@@ -27,7 +27,7 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 
 ## Duur
 
-**De lengte stopt nooit een render.** Dat geldt vanaf versie 5 van het format. Het zijn redactionele richtlijnen. De strakkere getallen hieronder gelden vanaf versie 7, vastgelegd door de gebruiker op 1 januari 2027 omdat de films steeds langer werden. Dit blijft een kort overzicht. Een achtergrondverhaal hoort later in een eigen explainerformat.
+**De lengte stopt nooit een render.** Dat geldt vanaf versie 5 van het format. Het zijn redactionele richtlijnen. De strakkere getallen hieronder gelden vanaf versie 7, vastgelegd door de gebruiker op 1 januari 2027 omdat de films steeds langer werden. Dit blijft een kort overzicht. Een achtergrondverhaal hoort in een explainer, een eigen format.
 
 ### De hele aflevering
 

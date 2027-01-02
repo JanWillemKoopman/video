@@ -143,7 +143,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** De oppervlakte klopt met het getal, niet de doorsnede. Zeg met `rest` dat er meer landen zijn.
 - **Techniek.** Een naam staat alleen in de cirkel als hij er helemaal in past, anders eronder.
 - **Voorbeeld.** `--soort G02` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-30-week-v3` en `2026-12-30-wereldweek`.
+- **Status.** In echte afleveringen, zoals `2026-12-30-wereldweek` en `2027-01-01-explainer-venezuela`.
 
 ### G03 Geographic numbers
 
@@ -220,7 +220,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zonder track is het `schematisch`. Dan staat er Schematic route in beeld.
 - **Techniek.** Volgt de kortste weg over de bol, ook over de datumgrens.
 - **Voorbeeld.** `--soort G07`.
-- **Status.** In echte afleveringen, `2026-12-24-wereldweek`, de vlucht van Tel Aviv naar Florida, `2027-01-01-wereldweek`, ministers uit vijf landen naar Teheran, en `2027-01-01-wereldweek-mvp6-1`, dezelfde vluchten groter en als gepland. Ook technisch gedemonstreerd, met een berekende route.
+- **Status.** In echte afleveringen, zoals `2026-12-24-wereldweek`, de vlucht van Tel Aviv naar Florida. Ook technisch gedemonstreerd, met een berekende route.
 
 ### G08 Maritime route
 
@@ -235,7 +235,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-10-wereldweek`, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-24-wereldweek`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2026-12-31-wereldweek`, `2026-12-31-wereldweek-mvp3`, `2026-12-31-wereldweek-mvp3-def`, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`, tankers door de Straat van Hormuz.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`.
 
 ### G09 Ground route
 
@@ -250,7 +250,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `werkelijk` mag alleen met een vastgelegde weg.
 - **Techniek.** De controle weigert meer dan 60 kilometer over zee. Controleer de lengte van een spoorlijn, het net bevat soms omwegen.
 - **Voorbeeld.** `--soort G09`, spoor van Amsterdam naar Utrecht.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek`, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`.
 
 ### G10 Route diversion
 
@@ -280,7 +280,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zet de blokkade op de gemelde plek.
 - **Techniek.** Voertuigen stoppen ervoor, het stuk erachter wordt grijs.
 - **Voorbeeld.** `--soort G11`.
-- **Status.** In echte afleveringen, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`, een wegversperring op de weg naar het vliegveld van Beiroet. Ook technisch gedemonstreerd met het rode teken.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`, een wegversperring op de weg naar het vliegveld van Beiroet. Ook technisch gedemonstreerd met het rode teken.
 
 ### G12 Multiple connections
 
@@ -295,7 +295,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek`, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`.
 
 ## Ontwikkelingen in de tijd
 
@@ -312,7 +312,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Tussen twee metingen teken je geen verloop, tenzij `schematisch` met label.
 - **Techniek.** De vorige rand blijft dun staan. De controle vergelijkt km² met de vorm.
 - **Voorbeeld.** `--soort G13`, Antelope Reef in vier metingen.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4` en `2026-12-30-wereldweek-v5`.
+- **Status.** In echte afleveringen, zoals `2026-12-30-wereldweek-v5`.
 
 ### G14 Area reduction
 
@@ -357,7 +357,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
 - **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In echte afleveringen, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek`, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`.
 
 ### G17 Geographic reconstruction
 
@@ -372,7 +372,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** De stippellijn is een volgorde en geen route. Wat niet bevestigd is, krijgt Unconfirmed.
 - **Techniek.** Twee tot zeven stappen.
 - **Voorbeeld.** `--soort G17`, de Ever Given.
-- **Status.** In echte afleveringen, `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`, voor en tijdens het bestand in Oekraïne, met alleen de tijdbalk. Met plekken alleen in de demonstratie.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek-mvp6-3`, voor en tijdens het bestand in Oekraïne, met alleen de tijdbalk. Met plekken alleen in de demonstratie.
 
 ### G18 Infrastructure reveal
 
@@ -434,7 +434,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `afstand` krijgt Distance only. `getroffen` mag alleen met een bron die dat gebied noemt.
 - **Techniek.** Een echte cirkel op de bol.
 - **Voorbeeld.** `--soort G21`.
-- **Status.** In echte afleveringen, `2027-01-01-wereldweek`, een ring van 10 kilometer rond Beiroet, en `2027-01-01-wereldweek-mvp6-1`, `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`, dezelfde afstand als meetlijn.
+- **Status.** In echte afleveringen, zoals `2027-01-01-wereldweek`, een ring van 10 kilometer rond Beiroet, en `2027-01-01-wereldweek-mvp6-3`, dezelfde afstand als meetlijn.
 
 ### G22 Restricted zone
 
@@ -511,7 +511,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Water op beeld kan ook een rijstveld of meer zijn. Laat de gewone stand zien.
 - **Techniek.** Een beeld heeft een rand. Noem het een deel van de streek als de overstroming doorloopt.
 - **Voorbeeld.** `--soort G26`, een deel van Sindh.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4` en `2026-12-30-wereldweek-v5`.
+- **Status.** In echte afleveringen, zoals `2026-12-30-wereldweek-v5`.
 
 ### G27 Earthquake
 

@@ -1,4 +1,5 @@
 import {spawnSync} from 'node:child_process';
+import {isUitleg} from '../src/formaten.ts';
 import {cpSync, existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {afleveringSchema} from '../src/aflevering.ts';
@@ -63,7 +64,8 @@ for (let vorig = -1, ronde = 1; ; ronde++) {
   camera();
   const nu = duur();
   console.log(`Ronde ${ronde}: ${nu.toFixed(2)} s`);
-  if (Math.abs(nu - vorig) < 0.05) break;
+  // In een explainer ligt de tijd tussen hoofdstukken vast en hangt ze niet van de camera af. Een tweede ronde geeft dan precies dezelfde stem.
+  if (isUitleg(a) || Math.abs(nu - vorig) < 0.05) break;
   if (ronde === 6) { console.log('LET OP de vluchten blijven schuiven. Kijk of een wissel met wissel.vlucht vast moet.'); break; }
   vorig = nu;
 }

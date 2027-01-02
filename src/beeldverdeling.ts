@@ -1,5 +1,6 @@
 import type {Aflevering, Tijdlijn} from './aflevering.ts';
 import {formaatVan} from './format.ts';
+import {isUitleg, uitlegformaat} from './formaten.ts';
 import {FPS} from './maten.ts';
 import {doosVan, standIn, standOp} from './visuals/composities.ts';
 import {opKlok, type Beelden} from './visuals/kaartruimte.ts';
@@ -69,10 +70,24 @@ export const meetBeeld = (a: Aflevering, t: Tijdlijn, beelden: Beelden, lengtes:
   };
 };
 
+/** Een explainer heeft een eigen verwachting, want een natuurverschijnsel is anders te filmen dan een aanval. Zie Echte video in docs/explainer-regie.md. */
+const uitlegvragen = (a: Aflevering, m: Verdeling): string[] => {
+  const uit: string[] = [];
+  const aard = a.uitleg?.aard ?? 'ontwikkeling';
+  const [laag, hoog] = uitlegformaat(a.formaat)!.beeld.perAard[aard];
+  const deel = `${Math.round(100 * m.aandeelNieuws)}% van de film is echt bewegend beeld. Bij een ${aard} is ${Math.round(100 * laag)} tot ${Math.round(100 * hoog)}% gewoon`;
+  if (m.aandeelNieuws < laag) uit.push(`${deel}. Voelt het nog als een documentaire, of als een presentatie? Zoek mensen, plekken en gevolgen. Zwakke video toevoegen helpt niet.`);
+  if (m.aandeelNieuws > hoog + 0.05) uit.push(`${deel}. Wordt er nog genoeg uitgelegd, of is het een nieuwsbericht?`);
+  if (m.langsteZonder.duur > 22) uit.push(`Vanaf ${m.langsteZonder.van.toFixed(1)} s is er ${m.langsteZonder.duur.toFixed(1)} s geen echt beeld. Past daar een mens, een plek of een archiefbeeld?`);
+  if (m.stil > 0.1) uit.push(`Een clip staat samen ${m.stil.toFixed(1)} s stil op zijn laatste beeld. Kies een langer stuk of knip eerder.`);
+  return uit;
+};
+
 /** Wat onder de streefwaarden blijft. Nooit een blokkade, want het belangrijkste nieuws heeft soms geen goed beeld. */
 export const beeldvragen = (a: Aflevering, m: Verdeling): string[] => {
   const doel = formaatVan(a.formaat)?.beeld;
   if (!doel) return [];
+  if (isUitleg(a)) return uitlegvragen(a, m);
   const uit: string[] = [];
   const met = m.berichten.filter((b) => b.video > 0).length;
   if (m.aandeelNieuws < doel.videoAandeel[0]) uit.push(`Echt nieuwsbeeld is ${Math.round(100 * m.aandeelNieuws)}% van het nieuws. Het streven is ${Math.round(100 * doel.videoAandeel[0])} tot ${Math.round(100 * doel.videoAandeel[1])}%. Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt. Is er anders per bericht in de lokale taal gezocht?`);

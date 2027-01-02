@@ -4,6 +4,7 @@
     python scripts/controle.py <naam> [map] --publicatie   (eist ook dat elk beeld is vrijgegeven)
 """
 import json
+import math
 import re
 import subprocess
 import sys
@@ -13,7 +14,7 @@ import numpy as np
 
 import branding
 from beweging import band, stiltes
-from formaat import berichten, formaat, grens as grens_van, keur_duur
+from formaat import berichten, formaat, grens as grens_van, is_uitleg, keur_duur
 from thema import lees
 
 BASIS = Path(__file__).resolve().parent.parent
@@ -72,8 +73,10 @@ if standaard:
             toets(eerste <= 1.5, f"de film opent meteen met nieuwsbeeld en de stem begint na {eerste:.2f} s")
         else:
             toets(gesproken and gesproken[0]["begin"] <= 0.6 and eerste <= 4.5, f"de stem noemt de serie na {gesproken[0]['begin'] if gesproken else 0:.2f} s en begint na {eerste:.2f} s met het nieuws")
-        krap = [f"{b['id']} {b['zinnen'][0]['begin'] - a['zinnen'][-1]['eind']:.2f} s" for a, b in zip(tijdlijn["scenes"], tijdlijn["scenes"][1:]) if b["zinnen"][0]["begin"] - a["zinnen"][-1]["eind"] < 1.4]
-        toets(not krap, "tussen twee berichten zit steeds rust en een vlucht zonder stem" if not krap else f"te weinig ruimte voor de wissel naar {', '.join(krap)}")
+        # Een explainer is één verhaal: tussen twee hoofdstukken zit een adem en geen vlucht.
+        ruimte = formaat(aflevering)["overgang"]["adem"] if is_uitleg(aflevering) else 1.4
+        krap = [f"{b['id']} {b['zinnen'][0]['begin'] - a['zinnen'][-1]['eind']:.2f} s" for a, b in zip(tijdlijn["scenes"], tijdlijn["scenes"][1:]) if b["zinnen"][0]["begin"] - a["zinnen"][-1]["eind"] < ruimte]
+        toets(not krap, (f"tussen twee hoofdstukken zit steeds minstens {ruimte} s adem" if is_uitleg(aflevering) else "tussen twee berichten zit steeds rust en een vlucht zonder stem") if not krap else f"te weinig ruimte voor de wissel naar {', '.join(krap)}")
     else:
         toets(eerste <= 0.6, f"de stem begint na {eerste:.2f} s met het eerste bericht")
 elif not proef and not fragment and aflevering["soort"] != "demo":
@@ -147,7 +150,12 @@ else:
         # Twee gedateerde satellietbeelden van de plek zelf, met de maker in beeld, zijn ook echt beeld van het nieuws. Een gewone kaartondergrond telt niet.
         opname = lambda s: any(o["soort"] == "luchtfoto" and all(o.get(k) for k in ("onthulBij", "voor", "na", "credit")) for o in s.get("objecten", [])) or any(g["soort"] == "satelliet" and len({b["tijd"] for b in g["beelden"]}) >= 2 and g["herkomst"]["aard"] == "gemeten" and g["herkomst"].get("bron") for g in s.get("geo", []))
         zonder = [s["id"] for s in nieuws if not opname(s) and not any(b in klaar or b in wacht for b in gebruikt(s))]
-        toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
+        if is_uitleg(aflevering):
+            # Niet elk hoofdstuk hoeft gefilmd te zijn, wel genoeg om het geen presentatie te laten worden. Hoeveel hangt af van het onderwerp.
+            nodig = {"gebeurtenis": math.ceil(len(nieuws) / 2), "ontwikkeling": 2, "proces": 1}[aflevering["uitleg"]["aard"]]
+            toets(len(nieuws) - len(zonder) >= nodig, f"{len(nieuws) - len(zonder)} van de {len(nieuws)} hoofdstukken hebben een echte foto of clip, minstens {nodig}" + (f". Zonder: {', '.join(zonder)}" if zonder else ""))
+        else:
+            toets(not zonder, ("elk bericht heeft een echte foto of clip" if not wacht else "elk bericht heeft een gekozen foto of clip, waarvan een deel nog wacht") if not zonder else f"geen echte foto of clip bij {', '.join(zonder)}")
         stil, _ = stiltes(film, band(naam, thema))
         toets(not stil, "er beweegt steeds iets buiten de ondertitels" if not stil else "alleen de ondertitel beweegt van " + ", ".join(f"{a:.1f} tot {b:.1f} s" for a, b in stil))
 if tijdlijn.get("mix"):
