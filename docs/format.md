@@ -1,6 +1,6 @@
 # Het vaste format van The World This Week
 
-De identiteit en de vaste keuzes van de internationale weekaflevering, goedgekeurd door de gebruiker op 30 december 2026. Dit geldt vanzelf bij elke vraag om een internationale weekaflevering of om wereldnieuws. De gebruiker hoeft alleen te zeggen: **Maak een nieuwe internationale weekaflevering.** Vraag dan niet naar stijl, duur, aantal of naam.
+De identiteit en de vaste keuzes van de weekaflevering, goedgekeurd door de gebruiker. De gebruiker hoeft alleen te zeggen: **Maak een nieuwe aflevering van The World This Week.** Vraag dan niet naar stijl, duur, aantal of naam. Waar elke keuze precies staat, toont `docs/productieformat-the-world-this-week.md`.
 
 De getallen staan in `config/format.json`. De stem, het schema, het overzicht, de render en de controle lezen dat bestand, en een test houdt de tabel hieronder gelijk.
 
@@ -113,7 +113,7 @@ Drie berichten uit de eerste weken noemt de gebruiker als voorbeeld. Kies de vor
 
 - De wereldkaart of de wereldbol vult het hele scherm, van boven tot onder. Alles staat er los boven. Er is geen vast vlak onderin.
 - Echt bewegend nieuwsbeeld is te zien in 55 tot 70 procent van de nieuwstijd, in een venster van ongeveer 72 procent van de breedte dat zo veel mogelijk op zijn plaats blijft. De streefwaarden staan in `docs/video-first.md`.
-- Voorwerpen op de kaart zijn klein en fijn getekend, en wat iemand zegt staat op één witte uitspraakkaart tegelijk. Dat is versie 9 van het format.
+- Voorwerpen op de kaart zijn klein en fijn getekend, en wat iemand zegt staat op één witte uitspraakkaart tegelijk. Elke naam staat bij zijn eigen land.
 - Eén ding tegelijk vraagt de aandacht. Overzicht en detail, kaart en echt beeld wisselen elkaar af.
 - Lichte achtergrond, zwarte letters, rood als accent. Geen NOS-logo, naam of tune in beeld of geluid. De serie heeft haar eigen klank, ORBIT.
 - De kaart speelt het nieuws na op de echte plek. Kaart, visual, effect en compositie kiest Claude per zin, met de reden erbij.
@@ -160,12 +160,14 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 
 ## Wat je oplevert
 
+`python scripts/oplevering.py <naam>` verzamelt alles hieronder en zet het in één zip.
+
 1. De film in volle resolutie, met stem en ondertitel.
 2. Een kleine preview met geluid.
 3. Een overzichtsbeeld met tijdcodes, waarin ook elke overgang staat.
 4. De tabel met de montage op de klok, de richtlijnen en het tijdsbudget per bericht, uit `scripts/overzicht.ts`.
 5. De bronnenlijst en het beeldverslag, met wat nog toestemming vraagt.
-6. De ranglijst van het nieuws.
+6. De longlist, de ranglijst en de beoordeling van de samenstelling.
 7. De verdeling van video, foto, kaart en grafiek uit `scripts/beeldverdeling.ts`, met de lijst van gebruikte fragmenten.
    Noem daarbij het originele geluid en de uitspraken, met tijdcode en duur.
 8. De gesproken tekst uit `node scripts/gesproken.ts <naam>` en de uitkomst van de toetsen Alleen luisteren en Alleen kijken.
@@ -173,11 +175,21 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
 10. Welke voorwerpen en kaartanimaties erin zitten, op welk niveau, uit `node scripts/regie.ts <naam> --momenten`.
 11. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
+**Plan, storyboard en film zijn drie dingen.** Het plan in `redactie/<naam>.md` mag tijdens de montage veranderen en heet daarom plan. Het storyboard, de bronnenlijst en het beeldverslag komen uit het afleveringsbestand waarmee de film is gemaakt. Ze gebruiken de kop die in beeld staat, en dezelfde tijd per bericht als het tijdsbudget: met de vlucht erheen, zonder de outro. Na een volledige render vergelijkt `scripts/render.ts` ze en meldt een verschil met DOCUMENT.
+
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 
 ## Het format veranderen
 
-Versie 9 kwam op 2 januari 2027 met MVP 6.2: de klassen voor de maat van voorwerpen, dunne randen en zachte schaduwen, de uitspraakkaarten en de betekenisvolle ondertitelgroepen.
+| Versie | Nieuw |
+| --- | --- |
+| 10, de actieve | MVP 6.3. Namen landen op of bij hun eigen land, fijnere auto's en scheepswerf, compactere uitspraakkaarten |
+| 9 | MVP 6.2. Klassen voor de maat van voorwerpen, dunne randen en zachte schaduwen, uitspraakkaarten, ondertitelgroepen |
+| 8 | MVP 6.1. De drie niveaus van de kaart |
+| 7 | De lengte als richtlijn met een tijdsbudget |
+| 1 tot en met 6 | De eerdere films. Zie de bestanden zelf |
+
+Maak alleen een nieuwe versie als het beeld of geluid van een bestaande aflevering anders zou veranderen. Documentatie en controles die alleen iets vragen, hebben er geen nodig.
 
 - **De naam of een getal.** Zet in `config/format.json` een nieuwe versie onderaan de lijst en verander daar wat nodig is. Nieuwe afleveringen gebruiken vanzelf de laatste versie. Pas ook de tabel hierboven aan.
 - **Nooit een gebruikte versie wijzigen.** Een aflevering noemt in `formaat` met welke versie ze is gemaakt. Zo houdt een oude film haar naam en duur.

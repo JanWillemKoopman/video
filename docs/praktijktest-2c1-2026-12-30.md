@@ -1,5 +1,7 @@
 # Praktijktest van de automatische camera, 31 december 2026
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 `2026-12-30-wereldweek-v4` tegenover `2026-12-30-wereldweek-v3`. Tekst, stem, woordtijden, ondertitels, beelden, bronnen en volgorde zijn gelijk. Een test bewaakt dat. Alleen de camera verschilt, met twee gevolgen daarvan: het geluid van een vlucht is zachter en het water bij Asunción golft duidelijker. Hoe de camera werkt, staat in `docs/camera.md`.
 
 ## Uitkomst

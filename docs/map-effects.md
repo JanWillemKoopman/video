@@ -109,7 +109,7 @@ De wereldkaart volgt Natural Earth in de Nederlandse uitvoering. Daarop hoort de
 | Zeeroute | Hooguit 30 kilometer over land, kanalen uitgezonderd |
 | Landroute | Hooguit 60 kilometer over zee |
 | Visual boven een geo-effect | Heeft een `compositie` |
-| Voorwerp, vanaf versie 8 | Minstens 6,5 procent van de schermbreedte, en 1,5 seconde vrij van venster, rand en ondertitel. Onder 8,5 procent of bij minder dan 20 graden schuin volgt een vraag. Vanaf versie 9 gelden de klassen uit `docs/kaartobjecten.md`, met ook een bovengrens |
+| Voorwerp, vanaf versie 8 | 1,5 seconde vrij van venster, rand en ondertitel. Bij minder dan 20 graden schuin volgt een vraag. De grootte volgt de klassen uit `docs/kaartobjecten.md` |
 
 Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² meer dan 20 procent afwijkt van de vorm. Een bewuste uitzondering staat in `magBedekken` van de compositie, en `waarom` legt die uit.
 
@@ -213,7 +213,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Gebruik.** Vertrek en aankomst doen ertoe.
 - **Mijd.** Als de afstand geen rol speelt.
 - **Gegevens.** Twee punten of een vastgelegde track.
-- **Instellingen.** `weg`, `voertuig`, `aankomstBij`, `maat`.
+- **Instellingen.** `weg`, `voertuig`, `aankomstBij`. Laat `maat` weg, dan kiest het format hem.
 - **Schaal.** Land tot wereld.
 - **Composities.** `laag`, `links`, `rechts` en `kaart`.
 - **Samen met.** G11, G12.

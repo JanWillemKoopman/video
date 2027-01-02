@@ -1,7 +1,7 @@
 {
- "vingerafdruk": "310fa8579e3c66aa0065503aa129215e4ac4f04dbafe8d0e8948c1fe383cbf68",
+ "vingerafdruk": "cbb10d1978a0618af54c9c5f909067acf9f76583283007f81e3629596ede70ae",
  "stem": "Kokoro am_fenrir",
- "duur": 95.567,
+ "duur": 97.467,
  "intro": {
   "begin": 0,
   "eind": 0.0,
@@ -12,12 +12,12 @@
   {
    "id": "cuba",
    "begin": 0.0,
-   "eind": 25.383,
+   "eind": 25.802,
    "zinnen": [
     {
      "tekst": "Cuba is showing what American bombs destroyed in Havana: a military shipyard.",
      "begin": 1.35,
-     "eind": 6.363,
+     "eind": 6.387,
      "woorden": [
       {
        "woord": "Cuba",
@@ -31,199 +31,204 @@
       },
       {
        "woord": "showing",
-       "begin": 2.025,
-       "eind": 2.375
+       "begin": 2.05,
+       "eind": 2.4
       },
       {
        "woord": "what",
-       "begin": 2.425,
-       "eind": 2.55
+       "begin": 2.45,
+       "eind": 2.575
       },
       {
        "woord": "American",
-       "begin": 2.6,
-       "eind": 3.125
+       "begin": 2.625,
+       "eind": 3.15
       },
       {
        "woord": "bombs",
-       "begin": 3.2,
-       "eind": 3.6
+       "begin": 3.225,
+       "eind": 3.625
       },
       {
        "woord": "destroyed",
-       "begin": 3.65,
-       "eind": 4.225
+       "begin": 3.675,
+       "eind": 4.25
       },
       {
        "woord": "in",
-       "begin": 4.275,
-       "eind": 4.375
+       "begin": 4.3,
+       "eind": 4.4
       },
       {
        "woord": "Havana:",
-       "begin": 4.425,
-       "eind": 4.832
+       "begin": 4.45,
+       "eind": 4.857
       },
       {
        "woord": "a",
-       "begin": 4.832,
-       "eind": 4.9
+       "begin": 4.857,
+       "eind": 4.925
       },
       {
        "woord": "military",
-       "begin": 4.975,
-       "eind": 5.5
+       "begin": 5.0,
+       "eind": 5.525
       },
       {
        "woord": "shipyard.",
-       "begin": 5.575,
-       "eind": 6.3
+       "begin": 5.6,
+       "eind": 6.325
       }
      ]
     },
     {
      "tekst": "President Trump says Cuban drones threatened America.",
-     "begin": 6.562,
-     "eind": 9.85,
+     "begin": 6.588,
+     "eind": 9.925,
      "woorden": [
       {
        "woord": "President",
-       "begin": 6.612,
-       "eind": 7.037
+       "begin": 6.638,
+       "eind": 7.088
       },
       {
        "woord": "Trump",
-       "begin": 7.112,
-       "eind": 7.388
+       "begin": 7.162,
+       "eind": 7.438
       },
       {
        "woord": "says",
-       "begin": 7.463,
-       "eind": 7.713
+       "begin": 7.513,
+       "eind": 7.787
       },
       {
        "woord": "Cuban",
-       "begin": 7.787,
-       "eind": 8.113
+       "begin": 7.862,
+       "eind": 8.188
       },
       {
        "woord": "drones",
-       "begin": 8.188,
-       "eind": 8.688
+       "begin": 8.262,
+       "eind": 8.762
       },
       {
        "woord": "threatened",
-       "begin": 8.762,
-       "eind": 9.088
+       "begin": 8.838,
+       "eind": 9.162
       },
       {
        "woord": "America.",
-       "begin": 9.137,
-       "eind": 9.787
+       "begin": 9.213,
+       "eind": 9.863
       }
      ]
     },
     {
-     "tekst": "Did Cuba announce an attack? Here's Trump:",
-     "begin": 10.05,
-     "eind": 12.94,
+     "tekst": "Did Cuba announce an attack? Trump says no:",
+     "begin": 10.125,
+     "eind": 13.24,
      "woorden": [
       {
        "woord": "Did",
-       "begin": 10.1,
-       "eind": 10.25
+       "begin": 10.175,
+       "eind": 10.325
       },
       {
        "woord": "Cuba",
-       "begin": 10.325,
-       "eind": 10.6
+       "begin": 10.4,
+       "eind": 10.675
       },
       {
        "woord": "announce",
-       "begin": 10.65,
-       "eind": 11.05
+       "begin": 10.725,
+       "eind": 11.125
       },
       {
        "woord": "an",
-       "begin": 11.1,
-       "eind": 11.15
+       "begin": 11.15,
+       "eind": 11.2
       },
       {
        "woord": "attack?",
-       "begin": 11.2,
-       "eind": 11.675
+       "begin": 11.25,
+       "eind": 11.7
       },
       {
-       "woord": "Here's",
-       "begin": 11.775,
-       "eind": 12.05
+       "woord": "Trump",
+       "begin": 11.8,
+       "eind": 12.075
       },
       {
-       "woord": "Trump:",
+       "woord": "says",
        "begin": 12.125,
-       "eind": 12.8
+       "eind": 12.325
+      },
+      {
+       "woord": "no:",
+       "begin": 12.375,
+       "eind": 13.1
       }
      ]
     },
     {
      "tekst": "Did we find a statement somewhere… they will be attacking? No.",
-     "begin": 13.04,
-     "eind": 17.29,
+     "begin": 13.46,
+     "eind": 17.71,
      "woorden": [
       {
        "woord": "Did",
-       "begin": 13.04,
-       "eind": 13.14
+       "begin": 13.46,
+       "eind": 13.56
       },
       {
        "woord": "we",
-       "begin": 13.14,
-       "eind": 13.29
+       "begin": 13.56,
+       "eind": 13.71
       },
       {
        "woord": "find",
-       "begin": 13.29,
-       "eind": 13.69
+       "begin": 13.71,
+       "eind": 14.11
       },
       {
        "woord": "a",
-       "begin": 13.69,
-       "eind": 14.79
+       "begin": 14.11,
+       "eind": 15.21
       },
       {
        "woord": "statement",
-       "begin": 14.79,
-       "eind": 15.09
+       "begin": 15.21,
+       "eind": 15.51
       },
       {
        "woord": "somewhere…",
-       "begin": 15.09,
-       "eind": 16.02
+       "begin": 15.51,
+       "eind": 16.44
       },
       {
        "woord": "they",
-       "begin": 16.02,
-       "eind": 16.14
+       "begin": 16.44,
+       "eind": 16.56
       },
       {
        "woord": "will",
-       "begin": 16.14,
-       "eind": 16.34
+       "begin": 16.56,
+       "eind": 16.76
       },
       {
        "woord": "be",
-       "begin": 16.34,
-       "eind": 16.49
+       "begin": 16.76,
+       "eind": 16.91
       },
       {
        "woord": "attacking?",
-       "begin": 16.49,
-       "eind": 16.84
+       "begin": 16.91,
+       "eind": 17.26
       },
       {
        "woord": "No.",
-       "begin": 16.84,
-       "eind": 17.29
+       "begin": 17.26,
+       "eind": 17.71
       }
      ],
      "origineel": {
@@ -232,100 +237,100 @@
     },
     {
      "tekst": "US media report the CIA's view: those drones couldn't reach America.",
-     "begin": 17.74,
-     "eind": 22.552,
+     "begin": 18.16,
+     "eind": 22.973,
      "woorden": [
       {
        "woord": "US",
-       "begin": 17.79,
-       "eind": 18.24
+       "begin": 18.21,
+       "eind": 18.66
       },
       {
        "woord": "media",
-       "begin": 18.29,
-       "eind": 18.69
+       "begin": 18.71,
+       "eind": 19.11
       },
       {
        "woord": "report",
-       "begin": 18.74,
-       "eind": 19.115
+       "begin": 19.16,
+       "eind": 19.535
       },
       {
        "woord": "the",
-       "begin": 19.165,
-       "eind": 19.24
+       "begin": 19.585,
+       "eind": 19.66
       },
       {
        "woord": "CIA's",
-       "begin": 19.315,
-       "eind": 19.94
+       "begin": 19.735,
+       "eind": 20.36
       },
       {
        "woord": "view:",
-       "begin": 19.99,
-       "eind": 20.34
+       "begin": 20.41,
+       "eind": 20.76
       },
       {
        "woord": "those",
-       "begin": 20.465,
-       "eind": 20.765
+       "begin": 20.885,
+       "eind": 21.185
       },
       {
        "woord": "drones",
-       "begin": 20.84,
-       "eind": 21.29
+       "begin": 21.26,
+       "eind": 21.71
       },
       {
        "woord": "couldn't",
-       "begin": 21.34,
-       "eind": 21.515
+       "begin": 21.76,
+       "eind": 21.935
       },
       {
        "woord": "reach",
-       "begin": 21.565,
-       "eind": 21.765
+       "begin": 21.985,
+       "eind": 22.185
       },
       {
        "woord": "America.",
-       "begin": 21.815,
-       "eind": 22.465
+       "begin": 22.235,
+       "eind": 22.885
       }
      ]
     },
     {
      "tekst": "Cuba says they were for defence.",
-     "begin": 22.793,
-     "eind": 24.883,
+     "begin": 23.212,
+     "eind": 25.302,
      "woorden": [
       {
        "woord": "Cuba",
-       "begin": 22.843,
-       "eind": 23.142
+       "begin": 23.262,
+       "eind": 23.562
       },
       {
        "woord": "says",
-       "begin": 23.218,
-       "eind": 23.442
+       "begin": 23.637,
+       "eind": 23.863
       },
       {
        "woord": "they",
-       "begin": 23.492,
-       "eind": 23.593
+       "begin": 23.913,
+       "eind": 24.012
       },
       {
        "woord": "were",
-       "begin": 23.642,
-       "eind": 23.767
+       "begin": 24.062,
+       "eind": 24.188
       },
       {
        "woord": "for",
-       "begin": 23.817,
-       "eind": 23.892
+       "begin": 24.238,
+       "eind": 24.312
       },
       {
        "woord": "defence.",
-       "begin": 23.942,
-       "eind": 24.742
+       "begin": 24.363,
+       "eind": 25.163
       }
      ]
     }
@@ -333,167 +338,172 @@
   },
   {
    "id": "iran",
-   "begin": 25.383,
-   "eind": 51.078,
+   "begin": 25.802,
+   "eind": 52.56,
    "zinnen": [
     {
-     "tekst": "Trump may strike Iran again, but says nothing is imminent.",
-     "begin": 27.082,
-     "eind": 30.258,
+     "tekst": "Could America's war with Iran restart? Trump says nothing is imminent.",
+     "begin": 27.503,
+     "eind": 31.852,
      "woorden": [
       {
-       "woord": "Trump",
-       "begin": 27.133,
-       "eind": 27.407
+       "woord": "Could",
+       "begin": 27.552,
+       "eind": 27.677
       },
       {
-       "woord": "may",
-       "begin": 27.457,
-       "eind": 27.582
+       "woord": "America's",
+       "begin": 27.727,
+       "eind": 28.277
       },
       {
-       "woord": "strike",
-       "begin": 27.633,
-       "eind": 27.907
+       "woord": "war",
+       "begin": 28.352,
+       "eind": 28.602
+      },
+      {
+       "woord": "with",
+       "begin": 28.652,
+       "eind": 28.753
       },
       {
        "woord": "Iran",
-       "begin": 27.957,
-       "eind": 28.258
+       "begin": 28.802,
+       "eind": 29.177
       },
       {
-       "woord": "again,",
-       "begin": 28.308,
-       "eind": 28.558
+       "woord": "restart?",
+       "begin": 29.227,
+       "eind": 29.828
       },
       {
-       "woord": "but",
-       "begin": 28.608,
-       "eind": 28.707
+       "woord": "Trump",
+       "begin": 29.977,
+       "eind": 30.253
       },
       {
        "woord": "says",
-       "begin": 28.758,
-       "eind": 28.957
+       "begin": 30.302,
+       "eind": 30.503
       },
       {
        "woord": "nothing",
-       "begin": 29.032,
-       "eind": 29.358
+       "begin": 30.578,
+       "eind": 30.927
       },
       {
        "woord": "is",
-       "begin": 29.407,
-       "eind": 29.508
+       "begin": 30.977,
+       "eind": 31.078
       },
       {
        "woord": "imminent.",
-       "begin": 29.582,
-       "eind": 30.183
+       "begin": 31.152,
+       "eind": 31.777
       }
      ]
     },
     {
      "tekst": "At a bombed school, Iran's foreign minister said:",
-     "begin": 30.457,
-     "eind": 33.697,
+     "begin": 32.053,
+     "eind": 35.117,
      "woorden": [
       {
        "woord": "At",
-       "begin": 30.508,
-       "eind": 30.591
+       "begin": 32.102,
+       "eind": 32.186
       },
       {
        "woord": "a",
-       "begin": 30.591,
-       "eind": 30.633
+       "begin": 32.186,
+       "eind": 32.227
       },
       {
        "woord": "bombed",
-       "begin": 30.707,
-       "eind": 31.032
+       "begin": 32.303,
+       "eind": 32.627
       },
       {
        "woord": "school,",
-       "begin": 31.108,
-       "eind": 31.508
+       "begin": 32.678,
+       "eind": 33.028
       },
       {
        "woord": "Iran's",
-       "begin": 31.633,
-       "eind": 32.108
+       "begin": 33.102,
+       "eind": 33.528
       },
       {
        "woord": "foreign",
-       "begin": 32.182,
-       "eind": 32.483
+       "begin": 33.602,
+       "eind": 33.903
       },
       {
        "woord": "minister",
-       "begin": 32.532,
-       "eind": 32.907
+       "begin": 33.953,
+       "eind": 34.328
       },
       {
        "woord": "said:",
-       "begin": 32.983,
-       "eind": 33.557
+       "begin": 34.403,
+       "eind": 34.977
       }
      ]
     },
     {
      "tekst": "Our forces are fully ready to confront any new aggression.",
-     "begin": 33.947,
-     "eind": 38.148,
+     "begin": 35.367,
+     "eind": 39.568,
      "woorden": [
       {
        "woord": "Our",
-       "begin": 33.947,
-       "eind": 34.367
+       "begin": 35.367,
+       "eind": 35.788
       },
       {
        "woord": "forces",
-       "begin": 34.367,
-       "eind": 34.788
+       "begin": 35.788,
+       "eind": 36.208
       },
       {
        "woord": "are",
-       "begin": 34.788,
-       "eind": 35.208
+       "begin": 36.208,
+       "eind": 36.627
       },
       {
        "woord": "fully",
-       "begin": 35.208,
-       "eind": 35.627
+       "begin": 36.627,
+       "eind": 37.047
       },
       {
        "woord": "ready",
-       "begin": 35.627,
-       "eind": 36.047
+       "begin": 37.047,
+       "eind": 37.468
       },
       {
        "woord": "to",
-       "begin": 36.047,
-       "eind": 36.468
+       "begin": 37.468,
+       "eind": 37.888
       },
       {
        "woord": "confront",
-       "begin": 36.468,
-       "eind": 36.888
+       "begin": 37.888,
+       "eind": 38.307
       },
       {
        "woord": "any",
-       "begin": 36.888,
-       "eind": 37.307
+       "begin": 38.307,
+       "eind": 38.727
       },
       {
        "woord": "new",
-       "begin": 37.307,
-       "eind": 37.727
+       "begin": 38.727,
+       "eind": 39.148
       },
       {
        "woord": "aggression.",
-       "begin": 37.727,
-       "eind": 38.148
+       "begin": 39.148,
+       "eind": 39.568
       }
      ],
      "origineel": {
@@ -502,193 +512,198 @@
      }
     },
     {
-     "tekst": "At stake: the Strait of Hormuz, where about a fifth of the world's oil passed before the war.",
-     "begin": 38.597,
-     "eind": 43.585,
+     "tekst": "Fear of new strikes pushed up oil prices.",
+     "begin": 40.017,
+     "eind": 42.692,
      "woorden": [
       {
-       "woord": "At",
-       "begin": 38.648,
-       "eind": 38.748
-      },
-      {
-       "woord": "stake:",
-       "begin": 38.797,
-       "eind": 39.097
-      },
-      {
-       "woord": "the",
-       "begin": 39.148,
-       "eind": 39.197
-      },
-      {
-       "woord": "Strait",
-       "begin": 39.248,
-       "eind": 39.498
+       "woord": "Fear",
+       "begin": 40.068,
+       "eind": 40.343
       },
       {
        "woord": "of",
-       "begin": 39.523,
-       "eind": 39.572
+       "begin": 40.392,
+       "eind": 40.492
       },
       {
-       "woord": "Hormuz,",
-       "begin": 39.623,
-       "eind": 40.047
+       "woord": "new",
+       "begin": 40.568,
+       "eind": 40.718
       },
       {
-       "woord": "where",
-       "begin": 40.123,
-       "eind": 40.273
+       "woord": "strikes",
+       "begin": 40.792,
+       "eind": 41.167
       },
       {
-       "woord": "about",
-       "begin": 40.322,
-       "eind": 40.523
+       "woord": "pushed",
+       "begin": 41.218,
+       "eind": 41.443
       },
       {
-       "woord": "a",
-       "begin": 40.572,
-       "eind": 40.623
-      },
-      {
-       "woord": "fifth",
-       "begin": 40.748,
-       "eind": 40.998
-      },
-      {
-       "woord": "of",
-       "begin": 41.023,
-       "eind": 41.11
-      },
-      {
-       "woord": "the",
-       "begin": 41.11,
-       "eind": 41.197
-      },
-      {
-       "woord": "world's",
-       "begin": 41.248,
-       "eind": 41.597
+       "woord": "up",
+       "begin": 41.468,
+       "eind": 41.617
       },
       {
        "woord": "oil",
-       "begin": 41.672,
-       "eind": 41.947
+       "begin": 41.693,
+       "eind": 41.917
       },
       {
-       "woord": "passed",
-       "begin": 42.023,
-       "eind": 42.347
-      },
+       "woord": "prices.",
+       "begin": 41.992,
+       "eind": 42.642
+      }
+     ]
+    },
+    {
+     "tekst": "Before the war, the Strait of Hormuz carried about a fifth of the world's oil.",
+     "begin": 42.892,
+     "eind": 46.98,
+     "woorden": [
       {
-       "woord": "before",
-       "begin": 42.398,
-       "eind": 42.697
+       "woord": "Before",
+       "begin": 42.943,
+       "eind": 43.218
       },
       {
        "woord": "the",
-       "begin": 42.748,
-       "eind": 42.822
+       "begin": 43.267,
+       "eind": 43.343
       },
       {
-       "woord": "war.",
-       "begin": 42.898,
-       "eind": 43.498
+       "woord": "war,",
+       "begin": 43.417,
+       "eind": 43.693
+      },
+      {
+       "woord": "the",
+       "begin": 43.742,
+       "eind": 43.792
+      },
+      {
+       "woord": "Strait",
+       "begin": 43.867,
+       "eind": 44.117
+      },
+      {
+       "woord": "of",
+       "begin": 44.142,
+       "eind": 44.193
+      },
+      {
+       "woord": "Hormuz",
+       "begin": 44.242,
+       "eind": 44.642
+      },
+      {
+       "woord": "carried",
+       "begin": 44.718,
+       "eind": 44.992
+      },
+      {
+       "woord": "about",
+       "begin": 45.017,
+       "eind": 45.193
+      },
+      {
+       "woord": "a",
+       "begin": 45.242,
+       "eind": 45.292
+      },
+      {
+       "woord": "fifth",
+       "begin": 45.392,
+       "eind": 45.667
+      },
+      {
+       "woord": "of",
+       "begin": 45.718,
+       "eind": 45.805
+      },
+      {
+       "woord": "the",
+       "begin": 45.805,
+       "eind": 45.892
+      },
+      {
+       "woord": "world's",
+       "begin": 45.943,
+       "eind": 46.292
+      },
+      {
+       "woord": "oil.",
+       "begin": 46.367,
+       "eind": 46.917
       }
      ]
     },
     {
-     "tekst": "Iran claims tankers hit mines there.",
-     "begin": 43.785,
-     "eind": 46.322,
-     "woorden": [
-      {
-       "woord": "Iran",
-       "begin": 43.835,
-       "eind": 44.185
-      },
-      {
-       "woord": "claims",
-       "begin": 44.26,
-       "eind": 44.635
-      },
-      {
-       "woord": "tankers",
-       "begin": 44.71,
-       "eind": 45.16
-      },
-      {
-       "woord": "hit",
-       "begin": 45.21,
-       "eind": 45.385
-      },
-      {
-       "woord": "mines",
-       "begin": 45.435,
-       "eind": 45.785
-      },
-      {
-       "woord": "there.",
-       "begin": 45.835,
-       "eind": 46.26
-      }
-     ]
-    },
-    {
-     "tekst": "On Sunday, five countries plan to send ministers to Tehran.",
-     "begin": 46.562,
-     "eind": 50.578,
+     "tekst": "On Sunday, ministers from five countries plan to visit Tehran for talks.",
+     "begin": 47.22,
+     "eind": 52.06,
      "woorden": [
       {
        "woord": "On",
-       "begin": 46.612,
-       "eind": 46.763
+       "begin": 47.27,
+       "eind": 47.42
       },
       {
        "woord": "Sunday,",
-       "begin": 46.837,
-       "eind": 47.237
-      },
-      {
-       "woord": "five",
-       "begin": 47.362,
-       "eind": 47.663
-      },
-      {
-       "woord": "countries",
-       "begin": 47.712,
-       "eind": 48.087
-      },
-      {
-       "woord": "plan",
-       "begin": 48.138,
-       "eind": 48.362
-      },
-      {
-       "woord": "to",
-       "begin": 48.388,
-       "eind": 48.462
-      },
-      {
-       "woord": "send",
-       "begin": 48.538,
-       "eind": 48.788
+       "begin": 47.495,
+       "eind": 47.92
       },
       {
        "woord": "ministers",
-       "begin": 48.837,
-       "eind": 49.312
+       "begin": 48.045,
+       "eind": 48.545
+      },
+      {
+       "woord": "from",
+       "begin": 48.595,
+       "eind": 48.745
+      },
+      {
+       "woord": "five",
+       "begin": 48.845,
+       "eind": 49.145
+      },
+      {
+       "woord": "countries",
+       "begin": 49.195,
+       "eind": 49.57
+      },
+      {
+       "woord": "plan",
+       "begin": 49.645,
+       "eind": 49.945
       },
       {
        "woord": "to",
-       "begin": 49.362,
-       "eind": 49.438
+       "begin": 49.995,
+       "eind": 50.07
       },
       {
-       "woord": "Tehran.",
-       "begin": 49.487,
-       "eind": 50.438
+       "woord": "visit",
+       "begin": 50.12,
+       "eind": 50.395
+      },
+      {
+       "woord": "Tehran",
+       "begin": 50.445,
+       "eind": 50.87
+      },
+      {
+       "woord": "for",
+       "begin": 50.92,
+       "eind": 51.02
+      },
+      {
+       "woord": "talks.",
+       "begin": 51.07,
+       "eind": 51.92
       }
      ]
     }
@@ -696,261 +711,271 @@
   },
   {
    "id": "libanon",
-   "begin": 51.078,
-   "eind": 70.858,
+   "begin": 52.56,
+   "eind": 72.765,
    "zinnen": [
     {
      "tekst": "In Lebanon, an Israeli strike killed Hezbollah's military chief.",
-     "begin": 52.328,
-     "eind": 56.352,
+     "begin": 53.81,
+     "eind": 57.848,
      "woorden": [
       {
        "woord": "In",
-       "begin": 52.377,
-       "eind": 52.477
+       "begin": 53.86,
+       "eind": 53.96
       },
       {
        "woord": "Lebanon,",
-       "begin": 52.528,
-       "eind": 53.028
+       "begin": 54.01,
+       "eind": 54.51
       },
       {
        "woord": "an",
-       "begin": 53.102,
-       "eind": 53.153
+       "begin": 54.585,
+       "eind": 54.635
       },
       {
        "woord": "Israeli",
-       "begin": 53.227,
-       "eind": 53.752
+       "begin": 54.71,
+       "eind": 55.235
       },
       {
        "woord": "strike",
-       "begin": 53.828,
-       "eind": 54.178
+       "begin": 55.31,
+       "eind": 55.66
       },
       {
        "woord": "killed",
-       "begin": 54.252,
-       "eind": 54.528
+       "begin": 55.735,
+       "eind": 56.01
       },
       {
        "woord": "Hezbollah's",
-       "begin": 54.578,
-       "eind": 55.127
+       "begin": 56.06,
+       "eind": 56.61
       },
       {
        "woord": "military",
-       "begin": 55.203,
-       "eind": 55.678
+       "begin": 56.685,
+       "eind": 57.16
       },
       {
        "woord": "chief.",
-       "begin": 55.778,
-       "eind": 56.303
+       "begin": 57.26,
+       "eind": 57.785
       }
      ]
     },
     {
      "tekst": "It was the closest strike to Beirut, the capital, in months.",
-     "begin": 56.553,
-     "eind": 59.99,
+     "begin": 58.047,
+     "eind": 61.385,
      "woorden": [
       {
        "woord": "It",
-       "begin": 56.602,
-       "eind": 56.653
+       "begin": 58.097,
+       "eind": 58.148
       },
       {
        "woord": "was",
-       "begin": 56.678,
-       "eind": 56.797
+       "begin": 58.172,
+       "eind": 58.292
       },
       {
        "woord": "the",
-       "begin": 56.797,
-       "eind": 56.877
+       "begin": 58.292,
+       "eind": 58.373
       },
       {
        "woord": "closest",
-       "begin": 56.953,
-       "eind": 57.377
+       "begin": 58.447,
+       "eind": 58.847
       },
       {
        "woord": "strike",
-       "begin": 57.428,
-       "eind": 57.703
+       "begin": 58.898,
+       "eind": 59.172
       },
       {
        "woord": "to",
-       "begin": 57.752,
-       "eind": 57.803
+       "begin": 59.222,
+       "eind": 59.273
       },
       {
        "woord": "Beirut,",
-       "begin": 57.852,
-       "eind": 58.352
+       "begin": 59.322,
+       "eind": 59.773
       },
       {
        "woord": "the",
-       "begin": 58.428,
-       "eind": 58.477
+       "begin": 59.847,
+       "eind": 59.898
       },
       {
        "woord": "capital,",
-       "begin": 58.553,
-       "eind": 59.002
+       "begin": 59.972,
+       "eind": 60.398
       },
       {
        "woord": "in",
-       "begin": 59.102,
-       "eind": 59.203
+       "begin": 60.472,
+       "eind": 60.572
       },
       {
        "woord": "months.",
-       "begin": 59.252,
-       "eind": 59.903
+       "begin": 60.623,
+       "eind": 61.297
       }
      ]
     },
     {
      "tekst": "Lebanon's government wants Hezbollah to give up its weapons.",
-     "begin": 60.23,
-     "eind": 63.38,
+     "begin": 61.625,
+     "eind": 64.65,
      "woorden": [
       {
        "woord": "Lebanon's",
-       "begin": 60.28,
-       "eind": 60.78
+       "begin": 61.675,
+       "eind": 62.175
       },
       {
        "woord": "government",
-       "begin": 60.83,
-       "eind": 61.23
+       "begin": 62.225,
+       "eind": 62.6
       },
       {
        "woord": "wants",
-       "begin": 61.28,
-       "eind": 61.505
+       "begin": 62.65,
+       "eind": 62.85
       },
       {
        "woord": "Hezbollah",
-       "begin": 61.555,
-       "eind": 62.005
+       "begin": 62.9,
+       "eind": 63.35
       },
       {
        "woord": "to",
-       "begin": 62.055,
-       "eind": 62.105
+       "begin": 63.4,
+       "eind": 63.45
       },
       {
        "woord": "give",
-       "begin": 62.155,
-       "eind": 62.305
+       "begin": 63.5,
+       "eind": 63.65
       },
       {
        "woord": "up",
-       "begin": 62.33,
-       "eind": 62.43
+       "begin": 63.675,
+       "eind": 63.775
       },
       {
        "woord": "its",
-       "begin": 62.455,
-       "eind": 62.605
+       "begin": 63.8,
+       "eind": 63.925
       },
       {
        "woord": "weapons.",
-       "begin": 62.655,
-       "eind": 63.305
+       "begin": 63.975,
+       "eind": 64.575
       }
      ]
     },
     {
-     "tekst": "Hezbollah supporters blocked the road to the airport.",
-     "begin": 63.58,
-     "eind": 66.392,
+     "tekst": "In protest, Hezbollah supporters blocked the road to the airport.",
+     "begin": 64.85,
+     "eind": 68.475,
      "woorden": [
       {
+       "woord": "In",
+       "begin": 64.9,
+       "eind": 65.0
+      },
+      {
+       "woord": "protest,",
+       "begin": 65.05,
+       "eind": 65.625
+      },
+      {
        "woord": "Hezbollah",
-       "begin": 63.63,
-       "eind": 64.08
+       "begin": 65.725,
+       "eind": 66.15
       },
       {
        "woord": "supporters",
-       "begin": 64.13,
-       "eind": 64.655
+       "begin": 66.2,
+       "eind": 66.725
       },
       {
        "woord": "blocked",
-       "begin": 64.73,
-       "eind": 65.03
+       "begin": 66.8,
+       "eind": 67.075
       },
       {
        "woord": "the",
-       "begin": 65.08,
-       "eind": 65.155
+       "begin": 67.125,
+       "eind": 67.2
       },
       {
        "woord": "road",
-       "begin": 65.23,
-       "eind": 65.405
+       "begin": 67.275,
+       "eind": 67.525
       },
       {
        "woord": "to",
-       "begin": 65.455,
-       "eind": 65.505
+       "begin": 67.575,
+       "eind": 67.625
       },
       {
        "woord": "the",
-       "begin": 65.53,
-       "eind": 65.68
+       "begin": 67.65,
+       "eind": 67.775
       },
       {
        "woord": "airport.",
-       "begin": 65.73,
-       "eind": 66.33
+       "begin": 67.825,
+       "eind": 68.425
       }
      ]
     },
     {
      "tekst": "Protesters wounded 24 soldiers and security staff.",
-     "begin": 66.593,
-     "eind": 70.358,
+     "begin": 68.675,
+     "eind": 72.265,
      "woorden": [
       {
        "woord": "Protesters",
-       "begin": 66.642,
-       "eind": 67.218
+       "begin": 68.725,
+       "eind": 69.3
       },
       {
        "woord": "wounded",
-       "begin": 67.267,
-       "eind": 67.593
+       "begin": 69.35,
+       "eind": 69.65
       },
       {
        "woord": "24",
-       "begin": 67.668,
-       "eind": 68.192
+       "begin": 69.7,
+       "eind": 70.225
       },
       {
        "woord": "soldiers",
-       "begin": 68.267,
-       "eind": 68.743
+       "begin": 70.3,
+       "eind": 70.775
       },
       {
        "woord": "and",
-       "begin": 68.793,
-       "eind": 68.868
+       "begin": 70.825,
+       "eind": 70.9
       },
       {
        "woord": "security",
-       "begin": 68.918,
-       "eind": 69.493
+       "begin": 70.95,
+       "eind": 71.425
       },
       {
        "woord": "staff.",
-       "begin": 69.543,
-       "eind": 70.218
+       "begin": 71.475,
+       "eind": 72.125
       }
      ]
     }
@@ -958,310 +983,310 @@
   },
   {
    "id": "oekraine",
-   "begin": 70.858,
-   "eind": 94.625,
+   "begin": 72.765,
+   "eind": 96.532,
    "zinnen": [
     {
      "tekst": "Hours before a two-day truce, Russia hit Ukraine's capital, Kyiv.",
-     "begin": 72.358,
-     "eind": 76.133,
+     "begin": 74.265,
+     "eind": 78.04,
      "woorden": [
       {
        "woord": "Hours",
-       "begin": 72.407,
-       "eind": 72.733
+       "begin": 74.315,
+       "eind": 74.64
       },
       {
        "woord": "before",
-       "begin": 72.782,
-       "eind": 73.058
+       "begin": 74.69,
+       "eind": 74.965
       },
       {
        "woord": "a",
-       "begin": 73.108,
-       "eind": 73.157
+       "begin": 75.015,
+       "eind": 75.065
       },
       {
        "woord": "two-day",
-       "begin": 73.233,
-       "eind": 73.558
+       "begin": 75.14,
+       "eind": 75.465
       },
       {
        "woord": "truce,",
-       "begin": 73.632,
-       "eind": 73.933
+       "begin": 75.54,
+       "eind": 75.84
       },
       {
        "woord": "Russia",
-       "begin": 74.007,
-       "eind": 74.308
+       "begin": 75.915,
+       "eind": 76.215
       },
       {
        "woord": "hit",
-       "begin": 74.358,
-       "eind": 74.532
+       "begin": 76.265,
+       "eind": 76.44
       },
       {
        "woord": "Ukraine's",
-       "begin": 74.582,
-       "eind": 75.032
+       "begin": 76.49,
+       "eind": 76.94
       },
       {
        "woord": "capital,",
-       "begin": 75.108,
-       "eind": 75.507
+       "begin": 77.015,
+       "eind": 77.415
       },
       {
        "woord": "Kyiv.",
-       "begin": 75.582,
-       "eind": 76.058
+       "begin": 77.49,
+       "eind": 77.965
       }
      ]
     },
     {
      "tekst": "Most cities got calmer, but Ukraine says Russia still killed six civilians.",
-     "begin": 76.373,
-     "eind": 81.023,
+     "begin": 78.28,
+     "eind": 82.93,
      "woorden": [
       {
        "woord": "Most",
-       "begin": 76.422,
-       "eind": 76.672
+       "begin": 78.33,
+       "eind": 78.58
       },
       {
        "woord": "cities",
-       "begin": 76.748,
-       "eind": 77.097
+       "begin": 78.655,
+       "eind": 79.005
       },
       {
        "woord": "got",
-       "begin": 77.147,
-       "eind": 77.323
+       "begin": 79.055,
+       "eind": 79.23
       },
       {
        "woord": "calmer,",
-       "begin": 77.397,
-       "eind": 77.748
+       "begin": 79.305,
+       "eind": 79.655
       },
       {
        "woord": "but",
-       "begin": 77.797,
-       "eind": 77.897
+       "begin": 79.705,
+       "eind": 79.805
       },
       {
        "woord": "Ukraine",
-       "begin": 77.948,
-       "eind": 78.397
+       "begin": 79.855,
+       "eind": 80.305
       },
       {
        "woord": "says",
-       "begin": 78.448,
-       "eind": 78.647
+       "begin": 80.355,
+       "eind": 80.555
       },
       {
        "woord": "Russia",
-       "begin": 78.722,
-       "eind": 79.022
+       "begin": 80.63,
+       "eind": 80.93
       },
       {
        "woord": "still",
-       "begin": 79.097,
-       "eind": 79.347
+       "begin": 81.005,
+       "eind": 81.255
       },
       {
        "woord": "killed",
-       "begin": 79.422,
-       "eind": 79.722
+       "begin": 81.33,
+       "eind": 81.63
       },
       {
        "woord": "six",
-       "begin": 79.797,
-       "eind": 80.022
+       "begin": 81.705,
+       "eind": 81.93
       },
       {
        "woord": "civilians.",
-       "begin": 80.073,
-       "eind": 80.948
+       "begin": 81.98,
+       "eind": 82.855
       }
      ]
     },
     {
      "tekst": "Russia says Ukraine broke it too.",
-     "begin": 81.222,
-     "eind": 83.297,
+     "begin": 83.13,
+     "eind": 85.205,
      "woorden": [
       {
        "woord": "Russia",
-       "begin": 81.272,
-       "eind": 81.573
+       "begin": 83.18,
+       "eind": 83.48
       },
       {
        "woord": "says",
-       "begin": 81.623,
-       "eind": 81.823
+       "begin": 83.53,
+       "eind": 83.73
       },
       {
        "woord": "Ukraine",
-       "begin": 81.873,
-       "eind": 82.347
+       "begin": 83.78,
+       "eind": 84.255
       },
       {
        "woord": "broke",
-       "begin": 82.397,
-       "eind": 82.573
+       "begin": 84.305,
+       "eind": 84.48
       },
       {
        "woord": "it",
-       "begin": 82.623,
-       "eind": 82.722
+       "begin": 84.53,
+       "eind": 84.63
       },
       {
        "woord": "too.",
-       "begin": 82.797,
-       "eind": 83.222
+       "begin": 84.705,
+       "eind": 85.13
       }
      ]
     },
     {
      "tekst": "Each side freed seven hundred prisoners of war.",
-     "begin": 83.537,
-     "eind": 86.212,
+     "begin": 85.445,
+     "eind": 88.12,
      "woorden": [
       {
        "woord": "Each",
-       "begin": 83.588,
-       "eind": 83.763
+       "begin": 85.495,
+       "eind": 85.67
       },
       {
        "woord": "side",
-       "begin": 83.838,
-       "eind": 84.138
+       "begin": 85.745,
+       "eind": 86.045
       },
       {
        "woord": "freed",
-       "begin": 84.213,
-       "eind": 84.487
+       "begin": 86.12,
+       "eind": 86.395
       },
       {
        "woord": "seven",
-       "begin": 84.562,
-       "eind": 84.838
+       "begin": 86.47,
+       "eind": 86.745
       },
       {
        "woord": "hundred",
-       "begin": 84.888,
-       "eind": 85.138
+       "begin": 86.795,
+       "eind": 87.045
       },
       {
        "woord": "prisoners",
-       "begin": 85.188,
-       "eind": 85.588
+       "begin": 87.095,
+       "eind": 87.495
       },
       {
        "woord": "of",
-       "begin": 85.612,
-       "eind": 85.688
+       "begin": 87.52,
+       "eind": 87.595
       },
       {
        "woord": "war.",
-       "begin": 85.737,
-       "eind": 86.138
+       "begin": 87.645,
+       "eind": 88.045
       }
      ]
     },
     {
      "tekst": "1,400 people are free again.",
-     "begin": 86.412,
-     "eind": 88.15,
+     "begin": 88.32,
+     "eind": 90.057,
      "woorden": [
       {
        "woord": "1,400",
-       "begin": 86.463,
-       "eind": 87.037
+       "begin": 88.37,
+       "eind": 88.945
       },
       {
        "woord": "people",
-       "begin": 87.088,
-       "eind": 87.388
+       "begin": 88.995,
+       "eind": 89.295
       },
       {
        "woord": "are",
-       "begin": 87.438,
-       "eind": 87.487
+       "begin": 89.345,
+       "eind": 89.395
       },
       {
        "woord": "free",
-       "begin": 87.562,
-       "eind": 87.763
+       "begin": 89.47,
+       "eind": 89.67
       },
       {
        "woord": "again.",
-       "begin": 87.812,
-       "eind": 88.112
+       "begin": 89.72,
+       "eind": 90.02
       }
      ]
     },
     {
      "tekst": "That's the world this week.",
-     "begin": 91.25,
-     "eind": 92.55,
+     "begin": 93.157,
+     "eind": 94.457,
      "woorden": [
       {
        "woord": "That's",
-       "begin": 91.287,
-       "eind": 91.513
+       "begin": 93.195,
+       "eind": 93.42
       },
       {
        "woord": "the",
-       "begin": 91.562,
-       "eind": 91.612
+       "begin": 93.47,
+       "eind": 93.52
       },
       {
        "woord": "world",
-       "begin": 91.662,
-       "eind": 91.938
+       "begin": 93.57,
+       "eind": 93.845
       },
       {
        "woord": "this",
-       "begin": 91.987,
-       "eind": 92.162
+       "begin": 93.895,
+       "eind": 94.07
       },
       {
        "woord": "week.",
-       "begin": 92.213,
-       "eind": 92.487
+       "begin": 94.12,
+       "eind": 94.395
       }
      ]
     },
     {
      "tekst": "Follow for the next one.",
-     "begin": 92.75,
-     "eind": 94.365,
+     "begin": 94.657,
+     "eind": 96.272,
      "woorden": [
       {
        "woord": "Follow",
-       "begin": 92.8,
-       "eind": 93.1
+       "begin": 94.707,
+       "eind": 95.007
       },
       {
        "woord": "for",
-       "begin": 93.15,
-       "eind": 93.24
+       "begin": 95.058,
+       "eind": 95.147
       },
       {
        "woord": "the",
-       "begin": 93.24,
-       "eind": 93.3
+       "begin": 95.147,
+       "eind": 95.207
       },
       {
        "woord": "next",
-       "begin": 93.35,
-       "eind": 93.6
+       "begin": 95.257,
+       "eind": 95.507
       },
       {
        "woord": "one.",
-       "begin": 93.65,
-       "eind": 94.225
+       "begin": 95.558,
+       "eind": 96.132
       }
      ]
     }

@@ -1,5 +1,7 @@
 # Praktijktest na fase 2B met The World in 60 Seconds
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 De eerste internationale weekaflevering, gemaakt door een nieuwe sessie die alleen deze repository kende. Dit bestand is een momentopname van 30 december 2026. De redactie, de bronnen en het regieverslag staan in `redactie/2026-12-30-wereldweek.md`, de ranglijst in `redactie/2026-12-30-wereldweek-ranglijst.md` en de stand van het systeem in `docs/roadmap.md`.
 
 ## Oordeel in het kort

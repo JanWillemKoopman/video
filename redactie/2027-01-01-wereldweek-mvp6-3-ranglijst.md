@@ -1,4 +1,4 @@
-# Ranglijst 2027-01-01-wereldweek-mvp6-2
+# Ranglijst 2027-01-01-wereldweek-mvp6-3
 
 Periode 2026-12-26 tot en met 2027-01-01. Vastgelegd op 2027-01-01T19:34:59+00:00. De cijfers van 1 tot en met 10 zijn redactionele inschattingen.
 

@@ -14,7 +14,7 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | Gebouwd | Alles werkt en de automatische tests slagen |
 | Getest | Ook bekeken met echt nieuws of echt materiaal |
 
-| Fase | Onderwerp | Status op 1 januari 2027 |
+| Fase | Onderwerp | Status op 2 januari 2027 |
 | --- | --- | --- |
 | 1 | Visualisatiebibliotheek | Gebouwd. 15 van de 37 vormen getest, waarvan 13 in een aflevering |
 | 1.5 | Kwaliteit en optimalisatie | Getest |
@@ -30,7 +30,9 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | MVP 5.3 | De audio-identiteit ORBIT, de mix en eenvoudiger gesproken Engels, `docs/audio-branding.md` | Getest op 1 januari 2027 met `2026-12-17-wereldweek-mvp5-3`. Het oordeel van de gebruiker volgt. Zie `docs/mvp5-3-verslag.md` |
 | MVP 6 | Volledig zelfstandige productie vanuit één korte opdracht | Geslaagd volgens de gebruiker op 1 januari 2027, met `2027-01-01-wereldweek` |
 | MVP 6.1 | Visueel vertellen met de wereldkaart, `docs/visual-direction.md` en `docs/kaartobjecten.md` | Getest op 1 januari 2027 met `2027-01-01-wereldweek-mvp6-1`. Het oordeel van de gebruiker volgt. Zie `docs/mvp6-1-verslag.md` |
-| MVP 7 | Productie-efficiëntie | Gepland, na MVP 6.1 |
+| MVP 6.2 | Grafische verfijning en uitspraakkaarten, `docs/visuals.md` en `docs/kaartobjecten.md` | **Goedgekeurd door de gebruiker op 2 januari 2027** als basis voor de serie, en samengevoegd met `main`. Getest met `2027-01-01-wereldweek-mvp6-2` |
+| MVP 6.3 | Eén boodschap per bericht, namen op hun plek en alle keuzes vastgelegd, `docs/productieformat-the-world-this-week.md` | Gebouwd en getest op 2 januari 2027 met `2027-01-01-wereldweek-mvp6-3`, op tak `claude/mvp-6-3-productieformat`. Het oordeel van de gebruiker volgt. Zie `docs/mvp6-3-verslag.md` |
+| MVP 7 | Drie onafhankelijke praktijktests, `docs/mvp7-evaluatie.md` | Gepland. Begint pas als de gebruiker dat zegt |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
@@ -167,9 +169,13 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** De hoeveelheid en functie van de animaties uit MVP 6.1, met de schaal en rust van MVP 6. Geen zwart-witte uitspraakbalken, geen gestapelde verklaringen, één duidelijk punt om naar te kijken. Liefst 58 tot 65 procent echt beeld.
   - **Wat er is gebouwd.** Drie maatklassen met een boven- en ondergrens, dunne randen en zachte schaduwen, de uitspraakkaart in drie vormen, compositie `kaartje`, de kijkvolgorde en ondertitels die getallen en namen bij elkaar houden.
   - **Voor later.** Plaatsnamen van de kaart die vanzelf wijken voor een voorwerp, en een vorm voor verkeer dat fijner is dan een rij auto's.
-- **MVP 7, productie-efficiëntie. Gepland.** Minder productietijd en tokens, waar dat te meten is.
-  - Minder herhaald bronnenonderzoek, geen dubbel werk en slimmer kiezen tussen een proefbeeld, een fragment en een volledige render.
-  - Alleen bewezen knelpunten oplossen. De journalistieke en visuele kwaliteit blijft gelijk.
+- **MVP 6.3, het productieformat afronden. Gemaakt op 2 januari 2027.** Dezelfde week, als `2027-01-01-wereldweek-mvp6-3`, met versie 10 van het format.
+  - **Gekozen door de gebruiker.** De vorm van MVP 6.2 ligt vast, met de uitspraakkaart van Cuba B. Een nieuwe sessie moet het met één zin kunnen. De repository mag er niet ingewikkelder van worden.
+  - **Wat er is gebouwd.** Namen die in hun eigen land of aan een lijn staan, twee verbeterde voorwerpen, tijd per soort beeld, vragen over herhaling en het menselijke moment, documenten die uit de montage komen, één zip als oplevering, een kortere skill en `CLAUDE.md`, en een index van alle keuzes.
+- **MVP 7, drie onafhankelijke praktijktests. Gepland.** Drie nieuwe sessies maken elk een aflevering over een andere week met alleen "Maak een nieuwe aflevering van The World This Week." Het formulier staat in `docs/mvp7-evaluatie.md`.
+  - Daarna pas aanpassen, en alleen wat in meer dan één test misging. De plannen voor minder productietijd en tokens horen hierbij: los bewezen knelpunten op en houd de kwaliteit gelijk.
+- **Ideeën na MVP 7. Niet vrijgegeven.** Een kaartnaam die wijkt voor een voorwerp, een eigen tekening voor verkeer van dichtbij, een controle op logo's die in een clip gebrand zijn, een tweede afbeelding bij `voorna` in de filmcontrole, en een datumcontrole die naar het beeld zelf kijkt en niet alleen naar de bron.
+- **De explainer samenvoegen.** De tak `claude/explainer-1-0` verandert ook `CLAUDE.md`, de skill en enkele documenten. Houd bij een conflict de korte tekst van `main` en voeg alleen de regels over de formatkeuze toe. Een overzicht van code hoort in `docs/ontwikkeling.md`. Draai daarna `npm ci` en alle tests.
 - **Later, in deze volgorde te kiezen door de gebruiker.** Een betaalde stem, geavanceerde kaarttechnieken, fase 2C.2 en verder, de 3D-wereld met straatniveau en de overige plannen hieronder.
 - **Alles vanaf 2C.2 staat stil.** De plannen hieronder en in `docs/3d-wereld.md` blijven bewaard. Begin er pas aan als de gebruiker dat zegt.
 - **Klaar als.** De gebruiker een aflevering goed genoeg vindt om te plaatsen en de toestemming voor beeld een vaste route heeft.

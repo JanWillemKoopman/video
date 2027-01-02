@@ -1,5 +1,6 @@
 import {zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 import type {Verdeling} from './beeldverdeling.ts';
+import {formaatVan} from './format.ts';
 import {FPS} from './maten.ts';
 import {opKlok, type Beelden} from './visuals/kaartruimte.ts';
 import {aardVan} from './visuals/composities.ts';
@@ -60,18 +61,21 @@ export const meetKijktijd = (a: Aflevering, t: Tijdlijn, beelden: Beelden): Kijk
   return {nieuws: (slot - begin) / FPS, seconden: s(tel), kaartMet: s(met)};
 };
 
-/** Zo lang mag bijna hetzelfde beeld staan voordat je er bewust naar kijkt, en voordat het extra aandacht vraagt. In seconden. */
-export const ZELFDE = {kijk: 5, lang: 7};
-/** Zo lang duurt een menselijk moment minstens om te begrijpen wat er gebeurt, en zo lang elk beeld erin. In seconden. */
-export const MENS = {moment: 4, beeld: 1};
+/**
+ * De grenzen staan bij `beeld.keuze` in het format, in seconden. `zelfde` is hoelang bijna hetzelfde beeld mag staan voordat je er bewust
+ * naar kijkt en voordat het extra aandacht vraagt. `mens` is hoelang een menselijk moment minstens duurt en `fragment` elk beeld erin.
+ */
+export type Beeldgrens = {zelfde: [number, number]; mens: number; fragment: number};
 
 type Regel = {hoorbaar?: string};
 /**
- * Vragen over de gekozen clips, vanaf versie 10 van het format. Nooit een blokkade. Twee bestanden kunnen voor de kijker hetzelfde
+ * Vragen over de gekozen clips, voor een format met `beeld.keuze`. Nooit een blokkade. Twee bestanden kunnen voor de kijker hetzelfde
  * beeld zijn, en dat ziet geen script. Daarom zegt de montage zelf met `tafereel` wat er te zien is, en telt dit alleen de tijd.
  */
 export const beeldkeuze = (a: Aflevering, t: Tijdlijn, m: Verdeling, lijst: Record<string, Regel | undefined> = {}): string[] => {
-  if ((a.formaat ?? 0) < 10) return [];
+  const grens = (formaatVan(a.formaat)?.beeld as {keuze?: Beeldgrens} | undefined)?.keuze;
+  if (!grens) return [];
+  const [kijk, lang] = grens.zelfde;
   const uit: string[] = [];
   const nieuwslezer = t.scenes.flatMap((s) => s.zinnen).filter((z) => !z.origineel);
   const alle = a.scenes.flatMap((s) => s.visuals.flatMap((v) => (v.soort === 'video' ? [{...v, scene: s.id}, ...(v.knippen ?? []).map((k) => ({...k, mens: v.mens, scene: s.id}))] : [])));
@@ -85,9 +89,9 @@ export const beeldkeuze = (a: Aflevering, t: Tijdlijn, m: Verdeling, lijst: Reco
     const mens = alle.some((c) => c.beeld === rij[i].beeld && c.mens);
     const woorden = t.scenes.flatMap((s) => s.zinnen).filter((z) => z.origineel && z.begin < tot && z.eind > van).reduce((n, z) => n + Math.min(z.eind, tot) - Math.max(z.begin, van), 0);
     const duur = tot - van;
-    if (duur > ZELFDE.kijk && !mens) {
+    if (duur > kijk && !mens) {
       const wat = `${van.toFixed(1)} tot ${tot.toFixed(1)} s toont ${duur.toFixed(1)} s ${j - i > 1 ? `in ${j - i} fragmenten ` : ''}hetzelfde: ${rij[i].tafereel ?? rij[i].beeld}.`;
-      if (duur - woorden > ZELFDE.kijk || (duur > ZELFDE.lang && duur - woorden > 2)) uit.push(`${wat} ${duur > ZELFDE.lang ? 'Dat is lang.' : ''} Kan een ander gezichtspunt, de gebeurtenis zelf of de kaart een deel overnemen?`.replace('  ', ' '));
+      if (duur - woorden > kijk || (duur > lang && duur - woorden > 2)) uit.push(`${wat} ${duur > lang ? 'Dat is lang.' : ''} Kan een ander gezichtspunt, de gebeurtenis zelf of de kaart een deel overnemen?`.replace('  ', ' '));
     }
     i = j;
   }
@@ -98,9 +102,9 @@ export const beeldkeuze = (a: Aflevering, t: Tijdlijn, m: Verdeling, lijst: Reco
     const van = zoekMoment(t.scenes[i], v.bij) - v.eerder;
     const tot = v.tot ? zoekMoment(t.scenes[i], v.tot) : t.scenes[i].eind;
     const praat = nieuwslezer.filter((z) => z.begin < tot && z.eind > van).reduce((n, z) => n + Math.min(z.eind, tot) - Math.max(z.begin, van), 0);
-    if (tot - van < MENS.moment) uit.push(`Het menselijke moment "${v.titel}" duurt ${(tot - van).toFixed(1)} s. Vanaf ${MENS.moment} s kan de kijker begrijpen wat er gebeurt.`);
+    if (tot - van < grens.mens) uit.push(`Het menselijke moment "${v.titel}" duurt ${(tot - van).toFixed(1)} s. Vanaf ${grens.mens} s kan de kijker begrijpen wat er gebeurt.`);
     if (tot - van - praat < 1.5) uit.push(`Bij het menselijke moment "${v.titel}" praat de nieuwslezer bijna steeds. Geef de zin ervoor een langere \`pauze\`, zodat het echte geluid te horen is.`);
-    for (const f of m.fragmenten.filter((x) => x.van >= van * FPS - 8 && x.van < tot * FPS)) if ((f.tot - f.van) / FPS < MENS.beeld) uit.push(`${f.beeld} staat in een menselijk moment maar ${((f.tot - f.van) / FPS).toFixed(1)} s. Laat hem langer staan of laat hem weg.`);
+    for (const f of m.fragmenten.filter((x) => x.van >= van * FPS - 8 && x.van < tot * FPS)) if ((f.tot - f.van) / FPS < grens.fragment) uit.push(`${f.beeld} staat in een menselijk moment maar ${((f.tot - f.van) / FPS).toFixed(1)} s. Laat hem langer staan of laat hem weg.`);
     for (const o of s.objecten) if ('bij' in o && o.bij) { const b = zoekMoment(t.scenes[i], o.bij); if (b > van && b < tot) uit.push(`Tijdens het menselijke moment "${v.titel}" komt er op de kaart iets bij (${o.soort}). Laat de kaart dan rustig.`); }
   }
   const stil = alle.filter((c) => lijst[c.beeld] && !lijst[c.beeld]!.hoorbaar).map((c) => c.beeld);

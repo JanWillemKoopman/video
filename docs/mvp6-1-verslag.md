@@ -1,5 +1,7 @@
 # MVP 6.1, visueel vertellen met de wereldkaart
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027, afgerond op 2 januari. De aflevering is `2027-01-01-wereldweek-mvp6-1`, over dezelfde week en dezelfde vier berichten als MVP 6 (`2027-01-01-wereldweek`). De zinnen, feiten en bronnen staan in `redactie/2027-01-01-wereldweek-mvp6-1.md`, de gebruikte voorwerpen in `redactie/2027-01-01-wereldweek-mvp6-1-kaartmiddelen.md` en de inventarisatie in `docs/mvp6-1-inventarisatie.md`.
 
 **Het oordeel.** De kaart vertelt nu in elk bericht een deel dat de stem of de clips niet laten zien. Dat kostte aandeel nieuwsbeeld: van 68 naar 54 procent, net onder de richtlijn van 55. Het zwakste kaartmoment is het bezoek aan Teheran.

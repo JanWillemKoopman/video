@@ -103,6 +103,8 @@ Beschrijf je één shot, dan beschrijf je ze voor dat bericht allemaal. De eerst
 
 Namen van landen en plaatsen en de getallen van geo-effecten krijgen samen één plaatsing, vooraf berekend voor de hele film. Dat gebeurt in `src/geo/plaatsing.ts`, met de breedte die de letters echt hebben (`src/lettermaten.json`, gemeten in de browser). De camera rekent met dezelfde maten.
 
+Vanaf versie 10 van het format telt ook waar het label landt. Een naam staat het liefst op zijn eigen land, anders er vlak naast op zee, en anders iets verder weg met een lijn. Een naam die op een ander land valt, kost in de berekening het meest. Kleine landen zoals Qatar krijgen daardoor vanzelf een naam ernaast met een korte lijn. Blijft een naam toch voor meer dan de helft op een ander land liggen zonder lijn, dan volgt een WAARSCHUWING. Haal dan eerst een ander label weg met `tot`, of laat minder landen tegelijk zien.
+
 Elk label houdt één vaste kant van zijn plek, zolang het te zien is. Het verspringt dus nooit, ook niet als de camera beweegt.
 
 | Belang | Wat |
@@ -122,6 +124,8 @@ Is er te weinig ruimte, dan gebeurt dit in deze volgorde.
 Een label blijft liever van stippen en van het begin en eind van een lijn af. Begint dezelfde naam meteen opnieuw, bijvoorbeeld met een ander bijschrift, dan houdt hij dezelfde kant.
 
 Koppen, stroken, ondertitels en visuals gaan altijd voor. Tussen twee labels zit 14 pixels, bijna 5 op een telefoon van 360 breed. Als ze elkaar tijdens een beweging even naderen, mag dat 6 worden, anders gaat er iets knipperen.
+
+`node scripts/camerademo.ts --set namen` zet acht moeilijke gevallen op één blad, zoals de Golf, de Benelux, Hormuz en het Ruhrgebied. `tests/naamplek.test.ts` bewaakt ze.
 
 `node scripts/labels.ts <naam>` laat per label de kant, de tijden en de reden van wijken zien. Een FOUT stopt de render. Dan is iets wat de aflevering noemt nauwelijks te lezen. Laat een ander label eerder ophouden met `tot`, kies een andere compositie of haal een naam weg.
 

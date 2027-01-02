@@ -1,5 +1,7 @@
 # Praktijktest 2 van MVP 4
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 The World This Week over 11 tot en met 17 december 2026, gemaakt op 31 december 2026 in een nieuwe sessie met alleen de opdracht en deze repository. De film heet `2026-12-17-wereldweek`. De inhoudelijke keuzes staan in `redactie/2026-12-17-wereldweek.md`.
 
 ## Resultaat

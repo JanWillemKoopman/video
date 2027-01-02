@@ -288,7 +288,7 @@
       "nieuws": {"min": 2.5, "max": 3.3},
       "overgang": {"min": 1.2, "max": 2.1, "eerste": 1.4, "rust": 0.5, "soorten": {"bol": 1.7, "uit": 1.5, "streek": 1.25, "rustig": 1.9}},
       "outro": {"min": 3, "max": 5, "eerder": 0.5, "uitloop": 0.9, "gewoon": 4.8},
-      "beeld": {"videoAandeel": [0.55, 0.7], "kaartrollen": {"context": 0.45, "steun": 0.35, "hoofdrol": 0.2}, "berichtenMetVideo": 4, "fragmenten": 2, "eersteBeeld": 3, "uitspraken": [1, 3]},
+      "beeld": {"videoAandeel": [0.55, 0.7], "kaartrollen": {"context": 0.45, "steun": 0.35, "hoofdrol": 0.2}, "berichtenMetVideo": 4, "fragmenten": 2, "eersteBeeld": 3, "uitspraken": [1, 3], "keuze": {"zelfde": [5, 7], "mens": 4, "fragment": 1}},
       "kaart": {"perBericht": [2, 3], "perFilm": [8, 12], "voorwerp": 0.085, "kleinst": 0.065, "zichtbaar": 1.5, "kantel": [30, 40], "fijn": true, "naamplek": true, "vormen": 2,
         "schaal": {"klein": {"min": 0.045, "gewoon": 0.056, "max": 0.068}, "middel": {"min": 0.07, "gewoon": 0.086, "max": 0.098}, "groot": {"min": 0.12, "gewoon": 0.15, "max": 0.19}}},
       "stand": {

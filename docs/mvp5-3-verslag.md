@@ -1,5 +1,7 @@
 # MVP 5.3, audio-identiteit en afronding van het format
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027. De aflevering is `2026-12-17-wereldweek-mvp5-3`, over dezelfde week als MVP 5.2. Nieuw zijn ORBIT in de intro en de outro, eenvoudiger gesproken Engels en een paar journalistieke correcties. De zinnen en feiten staan in `redactie/2026-12-17-wereldweek-mvp5-3.md`. Hoe ORBIT werkt, staat in `docs/audio-branding.md`.
 
 ## Wat er vooraf stond

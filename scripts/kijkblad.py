@@ -45,7 +45,8 @@ for s, t in zip(a["scenes"], tijdlijn["scenes"]):
     if antwoord:
         momenten[round(moment(t, antwoord) + 0.35, 2)] = f"ANTWOORD op: {s['verhaal']['vraag']}"
     momenten[round(t["eind"] - 0.15, 2)] = "slotbeeld"
-    rijen.append((s["kop"], sorted(momenten.items())))
+    # De kop die in beeld staat, niet de werktitel. Dezelfde keuze als schermkop in scripts/bronnenlijst.ts.
+    rijen.append(((s.get("wissel") or {}).get("kop", s["kop"]).replace("\n", " "), sorted(momenten.items())))
     if antwoord:
         print(f"{s['id']}: antwoord na {moment(t, antwoord) - t['begin']:.1f} s")
     # Alles wat op een woord verandert telt mee, ook als het niet in het draaiboek staat.

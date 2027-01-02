@@ -13,7 +13,7 @@ import {FPS} from '../maten.ts';
 import {KNIP_EERDER, procentVan, resterend, toon, type Soort, type Van} from './soorten.ts';
 import {KAART, StijlContext, type Stijl} from './stijl.ts';
 
-/** De 36 visuals. De nummers verwijzen naar het ontwerp, de tabel met de koppeling staat in docs/visuals.md. */
+/** De 37 visuals. De nummers verwijzen naar het ontwerp, de tabel met de koppeling staat in docs/visuals.md. */
 type V<K extends Soort> = React.FC<{v: Van<K>}>;
 const JAAR = /^(19|20)\d\d$/;
 

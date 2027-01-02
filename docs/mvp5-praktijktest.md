@@ -1,5 +1,7 @@
 # MVP 5, praktijktest van de visuele regie
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027. Dezelfde week van 11 tot en met 17 december 2026 als praktijktest 2 van MVP 4, met dezelfde vier berichten en bijna hetzelfde beeld, opnieuw geregisseerd. De oude film is `2026-12-17-wereldweek`, de nieuwe `2026-12-17-wereldweek-mvp5`. Wat er inhoudelijk anders is en waarom, staat in `redactie/2026-12-17-wereldweek-mvp5.md`. De nieuwe regels staan in `docs/visual-direction.md`.
 
 ## Wat de inventarisatie liet zien

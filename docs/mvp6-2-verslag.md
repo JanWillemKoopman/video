@@ -1,5 +1,7 @@
 # MVP 6.2, grafische verfijning
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 2 januari 2027. De aflevering is `2027-01-01-wereldweek-mvp6-2`, over dezelfde week en dezelfde vier berichten als MVP 6 en MVP 6.1. De zinnen, feiten en keuzes staan in `redactie/2027-01-01-wereldweek-mvp6-2.md`.
 
 **Het oordeel.** MVP 6.2 oogt rustiger en volwassener dan MVP 6.1 en vertelt op de kaart bijna evenveel. De uitspraakkaarten zijn de grootste stap vooruit. Het zwakste stuk is het midden van Iran, waar de kaart negen seconden stil is en twee clips dezelfde man tonen.

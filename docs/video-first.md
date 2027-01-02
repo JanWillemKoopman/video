@@ -1,6 +1,6 @@
 # VIDEO FIRST
 
-Elk bericht heeft echt bewegend nieuwsbeeld. De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt. Dit is sinds 31 december 2026 de vaste richtlijn van de gebruiker voor elke nieuwe aflevering.
+Elk bericht heeft echt bewegend nieuwsbeeld. De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt. Het visuele plan van de kaart ligt er al als je gaat zoeken, zie `docs/visual-direction.md`. Je zoekt dus beeld voor de momenten waar een clip sterker is dan de kaart.
 
 De kijker moet voelen dat hij naar een gemonteerde nieuwsproductie kijkt, met mensen, actie en gevolgen, en niet naar een kaart met plaatjes.
 
@@ -35,9 +35,9 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 
 De gebruiker heeft deze waarden op 31 december 2026 bijgesteld, na de eerste aflevering met VIDEO FIRST. Het blijven richtlijnen. Een sterk bericht kan met minder video beter zijn.
 
-**Het visuele plan van de kaart gaat vooraf aan het zoeken naar clips**, zie `docs/visual-direction.md`. Een passage waarin de kaart het sterkst vertelt, krijgt geen clip omdat die er toevallig is. Andersom gaat een sterke clip niet weg om ruimte te maken voor een animatie.
+Een passage waarin de kaart het sterkst vertelt, krijgt geen clip omdat die er toevallig is. Andersom gaat een sterke clip niet weg om ruimte te maken voor een animatie.
 
-**Het percentage keurt nooit een film af.** Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt, zoals in `2026-12-17-wereldweek-mvp5-1` met 54 procent. Meer mag als het nieuwsbeeld uitzonderlijk sterk is. Voeg geen clip toe om een getal te halen.
+**Het percentage keurt nooit een film af.** Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt, zoals in `2027-01-01-wereldweek-mvp6-3` met 53 procent. Meer mag als het nieuwsbeeld uitzonderlijk sterk is. Voeg geen clip toe om een getal te halen.
 
 Haal je een waarde niet, schrijf dan in de redactie waarom. Vul het percentage nooit met beeld dat misleidt, niet klopt of niets toevoegt. Zit je erboven, controleer dan of de kaart nog genoeg uitlegt.
 
@@ -54,6 +54,8 @@ Zoek per bericht bij minstens vier soorten bronnen, met de plaats, de datum en h
 | BBC | Leesbaar met `yt-dlp`, wel vaak met een verslaggever in beeld |
 | Officieel | Hulpdiensten, ministeries, UN, legers. Noem in beeld wie het maakte |
 
+Werkte niet: MSN geeft geen leesbare pagina, Al Jazeera geen opnamedatum, The Guardian en Times of Israel geven hun clips niet vrij, en YouTube vraagt vaak om een controle of je een mens bent. Zoek dan dezelfde clip bij de maker of een andere redactie.
+
 `python scripts/beeld.py artikel <adres>` toont de clips op een pagina en `bekijk` maakt een blad met tijdcodes. Vraagt een site om een inlog of betaling of weigert hij, stop daar dan. Omzeil niets en schrijf op dat het niet lukte.
 
 ## Het fragment kiezen
@@ -67,7 +69,35 @@ Bekijk elke clip met `bekijk --stap 0.5` en kies het stuk waarin het gebeurt.
 - **Een datum is geen bijzaak.** Is de opnamedatum onbekend, schrijf dan `Published 27 Dec`. Zegt de stem iets over vandaag, laat dan geen ouder beeld lopen alsof het van vandaag is.
 - **Monteer eerlijk.** Een snede zegt dat twee dingen bij elkaar horen. Zet nooit een oorzaak naast een gevolg dat ergens anders vandaan komt. Loop daarom elke snede na met de vraag welk verband de kijker legt, en of een bron dat bevestigt. Staat dat niet vast, zet er dan de kaart tussen, praat in het meervoud of zeg het in beeld. In `2026-12-31-wereldweek-mvp3-def` volgt een kapitein op een brandend schip dat misschien niet van hem is. De stem zegt daar `Ships are burning` en bij hem staat `May be another ship`.
 
-Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen. Is het bestand uit een groter beeld gesneden, zet dan met de hand `uitsnedeBron` erbij, het vak in pixels van de bron, en bij een stilstaand beeld uit een clip `stilstand` met de tijdcode. Dan is precies dezelfde uitsnede later weer te maken.
+### Klopt het beeld
+
+Een clip is journalistiek bewijs. Beantwoord deze vragen vóór je hem kiest, met het antwoord in `--verificatie`.
+
+1. Is dit echt de gebeurtenis, op deze plek?
+2. Is de opnamedatum bekend, en was het ervoor of erna?
+3. Wie maakte het, en is die bron betrouwbaar? Is het nieuwsbeeld, archief of illustratie?
+4. Welk verband legt de kijker met het beeld ervoor en erna?
+
+**Kun je vraag 1 of 3 niet beantwoorden bij betwist of gevoelig beeld, gebruik het dan niet.** `Not verified` erbij zetten is dan te weinig, want de kijker onthoudt het beeld. Kies een ander fragment, gedateerd archief, een neutraal beeld, uitleg op de kaart of een bronkaart. In MVP 6.2 stond een brandende tanker zonder bekende datum bij een Iraanse bewering. In MVP 6.3 is hij weg en zegt de kaart `Iran claims mine hits, not confirmed`.
+
+### Geen twee keer hetzelfde
+
+Twee bestanden met dezelfde persoon op dezelfde plek zijn voor de kijker één beeld. Zoek per bericht verschillende soorten: overzicht, gebeurtenis, gevolg, detail, betrokkene, reactie, menselijke handeling.
+
+- Geef elke clip en elke snede een `tafereel`, een paar woorden over wat de kijker ziet, zoals `minister bij de school`. Lijken twee clips op elkaar, geef ze dan hetzelfde `tafereel`, ook als ze van een andere maker zijn.
+- `node scripts/beeldverdeling.ts <naam>` telt zulke clips bij elkaar op. Boven 5 seconden hetzelfde tafereel volgt een vraag en boven 7 een dringende. Het stopt nooit een render.
+- Is het te lang, kijk dan of de kaart er iets kan uitleggen, of er schade of een overzicht is, en of het tweede fragment nodig is. Knip nooit in een sterke uitspraak.
+
+### Het menselijke moment
+
+Een thuiskomst, redding, hereniging, ooggetuige of overwinning is vaak wat de kijker onthoudt. Ga in elk bericht na of er een is.
+
+- **Laat de handeling helemaal zien**, van begin tot reactie. Vier tot zes seconden van één omhelzing is meer waard dan drie sneden. Een fragment korter dan een seconde vertelt niets.
+- Laat de stem zwijgen met een `pauze` en laat het eigen geluid horen. De kaart staat stil en er komt geen kaart, cijfer of stempel bij.
+- Zet `mens` op de clip, met in een paar woorden wat er gebeurt. `beeldverdeling.ts` let er dan op dat het moment niet te kort is en dat er niets doorheen loopt.
+- Moet de film korter, kort dan eerst elders.
+
+Leg elk fragment vast met `beeld.py kandidaat`. Noem met `--rechthebbende` wie het beeld maakte als dat een ander is dan de omroep die het toont, en met `--voorwaarden` wat je over het gebruik tegenkwam. Verder horen erbij het adres, de maker, de publicatie en opname, de plek met `--locatie`, de tijdcodes en wat er is nagekeken met `--verificatie`. Is het bestand al op maat gesneden, geef dan `--geknipt` mee. De toestemming staat vanzelf op nog te vragen. Is het bestand uit een groter beeld gesneden, of een stilstaand beeld uit een clip, zet dat dan met het vak of de tijdcode in `--verificatie`.
 
 ## In beeld
 
@@ -95,15 +125,17 @@ Hooguit vier sneden per venster. Dat waren er drie, maar juist een venster dat b
 
 ## Montage
 
-- Begin een bericht waar het kan met beeld en stem tegelijk op de gebeurtenis. De opening van de film is de uitzondering. Zeg niet wat je al ziet, zeg wat je niet kunt zien.
-- Laat een fragment meestal 2,5 tot 5 seconden lopen. Zonder snede of iets nieuws op de kaart is 5 seconden de grens, `src/ritme.ts` bewaakt dat.
+- Het eerste beeld van een bericht komt zodra de plek te zien is. Speelt de kaart de gebeurtenis zelf na, dan gaat die voor. Zeg niet wat je al ziet, zeg wat je niet kunt zien.
+- Laat een gewoon fragment 1,5 tot 4 seconden lopen. Een uitspraak of menselijk moment mag langer, met een `rustpunt`. Zonder snede, rustpunt of iets nieuws op de kaart is 5 seconden de grens, `src/ritme.ts` bewaakt dat.
 - Een lopende clip telt als beweging, dus de kaart hoeft er dan niet ook nog iets naast te doen. Laat haar liever rustig de plek aanwijzen.
 - Wissel af op inhoud: beeld, kaart, een tweede beeld, uitleg, een cijfer, terug naar beeld. Geef de vier berichten elk een andere opbouw. Drie sneden achter elkaar in het ene bericht vragen om één lang beeld in het andere.
 - Gun een gezicht rust met een `rustpunt`.
 
 ## Origineel geluid
 
-Beeld met zijn eigen geluid voelt echt. Beoordeel daarom de geluidsband van elk fragment en leg met `--hoorbaar` vast wat erop staat.
+Beeld met zijn eigen geluid voelt echt, en een film met alleen een nieuwslezer klinkt droog. Laat het geluid daarom meetellen bij het kiezen van een clip. Van twee even goede fragmenten wint het fragment dat klinkt. Denk aan een markt, haven, verkeer, menigte, persconferentie, reddingsactie of aankomende bus.
+
+Leg van **elk** fragment met `--hoorbaar` vast wat erop staat en waarom je het wel of niet gebruikt. Het beeldverslag neemt dat over. Ga na of het geluid van deze gebeurtenis is, of er een verslaggever of muziek doorheen zit, of het verstaanbaar is, en of het beter onder de stem past of in een korte stilte.
 
 1. **Wat staat erop.** Laat spraakherkenning meelezen met `python scripts/beeld.py luister <adres> --van 0:30 --tot 0:40`, na `pip install -r requirements-redactie.txt`. Kijk ook naar het spectrum, want muziek herkent dat niet. Claude kan niet luisteren, dus schrijf op wat is gemeten en wat een mens nog moet horen.
 2. **Geschikt.** Water, vuur, wind, een motor, een menigte, hulpverleners, een omhelzing. Het hoort bij precies dit beeld.

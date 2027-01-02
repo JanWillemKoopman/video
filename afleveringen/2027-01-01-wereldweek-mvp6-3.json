@@ -25,7 +25,7 @@
   },
   "cameravoering": {
     "versie": 2,
-    "sleutel": "9dbd01138678ef9b"
+    "sleutel": "889d7ee8aee06a50"
   },
   "aanloop": 1.7,
   "uitloop": 0.9,
@@ -195,8 +195,8 @@
           "pauze": 0.2
         },
         {
-          "tekst": "Did Cuba announce an attack? Here's Trump:",
-          "pauze": 0.1
+          "tekst": "Did Cuba announce an attack? Trump says no:",
+          "pauze": 0.22
         },
         {
           "tekst": "Did we find a statement somewhere… they will be attacking? No.",
@@ -291,7 +291,7 @@
           "vorm": "vleugeldrone",
           "aantal": 3,
           "beweging": "opstelling",
-          "bij": "Cuban drones",
+          "bij": "says Cuban",
           "plaats": [
             -83.15,
             23.95
@@ -305,7 +305,7 @@
         },
         {
           "soort": "boog",
-          "bij": "threatened",
+          "bij": "drones threatened",
           "vanaf": [
             -82.3348,
             23.1443
@@ -409,7 +409,7 @@
           },
           "knippen": [
             {
-              "bij": "Here's",
+              "bij": "says no",
               "beeld": "trump",
               "titel": "Donald Trump",
               "uitsnedeVoor": "d283a886",
@@ -601,7 +601,7 @@
           "duur": 1.02,
           "eerder": 0,
           "zweef": {
-            "zoom": 0.0051,
+            "zoom": 0.0049,
             "draai": 0
           },
           "aankomst": false,
@@ -626,7 +626,7 @@
               1000,
               940
             ],
-            "oordeel": 0.94,
+            "oordeel": 0.95,
             "reden": "Havana, Florida, US, de drones in de vrije ruimte naast uitspraak en video, 530 kilometer breed",
             "meldingen": []
           }
@@ -699,7 +699,7 @@
     {
       "id": "iran",
       "kop": "Iran prepares for war and for talks",
-      "kernclaim": "Trump overweegt nieuwe aanvallen op Iran maar zegt dat er niets op handen is. Iran zegt klaar te zijn. De spanning raakt de Straat van Hormuz, en zondag willen ministers uit vijf landen in Teheran praten.",
+      "kernclaim": "De Verenigde Staten overwegen nieuwe aanvallen op Iran. Trump zegt dat er niets op handen is en Iran zegt klaar te zijn. De angst voor een nieuwe oorlog joeg de olieprijs al omhoog, en zondag willen ministers uit vijf landen in Teheran praten.",
       "keuze": {
         "door": "claude"
       },
@@ -712,7 +712,7 @@
       "verhaal": {
         "vraag": "Komt er weer oorlog tussen de Verenigde Staten en Iran?",
         "feit": "De Iraanse minister spreekt op het puin van een school die aan het begin van de oorlog is gebombardeerd",
-        "gevolg": "Ministers uit vijf landen willen zondag naar Teheran komen",
+        "gevolg": "De olieprijs steeg meer dan vier procent, en ministers uit vijf landen willen zondag komen praten",
         "opening": "situatie",
         "moment": "Araghchi spreekt tussen de rugzakken van omgekomen kinderen",
         "antwoordBij": "ministers",
@@ -756,7 +756,7 @@
           "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
           "soort": "nieuwsmedium",
           "gepubliceerd": "2026-12-31",
-          "opmerking": "Trump overweegt aanvallen en heeft nog niet besloten. Iran meldt 13 tankers op mijnen in twee dagen"
+          "opmerking": "Trump overweegt aanvallen en heeft nog niet besloten. Brent steeg meer dan 4,5 procent na die berichten. Ongeveer een vijfde van de toevoer ging voor de oorlog door Hormuz"
         },
         {
           "titel": "Tehran on the last day of 2026",
@@ -781,19 +781,11 @@
           "soort": "nieuwsmedium",
           "gepubliceerd": "2026-12-31",
           "opmerking": "Beeld en uitspraak"
-        },
-        {
-          "titel": "Iranian Navy says seven oil tankers caught fire after hitting mines",
-          "uitgever": "Press TV, Telegram",
-          "url": "https://t.me/presstv/221229",
-          "soort": "nieuwsmedium",
-          "gepubliceerd": "2026-12-31",
-          "opmerking": "Beeld en de Iraanse bewering"
         }
       ],
       "zinnen": [
         {
-          "tekst": "Trump may strike Iran again, but says nothing is imminent.",
+          "tekst": "Could America's war with Iran restart? Trump says nothing is imminent.",
           "pauze": 0.2
         },
         {
@@ -813,15 +805,15 @@
           }
         },
         {
-          "tekst": "At stake: the Strait of Hormuz, where about a fifth of the world's oil passed before the war.",
+          "tekst": "Fear of new strikes pushed up oil prices.",
           "pauze": 0.2
         },
         {
-          "tekst": "Iran claims tankers hit mines there.",
+          "tekst": "Before the war, the Strait of Hormuz carried about a fifth of the world's oil.",
           "pauze": 0.24
         },
         {
-          "tekst": "On Sunday, five countries plan to send ministers to Tehran.",
+          "tekst": "On Sunday, ministers from five countries plan to visit Tehran for talks.",
           "pauze": 0.4
         }
       ],
@@ -846,7 +838,7 @@
           ],
           "bij": "At a bombed",
           "klein": true,
-          "tot": "At stake",
+          "tot": "Fear of",
           "onderregel": "School, hit early in the war",
           "onderregelBij": "At a bombed"
         },
@@ -856,11 +848,9 @@
             56.45,
             26.55
           ],
-          "bij": "At stake",
+          "bij": "Before the",
           "klein": true,
-          "tot": "On Sunday",
-          "onderregel": "Iran claims mine hits, not confirmed",
-          "onderregelBij": "claims"
+          "tot": "On Sunday"
         },
         {
           "naam": "Tehran",
@@ -880,27 +870,27 @@
         },
         {
           "gebied": "Turkije",
-          "bij": "five",
+          "bij": "ministers",
           "tot": "eind"
         },
         {
           "gebied": "Saoedi-Arabië",
-          "bij": "countries",
+          "bij": "five",
           "tot": "eind"
         },
         {
           "gebied": "Qatar",
-          "bij": "plan",
+          "bij": "countries",
           "tot": "eind"
         },
         {
           "gebied": "Egypte",
-          "bij": "to send",
+          "bij": "plan",
           "tot": "eind"
         },
         {
           "gebied": "Pakistan",
-          "bij": "ministers",
+          "bij": "to visit",
           "tot": "eind"
         }
       ],
@@ -908,7 +898,7 @@
       "geo": [
         {
           "soort": "reis",
-          "titel": "Oil route, before the war",
+          "titel": "Main oil route",
           "wijze": "zee",
           "weg": "schematisch",
           "trajecten": [
@@ -920,10 +910,10 @@
           "aantal": 4,
           "maat": 0.125,
           "duur": 0.7,
-          "rit": 7,
-          "bij": "At stake",
+          "rit": 9,
+          "bij": "Fear of",
           "eerder": 0,
-          "tot": "Iran claims",
+          "tot": "On Sunday",
           "herkomst": {
             "bron": "Al Jazeera",
             "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
@@ -952,7 +942,7 @@
                 ]
               ],
               "naam": "Turkey",
-              "bij": "five"
+              "bij": "ministers"
             },
             {
               "punten": [
@@ -966,7 +956,7 @@
                 ]
               ],
               "naam": "Saudi Arabia",
-              "bij": "countries"
+              "bij": "five"
             },
             {
               "punten": [
@@ -980,7 +970,7 @@
                 ]
               ],
               "naam": "Qatar",
-              "bij": "plan"
+              "bij": "countries"
             },
             {
               "punten": [
@@ -994,7 +984,7 @@
                 ]
               ],
               "naam": "Egypt",
-              "bij": "to send"
+              "bij": "plan"
             },
             {
               "punten": [
@@ -1008,11 +998,11 @@
                 ]
               ],
               "naam": "Pakistan",
-              "bij": "ministers"
+              "bij": "to visit"
             }
           ],
           "duur": 0.9,
-          "bij": "five",
+          "bij": "ministers",
           "eerder": 0.3,
           "tot": "eind",
           "herkomst": {
@@ -1102,14 +1092,14 @@
               "tafereel": "Araghchi at the school in Minab"
             }
           ],
-          "tot": "At stake",
+          "tot": "Fear of",
           "waarom": "Eerst één keer waar hij staat, daarna alleen nog de man zelf. Zijn eigen woorden zijn het nieuws",
           "tafereel": "Araghchi at the school in Minab"
         },
         {
           "soort": "aandeel",
-          "bij": "of the",
-          "tot": "Iran claims",
+          "bij": "about a fifth",
+          "tot": "On Sunday",
           "boven": "Of all the world's oil, about",
           "deel": 1,
           "totaal": 5,
@@ -1130,20 +1120,20 @@
           "waarom": "Waar de school ligt zegt meer dan een tweede keer dezelfde man. De zeestraat waar het daarna over gaat ligt er vlakbij"
         },
         {
-          "bij": "At stake",
-          "tot": "fifth",
+          "bij": "Fear of",
+          "tot": "about a fifth",
           "waarom": "Waarom een smalle doorgang telt, zie je beter op een kaart dan in een clip"
         },
         {
-          "bij": "Iran claims",
+          "bij": "On Sunday",
           "tot": "eind",
-          "waarom": "Van de mijnen is geen beeld dat we konden controleren. De kaart laat zien waar het over gaat en het label zegt dat het een bewering is. Daarna tonen vijf lijnen wie er wil komen"
+          "waarom": "Vijf lijnen tonen wie er wil komen en van welke kant. Van een bezoek dat nog niet is geweest, bestaat geen beeld"
         }
       ],
       "regieplan": [
         {
           "bij": "begin",
-          "kijker": "Dat het over Iran gaat en dat er niets besloten is",
+          "kijker": "Dat er angst is voor een nieuwe oorlog en dat er niets besloten is",
           "blik": "video",
           "kaartrol": "steun",
           "niveau": 1
@@ -1157,21 +1147,13 @@
           "mist": "Dat de gebombardeerde school vlak bij de zeestraat ligt, ver van de hoofdstad"
         },
         {
-          "bij": "At stake",
+          "bij": "Fear of",
           "kijker": "Waarom een nieuwe aanval de hele wereld raakt",
           "blik": "kaart",
           "kaartrol": "hoofdrol",
           "niveau": 3,
           "mist": "Dat bijna alle schepen door één smalle plek moeten",
-          "bron": "Al Jazeera, 31 december: ongeveer een vijfde van de toevoer voor de oorlog"
-        },
-        {
-          "bij": "Iran claims",
-          "kijker": "Dat Iran zegt dat er mijnen liggen, en dat niemand dat heeft bevestigd",
-          "blik": "kaart",
-          "kaartrol": "hoofdrol",
-          "niveau": 1,
-          "bron": "Press TV en Al Jazeera. Aantal en plek zijn niet onafhankelijk bevestigd, daarom staat er claims en not confirmed, zonder inslag op de kaart"
+          "bron": "Al Jazeera, 31 december: Brent steeg meer dan 4,5 procent na berichten over nieuwe aanvallen. Ongeveer een vijfde van de toevoer voor de oorlog"
         },
         {
           "bij": "On Sunday",
@@ -1210,7 +1192,7 @@
           "duur": 1.7,
           "eerder": 0,
           "zweef": {
-            "zoom": 0.012,
+            "zoom": 0.0112,
             "draai": 0
           },
           "aankomst": false,
@@ -1233,7 +1215,7 @@
               1000,
               940
             ],
-            "oordeel": 0.99,
+            "oordeel": 1,
             "reden": "Tehran in de vrije ruimte naast video, 2460 kilometer breed",
             "meldingen": []
           }
@@ -1264,7 +1246,7 @@
           "duur": 0.9,
           "eerder": 0,
           "zweef": {
-            "zoom": 0.0072,
+            "zoom": 0.0074,
             "draai": 0
           },
           "aankomst": false,
@@ -1293,7 +1275,7 @@
           }
         },
         {
-          "op": "At stake",
+          "op": "Fear of",
           "toon": {
             "kern": [
               "Strait of Hormuz",
@@ -1322,10 +1304,10 @@
           },
           "naar": {
             "plaats": [
-              55.96,
-              25.861
+              55.961,
+              25.756
             ],
-            "breedte": 597,
+            "breedte": 593,
             "kanteling": 38,
             "draaiing": 0,
             "hoogte": 0.4425
@@ -1333,7 +1315,7 @@
           "duur": 1.12,
           "eerder": 0.3,
           "zweef": {
-            "zoom": 0.007,
+            "zoom": 0.0079,
             "draai": 0
           },
           "aankomst": false,
@@ -1355,10 +1337,10 @@
               44,
               289,
               1000,
-              982
+              1410
             ],
             "oordeel": 0.86,
-            "reden": "Strait of Hormuz, de route erheen, de route eruit in de vrije ruimte naast aandeel, 600 kilometer breed",
+            "reden": "Strait of Hormuz, de route erheen, de route eruit in de vrije ruimte naast aandeel, 590 kilometer breed",
             "meldingen": []
           }
         },
@@ -1532,7 +1514,7 @@
           "pauze": 0.2
         },
         {
-          "tekst": "Hezbollah supporters blocked the road to the airport.",
+          "tekst": "In protest, Hezbollah supporters blocked the road to the airport.",
           "pauze": 0.2
         },
         {
@@ -1561,7 +1543,7 @@
           ],
           "bij": "It was",
           "klein": false,
-          "tot": "Hezbollah supporters",
+          "tot": "In protest",
           "onderregel": "Capital of Lebanon",
           "onderregelBij": "capital"
         },
@@ -1571,7 +1553,7 @@
             35.4915,
             33.8215
           ],
-          "bij": "Hezbollah supporters",
+          "bij": "In protest",
           "klein": true,
           "tot": "eind",
           "onderregel": "Road blocked",
@@ -1705,7 +1687,7 @@
             "tekst": "Blocked",
             "voorwerp": "versperring"
           },
-          "bij": "Hezbollah supporters",
+          "bij": "In protest",
           "eerder": 0.5,
           "tot": "Protesters",
           "herkomst": {
@@ -1789,7 +1771,7 @@
             "plek": "middenonder",
             "waarom": "Hetzelfde venster op dezelfde plek als aan het begin van het bericht"
           },
-          "tot": "Hezbollah supporters",
+          "tot": "In protest",
           "tafereel": "Lebanese soldiers"
         },
         {
@@ -1842,7 +1824,7 @@
           "waarom": "Hoe dichtbij het was, zie je alleen op de kaart. Een venster zou de stad of de plek bedekken"
         },
         {
-          "bij": "Hezbollah supporters",
+          "bij": "In protest",
           "tot": "Protesters",
           "waarom": "De kaart laat zien welke weg dichtging en wat dat met het verkeer doet. Daarna komt het echte beeld"
         }
@@ -1874,7 +1856,7 @@
           "niveau": 1
         },
         {
-          "bij": "Hezbollah supporters",
+          "bij": "In protest",
           "kijker": "Dat de weg naar het vliegveld dichtging en het verkeer vastliep",
           "blik": "kaart",
           "kaartrol": "hoofdrol",
@@ -1920,7 +1902,7 @@
             "draaiing": 0,
             "hoogte": 0.2863
           },
-          "duur": 1.27,
+          "duur": 1.23,
           "eerder": 0,
           "zweef": {
             "zoom": 0.012,
@@ -2057,7 +2039,7 @@
           }
         },
         {
-          "op": "Hezbollah supporters",
+          "op": "In protest",
           "toon": {
             "kern": [
               {
@@ -2089,7 +2071,7 @@
           "duur": 0.93,
           "eerder": 0.5,
           "zweef": {
-            "zoom": 0.0074,
+            "zoom": 0.0067,
             "draai": 0
           },
           "aankomst": false,
@@ -2565,7 +2547,7 @@
           "duur": 1.5,
           "eerder": 0,
           "zweef": {
-            "zoom": 0.0092,
+            "zoom": 0.0091,
             "draai": 0
           },
           "aankomst": false,
@@ -2625,7 +2607,7 @@
           "duur": 0.9,
           "eerder": 0,
           "zweef": {
-            "zoom": 0.0114,
+            "zoom": 0.0115,
             "draai": 0
           },
           "aankomst": false,

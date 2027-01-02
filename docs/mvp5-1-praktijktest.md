@@ -1,5 +1,7 @@
 # MVP 5.1, praktijktest
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027. De week van 11 tot en met 17 december 2026 voor de derde keer, als `2026-12-17-wereldweek-mvp5-1`. De vier berichten, de volgorde, de tekst en de stem zijn gelijk aan MVP 5. Wat verschilt, is de montage. De versies van MVP 4 en MVP 5 zijn niet veranderd.
 
 ## Uitkomst

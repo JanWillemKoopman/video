@@ -1,5 +1,7 @@
 # MVP 4, praktijktest 1
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 The World This Week, 18 tot en met 24 december 2026. Gemaakt op 31 december 2026 in een nieuwe sessie met alleen een opdracht. De aflevering heet `2026-12-24-wereldweek`. De nieuwskeuze, het storyboard en het oordeel per bericht staan in `redactie/2026-12-24-wereldweek.md`.
 
 ## Uitkomst

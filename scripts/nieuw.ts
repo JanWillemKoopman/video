@@ -64,5 +64,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const g = grenzenVan(f.versie)!;
   console.log(`Geef elk bericht een tijdsbudget in "budget" vóór je schrijft. ${g.eenvoudig} tot ${g.ideaal} seconden is ideaal, korter mag bij eenvoudig nieuws en boven ${g.max} hoort een reden. Draai dan node scripts/tijdsbudget.ts ${naam}. Zie Duur in docs/format.md.`);
   console.log(`Stem ${STEMMEN[stem].naam}${values.stem ? ', op verzoek en alleen voor deze aflevering' : ', de standaard'}. De film opent met de draaiende wereldbol, zonder venster in de eerste twee seconden. De regie staat in docs/visual-direction.md.`);
-  console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. De werkwijze staat in docs/format.md.`);
+  console.log(`Vul nu redactie/${naam}-longlist.json en draai node scripts/ranglijst.ts ${naam}. Leg daarna de samenstelling en per bericht één boodschap vast, zie docs/editorial.md. De hele volgorde staat in .claude/skills/nieuwe-aflevering/SKILL.md.`);
 }

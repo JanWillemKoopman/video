@@ -1,5 +1,7 @@
 # Praktijktest met de aflevering 2026-12-30-week
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 De eerste aflevering die volledig met de 36 visuals en 17 effecten is geregisseerd, van nieuwskeuze tot film. Dit bestand is een momentopname. De stand van het systeem staat in `docs/roadmap.md`, de redactie in `redactie/2026-12-30-week.md`.
 
 ## Wat er is gebruikt

@@ -246,7 +246,7 @@ const basisSchema = z.object({
       tot: moment.optional().describe('de kop blijft staan tot dit woord. Zonder waarde ruim een seconde na het begin van de stem'),
     }).optional().describe('de vaste wissel naar dit bericht: rust, vlucht met kop, dan de stem. Hoort bij een aflevering met intro'),
     zinnen: z.array(z.object({tekst: z.string(), uitspraak: z.record(z.string(), z.string()).optional(), pauze: z.number().optional(), voordracht: voordracht.optional(), nadruk: z.array(z.string()).optional().describe('woorden die iets meer volume krijgen'),
-      origineel: origineelSchema.optional().describe('deze zin zegt een betrokkene zelf. De nieuwslezer zwijgt en je hoort het geluid van de clip, zie docs/regie.md')})).min(1),
+      origineel: origineelSchema.optional().describe('deze zin zegt een betrokkene zelf. De nieuwslezer zwijgt en je hoort het geluid van de clip, zie docs/video-first.md')})).min(1),
     camera: z.array(z.object({
       op: moment,
       toon: toonSchema.optional().describe('wat de kijker moet zien. scripts/camera.ts rekent daaruit "naar" en "duur" uit, zie docs/camera.md'),
@@ -351,7 +351,7 @@ const gekeurd = basisSchema.superRefine((a, ctx) => {
   if (a.werkwijze === 2) {
     for (const s of a.scenes.filter((x) => x.kop && (!a.proefscene || x.id === a.proefscene.scene))) {
       const acties = s.objecten.filter((o) => ACTIES.includes(o.soort) || (o.soort === 'luchtfoto' && o.onthulBij));
-      if (!s.zonderKaartactie && !acties.length) fout(`Scène "${s.id}" heeft geen animatie op de kaart. Kies of bouw er een die het nieuws naspeelt, zie De animatie op de kaart in docs/regie.md. Alleen als er geen plek of handeling is, leg je dat uit in "zonderKaartactie".`);
+      if (!s.zonderKaartactie && !acties.length) fout(`Scène "${s.id}" heeft geen animatie op de kaart. Kies of bouw er een die het nieuws naspeelt, zie Zo vertel je met de kaart in docs/verhaal.md. Alleen als er geen plek of handeling is, leg je dat uit in "zonderKaartactie".`);
       else if (!s.zonderKaartactie && !s.draaiboek.some((r) => r.vorm === 'object' && acties.flatMap(objectMomenten).includes(r.op))) fout(`De animatie op de kaart in "${s.id}" heeft geen eigen regel met vorm "object" in het draaiboek.`);
       if (!s.verhaal || !s.handeling || !s.overgang) fout(`Scène "${s.id}" mist verhaal, handeling of overgang.`);
       for (const v of s.vensters) if (v.gebruik === 'alternatief' && !v.gebruikReden) fout(`Venster "${v.beeld}" kiest het alternatief zonder gebruikReden.`);

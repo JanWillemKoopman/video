@@ -1,6 +1,6 @@
 # Visuele regie
 
-Zo vertellen kaart, video en stem samen een bericht. Vastgelegd in MVP 5 en verfijnd in MVP 5.1, op 1 januari 2027. Nieuwe afleveringen gebruiken versie 9 van het format, met dezelfde vensters en opening als versie 4 tot en met 8. Nieuw sinds MVP 6.1 zijn de drie niveaus van de kaart en het visuele plan, sinds MVP 6.2 de kijkvolgorde, de fijne voorwerpen en de uitspraakkaarten. De gebruiker keurde deze visuele richting op 1 januari 2027 definitief goed. Alle getallen over de opening en de vensters staan op één plek, in `config/format.json`. Dit bestand legt uit wat ze betekenen en hoe je kiest.
+Zo vertellen kaart, video en stem samen een bericht. De gebruiker keurde deze richting goed: de lichte NOS-stijl, de bol, de opening, de vensters, de kleine voorwerpen en de uitspraakkaarten van MVP 6.2. Verander ze niet bij een productie. De getallen staan in `config/format.json`, goede voorbeelden van elk onderdeel in `docs/voorbeelden.md`.
 
 ## Wie doet wat
 
@@ -73,7 +73,7 @@ Dit komt ná de nieuwskeuze en het uitzoeken van de feiten, en **vóór het zoek
 Schrijf per bericht vijf korte antwoorden in `redactie/<naam>.md`.
 
 1. **De kern.** Wat gebeurde er, en wat moet iemand na één keer kijken weten?
-2. **Het toneel.** Welke landen, plekken, voertuigen, gebouwen of natuur spelen mee, wat beweegt waarheen en wat verandert er?
+2. **Het toneel.** Welke landen, plekken, mensen, voertuigen, gebouwen of natuur spelen mee, wat beweegt waarheen en wat verandert er?
 3. **De kaart.** Welke handeling maakt dat duidelijk, met welk onderdeel uit `docs/kaartobjecten.md`, `docs/map-effects.md` of `docs/verhaal.md`, en wat mist de kijker zonder? Waar vertelt ze het alleen?
 4. **Het beeld.** Waar is een echte clip sterker, waar werken ze samen en waar is rust nodig, zoals bij een uitspraak of een emotioneel moment?
 5. **De grens.** Wat is niet bekend of maar een bewering: plek, richting, route, aantal, periode? Wat zegt het `bijschrift` dan?
@@ -82,7 +82,7 @@ Maak daarna één storyboard per bericht, met per zin de tekst, de clip, de kaar
 
 ## Het regieplan
 
-Elk bericht heeft vóór de stem een `regieplan` met twee tot vijf regels. Het is de korte vorm van het storyboard.
+Elk bericht heeft vóór de stem een `regieplan` met twee tot vijf regels. Het is de korte vorm van het storyboard. Alle voorbeelden in de documentatie komen uit `afleveringen/2027-01-01-wereldweek-mvp6-3.json`, kijk daar hoe het in zijn geheel staat.
 
 ```json
 {"bij": "About a fifth", "kijker": "Waarom de hele wereld hierop let", "blik": "kaart", "kaartrol": "hoofdrol", "niveau": 3,
@@ -134,7 +134,7 @@ Liggend beeld wordt niet smaller dan 60 procent. Het gemiddelde ligt liefst tuss
 - Volgen clips elkaar op, zet ze dan in `knippen` van de eerste. Het beeld wisselt met een gewone snede en titel, datum en bron wisselen mee. Alle clips in die reeks krijgen de vorm van de eerste liggende.
 - Kies per bericht één maat en één plek. Een nieuwe zin, een nieuwe clip of een paar seconden later is geen reden om die te veranderen.
 - Het venster mag weg als de kaart, een artikel, een portret of een grafiek het overneemt. Komt het daarna terug, zet het dan liefst op dezelfde plek.
-- Met `dan` verandert een venster bewegend van maat of plek. Dat mag hooguit één keer per bericht en alleen als de kijker er iets aan heeft. Goede redenen zijn een detail dat anders niet te zien is, een gezicht dat ruimte verdient, of een cijfer waarvoor plek nodig is.
+- Met `dan` verandert een venster bewegend van maat of plek. De gewone keuze is nooit, MVP 5.1 tot en met 6.3 doen het nergens. Het mag hooguit één keer per bericht en alleen als de kijker er iets aan heeft. Goede redenen zijn een detail dat anders niet te zien is, een gezicht dat ruimte verdient, of een cijfer waarvoor plek nodig is.
 - Bedekt het venster de plek waar het om gaat, kijk dan eerst of een andere uitsnede van de kaart dat oplost. Schuif pas daarna het venster opzij, naar `linksonder`, `rechtsonder`, `links` of `rechts`.
 
 De render stopt op meer dan één bewegende wissel per bericht, op hetzelfde venster dat direct opnieuw opent en op een clip die direct na een andere in een ander venster komt. Alleen een andere beeldverhouding mag dat. Is een afwijking echt beter, schrijf dan in `uitzondering` van de compositie wat de kijker eraan heeft.
@@ -167,7 +167,7 @@ Een animatie telt als hij antwoord geeft op waar, wat, hoe, hoe groot, waarheen,
 
 Een laag die rood blijft na het einde van het verhaal, vertelt iets verkeerds. Zet daarom bij `uitlichten`, `zone` en `knal` altijd een `tot` als het nieuws verandert.
 
-**Van bovenaf is een bus een streepje.** Zet bij elk voertuig en gebouw `kantel` in `toon` van de camera, meestal 25 tot 40. Vliegtuigen en drones zijn ook van boven goed te herkennen. Laat `maat` weg, dan krijgt elk voorwerp de gewone maat van zijn klasse, zie Maat en stand in `docs/kaartobjecten.md`. Groter is zelden beter: een groot voorwerp ligt als een sticker op de kaart.
+**Van bovenaf is een bus een streepje.** Zet bij elk voertuig en gebouw `kantel` in `toon` van de camera, meestal 25 tot 40. De rest van `camera` blijft leeg, want de uitsnede rekent het systeem uit. Vliegtuigen en drones zijn ook van boven goed te herkennen. Laat `maat` weg, dan krijgt elk voorwerp de gewone maat van zijn klasse, zie Maat en stand in `docs/kaartobjecten.md`. Groter is zelden beter: een groot voorwerp ligt als een sticker op de kaart.
 
 **Een voorwerp staat nooit achter een venster.** Laat het venster weg als het voorwerp het verhaal vertelt, of zet het voorwerp in de bovenste helft.
 
@@ -183,6 +183,7 @@ Een laag die rood blijft na het einde van het verhaal, vertelt iets verkeerds. Z
 - Eén ding vraagt de aandacht en hooguit één ding beweegt erbij.
 - **Twee spektakels komen na elkaar.** Laat een klap op de kaart eerst zien en het echte beeld ervan een halve tot hele seconde later.
 - Achter een uitspraak die raakt, beweegt verder niets. Dat zijn de stille momenten die het format mag hebben.
+- **Een menselijk moment is het rustigste stuk van de film.** De kaart wijst hooguit het land aan. Zie Het menselijke moment in `docs/video-first.md`.
 - Geen camerabeweging terwijl de kijker een grafiek leest.
 - Een naam of getal blijft staan tot hij rustig gelezen is. `src/ritme.ts` rekent dat na.
 
@@ -203,7 +204,7 @@ Een overgang die vanuit een schip of route naar het volgende bericht gaat, kan a
 
 ## De bibliotheken gebruiken
 
-In MVP 4 kwamen 6 van de 36 visuals voor en in MVP 6 geen enkel schip, geen gebouw en twee kleine busjes. De oorzaak was gewoonte en niet de techniek. Loop daarom bij het visuele plan de tabellen in `docs/kaartobjecten.md`, `docs/map-effects.md` en `docs/visuals.md` na, met deze drie vragen.
+De bibliotheek raakt uit gewoonte vergeten, niet door de techniek. Loop daarom bij het visuele plan de tabellen in `docs/kaartobjecten.md`, `docs/map-effects.md` en `docs/visuals.md` na, met deze drie vragen.
 
 - Praten twee mensen langs elkaar heen of tegen elkaar? Kijk naar `duo`, `quote` en een eigen uitspraak.
 - Zegt de stem een verhouding of verandering? Kijk naar `aandeel`, `groei`, `versus` en `tijdlijn`.
@@ -216,6 +217,8 @@ Gebruik niets omdat het er is. Een aflevering met vier soorten die kloppen is be
 - Verzin geen route, vertrekpunt, aantal, wapen of inslagplek. Weet je alleen de stad, wijs dan de stad aan.
 - Een eigen berekening, schets of verhouding staat zo in beeld, zoals `Schematic route` of `1 bus icon ≈ 100 people`.
 - Een bewering krijgt de naam van wie haar doet, ook op de kaart.
+- Laat zien wat voor route het is. Gevlogen of gevaren is een doorgetrokken lijn met bron. Gepland is een `verbinding` zonder voertuig, met `Planned`. Een bereik of dreiging eindigt vóór het doel of breekt, zoals de lijn van Cuba naar Florida. Is de plek niet bekend, wijs dan het land of de streek aan.
+- Drie drones in beeld zijn er geen drie in het echt. Zeg `Illustration` in het `bijschrift` of waar één teken voor staat.
 - Schepen varen over water. `scripts/geodata.py zeeroute` rekent de weg uit en weigert land.
 - Kaart en grafiek lezen hetzelfde blok `gegevens`.
 - Twee beelden na elkaar suggereren een verband. Klopt dat niet, zet dan de kaart ertussen.
@@ -230,4 +233,4 @@ Kijk daarna zelf. De meting ziet niet of een fabriek herkenbaar is, of een gezic
 
 ## Teststatus
 
-Versie 4 is getest met echt materiaal in `2026-12-17-wereldweek-mvp5-1`, naast de versies uit MVP 4 en MVP 5. De meting en het oordeel staan in `docs/mvp5-1-praktijktest.md`. De schuivende scheidingslijn is daarin voor het eerst gebruikt. `2026-12-17-wereldweek-mvp5-2` gebruikt versie 5 met dezelfde montage en `2026-12-17-wereldweek-mvp5-3` versie 6, met ORBIT. De drie niveaus en het visuele plan zijn getest in `2027-01-01-wereldweek-mvp6-1`, met versie 8. De kijkvolgorde, de fijne voorwerpen en de uitspraakkaarten zijn getest in `2027-01-01-wereldweek-mvp6-2`, met versie 9. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.
+Getest met echt materiaal in de weekafleveringen van MVP 5.1 tot en met 6.3. De overgang `rustig` en de plekken `links` en `rechts` zijn alleen met tests doorgerekend.

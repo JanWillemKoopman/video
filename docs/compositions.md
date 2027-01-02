@@ -4,14 +4,14 @@ Een visual bepaalt wat je ziet, een effect waar je naar kijkt en een compositie 
 
 Claude kiest de compositie zelf en legt de keuze met een reden vast in het afleveringsbestand. De render kiest nooit iets. Een visual zonder `compositie` staat op de vaste plek van vóór fase 2A.5, zodat eerdere afleveringen gelijk blijven.
 
-## De vijftien composities
+## De zestien composities
 
-`node scripts/composities.ts` zet ze op één blad en met `--film` achter elkaar. `--lijst` toont per compositie welke van de 36 visuals erin kunnen.
+`node scripts/composities.ts` zet ze op één blad en met `--film` achter elkaar. `--lijst` toont per compositie welke van de 37 visuals erin kunnen.
 
 | Nr | Naam | In het bestand | Kies hem als | Liever niet als | Hoofdvisual | Tweede visual |
 | --- | --- | --- | --- | --- | --- | --- |
 | C01 | Map only | `kaart` | de kaart de zin helemaal zelf vertelt | de kijker iets of iemand moet zien om het te geloven | Geen. Leg het vast in `alleenKaart` | Geen |
-| C02 | Compact lower | `laag` | de kaart en de visual even belangrijk zijn | het beeld de meeste aandacht verdient | Alle 36 | Geen |
+| C02 | Compact lower | `laag` | de kaart en de visual even belangrijk zijn | het beeld de meeste aandacht verdient | Alle 37 | Geen |
 | C03 | Large lower | `groot` | je beeld hebt van de gebeurtenis zelf, met veel te zien | de handeling op de kaart in de onderste helft valt | Foto, video | Geen |
 | C04 | Center focus | `midden` | één grafiek of tekst even alle aandacht verdient | de kaart op dat moment iets laat gebeuren | Alles behalve personen | Geen |
 | C05 | Floating left | `links` | het onderwerp op de kaart rechts ligt | de tekst lang is | Foto, video, portret, tekst | Geen |
@@ -164,7 +164,7 @@ Blijft een beeld relevant voor de volgende zin, laat het dan staan en van plaats
 | C13, C14 | `2026-12-31-wereldweek`, de bemanning bij Oman, het brandende schip en de vrijgelaten gevangenen, in NOS. Met sneden in `2026-12-31-wereldweek-mvp3`. Ook in `2026-12-17-wereldweek`, met zes keer `compact` en drie keer `staand` | Nee |
 | C10 | `2026-12-31-wereldweek-mvp3`, de boot in Asunción met het aantal gezinnen, in NOS | Ja |
 | C15 | `2026-12-17-wereldweek-mvp5`, met vier maten en drie plekken, liggend, vierkant en staand. `2026-12-17-wereldweek-mvp5-1`, met de maten van versie 4, de titelbalk en één venster per reeks | Nee |
-| C16 | `2027-01-01-wereldweek-mvp6-2`, met drie instanties, een citaat en een aandeel | Nee |
+| C16 | `2027-01-01-wereldweek-mvp6-2` en `2027-01-01-wereldweek-mvp6-3`, met drie instanties, een citaat en een aandeel | Nee |
 | C05, C09, C12 | Nog niet | Ja, met materiaal uit eerdere afleveringen |
 
 In Default zijn de composities met tests doorgerekend en in de demonstratie bekeken, maar nog niet in een aflevering gebruikt.

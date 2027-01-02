@@ -45,6 +45,8 @@ Alles wat een voorwerp op de kaart verder kan doen, staat in de bibliotheek in `
 - Laat een voorwerp verschijnen op een woord ná de aankomst van de camera, nooit op `begin`. Het is zo groot als het scherm breed is en hangt anders reusachtig over de bol.
 - Raakt een `aanval` één stad, zet dan `spreidingDoel` klein. Zo blijven de toestellen uit elkaar en vallen de inslagen toch daar.
 - Laat hooguit twee soorten voorwerpen tegelijk bewegen en geef ze minstens anderhalve seconde vrij beeld.
+- Een auto in een rij krijgt vanzelf een rustige eigen kleur. Laat `voertuigkleur` daar dus weg.
+- Een gebouw aan zee, zoals `werf` of `haven`, draai je met `richting` tot het water aan de goede kant ligt. Zet de camera schuin en kijk of de naam ernaast vrij blijft.
 - Elk voorwerp heeft een `bijschrift` dat zegt hoe zeker het is, zie Herkomst en zekerheid in `docs/map-effects.md`.
 
 ## Een nieuw voorwerp

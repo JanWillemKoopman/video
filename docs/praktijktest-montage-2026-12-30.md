@@ -1,5 +1,7 @@
 # Montageproef, 30 december 2026
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 `2026-12-30-wereldweek-v2`, vier berichten in 89,2 seconden, in de stijl NOS. De vraag was of de serie goed opent, of verhalen genoeg ruimte krijgen, of de overgangen prettig voelen en of er een echt einde is. De vorige montage, `2026-12-30-wereldweek` van 69,9 seconden, blijft staan om te vergelijken.
 
 ## Welke intro en outro er waren

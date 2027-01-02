@@ -1,5 +1,7 @@
 # MVP 5.2, de redactionele afronding
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027, als laatste verfijning van MVP 5. De aflevering is `2026-12-17-wereldweek-mvp5-2`, over 11 tot en met 17 december 2026. De beelden en de regie zijn die van MVP 5.1, met een gesproken tekst die ook zonder beeld te volgen is en zonder harde grens op de lengte. De zinnen die veranderden en de reden staan in `redactie/2026-12-17-wereldweek-mvp5-2.md`.
 
 ## Blijvend vastgelegd

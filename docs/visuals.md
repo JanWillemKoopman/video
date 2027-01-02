@@ -83,12 +83,16 @@ Wat iemand zegt, staat op een uitspraakkaart (`uitspraak`) in compositie `kaartj
 | `citaat` | Letterlijke woorden van een persoon, nagelezen in clip, transcript of artikel | Rood aanhalingsteken, vette letter, portret |
 | `standpunt` | Wat een persoon vindt, in onze woorden | Blauwe lijn, In our words, geen aanhalingstekens |
 | `instantie` | Een leger, ministerie, dienst of organisatie | Blauwe lijn, vlag of letters in plaats van een gezicht |
+| `persoon` | Wie iemand is, zonder uitspraak. Voor een hoofdpersoon die de kijker niet kent | Portret, naam en functie, verder niets |
 
 - **Eén tegelijk.** Meer partijen komen na elkaar op dezelfde plek, of alleen de belangrijkste krijgt een kaart en de stem doet de rest. Meer dan twee per bericht is te veel.
 - **Spreekt iemand zelf, dan is de clip genoeg.** De kaart is weg vóór hij begint. Een kaart kan hem wel aankondigen.
 - **Iedere kant krijgt gewicht.** Krijgt de een een kaart, laat de ander dan ook zien, met een kaart, een clip of een handeling op de kaart. Gebruik voor twee partijen dezelfde vorm.
 - **Zet geen twee cijfers tegenover elkaar die iets anders meten**, zoals doden en schendingen.
 - `tekst` is één gedachte in hooguit drie regels, zonder hoofdletters als nadruk. Kort een citaat alleen in als de betekenis blijft.
+- **De goedgekeurde kaart is die van Trump in MVP 6.2 en 6.3**: wit, zwarte letter, rood aanhalingsteken, vrijstaand portret, naam, functie en bron. Kies die vorm zodra je letterlijke woorden en een bruikbaar portret hebt.
+- `via` staat bij een instantie die zelf niets publiceerde, zoals `Via US media, citing officials`. Vind je alleen een samenvatting, maak er dan `standpunt` van en geen `citaat`.
+- Controleer van een portret of het die persoon is, met naam in het onderschrift of de titel van de clip. `persoon` gebruik je hooguit één keer per film en niet als de clip zijn naam en functie al toont.
 - `portret` is `vrijstaand` als de uitknip schoon is, dat is de eerste keuze. Anders `rond`. Neem het portret uit een clip die al in de film zit: `beeld.py kandidaat --soort foto`, daarna `beeld.py vrijstaand`, en bekijk de randen. Bron en toestemming liggen dan vast zoals bij elk beeld.
 - Laat de kaart staan tot hij gelezen is en niet langer. Kies `plek` zo dat hij niets op de kaart bedekt dat nu telt.
 

@@ -1,6 +1,6 @@
 # Het verhaaltemplate
 
-De vorm van elke nieuwe aflevering, `"werkwijze": 3`. Wat je kiest en wat eerlijk is, staat in `docs/regie.md`. Bekijk `afleveringen/proef-verhaal.json` als werkend voorbeeld.
+De vorm van elke nieuwe aflevering, `"werkwijze": 3`. Wat je kiest en wat eerlijk is, staat in `docs/regie.md`. Het werkende voorbeeld is `afleveringen/2027-01-01-wereldweek-mvp6-3.json`. Losse goede scènes staan in `docs/voorbeelden.md`.
 
 ## Waar het vandaan komt
 
@@ -20,8 +20,8 @@ De gebruiker koos vier reels van DeSanta News als voorbeeld voor tempo en vertel
 
 1. **Verdeel het bericht in stappen.** Meestal drie: wat gebeurde er, wat volgde erop, en wat betekent of wat is nog onzeker.
 2. **Zet per stap een werkwoord om in een handeling.** Bombarderen wordt een raket die inslaat. Oppakken wordt politie die de plek omsingelt. Ronselen wordt een lijn vanaf een telefoon.
-3. **Laat het gevolg staan.** Rook blijft hangen, politie blijft rijden, de vlag blijft liggen. De volgende stap bouwt daarop door. Zo ziet de kijker oorzaak en gevolg in één toneel.
-4. **Stapel twee tot vier lagen.** Een hoofdhandeling, een omgeving die leeft, en een teken of naam. Er is één ding tegelijk waar de blik heen gaat.
+3. **Laat het gevolg staan zolang het verhaal erop doorbouwt.** Rook blijft hangen, een weg blijft dicht. Gaat de zin over iets anders, haal het dan weg met `tot`.
+4. **Eén hoofdhandeling per stap**, met hooguit twee dingen die haar helpen begrijpen, zoals de plek en een lijn. Zie Eén ding tegelijk in `docs/visual-direction.md`.
 5. **Beweeg de camera mee met het verhaal.** Dichtbij voor de gebeurtenis, uitzoomen voor wie erbij betrokken is, door naar de volgende plek.
 
 | Zin | Op de kaart |
@@ -69,9 +69,9 @@ Een kijker moet voelen dat dit een aflevering van de serie is, dat een verhaal a
 
 | Deel | Wat je ziet en hoort | Duur | In het bestand |
 | --- | --- | --- | --- |
-| Intro | **Bij de weekaflevering vanaf formaat 3 de draaiende wereldbol met de serietitel, zie De opening in `docs/visual-direction.md`.** Formaat 2 had de directe opening. Anders: de serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | Weekaflevering 1,7 seconde (`aanloop`), daarna een vlucht van 1,4 seconde | `intro` |
-| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera naar de nieuwe plek, vanaf formaat 3 met een `soort` die bij de afstand past. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | Weekaflevering een halve seconde rust en 1,5 tot 2 seconden vlucht, vanzelf uit de afstand | `wissel` bij elk bericht |
-| Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Weekaflevering 3 tot 4,5 seconden | `outro` en `volg` |
+| Intro | **Bij de weekaflevering vanaf formaat 3 de draaiende wereldbol met de serietitel, zie De opening in `docs/visual-direction.md`.** Formaat 2 had de directe opening. Anders: de serietitel in twee regels staat achter de horizon van een draaiende bol. De stem zegt de serienaam. Dan duikt de camera naar het eerste bericht en schuift de aarde voor de titel | Weekaflevering: de tijden staan onder De opening in `docs/visual-direction.md` | `intro` |
+| Wissel | De stem maakt de zin af en het beeld blijft staan. Dan doven alle namen en beelden en vliegt de camera naar de nieuwe plek, vanaf formaat 3 met een `soort` die bij de afstand past. Een balk toont het hoeveelste verhaal het is, met de plek in rood en een korte kop. Pas daarna begint de stem | Weekaflevering een halve seconde rust en 1,2 tot 2,1 seconden vlucht, vanzelf uit de soort en de afstand | `wissel` bij elk bericht |
+| Outro | De laatste gedachte is af. De bol komt terug in de stand van de intro en de serietitel komt erachter omhoog. De stem sluit af, en op Follow komt de volgknop met de regel over de bronnen | Weekaflevering 3 tot 5 seconden, tot ORBIT is uitgeklonken | `outro` en `volg` |
 
 - **De getallen van de weekaflevering** staan in `config/format.json`. De camera komt daar altijd aan als de stem begint, wat je ook als `duur` bij de eerste stand invult. Een andere aflevering gebruikt `aanloop` 2, `uitloop` 1.3 en een vlucht van 1,5 seconde of meer.
 - **Verdeel de duur naar het verhaal.** Vul `vlucht` zelf in als de omschakeling groter is, zoals van de Stille Oceaan naar een man in Oekraïne. Kies `rust` langer na een zwaar beeld. Onder 1,5 seconde is de kop niet te lezen.
@@ -86,8 +86,8 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 - Engels, in de woorden die een 14-jarige met schoolengels begrijpt. Schrijf grote getallen in cijfers en zet in `uitspraak` van die zin hoe ze klinken, zoals `"350": "three hundred fifty"`. Getallen vanaf tien zet de ondertitel zelf in cijfers, en getallen, namen, datums en ontkenningen houdt hij bij elkaar, zie Ondertitel in `docs/regie.md`.
 - Schrijf voor iemand die het nieuws niet volgde. Elk bericht zegt wat er gebeurde, wie het zijn en waarom het ertoe doet, met één gedachte om te onthouden. Noem je een groep zoals de Houthi's, zeg dan in dezelfde of de volgende zin wie dat zijn
-- 185 tot 205 woorden voor zes berichten, tot 45 woorden voor het grootste en 25 tot 40 voor de andere. De vier berichten van de weekaflevering krijgen samen ongeveer 150 tot 180 woorden van de nieuwslezer, 35 tot 55 per stuk, met uitspraken van betrokkenen er los bij. Films met 152 tot 178 woorden duurden 85 tot 90 seconden, die met 213 en 217 duurden 100 en 104. Het aantal per bericht volgt uit het tijdsbudget, zie Duur in `docs/format.md`. De landen en partijen horen daarbij, zie Te volgen zonder beeld in `docs/editorial.md`.
-- Eén tot drie korte zinnen per bericht, en in de weekaflevering vier tot zes. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
+- De vier berichten van de weekaflevering krijgen samen ongeveer 150 tot 180 woorden van de nieuwslezer, 35 tot 55 per stuk, met uitspraken van betrokkenen er los bij. Films met 152 tot 178 woorden duurden 85 tot 90 seconden, die met 213 en 217 duurden 100 en 104. Het aantal per bericht volgt uit het tijdsbudget, zie Duur in `docs/format.md`. De landen en partijen horen daarbij, zie Te volgen zonder beeld in `docs/editorial.md`.
+- Vier tot zes korte zinnen per bericht. Begin met wie en een sterk werkwoord. Daarna het gevolg of de reactie, en tot slot wat nog niet vaststaat.
 - Verbind berichten waar dat klopt, met And of The same group. Verzin geen verband.
 - Is iets niet bewezen, dan zegt de zin wie het beweert. Investigators say, allegedly, as a suspect.
 
@@ -103,7 +103,7 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Patrouille, dreiging, zoektocht | Rondjes boven of om een plek | `eenheden` met `cirkel` |
 | Verkeer, handel, vlucht, geldstroom | Doorlopende rij van A naar B | `eenheden` met `stroom` |
 | Een aantal dat je moet voelen | Rijen die één voor één verschijnen | `eenheden` met `opstelling` |
-| Protest, feest, publiek | Een clip of foto van de echte menigte, met op de kaart een puls op de plek | `vensters` met `zone` |
+| Protest, feest, publiek | Een clip of foto van de echte menigte, met op de kaart de plek | visual `video` of `foto` |
 | Raket-, drone- of luchtaanval | Vluchtbaan met inslag op het woord, zo nodig met `onderschept` | `aanval` |
 | Ontploffing of brand | Vuurbal, schokgolf en rook die blijft | `knal` |
 | Telefoontje, besluit, steun, ronselen, ruzie | Lichtboog, die kan breken met `breekBij`. Met `recht` volgt hij de grond, voor een gevlogen route | `boog` |

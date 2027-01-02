@@ -1,6 +1,6 @@
 # Redactie van de internationale weekaflevering
 
-Hoe het nieuws gekozen, gecontroleerd en verteld wordt in **The World This Week**. Dit is de standaard zodra de gebruiker om een internationale weekaflevering of om wereldnieuws vraagt. Naam, duur, opbouw en oplevering staan in `docs/format.md`. De smaak en de keuze van beeld staan in `docs/regie.md`, het vertellen met de kaart in `docs/verhaal.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
+Hoe het nieuws gekozen, gecontroleerd en verteld wordt in **The World This Week**. Naam, duur, opbouw en oplevering staan in `docs/format.md`. De smaak en de keuze van beeld staan in `docs/regie.md`, het vertellen met de kaart in `docs/verhaal.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
 
 ## Het kanaal
 
@@ -27,6 +27,7 @@ Wie de afgelopen zeven dagen geen nieuws zag, weet na anderhalve minuut wat er i
 De nieuwswaarde bepaalt wat we vertellen. Het beeld bepaalt hoe. Kies nooit een klein bericht omdat er spectaculair beeld van is, omdat er een mooie kaart bij past of omdat een vorm nog niet is gebruikt. Belangrijk nieuws dat lastig in beeld te brengen is, vraagt om een betere vorm en niet om ander nieuws.
 
 1. **Verzamel breed.** Lees de voorpagina's en feeds van minstens zes redacties in verschillende werelddelen, en daarnaast UN News en de officiële bronnen. Feeds tonen vooral de laatste twee dagen. Zoek daarom ook elke eerdere dag van de week apart op.
+   Voorpagina's leiden vanzelf naar oorlog en politiek. Zoek daarom ook apart naar economie en koopkracht, technologie en AI, wetenschap en ruimtevaart, klimaat, natuur en weer, gezondheid, misdaad, onderwijs en sociale media, sport, cultuur, en opvallend of goed nieuws. Zet van elk soort dat iets groots opleverde minstens één kandidaat op de longlist.
 2. **Voeg samen.** Alle artikelen over dezelfde gebeurtenis zijn één kandidaat.
 3. **Maak een longlist** van 15 tot 20 kandidaten in `redactie/<naam>-longlist.json`. De velden staan in `src/ranglijst.ts`. Kijk daarna welk werelddeel ontbreekt en zoek daar gericht verder.
 4. **Geef cijfers** van 1 tot en met 10 op de zes onderdelen hieronder. Het zijn inschattingen die de keuze navolgbaar maken.
@@ -42,10 +43,26 @@ De nieuwswaarde bepaalt wat we vertellen. Het beeld bepaalt hoe. Kies nooit een 
 | Publiek | 10% | Is het voor kijkers in veel landen van belang? |
 
 - Er is geen verplichte verdeling over landen of onderwerpen. Drie oorlogen kan, twee keer dezelfde ontwikkeling niet.
+- **Prominentie is gemeten of ingeschat, en dat schrijf je erbij.** Tel je koppen, noem dan welke redacties en op welk moment, zoals `bij 4 van de 7 gelezen voorpagina's op 1 januari`. Het is nooit een meting van alle media. De andere vijf cijfers zijn altijd een inschatting.
 - Een lopende oorlog of crisis doet mee als er deze week iets is veranderd. Vertel dan die verandering.
 - Prominentie alleen is niet genoeg. Een grote ramp met weinig koppen kan door de impact toch hoog eindigen. Zeg dat er dan bij.
 - Een onderwerp uit een eerdere aflevering mag terugkomen als de ontwikkeling groot genoeg is. Zie Controle op herhaling.
 - De render stopt, en het overzicht meldt het eerder, als de ranglijst ontbreekt, als de keuze niet klopt met de berichten of als een bericht maar één onafhankelijke bron heeft.
+
+## De samenstelling
+
+Kijk na de ranglijst en vóór de definitieve keuze naar de vier als geheel. De gebruiker wil geen wekelijks oorlogsoverzicht, en ook geen klein nieuws om af te wisselen. Beantwoord in `redactie/<naam>.md` onder `## De samenstelling`, elk in één regel:
+
+1. Staan de vier belangrijkste ontwikkelingen van de week erin?
+2. Welke werelddelen komen aan bod, en welk ontbreekt?
+3. Welke soorten onderwerp zijn het?
+4. Gaan er twee over hetzelfde conflict? Kunnen ze één bericht worden?
+5. Welk groot nieuws buiten oorlog en politiek viel af, en waarom?
+6. Waarom raakt dit iemand van 14 tot en met 20 jaar?
+7. Liggen de vierde en vijfde plek dicht bij elkaar, zeg binnen een halve punt? Dan mag de kandidaat voorgaan die de film gevarieerder maakt. Zet de reden in `afwijking`.
+8. Kun je deze vier aan een andere redactie uitleggen?
+
+Vier conflicten mag als dat de week was. Beeld en kaart tellen ook hier niet mee. De longlist en deze antwoorden horen bij de oplevering.
 
 ## Controle op herhaling
 
@@ -85,17 +102,34 @@ Een oorlog mag weken achter elkaar terugkomen als het nieuws dat vraagt. Kies no
 
 Twee percentages die toevallig gelijk zijn, bevestigen elkaar niet.
 
+Bij een percentage staat erbij waarvan het een deel is, in de stem of in beeld.
+
+**Bij volgorde en oorzaak.** Zet per bericht de datums op een rij. Een eerder voorval illustreert nooit een later. Twee dingen na elkaar klinken als oorzaak en gevolg, in de tekst en in de montage. Staat het verband niet vast, geef ze dan elk hun eigen datum of partij, of laat er een weg. In MVP 6.2 stond een protest in Beiroet direct na een aanval, terwijl de ruzie in Libanon al langer liep.
+
+**Bij een vertaalde uitspraak.** Leg vier dingen vast: de woorden in de eigen taal (`letterlijk`), onze vertaling, wat eraan vooraf ging (`context`) en welke woorden onzeker zijn. Zet in de redactie wie de vertaling nakeek. Was dat geen moedertaalspreker, meld dat dan bij de oplevering.
+
+**Bij beeld als bewijs.** De vragen per clip staan onder Klopt het beeld in `docs/video-first.md`.
+
 **Bij satellietbeeld en eigen metingen.**
 
 - Een beeld van vóór de gebeurtenis toont alleen de plek. Gebruik het effect `satelliet` met de opnamedatum en zet `before` in de titel.
 - Meet je zelf een gebied, doe dat dan nog eens met een ander kader. Blijft de verhouding gelijk, dan mag je haar noemen, met `roughly` als ze niet precies uitkomt.
 - Een geclaimd gebied is geen landsgrens en een eigen omtrek krijgt een label.
 
-## Eén verhaallijn per bericht
+## Eén boodschap per bericht
 
-Een kijker van 14 jaar hoort het één keer. Daarna moet hij kunnen zeggen wat er gebeurde, waar, waarom het telt en wat het gevolg kan zijn.
+Een kijker van 14 jaar hoort het één keer. Daarna moet hij het bericht in één zin kunnen navertellen. **Schrijf die zin eerst op**, vóór het script en vóór het visuele plan. Dat is de boodschap. Zoek hem met deze vragen.
 
-- Schrijf die vier antwoorden eerst op. Wat daar niet in past, gaat eruit, ook als het klopt.
+1. Wat is het nieuws, en wat veranderde er deze week echt?
+2. Wat moet de kijker onthouden, en waarom telt het?
+3. Welke achtergrond is nodig om dat te snappen? Hooguit twee dingen.
+4. Welke ontwikkelingen horen er echt bij, en waarom?
+5. Wat klopt wel, maar leidt af? Dat gaat eruit. Verdient het uitleg, noteer het dan als onderwerp voor een explainer.
+
+Vaak werkt gebeurtenis, context, gevolg, reactie of onzekerheid, en wat het betekent. Dat is een hulpmiddel en geen vast stramien.
+
+- **Losse feiten over hetzelfde land zijn nog geen verhaal.** Zegt een bericht twee dingen, dan zegt de tekst waarom ze bij elkaar horen. In MVP 6.2 ging Iran in 26 seconden over aanvallen, een school, zeemijnen, olie en overleg, en was de lijn moeilijk te volgen. In MVP 6.3 is het één lijn: er dreigt een aanval, dit staat er op het spel, en zondag wordt er gepraat.
+- **De kop is een belofte.** Stelt `wissel.kop` een vraag, dan geeft het bericht het antwoord, of het zegt dat niemand het weet.
 - Hooguit twee namen en twee getallen in één bericht, en alleen de landen die nodig zijn. Een land of partij waar het om gaat, laat je nooit weg.
 - Eén oorzaak of gevolg per zin. Leg een politiek begrip uit of laat het weg.
 - Eindig op het belangrijkste en niet op een bijzaak.
@@ -160,9 +194,9 @@ Een satellietvergelijking mag alleen met twee opnamen van dezelfde bron en hetze
 
 Maak eerst het visuele plan uit `docs/visual-direction.md` en daarna per bericht één storyboard, voordat de tekst vaststaat, in `redactie/<naam>.md`.
 
-1. Wat is er deze week veranderd, in één zin?
-2. Wat onthoudt de kijker?
-3. Welk echt bewegend beeld is er, en hoe groot moet het staan? Zie `docs/video-first.md` en `docs/visual-direction.md`
+1. Wat is de boodschap, en draagt elke zin eraan bij?
+2. Waar is het menselijke moment, en krijgt het genoeg tijd?
+3. Welk echt bewegend beeld is er? Zie `docs/video-first.md`
 4. Waar is het, en welke plekken moet je zien?
 5. Wat vertelt de kaart, op welk niveau en met welk voorwerp, wat de visual en wat alleen de stem?
 6. Op welk woord valt de onthulling?
@@ -196,6 +230,7 @@ De kern van elk bericht moet overkomen met alleen geluid én met alleen beeld en
 6. Mist er iets dat alleen op de kaart of in beeld staat?
 7. Is het te volgen zonder voorkennis?
 8. Is bij elk `the war`, `the country`, `both sides`, `here` en `they` al gezegd wat het is?
+9. Vertel elk bericht in één zin na. Is dat de boodschap, en is de vraag uit de kop beantwoord?
 
 Het is een toets op de tekst. Hoe de stem klinkt, hoor je er niet mee, dus zeg dat bij de oplevering.
 
@@ -226,13 +261,15 @@ Een film kan technisch kloppen en toch iets verkeerds vertellen. Bekijk daarom d
 8. Is elk citaat letterlijk en is de vertaling door iemand nagekeken?
 9. Welk verband leest de kijker in twee beelden na elkaar, en klopt dat?
 10. Staat er een oorzaak waar alleen een samenhang is gevonden?
-11. Kloppen routes en plekken, en is een schets als schets te herkennen?
+11. Kloppen routes en plekken, en is een schets als schets te herkennen? Kan iemand een bewering, een plan, een mogelijkheid of een voorbeeldaantal voor een feit houden? Een aangekondigde reis is nog niet gemaakt en een mogelijk bereik is geen vlucht
 12. Is een eigen berekening als eigen werk te herkennen?
 13. Welk tegenbewijs of welk ander standpunt is weggelaten, en verandert dat het verhaal?
 14. Zijn volgorde en tijd in de zin juist? Let op `then`, `after` en `now`.
 15. Wie zegt de stem dat iets heeft afgesproken, en hebben ze dat allebei gedaan?
 16. Hoort elk cijfer bij de plaats, de periode en de eenheid die de bron noemt?
 17. Reageren twee partijen die elkaar tegenspreken op dezelfde gebeurtenis en dezelfde periode?
+18. Toont elk beeld echt deze gebeurtenis, op deze plek en in deze week? Zie Klopt het beeld in `docs/video-first.md`
+19. Staat elke naam op de kaart bij zijn eigen land of plek?
 
 Kon je iets niet nakijken, schrijf dan op wat en waarom. Een zoekresultaat, een samenvatting of een pagina die niet opende is geen controle.
 

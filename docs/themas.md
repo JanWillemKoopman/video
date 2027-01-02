@@ -58,14 +58,14 @@ Schrijf nooit `theme === 'NOS'` in gedeelde code. Is er een verschil nodig, geef
 | Wanneer een land kleur krijgt | `nadruk.ts` |
 | Welke namen op de kaart staan en waar | `labels.ts` |
 | Plaats, letter, kleur en schaduw van de visuals | `visualstijl` in `tokens.ts` |
-| De 36 visuals zelf | `src/visuals/`, zie `docs/visuals.md` |
+| De 37 visuals zelf | `src/visuals/`, zie `docs/visuals.md` |
 | Tekening van lijnen, zones, gebouwen, stempels en materialen | `objecten.ts` |
 | Ondertitel, kop bij de wissel, serietitel, outro en volgknop | `Lagen.tsx` |
 | De vectorkaart zelf | `Kaart.tsx` en `scripts/atlas.py` |
 
 ### Vaste keuzes van NOS
 
-- **De kaart vult altijd het hele scherm.** Een visual ligt er los bovenop, met kaart aan alle kanten. Links en rechts blijft minstens vijf procent vrij en een visual is hooguit een derde van de hoogte.
+- **De kaart vult altijd het hele scherm.** Een visual ligt er los bovenop, met kaart aan alle kanten. Links en rechts blijft minstens vijf procent vrij en een visual is hooguit een derde van de hoogte, een staand nieuwsvenster hooguit 42 procent.
 - **De ondertitel staat onder de visual** en verspringt nooit, ook niet als er alleen kaart is.
 - **Eén visual tegelijk.** De vorige is weg voordat de volgende komt.
 - **Rood is het onderwerp**, geen schuld. Het eerste land van een bericht is rood, een tweede blauwgrijs en de Europese Unie lichtblauw. Twee landen die samen bij de Unie worden gevierd zijn allebei rood. Van dichtbij wordt de tint lichter.

@@ -1,6 +1,6 @@
 # Regie
 
-Dit bestand helpt kiezen en bewaakt wat eerlijk is. De vorm, het ritme en de animaties staan in `docs/verhaal.md`, het format en de beeldrechten in `CLAUDE.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
+Dit bestand helpt kiezen en bewaakt wat eerlijk is. De vorm en de animaties staan in `docs/verhaal.md`, de visuele regie in `docs/visual-direction.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
 
 ## Voor wie en hoe het voelt
 
@@ -8,7 +8,7 @@ Iemand van 14 tot en met 20 jaar scrolt langs en blijft hangen. De film heeft de
 
 - **Zoek de ontwikkeling.** Een bekende naam of een heftig onderwerp is niet genoeg. Wat besloot iemand, wat veranderde er daarna en wie merkt dat?
 - **Twee seconden.** Een 16-jarige die het onderwerp niet volgt, wil dan al weten hoe het zit.
-- **Wissel het gevoel af.** Verbazing, spanning, herkenning, plezier en nieuwsgierigheid. Zes keer hetzelfde gevoel maakt zes berichten tot één.
+- **Wissel het gevoel af.** Verbazing, spanning, herkenning, plezier en nieuwsgierigheid. Steeds hetzelfde gevoel maakt alle berichten tot één.
 
 ## Eerlijk animeren
 
@@ -38,11 +38,11 @@ De kaart speelt het nieuws na op de echte plek. Hoe spannender dat eruitziet, ho
 
 Er kijken ook minderjarigen. Bij oorlog, geweld, verslaving en slachtoffers is de verteller direct en menselijk. De ernst komt uit de feiten en de gevolgen. Kies informatief beeld zonder gruwelijke details, maak geweld en drugs nooit stoer en houd herkenbare privépersonen buiten beeld. Een gerucht over een relatie heet onbevestigd totdat een betrouwbare bron het bevestigt.
 
-## De zes berichten als één aflevering
+## De berichten als één aflevering
 
-- **De opening** is het bericht met de sterkste combinatie van nieuwswaarde, eerste zin en eerste beeld. Alleen groot nieuws met een zwak beeld opent niet vanzelf.
-- **Wissel af.** Zes keer explosies wordt één grijze massa. Zet iets lichts of verrassends tussen zwaar nieuws en eindig met iets waar de kijker wat aan heeft of blij van wordt.
-- **De tijd volgt de inhoud.** In een aflevering met zes berichten mag het grootste zestien seconden duren en kan een kleine in acht. De weekaflevering verdeelt haar tijd vooraf met een budget per bericht, zie Duur in `docs/format.md`.
+- **De opening** van de weekaflevering is het belangrijkste nieuws. De eerste zin en het eerste beeld zoek je daarbij.
+- **Wissel af.** Vier keer explosies wordt één grijze massa. Zet geen twee berichten met dezelfde toon en dezelfde kaart achter elkaar, en eindig bij voorkeur met iets menselijks of hoopvols als het nieuws dat heeft.
+- **De tijd volgt de inhoud**, met een budget per bericht, zie Duur in `docs/format.md`.
 
 ## Vlaggen over landen
 
@@ -117,17 +117,19 @@ De stijl en het meelopen met de stem liggen vast. Vanaf versie 9 van het format 
 
 ## Controlevragen
 
-De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze negen vragen aan de hand van de echte film.
+De eindredacteur doet eerst de twee toetsen en de journalistieke eindcontrole uit `docs/editorial.md` en beantwoordt daarna deze twaalf vragen aan de hand van de echte film.
 
 1. Staat de wereldbol er meteen, zonder venster, en weet je na drie seconden waar het is en wat er gebeurde?
 2. Kun je elk bericht navertellen met het geluid uit en de ondertitels afgedekt?
 3. Bouwt elke stap op de kaart voort op de vorige, en blijft het gevolg zichtbaar?
 4. Heeft elk bericht echt nieuwsbeeld op een passende maat, en is er buiten een bewust stil moment nergens langer dan een seconde niets in beweging?
 5. Kloppen de aantallen, bronbeelden, voorbehouden, labels en beeldstatus?
-6. Zijn de zes berichten onderling echt anders en wisselt het gevoel?
+6. Zijn de berichten onderling echt anders en wisselt het gevoel?
 7. Welke passage zou een kijker overslaan? Kort die in of verbeter de regie.
 8. Legt de kaart in elk bericht minstens één keer zelf iets uit? Zie `docs/visual-direction.md`.
-
 9. Weet je op elk moment meteen waar je moet kijken, en is er nergens een voorwerp, label of kaart die groter is of langer blijft dan nodig?
+10. Kun je elk bericht in één zin navertellen, en is dat de boodschap uit de redactie?
+11. Staat er ergens te lang hetzelfde beeld, en krijgt het menselijke moment de tijd om te landen?
+12. Klinkt er genoeg van de wereld zelf, of hoor je alleen de nieuwslezer?
 
 Kijk daarnaast of namen, stempels en voorwerpen elkaar niet bedekken en of alles vrij blijft van de knoppen van Reels en TikTok.

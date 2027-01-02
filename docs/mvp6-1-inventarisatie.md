@@ -1,5 +1,7 @@
 # Inventarisatie voor MVP 6.1
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 Gemaakt op 1 januari 2027, vóór de regie van MVP 6.1. De tellingen komen uit de 27 nieuwsafleveringen in `afleveringen/`, zonder MVP 6.1 zelf. Veel daarvan zijn versies van dezelfde week, dus het aantal films zegt meer over gewoonte dan over afwisseling. Dit is een momentopname. De levende lijst staat in `docs/kaartobjecten.md`.
 
 ## Het oordeel

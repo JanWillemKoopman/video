@@ -29,32 +29,32 @@ GitHub bewaart de bestanden 30 dagen. Daarna kun je dezelfde aflevering opnieuw 
 
 ## 3. Een nieuwe aflevering maken
 
-Een nieuwe aflevering is in het Engels, heeft zes berichten en duurt hooguit 75 seconden. Ze opent met de serietitel, vliegt tussen de berichten over de wereldbol en sluit met de serietitel en een volgknop. De internationale weekaflevering The World This Week heeft er vier, duurt ongeveer 88 tot 90 seconden en gaat over het grootste wereldnieuws. Zeg alleen dat je een nieuwe internationale weekaflevering wilt, de rest ligt vast in [docs/format.md](docs/format.md). Hoe dat gekozen wordt, staat in [docs/editorial.md](docs/editorial.md). De kaart speelt elk bericht na en er staat altijd een tweede beeld bij. Hoe dat werkt, staat in [docs/verhaal.md](docs/verhaal.md). Open deze repository in Claude Code en typ een van deze regels.
+Open deze repository in Claude Code en typ deze zin. Meer is niet nodig.
 
 ```text
-/nieuwe-aflevering internationale weekaflevering
+Maak een nieuwe aflevering van The World This Week.
 ```
+
+Je krijgt vier berichten met het belangrijkste wereldnieuws van de afgelopen zeven dagen, in het Engels, in ongeveer 88 tot 90 seconden. Claude beoordeelt eerst 15 tot 20 gebeurtenissen op nieuwswaarde, bedenkt per bericht één boodschap en wat de kaart laat zien, en zoekt daarna pas beeld. Daarna volgen tekst, stem, montage, controle en een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen. Alle vaste keuzes staan op een rij in [docs/productieformat-the-world-this-week.md](docs/productieformat-the-world-this-week.md).
+
+Een eerdere week kan ook, met de laatste dag erbij.
 
 ```text
-/nieuwe-aflevering vandaag
+Maak een nieuwe aflevering van The World This Week over de week tot en met 10 januari 2027.
 ```
+
+**Nederland in 60 seconden** is het oudere format met zes berichten in hooguit 75 seconden, over Nederlands nieuws of over één dag.
 
 ```text
-/nieuwe-aflevering deze week
+/nieuwe-aflevering Nederlands nieuws van vandaag
 ```
-
-```text
-/nieuwe-aflevering 30 december 2026 tot en met 5 januari 2027
-```
-
-Vandaag kijkt naar de afgelopen 24 uur, deze week naar zeven dagen en een eigen periode wordt precies gevolgd. Bij de internationale weekaflevering beoordeelt Claude eerst 15 tot 20 gebeurtenissen op nieuwswaarde en zoekt daarna pas beeld. Anders verzamelt Claude circa negen kandidaten met hun beeld en kiest er zes. Daarna volgt dezelfde weg. Claude schrijft tekst en kaartverhaal, maakt de stem en rendert een conceptversie. In het beeldverslag staat voor welke beelden jij nog toestemming moet vragen.
 
 ### Met je eigen artikelen
 
-Zet links achter de opdracht, plak de tekst van een artikel of stuur een bijlage mee. Claude vult aan tot zes berichten.
+Zet links achter de opdracht, plak de tekst van een artikel of stuur een bijlage mee. Claude vult aan tot het aantal van dat format, vier bij The World This Week.
 
 ```text
-/nieuwe-aflevering vandaag
+Maak een nieuwe aflevering van The World This Week.
 https://nos.nl/...
 https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 ```
@@ -62,7 +62,7 @@ https://www.nhnieuws.nl/... gebruik de clip vanaf 0:12
 - Wat je aanlevert, is gekozen. Schrijf er ter inspiratie of optioneel bij als Claude het mag laten vallen.
 - Zet er een invalshoek, foto, clip of tijdcode bij als je die wilt.
 - Schrijf erbij dat de volgorde vaststaat als dat zo is. Anders zet Claude het sterkste bericht vooraan.
-- Bij meer dan zes onderwerpen krijg je één korte vraag welke zes het worden.
+- Lever je meer onderwerpen aan dan er passen, dan krijg je één korte vraag welke het worden.
 - In de bronnenlijst staat per bericht of jij het koos of dat Claude het aanvulde.
 
 ### De stijl

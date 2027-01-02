@@ -1,5 +1,7 @@
 # Het basisformat vastgelegd, 30 december 2026
 
+> **Historisch**. Dit is een verslag of voorstel van toen en geen regel. Wat nu geldt, staat via `docs/productieformat-the-world-this-week.md`.
+
 De gebruiker keurde de montageproef goed en vroeg om het format vast te leggen vóór fase 2C. Dit verslag zegt wat er is veranderd en hoe het is getest. De regels zelf staan in `docs/format.md`. De film is `2026-12-30-wereldweek-v3`.
 
 ## De film naast de vorige montage
