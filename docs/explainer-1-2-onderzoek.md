@@ -56,4 +56,18 @@ Hetzelfde geldt voor `b3-a`. De clips staan niet in de repository, de namen en h
 
 ## Meting
 
-Volgt na de definitieve render van `b3-b`.
+| | `b3-a` | `b3-b` |
+| --- | --- | --- |
+| Duur | 27,3 s | 49,4 s |
+| Echt bewegend beeld, foto | 14,6 s en 1,6 s | 1,3 s |
+| Kaart en bol | 7,4 s | 4,3 s |
+| Getekende 3D | 3,8 s | 43,8 s |
+| Rendertijd, met soms ander werk ernaast | 672 s | 1611 s |
+| Hoogste extra geheugen | 7,9 GB | 6,0 GB |
+| Luidheid en piek | -14,1 LUFS, -1,3 dBFS | -14,0 LUFS, -2,5 dBFS |
+
+Stijl B2 uit 1.1 kostte 10,9 seconden rekentijd per seconde film, B3 kost er 32,6.
+
+**Gecontroleerd:** `npm test` (220 van 220), de typecontrole, de 29 nieuwsafleveringen met dezelfde berekende uitkomsten als op main, verstaanbaarheid met spraakherkenning, mono, losse en opeenvolgende beelden, flikkering per beeld, en leesbaarheid op 540 en 360 beeldpunten breed. **Niet gecontroleerd:** afspelen op normale snelheid en luisteren.
+
+De explosieclip flitst vijf keer in ongeveer 1,6 seconde. Dat zit in de bron.
