@@ -1,0 +1,50 @@
+{
+ "naam": "proef-a2",
+ "duur": 10,
+ "stem": {
+  "bestand": "stem-proef-a",
+  "zinnen": [
+   {
+    "nr": 6,
+    "op": 0.35
+   },
+   {
+    "nr": 2,
+    "op": 2.85
+   }
+  ]
+ },
+ "nadruk": [
+  "Venezuela?",
+  "Caracas,"
+ ],
+ "beelden": [
+  {
+   "id": "a2-laguaira",
+   "bestand": "rookkolom-laguaira.mp4",
+   "van": 0.2,
+   "op": 6.9,
+   "tot": 8.5,
+   "db": -4,
+   "bron": "Video: X"
+  },
+  {
+   "id": "a2-maduro",
+   "bestand": "maduro-dea.mp4",
+   "van": 4.0,
+   "op": 8.5,
+   "tot": 10.0,
+   "x": 0.42,
+   "bron": "Video: White House, via NOS"
+  }
+ ],
+ "orbit": 0,
+ "effecten": [
+  {
+   "soort": "ruimte",
+   "op": 1.9,
+   "tot": 4.1,
+   "db": -7
+  }
+ ]
+}

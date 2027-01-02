@@ -1,0 +1,167 @@
+{
+ "naam": "proef-b",
+ "duur": 28.2,
+ "stem": {
+  "bestand": "stem-proef-b",
+  "zinnen": [
+   {
+    "nr": 0,
+    "op": 0.35
+   },
+   {
+    "nr": 1,
+    "op": 4.3
+   },
+   {
+    "nr": 2,
+    "op": 7.5
+   },
+   {
+    "nr": 3,
+    "op": 10.4
+   },
+   {
+    "nr": 4,
+    "op": 14.7
+   },
+   {
+    "nr": 5,
+    "op": 17.9
+   },
+   {
+    "nr": 6,
+    "op": 23.6
+   },
+   {
+    "nr": 7,
+    "op": 25.4
+   }
+  ]
+ },
+ "nadruk": [
+  "underground",
+  "hundred",
+  "seventeen",
+  "one.",
+  "tar.",
+  "money,",
+  "machines",
+  "experts.",
+  "another."
+ ],
+ "beelden": [
+  {
+   "id": "b-cabimas",
+   "bestand": "jaknikkers-cabimas.mp4",
+   "van": 0.6,
+   "op": 2.0,
+   "tot": 3.3,
+   "x": 0.868,
+   "y": 0,
+   "schaal": 1.24,
+   "bron": "Video: ZDF"
+  }
+ ],
+ "effecten": [
+  {
+   "soort": "ruimte",
+   "op": 0,
+   "tot": 1.9,
+   "db": -7
+  },
+  {
+   "soort": "veld",
+   "op": 3.3,
+   "tot": 5.8,
+   "db": -9
+  },
+  {
+   "soort": "pomp",
+   "op": 3.3,
+   "tot": 5.8,
+   "db": -7
+  },
+  {
+   "soort": "duik",
+   "op": 4.4,
+   "tot": 7.0,
+   "db": -4
+  },
+  {
+   "soort": "vaten",
+   "op": 5.4,
+   "tot": 7.0,
+   "db": -1
+  },
+  {
+   "soort": "cijfer",
+   "op": 7.85,
+   "db": -6
+  },
+  {
+   "soort": "duik",
+   "op": 9.3,
+   "tot": 11.6,
+   "db": -9
+  },
+  {
+   "soort": "veld",
+   "op": 10.4,
+   "tot": 15.0,
+   "db": -10
+  },
+  {
+   "soort": "vaten",
+   "op": 10.9,
+   "tot": 12.4,
+   "db": -2
+  },
+  {
+   "soort": "cijfer",
+   "op": 13.5,
+   "db": -6
+  },
+  {
+   "soort": "duik",
+   "op": 14.3,
+   "tot": 16.2,
+   "db": -7
+  },
+  {
+   "soort": "vloei",
+   "op": 16.0,
+   "tot": 18.2,
+   "db": -8
+  },
+  {
+   "soort": "veld",
+   "op": 18.4,
+   "tot": 28.2,
+   "db": -9
+  },
+  {
+   "soort": "pomp",
+   "op": 18.4,
+   "tot": 21.4,
+   "db": -7
+  },
+  {
+   "soort": "pompstil",
+   "op": 20.9,
+   "tot": 23.2,
+   "db": -3
+  },
+  {
+   "soort": "pomp",
+   "op": 23.4,
+   "tot": 26.0,
+   "db": -8
+  },
+  {
+   "soort": "pompstil",
+   "op": 25.5,
+   "tot": 28.0,
+   "db": -3
+  }
+ ]
+}

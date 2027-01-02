@@ -10,3 +10,6 @@ public/geo/geoeffecten-*/
 
 # Tijdelijke geobestanden van scripts/camerademo.ts, die ruimt ze zelf weer op
 public/geo/camerademo-*/
+
+# De geluidsmix van de proefscènes bevat geluid van nieuwsclips
+public/atelier/geluid/

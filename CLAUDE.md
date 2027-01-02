@@ -42,6 +42,7 @@ De kaart vertelt het verhaal, de video laat zien wat er echt gebeurt en de stem 
 | `docs/explainer-editorial.md` | Onderzoek, de centrale vraag, hardheid van beweringen, schrijven en de vier toetsen van een explainer |
 | `docs/explainer-regie.md` | De visuele regie van een explainer: de vorm per gedachte, opbouwen, camera, video en eerlijk tonen |
 | `docs/explainer-praktijktest-1.md` | De eerste film van The World Explained: de meting, de vier toetsen, wat nieuw en hergebruikt is, de bewijzen voor herbruikbaarheid en het oordeel |
+| `docs/explainer-1-1-proefscenes.md` | De twee proefscènes van Explainer 1.1 in 3D: opnieuw renderen, onderdelen, stijlkeuze, meting en creatieve lessen. Nog niet verplicht, de gebruiker beoordeelt eerst |
 | `docs/format.md` | Het vaste format van The World This Week: naam, duur, opbouw, vertelling, vaste oplevering en hoe je het verandert |
 | `docs/editorial.md` | De internationale weekaflevering: hoe het grootste wereldnieuws gekozen, gewogen en gecontroleerd wordt, en de acht punten voor het vergelijken van gegevens. Die laatste gelden voor elke aflevering |
 | `docs/verhaal.md` | De vorm van elke nieuwe aflevering: intro, wissel en outro, vertellen met de kaart, ritme, indeling, tekst en de bibliotheek met animaties |
@@ -174,6 +175,7 @@ Een regel staat op één plek. Pas hem daar aan en verwijs er vanuit de andere b
 - `public/geluid/` bevat de vaste geluidsaccenten, zelf opgewekt met `scripts/geluid.py`. `src/geluid.ts` bepaalt per accent het frame en het volume, `scripts/geluid.ts` mengt ze onder de stem. `proef-geluid` laat ze horen.
 - `scripts/voordracht.py` meet of de speelrichting in de stem terug te horen is. `scripts/kijkblad.py` zet de belangrijkste momenten uit de echte film op één blad.
 - `scripts/render.ts` rendert. `scripts/controle.py` controleert de film. `scripts/schermcontrole.py` hoort daarbij en beoordeelt wat er echt op het scherm stond, met de metingen van `src/Meting.tsx`. `scripts/beweging.py` wijst passages aan waarin alleen de ondertitel beweegt.
+- `src/atelier/` bevat de proefscènes van Explainer 1.1 in three.js, los van de afleveringen: de jaknikker, het opengesneden olieveld, de bol, het landschap en de montage per scène in `inhoud/`. `scripts/atelierbouw.py` mengt het geluid, `scripts/atelier.ts` rendert. Het nieuwsformat gebruikt hier niets van.
 - `tests/` bewaakt het format, de periodes en de omgang met toestemming.
 
 ## Opdrachten

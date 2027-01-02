@@ -173,14 +173,15 @@ Een eigen traject naast de nieuwsafleveringen. Het verandert niets aan MVP 6, MV
 | Stap | Onderwerp | Status |
 | --- | --- | --- |
 | Explainer 1.0 | Format, keuze tussen de formats, skill, opening `merk` en `vraag`, doorlopende kaart, slotkaart, vier toetsen en een eerste film | Gebouwd en getest met één film. Vijf andere onderwerpen zijn alleen tot en met het skelet getest |
-| Explainer 1.1 | Wat de gebruiker na de eerste film kiest | Gepland, niet vrijgegeven |
+| Explainer 1.1 | Twee proefscènes met filmische 3D, beeldvullend nieuwsbeeld en eigen geluid, zie `docs/explainer-1-1-proefscenes.md` | Gebouwd en getest op 2 januari 2027. Het oordeel van de gebruiker volgt nog, dus niets hiervan is al verplicht |
+| Explainer 1.2 | De hele Venezuela-explainer opnieuw in de gekozen stijl | Gepland, niet vrijgegeven |
 
 **Gemaakte keuzes.** Eén technische motor en twee sets redactieregels. Een hoofdstuk is een scène zonder vlucht. Hoe een verhaal is opgebouwd, is redactie en geen code. Opening `vraag` is de voorlopige standaard tot de gebruiker kiest.
 
 **Ideeën voor later, niet bouwen zonder vrijgave.**
 
 - Kaartvormen en grafieken die in elkaar overgaan, zoals een cirkel die een staaf wordt. Dat is fase 2C.4.
-- Een proces in lagen of doorsnede, voor onderwerpen als een tsunami of een chip. De kaart kan dat niet tekenen en `object` heeft maar één stilstaand voorwerp.
+- Een proces in lagen of doorsnede, voor onderwerpen als een tsunami of een chip. Voor olie bestaat dat sinds proefscène B in `src/atelier/`.
 - Een grafiek die over de grens van een hoofdstuk blijft staan, zoals de kaart dat al doet.
 - Een persoon, land of begrip dat één keer wordt voorgesteld en daarna dezelfde kleur en naam houdt.
 - Een kijktoets op een goedkope proeffilm vóór de definitieve render, want in praktijktest 1 kwam de beste kritiek pas daarna.
