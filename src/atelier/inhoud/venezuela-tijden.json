@@ -1,0 +1,1456 @@
+{
+ "naam": "venezuela",
+ "productie": {
+  "format": "explainer",
+  "waarom": "de gebruiker vroeg om de volledige Venezuela-explainer",
+  "opdracht": "Maak nu de volledige Explainer 1.3."
+ },
+ "vraag": "Why did the US attack Venezuela?",
+ "antwoord": "Officially to arrest Nicolás Maduro on drug charges. Trump himself also named oil and American power in the region. Which reason mattered most is disputed, even among experts.",
+ "aard": "gebeurtenis",
+ "lengte": 115,
+ "duur": 119,
+ "stem": {
+  "bestand": "stem-venezuela",
+  "zinnen": [
+   {
+    "nr": 0,
+    "op": 0.12
+   },
+   {
+    "nr": 1,
+    "op": 2.025
+   },
+   {
+    "nr": 2,
+    "op": 4.72
+   },
+   {
+    "nr": 3,
+    "op": 7.745
+   },
+   {
+    "nr": 4,
+    "op": 10.138
+   },
+   {
+    "nr": 5,
+    "op": 13.763
+   },
+   {
+    "nr": 6,
+    "op": 17.73
+   },
+   {
+    "nr": 7,
+    "op": 19.845
+   },
+   {
+    "nr": 8,
+    "op": 23.29
+   },
+   {
+    "nr": 9,
+    "op": 28.668
+   },
+   {
+    "nr": 10,
+    "op": 32.198
+   },
+   {
+    "nr": 11,
+    "op": 33.603
+   },
+   {
+    "nr": 12,
+    "op": 35.733
+   },
+   {
+    "nr": 13,
+    "op": 40.302
+   },
+   {
+    "nr": 14,
+    "op": 47.712
+   },
+   {
+    "nr": 15,
+    "op": 51.657
+   },
+   {
+    "nr": 16,
+    "op": 55.147
+   },
+   {
+    "nr": 17,
+    "op": 56.862
+   },
+   {
+    "nr": 18,
+    "op": 58.907
+   },
+   {
+    "nr": 19,
+    "op": 61.782
+   },
+   {
+    "nr": 20,
+    "op": 64.138
+   },
+   {
+    "nr": 21,
+    "op": 65.443
+   },
+   {
+    "nr": 22,
+    "op": 67.094
+   },
+   {
+    "nr": 23,
+    "op": 70.332
+   },
+   {
+    "nr": 24,
+    "op": 74.187
+   },
+   {
+    "nr": 25,
+    "op": 80.199
+   },
+   {
+    "nr": 26,
+    "op": 82.131
+   },
+   {
+    "nr": 27,
+    "op": 86.849
+   },
+   {
+    "nr": 28,
+    "op": 88.43
+   },
+   {
+    "nr": 29,
+    "op": 97.868
+   },
+   {
+    "nr": 30,
+    "op": 98.743
+   },
+   {
+    "nr": 31,
+    "op": 100.56
+   },
+   {
+    "nr": 32,
+    "op": 103.227
+   },
+   {
+    "nr": 33,
+    "op": 104.727
+   },
+   {
+    "nr": 34,
+    "op": 108.017
+   },
+   {
+    "nr": 35,
+    "op": 111.735
+   },
+   {
+    "nr": 36,
+    "op": 115.285
+   }
+  ]
+ },
+ "citaten": [
+  {
+   "tekst": "He was an indicted drug trafficker. He was arrested.",
+   "duur": 2.9,
+   "woorden": [
+    0,
+    0.04,
+    0.18,
+    0.38,
+    0.86,
+    1.34,
+    2,
+    2.22,
+    2.36
+   ],
+   "clip": "rubio.mp4",
+   "van": 2.32,
+   "wie": "Marco Rubio, 4 januari 2026",
+   "op": 25.468
+  },
+  {
+   "tekst": "We're going to take back the oil that, frankly, we should have taken back a long time ago.",
+   "duur": 4.07,
+   "woorden": [
+    0.05,
+    0.41,
+    0.47,
+    0.57,
+    0.71,
+    0.93,
+    1.09,
+    1.33,
+    1.55,
+    2.21,
+    2.43,
+    2.57,
+    2.71,
+    2.93,
+    3.15,
+    3.33,
+    3.45,
+    3.69
+   ],
+   "clip": "trump-olie-cbs.mp4",
+   "van": 2.79,
+   "wie": "Donald Trump, 3 januari 2026",
+   "op": 43.292
+  },
+  {
+   "tekst": "We will never be a colony again.",
+   "duur": 2.15,
+   "woorden": [
+    0,
+    0.25,
+    0.5,
+    0.8,
+    1.05,
+    1.3,
+    1.62
+   ],
+   "clip": "delcy.mp4",
+   "van": 4.14,
+   "vertaald": true,
+   "wie": "Delcy Rodríguez, 3 januari 2026",
+   "op": 77.699
+  },
+  {
+   "tekst": "American dominance in the Western Hemisphere will never be questioned again.",
+   "duur": 5.05,
+   "woorden": [
+    0,
+    0.5,
+    1.44,
+    1.74,
+    1.92,
+    2.3,
+    2.86,
+    3.8,
+    4.02,
+    4.22,
+    4.62
+   ],
+   "clip": "trump-macht.mp4",
+   "van": 1.1,
+   "wie": "Donald Trump, 3 januari 2026",
+   "op": 92.518
+  }
+ ],
+ "nadruk": [],
+ "accenten": [
+  0.845,
+  2.775,
+  3.775,
+  6.945,
+  10.662,
+  12.037,
+  14.663,
+  16.913,
+  17.088,
+  18.205,
+  18.905,
+  19.895,
+  20.27,
+  24.815,
+  31.368,
+  32.849,
+  33.879,
+  38.307,
+  39.333,
+  44.382,
+  48.812,
+  49.312,
+  53.082,
+  53.332,
+  57.987,
+  59.807,
+  60.131,
+  60.782,
+  62.358,
+  64.814,
+  66.269,
+  67.945,
+  69.369,
+  69.595,
+  72.882,
+  76.887,
+  81.161,
+  83.731,
+  83.956,
+  86.131,
+  87.625,
+  90.631,
+  98.168,
+  99.493,
+  102.072,
+  102.622,
+  105.702,
+  106.652,
+  109.417,
+  113.784,
+  27.828,
+  78.199,
+  78.999,
+  93.018
+ ],
+ "momenten": {
+  "duik": 7.525,
+  "stad": 10.887,
+  "plek1": 11.087,
+  "plek2": 11.337,
+  "plek3": 11.587,
+  "boog": 16.154,
+  "newyork": 17.338,
+  "papier": 28.538,
+  "stift1": 30.369,
+  "vnblad": 35.583,
+  "stift2": 38.207,
+  "trumpin": 40.627,
+  "vaten": 47.592,
+  "rood17": 48.712,
+  "groep2": 51.557,
+  "rood1": 53.032,
+  "samen": 54.947,
+  "veld": 57.412,
+  "lens": 57.787,
+  "omhoog": 58.857,
+  "geld": 59.757,
+  "machines": 60.081,
+  "vakmensen": 60.732,
+  "reeks": 61.632,
+  "ontslag": 62.258,
+  "torens": 64.664,
+  "sancties": 66.119,
+  "overzicht": 66.944,
+  "terug": 70.182,
+  "schim": 72.682,
+  "vloot": 81.981,
+  "schepen": 83.681,
+  "naarchina": 85.981,
+  "slotvraag": 97.718,
+  "sokkel1": 98.643,
+  "sokkel2": 101.922,
+  "sokkel3": 102.472,
+  "kenners": 104.527,
+  "bol": 114.535,
+  "merk": 114.935,
+  "volgknop": 116.385,
+  "gevolgd": 117.285,
+  "gevlogen": 13.663,
+  "kern1": 44.282,
+  "kern2": 92.968,
+  "kern3": 96.268,
+  "grondstof": 76.562
+ },
+ "hoofdstukken": [
+  {
+   "id": "haak",
+   "naam": "The question",
+   "op": 0,
+   "budget": 8,
+   "begrijpt": "Er is een officiële reden, maar er klopt iets niet"
+  },
+  {
+   "id": "aanval",
+   "naam": "What happened",
+   "op": 7.525,
+   "budget": 17,
+   "begrijpt": "Waar het is, wat er geraakt werd en wie het trof"
+  },
+  {
+   "id": "officieel",
+   "naam": "The official reason",
+   "op": 23.17,
+   "budget": 24,
+   "begrijpt": "De VS noemen het een arrestatie, en waarom dat niet alles verklaart"
+  },
+  {
+   "id": "olie",
+   "naam": "Oil",
+   "op": 47.562,
+   "budget": 32,
+   "begrijpt": "Veel olie in de grond is iets anders dan veel olie oppompen"
+  },
+  {
+   "id": "macht",
+   "naam": "Power",
+   "op": 80.049,
+   "budget": 16,
+   "begrijpt": "De olie ging vooral naar een rivaal van de VS"
+  },
+  {
+   "id": "antwoord",
+   "naam": "The answer",
+   "op": 97.718,
+   "budget": 17,
+   "begrijpt": "Wat vaststaat, wat Trump zelf zei en wat omstreden blijft"
+  },
+  {
+   "id": "merk",
+   "naam": "Outro",
+   "op": 114.535,
+   "budget": 5,
+   "begrijpt": "Van wie deze film is"
+  }
+ ],
+ "beelden": [
+  {
+   "id": "v-vuur",
+   "bestand": "vuur-rustig.mp4",
+   "van": 0.4,
+   "op": 0,
+   "tot": 1.9333333333333333,
+   "x": 0.5,
+   "bron": "Video: Euronews",
+   "db": -2,
+   "herkomst": {
+    "url": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "maker": "Onbekend, filmpje van een omstander, gepubliceerd door Euronews No Comment",
+    "tijdcode": "0:11,1 tot 0:14,0",
+    "opname": "3 januari 2026",
+    "plaats": "Venezuela, volgens het label Caracas. De plek is niet zelf bevestigd",
+    "toont": "Brand en rook na de aanval, in het donker",
+    "functie": "De gebeurtenis zelf, bij de vraag",
+    "zekerheid": "Dag bevestigd door het label van Euronews, plek niet",
+    "geluid": "Eigen geluid, stemmen van omstanders",
+    "toestemming": "nog te vragen"
+   },
+   "y": 1,
+   "zoom": [
+    1.17,
+    1.21
+   ]
+  },
+  {
+   "id": "v-maduro",
+   "bestand": "foto-maduro-frontaal.jpg",
+   "van": 0,
+   "op": 1.9333333333333333,
+   "tot": 4.633333333333334,
+   "x": 0.333,
+   "bron": "Photo: Reuters",
+   "y": 0,
+   "bronvlak": true,
+   "zoom": [
+    1,
+    1.09
+   ],
+   "herkomst": {
+    "url": "https://www.gulftoday.ae/news/2026/01/05/maduro-arrives-at-us-courthouse-to-face-drug-trafficking-charges",
+    "maker": "Reuters, fotograaf vermoedelijk Eduardo Munoz",
+    "tijdcode": "Foto",
+    "opname": "5 januari 2026",
+    "plaats": "Heliport in Manhattan, New York",
+    "toont": "Maduro geboeid tussen agenten",
+    "functie": "Wie er is opgepakt",
+    "zekerheid": "Persoon en dag zeker, fotograaf niet bevestigd",
+    "geluid": "Geen, het is een foto",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-trump1",
+   "bestand": "trump-olie-cbs.mp4",
+   "van": 0,
+   "op": 4.633333333333334,
+   "tot": 7.533333333333333,
+   "x": 0.5,
+   "bron": "Video: CBS News",
+   "herkomst": {
+    "url": "https://www.cbsnews.com/video/president-trump-speaks-after-venezuelan-president-nicolas-maduros-capture-special-report/",
+    "maker": "CBS News, waarschijnlijk poolbeeld",
+    "tijdcode": "1:12:38,5 tot 1:12:41",
+    "opname": "3 januari 2026",
+    "plaats": "Mar-a-Lago, Florida",
+    "toont": "Trump op de persconferentie",
+    "functie": "De tegenstelling met de officiële reden",
+    "zekerheid": "Zeker, gelijk aan het transcript",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   },
+   "y": 0,
+   "zoom": [
+    1.26,
+    1.3
+   ]
+  },
+  {
+   "id": "v-lacarlota",
+   "bestand": "lacarlota.mp4",
+   "van": 1,
+   "op": 12.566666666666666,
+   "tot": 13.666666666666666,
+   "x": 0.42,
+   "bron": "Video: Euronews",
+   "db": -4,
+   "herkomst": {
+    "url": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "maker": "Onbekend, gepubliceerd door Euronews No Comment",
+    "tijdcode": "0:46,6 tot 0:48,3",
+    "opname": "3 januari 2026",
+    "plaats": "Vliegbasis La Carlota in Caracas, volgens Euronews",
+    "toont": "Rook boven een verlicht vliegveld",
+    "functie": "De echte plek, direct na de kaart van dezelfde plek",
+    "zekerheid": "Dag en plaats volgens Euronews, niet zelf nagemeten",
+    "geluid": "Eigen omgevingsgeluid, geen spraak",
+    "toestemming": "nog te vragen"
+   },
+   "y": 1,
+   "zoom": [
+    1.15,
+    1.18
+   ]
+  },
+  {
+   "id": "v-dea",
+   "bestand": "maduro-dea.mp4",
+   "van": 0.6,
+   "op": 13.666666666666666,
+   "tot": 16.166666666666668,
+   "x": 0.5,
+   "bron": "Video: White House",
+   "herkomst": {
+    "url": "https://nos.nl/collectie/14009/video/2596926-maduro-overgebracht-naar-gevangenis-in-new-york",
+    "maker": "Witte Huis (@RapidResponse47), via NOS en Al Jazeera",
+    "tijdcode": "Fragment van 5 s",
+    "opname": "3 januari 2026",
+    "plaats": "Kantoor van de DEA in New York",
+    "toont": "Maduro loopt tussen agenten door een gang",
+    "functie": "De gevangenneming",
+    "zekerheid": "Zeker",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-puin",
+   "bestand": "puin.mp4",
+   "van": 0,
+   "op": 17.666666666666668,
+   "tot": 20.5,
+   "x": 0.22,
+   "bron": "Video: Euronews",
+   "db": 0,
+   "herkomst": {
+    "url": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "maker": "Euronews No Comment, maker niet vermeld",
+    "tijdcode": "0:06,6 tot 0:08,8",
+    "opname": "4 januari 2026",
+    "plaats": "Catia La Mar, Venezuela",
+    "toont": "Twee mannen zitten bij het puin in een opengereten flat",
+    "functie": "De menselijke gevolgen",
+    "zekerheid": "Dag en plaats volgens het label van Euronews",
+    "geluid": "Eigen omgevingsgeluid",
+    "toestemming": "nog te vragen"
+   },
+   "y": 1,
+   "zoom": [
+    1.14,
+    1.17
+   ]
+  },
+  {
+   "id": "v-keuken",
+   "bestand": "keuken.mp4",
+   "van": 0,
+   "op": 20.5,
+   "tot": 23.166666666666668,
+   "x": 0.38,
+   "bron": "Video: Euronews",
+   "db": 3,
+   "herkomst": {
+    "url": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "maker": "Euronews No Comment, maker niet vermeld",
+    "tijdcode": "0:47,0 tot 0:49,7",
+    "opname": "4 januari 2026",
+    "plaats": "Catia La Mar, Venezuela",
+    "toont": "Een man zoekt spullen uit in een verwoeste kamer",
+    "functie": "Het dode moment: de stem zwijgt even",
+    "zekerheid": "Dag en plaats volgens het label. Of dit de kamer van Rosa González is, is niet bevestigd",
+    "geluid": "Eigen omgevingsgeluid, te horen zonder stem",
+    "toestemming": "nog te vragen"
+   },
+   "y": 1,
+   "zoom": [
+    1.14,
+    1.17
+   ]
+  },
+  {
+   "id": "v-rubio",
+   "bestand": "rubio.mp4",
+   "van": 0.019,
+   "op": 23.166666666666668,
+   "tot": 28.533333333333335,
+   "x": 0.52,
+   "bron": "Video: CBS News",
+   "y": 0.5,
+   "zoom": [
+    1,
+    1.035
+   ],
+   "herkomst": {
+    "url": "https://www.cbsnews.com/news/marco-rubio-secretary-of-state-face-the-nation-transcript-01-04-2026",
+    "maker": "CBS News, Face the Nation",
+    "tijdcode": "5:11,1 tot 5:16,4",
+    "opname": "4 januari 2026",
+    "plaats": "Interview op afstand, volgens CBS vanuit Miami",
+    "toont": "Marco Rubio legt de officiële lezing uit",
+    "functie": "De officiële reden in zijn eigen woorden",
+    "zekerheid": "Zeker, woorden gecontroleerd in het transcript",
+    "geluid": "Eigen uitspraak",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-heli",
+   "bestand": "maduro-heliport-boven-schoon.mp4",
+   "van": 0,
+   "op": 32.1,
+   "tot": 33.53333333333333,
+   "x": 0.546,
+   "bron": "Video: ARD",
+   "herkomst": {
+    "url": "https://tagesschau-progressive.ard-mcdn.de/video/2026/0105/TV-20260105-2143-5200.webxxl.h264.mp4",
+    "maker": "ARD tagesschau, maker van het luchtbeeld niet vermeld",
+    "tijdcode": "Rond 0:56,6",
+    "opname": "5 januari 2026",
+    "plaats": "Heliport in Manhattan, New York",
+    "toont": "Maduro loopt met agenten, van boven gezien",
+    "functie": "Bij zijn ontkenning en het proces",
+    "zekerheid": "Persoon en dag zeker",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-weg",
+   "bestand": "maduro-heliport-grond.mp4",
+   "van": 2.2,
+   "op": 33.53333333333333,
+   "tot": 35.56666666666667,
+   "x": 0.44,
+   "bron": "Video: ZDF",
+   "herkomst": {
+    "url": "https://nrodlzdf-a.akamaihd.net/none/zdf/26/01/260105_1900_sendung_h19/1/260105_1900_sendung_h19_6660k_p37v17.mp4",
+    "maker": "ZDF heute, maker niet vermeld",
+    "tijdcode": "1:25,9 tot 1:27,3",
+    "opname": "5 januari 2026",
+    "plaats": "Heliport in Manhattan, New York",
+    "toont": "Agenten lopen met Maduro weg",
+    "functie": "Het proces moet nog beginnen",
+    "zekerheid": "Persoon en dag zeker",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-trump2",
+   "bestand": "trump-olie-cbs.mp4",
+   "van": 0.131,
+   "op": 40.63333333333333,
+   "tot": 47.56666666666667,
+   "x": 0.5,
+   "bron": "Video: CBS News",
+   "herkomst": {
+    "url": "https://www.cbsnews.com/video/president-trump-speaks-after-venezuelan-president-nicolas-maduros-capture-special-report/",
+    "maker": "CBS News, waarschijnlijk poolbeeld",
+    "tijdcode": "1:12:39,6 tot 1:12:45,7",
+    "opname": "3 januari 2026",
+    "plaats": "Mar-a-Lago, Florida",
+    "toont": "Trump over de olie",
+    "functie": "Het belang dat hij zelf noemt",
+    "zekerheid": "Zeker, gelijk aan het transcript van de Amerikaanse overheid",
+    "geluid": "Eigen uitspraak",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-pomp",
+   "bestand": "jaknikker-weltspiegel.mp4",
+   "van": 0.6,
+   "op": 56.56666666666667,
+   "tot": 57.4,
+   "x": 0.488,
+   "bron": "Video: ARD",
+   "y": 0,
+   "herkomst": {
+    "url": "https://swr-pd.ard-mcdn.de/swr/video/weltspiegel/2300726.avc-1080.mp4",
+    "maker": "ARD Weltspiegel (SWR)",
+    "tijdcode": "1:26,6 tot 1:27,6",
+    "opname": "Onbekend, uitgezonden 15 februari 2026",
+    "plaats": "Venezuela, waarschijnlijk bij Maracaibo",
+    "toont": "Een jaknikker bij daglicht",
+    "functie": "Het echte voorwerp, vlak voor de tekening",
+    "zekerheid": "Land zeker, plek en dag niet",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-delcy",
+   "bestand": "delcy.mp4",
+   "van": 0.641,
+   "op": 74.2,
+   "tot": 80.03333333333333,
+   "x": 0.53,
+   "bron": "Video: Diario AS",
+   "y": 0.9,
+   "zoom": [
+    1.62,
+    1.68
+   ],
+   "herkomst": {
+    "url": "https://www.dailymotion.com/video/x9x0ll6",
+    "maker": "Waarschijnlijk de Venezolaanse staatstelevisie, via Diario AS",
+    "tijdcode": "2:02,9 tot 2:08,1",
+    "opname": "3 januari 2026, volgens persberichten over deze toespraak",
+    "plaats": "Caracas",
+    "toont": "Delcy Rodríguez, toen vicepresident, aan tafel",
+    "functie": "De Venezolaanse lezing in haar eigen woorden",
+    "zekerheid": "Persoon zeker, vertaling eigen werk en niet extern gecontroleerd",
+    "geluid": "Eigen uitspraak in het Spaans, vertaald in beeld",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-marine",
+   "bestand": "gravely.mp4",
+   "van": 1.8,
+   "op": 80.03333333333333,
+   "tot": 81.96666666666667,
+   "x": 0.55,
+   "bron": "Video: Euronews",
+   "herkomst": {
+    "url": "https://www.euronews.com/2025/10/27/us-warship-docks-in-trinidad-and-tobago-fueling-more-concern-of-likely-military-action-on-",
+    "maker": "Euronews, maker niet vermeld",
+    "tijdcode": "0:08,8 tot 0:10,5",
+    "opname": "26 oktober 2025",
+    "plaats": "Port of Spain, Trinidad en Tobago",
+    "toont": "Het Amerikaanse oorlogsschip USS Gravely voor de kust",
+    "functie": "Amerikaanse macht in de regio",
+    "zekerheid": "Zeker, label in beeld",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   },
+   "y": 1,
+   "zoom": [
+    1.16,
+    1.19
+   ]
+  },
+  {
+   "id": "v-poetin",
+   "bestand": "poetin.mp4",
+   "van": 0.9,
+   "op": 86.73333333333333,
+   "tot": 88.33333333333333,
+   "x": 0.475,
+   "bron": "Video: Al Jazeera",
+   "herkomst": {
+    "url": "https://www.aljazeera.com/video/inside-story/2026/1/5/what-does-the-us-attack-on-venezuela-mean-for-russia-and-china",
+    "maker": "Via Al Jazeera Inside Story, maker niet vermeld",
+    "tijdcode": "1:35,9 tot 1:37,6",
+    "opname": "Waarschijnlijk 7 mei 2025",
+    "plaats": "Kremlin, Moskou",
+    "toont": "Vladimir Poetin ontvangt Maduro",
+    "functie": "De band met Rusland",
+    "zekerheid": "Personen zeker, datum afgeleid en daarom niet in beeld",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-rubio2",
+   "bestand": "rubio.mp4",
+   "van": 5.3,
+   "op": 88.33333333333333,
+   "tot": 90.53333333333333,
+   "x": 0.52,
+   "bron": "Video: CBS News",
+   "y": 0.5,
+   "zoom": [
+    1,
+    1.02
+   ],
+   "herkomst": {
+    "url": "https://www.cbsnews.com/news/marco-rubio-secretary-of-state-face-the-nation-transcript-01-04-2026",
+    "maker": "CBS News, Face the Nation",
+    "tijdcode": "5:16,4 tot 5:18,8",
+    "opname": "4 januari 2026",
+    "plaats": "Interview op afstand, volgens CBS vanuit Miami",
+    "toont": "Marco Rubio legt de officiële lezing uit",
+    "functie": "Wie het zegt, bij een uitspraak uit een ander interview van dezelfde dag",
+    "zekerheid": "Zeker, woorden gecontroleerd in het transcript",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-xi",
+   "bestand": "xi.mp4",
+   "van": 4.1,
+   "op": 90.53333333333333,
+   "tot": 92.43333333333334,
+   "x": 0.45,
+   "bron": "Video: Al Jazeera",
+   "herkomst": {
+    "url": "https://www.aljazeera.com/video/inside-story/2026/1/5/what-does-the-us-attack-on-venezuela-mean-for-russia-and-china",
+    "maker": "Via Al Jazeera Inside Story, maker niet vermeld",
+    "tijdcode": "1:55,4 tot 1:57,4",
+    "opname": "Waarschijnlijk 9 mei 2025",
+    "plaats": "Waarschijnlijk Moskou",
+    "toont": "Xi Jinping tijdens overleg met Maduro",
+    "functie": "De band met China",
+    "zekerheid": "Persoon zeker, datum en plaats afgeleid en daarom niet in beeld",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-trump3",
+   "bestand": "trump-macht.mp4",
+   "van": 1.015,
+   "op": 92.43333333333334,
+   "tot": 97.73333333333333,
+   "x": 0.49,
+   "bron": "Video: CBS News",
+   "herkomst": {
+    "url": "https://www.cbsnews.com/video/president-trump-speaks-after-venezuelan-president-nicolas-maduros-capture-special-report/",
+    "maker": "CBS News, waarschijnlijk poolbeeld",
+    "tijdcode": "38:47 tot 38:52,3",
+    "opname": "3 januari 2026",
+    "plaats": "Mar-a-Lago, Florida",
+    "toont": "Trump over Amerikaanse macht",
+    "functie": "Het tweede belang dat hij zelf noemt",
+    "zekerheid": "Zeker, gelijk aan het transcript van de Amerikaanse overheid",
+    "geluid": "Eigen uitspraak",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-olienu",
+   "bestand": "gasfakkel.mp4",
+   "van": 0,
+   "op": 107.83333333333333,
+   "tot": 109.43333333333334,
+   "x": 0.5,
+   "bron": "Video: ARD",
+   "herkomst": {
+    "url": "https://swr-pd.ard-mcdn.de/swr/video/weltspiegel/2326608.avc-1080.mp4",
+    "maker": "ARD Weltspiegel (SWR)",
+    "tijdcode": "1:25,2 tot 1:27,1",
+    "opname": "Onbekend, uitgezonden 7 juni 2026",
+    "plaats": "Venezuela",
+    "toont": "Een gasfakkel bij een olieveld",
+    "functie": "De olie-industrie na de aanval",
+    "zekerheid": "Land zeker, plek en dag niet",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-raff",
+   "bestand": "raffinaderij.mp4",
+   "van": 0,
+   "op": 109.43333333333334,
+   "tot": 111.66666666666667,
+   "x": 0.65,
+   "bron": "Video: ARD",
+   "herkomst": {
+    "url": "https://swr-pd.ard-mcdn.de/swr/video/weltspiegel/2326608.avc-1080.mp4",
+    "maker": "ARD Weltspiegel (SWR)",
+    "tijdcode": "1:27,8 tot 1:29",
+    "opname": "Onbekend, uitgezonden 7 juni 2026",
+    "plaats": "Venezuela, naam van de raffinaderij onbekend",
+    "toont": "Roestige torens van een raffinaderij",
+    "functie": "De olie-industrie na de aanval",
+    "zekerheid": "Land zeker, plek en dag niet",
+    "geluid": "Niet gebruikt",
+    "toestemming": "nog te vragen"
+   }
+  },
+  {
+   "id": "v-protest",
+   "bestand": "protest.mp4",
+   "van": 1.5,
+   "op": 111.66666666666667,
+   "tot": 114.53333333333333,
+   "x": 0.7,
+   "bron": "Video: Al Jazeera",
+   "db": -3,
+   "herkomst": {
+    "url": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+    "maker": "Al Jazeera",
+    "tijdcode": "Fragment uit het bestand van versie 1.0",
+    "opname": "22 september 2026",
+    "plaats": "Bij de Verenigde Naties in New York",
+    "toont": "Venezolanen eisen een datum voor verkiezingen",
+    "functie": "Het antwoord voor de mensen zelf blijft uit",
+    "zekerheid": "Zeker",
+    "geluid": "Eigen geluid van het protest",
+    "toestemming": "nog te vragen"
+   }
+  }
+ ],
+ "orbit": 0,
+ "orbitUit": 114.415,
+ "effecten": [
+  {
+   "soort": "val",
+   "op": 8.425,
+   "db": -9
+  },
+  {
+   "soort": "veeg",
+   "op": 16.154,
+   "db": -12
+  },
+  {
+   "soort": "tik",
+   "op": 17.338,
+   "db": -10
+  },
+  {
+   "soort": "papier",
+   "op": 28.538,
+   "db": -9
+  },
+  {
+   "soort": "stift",
+   "op": 30.369,
+   "tot": 30.919,
+   "db": -9
+  },
+  {
+   "soort": "papier",
+   "op": 35.583,
+   "db": -10
+  },
+  {
+   "soort": "stift",
+   "op": 38.207,
+   "tot": 39.007,
+   "db": -10
+  },
+  {
+   "soort": "vaten",
+   "op": 47.592,
+   "tot": 48.692,
+   "db": -7
+  },
+  {
+   "soort": "cijfer",
+   "op": 48.962,
+   "db": -8
+  },
+  {
+   "soort": "veeg",
+   "op": 51.557,
+   "db": -13
+  },
+  {
+   "soort": "cijfer",
+   "op": 53.032,
+   "db": -10
+  },
+  {
+   "soort": "pomp",
+   "op": 56.562,
+   "tot": 57.787,
+   "db": -9
+  },
+  {
+   "soort": "duik",
+   "op": 57.587,
+   "tot": 58.787,
+   "db": -8
+  },
+  {
+   "soort": "veeg",
+   "op": 58.857,
+   "db": -14
+  },
+  {
+   "soort": "tik",
+   "op": 59.757,
+   "db": -13
+  },
+  {
+   "soort": "tik",
+   "op": 60.081,
+   "db": -13
+  },
+  {
+   "soort": "tik",
+   "op": 60.732,
+   "db": -13
+  },
+  {
+   "soort": "stijg",
+   "op": 61.632,
+   "tot": 62.258,
+   "db": -17
+  },
+  {
+   "soort": "daal",
+   "op": 64.664,
+   "tot": 65.564,
+   "db": -12
+  },
+  {
+   "soort": "stoot",
+   "op": 66.419,
+   "db": -9
+  },
+  {
+   "soort": "daal",
+   "op": 67.144,
+   "tot": 68.244,
+   "db": -14
+  },
+  {
+   "soort": "daal",
+   "op": 72.682,
+   "tot": 73.582,
+   "db": -12
+  },
+  {
+   "soort": "water",
+   "op": 81.981,
+   "tot": 86.749,
+   "db": -14
+  },
+  {
+   "soort": "tik",
+   "op": 85.981,
+   "db": -13
+  },
+  {
+   "soort": "stoot",
+   "op": 98.643,
+   "db": -10
+  },
+  {
+   "soort": "stoot",
+   "op": 101.922,
+   "db": -10
+  },
+  {
+   "soort": "stoot",
+   "op": 102.472,
+   "db": -10
+  },
+  {
+   "soort": "ruimte",
+   "op": 114.535,
+   "tot": 116.135,
+   "db": -12
+  }
+ ],
+ "onthullingen": [
+  {
+   "op": 0,
+   "wat": "Vuur boven Venezuela, met de vraag in beeld",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 1.925,
+   "wat": "Maduro geboeid",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 4.64,
+   "wat": "Trump praat over olie",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 7.525,
+   "wat": "De wereldbol, Venezuela rood",
+   "groot": true,
+   "soort": "kaart"
+  },
+  {
+   "op": 8.525,
+   "wat": "Caracas krijgt een naam",
+   "soort": "kaart"
+  },
+  {
+   "op": 10.887,
+   "wat": "De stad als maquette",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 11.087,
+   "wat": "Eerste doelwit",
+   "soort": "3d"
+  },
+  {
+   "op": 11.337,
+   "wat": "Tweede doelwit",
+   "soort": "3d"
+  },
+  {
+   "op": 11.587,
+   "wat": "Derde doelwit",
+   "soort": "3d"
+  },
+  {
+   "op": 12.562,
+   "wat": "Echte rook boven La Carlota",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 13.663,
+   "wat": "Maduro tussen agenten",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 16.154,
+   "wat": "De lijn naar New York",
+   "groot": true,
+   "soort": "kaart"
+  },
+  {
+   "op": 17.65,
+   "wat": "Mannen bij het puin",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 20.495,
+   "wat": "Een verwoeste kamer",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 23.17,
+   "wat": "Rubio over de officiële reden",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 25.468,
+   "wat": "Zijn eigen stem",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 28.538,
+   "wat": "De aanklacht",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 30.369,
+   "wat": "Tons of cocaine gemarkeerd",
+   "soort": "3d"
+  },
+  {
+   "op": 32.098,
+   "wat": "Pleads not guilty, geen proces",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 33.523,
+   "wat": "Agenten lopen met hem weg",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 35.583,
+   "wat": "Het oordeel van het VN-kantoor",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 38.207,
+   "wat": "International law gemarkeerd",
+   "soort": "3d"
+  },
+  {
+   "op": 40.627,
+   "wat": "Trump over olie, met eigen stem",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 44.282,
+   "wat": "Zijn eigen woorden groot in beeld",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 47.592,
+   "wat": "Honderd vaten voor alle reserves",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 48.712,
+   "wat": "Zeventien worden rood",
+   "soort": "grafiek"
+  },
+  {
+   "op": 51.557,
+   "wat": "Honderd vaten voor wat is opgepompt",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 53.032,
+   "wat": "Eén wordt rood",
+   "soort": "grafiek"
+  },
+  {
+   "op": 54.947,
+   "wat": "17 naast 1",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 56.562,
+   "wat": "Een echte jaknikker",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 57.412,
+   "wat": "De pomp wordt een tekening",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 57.787,
+   "wat": "Stroperige olie tussen zand",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 59.757,
+   "wat": "Money",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 60.081,
+   "wat": "Machines",
+   "soort": "3d"
+  },
+  {
+   "op": 60.732,
+   "wat": "Experts",
+   "soort": "3d"
+  },
+  {
+   "op": 61.632,
+   "wat": "De productie als landschap",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 62.258,
+   "wat": "Duizenden arbeiders verdwijnen",
+   "soort": "grafiek"
+  },
+  {
+   "op": 64.664,
+   "wat": "Boortorens verdwijnen",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 66.119,
+   "wat": "De slagboom voor het schip",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 66.944,
+   "wat": "De hele daling in één beeld",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 70.182,
+   "wat": "Terug naar de vaten: is het er wel?",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 72.682,
+   "wat": "Twee derde wordt een schim",
+   "soort": "grafiek"
+  },
+  {
+   "op": 74.087,
+   "wat": "Rodríguez antwoordt",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 76.562,
+   "wat": "Waar het haar om gaat, in haar woorden",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 77.699,
+   "wat": "Haar eigen stem",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 80.049,
+   "wat": "Een Amerikaans oorlogsschip",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 81.981,
+   "wat": "Vier schepen met olie",
+   "groot": true,
+   "soort": "grafiek"
+  },
+  {
+   "op": 83.681,
+   "wat": "Drie worden rood",
+   "soort": "grafiek"
+  },
+  {
+   "op": 85.981,
+   "wat": "Ze varen naar China",
+   "soort": "grafiek"
+  },
+  {
+   "op": 86.749,
+   "wat": "Poetin ontvangt Maduro",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 88.33,
+   "wat": "Rubio over de rivalen",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 90.531,
+   "wat": "Xi",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 92.418,
+   "wat": "Trump over macht, met eigen stem",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 92.968,
+   "wat": "Dominance, groot in beeld",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 96.268,
+   "wat": "Never, groot in beeld",
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 97.718,
+   "wat": "De vraag komt terug",
+   "groot": true,
+   "soort": "3d"
+  },
+  {
+   "op": 98.643,
+   "wat": "Een arrestatie",
+   "soort": "3d"
+  },
+  {
+   "op": 101.922,
+   "wat": "Olie",
+   "soort": "3d"
+  },
+  {
+   "op": 102.472,
+   "wat": "Macht",
+   "soort": "3d"
+  },
+  {
+   "op": 104.527,
+   "wat": "Twee deskundigen, twee antwoorden",
+   "soort": "3d",
+   "groot": true
+  },
+  {
+   "op": 107.817,
+   "wat": "Een gasfakkel",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 109.417,
+   "wat": "Een raffinaderij",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 111.655,
+   "wat": "Protest voor verkiezingen",
+   "groot": true,
+   "soort": "nieuwsbeeld"
+  },
+  {
+   "op": 114.535,
+   "wat": "De wereldbol en de serietitel",
+   "groot": true,
+   "soort": "kaart"
+  },
+  {
+   "op": 116.385,
+   "wat": "De volgknop",
+   "soort": "kaart"
+  }
+ ],
+ "rust": [
+  {
+   "op": 22.67,
+   "tot": 23.29,
+   "waarom": "De kamer, zonder stem. Het enige menselijke moment in het hoofdstuk"
+  },
+  {
+   "op": 43.292,
+   "tot": 47.362,
+   "waarom": "Zijn eigen woorden"
+  },
+  {
+   "op": 69.082,
+   "tot": 70.332,
+   "waarom": "De hele grafiek in één keer"
+  },
+  {
+   "op": 107.017,
+   "tot": 108.017,
+   "waarom": "De nuance krijgt tijd"
+  }
+ ]
+}

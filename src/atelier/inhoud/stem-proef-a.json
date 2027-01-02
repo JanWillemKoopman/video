@@ -1,0 +1,49 @@
+{
+ "soort": "proef",
+ "taal": "en",
+ "stem": {
+  "motor": "kokoro",
+  "stem": "am_fenrir",
+  "tempo": 0.94
+ },
+ "aanloop": 0.3,
+ "uitloop": 0.3,
+ "scenes": [
+  {
+   "id": "a",
+   "zinnen": [
+    {
+     "tekst": "The US attacked Venezuela, and captured its president.",
+     "pauze": 0.3
+    },
+    {
+     "tekst": "Why?",
+     "pauze": 0.4
+    },
+    {
+     "tekst": "On January 3rd, American forces struck targets around Caracas, the capital.",
+     "pauze": 0.3
+    },
+    {
+     "tekst": "They took President Maduro to New York, to face drug charges.",
+     "pauze": 0.3
+    },
+    {
+     "tekst": "Washington called it an arrest.",
+     "pauze": 0.3
+    },
+    {
+     "tekst": "So why was Trump talking about oil, that very same day?",
+     "pauze": 0.3
+    },
+    {
+     "tekst": "Why did the US attack Venezuela?",
+     "pauze": 0.3
+    }
+   ]
+  }
+ ],
+ "uitspraak": {
+  "Maduro": "[[mədˈʊɹoʊ]]"
+ }
+}

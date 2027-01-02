@@ -30,7 +30,7 @@ export const maakBezet = (a: Aflevering, t: Tijdlijn, i: number, vak: Vak, beeld
     const uit: Bezet[] = visuals(f).map((v) => ({...v, doos: [v.doos[0] - GRENS.lucht, v.doos[1] - GRENS.lucht, v.doos[2] + GRENS.lucht, v.doos[3] + GRENS.lucht]}));
     const kop = koppen.find((k) => f >= k.van && f < k.tot);
     // Een kop van meer dan twintig tekens breekt af in twee regels.
-    if (kop) uit.push({door: 'kop', doos: [40, 140, 980, kop.kop.length > 20 ? 596 : 392], mag: []});
+    if (kop) uit.push({door: 'kop', doos: [40, 140, 980, kop.hoog ?? (kop.kop.length > 20 ? 596 : 392)], mag: []});
     const strook = strookVan(geo, f, bezetTot(koppen, 0, f));
     if (strook) uit.push({door: 'strook', doos: strookDoos(strook, vak.strook, (a.cameravoering?.versie ?? 0) >= 2), mag: []});
     al.set(f, uit);

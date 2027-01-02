@@ -1,4 +1,5 @@
 import {volgMoment, zoekMoment, type Aflevering, type Tijdlijn} from '../aflevering.ts';
+import {isUitleg} from '../formaten.ts';
 import type {Bestanden} from '../geo/plan.ts';
 import type {Atlas} from '../kaart/atlas.ts';
 import {weglengte, type Stand} from '../kaart/camera.ts';
@@ -9,7 +10,7 @@ import type {Beelden} from '../visuals/kaartruimte.ts';
 import type {Vak} from '../visuals/stijl.ts';
 import {inhoud, zoekOnderwerp, type Onderwerp} from './onderwerpen.ts';
 import {kandidaten, legeVakken, maakBezet, meet, oordeel, puntband, zetHaalbaar, type Bezet, type Gekozen} from './kader.ts';
-import {openingStanden, openingVan} from '../opening.ts';
+import {DOOR, openingStanden, openingVan} from '../opening.ts';
 import {DIRECT} from '../wissel.ts';
 import {CAMERAVERSIE, GRENS, type Berekend, type Doos, type Nabij, type Prioriteit, type Toon} from './soorten.ts';
 
@@ -203,7 +204,8 @@ export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera
   let vorige: Stand | undefined = a.intro?.opening ? openingStanden(a)[1] : a.intro ? alsStand(a.intro.camera) : undefined;
   return a.scenes.map((s, i) => {
     const tijd = t.scenes[i];
-    const [begin, stem] = [f(tijd.begin), !i && a.intro?.opening ? f(openingVan(a)!.tot) : !i && a.intro?.direct ? f(DIRECT.vlucht) : f(tijd.zinnen[0].begin)];
+    const door = i > 0 && s.wissel?.soort === DOOR;
+    const [begin, stem] = [f(tijd.begin), door ? f(tijd.begin) + VLUCHT : !i && a.intro?.opening ? f(openingVan(a)!.tot) : !i && a.intro?.direct ? f(DIRECT.vlucht) : f(tijd.zinnen[0].begin)];
     const einde = a.volg && i === a.scenes.length - 1 ? f(volgMoment(a, t)) : f(tijd.eind);
     const alle = zetHaalbaar(inhoud(a, t, i, inv.atlas, inv.geo));
     const bezet = maakBezet(a, t, i, inv.vak, inv.beelden);
@@ -235,8 +237,8 @@ export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera
       const weg = vorige ? weglengte(vorige, stand) : 2;
       // Bij een vergelijking staat de camera al stil ruim voordat het eerste beeld wisselt.
       const eersteWissel = Math.min(...shot.alle.flatMap((o) => (o.wissels ?? []).filter((w) => w > shot.van && w < shot.tot))) / FPS - GRENS.vergelijk - shot.van / FPS;
-      const duur = k ? Math.min(vluchtduur(weg, (shot.tot - shot.van) / FPS), Math.max(0.9, rond(eersteWissel - 0.04, 2))) : Math.max(0.9, rond((stem - begin) / FPS, 2));
-      const rustVan = k ? shot.van + Math.round(duur * FPS) : stem + 4;
+      const duur = k || door ? Math.min(vluchtduur(weg, (shot.tot - shot.van) / FPS), Math.max(0.9, rond(eersteWissel - 0.04, 2))) : Math.max(0.9, rond((stem - begin) / FPS, 2));
+      const rustVan = k || door ? shot.van + Math.round(duur * FPS) : stem + 4;
       const tijden = Array.from({length: Math.max(1, Math.ceil((shot.tot - rustVan) / STAP))}, (_, n) => rustVan + n * STAP);
       const perTijd = tijden.map((n) => geldend(shot.alle, n));
       const prioVan = (o: Onderwerp, z: number) => perTijd[z].find((r) => r.o === o)?.prio;
@@ -275,8 +277,8 @@ export const berekenCamera = (inv: Invoer): Aflevering['scenes'][number]['camera
       vorige = gezet;
       return {
         op: shot.op, ...(shot.toon ? {toon: shot.toon} : {}), naar: afgerond(gezet), duur, eerder: shot.eerder,
-        // Een vergelijking staat muurvast. Verder duwt de camera in een heel shot hooguit vijf procent door, zodat de kern binnen beeld blijft.
-        zweef: vergelijk ? {zoom: 0, draai: 0} : {zoom: rond(Math.min(0.012, 0.05 / Math.max(1, rustig)), 4), draai: 0, ...(oost ? {oost} : {})}, aankomst: false, berekend,
+        // Een vergelijking staat muurvast. Verder duwt de camera in een heel shot hooguit vijf procent door, en in een explainer met zijn lange shots veertien, zodat de kern binnen beeld blijft.
+        zweef: vergelijk ? {zoom: 0, draai: 0} : {zoom: rond(Math.min(0.012, (isUitleg(a) ? 0.14 : 0.05) / Math.max(1, rustig)), 4), draai: 0, ...(oost ? {oost} : {})}, aankomst: false, berekend,
       };
     });
   });

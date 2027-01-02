@@ -1,0 +1,129 @@
+{
+ "naam": "proef-a1",
+ "duur": 22.3,
+ "stem": {
+  "bestand": "stem-proef-a",
+  "zinnen": [
+   {
+    "nr": 0,
+    "op": 0.75
+   },
+   {
+    "nr": 1,
+    "op": 4.95
+   },
+   {
+    "nr": 2,
+    "op": 6.35
+   },
+   {
+    "nr": 3,
+    "op": 11.85
+   },
+   {
+    "nr": 4,
+    "op": 15.6
+   },
+   {
+    "nr": 5,
+    "op": 17.55
+   }
+  ]
+ },
+ "citaat": {
+  "tekst": "We're going to take back the oil…",
+  "op": 20.77,
+  "woorden": [
+   0,
+   0.36,
+   0.44,
+   0.52,
+   0.68,
+   0.9,
+   1.06
+  ],
+  "duur": 1.2,
+  "clip": "trump-olie-hd.mp4",
+  "van": 2.72
+ },
+ "nadruk": [
+  "captured",
+  "Why?",
+  "Caracas,",
+  "New",
+  "York,",
+  "arrest.",
+  "oil,",
+  "oil…"
+ ],
+ "beelden": [
+  {
+   "id": "a1-explosie",
+   "bestand": "explosie-higuerote.mp4",
+   "van": 0.15,
+   "op": 0,
+   "tot": 2.65,
+   "db": 4,
+   "bron": "Video: X"
+  },
+  {
+   "id": "a1-maduro",
+   "bestand": "maduro-dea.mp4",
+   "van": 4.0,
+   "op": 2.65,
+   "tot": 4.2,
+   "x": 0.42,
+   "bron": "Video: White House, via NOS"
+  },
+  {
+   "id": "a1-carlota",
+   "bestand": "explosie-caracas-lacarlota.mp4",
+   "van": 0.35,
+   "op": 7.4,
+   "tot": 8.8,
+   "db": -6,
+   "bron": "Video: Al Jazeera"
+  },
+  {
+   "id": "a1-heliport",
+   "bestand": "maduro-heliport.mp4",
+   "van": 2.2,
+   "op": 14.5,
+   "tot": 18.07,
+   "db": -14,
+   "bron": "Video: Al Jazeera"
+  },
+  {
+   "id": "a1-trump",
+   "bestand": "trump-olie-hd.mp4",
+   "van": 0.02,
+   "op": 18.07,
+   "tot": 22.3,
+   "x": 0.475,
+   "y": 0,
+   "schaal": 1.27,
+   "bron": "Video: ABC News"
+  }
+ ],
+ "orbit": 4.2,
+ "effecten": [
+  {
+   "soort": "ruimte",
+   "op": 5.75,
+   "tot": 7.5,
+   "db": -6
+  },
+  {
+   "soort": "ruimte",
+   "op": 8.7,
+   "tot": 11.9,
+   "db": -9
+  },
+  {
+   "soort": "ruimte",
+   "op": 11.6,
+   "tot": 13.6,
+   "db": -5
+  }
+ ]
+}

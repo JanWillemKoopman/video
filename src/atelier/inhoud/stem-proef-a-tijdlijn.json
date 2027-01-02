@@ -1,0 +1,329 @@
+{
+ "aflevering": "stem-proef-a",
+ "stem": "Kokoro am_fenrir",
+ "audio": "werk/stem-proef-a/voice-over.wav",
+ "duur": 20.828,
+ "scenes": [
+  {
+   "id": "a",
+   "begin": 0.3,
+   "eind": 20.527,
+   "zinnen": [
+    {
+     "tekst": "The US attacked Venezuela, and captured its president.",
+     "begin": 0.3,
+     "eind": 3.375,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 0.35,
+       "eind": 0.4
+      },
+      {
+       "woord": "US",
+       "begin": 0.45,
+       "eind": 0.75
+      },
+      {
+       "woord": "attacked",
+       "begin": 0.8,
+       "eind": 1.2
+      },
+      {
+       "woord": "Venezuela,",
+       "begin": 1.25,
+       "eind": 1.875
+      },
+      {
+       "woord": "and",
+       "begin": 1.925,
+       "eind": 2.0
+      },
+      {
+       "woord": "captured",
+       "begin": 2.075,
+       "eind": 2.45
+      },
+      {
+       "woord": "its",
+       "begin": 2.475,
+       "eind": 2.575
+      },
+      {
+       "woord": "president.",
+       "begin": 2.625,
+       "eind": 3.3
+      }
+     ]
+    },
+    {
+     "tekst": "Why?",
+     "begin": 3.675,
+     "eind": 4.15,
+     "woorden": [
+      {
+       "woord": "Why?",
+       "begin": 3.725,
+       "eind": 4.075
+      }
+     ]
+    },
+    {
+     "tekst": "On January 3rd, American forces struck targets around Caracas, the capital.",
+     "begin": 4.55,
+     "eind": 8.975,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 4.6,
+       "eind": 4.725
+      },
+      {
+       "woord": "January",
+       "begin": 4.775,
+       "eind": 5.2
+      },
+      {
+       "woord": "3rd,",
+       "begin": 5.275,
+       "eind": 5.525
+      },
+      {
+       "woord": "American",
+       "begin": 5.6,
+       "eind": 6.075
+      },
+      {
+       "woord": "forces",
+       "begin": 6.15,
+       "eind": 6.525
+      },
+      {
+       "woord": "struck",
+       "begin": 6.575,
+       "eind": 6.85
+      },
+      {
+       "woord": "targets",
+       "begin": 6.9,
+       "eind": 7.3
+      },
+      {
+       "woord": "around",
+       "begin": 7.35,
+       "eind": 7.675
+      },
+      {
+       "woord": "Caracas,",
+       "begin": 7.725,
+       "eind": 8.2
+      },
+      {
+       "woord": "the",
+       "begin": 8.25,
+       "eind": 8.3
+      },
+      {
+       "woord": "capital.",
+       "begin": 8.35,
+       "eind": 8.925
+      }
+     ]
+    },
+    {
+     "tekst": "They took President Maduro to New York, to face drug charges.",
+     "begin": 9.275,
+     "eind": 12.55,
+     "woorden": [
+      {
+       "woord": "They",
+       "begin": 9.325,
+       "eind": 9.425
+      },
+      {
+       "woord": "took",
+       "begin": 9.475,
+       "eind": 9.625
+      },
+      {
+       "woord": "President",
+       "begin": 9.675,
+       "eind": 10.05
+      },
+      {
+       "woord": "Maduro",
+       "begin": 10.075,
+       "eind": 10.475
+      },
+      {
+       "woord": "to",
+       "begin": 10.525,
+       "eind": 10.575
+      },
+      {
+       "woord": "New",
+       "begin": 10.625,
+       "eind": 10.75
+      },
+      {
+       "woord": "York,",
+       "begin": 10.8,
+       "eind": 11.0
+      },
+      {
+       "woord": "to",
+       "begin": 11.075,
+       "eind": 11.15
+      },
+      {
+       "woord": "face",
+       "begin": 11.2,
+       "eind": 11.45
+      },
+      {
+       "woord": "drug",
+       "begin": 11.5,
+       "eind": 11.725
+      },
+      {
+       "woord": "charges.",
+       "begin": 11.8,
+       "eind": 12.475
+      }
+     ]
+    },
+    {
+     "tekst": "Washington called it an arrest.",
+     "begin": 12.85,
+     "eind": 14.525,
+     "woorden": [
+      {
+       "woord": "Washington",
+       "begin": 12.9,
+       "eind": 13.425
+      },
+      {
+       "woord": "called",
+       "begin": 13.475,
+       "eind": 13.7
+      },
+      {
+       "woord": "it",
+       "begin": 13.725,
+       "eind": 13.775
+      },
+      {
+       "woord": "an",
+       "begin": 13.8,
+       "eind": 13.85
+      },
+      {
+       "woord": "arrest.",
+       "begin": 13.9,
+       "eind": 14.475
+      }
+     ]
+    },
+    {
+     "tekst": "So why was Trump talking about oil, that very same day?",
+     "begin": 14.825,
+     "eind": 17.712,
+     "woorden": [
+      {
+       "woord": "So",
+       "begin": 14.875,
+       "eind": 15.0
+      },
+      {
+       "woord": "why",
+       "begin": 15.05,
+       "eind": 15.175
+      },
+      {
+       "woord": "was",
+       "begin": 15.2,
+       "eind": 15.3
+      },
+      {
+       "woord": "Trump",
+       "begin": 15.375,
+       "eind": 15.625
+      },
+      {
+       "woord": "talking",
+       "begin": 15.675,
+       "eind": 15.975
+      },
+      {
+       "woord": "about",
+       "begin": 16.0,
+       "eind": 16.225
+      },
+      {
+       "woord": "oil,",
+       "begin": 16.275,
+       "eind": 16.525
+      },
+      {
+       "woord": "that",
+       "begin": 16.575,
+       "eind": 16.7
+      },
+      {
+       "woord": "very",
+       "begin": 16.75,
+       "eind": 16.975
+      },
+      {
+       "woord": "same",
+       "begin": 17.05,
+       "eind": 17.3
+      },
+      {
+       "woord": "day?",
+       "begin": 17.35,
+       "eind": 17.65
+      }
+     ]
+    },
+    {
+     "tekst": "Why did the US attack Venezuela?",
+     "begin": 18.012,
+     "eind": 20.227,
+     "woorden": [
+      {
+       "woord": "Why",
+       "begin": 18.062,
+       "eind": 18.212
+      },
+      {
+       "woord": "did",
+       "begin": 18.238,
+       "eind": 18.337
+      },
+      {
+       "woord": "the",
+       "begin": 18.363,
+       "eind": 18.413
+      },
+      {
+       "woord": "US",
+       "begin": 18.462,
+       "eind": 18.738
+      },
+      {
+       "woord": "attack",
+       "begin": 18.788,
+       "eind": 19.113
+      },
+      {
+       "woord": "Venezuela?",
+       "begin": 19.163,
+       "eind": 20.087
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

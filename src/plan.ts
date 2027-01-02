@@ -8,6 +8,7 @@ import {gebieden} from './kaart/gebieden.ts';
 import {horizon, maakLens} from './kaart/projectie.ts';
 import {isVerhaal} from './kaart/verhaal.ts';
 import {maakWoordgroepen} from './lagen/woordgroepen.ts';
+import {isVervolg, vervolgVan} from './doorloop.ts';
 import {FPS, type Plek} from './maten.ts';
 import {maakOndertitels} from './ondertitels.ts';
 import {eersteStart, VOOR_WISSEL} from './visuals/leesvenster.ts';
@@ -44,6 +45,13 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
     const laatste = i === aflevering.scenes.length - 1;
     const geoTot = schoon && !laatste ? eind - VOOR_WISSEL : eind + 6;
     const binnen = (tot: number) => (schoon && !laatste ? Math.min(tot, geoTot) : tot);
+    /** Het einde van iets dat in een explainer doorloopt tot in een later hoofdstuk. */
+    const later = (laag: 'uitlichten' | 'markeringen', o: {bij: string; tot?: string}): number | undefined => {
+      const v = vervolgVan(aflevering.scenes, i, laag, o as never);
+      if (v.i === i) return undefined;
+      const t = tijdlijn.scenes[v.i];
+      return v.o.tot ? frame(zoekMoment(t, v.o.tot)) : v.i === aflevering.scenes.length - 1 ? NOOIT : frame(t.eind) - VOOR_WISSEL;
+    };
     // Een onderdeel mag iets eerder beginnen, zodat het op het woord zelf al leesbaar is.
     const start = (o: {bij: string; eerder: number}) => op(o.bij) - frame(o.eerder);
     // Opent de film met een beeld of grafiek, dan staat die er al op het eerste frame.
@@ -51,13 +59,13 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
     for (const u of s.uitlichten) if (!gebieden.includes(u.gebied)) throw new Error(`Onbekend gebied "${u.gebied}". Kies nederland, een provincie of de Nederlandse naam van een land, bijvoorbeeld ${gebieden.filter((g) => g.toLowerCase().includes(u.gebied.toLowerCase()) || g[0] === u.gebied[0]).slice(0, 14).join(', ')}.`);
     return {
       ...s, eind, geoTot, kopVan: i === 0 && !aflevering.opening && s.kopBij === 'begin' ? -30 : op(s.kopBij),
-      uitlichten: s.uitlichten.map((u) => ({gebied: u.gebied, van: opening && u.bij === 'begin' ? -30 : op(u.bij), tot: u.tot ? op(u.tot) : schoon && !laatste ? geoTot : undefined})),
+      uitlichten: s.uitlichten.filter((u) => !isVervolg(aflevering.scenes, i, 'uitlichten', u)).map((u) => ({gebied: u.gebied, van: opening && u.bij === 'begin' ? -30 : op(u.bij), door: later('uitlichten', u), tot: u.tot ? op(u.tot) : schoon && !laatste ? geoTot : undefined})),
       // Kleine plaatsnamen verdwijnen zodra de camera vertrekt, anders schuiven ze door de kop.
-      markeringen: s.markeringen.map((m, nr) => {
+      markeringen: s.markeringen.filter((m) => !isVervolg(aflevering.scenes, i, 'markeringen', m)).map((m, nr) => {
         const van = op(m.bij);
         const einde = i === aflevering.scenes.length - 1 && !aflevering.slot ? NOOIT : eind;
         const volgende = s.markeringen.slice(nr + 1).find((x) => x.reeks);
-        return {...m, van, rustVan: m.reeks && volgende ? op(volgende.bij) : undefined, tot: binnen(m.tot ? op(m.tot) : m.klein ? Math.min(einde, frame(camera.vertrekNa(van / FPS)) + 10) : einde), onderregelVan: op(m.onderregelBij ?? m.bij)};
+        return {...m, van, door: later('markeringen', m), rustVan: m.reeks && volgende ? op(volgende.bij) : undefined, tot: binnen(m.tot ? op(m.tot) : m.klein ? Math.min(einde, frame(camera.vertrekNa(van / FPS)) + 10) : einde), onderregelVan: op(m.onderregelBij ?? m.bij)};
       }),
       // Werkwijze 1: een venster zonder bruikbaar beeld wordt hier vervangen door het alternatief. Werkwijze 2: alleen als de aflevering daar zelf voor kiest.
       kaartjes: [
@@ -74,7 +82,7 @@ export const maakPlan = (aflevering: Aflevering, tijdlijn: Tijdlijn, beelden: Re
         return {v: toon, van: !i && aflevering.intro?.direct && !aflevering.intro.opening && v.bij === 'begin' ? -8 : Math.max(opent(v, 8), schoon && !opening ? eersteStart(tijdlijn, i) : -8), tot: v.tot ? op(v.tot) : eindVenster, op: Object.fromEntries(momentenVan(v).map((m) => [m, op(m)])), beelden: Object.fromEntries(nodig.flatMap((b) => (beelden[b.beeld] ? [[b.beeld, beelden[b.beeld]]] : [])))};
       }),
       effecten: s.effecten.map((e) => ({...e, van: Math.max(op(e.bij) - frame(e.eerder), eersteStart(tijdlijn, i)), tot: binnen(e.tot ? op(e.tot) : eindVenster)})),
-      geo: geoOpKlok(aflevering, tijdlijn, i),
+      geo: geoOpKlok(aflevering, tijdlijn, i).filter((g) => !g.vervolg),
       // Een object uit een eerdere scène stopt op zijn eigen eind, een luchtfoto hoort bij de grond en blijft liggen.
       objecten: s.objecten.flatMap((o): Getimed[] => {
         const g = 'data' in o ? geo[o.data] : undefined;

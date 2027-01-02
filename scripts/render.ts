@@ -6,6 +6,7 @@
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --van 10 --tot 21       (alleen een fragment)
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --publicatie            (stopt als een beeld niet is vrijgegeven)
  *   node scripts/render.ts 2026-12-30-wereldweek-v3 --beelden 5 --zones (toont waar de knoppen van de apps komen)
+ *   node scripts/render.ts 2027-01-01-explainer-venezuela --tot 10 --opening merk --uit uitvoer/opening-merk (een explainer met de andere opening)
  *   node scripts/render.ts 2026-12-30-wereldweek-v4 --beelden 5 --diagnose (toont waarom de camera zo staat)
  */
 import {execFileSync} from 'node:child_process';
@@ -16,7 +17,8 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {afleveringSchema, geobestanden, formatVan, isStandaard, zoekMoment, type Tijdlijn} from '../src/aflevering.ts';
-import {keurDuur, meetFormaat} from '../src/format.ts';
+import {formaatVan, keurDuur, meetFormaat} from '../src/format.ts';
+import {isUitleg} from '../src/formaten.ts';
 import {keurTijden, meetTijden} from '../src/tijdsbudget.ts';
 import {toetsvragen} from './gesproken.ts';
 import {controleerRitme} from '../src/ritme.ts';
@@ -35,11 +37,19 @@ import {bereidBeeldenVoor, inBeeld, keuzefouten, leesBeelden, verdrongen} from '
 
 const {positionals, values} = parseArgs({
   allowPositionals: true,
-  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}, theme: {type: 'string'}, episode: {type: 'string'}, zones: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}},
+  options: {beelden: {type: 'string'}, schaal: {type: 'string', default: '1'}, uit: {type: 'string'}, browsers: {type: 'string'}, van: {type: 'string'}, tot: {type: 'string'}, publicatie: {type: 'boolean', default: false}, theme: {type: 'string'}, episode: {type: 'string'}, zones: {type: 'boolean', default: false}, diagnose: {type: 'boolean', default: false}, opening: {type: 'string'}},
 });
 const naam = positionals[0] ?? values.episode;
 if (!naam || !/^[\w-]+$/.test(naam)) throw new Error('Geef de naam van een aflevering, bijvoorbeeld proefshot-eindhoven.');
 const aflevering = afleveringSchema.parse(JSON.parse(readFileSync(`afleveringen/${naam}.json`, 'utf8')));
+if (values.opening) {
+  // Alleen een explainer heeft twee openingen naast elkaar. Het afleveringsbestand verandert niet en een hele film volgt altijd dat bestand.
+  if (!isUitleg(aflevering)) throw new Error('--opening hoort bij een explainer. De opening van The World This Week ligt vast.');
+  if (!values.beelden && !values.tot) throw new Error('--opening is een proef van de opening. Geef ook --tot of --beelden mee, of leg de opening vast in "intro".');
+  const keus = Object.keys((formaatVan(aflevering.formaat) as {openingen?: object}).openingen ?? {});
+  if (!keus.includes(values.opening)) throw new Error(`Die opening bestaat niet. Kies uit ${keus.join(', ')}.`);
+  aflevering.intro!.opening = values.opening as 'merk' | 'vraag';
+}
 const proef = aflevering.soort === 'proefshot';
 const thema = kiesThema(values.theme, aflevering);
 if (thema !== 'default' && aflevering.werkwijze !== 3) throw new Error(`Thema ${thema} hoort bij het verhaaltemplate. ${naam} heeft werkwijze ${aflevering.werkwijze} en kan alleen in default.`);
@@ -59,7 +69,8 @@ if (keuze.length) throw new Error(`De nieuwskeuze is niet rond. ${keuze.join('. 
 const gesproken = (a: {scenes: {id: string; zinnen: {tekst: string}[]}[]}) => JSON.stringify(a.scenes.map((s) => [s.id, s.zinnen.map((z) => z.tekst)]));
 if (gesproken(aflevering) !== gesproken(tijdlijn)) throw new Error('De tekst is veranderd sinds de voice-over. Draai eerst scripts/spraak.py opnieuw.');
 // De film leest deze kopie, zodat een later gekozen beeld of uitsnede altijd meekomt.
-copyFileSync(`afleveringen/${naam}.json`, `public/werk/${naam}/aflevering.json`);
+if (values.opening) writeFileSync(`public/werk/${naam}/aflevering.json`, JSON.stringify({...JSON.parse(readFileSync(`afleveringen/${naam}.json`, 'utf8')), intro: aflevering.intro}));
+else copyFileSync(`afleveringen/${naam}.json`, `public/werk/${naam}/aflevering.json`);
 if (values.publicatie && isStandaard(aflevering)) {
   const opname = `opname/${naam}/tijdlijn.json`;
   if (!existsSync(opname) || JSON.stringify((JSON.parse(readFileSync(opname, 'utf8')) as Tijdlijn).scenes) !== JSON.stringify(tijdlijn.scenes)) throw new Error('Leg eerst deze stem vast met scripts/spraak.py --vast, zodat de editie later gelijk blijft.');

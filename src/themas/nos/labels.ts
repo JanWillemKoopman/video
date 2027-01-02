@@ -140,7 +140,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     const vrijVan = bezetTot(plan.koppen, plan.openingTot, f);
     // Een kop van meer dan twintig tekens breekt af in twee regels.
     const kop = plan.koppen.findLast((k) => f >= k.begin);
-    if (f < vrijVan) vast.push([0, 0, 1000, samen && kop && kop.kop.length > 20 ? 610 : OPENING]);
+    if (f < vrijVan) vast.push([0, 0, 1000, samen && kop?.hoog ? kop.hoog + 14 : samen && kop && kop.kop.length > 20 ? 610 : OPENING]);
     if (plan.tekens.some((t) => f >= t.van && f < t.tot)) vast.push([40, 140, 250, 350]);
     // Getallen en de strook van een geo-effect gaan voor. Een naam wijkt daarvoor.
     if (!samen) for (const l of alleLabels(effecten, f, lens, atlas, geo, VAKKEN.NOS.strook, vrijVan)) vast.push(l.doos);
@@ -229,17 +229,18 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
   const scenes = thuis ? plan.scenes.map((s) => ({...s, markeringen: aaneen(s.markeringen)})) : plan.scenes;
   for (const s of scenes) {
     const grens = Math.min(s.geoTot, eind);
+    const tot = (m: {tot: number; door?: number}) => (m.door ? Math.min(m.door, eind) : Math.min(m.tot, grens));
     for (const m of s.markeringen.filter((q) => !codeVan(atlas, q.naam) && q.klein)) onderwerp({
       id: `${s.id}-${m.naam}-${m.van}`, soort: 'stad', naam: m.naam, plaats: m.plaats, onderregel: m.onderregel, onderregelVan: m.onderregelVan, onderregelTot: (m as Mark).onderregelTot,
       hoofdstad: atlas.plaatsen.some((p) => p.hoofdstad && (p.en === m.naam || p.nl === m.naam)),
       breed: Math.max(meet(m.naam, maten.stad, letter.kop), m.onderregel ? meet(m.onderregel, maten.context, letter.gewoon) : 0) + 26, hoog: m.onderregel ? 82 : 48,
-    }, m.van, Math.min(m.tot, grens));
+    }, m.van, tot(m));
     for (const m of s.markeringen.filter((q) => codeVan(atlas, q.naam) || !q.klein)) {
       const code = codeVan(atlas, m.naam);
       onderwerp({
         id: `${s.id}-${m.naam}-${m.van}`, soort: 'land', naam: m.naam, plaats: m.plaats, klein: !!code && atlas.landen[code].maat < 6, vlag: code && vlagVan(atlas, code), onderregel: m.onderregel, onderregelVan: m.onderregelVan, onderregelTot: (m as Mark).onderregelTot,
         breed: Math.max(meet(m.naam, maten.land, letter.kop) + 40 + (code && vlagVan(atlas, code) ? VLAG_BREED : 0), samen && m.onderregel ? meet(m.onderregel, maten.context, letter.gewoon) + 26 : 0), hoog: 62,
-      }, m.van, Math.min(m.tot, grens), code && hoofd.has(code) ? 0 : 1);
+      }, m.van, tot(m), code && hoofd.has(code) ? 0 : 1);
     }
   }
   // Dezelfde schrijfwijze als de aflevering zelf gebruikt, bijvoorbeeld Türkiye.
@@ -252,7 +253,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     if (n.rol === 'eu') continue;
     const land = atlas.landen[n.code];
     if (!land) continue;
-    const al = plan.scenes.flatMap((s) => s.markeringen.filter((m) => codeVan(atlas, m.naam) === n.code).map((m): [number, number] => [m.van, Math.min(m.tot, s.geoTot)]));
+    const al = plan.scenes.flatMap((s) => s.markeringen.filter((m) => codeVan(atlas, m.naam) === n.code).map((m): [number, number] => [m.van, m.door ?? Math.min(m.tot, s.geoTot)]));
     const tot = Math.min(n.tot, eind);
     let van = Math.max(0, n.van);
     for (const [a, b] of [...al.sort((p, q) => p[0] - q[0]), [tot, tot] as [number, number]]) {

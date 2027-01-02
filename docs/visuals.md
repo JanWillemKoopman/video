@@ -178,14 +178,14 @@ Getest betekent *aflevering* als de vorm in een nieuwsfilm met stem is gebruikt,
 | 6 | object | een foto het beter laat zien | `vorm`, `beeld`, `kleur` | deel | voorbeelddata |
 | 7 | post | de post alleen een aanleiding is | `beeld`, `account`, `tijd` | tekst, citaat | aflevering |
 | 8 | artikel | de kop niets toevoegt aan de stem | `beeld`, `markeer`, `ingekort` | tekst, citaat | aflevering |
-| 9 | document | de passage jargon is dat uitleg vraagt | `titel`, `markeer`, `ingekort` | tekst, citaat | demonstratie |
+| 9 | document | de passage jargon is dat uitleg vraagt | `titel`, `markeer`, `ingekort` | tekst, citaat | aflevering |
 | 10 | bronnen | alle koppen hetzelfde zeggen | `hoofd` | tekst | voorbeelddata |
 | 11 | kop | de stem het begrip al uitlegt | twee regels | geen | aflevering |
 | 12 | tijdlijn | er maar één moment is | `titel`, `nu` | deel | aflevering |
 | 13 | kerncijfer | er al vier getallen in de film zitten | `boven` | getal | aflevering |
 | 14 | groei | de twee momenten anders zijn gemeten | `begin` en `eind`, of `procent` | geen | aflevering |
-| 15 | trend | er minder dan drie meetpunten zijn | `maat`, `bij` per punt | deel | demonstratie |
-| 16 | versus | de eenheid of periode verschilt | `maat` | deel | voorbeelddata |
+| 15 | trend | er minder dan drie meetpunten zijn | `maat`, `bij` per punt | deel | aflevering |
+| 16 | versus | de eenheid of periode verschilt | `maat` | deel | aflevering |
 | 17 | ranglijst | de lijst niet volledig is en dat niet erbij staat | `volgorde` | deel | aflevering |
 | 18 | aandeel | het niet om mensen of losse dingen gaat | `teken` | geen | aflevering |
 | 19 | reisroute | de kaart de reis al laat zien | `nu` | geen | voorbeelddata |

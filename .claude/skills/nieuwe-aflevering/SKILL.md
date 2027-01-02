@@ -5,13 +5,15 @@ description: Maakt een nieuwe internationale weekaflevering van The World This W
 
 # Nieuwe aflevering
 
+**Eerst het format.** Draai bij een nieuwe productie `node scripts/formatkeuze.ts "<opdracht>"` en zeg in één zin welk format het is. Deze skill is voor `news`.
+
 **"Maak een nieuwe aflevering van The World This Week." is genoeg.** Dan maak je zelfstandig de weekaflevering van vandaag en de zes dagen ervoor, tot en met een gecontroleerde conceptfilm. Stel geen vragen over naam, periode, aantal, duur, stijl, stem, opening, geluid of vormen. Die liggen vast.
 
 | De gebruiker vraagt | Wat je doet |
 | --- | --- |
 | The World This Week, een nieuwsvideo, een nieuwsoverzicht, wereldnieuws, deze week, of een nieuwe aflevering zonder meer | Dit bestand |
 | Nederlands nieuws, nieuws van één dag of zes berichten | Lees eerst `dagaflevering.md` in deze map |
-| Een explainer, uitlegvideo of The World Explained | Niet deze skill. Dat is een eigen format. Staat de skill `nieuwe-explainer` er niet, zeg dan dat het format nog op een aparte tak staat |
+| Een explainer, uitlegvideo of The World Explained | Niet deze skill. Gebruik `nieuwe-explainer` en neem niets van hier over |
 | Dezelfde aflevering met een andere stem | `node scripts/stem.ts <naam> vrouw` of `man`, en verder bij stap 10. Loopt een ondertitel bij een uitspraak scheef, verander dan `pauze` in de zin ervoor met het genoemde aantal seconden |
 | Toestemming voor een beeld, of publicatie | `vrijgeven.md` in deze map |
 
@@ -46,14 +48,14 @@ npm ci
 pip install -r requirements.txt -r requirements-redactie.txt -r requirements-kaart.txt
 export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
 ffmpeg -version | head -1; jq --version
-node scripts/nieuw.ts
+node scripts/nieuw.ts --opdracht "<de letterlijke vraag van de gebruiker>"
 ```
 
-- `nieuw.ts` zet alles klaar wat vastligt. Een eerdere week krijgt de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Een vrouwenstem vraagt `--stem vrouw`.
+- `nieuw.ts` zet alles klaar wat vastligt, ook het format in `productie`. Met `--opdracht` weigert het een vraag om een explainer. Een eerdere week krijgt de laatste dag erachter, zoals `node scripts/nieuw.ts 2026-12-24`. Een vrouwenstem vraagt `--stem vrouw`.
 - Ontbreekt `ffmpeg` of `jq`, installeer ze met `apt-get install -y ffmpeg jq`. Is er geen browser, draai dan `npx remotion browser ensure` en laat `REMOTION_BROWSER` leeg.
 - Het stemmodel (350 MB, van github.com) en het model voor meelezen (van huggingface.co) komen vanzelf binnen bij het eerste gebruik. Lukt dat niet, gebruik dan Piper volgens De stem in `docs/regie.md` en meld het.
 - **Netwerk.** Nieuwskeuze vraagt toegang tot de nieuwssites. Weigert de omgeving een site, vraag de gebruiker dan één keer om die toe te staan bij de netwerktoegang van de omgeving en werk intussen met wat wel opent. Noem in de oplevering wat je niet kon lezen. Omzeil nooit een blokkade, inlog of betaalmuur.
-- Zet de vraag van de gebruiker in `opdracht`. Bestaat de week al, dan krijgt de naam vanzelf een volgnummer.
+- Bestaat de week al, dan krijgt de naam vanzelf een volgnummer.
 
 Jij schrijft als enige in het afleveringsbestand, `redactie/` en `beeld.json`. Onderzoek, beeld en de blik van een eindredacteur mag je aan hooguit drie subagents tegelijk geven. Geef de eindredacteur alleen de film, het kijkblad, het bestand, `redactie/<naam>.md`, `docs/editorial.md` en `docs/regie.md`.
 
@@ -63,7 +65,7 @@ Nieuws eerst, beeld en kaart tellen hier niet mee. Vul `redactie/<naam>-longlist
 
 ```bash
 node scripts/ranglijst.ts <naam>
-jq -r 'select(.soort == "nieuws") | .datum as $d | .scenes[] | select(.kop) | [$d, .kop, .kernclaim] | @tsv' afleveringen/*.json | sort -u | tail -30
+jq -r 'select(.soort == "nieuws" and (.formaat // 0) < 101) | .datum as $d | .scenes[] | select(.kop) | [$d, .kop, .kernclaim] | @tsv' afleveringen/*.json | sort -u | tail -30
 ```
 
 Het tweede commando toont wat al is gebracht. Beantwoord daarna de acht vragen onder De samenstelling in `docs/editorial.md` in `redactie/<naam>.md`, vóór de keuze vaststaat.
@@ -202,6 +204,6 @@ Dit maakt de preview en zet film, documenten, nieuwskeuze en metingen in één z
 
 Leg `afleveringen/<naam>.json`, `redactie/<naam>*`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer met `git status` dat er geen film en geen beeld zonder toestemming bij zit.
 
-Draai `npm test` vóór de commit en push naar de tak van de sessie. Mergen en een pull request doet de gebruiker. Vraagt een test om een aflevering bij de status van een geografisch effect, zet die naam dan in `docs/map-effects.md`.
+Draai `npm test` vóór de commit en push naar de tak van de sessie. Mergen en een pull request doet de gebruiker. Vraagt een test om de status van een geografisch effect, verander dan alleen die ene regel in `docs/map-effects.md`.
 
 **Verander bij een productie de code, het format en de richtlijnen niet.** De status in `docs/map-effects.md` is de enige uitzondering. Loopt iets vast, zoek dan een andere vorm en schrijf het op als verbeterpunt. Alleen een fout die de film tegenhoudt, herstel je, met een test erbij.

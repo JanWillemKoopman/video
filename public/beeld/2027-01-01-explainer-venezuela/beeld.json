@@ -1,0 +1,698 @@
+{
+  "vuur": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Grote brand en ontploffingen in de nacht, gefilmd vanaf een parkeerplaats",
+    "toont": "Grote brand en ontploffingen in de nacht, gefilmd vanaf een parkeerplaats",
+    "bronpagina": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/33/03/41/03/FHD_PYR_3303413_20260103081227.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+      "titel": "Videos show explosions in Venezuela's capital Caracas",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-01-03"
+    },
+    "onderschrift": "Videos showed explosions in Venezuela's capital Caracas and the coastal city of Higuerote in the early hours of Saturday.",
+    "maker": "",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "rechthebbende": "Onbekend, ooggetuige",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-03, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Venezuela. Euronews zet Caracas in beeld en noemt in de tekst ook Higuerote",
+    "verificatie": "Datum zeker. De precieze plek is niet vastgesteld, daarom staat in beeld alleen Venezuela",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De klap zelf, door iemand die erbij was",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:06.10-0:11.50",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/vuur-concept.mp4",
+      "sha256": "08242b9a9203ef68cc39c7ff6afb414af30c0a4ecf630fdeb0ddd66a9726d8ac"
+    }
+  },
+  "haven": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Vuur en rook in de haven van La Guaira",
+    "toont": "Vuur en rook in de haven van La Guaira",
+    "bronpagina": "https://nos.nl/collectie/14009/video/2596906-maduro-gevangen-door-de-vs-dit-gebeurde-er",
+    "bestandsUrl": "https://nos.nl/collectie/14009/video/2596906-maduro-gevangen-door-de-vs-dit-gebeurde-er",
+    "artikel": {
+      "url": "https://nos.nl/collectie/14009/video/2596906-maduro-gevangen-door-de-vs-dit-gebeurde-er",
+      "titel": "Maduro gevangen door de VS: dit gebeurde er",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-01-03"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/collectie/14009/video/2596906-maduro-gevangen-door-de-vs-dit-gebeurde-er",
+    "rechthebbende": "Onbekend, ooggetuige",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-03, volgens De uitleg van NOS in dezelfde video",
+    "archief": "",
+    "locatie": "Haven van La Guaira, Venezuela",
+    "verificatie": "NOS noemt de haven. CSIS bevestigt de schade daar met satellietbeeld",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een van de geraakte plekken die ook op de kaart staat",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:13.00-0:14.36",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/haven-concept.mp4",
+      "sha256": "b10b8c576c973b8df562056e2635d9d777f40c6534224cdd4cc90d56c4937724"
+    }
+  },
+  "caracas": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Een flits boven Caracas in de nacht",
+    "toont": "Een flits boven Caracas in de nacht",
+    "bronpagina": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/33/03/41/03/FHD_PYR_3303413_20260103081227.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+      "titel": "Videos show explosions in Venezuela's capital Caracas",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-01-03"
+    },
+    "onderschrift": "Videos showed explosions in Venezuela's capital Caracas and the coastal city of Higuerote in the early hours of Saturday.",
+    "maker": "",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/01/03/videos-show-explosions-in-venezuelas-capital-caracas",
+    "rechthebbende": "Onbekend, ooggetuige",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-03, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Caracas, Venezuela",
+    "verificatie": "Plek en datum in beeld bij Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De hele stad ziet het gebeuren",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:27.00-0:31.60",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/caracas-concept.mp4",
+      "sha256": "f823e29d31d59ba41ea7e9b77eb634d9daaaa18b1ddd928987eea96cd987e433"
+    }
+  },
+  "maduro": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Maduro loopt tussen agenten van de DEA door een gang in New York",
+    "toont": "Maduro loopt tussen agenten van de DEA door een gang in New York",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/1/4/video-shows-venezuelas-president-maduro-in-us-custody",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/1/4/video-shows-venezuelas-president-maduro-in-us-custody",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/1/4/video-shows-venezuelas-president-maduro-in-us-custody",
+      "titel": "Video shows Venezuela’s President Maduro in US custody",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-01-04"
+    },
+    "onderschrift": "Video shows Venezuelan President Nicolas Maduro arriving at the Drug Enforcement Agency detention centre in New York.",
+    "maker": "Amerikaanse overheid, via X @RapidResponse47",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "vroegsteBron": "https://www.aljazeera.com/video/newsfeed/2026/1/4/video-shows-venezuelas-president-maduro-in-us-custody",
+    "rechthebbende": "Amerikaanse overheid, via X @RapidResponse47",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid en een groet van Maduro",
+    "datumOpname": "2026-01-03, volgens Datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "Kantoor van de DEA, New York",
+    "verificatie": "NOS en Al Jazeera tonen dezelfde opname van de Amerikaanse overheid",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De president als gevangene, hetzelfde etmaal",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:04.60-0:08.80",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/maduro-concept.mp4",
+      "sha256": "9cac16c6a0d5d5a79fcf5a5c445052429211f8007e0fce42ce720dce19b7b43c"
+    }
+  },
+  "puin": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Twee mannen bij het puin van hun flat in Catia La Mar",
+    "toont": "Twee mannen bij het puin van hun flat in Catia La Mar",
+    "bronpagina": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/33/11/94/09/FHD_PYR_3311949_20260105074013.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+      "titel": "Venezuela deals with aftermath of US strikes on Catia La Mar",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-01-05"
+    },
+    "onderschrift": "Venezuela is reeling from US strikes on Catia La Mar, with fires, power outages, and severe damage reported. At least one civilian death and several injuries confirmed.",
+    "maker": "Euronews, No Comment",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "rechthebbende": "Euronews, No Comment",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-04, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Catia La Mar, Venezuela",
+    "verificatie": "Bellingcat plaatst dezelfde flat op 10.5928, -67.0377 en vond resten van een Amerikaanse raket",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Gewone mensen naast wat er over is",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:06.70-0:09.70",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/puin-concept.mp4",
+      "sha256": "f66e55e8a7f62c0cd8c1dd1f3cb3aa1457c1f8a81efbe4e5637b68d710c9d872"
+    }
+  },
+  "flat": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "De opengereten gevel van de flat in Catia La Mar",
+    "toont": "De opengereten gevel van de flat in Catia La Mar",
+    "bronpagina": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/33/11/94/09/FHD_PYR_3311949_20260105074013.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+      "titel": "Venezuela deals with aftermath of US strikes on Catia La Mar",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-01-05"
+    },
+    "onderschrift": "Venezuela is reeling from US strikes on Catia La Mar, with fires, power outages, and severe damage reported. At least one civilian death and several injuries confirmed.",
+    "maker": "Euronews, No Comment",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "rechthebbende": "Euronews, No Comment",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-04, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Catia La Mar, Venezuela",
+    "verificatie": "Zelfde flat als bij Bellingcat",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet in een blik dat hier mensen woonden",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:09.90-0:12.05",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/flat-concept.mp4",
+      "sha256": "a18c265a7b967758c547f21f642c7c96b72f7015b04c7404221f7b4a7d3e0813"
+    }
+  },
+  "court": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Maduro wordt geboeid van een helikopter naar de rechtbank gebracht",
+    "toont": "Maduro wordt geboeid van een helikopter naar de rechtbank gebracht",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+      "titel": "Abducted Venezuelan leader Nicolas Maduro taken to NYC courthouse",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-01-05"
+    },
+    "onderschrift": "Abducted Venezuelan leader Nicolas Maduro was spotted while he was transferred to a New York City courthouse.",
+    "maker": "WABC-TV",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "vroegsteBron": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "rechthebbende": "WABC-TV",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-05, volgens Datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "New York, Verenigde Staten",
+    "verificatie": "Al Jazeera, met WABC-TV als bron in beeld. Past bij het rechtbankverslag van Lawfare",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een arrestatie, precies zoals de VS het noemt",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:18.50-0:24.50",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/court-concept.mp4",
+      "sha256": "b24a96b9e4ea7958bde7988a6f028376e42ebc30fc3a1620bec84d4952bfd321"
+    }
+  },
+  "trump": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Trump zegt op zijn persconferentie dat de VS de olie terugneemt",
+    "toont": "Trump zegt op zijn persconferentie dat de VS de olie terugneemt",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/1/4/trump-says-us-will-take-venezuelas-oil",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/1/4/trump-says-us-will-take-venezuelas-oil",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/1/4/trump-says-us-will-take-venezuelas-oil",
+      "titel": "Trump says US will take Venezuela’s oil",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-01-04"
+    },
+    "onderschrift": "Trump says the US will ‘take back’ Venezuela’s oil, arguing it should be used to reimburse Washington for past spending.",
+    "maker": "Persconferentie van het Witte Huis, via Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "vroegsteBron": "https://www.aljazeera.com/video/newsfeed/2026/1/4/trump-says-us-will-take-venezuelas-oil",
+    "rechthebbende": "Persconferentie van het Witte Huis, via Al Jazeera",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Stem van Trump, zonder muziek",
+    "datumOpname": "2026-01-03, volgens Datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "Palm Beach, Florida",
+    "verificatie": "Woord voor woord gelijk aan het officiele transcript van 3 januari 2026",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij zegt het zelf, op dezelfde dag",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:02.62-0:07.02",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/trump-concept.mp4",
+      "sha256": "36db057a564ef171a9f88d97a9fee417323f0b263c22116ffd84c55a3897dc96"
+    }
+  },
+  "fakkels": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Gasfakkels achter de muur van een olieterrein, een tankwagen rijdt voorbij",
+    "toont": "Gasfakkels achter de muur van een olieterrein, een tankwagen rijdt voorbij",
+    "bronpagina": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/53/93/13/06/FHD_PYR_5393136_20260902095038.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+      "titel": "Venezuela hands the US control over a fifth of its oil in landmark deal",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-09-02"
+    },
+    "onderschrift": "Venezuela's parliament has approved handing the US control of a fifth of its oil reserves, cementing Washington's grip on a government it helped install after toppling President Nicolas Maduro in January.",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "vroegsteBron": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-09-01, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Cabimas, Venezuela",
+    "verificatie": "Plek en datum in beeld bij Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "De olie-industrie waar het over gaat",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:12.65-0:16.95",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/fakkels-concept.mp4",
+      "sha256": "841d351ae6e7dc252d6044db58956de7b8f85ac93a8f59fb0f0149cde7553a12"
+    }
+  },
+  "straat": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Een fietser rijdt langs een olieterrein in Cabimas",
+    "toont": "Een fietser rijdt langs een olieterrein in Cabimas",
+    "bronpagina": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/53/93/13/06/FHD_PYR_5393136_20260902095038.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+      "titel": "Venezuela hands the US control over a fifth of its oil in landmark deal",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-09-02"
+    },
+    "onderschrift": "Venezuela's parliament has approved handing the US control of a fifth of its oil reserves, cementing Washington's grip on a government it helped install after toppling President Nicolas Maduro in January.",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "vroegsteBron": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-09-01, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Cabimas, Venezuela",
+    "verificatie": "Plek en datum in beeld bij Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Gewoon leven naast de olie",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:09.20-0:12.28",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/straat-concept.mp4",
+      "sha256": "06d58fa334cd6b2cd08a877fc15ff86510826aa48f6f216c78896a65e8081e8c"
+    }
+  },
+  "china": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Maduro loopt met de gezant van China door het paleis",
+    "toont": "Maduro loopt met de gezant van China door het paleis",
+    "bronpagina": "https://nos.nl/collectie/14009/video/2596877-maduro-s-laatste-publieke-optreden-afgelopen-vrijdag",
+    "bestandsUrl": "https://nos.nl/collectie/14009/video/2596877-maduro-s-laatste-publieke-optreden-afgelopen-vrijdag",
+    "artikel": {
+      "url": "https://nos.nl/collectie/14009/video/2596877-maduro-s-laatste-publieke-optreden-afgelopen-vrijdag",
+      "titel": "Maduro's laatste publieke optreden afgelopen vrijdag",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-01-03"
+    },
+    "onderschrift": "",
+    "maker": "Venezolaanse staatstelevisie, via NOS en Reuters",
+    "persbureau": "Reuters",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/collectie/14009/video/2596877-maduro-s-laatste-publieke-optreden-afgelopen-vrijdag",
+    "rechthebbende": "Venezolaanse staatstelevisie, via NOS en Reuters",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-02, volgens NOS: laatste publieke optreden, afgelopen vrijdag. De titelbalk van de Venezolaanse staat noemt gezant Qiu Xiaoqi",
+    "archief": "",
+    "locatie": "Presidentieel paleis, Caracas",
+    "verificatie": "NOS en de titelbalk in beeld zeggen hetzelfde",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Uren voor de aanval zat China nog bij hem aan tafel",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:13.00-0:18.90",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/china-concept.mp4",
+      "sha256": "7a3f10df45d4207f20cd979ea4e77b6293a57a186238329988e45ec18a8650fe"
+    }
+  },
+  "deal": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "De Amerikaanse energieminister Chris Wright praat met pers bij Caracas",
+    "toont": "De Amerikaanse energieminister Chris Wright praat met pers bij Caracas",
+    "bronpagina": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/53/93/13/06/FHD_PYR_5393136_20260902095038.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+      "titel": "Venezuela hands the US control over a fifth of its oil in landmark deal",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-09-02"
+    },
+    "onderschrift": "Venezuela's parliament has approved handing the US control of a fifth of its oil reserves, cementing Washington's grip on a government it helped install after toppling President Nicolas Maduro in January.",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews",
+    "vroegsteBron": "https://www.euronews.com/video/2026/09/02/venezuela-hands-the-us-control-over-a-fifth-of-its-oil-in-landmark-deal",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Stemmen van de minister en journalisten",
+    "datumOpname": "2026-09-01, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Vliegveld Maiquetia, Venezuela",
+    "verificatie": "Plek en datum in beeld bij Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Wie nu over de olie gaat, in een gezicht",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:40.05-0:42.95",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/deal-concept.mp4",
+      "sha256": "018e1f228f1f4fc1fff37df6ba3653785e135d98b6a0d978723eabf1ffdb05f6"
+    }
+  },
+  "protest": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Venezolanen eisen in New York een datum voor verkiezingen",
+    "toont": "Venezolanen eisen in New York een datum voor verkiezingen",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+      "titel": "Venezuelans protest interim leader Delcy Rodriguez at UN headquarters",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-09-23"
+    },
+    "onderschrift": "Venezuelans protested in New York against interim President Delcy Rodriguez’s participation in the UN General Assembly.",
+    "maker": "Al Jazeera",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "vroegsteBron": "https://www.aljazeera.com/video/newsfeed/2026/9/23/aje-onl-nf_venezuelans-protest-delcy-rodriguez-at-unga-220926",
+    "rechthebbende": "Al Jazeera",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Roepende demonstranten",
+    "datumOpname": "2026-09-22, volgens Al Jazeera, tekst bij de video",
+    "archief": "",
+    "locatie": "Bij de Verenigde Naties, New York",
+    "verificatie": "Al Jazeera noemt plek en aanleiding. De borden zijn te lezen",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Op het bord staat precies wat er nog ontbreekt",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:07.00-0:12.40",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/protest-concept.mp4",
+      "sha256": "d7f156f0b6fdf5d33463b27105ee67400a12c3d62c83486a839c52da3638a4d6"
+    }
+  },
+  "kamer": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Een verwoeste kamer in de flat in Catia La Mar",
+    "toont": "Een verwoeste kamer in de flat in Catia La Mar",
+    "bronpagina": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/33/11/94/09/FHD_PYR_3311949_20260105074013.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+      "titel": "Venezuela deals with aftermath of US strikes on Catia La Mar",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-01-05"
+    },
+    "onderschrift": "Venezuela is reeling from US strikes on Catia La Mar, with fires, power outages, and severe damage reported. At least one civilian death and several injuries confirmed.",
+    "maker": "Euronews, No Comment",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/01/05/venezuela-deals-with-aftermath-of-us-strikes-on-catia-la-mar",
+    "rechthebbende": "Euronews, No Comment",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-04, volgens Datum in beeld bij Euronews",
+    "archief": "",
+    "locatie": "Catia La Mar, Venezuela",
+    "verificatie": "Zelfde flat als bij Bellingcat",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Van binnen zie je dat het iemands huis was",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:17.00-0:20.10",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/kamer-concept.mp4",
+      "sha256": "b7935274e2656d58d7dacb8c1c3f66fe987cf22f2156b98d659352a1fc0d16eb"
+    }
+  },
+  "wagen": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Maduro wordt geboeid in een gepantserde politiewagen geholpen",
+    "toont": "Maduro wordt geboeid in een gepantserde politiewagen geholpen",
+    "bronpagina": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "bestandsUrl": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "artikel": {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+      "titel": "Abducted Venezuelan leader Nicolas Maduro taken to NYC courthouse",
+      "uitgever": "Al Jazeera",
+      "gepubliceerd": "2026-01-05"
+    },
+    "onderschrift": "Abducted Venezuelan leader Nicolas Maduro was spotted while he was transferred to a New York City courthouse.",
+    "maker": "WABC-TV",
+    "persbureau": "",
+    "credit": "Al Jazeera",
+    "vroegsteBron": "https://www.aljazeera.com/video/newsfeed/2026/1/5/abducted-venezuelan-leader-nicolas-maduro-taken-to-nyc-courthouse",
+    "rechthebbende": "WABC-TV",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Een mens moet nog luisteren",
+    "datumOpname": "2026-01-05, volgens Datum in beeld bij Al Jazeera",
+    "archief": "",
+    "locatie": "New York, Verenigde Staten",
+    "verificatie": "Al Jazeera, met WABC-TV als bron in beeld, direct na de aankomst per helikopter",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij zit vast en wacht op een proces",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:27.20-0:33.00",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/wagen-concept.mp4",
+      "sha256": "d5bd99340f2521bab2ccedec7962a3eca430c52a98df6eade9fb3c519ec205a2"
+    }
+  },
+  "ford": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Het Amerikaanse vliegdekschip USS Gerald R. Ford tegen de avondlucht",
+    "toont": "Het Amerikaanse vliegdekschip USS Gerald R. Ford tegen de avondlucht",
+    "bronpagina": "https://www.dvidshub.net/video/988279/uss-gerald-r-ford-cvn-78-night-flight-operations",
+    "bestandsUrl": "https://www.dvidshub.net/video/988279/uss-gerald-r-ford-cvn-78-night-flight-operations",
+    "artikel": {
+      "url": "https://www.dvidshub.net/video/988279/uss-gerald-r-ford-cvn-78-night-flight-operations",
+      "titel": "USS Gerald R. Ford (CVN 78) Night Flight Operations",
+      "uitgever": "DVIDS",
+      "gepubliceerd": "2025-12-09"
+    },
+    "onderschrift": "",
+    "maker": "Petty Officer 2nd Class Tajh Payne",
+    "persbureau": "",
+    "credit": "US Navy, Tajh Payne",
+    "rechthebbende": "US Navy",
+    "voorwaarden": "Public domain volgens DVIDS",
+    "hoorbaar": "Bijna stil, geluid weggelaten",
+    "datumOpname": "2025-11-19, volgens De pagina van DVIDS",
+    "archief": "",
+    "locatie": "Caribische Zee",
+    "verificatie": "Datum en plek staan op de pagina van de Amerikaanse marine",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het machtsmiddel zelf, zes weken voor de aanval al in de regio",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:47.30-0:50.05",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/ford-concept.mp4",
+      "sha256": "fd3376a2d56b9f79a9b151fc4d93005712d0bbb64d845733163fea294f8c3e73"
+    }
+  },
+  "pijp": {
+    "soort": "video",
+    "breedte": 1440,
+    "hoogte": 1080,
+    "titel": "Een oliepijp met de naam van staatsbedrijf PDVSA",
+    "toont": "Een oliepijp met de naam van staatsbedrijf PDVSA",
+    "bronpagina": "https://www.euronews.com/2026/08/29/us-strikes-deal-to-control-more-than-65-billion-barrels-of-venezuelas-oil-reserves",
+    "bestandsUrl": "https://video.euronews.com/mp4/FHD/53/62/92/01/FHD_PYR_5362921_20260829100655.mp4",
+    "artikel": {
+      "url": "https://www.euronews.com/2026/08/29/us-strikes-deal-to-control-more-than-65-billion-barrels-of-venezuelas-oil-reserves",
+      "titel": "US strikes deal to control more than 65 billion barrels of Venezuela's oil reserves",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-08-29"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "Euronews",
+    "vroegsteBron": "https://www.euronews.com/2026/08/29/us-strikes-deal-to-control-more-than-65-billion-barrels-of-venezuelas-oil-reserves",
+    "rechthebbende": "Onbekend",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Geluid weggelaten, er lag een stem overheen",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Venezuela, precieze plek niet vermeld",
+    "verificatie": "De naam PDVSA staat op de pijp. Opnamedatum onbekend, daarom staat in beeld de datum van publicatie",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het staatsbedrijf waar het oliegeld vandaan komt, leesbaar in beeld",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:59.10-1:02.00",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/pijp-concept.mp4",
+      "sha256": "eab8f256b02c204b75ab2d5b154b4b692617042302055704e3d92fcf43448707"
+    }
+  }
+}

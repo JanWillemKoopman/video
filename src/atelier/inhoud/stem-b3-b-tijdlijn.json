@@ -1,0 +1,647 @@
+{
+ "aflevering": "stem-b3-b",
+ "stem": "Kokoro am_fenrir",
+ "audio": "werk/stem-b3-b/voice-over.wav",
+ "duur": 41.505,
+ "scenes": [
+  {
+   "id": "b",
+   "begin": 0.3,
+   "eind": 41.205,
+   "zinnen": [
+    {
+     "tekst": "Venezuela reports the largest oil reserves in the world.",
+     "begin": 0.3,
+     "eind": 3.587,
+     "woorden": [
+      {
+       "woord": "Venezuela",
+       "begin": 0.35,
+       "eind": 1.0
+      },
+      {
+       "woord": "reports",
+       "begin": 1.05,
+       "eind": 1.475
+      },
+      {
+       "woord": "the",
+       "begin": 1.525,
+       "eind": 1.6
+      },
+      {
+       "woord": "largest",
+       "begin": 1.65,
+       "eind": 2.025
+      },
+      {
+       "woord": "oil",
+       "begin": 2.1,
+       "eind": 2.3
+      },
+      {
+       "woord": "reserves",
+       "begin": 2.35,
+       "eind": 2.775
+      },
+      {
+       "woord": "in",
+       "begin": 2.8,
+       "eind": 2.875
+      },
+      {
+       "woord": "the",
+       "begin": 2.875,
+       "eind": 2.95
+      },
+      {
+       "woord": "world.",
+       "begin": 3.0,
+       "eind": 3.525
+      }
+     ]
+    },
+    {
+     "tekst": "Picture all the reported reserves on Earth as a hundred barrels.",
+     "begin": 3.888,
+     "eind": 7.263,
+     "woorden": [
+      {
+       "woord": "Picture",
+       "begin": 3.938,
+       "eind": 4.263
+      },
+      {
+       "woord": "all",
+       "begin": 4.312,
+       "eind": 4.513
+      },
+      {
+       "woord": "the",
+       "begin": 4.537,
+       "eind": 4.588
+      },
+      {
+       "woord": "reported",
+       "begin": 4.638,
+       "eind": 5.037
+      },
+      {
+       "woord": "reserves",
+       "begin": 5.088,
+       "eind": 5.487
+      },
+      {
+       "woord": "on",
+       "begin": 5.513,
+       "eind": 5.638
+      },
+      {
+       "woord": "Earth",
+       "begin": 5.688,
+       "eind": 5.938
+      },
+      {
+       "woord": "as",
+       "begin": 5.987,
+       "eind": 6.062
+      },
+      {
+       "woord": "a",
+       "begin": 6.112,
+       "eind": 6.162
+      },
+      {
+       "woord": "hundred",
+       "begin": 6.213,
+       "eind": 6.562
+      },
+      {
+       "woord": "barrels.",
+       "begin": 6.612,
+       "eind": 7.213
+      }
+     ]
+    },
+    {
+     "tekst": "About seventeen are Venezuela's.",
+     "begin": 7.513,
+     "eind": 9.488,
+     "woorden": [
+      {
+       "woord": "About",
+       "begin": 7.562,
+       "eind": 7.787
+      },
+      {
+       "woord": "seventeen",
+       "begin": 7.862,
+       "eind": 8.412
+      },
+      {
+       "woord": "are",
+       "begin": 8.463,
+       "eind": 8.512
+      },
+      {
+       "woord": "Venezuela's.",
+       "begin": 8.562,
+       "eind": 9.438
+      }
+     ]
+    },
+    {
+     "tekst": "But of every hundred barrels pumped worldwide in 2025, about one was Venezuelan.",
+     "begin": 9.887,
+     "eind": 15.162,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 9.938,
+       "eind": 10.037
+      },
+      {
+       "woord": "of",
+       "begin": 10.062,
+       "eind": 10.113
+      },
+      {
+       "woord": "every",
+       "begin": 10.162,
+       "eind": 10.412
+      },
+      {
+       "woord": "hundred",
+       "begin": 10.463,
+       "eind": 10.738
+      },
+      {
+       "woord": "barrels",
+       "begin": 10.787,
+       "eind": 11.162
+      },
+      {
+       "woord": "pumped",
+       "begin": 11.238,
+       "eind": 11.537
+      },
+      {
+       "woord": "worldwide",
+       "begin": 11.588,
+       "eind": 12.113
+      },
+      {
+       "woord": "in",
+       "begin": 12.162,
+       "eind": 12.262
+      },
+      {
+       "woord": "2025,",
+       "begin": 12.312,
+       "eind": 13.512
+      },
+      {
+       "woord": "about",
+       "begin": 13.588,
+       "eind": 13.787
+      },
+      {
+       "woord": "one",
+       "begin": 13.838,
+       "eind": 13.988
+      },
+      {
+       "woord": "was",
+       "begin": 14.037,
+       "eind": 14.162
+      },
+      {
+       "woord": "Venezuelan.",
+       "begin": 14.213,
+       "eind": 15.088
+      }
+     ]
+    },
+    {
+     "tekst": "Why? Most of its oil is extra heavy. It's thick, like syrup, and hard to pump.",
+     "begin": 15.562,
+     "eind": 20.553,
+     "woorden": [
+      {
+       "woord": "Why?",
+       "begin": 15.613,
+       "eind": 15.963
+      },
+      {
+       "woord": "Most",
+       "begin": 16.113,
+       "eind": 16.337
+      },
+      {
+       "woord": "of",
+       "begin": 16.363,
+       "eind": 16.413
+      },
+      {
+       "woord": "its",
+       "begin": 16.438,
+       "eind": 16.562
+      },
+      {
+       "woord": "oil",
+       "begin": 16.613,
+       "eind": 16.837
+      },
+      {
+       "woord": "is",
+       "begin": 16.887,
+       "eind": 16.988
+      },
+      {
+       "woord": "extra",
+       "begin": 17.062,
+       "eind": 17.413
+      },
+      {
+       "woord": "heavy.",
+       "begin": 17.462,
+       "eind": 17.887
+      },
+      {
+       "woord": "It's",
+       "begin": 18.038,
+       "eind": 18.212
+      },
+      {
+       "woord": "thick,",
+       "begin": 18.288,
+       "eind": 18.538
+      },
+      {
+       "woord": "like",
+       "begin": 18.613,
+       "eind": 18.788
+      },
+      {
+       "woord": "syrup,",
+       "begin": 18.863,
+       "eind": 19.212
+      },
+      {
+       "woord": "and",
+       "begin": 19.288,
+       "eind": 19.363
+      },
+      {
+       "woord": "hard",
+       "begin": 19.438,
+       "eind": 19.663
+      },
+      {
+       "woord": "to",
+       "begin": 19.712,
+       "eind": 19.788
+      },
+      {
+       "woord": "pump.",
+       "begin": 19.837,
+       "eind": 20.413
+      }
+     ]
+    },
+    {
+     "tekst": "But the industry was shrinking too.",
+     "begin": 20.852,
+     "eind": 22.752,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 20.902,
+       "eind": 21.003
+      },
+      {
+       "woord": "the",
+       "begin": 21.027,
+       "eind": 21.177
+      },
+      {
+       "woord": "industry",
+       "begin": 21.227,
+       "eind": 21.628
+      },
+      {
+       "woord": "was",
+       "begin": 21.677,
+       "eind": 21.777
+      },
+      {
+       "woord": "shrinking",
+       "begin": 21.852,
+       "eind": 22.203
+      },
+      {
+       "woord": "too.",
+       "begin": 22.277,
+       "eind": 22.677
+      }
+     ]
+    },
+    {
+     "tekst": "Around 2003, thousands of skilled workers were fired.",
+     "begin": 23.003,
+     "eind": 26.228,
+     "woorden": [
+      {
+       "woord": "Around",
+       "begin": 23.052,
+       "eind": 23.328
+      },
+      {
+       "woord": "2003,",
+       "begin": 23.378,
+       "eind": 24.102
+      },
+      {
+       "woord": "thousands",
+       "begin": 24.203,
+       "eind": 24.602
+      },
+      {
+       "woord": "of",
+       "begin": 24.628,
+       "eind": 24.703
+      },
+      {
+       "woord": "skilled",
+       "begin": 24.777,
+       "eind": 25.052
+      },
+      {
+       "woord": "workers",
+       "begin": 25.102,
+       "eind": 25.453
+      },
+      {
+       "woord": "were",
+       "begin": 25.477,
+       "eind": 25.578
+      },
+      {
+       "woord": "fired.",
+       "begin": 25.652,
+       "eind": 26.152
+      }
+     ]
+    },
+    {
+     "tekst": "Later, investment dried up, and most drilling rigs stopped.",
+     "begin": 26.477,
+     "eind": 29.578,
+     "woorden": [
+      {
+       "woord": "Later,",
+       "begin": 26.527,
+       "eind": 26.852
+      },
+      {
+       "woord": "investment",
+       "begin": 26.927,
+       "eind": 27.427
+      },
+      {
+       "woord": "dried",
+       "begin": 27.477,
+       "eind": 27.727
+      },
+      {
+       "woord": "up,",
+       "begin": 27.753,
+       "eind": 27.878
+      },
+      {
+       "woord": "and",
+       "begin": 27.927,
+       "eind": 28.003
+      },
+      {
+       "woord": "most",
+       "begin": 28.052,
+       "eind": 28.253
+      },
+      {
+       "woord": "drilling",
+       "begin": 28.302,
+       "eind": 28.628
+      },
+      {
+       "woord": "rigs",
+       "begin": 28.677,
+       "eind": 28.902
+      },
+      {
+       "woord": "stopped.",
+       "begin": 28.953,
+       "eind": 29.527
+      }
+     ]
+    },
+    {
+     "tekst": "And in 2019, US sanctions hit its oil exports.",
+     "begin": 29.828,
+     "eind": 33.215,
+     "woorden": [
+      {
+       "woord": "And",
+       "begin": 29.878,
+       "eind": 29.953
+      },
+      {
+       "woord": "in",
+       "begin": 29.977,
+       "eind": 30.027
+      },
+      {
+       "woord": "2019,",
+       "begin": 30.078,
+       "eind": 30.977
+      },
+      {
+       "woord": "US",
+       "begin": 31.052,
+       "eind": 31.352
+      },
+      {
+       "woord": "sanctions",
+       "begin": 31.427,
+       "eind": 31.852
+      },
+      {
+       "woord": "hit",
+       "begin": 31.902,
+       "eind": 32.002
+      },
+      {
+       "woord": "its",
+       "begin": 32.028,
+       "eind": 32.153
+      },
+      {
+       "woord": "oil",
+       "begin": 32.203,
+       "eind": 32.403
+      },
+      {
+       "woord": "exports.",
+       "begin": 32.453,
+       "eind": 33.153
+      }
+     ]
+    },
+    {
+     "tekst": "So the oil is there. Getting it out is the hard part.",
+     "begin": 33.615,
+     "eind": 36.24,
+     "woorden": [
+      {
+       "woord": "So",
+       "begin": 33.665,
+       "eind": 33.79
+      },
+      {
+       "woord": "the",
+       "begin": 33.815,
+       "eind": 33.965
+      },
+      {
+       "woord": "oil",
+       "begin": 34.04,
+       "eind": 34.265
+      },
+      {
+       "woord": "is",
+       "begin": 34.315,
+       "eind": 34.415
+      },
+      {
+       "woord": "there.",
+       "begin": 34.465,
+       "eind": 34.74
+      },
+      {
+       "woord": "Getting",
+       "begin": 34.84,
+       "eind": 35.04
+      },
+      {
+       "woord": "it",
+       "begin": 35.065,
+       "eind": 35.115
+      },
+      {
+       "woord": "out",
+       "begin": 35.165,
+       "eind": 35.315
+      },
+      {
+       "woord": "is",
+       "begin": 35.34,
+       "eind": 35.44
+      },
+      {
+       "woord": "the",
+       "begin": 35.465,
+       "eind": 35.515
+      },
+      {
+       "woord": "hard",
+       "begin": 35.565,
+       "eind": 35.79
+      },
+      {
+       "woord": "part.",
+       "begin": 35.84,
+       "eind": 36.19
+      }
+     ]
+    },
+    {
+     "tekst": "Was oil the reason for the attack? Experts disagree on how much it mattered.",
+     "begin": 36.64,
+     "eind": 40.905,
+     "woorden": [
+      {
+       "woord": "Was",
+       "begin": 36.69,
+       "eind": 36.815
+      },
+      {
+       "woord": "oil",
+       "begin": 36.865,
+       "eind": 37.065
+      },
+      {
+       "woord": "the",
+       "begin": 37.09,
+       "eind": 37.14
+      },
+      {
+       "woord": "reason",
+       "begin": 37.19,
+       "eind": 37.54
+      },
+      {
+       "woord": "for",
+       "begin": 37.59,
+       "eind": 37.725
+      },
+      {
+       "woord": "the",
+       "begin": 37.725,
+       "eind": 37.815
+      },
+      {
+       "woord": "attack?",
+       "begin": 37.865,
+       "eind": 38.29
+      },
+      {
+       "woord": "Experts",
+       "begin": 38.39,
+       "eind": 38.865
+      },
+      {
+       "woord": "disagree",
+       "begin": 38.915,
+       "eind": 39.415
+      },
+      {
+       "woord": "on",
+       "begin": 39.44,
+       "eind": 39.515
+      },
+      {
+       "woord": "how",
+       "begin": 39.565,
+       "eind": 39.69
+      },
+      {
+       "woord": "much",
+       "begin": 39.74,
+       "eind": 39.915
+      },
+      {
+       "woord": "it",
+       "begin": 39.94,
+       "eind": 39.99
+      },
+      {
+       "woord": "mattered.",
+       "begin": 40.04,
+       "eind": 40.765
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

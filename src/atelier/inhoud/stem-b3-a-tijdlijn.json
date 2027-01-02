@@ -1,0 +1,287 @@
+{
+ "aflevering": "stem-b3-a",
+ "stem": "Kokoro am_fenrir",
+ "audio": "werk/stem-b3-a/voice-over.wav",
+ "duur": 20.003,
+ "scenes": [
+  {
+   "id": "a",
+   "begin": 0.3,
+   "eind": 19.703,
+   "zinnen": [
+    {
+     "tekst": "The US attacked Venezuela, and captured its president.",
+     "begin": 0.3,
+     "eind": 3.5,
+     "woorden": [
+      {
+       "woord": "The",
+       "begin": 0.35,
+       "eind": 0.4
+      },
+      {
+       "woord": "US",
+       "begin": 0.45,
+       "eind": 0.775
+      },
+      {
+       "woord": "attacked",
+       "begin": 0.825,
+       "eind": 1.225
+      },
+      {
+       "woord": "Venezuela,",
+       "begin": 1.275,
+       "eind": 1.925
+      },
+      {
+       "woord": "and",
+       "begin": 2.0,
+       "eind": 2.075
+      },
+      {
+       "woord": "captured",
+       "begin": 2.15,
+       "eind": 2.55
+      },
+      {
+       "woord": "its",
+       "begin": 2.575,
+       "eind": 2.7
+      },
+      {
+       "woord": "president.",
+       "begin": 2.75,
+       "eind": 3.425
+      }
+     ]
+    },
+    {
+     "tekst": "Why?",
+     "begin": 3.8,
+     "eind": 4.3,
+     "woorden": [
+      {
+       "woord": "Why?",
+       "begin": 3.85,
+       "eind": 4.225
+      }
+     ]
+    },
+    {
+     "tekst": "On January 3rd, 2026, American forces struck targets around Caracas, the capital.",
+     "begin": 4.7,
+     "eind": 10.338,
+     "woorden": [
+      {
+       "woord": "On",
+       "begin": 4.75,
+       "eind": 4.85
+      },
+      {
+       "woord": "January",
+       "begin": 4.9,
+       "eind": 5.35
+      },
+      {
+       "woord": "3rd,",
+       "begin": 5.425,
+       "eind": 5.675
+      },
+      {
+       "woord": "2026,",
+       "begin": 5.75,
+       "eind": 6.825
+      },
+      {
+       "woord": "American",
+       "begin": 6.9,
+       "eind": 7.375
+      },
+      {
+       "woord": "forces",
+       "begin": 7.45,
+       "eind": 7.8
+      },
+      {
+       "woord": "struck",
+       "begin": 7.85,
+       "eind": 8.125
+      },
+      {
+       "woord": "targets",
+       "begin": 8.175,
+       "eind": 8.575
+      },
+      {
+       "woord": "around",
+       "begin": 8.625,
+       "eind": 8.95
+      },
+      {
+       "woord": "Caracas,",
+       "begin": 9.0,
+       "eind": 9.5
+      },
+      {
+       "woord": "the",
+       "begin": 9.55,
+       "eind": 9.6
+      },
+      {
+       "woord": "capital.",
+       "begin": 9.65,
+       "eind": 10.275
+      }
+     ]
+    },
+    {
+     "tekst": "They took President Maduro to New York, to face drug charges.",
+     "begin": 10.637,
+     "eind": 13.987,
+     "woorden": [
+      {
+       "woord": "They",
+       "begin": 10.688,
+       "eind": 10.787
+      },
+      {
+       "woord": "took",
+       "begin": 10.838,
+       "eind": 11.012
+      },
+      {
+       "woord": "President",
+       "begin": 11.062,
+       "eind": 11.463
+      },
+      {
+       "woord": "Maduro",
+       "begin": 11.488,
+       "eind": 11.887
+      },
+      {
+       "woord": "to",
+       "begin": 11.938,
+       "eind": 11.988
+      },
+      {
+       "woord": "New",
+       "begin": 12.037,
+       "eind": 12.162
+      },
+      {
+       "woord": "York,",
+       "begin": 12.213,
+       "eind": 12.438
+      },
+      {
+       "woord": "to",
+       "begin": 12.512,
+       "eind": 12.588
+      },
+      {
+       "woord": "face",
+       "begin": 12.637,
+       "eind": 12.887
+      },
+      {
+       "woord": "drug",
+       "begin": 12.938,
+       "eind": 13.162
+      },
+      {
+       "woord": "charges.",
+       "begin": 13.238,
+       "eind": 13.912
+      }
+     ]
+    },
+    {
+     "tekst": "Washington called it an arrest.",
+     "begin": 14.287,
+     "eind": 16.012,
+     "woorden": [
+      {
+       "woord": "Washington",
+       "begin": 14.338,
+       "eind": 14.863
+      },
+      {
+       "woord": "called",
+       "begin": 14.912,
+       "eind": 15.137
+      },
+      {
+       "woord": "it",
+       "begin": 15.162,
+       "eind": 15.213
+      },
+      {
+       "woord": "an",
+       "begin": 15.238,
+       "eind": 15.287
+      },
+      {
+       "woord": "arrest.",
+       "begin": 15.338,
+       "eind": 15.963
+      }
+     ]
+    },
+    {
+     "tekst": "But that same day, Trump also talked about oil.",
+     "begin": 16.312,
+     "eind": 19.402,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 16.363,
+       "eind": 16.462
+      },
+      {
+       "woord": "that",
+       "begin": 16.512,
+       "eind": 16.688
+      },
+      {
+       "woord": "same",
+       "begin": 16.762,
+       "eind": 17.012
+      },
+      {
+       "woord": "day,",
+       "begin": 17.062,
+       "eind": 17.288
+      },
+      {
+       "woord": "Trump",
+       "begin": 17.363,
+       "eind": 17.637
+      },
+      {
+       "woord": "also",
+       "begin": 17.688,
+       "eind": 17.988
+      },
+      {
+       "woord": "talked",
+       "begin": 18.038,
+       "eind": 18.288
+      },
+      {
+       "woord": "about",
+       "begin": 18.312,
+       "eind": 18.538
+      },
+      {
+       "woord": "oil.",
+       "begin": 18.587,
+       "eind": 19.262
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{"soort": "proef", "taal": "en", "stem": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}, "aanloop": 0.3, "uitloop": 0.3,
+ "scenes": [{"id": "b", "zinnen": [
+  {"tekst": "Venezuela reports more oil underground than any other country.", "pauze": 0.3},
+  {"tekst": "Picture all the oil reserves on Earth as a hundred barrels.", "pauze": 0.25},
+  {"tekst": "About seventeen are here.", "pauze": 0.4},
+  {"tekst": "But of every hundred barrels pumped today, Venezuela pumps just one.", "pauze": 0.4},
+  {"tekst": "Why? Most of this oil is thick, almost like tar.", "pauze": 0.25},
+  {"tekst": "Getting it out takes money, machines and experts. Venezuela is short of all three.", "pauze": 0.5},
+  {"tekst": "Having oil is one thing.", "pauze": 0.35},
+  {"tekst": "Getting it out is another.", "pauze": 0.3}]}]}

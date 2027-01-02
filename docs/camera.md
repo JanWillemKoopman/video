@@ -22,7 +22,7 @@ De uitkomst staat in het afleveringsbestand, met per shot de reden. De render ki
 | Beweging | De kortste weg over de bol, met een zachte start en landing. Een verre reis zoomt eerst uit. De duur volgt de afstand | `src/kaart/camera.ts` |
 | Controle | Meet om de drie frames wat er te zien is, ook onderweg | `src/camera/controle.ts` |
 
-In rust duwt de camera heel licht door en remt hij af voordat hij weer vertrekt. Een hele bol draait daarbij door in de richting waarin de camera aankwam, want een stilhangende bol ziet er bevroren uit. Tijdens een vergelijking van satellietbeelden beweegt de camera niet, en golft het water op de kaart zelf duidelijker.
+In rust duwt de camera heel licht door en remt hij af voordat hij weer vertrekt. Over een heel shot is dat hooguit vijf procent. In een explainer is het hooguit veertien procent, want een shot duurt daar tot twintig seconden en vijf procent is dan niet meer te zien. Een hele bol draait daarbij door in de richting waarin de camera aankwam, want een stilhangende bol ziet er bevroren uit. Tijdens een vergelijking van satellietbeelden beweegt de camera niet, en golft het water op de kaart zelf duidelijker.
 
 Alles rekent met dezelfde projectie en dezelfde plekken van visuals als de film. Afstanden lopen over de bol, dus de datumgrens en de polen zijn geen uitzondering.
 

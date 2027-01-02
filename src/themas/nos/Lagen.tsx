@@ -12,7 +12,7 @@ import {beweging, kleuren, letter, maten, raster, vorm, zone} from './tokens.ts'
 /** De schermlagen van het thema NOS: effen vlakken, zwarte letters, één rood accent en links één vaste lijn. */
 const vast = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const basis: React.CSSProperties = {fontFamily: letter.familie, color: kleuren.tekst, letterSpacing: letter.spatie};
-const passend = (tekst: string, breed: number, max: number, min: number) => Math.max(min, Math.min(max, fitText({text: tekst, withinWidth: breed, fontFamily: letter.familie, fontWeight: letter.kop, letterSpacing: letter.spatie, validateFontIsLoaded: false}).fontSize));
+export const passend = (tekst: string, breed: number, max: number, min: number) => Math.max(min, Math.min(max, fitText({text: tekst, withinWidth: breed, fontFamily: letter.familie, fontWeight: letter.kop, letterSpacing: letter.spatie, validateFontIsLoaded: false}).fontSize));
 /** Komt snel en strak op en is weg op het afgesproken frame. */
 const inUit = (f: number, van: number, tot: number, duur: number = beweging.venster) => {
   const p = interpolate(f, [van, van + duur], [0, 1], {...vast, easing: beweging.in});

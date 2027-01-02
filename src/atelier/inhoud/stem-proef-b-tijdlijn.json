@@ -1,0 +1,416 @@
+{
+ "aflevering": "stem-proef-b",
+ "stem": "Kokoro am_fenrir",
+ "audio": "werk/stem-proef-b/voice-over.wav",
+ "duur": 25.293,
+ "scenes": [
+  {
+   "id": "b",
+   "begin": 0.3,
+   "eind": 24.992,
+   "zinnen": [
+    {
+     "tekst": "Venezuela reports more oil underground than any other country.",
+     "begin": 0.3,
+     "eind": 3.637,
+     "woorden": [
+      {
+       "woord": "Venezuela",
+       "begin": 0.35,
+       "eind": 0.925
+      },
+      {
+       "woord": "reports",
+       "begin": 0.975,
+       "eind": 1.4
+      },
+      {
+       "woord": "more",
+       "begin": 1.45,
+       "eind": 1.625
+      },
+      {
+       "woord": "oil",
+       "begin": 1.675,
+       "eind": 1.9
+      },
+      {
+       "woord": "underground",
+       "begin": 1.95,
+       "eind": 2.475
+      },
+      {
+       "woord": "than",
+       "begin": 2.5,
+       "eind": 2.575
+      },
+      {
+       "woord": "any",
+       "begin": 2.625,
+       "eind": 2.8
+      },
+      {
+       "woord": "other",
+       "begin": 2.825,
+       "eind": 2.975
+      },
+      {
+       "woord": "country.",
+       "begin": 3.025,
+       "eind": 3.575
+      }
+     ]
+    },
+    {
+     "tekst": "Picture all the oil reserves on Earth as a hundred barrels.",
+     "begin": 3.938,
+     "eind": 6.862,
+     "woorden": [
+      {
+       "woord": "Picture",
+       "begin": 3.987,
+       "eind": 4.312
+      },
+      {
+       "woord": "all",
+       "begin": 4.362,
+       "eind": 4.487
+      },
+      {
+       "woord": "the",
+       "begin": 4.513,
+       "eind": 4.638
+      },
+      {
+       "woord": "oil",
+       "begin": 4.688,
+       "eind": 4.888
+      },
+      {
+       "woord": "reserves",
+       "begin": 4.938,
+       "eind": 5.338
+      },
+      {
+       "woord": "on",
+       "begin": 5.362,
+       "eind": 5.463
+      },
+      {
+       "woord": "Earth",
+       "begin": 5.513,
+       "eind": 5.737
+      },
+      {
+       "woord": "as",
+       "begin": 5.787,
+       "eind": 5.862
+      },
+      {
+       "woord": "a",
+       "begin": 5.888,
+       "eind": 5.912
+      },
+      {
+       "woord": "hundred",
+       "begin": 5.963,
+       "eind": 6.263
+      },
+      {
+       "woord": "barrels.",
+       "begin": 6.312,
+       "eind": 6.812
+      }
+     ]
+    },
+    {
+     "tekst": "About seventeen are here.",
+     "begin": 7.112,
+     "eind": 8.537,
+     "woorden": [
+      {
+       "woord": "About",
+       "begin": 7.162,
+       "eind": 7.388
+      },
+      {
+       "woord": "seventeen",
+       "begin": 7.463,
+       "eind": 7.912
+      },
+      {
+       "woord": "are",
+       "begin": 7.963,
+       "eind": 8.037
+      },
+      {
+       "woord": "here.",
+       "begin": 8.088,
+       "eind": 8.488
+      }
+     ]
+    },
+    {
+     "tekst": "But of every hundred barrels pumped today, Venezuela pumps just one.",
+     "begin": 8.938,
+     "eind": 12.537,
+     "woorden": [
+      {
+       "woord": "But",
+       "begin": 8.988,
+       "eind": 9.088
+      },
+      {
+       "woord": "of",
+       "begin": 9.113,
+       "eind": 9.162
+      },
+      {
+       "woord": "every",
+       "begin": 9.213,
+       "eind": 9.463
+      },
+      {
+       "woord": "hundred",
+       "begin": 9.512,
+       "eind": 9.787
+      },
+      {
+       "woord": "barrels",
+       "begin": 9.838,
+       "eind": 10.213
+      },
+      {
+       "woord": "pumped",
+       "begin": 10.262,
+       "eind": 10.488
+      },
+      {
+       "woord": "today,",
+       "begin": 10.537,
+       "eind": 10.812
+      },
+      {
+       "woord": "Venezuela",
+       "begin": 10.887,
+       "eind": 11.438
+      },
+      {
+       "woord": "pumps",
+       "begin": 11.488,
+       "eind": 11.787
+      },
+      {
+       "woord": "just",
+       "begin": 11.838,
+       "eind": 12.062
+      },
+      {
+       "woord": "one.",
+       "begin": 12.113,
+       "eind": 12.488
+      }
+     ]
+    },
+    {
+     "tekst": "Why? Most of this oil is thick, almost like tar.",
+     "begin": 12.938,
+     "eind": 15.688,
+     "woorden": [
+      {
+       "woord": "Why?",
+       "begin": 12.988,
+       "eind": 13.262
+      },
+      {
+       "woord": "Most",
+       "begin": 13.387,
+       "eind": 13.588
+      },
+      {
+       "woord": "of",
+       "begin": 13.613,
+       "eind": 13.662
+      },
+      {
+       "woord": "this",
+       "begin": 13.688,
+       "eind": 13.812
+      },
+      {
+       "woord": "oil",
+       "begin": 13.863,
+       "eind": 14.088
+      },
+      {
+       "woord": "is",
+       "begin": 14.137,
+       "eind": 14.262
+      },
+      {
+       "woord": "thick,",
+       "begin": 14.338,
+       "eind": 14.562
+      },
+      {
+       "woord": "almost",
+       "begin": 14.637,
+       "eind": 14.963
+      },
+      {
+       "woord": "like",
+       "begin": 14.988,
+       "eind": 15.162
+      },
+      {
+       "woord": "tar.",
+       "begin": 15.238,
+       "eind": 15.637
+      }
+     ]
+    },
+    {
+     "tekst": "Getting it out takes money, machines and experts. Venezuela is short of all three.",
+     "begin": 15.938,
+     "eind": 20.852,
+     "woorden": [
+      {
+       "woord": "Getting",
+       "begin": 15.988,
+       "eind": 16.238
+      },
+      {
+       "woord": "it",
+       "begin": 16.288,
+       "eind": 16.387
+      },
+      {
+       "woord": "out",
+       "begin": 16.438,
+       "eind": 16.613
+      },
+      {
+       "woord": "takes",
+       "begin": 16.663,
+       "eind": 16.887
+      },
+      {
+       "woord": "money,",
+       "begin": 16.938,
+       "eind": 17.188
+      },
+      {
+       "woord": "machines",
+       "begin": 17.238,
+       "eind": 17.762
+      },
+      {
+       "woord": "and",
+       "begin": 17.812,
+       "eind": 17.887
+      },
+      {
+       "woord": "experts.",
+       "begin": 17.938,
+       "eind": 18.562
+      },
+      {
+       "woord": "Venezuela",
+       "begin": 18.688,
+       "eind": 19.288
+      },
+      {
+       "woord": "is",
+       "begin": 19.337,
+       "eind": 19.438
+      },
+      {
+       "woord": "short",
+       "begin": 19.512,
+       "eind": 19.712
+      },
+      {
+       "woord": "of",
+       "begin": 19.738,
+       "eind": 19.788
+      },
+      {
+       "woord": "all",
+       "begin": 19.837,
+       "eind": 19.988
+      },
+      {
+       "woord": "three.",
+       "begin": 20.062,
+       "eind": 20.712
+      }
+     ]
+    },
+    {
+     "tekst": "Having oil is one thing.",
+     "begin": 21.352,
+     "eind": 22.802,
+     "woorden": [
+      {
+       "woord": "Having",
+       "begin": 21.402,
+       "eind": 21.677
+      },
+      {
+       "woord": "oil",
+       "begin": 21.753,
+       "eind": 21.977
+      },
+      {
+       "woord": "is",
+       "begin": 22.027,
+       "eind": 22.128
+      },
+      {
+       "woord": "one",
+       "begin": 22.177,
+       "eind": 22.378
+      },
+      {
+       "woord": "thing.",
+       "begin": 22.427,
+       "eind": 22.753
+      }
+     ]
+    },
+    {
+     "tekst": "Getting it out is another.",
+     "begin": 23.152,
+     "eind": 24.692,
+     "woorden": [
+      {
+       "woord": "Getting",
+       "begin": 23.203,
+       "eind": 23.427
+      },
+      {
+       "woord": "it",
+       "begin": 23.453,
+       "eind": 23.503
+      },
+      {
+       "woord": "out",
+       "begin": 23.552,
+       "eind": 23.703
+      },
+      {
+       "woord": "is",
+       "begin": 23.753,
+       "eind": 23.828
+      },
+      {
+       "woord": "another.",
+       "begin": 23.878,
+       "eind": 24.552
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
