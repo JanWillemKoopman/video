@@ -1,5 +1,7 @@
 # Regie
 
+> Geschreven voor het nieuws. Een explainer gebruikt alleen Eerlijk animeren en Stem en geluid, en heeft verder `docs/explainer-regie.md`.
+
 Dit bestand helpt kiezen en bewaakt wat eerlijk is. De vorm en de animaties staan in `docs/verhaal.md`, de visuele regie in `docs/visual-direction.md` en de volgorde van het werk in de skill `nieuwe-aflevering`.
 
 ## Voor wie en hoe het voelt

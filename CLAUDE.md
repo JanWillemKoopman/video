@@ -33,7 +33,7 @@ Elke instelling en elke regel staat op één plek. Welk document je bij welke st
 | Vormen en techniek | `docs/map-effects.md`, `docs/visuals.md`, `docs/effects.md`, `docs/compositions.md`, `docs/camera.md` | `docs/explainer-technieken.md`, `docs/explainer-film-schrijven.md` |
 | Wat er nog komt | `docs/roadmap.md` | `docs/roadmap-explainer.md` |
 
-Voor beide gelden `docs/regie.md` (smaak, eerlijkheid en stem), `docs/video-first.md` (nieuwsbeeld zoeken en vastleggen), `docs/audio-branding.md` met `config/audio-branding.json` (ORBIT) en `config/stemmen.json`.
+Voor beide gelden delen van `docs/regie.md` (eerlijkheid en stem) en `docs/video-first.md` (nieuwsbeeld zoeken en kiezen), zie de skill. Ook `docs/audio-branding.md` met `config/audio-branding.json` (ORBIT) en `config/stemmen.json` zijn gedeeld.
 
 Wie aan de code, de stijl of de bibliotheek werkt, begint in `docs/ontwikkeling.md`. Daar staan het overzicht van beide formats, wat ze delen en hoe je veilig iets toevoegt. Verslagen van eerdere versies zijn naslag en geen regel.
 

@@ -9,7 +9,7 @@ import {metVlag} from './kaart/vlaggen.ts';
 import {afstand} from './geo/rekenen.ts';
 import {DOOR, KAARTROLLEN, OPENINGEN, STREEK_MAX, UITLEGOPENINGEN, VLUCHTEN} from './opening.ts';
 import {isUitleg} from './formaten.ts';
-import {keurProductie, productieSchema} from './formatkeuze.ts';
+import {keurProductie, PRODUCTIEFORMATS} from './formatkeuze.ts';
 import {keurUitleg, uitlegSchema} from './uitleg.ts';
 import {leesThema} from './themas/namen.ts';
 import {kaartEffectSchema} from './visuals/effecten.ts';
@@ -175,7 +175,10 @@ export const origineelSchema = z.object({
 const basisSchema = z.object({
   soort: z.enum(['proefshot', 'nieuws', 'demo']),
   titel: z.string(),
-  productie: productieSchema.optional().describe('het format, vastgelegd bij het begin: news of explainer. Zonder waarde een nieuwsaflevering van vóór deze keuze. Zie docs/formatkeuze.md'),
+  productie: z.object({
+    format: z.enum(PRODUCTIEFORMATS).describe('news of explainer. Elke volgende stap leest dit en kiest nooit opnieuw'),
+    waarom: z.string().min(10).describe('waaraan het format in de opdracht is herkend, of wat de gebruiker antwoordde'),
+  }).strict().optional().describe('het format, vastgelegd bij het begin: news of explainer. Zonder waarde een nieuwsaflevering van vóór deze keuze. Zie docs/formatkeuze.md'),
   werkwijze: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1).describe('3: het Engelse verhaaltemplate voor nieuwe afleveringen, zie docs/verhaal.md. 2: bronbeeld met toestemmingsstatus, verhaalkeuze, hoofdhandeling en overgang per bericht. Eerdere afleveringen blijven 1 en veranderen dus niet'),
   formaat: z.number().int().optional().describe('versie van het vaste format in config/format.json, of vanaf 101 die van een explainer in config/explainer.json. Zo houdt een oude film haar eigen naam en duur'),
   uitleg: uitlegSchema.optional().describe('alleen in een explainer van The World Explained: de centrale vraag, het antwoord en de onderbouwing, zie docs/explainer.md'),

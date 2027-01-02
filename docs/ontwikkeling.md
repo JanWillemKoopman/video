@@ -168,8 +168,7 @@ Ze vertellen hoe iets is ontstaan en gelden niet als regel. Spreekt een verslag 
 
 ```bash
 npm ci
-pip install -r requirements.txt
-pip install -r requirements-redactie.txt
+pip install -r requirements.txt -r requirements-redactie.txt -r requirements-kaart.txt
 npm test
 npx tsc --noEmit
 node scripts/formatkeuze.ts "Maak een explainer over Taiwan"
@@ -213,7 +212,8 @@ python3 scripts/filmoplevering.py <naam> <film>
 ```
 
 - `--vast` bij `spraak.py` legt de stem vast. `--opnieuw` maakt een nieuwe.
-- `--van` en `--tot` bij `render.ts` renderen een fragment.
+- `--van` en `--tot` bij `render.ts` renderen een fragment, `--schaal .5` op halve maat, `--browsers 2` met minder rekenkracht en `--uit <map>` naar een eigen map.
+- Een aflevering die `nieuw.ts` net heeft aangemaakt is nog niet af. Drie tests keuren haar af tot elk bericht is ingevuld. Dat is geen fout in de repository.
 - `--diagnose` bij `render.ts`, samen met `--beelden`, laat zien waarom de camera daar staat. `--controle` bij `camera.ts` meet ook een oude film na.
 - `--publicatie` hoort achter `render.ts` én `controle.py`. Bij een explainer hoort het achter `scripts/atelier.ts`.
 - `--opening merk` of `--opening vraag` bij `render.ts` geldt alleen voor een explainer van versie 101.

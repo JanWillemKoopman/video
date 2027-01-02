@@ -93,3 +93,7 @@ test('een onderwerp, een lengte of een stem verandert het format nooit', () => {
   const kern: [string, string][] = [['Maak een nieuwe aflevering', 'news'], ['Make a news video', 'news'], ['Maak een explainer', 'explainer'], ['Create an explainer', 'explainer'], ['Maak een video', 'vraag']];
   for (const [o, f] of kern) for (const extra of [' over Venezuela', ' over Taiwan van 75 seconden', ' van 90 seconden', ' van 120 seconden met een vrouwenstem', ' met een vrouwenstem', ' with a female voice']) assert.equal(kiesFormat(`${o}${extra}.`).format, f, o + extra);
 });
+
+test('de formatkeuze draait in een verse kopie, dus zonder geïnstalleerde pakketten', () => {
+  for (const p of ['src/formatkeuze.ts', 'scripts/formatkeuze.ts']) for (const [, van] of readFileSync(p, 'utf8').matchAll(/from '([^']+)'/g)) assert.match(van, /^(\.\.?\/src\/|\.\/|node:)/, `${p} haalt ${van} op`);
+});

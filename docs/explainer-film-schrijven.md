@@ -110,6 +110,7 @@ export const WERKING: StudioRegie = {extra: [vat], camera: [
 ```
 
 ```tsx
+// useT, Plaats: '../tekst.tsx'. opScherm, opTijd: '../camera.ts'.
 const t = useT(); const staaf = opScherm(opTijd(WERKING.camera, t), STAAF);
 <Scene bouw={B.werking} van={T.vat} tot={T.bol} />
 <Wijs naam="Heat" sub="from splitting atoms" x={staaf.x} y={staaf.y} dx={120} dy={-200} op={T.splijt} tot={T.bol} maat={50} rood />
@@ -118,7 +119,7 @@ const t = useT(); const staaf = opScherm(opTijd(WERKING.camera, t), STAAF);
 `B` staat buiten de component: `const B = {werking: studio(WERKING)}`. Een ruimte bouwen kost seconden, dus nooit in de component zelf.
 
 - **Camera.** `van` is waar hij staat, `naar` waar hij naar kijkt, `hoek` is 32. Een voorwerp van vier eenheden hoog vult met een afstand van 15 ruim een derde van het beeld. Tussen twee standen vertrekt en landt hij zacht. `lijn: true` beweegt gelijkmatig, voor een lichte drift na aankomst.
-- **Ruimte.** Het beeld is hoog en smal. Stapel dingen liever boven elkaar of achter elkaar dan naast elkaar. Houd de bovenste 560 beeldpunten vrij voor de kop en blijf boven 1400, want daaronder staat de ondertitel.
+- **Ruimte.** Het beeld is hoog en smal. Stapel dingen liever boven elkaar of achter elkaar dan naast elkaar. Houd de bovenste 560 beeldpunten vrij voor een kop van twee regels en 720 bij drie, en blijf boven 1400, want daaronder staat de ondertitel.
 - **Glas.** Rood achter glas of water wordt roze. Zet het voorwerp dat telt ervoor, of laat de wand verdwijnen.
 - **Bewegen.** Alles komt uit `t`. Gebruik `loop(t, begin, eind)` voor van 0 naar 1. Geen toeval en geen klok.
 - **Waar het hoort.** Een voorwerp dat alleen bij dit onderwerp past, zoals een reactorvat, staat in het plan van de film. Kan een ander onderwerp het ook gebruiken, zet het dan in `src/atelier/b3/` zonder het onderwerp te noemen, met een regel in de index.

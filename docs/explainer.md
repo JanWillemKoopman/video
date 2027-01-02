@@ -112,7 +112,9 @@ Kleuren, letters, ondertitel, atlas, stemmen, ORBIT en de regels voor bron en to
 | Herbruikbare technieken | `src/atelier/b3/`, index in `docs/explainer-technieken.md` |
 | Beginnen, bouwen, renderen, opleveren | `scripts/explainer.ts`, `film.ts`, `atelier.ts`, `filmoplevering.py` |
 
-**Regels die alleen voor het nieuws gelden.** Vier of zes berichten, een nieuwsperiode, de ranglijst als vast bestand, het land noemen in elk bericht, een vlucht met kop tussen berichten, 55 tot 70 procent video, video in elk bericht en twee kaarthandelingen per bericht. Al het andere in `docs/regie.md`, `docs/visual-direction.md`, `docs/video-first.md` en de bibliotheken geldt voor beide.
+**Regels die alleen voor het nieuws gelden.** Vier of zes berichten, een nieuwsperiode, de ranglijst als vast bestand, het land noemen in elk bericht, een vlucht met kop tussen berichten, 55 tot 70 procent video, video in elk bericht en twee kaarthandelingen per bericht. Ook niet: een clip altijd in een venster, de kaart rondom zichtbaar, een wereldbol als opening en het vastleggen van clips met `beeld.py kandidaat`. Een film vult het scherm met echt beeld en bewaart de `herkomst` in het eigen bestand.
+
+**Wat uit de nieuwsdocumenten wel geldt**, en meer niet: Eerlijk animeren en Stem en geluid in `docs/regie.md`, het zoeken, kiezen en laten klinken van beeld in `docs/video-first.md`, en Controle van feiten en Te volgen zonder beeld in `docs/editorial.md`. Een getekend mensfiguur mag in een explainer als het een rol of aantal aangeeft, zoals een vakman bij een machine, en nooit een herkenbaar persoon.
 
 ## Het format veranderen
 

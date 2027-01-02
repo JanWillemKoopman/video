@@ -1,5 +1,3 @@
-import {z} from 'zod';
-
 /**
  * De keuze tussen de twee formats, op één plek en vóór elk onderzoek. news is The World This Week of een gewone aflevering en is de
  * standaard. explainer is The World Explained en komt er alleen als de opdracht daar zelf om vraagt. De regels staan uitgelegd in
@@ -10,12 +8,8 @@ export type Productieformat = (typeof PRODUCTIEFORMATS)[number];
 export const FORMATNAAM: Record<Productieformat, string> = {news: 'The World This Week, het nieuwsformat', explainer: 'The World Explained, het explainerformat'};
 export const SKILL: Record<Productieformat, string> = {news: 'nieuwe-aflevering', explainer: 'nieuwe-explainer'};
 
-/** Staat in elk afleveringsbestand en verandert daarna niet meer. */
-export const productieSchema = z.object({
-  format: z.enum(PRODUCTIEFORMATS).describe('news of explainer. Elke volgende stap leest dit en kiest nooit opnieuw'),
-  waarom: z.string().min(10).describe('waaraan het format in de opdracht is herkend, of wat de gebruiker antwoordde'),
-}).strict();
-export type Productie = z.infer<typeof productieSchema>;
+/** Staat in elk nieuw bestand en verandert daarna niet meer. Het schema staat in src/aflevering.ts, want dit bestand werkt zonder pakketten: de keuze komt vóór npm ci. */
+export type Productie = {format: Productieformat; waarom: string};
 
 /** `geen` is een opdracht die helemaal geen nieuwe film vraagt. `doe` zegt dan wat er wel moet gebeuren. */
 export type Keuze = {format: Productieformat | 'vraag' | 'geen'; waarom: string; vraag?: string; doe?: string};

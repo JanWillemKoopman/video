@@ -27,3 +27,10 @@ Waar het tweede format staat en wat er nog komt. Bouw alleen wat de gebruiker he
 - Een langere verdieping voor YouTube met dezelfde hoofdstukken.
 - Voorwerpen uit `src/atelier/b3/` ook op de kaart van het nieuws, bijvoorbeeld als vooraf gerenderd beeld met doorzichtige achtergrond. Nu kan dat alleen met de hand.
 - De bibliotheek met voorwerpen uit [een openstaand verzoek](https://github.com/janwillemkoopman/video/pull/3) staat nog op een eigen tak en wacht op het oordeel van de gebruiker. Die tak heeft vier bestanden uit `src/atelier/b3/` overgenomen. Laat ze bij het samenvoegen weer naar het origineel wijzen.
+
+**Gevonden bij de samenvoeging, voor versie 1.4.** Deze punten stonden al in versie 1.3 en zijn bewust niet veranderd.
+
+- Een film zonder clips draagt nergens het merk CONCEPT.
+- Vraagt de gebruiker om precies 90 seconden, dan meldt `src/atelier/filmkeuring.ts` een afwijking niet, want 90 is ook de standaard.
+- Het stembestand krijgt altijd `"soort": "proef"`, ook bij een echte film. Dat verwart met `"proef": true`.
+- De index met technieken noemt een kerncentrale al als voorbeeld. Test Explainer 2.0 dus met onderwerpen die nergens in de documentatie staan.

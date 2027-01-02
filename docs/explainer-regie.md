@@ -1,6 +1,6 @@
 # Regie van een explainer
 
-Hoe de uitleg in beeld komt. Maten, vensters, kaartrollen en kaartanimaties staan in `docs/visual-direction.md`, de smaak in `docs/regie.md`. Hoe een explainer eruitziet, staat in `docs/explainer-stijl.md`. Hier staat alleen wat bij een explainer anders is.
+Hoe de uitleg in beeld komt. Hoe een explainer eruitziet, staat in `docs/explainer-stijl.md`. De vensters, kaartrollen en maten van het nieuws gelden hier niet. Welke delen van de nieuwsdocumenten wel gelden, staat in `docs/explainer.md`.
 
 **De norm.** De kijker begrijpt iets doordat hij het ziet. Vraag bij elk beeld: wat weet hij hierna dat hij zonder dit beeld niet wist?
 
@@ -97,9 +97,9 @@ Kies er één. Past niets precies, kies dan de eenvoudigste vorm. De namen tusse
 
 ## Bouw op
 
-De kaart loopt door over de grens van een hoofdstuk. Gebruik dat.
+Informatie mag over de grens van een hoofdstuk blijven staan en verder groeien. Gebruik dat.
 
-- **Wat blijft staan, schrijf je in beide hoofdstukken hetzelfde op**, in het tweede met `"bij": "begin"`. Dan ziet de kijker het doorstaan en dooft het niet. Dat geldt voor `uitlichten`, `markeringen` en `geo`.
+- Alleen in versie 101, op de platte kaart: schrijf wat blijft staan in beide hoofdstukken hetzelfde op in `uitlichten`, `markeringen` en `geo`, in het tweede met `"bij": "begin"`.
 - Zet er per keer één ding bij. Nieuw krijgt de kleur, oud wordt rustig.
 - Haal weg wat niet meer helpt. Vier namen tegelijk op de kaart is het meeste.
 - **Het label en de stem zeggen hetzelfde.** Zegt de stem "under one", dan staat er 0,97 en geen afgeronde 1,0.

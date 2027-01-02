@@ -108,3 +108,8 @@ test('er staat geen conflictmarkering in de repository', () => {
   const r = spawnSync('git', ['grep', '-lE', '^(<{7} |>{7} |\\|{7} )'], {encoding: 'utf8'});
   assert.equal(r.stdout, '');
 });
+
+test('beide skills installeren alle pakketten die hun scripts nodig hebben', () => {
+  const lijsten = readdirSync('.').filter((f) => /^requirements.*\.txt$/.test(f));
+  for (const s of ['nieuwe-aflevering', 'nieuwe-explainer']) for (const l of lijsten) assert.ok(lees(`.claude/skills/${s}/SKILL.md`).includes(`-r ${l}`), `${s} mist ${l}`);
+});

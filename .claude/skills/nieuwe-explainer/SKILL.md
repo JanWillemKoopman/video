@@ -17,7 +17,8 @@ De gebruiker noemt een onderwerp. Doe de rest zelfstandig en vraag onderweg geen
 | `docs/explainer-stijl.md` | B3, de vaste stijl |
 | `docs/explainer-film-schrijven.md` | Ankers, clips, geluid, een eigen 3D-scène en de oplevering |
 | `docs/explainer-technieken.md` | Welke vormen er zijn en wanneer ze passen |
-| `docs/regie.md` en `docs/video-first.md` | Smaak, eerlijkheid en het zoeken van beeld |
+| `docs/regie.md`, Eerlijk animeren en Stem en geluid | Wat eerlijk is en hoe de stem klinkt. De rest is voor het nieuws |
+| `docs/video-first.md`, Zoeken, Het fragment kiezen, Origineel geluid en Uitspraken van betrokkenen | Nieuwsbeeld vinden en beoordelen. De rest is voor het nieuws |
 
 **Vast, dus niet vragen of kiezen.** Stijl B3, verticaal, Engels, Kokoro Fenrir en alleen op verzoek Kokoro Heart, ORBIT in opening en outro, de ondertitel, geen muziek onder het verhaal, en geen publicatie zonder toestemming voor elk beeld en geluid.
 
@@ -39,6 +40,16 @@ De gebruiker noemt een onderwerp. Doe de rest zelfstandig en vraag onderweg geen
 
 ## 1. Opdracht lezen
 
+Zet eerst de omgeving klaar. `ffmpeg` komt uit `apt-get`.
+
+```bash
+npm ci
+pip install -r requirements.txt -r requirements-redactie.txt -r requirements-kaart.txt
+export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
+```
+
+Is er geen browser, draai dan `npx remotion browser ensure` en laat `REMOTION_BROWSER` leeg. Weigert de omgeving een nieuwssite, vraag de gebruiker dan één keer om toegang en werk intussen met wat wel opent.
+
 Gebruik de tabel Wat de gebruiker zegt in `docs/explainer.md`. Vraag alleen iets als het onderwerp echt twee verschillende films kan betekenen. Noem in één zin welke vraag je gaat beantwoorden en begin.
 
 ```bash
@@ -47,15 +58,7 @@ node scripts/explainer.ts taiwan --vraag "Why does China want Taiwan?" --opdrach
 
 Voeg alleen toe wat de gebruiker zei: `--duur 75`, `--stem vrouw`, `--bron <link>` en `--wens "..."`. Met `--aard` zeg je of het een gebeurtenis, ontwikkeling of proces is. Het script maakt vijf bestanden met alleen de vraag en de outro. Ze renderen zodra `antwoord` is ingevuld en `scripts/film.ts` één keer heeft gedraaid. De stem haalt de eerste keer haar model van internet. De vraag mag na het onderzoek nog veranderen, pas dan `vraag` in het filmbestand, de eerste zin van de stem en de kop in de scène aan.
 
-Is er een artikel meegegeven, lees dat dan eerst en maak daar de vraag uit. Opent de link niet, zoek dan de oorspronkelijke bron of een bevestiging en meld het. Omzeil geen betaalmuur. Een nieuwe omgeving heeft eerst dit nodig, en `ffmpeg` uit `apt-get`:
-
-```bash
-npm ci
-pip install -r requirements.txt -r requirements-redactie.txt
-export REMOTION_BROWSER=$(ls /opt/pw-browsers/*/*/chrome-headless-shell | tail -1)
-```
-
-Is er geen browser, draai dan `npx remotion browser ensure` en laat `REMOTION_BROWSER` leeg. Weigert de omgeving een nieuwssite, vraag de gebruiker dan één keer om toegang en werk intussen met wat wel opent.
+Is er een artikel meegegeven, lees dat dan eerst en maak daar de vraag uit. Opent de link niet, zoek dan de oorspronkelijke bron of een bevestiging en meld het. Omzeil geen betaalmuur.
 
 ## 2. Onderzoek
 
@@ -73,7 +76,7 @@ Kies een of twee opbouwen. Toets de lijn met "maar" en "dus". Zet per hoofdstuk 
 
 ## 5. Beeld en geluid zoeken
 
-Zoek volgens `docs/video-first.md`, met de verwachting per soort onderwerp uit `docs/explainer-regie.md`. Zoek per hoofdstuk: wat bewijst dat dit echt is, wie zegt het zelf, en is er geluid van de plek zelf? Zoek ook één clip met een vast standpunt als je van echt beeld naar tekening wilt. Meet clips met licht of vuur met `scripts/flitsen.py`. Zet downloads in `public/beeld/atelier/prive/bron/`, buiten git, en vul `herkomst` volledig in.
+Zoek volgens de genoemde delen van `docs/video-first.md`, met de verwachting per soort onderwerp uit `docs/explainer-regie.md`. Zoek per hoofdstuk: wat bewijst dat dit echt is, wie zegt het zelf, en is er geluid van de plek zelf? Zoek ook één clip met een vast standpunt als je van echt beeld naar tekening wilt. Meet clips met licht of vuur met `scripts/flitsen.py`. Zet downloads in `public/beeld/atelier/prive/bron/`, buiten git, en vul `herkomst` volledig in.
 
 ## 6. Script en storyboard samen
 
