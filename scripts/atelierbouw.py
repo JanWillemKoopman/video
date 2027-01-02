@@ -44,14 +44,14 @@ def stereo(x):
     return np.stack([x, x], 1)
 
 
-def effect(soort, duur, op=0.0):
+def effect(soort, duur, op=0.0, slag=1.9):
     """Elk geluid is zacht, laag en zonder scherpe aanslag."""
     t = np.arange(int(duur * HZ)) / HZ
     if soort == "veld":  # wind over een open veld, met een lage dreun van de installatie
         x = band(ruis(duur, 3), 90, 420) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.17 * t))[:, None]
         return rand(x * 1.4 + stereo(0.06 * np.sin(2 * np.pi * 49 * t) + 0.03 * np.sin(2 * np.pi * 98.4 * t)), 0.6, 0.8)
     if soort in ("pomp", "pompstil"):  # één slag per omwenteling van de kruk, met staal dat meebuigt
-        uit = np.zeros((len(t), 2)); hoek = 2.36 + 1.9 * (t + op)  # gelijk aan `slag` en `fase` in src/atelier/proefb-plan.ts
+        uit = np.zeros((len(t), 2)); hoek = 2.36 + slag * (t + op)  # gelijk aan `slag` en `fase` in het plan van de scène
         if soort == "pompstil":
             u = np.clip((t - 0.2) / 1.9, 0, 1); hoek = 2.36 + 1.9 * (op + np.minimum(t, 0.2) + 1.9 * (u - u * u / 2))
         snel = np.gradient(hoek, 1 / HZ) / 1.9
@@ -100,6 +100,8 @@ def main(naam, kaal):
         leg(stemspoor, rand(x, 0.008, 0.05), z["op"] - 0.01)
     for c in m["beelden"]:
         bron = PRIVE / "bron" / c["bestand"]; doel = PRIVE / c["id"]; duur = c["tot"] - c["op"]
+        if bron.suffix == ".jpg":  # een foto staat stil en wordt rechtstreeks getoond
+            continue
         merk = doel / "bron.json"; nu = json.dumps([c["bestand"], c["van"], round(duur, 3)])
         if not merk.exists() or merk.read_text() != nu:
             if doel.exists(): shutil.rmtree(doel)
@@ -116,7 +118,7 @@ def main(naam, kaal):
     if not kaal:
         sfx = np.zeros((n, 2))
         for e in m["effecten"]:
-            duur = (e["tot"] - e["op"]) if "tot" in e else {"cijfer": 1.3}.get(e["soort"], 1.5); leg(sfx, effect(e["soort"], duur, e["op"]) * db(e["db"]), e["op"])
+            duur = (e["tot"] - e["op"]) if "tot" in e else {"cijfer": 1.3}.get(e["soort"], 1.5); leg(sfx, effect(e["soort"], duur, e.get("kruk", e["op"]), e.get("slag", 1.9)) * db(e["db"]), e["op"])
         mix += sfx * (1 - 0.45 * praat)[:, None]
     merk = np.zeros((n, 2))
     if m.get("orbit") is not None:

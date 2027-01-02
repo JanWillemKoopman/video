@@ -1,0 +1,8 @@
+{"soort": "proef", "taal": "en", "stem": {"motor": "kokoro", "stem": "am_fenrir", "tempo": 0.94}, "uitspraak": {"Maduro": "[[mədˈʊɹoʊ]]"}, "aanloop": 0.3, "uitloop": 0.3,
+ "scenes": [{"id": "a", "zinnen": [
+  {"tekst": "The US attacked Venezuela, and captured its president.", "pauze": 0.3},
+  {"tekst": "Why?", "pauze": 0.4},
+  {"tekst": "On January 3rd, 2026, American forces struck targets around Caracas, the capital.", "pauze": 0.3},
+  {"tekst": "They took President Maduro to New York, to face drug charges.", "pauze": 0.3},
+  {"tekst": "Washington called it an arrest.", "pauze": 0.3},
+  {"tekst": "But that same day, Trump also talked about oil.", "pauze": 0.3}]}]}

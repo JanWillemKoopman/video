@@ -1,6 +1,6 @@
 # Explainer 1.1: twee proefscènes
 
-Proef van 2 januari 2027. De gebruiker vond versie 1.0 technisch goed en visueel te gewoon. Deze ronde laat met twee scènes zien welk niveau haalbaar is. **Niets hieruit is verplicht voor toekomstige explainers tot de gebruiker heeft beoordeeld.** Versie 1.0 staat ongewijzigd in commit `748b92d`.
+Proef van 2 januari 2027. De gebruiker vond versie 1.0 technisch goed en visueel te gewoon. Deze ronde laat met twee scènes zien welk niveau haalbaar is. **De gebruiker heeft beoordeeld: opening A1 is gekozen, de filmische stijl B2 niet. De opvolger staat in `docs/explainer-stijl.md`.** Versie 1.0 staat ongewijzigd in commit `748b92d`.
 
 De voice-over, bronnen en het beeldverslag staan in `redactie/proefscenes-1-1.md`.
 

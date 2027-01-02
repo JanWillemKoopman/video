@@ -27,10 +27,16 @@ const composition = await selectComposition({serveUrl, id, inputProps: {}, puppe
 console.log(`Bundel klaar na ${tijd()}, ${composition.durationInFrames} frames`);
 const meld = ({text, type}: {text: string; type: string}) => { if (type === 'error') console.log(`BROWSER ${text}`); };
 if (v.beelden) {
-  for (const t of v.beelden.split(',').map(Number)) {
-    await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps)), output: `${uit}/beeld-${t.toFixed(2).padStart(5, '0')}.png`, puppeteerInstance: browser, scale: Number(v.schaal), onBrowserLog: meld, ...basis});
-    console.log(`beeld ${t} na ${tijd()}`);
-  }
+  const rij = v.beelden.split(',').map(Number); let volgende = 0;
+  await Promise.all(Array.from({length: Math.min(rij.length, Number(v.browsers) || 3)}, async (_, i) => {
+    const eigen = i ? await openBrowser('chrome', basis) : browser;
+    while (volgende < rij.length) {
+      const t = rij[volgende++];
+      await renderStill({serveUrl, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps)), output: `${uit}/beeld-${t.toFixed(2).padStart(5, '0')}.png`, puppeteerInstance: eigen, scale: Number(v.schaal), onBrowserLog: meld, ...basis});
+      console.log(`beeld ${t} na ${tijd()}`);
+    }
+    if (i) await eigen.close({silent: true});
+  }));
 } else {
   const eerste = Math.round(Number(v.van ?? 0) * composition.fps);
   const totaal = Math.min(composition.durationInFrames, Math.round(Number(v.tot ?? 1e6) * composition.fps)) - eerste;

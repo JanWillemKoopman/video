@@ -1,6 +1,6 @@
 # Regie van een explainer
 
-Hoe de uitleg in beeld komt. Maten, vensters, kaartrollen en kaartanimaties staan in `docs/visual-direction.md`, de smaak in `docs/regie.md`. Hier staat alleen wat bij een explainer anders is.
+Hoe de uitleg in beeld komt. Maten, vensters, kaartrollen en kaartanimaties staan in `docs/visual-direction.md`, de smaak in `docs/regie.md`. Hoe een explainer eruitziet, staat in `docs/explainer-stijl.md`. Hier staat alleen wat bij een explainer anders is.
 
 **De norm.** De kijker begrijpt iets doordat hij het ziet. Vraag bij elk beeld: wat weet hij hierna dat hij zonder dit beeld niet wist?
 

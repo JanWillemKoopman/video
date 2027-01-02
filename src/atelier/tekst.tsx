@@ -45,12 +45,12 @@ export const Verloop: React.FC<{boven?: number; onder?: number; hoogte?: number}
   <div style={{position: 'absolute', inset: `auto 0 0 0`, height: 640, background: `linear-gradient(rgba(6,10,16,0), rgba(6,10,16,${onder}))`}} />
 </AbsoluteFill>;
 /** Een beeldvullende clip, uit losse frames die scripts/atelierbouw.py klaarzet. Een langzame, doorlopende zoom en verder niets. */
-export const Beeldvullend: React.FC<{clip: Clip; concept?: boolean}> = ({clip, concept = true}) => {
+export const Beeldvullend: React.FC<{clip: Clip; concept?: boolean; /** Hoogte van de bronregel, als bovenin het onderwerp staat. */ y?: number}> = ({clip, concept = true, y = 60}) => {
   const t = useT(); if (t < clip.op - 1e-6 || t >= clip.tot - 1e-6) return null;
   const n = Math.round((t - clip.op) * 30) + 1; const u = (t - clip.op) / (clip.tot - clip.op); const s = (clip.schaal ?? 1) * (1 + 0.035 * u);
   return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Img src={staticFile(`beeld/atelier/prive/${clip.id}/${String(n).padStart(4, '0')}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${100 * (clip.x ?? 0.5)}% ${100 * (clip.y ?? 0.5)}%`, transform: `scale(${s})`, transformOrigin: `${100 * (clip.x ?? 0.5)}% ${100 * (clip.y ?? 0.5)}%`, filter: clip.kleur}} />
-    {concept && <div style={{...basis, right: 40, top: 60, fontSize: 24, fontWeight: letter.kop, letterSpacing: '0.02em', background: '#F2A93B', color: '#181A1D', padding: '4px 12px 6px'}}>CONCEPT</div>}
-    <div style={{...basis, right: 40, top: concept ? 106 : 60, fontSize: 24, fontWeight: letter.sterk, letterSpacing: 0, textShadow: SCHADUW}}>{clip.bron}</div>
+    <Img src={staticFile(clip.bestand.endsWith('.jpg') ? `beeld/atelier/prive/bron/${clip.bestand}` : `beeld/atelier/prive/${clip.id}/${String(n).padStart(4, '0')}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${100 * (clip.x ?? 0.5)}% ${100 * (clip.y ?? 0.5)}%`, transform: `scale(${s})`, transformOrigin: `${100 * (clip.x ?? 0.5)}% ${100 * (clip.y ?? 0.5)}%`, filter: clip.kleur}} />
+    {concept && <div style={{...basis, right: 40, top: y, fontSize: 24, fontWeight: letter.kop, letterSpacing: '0.02em', background: '#F2A93B', color: '#181A1D', padding: '4px 12px 6px'}}>CONCEPT</div>}
+    <div style={{...basis, right: 40, top: concept ? y + 46 : y, fontSize: 24, fontWeight: letter.sterk, letterSpacing: 0, ...(clip.bronvlak ? {background: 'rgba(24,26,29,.72)', padding: '4px 10px 6px'} : {textShadow: SCHADUW})}}>{clip.bron}</div>
   </AbsoluteFill>;
 };

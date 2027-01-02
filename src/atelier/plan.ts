@@ -2,7 +2,7 @@ import type {Tijdlijn} from '../aflevering.ts';
 import {ENKEL, maakOndertitels} from '../ondertitels.ts';
 
 /** De montage van een scène: wanneer de stem, de clips en het geluid beginnen. Dit bestand sturen zowel het beeld als het geluid aan. */
-export type Clip = {id: string; bestand: string; van: number; op: number; tot: number; /** Waar het midden van de uitsnede ligt, van 0 (links) tot 1. */ x?: number; y?: number; schaal?: number; db?: number; kleur?: string; bron: string};
+export type Clip = {id: string; bestand: string; van: number; op: number; tot: number; /** Waar het midden van de uitsnede ligt, van 0 (links) tot 1. */ x?: number; y?: number; schaal?: number; db?: number; kleur?: string; bron: string; /** Een donker vlak achter de bronregel, voor beeld met een lichte hoek. */ bronvlak?: boolean};
 export type Montage = {
   naam: string; duur: number; stem: {bestand: string; zinnen: {nr: number; op: number}[]};
   citaat?: {tekst: string; op: number; duur: number; woorden: number[]; clip?: string; van?: number};

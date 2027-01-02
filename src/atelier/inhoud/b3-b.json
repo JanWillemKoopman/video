@@ -1,0 +1,141 @@
+{
+ "naam": "b3-b",
+ "duur": 49.4,
+ "stem": {
+  "bestand": "stem-b3-b",
+  "zinnen": [
+   {
+    "nr": 0,
+    "op": 0.4
+   },
+   {
+    "nr": 1,
+    "op": 8.0
+   },
+   {
+    "nr": 2,
+    "op": 12.4
+   },
+   {
+    "nr": 3,
+    "op": 14.7
+   },
+   {
+    "nr": 4,
+    "op": 22.3
+   },
+   {
+    "nr": 5,
+    "op": 27.6
+   },
+   {
+    "nr": 6,
+    "op": 30.0
+   },
+   {
+    "nr": 7,
+    "op": 33.6
+   },
+   {
+    "nr": 8,
+    "op": 37.1
+   },
+   {
+    "nr": 9,
+    "op": 41.3
+   },
+   {
+    "nr": 10,
+    "op": 44.7
+   }
+  ]
+ },
+ "nadruk": [
+  "largest",
+  "hundred",
+  "seventeen",
+  "one",
+  "heavy.",
+  "syrup,",
+  "shrinking",
+  "fired.",
+  "stopped.",
+  "sanctions",
+  "hard",
+  "disagree"
+ ],
+ "beelden": [
+  {
+   "id": "b3b-pomp",
+   "bestand": "jaknikker-weltspiegel.mp4",
+   "van": 0.6,
+   "op": 4.3,
+   "tot": 5.6,
+   "x": 0.488,
+   "y": 0,
+   "bron": "Video: ARD Weltspiegel"
+  }
+ ],
+ "effecten": [
+  {
+   "soort": "ruimte",
+   "op": 0,
+   "tot": 1.6,
+   "db": -9
+  },
+  {
+   "soort": "veld",
+   "op": 5.6,
+   "tot": 7.8,
+   "db": -10
+  },
+  {
+   "soort": "pomp",
+   "op": 5.6,
+   "tot": 8.0,
+   "db": -8,
+   "kruk": 1.171,
+   "slag": 1.4
+  },
+  {
+   "soort": "duik",
+   "op": 7.1,
+   "tot": 9.5,
+   "db": -5
+  },
+  {
+   "soort": "vaten",
+   "op": 10.3,
+   "tot": 11.9,
+   "db": -2
+  },
+  {
+   "soort": "cijfer",
+   "op": 12.75,
+   "db": -7
+  },
+  {
+   "soort": "vaten",
+   "op": 15.1,
+   "tot": 16.6,
+   "db": -4
+  },
+  {
+   "soort": "cijfer",
+   "op": 18.4,
+   "db": -7
+  },
+  {
+   "soort": "vloei",
+   "op": 23.5,
+   "tot": 26.5,
+   "db": -9
+  },
+  {
+   "soort": "ruimte",
+   "op": 44.2,
+   "tot": 46,
+   "db": -10
+  }
+ ]
+}

@@ -6,7 +6,7 @@ import * as THREE from 'three';
  * Een driedimensionaal toneel binnen Remotion. Elk beeld volgt alleen uit de tijd t, dus een render is altijd gelijk.
  * Het toneel wordt één keer per tabblad gebouwd en daarna per frame getekend.
  */
-export type Toneel = {scene: THREE.Scene; camera: THREE.Camera; /** Zet alles op zijn plek voor tijd t in seconden. */ zet: (t: number) => void};
+export type Toneel = {scene: THREE.Scene; camera: THREE.Camera; /** Zet alles op zijn plek voor tijd t in seconden. */ zet: (t: number) => void; /** Een eigen manier van tekenen, bijvoorbeeld met contactschaduwen. */ teken?: () => void};
 export type Bouwer = (r: THREE.WebGLRenderer, breed: number, hoog: number) => Promise<Toneel> | Toneel;
 type Klaar = {r: THREE.WebGLRenderer; toneel: Toneel};
 const klaar = new Map<Bouwer, Promise<Klaar>>();
@@ -39,7 +39,7 @@ export const Drie: React.FC<{bouw: Bouwer; t: number; breed?: number; hoog?: num
   useLayoutEffect(() => {
     if (!k) return;
     k.toneel.zet(t);
-    k.r.render(k.toneel.scene, k.toneel.camera);
+    if (k.toneel.teken) k.toneel.teken(); else k.r.render(k.toneel.scene, k.toneel.camera);
     continueRender(wacht);
   }, [k, t, wacht]);
   return <div ref={houder} style={{position: 'absolute', inset: 0}} />;

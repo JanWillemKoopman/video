@@ -173,8 +173,9 @@ Een eigen traject naast de nieuwsafleveringen. Het verandert niets aan MVP 6, MV
 | Stap | Onderwerp | Status |
 | --- | --- | --- |
 | Explainer 1.0 | Format, keuze tussen de formats, skill, opening `merk` en `vraag`, doorlopende kaart, slotkaart, vier toetsen en een eerste film | Gebouwd en getest met één film. Vijf andere onderwerpen zijn alleen tot en met het skelet getest |
-| Explainer 1.1 | Twee proefscènes met filmische 3D, beeldvullend nieuwsbeeld en eigen geluid, zie `docs/explainer-1-1-proefscenes.md` | Gebouwd en getest op 2 januari 2027. Het oordeel van de gebruiker volgt nog, dus niets hiervan is al verplicht |
-| Explainer 1.2 | De hele Venezuela-explainer opnieuw in de gekozen stijl | Gepland, niet vrijgegeven |
+| Explainer 1.1 | Twee proefscènes met filmische 3D, beeldvullend nieuwsbeeld en eigen geluid, zie `docs/explainer-1-1-proefscenes.md` | Gebouwd en getest op 2 januari 2027. De gebruiker vond het een grote verbetering en koos opening A1. De filmische stijl is niet gekozen, want ze raakte te ver van de huisstijl |
+| Explainer 1.2 | Dezelfde twee scènes in stijl B3, lichte 3D binnen de huisstijl, zie `docs/explainer-stijl.md` en `docs/explainer-1-2-onderzoek.md` | Gebouwd en getest op 2 januari 2027. Het oordeel van de gebruiker volgt nog, dus B3 is kandidaat en niets is al verplicht |
+| Explainer 1.3 | De hele Venezuela-explainer opnieuw in de gekozen stijl | Gepland, niet vrijgegeven |
 
 **Gemaakte keuzes.** Eén technische motor en twee sets redactieregels. Een hoofdstuk is een scène zonder vlucht. Hoe een verhaal is opgebouwd, is redactie en geen code. Opening `vraag` is de voorlopige standaard tot de gebruiker kiest.
 

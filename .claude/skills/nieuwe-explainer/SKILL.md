@@ -7,7 +7,7 @@ description: Maakt een explainer van The World Explained, een Engelstalige verti
 
 **Eerst het format.** Draai `node scripts/formatkeuze.ts "<opdracht>"` en zeg in één zin welk format het is. Deze skill is voor `explainer`. Is het `news`, ga dan naar de skill `nieuwe-aflevering`. Zie `docs/formatkeuze.md`.
 
-De gebruiker noemt een onderwerp. Doe de rest zelfstandig. Dit bestand geeft de volgorde. Lees eerst `docs/explainer.md`, `docs/explainer-editorial.md` en `docs/explainer-regie.md`, daarna `docs/regie.md`, `docs/visual-direction.md`, `docs/video-first.md`, `docs/visuals.md`, `docs/effects.md`, `docs/map-effects.md`, `docs/compositions.md` en `docs/camera.md`.
+De gebruiker noemt een onderwerp. Doe de rest zelfstandig. Dit bestand geeft de volgorde. Lees eerst `docs/explainer.md`, `docs/explainer-editorial.md`, `docs/explainer-regie.md` en `docs/explainer-stijl.md`, daarna `docs/regie.md`, `docs/visual-direction.md`, `docs/video-first.md`, `docs/visuals.md`, `docs/effects.md`, `docs/map-effects.md`, `docs/compositions.md` en `docs/camera.md`.
 
 Alles wat met het maken zelf te maken heeft, zoals beeld vastleggen, montage, camera, stem, geluid en vrijgeven, staat in `.claude/skills/nieuwe-aflevering/SKILL.md` en is hier hetzelfde. Waar daar een aantal berichten, een periode, een ranglijst, een vlucht of 55 tot 70 procent video staat, geldt `docs/explainer.md`.
 
@@ -62,10 +62,11 @@ Zoek volgens `docs/video-first.md`, met de verwachting per soort onderwerp uit `
 ## 6. Script en regie samen
 
 1. Schrijf de tabel in `redactie/<naam>.md`: de zin, wat de kijker ziet en wat hij daardoor begrijpt. Kies de vorm met Kies per gedachte de vorm in `docs/explainer-regie.md`.
-2. Zet cijfers in `gegevens`, zodat kaart en grafiek hetzelfde zeggen.
-3. Laat wat van belang blijft doorstaan in het volgende hoofdstuk, zie Bouw op.
-4. Vul `slotkaart` in.
-5. Doe de toets Alleen luisteren, het liefst met een lezer die niets weet. Verbeter vóór de stem.
+2. Kijk of een gedachte pas duidelijk wordt met een eigen tekening. Wat er al is, staat onder Technieken die er zijn in `docs/explainer-stijl.md`. Die stijl is kandidaat: maak er een proefscène mee als de gebruiker daarom vraagt, en zet haar niet vanzelf in een aflevering.
+3. Zet cijfers in `gegevens`, zodat kaart en grafiek hetzelfde zeggen.
+4. Laat wat van belang blijft doorstaan in het volgende hoofdstuk, zie Bouw op.
+5. Vul `slotkaart` in.
+6. Doe de toets Alleen luisteren, het liefst met een lezer die niets weet. Verbeter vóór de stem.
 
 ```bash
 node scripts/camera.ts <naam>
