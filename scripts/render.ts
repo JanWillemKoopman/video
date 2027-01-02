@@ -103,6 +103,8 @@ if (aflevering.werkwijze === 3) {
 // Eén keer uitgerekend uit de woordtijden en frames van nu, zodat een verschoven beeld ook zijn geluid meeneemt.
 const spoor = mengGeluid(naam, aflevering, tijdlijn, beelden);
 const lijst = leesBeelden(naam, aflevering.basis);
+// Een verwijzing naar een geschrapt woord komt zo vóór de render aan het licht en niet erna.
+if (aflevering.regie && !values.beelden) maakStoryboard(aflevering, tijdlijn, lijst);
 const weg = aflevering.werkwijze >= 2 ? verdrongen(aflevering, lijst, naam) : [];
 for (const w of weg) console.log(`LET OP, voorkeursbeeld niet in beeld. ${w}`);
 if (aflevering.werkwijze >= 2) writeFileSync(`${uit}/${bestand}-beeldverslag.md`, maakBeeldverslag(aflevering, tijdlijn, lijst, beelden, values.publicatie, weg));

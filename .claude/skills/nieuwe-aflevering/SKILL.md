@@ -12,7 +12,7 @@ De gebruiker geeft een dag, week of periode op en soms eigen artikelen. Doe de r
 | Stap | Resultaat |
 | --- | --- |
 | 1. Opdracht | `selectie`, `periode`, `datum` en de onderwerpen van de gebruiker |
-| 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten |
+| 2. Kandidaten met beeld | `redactie/<naam>.md` met circa negen kandidaten. Bij de weekaflevering eerst de ranglijst, dan per bericht het visuele plan en pas daarna het beeld |
 | 3. Keuze van zes | Zes berichten met `keuze`, feiten en gekozen beeld in het afleveringsbestand |
 | 4. Script en kaart samen | Bij de weekaflevering eerst een tijdsbudget per bericht. Daarna per zin wat er op de kaart gebeurt en welk tweede beeld erbij staat. Bij de weekaflevering ook een `regieplan` per bericht, volgens `docs/visual-direction.md` |
 | 5. Het geheel beoordelen | Eén overzicht met zes regels, volgorde vastgesteld |
@@ -94,7 +94,11 @@ De gebruiker kan een link, geplakte tekst of een bijlage meegeven. Dat is een ge
 
 ## 2. Kandidaten met hun beeld
 
-**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Zoek pas daarna beeld, alleen bij de gekozen berichten, met punt 1 en 2 hieronder. **Begin met bewegend beeld, volgens `docs/video-first.md`.** Zoek per bericht twee tot vier verschillende fragmenten bij minstens vier soorten bronnen. Beoordeel van elk fragment ook het geluid en zoek naar een korte uitspraak van een betrokkene. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
+**Internationale weekaflevering.** Sla de telling, de onderwerpen en de feeds hieronder over. Maak eerst de longlist en de ranglijst volgens `docs/editorial.md` en leg de keuze vast met `node scripts/ranglijst.ts <naam>`. Lees daarna de bronnen van de gekozen berichten, met punt 1 hieronder.
+
+**Maak dan per bericht het visuele plan, vóór je één clip zoekt.** De vijf vragen staan onder Het visuele plan in `docs/visual-direction.md`. Houd er `docs/kaartobjecten.md` en de tabel bovenaan `docs/map-effects.md` naast. Zo weet je welk deel de kaart zelf naspeelt en voor welk deel je beeld zoekt. Doe je dit later, dan vullen de vensters de film en blijft de kaart een achtergrond met stippen.
+
+Zoek daarna beeld, alleen bij de gekozen berichten, met punt 2 hieronder. **Begin met bewegend beeld, volgens `docs/video-first.md`.** Zoek per bericht twee tot vier verschillende fragmenten bij minstens vier soorten bronnen. Beoordeel van elk fragment ook het geluid en zoek naar een korte uitspraak van een betrokkene. Vind je geen goed beeld, dan blijft het bericht staan en vertelt de kaart het.
 
 **Elke andere aflevering.** Reken op circa negen kandidaten, de onderwerpen van de gebruiker meegeteld. Zoek breed naar nieuws met een zichtbaar of voelbaar gevolg voor de doelgroep. Denk aan muziek en artiesten, publieke relaties en opvallende uitspraken, politiek en machtsstrijd, Trump en andere internationale hoofdrolspelers, wereldeconomie, oorlog en de gevolgen, criminaliteit, geweld, drugs, technologie, sport, geld, school, reizen en online cultuur.
 
@@ -169,14 +173,14 @@ node scripts/tijdsbudget.ts <naam>
 
 Draai het opnieuw als de tekst er staat. Zit een bericht of de film boven het budget, schrap dan nu en niet pas na de stem.
 
-1. Maak per bericht een tabel met drie kolommen: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Kies die zelf per zin met de vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
+1. Maak per bericht het storyboard: de zin, wat er op dat werkwoord op de kaart gebeurt en welke visual erboven komt. Zet er in de weekaflevering het niveau van de kaart en de camera bij, met het visuele plan als begin. Kies die zelf per zin met de vragen in `docs/visuals.md` en noteer ook welke vormen afvielen. Zet de tabel in `redactie/<naam>.md`. Een zin zonder handeling herschrijf je of schrap je.
 2. Kies per handeling iets uit de bibliotheek in `docs/verhaal.md`. Past er niets echt, bouw dan een nieuwe zoals daar staat. Kijk welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
    ```bash
    jq -r 'select(.werkwijze == 3 and .soort == "nieuws") | .datum as $d | .scenes[] | [$d, .id, ([.objecten[] | .soort + ":" + (.vorm // "")] | unique | join(" "))] | @tsv' afleveringen/*.json | sort | tail -12
    ```
 
-3. **Weekaflevering.** Zoek per bericht twee tot vier animaties die iets uitleggen en schrijf het `regieplan`, allebei volgens `docs/visual-direction.md`. Houd één verhaallijn per bericht, zie `docs/editorial.md`.
+3. **Weekaflevering.** Schrijf het `regieplan` met `niveau` en `mist`, en kies twee of drie animaties die iets uitleggen, liefst één die het nieuws naspeelt. Geef elk voorwerp een `bijschrift` en `kantel` waar dat nodig is. Zie `docs/visual-direction.md`. Houd één verhaallijn per bericht, zie `docs/editorial.md`.
 4. Laat het gevolg van elke stap staan en laat de volgende erop doorbouwen. Geef een voorwerp alleen een `tot` als het verhaal echt verder gaat.
 5. Schrijf `zinnen` in het Engels, met het aantal woorden uit het tijdsbudget, en anders uit De tekst in `docs/verhaal.md`. **Noem in de eerste of tweede zin van elk bericht het land en de partijen**, volgens Te volgen zonder beeld in `docs/editorial.md`. Toets elke zin aan de bron. Zet een naam of afkorting die verkeerd klinkt in `uitspraak`.
 6. Vul `verhaal` en `handeling` in. `kernclaim`, `verhaal` en `handeling` zijn voor de redactie en blijven Nederlands. Alles wat in beeld komt is Engels.
@@ -245,7 +249,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 - **Namen en getallen.** Hun plek kiest het systeem zelf, samen en vast voor de hele film. Verschuif niets met de hand. Meldt `scripts/camera.ts` of de render dat een naam of cijfer geen plek krijgt, bekijk dan `node scripts/labels.ts <naam>` en laat een ander label eerder ophouden, kies een andere compositie of haal een naam weg.
 - **Satellietbeeld.** Haal een gedateerd beeld op met `scripts/geodata.py opname`. Dat legt er vanzelf een ruimer beeld van dezelfde dag onder, zodat de vlucht erheen en terug natuurlijk overgaat in de kaart. Meer staat in `docs/camera.md`.
 - **Effecten.** Kies ze per zin volgens `docs/effects.md`, elk met `waarom` op het woord waar de blik heen moet. Er is er hooguit één tegelijk die zelf de aandacht vraagt. De meeste visuals hebben er geen nodig. Vraag de gebruiker er niet om.
-- **Regie.** `node scripts/regie.ts <naam>` meet de maten van de vensters, de rollen van de kaart en de kaartanimaties. Lees het als hulp bij je oordeel en haal geen aantal met versiering.
+- **Regie.** `node scripts/regie.ts <naam>` meet de maten van de vensters, de niveaus van de kaart en hoeveel animaties, voorwerpen, lijnen en labels er zijn. Staat een bericht nergens op niveau 3, kijk dan nog één keer in `docs/kaartobjecten.md`. Lees het als hulp bij je oordeel en haal geen aantal met versiering.
 - **Leestijd.** `node scripts/overzicht.ts <naam>` toont per visual hoelang hij echt te lezen is en hoeveel er nodig is. Los elk tekort op voor de render.
 - **Wissel.** Kies per overgang `soort` uit `bol`, `uit`, `streek` en `rustig`, zie Overgangen in `docs/visual-direction.md`. De rest gaat vanzelf. De eerste visual van een bericht komt nooit eerder dan een derde seconde na de start, reken daarop bij de leestijd.
 - **Geografische effecten.** Kies ze vóór de tekst vaststaat, met de twaalf vragen onder Kiezen in `docs/map-effects.md`, en leg ze vast in `geo` met `waarom`. Vraag de gebruiker er niet om. Zo werk je:
@@ -274,7 +278,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 
 ## 8. Controle en conceptversie
 
-1. Controleer eerst of het nieuws nog klopt, volgens Vlak voor de definitieve render in `docs/editorial.md`. Render daarna stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op elk moment waarop iets verandert. Kijk op telefoongrootte of namen, stempels, voorwerpen en de headline elkaar niet bedekken en of niets onder de ondertitel verdwijnt.
+1. Controleer eerst of het nieuws nog klopt, volgens Vlak voor de definitieve render in `docs/editorial.md`. Render daarna stilstaande beelden met `node scripts/render.ts <naam> --beelden 0,2,5` op elk moment waarop iets verandert. Kijk op telefoongrootte of namen, stempels, voorwerpen en de headline elkaar niet bedekken en of niets onder de ondertitel verdwijnt. Vraag bij elk voorwerp: herken ik het zonder uitleg, en kan iemand er een verkeerd feit uit halen?
 2. Render de conceptversie en controleer haar.
 
    ```bash
@@ -309,7 +313,7 @@ De indeling, het tweede beeld en de geluiden staan in `docs/verhaal.md`. Hier st
 6. Werk de teststatus bij in `docs/visuals.md` en `docs/effects.md` als een vorm of effect voor het eerst in een aflevering zit. Leg een nieuwe afspraak met de gebruiker vast in het bestand waar die regel thuishoort.
 7. Leg `afleveringen/<naam>.json`, `redactie/<naam>.md`, `opname/<naam>`, `public/beeld/<naam>` en `public/geo/<naam>` samen vast in git. Controleer dat er geen beeld zonder toestemming tussen zit.
 
-Lever de film, ondertitels, bronnenlijst en het beeldverslag op. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Vergelijk drie tijden uit het beeldverslag met de film zelf. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
+Lever de film, ondertitels, bronnenlijst en het beeldverslag op, met de voorwerpen en kaartanimaties uit `regie.ts --momenten`. Het beeldverslag noemt per beeld wat te zien is, de link, de maker en het fragment, en bovenaan één keer welke toestemming de gebruiker nog regelt. Vergelijk drie tijden uit het beeldverslag met de film zelf. Noem in de oplevering per bericht of de gebruiker het koos of dat Claude het aanvulde. Noem daarna de periode, vervangen beelden, onzekerheden, de tijdcodes van de sterkste scènes en wat je niet kon beoordelen, zoals hoe de stem klinkt.
 
 ## 9. Beeld vrijgeven in dezelfde editie
 

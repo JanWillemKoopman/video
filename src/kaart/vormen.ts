@@ -9,7 +9,7 @@ import type {Bouwsel, Vorm} from './verhaalsoorten.ts';
  */
 export type {Bouwsel, Vorm};
 /** Voorwerpen die vliegen. Ze krijgen een schaduw op de grond en een spoor. */
-export const VLIEGT: readonly Vorm[] = ['jet', 'vliegtuig', 'drone', 'helikopter', 'raket'];
+export const VLIEGT: readonly Vorm[] = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket'];
 export const VAART: readonly Vorm[] = ['schip', 'tanker'];
 
 type Tint = {boven: string; zij: string; voor?: string};
@@ -56,6 +56,28 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
     ...b(spiegel([[0.5, 0.01], [0.3, 0.06], [-0.4, 0.06]]), 0, 0.13, kleur ? verf(kleur) : t('#8F978E', '#4C544C')),
     ...b(rechthoek(-0.44, -0.4, 0.26 * Math.abs(Math.cos(f * 1.9 + i)) + 0.03), 0.04, 0.08, DONKER),
   ];
+  // Een vliegende vleugel met opstaande punten en een propeller achterop, naar de drone die Cuba op 1 januari 2027 liet zien.
+  if (vorm === 'vleugeldrone') {
+    const verfje = verf(kleur ?? '#F0641E');
+    return [
+      ...b(rechthoek(-0.34, -0.31, 0.3 * Math.abs(Math.cos(f * 1.9 + i)) + 0.05), 0.03, 0.09, DONKER),
+      ...[-1, 1].flatMap((z) => b([[0.22, z * 0.06], [-0.2, z * 0.62], [-0.34, z * 0.62], [-0.24, z * 0.06]] as Plat[], 0.02, 0.07, verfje)),
+      ...[-1, 1].flatMap((z) => b([[-0.13, z * 0.4], [-0.17, z * 0.47], [-0.31, z * 0.47], [-0.28, z * 0.4]] as Plat[], 0.07, 0.075, WIT)),
+      ...[-1, 1].flatMap((z) => b([[-0.16, z * 0.6], [-0.16, z * 0.64], [-0.4, z * 0.64], [-0.4, z * 0.6]] as Plat[], 0.02, 0.2, verfje)),
+      ...b(spiegel([[0.34, 0.05], [0.1, 0.11], [-0.3, 0.07]]), 0, 0.14, verfje, spiegel([[0.3, 0.035], [0.1, 0.07], [-0.29, 0.045]])),
+      ...b(spiegel([[0.46, 0.02], [0.4, 0.06], [0.24, 0.075]]), 0, 0.13, DONKER, spiegel([[0.42, 0.015], [0.37, 0.04], [0.24, 0.05]])),
+      ...b(rechthoek(-0.2, 0.16, 0.06), 0.14, 0.15, WIT),
+    ];
+  }
+  // Een wegversperring: rood-witte balk op twee poten, dwars op de rijrichting.
+  if (vorm === 'versperring') {
+    const balk = (z0: number, z1: number) => Array.from({length: 7}, (_, n) => n).flatMap((n) => b([[0.05, -0.56 + n * 0.16], [0.05, -0.4 + n * 0.16], [-0.05, -0.4 + n * 0.16], [-0.05, -0.56 + n * 0.16]], z0, z1, n % 2 ? WIT : t('#E4342B', '#B0211A', '#C92B23')));
+    return [
+      ...[-0.42, 0.42].flatMap((r) => b(rechthoek(-0.2, 0.2, 0.07, r), 0, 0.07, DONKER)),
+      ...[-0.42, 0.42].flatMap((r) => b(rechthoek(-0.03, 0.03, 0.06, r), 0.07, 0.62, DONKER)),
+      ...balk(0.2, 0.36), ...balk(0.46, 0.62),
+    ];
+  }
   if (vorm === 'helikopter') {
     const draai = f * 0.85 + i;
     const wiek = (a: number): Plat[] => ([[0, -0.018], [0.52, -0.026], [0.52, 0.026], [0, 0.018]] as Plat[]).map(([v, r]) => [v * Math.cos(a) - r * Math.sin(a) + 0.1, v * Math.sin(a) + r * Math.cos(a)]);
@@ -102,6 +124,18 @@ export const vlakken = (vorm: Vorm, k: Kader, h: number, f: number, i = 0, kleur
     ...b(rechthoek(-0.49, 0.49, 0.245), 0.17, 0.29, DONKER),
     ...b(rechthoek(-0.5, 0.48, 0.25), 0.29, 0.34, kleur ? verf(kleur) : WIT, rechthoek(-0.47, 0.44, 0.22)),
   ];
+  // De uitgewerkte bus voor een ruil, evacuatie of reis: wielen, losse zijramen, een voorruit en een licht dak. Zo blijft hij ook klein een bus.
+  if (vorm === 'touringcar') {
+    const lak = kleur ? verf(kleur) : t('#F2F4F5', '#A9B4BC');
+    return [
+      ...[-0.32, 0.3].flatMap((v) => [-1, 1].flatMap((z) => b(rechthoek(v - 0.06, v + 0.06, 0.05, z * 0.135), 0, 0.1, DONKER))),
+      ...b(rechthoek(-0.5, 0.5, 0.3), 0.05, 0.2, lak),
+      ...b(rechthoek(-0.49, 0.5, 0.29), 0.2, 0.34, DONKER, rechthoek(-0.49, 0.47, 0.28)),
+      ...[-0.49, -0.29, -0.09, 0.11, 0.31].flatMap((v) => b(rechthoek(v, v + 0.035, 0.302), 0.2, 0.34, lak, rechthoek(v, v + 0.035, 0.292))),
+      ...b(rechthoek(-0.5, 0.47, 0.3), 0.34, 0.4, lak, rechthoek(-0.48, 0.44, 0.26)),
+      ...b(rechthoek(-0.3, 0.1, 0.13), 0.4, 0.43, t('#FFFFFF', '#AEB8C0')),
+    ];
+  }
   if (vorm === 'auto' || vorm === 'politieauto') return [
     ...b(rechthoek(-0.5, 0.5, 0.44), 0.05, 0.24, vorm === 'politieauto' ? WIT : kleur ? verf(kleur) : verf(['#C9D2D9', '#D8483E', '#3E7CB1', '#F0F2F3'][i % 4])),
     ...b(rechthoek(-0.34, 0.22, 0.4), 0.24, 0.42, t(vorm === 'politieauto' ? '#F6F8F9' : '#DDE4E8', '#1E2C38', '#24323F'), rechthoek(-0.26, 0.1, 0.34)),
@@ -155,6 +189,33 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
     ...blokje(0, 0, 0.9, 1.05, 0.05, t('#59656F', '#343D45')),
     ...[-0.27, 0, 0.27].flatMap((v) => [-0.26, 0.26].flatMap((r) => [...blokje(v, r, 0.2, 0.44, 0.2, t('#DCE3E8', '#80909C', '#9BAAB5'), 0.05), ...blokje(v, r, 0.05, 0.36, 0.05, t('#6FD3FF', '#2A7FA8'), 0.25)])),
   ];
+  // Een scheepswerf: een droogdok met een romp erin, loodsen ernaast en een portaalkraan eroverheen.
+  if (soort === 'werf') return [
+    ...blokje(0, 0, 1.3, 1.05, 0.05, t('#9AA4AC', '#56616A')),
+    ...[0.38, 0].flatMap((v) => b(rechthoek(v - 0.17, v + 0.17, 0.3, -0.34), 0.05, 0.3, t('#8FA3B2', '#4A5C69', '#647887'), rechthoek(v - 0.06, v + 0.06, 0.3, -0.34))),
+    ...b(rechthoek(-0.6, 0.56, 0.44, 0.2), 0.05, 0.055, t('#4C7F9E', '#31586F')),
+    ...b([[0.5, 0.2], [0.3, 0.33], [-0.42, 0.33], [-0.42, 0.07], [0.3, 0.07]], 0.055, 0.2, t('#C4CCD2', '#5D6A75', '#76848F')),
+    ...blokje(-0.2, 0.2, 0.26, 0.17, 0.14, WIT, 0.2),
+    ...blokje(-0.24, 0.2, 0.05, 0.05, 0.16, DONKER, 0.34),
+    ...[-0.04, 0.47].flatMap((r) => blokje(0.14, r, 0.07, 0.05, 0.62, t('#F2A52C', '#9A5E10', '#BE7A1A'), 0.05)),
+    ...b(rechthoek(0.09, 0.19, 0.72, 0.2), 0.67, 0.75, t('#F2A52C', '#9A5E10', '#BE7A1A')),
+    ...blokje(0.14, 0.2, 0.12, 0.1, 0.1, DONKER, 0.57),
+  ];
+  // De Azaditoren van Teheran, versimpeld: vier voeten die naar een smalle taille lopen, met een breder wordend bovendeel.
+  if (soort === 'azadi') {
+    const steen = t('#FBF8F0', '#B7AD98', '#D8D0BE');
+    const plak = (v: number, r: number): Plat[] => [[v, r], [v, -r], [-v, -r], [-v, r]];
+    return [
+      ...blokje(0, 0, 0.9, 1.25, 0.04, t('#DDE3DA', '#9CA79B')),
+      ...[-1, 1].flatMap((z) => [[0.04, 0.16, 0.56, 0.4, 0.43, 0.27], [0.16, 0.3, 0.43, 0.27, 0.34, 0.16], [0.3, 0.44, 0.34, 0.16, 0.285, 0.06]].flatMap(([z0, z1, u0, n0, u1, n1]) =>
+        b([[0.19, z * u0], [0.19, z * n0], [-0.19, z * n0], [-0.19, z * u0]], z0, z1, steen, [[0.17, z * u1], [0.17, z * n1], [-0.17, z * n1], [-0.17, z * u1]]))),
+      ...b(plak(0.17, 0.285), 0.44, 0.62, steen, plak(0.15, 0.225)),
+      ...b(plak(0.15, 0.225), 0.62, 0.9, steen, plak(0.145, 0.215)),
+      ...b(plak(0.151, 0.035), 0.5, 0.88, t('#3F8FAE', '#2C6178', '#3F8FAE'), plak(0.151, 0.03)),
+      ...b(plak(0.145, 0.215), 0.9, 1.22, steen, plak(0.155, 0.245)),
+      ...[-0.17, -0.057, 0.057, 0.17].flatMap((r) => b([[0.15, r + 0.032], [0.15, r - 0.032], [-0.15, r - 0.032], [-0.15, r + 0.032]], 1.22, 1.31, steen)),
+    ];
+  }
   if (soort === 'ambassade') return [
     ...b(rechthoek(-0.5, 0.5, 1), 0, 0.05, t('#C9D2CF', '#7C8A86')),
     ...b(rechthoek(-0.26, 0.26, 0.6), 0.05, 0.4, t('#F4F1EA', '#AFA795', '#CBC3B0')),
@@ -170,7 +231,7 @@ export const gebouwVlakken = (soort: Bouwsel, k: Kader, op: number): Vlak[] => {
 /** Zachte slagschaduw op de grond, zodat een voorwerp los van de kaart staat. */
 export const schaduwvlek = (x: Doek, lens: Lens, plaats: Plat, richting: number, maat: number, vorm: Vorm, hoogte: number) => {
   const k = kader(lens, [plaats[0] + (hoogte * maat * 0.35) / 111, plaats[1] - (hoogte * maat * 0.35) / 111], richting, maat);
-  const omtrek: Plat[] = vorm === 'vliegtuig' || vorm === 'jet' || vorm === 'drone' ? spiegel([[0.48, 0.02], [0.1, 0.06], [-0.2, 0.42], [-0.32, 0.42], [-0.28, 0.06], [-0.5, 0.16]]) : VAART.includes(vorm) ? spiegel([[0.52, 0.02], [0.3, 0.12], [-0.5, 0.12]]) : rechthoek(-0.45, 0.45, 0.4);
+  const omtrek: Plat[] = ['vliegtuig', 'jet', 'drone', 'vleugeldrone'].includes(vorm) ? spiegel([[0.48, 0.02], [0.1, 0.06], [-0.2, 0.42], [-0.32, 0.42], [-0.28, 0.06], [-0.5, 0.16]]) : VAART.includes(vorm) ? spiegel([[0.52, 0.02], [0.3, 0.12], [-0.5, 0.12]]) : rechthoek(-0.45, 0.45, 0.4);
   const p = omtrek.map(([a, c]) => k(a, c, 0));
   if (p.some((q) => !q)) return;
   pad(x, p as Scherm[]);

@@ -26,8 +26,8 @@ const KANALEN: {plaats: Plek; km: number}[] = [{plaats: [32.4, 30.6], km: 190}, 
 const WATER = 30;
 const BRUG = 60;
 const PAST: Record<GeoVan<'reis'>['wijze'], Voertuig[]> = {
-  vlucht: ['jet', 'vliegtuig', 'drone', 'helikopter', 'raket', 'doos', 'munt'], zee: ['schip', 'tanker', 'doos', 'munt'],
-  land: ['tank', 'vrachtwagen', 'bus', 'auto', 'politieauto', 'trein', 'doos', 'munt'], verbinding: [],
+  vlucht: ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'raket', 'doos', 'munt'], zee: ['schip', 'tanker', 'doos', 'munt'],
+  land: ['tank', 'vrachtwagen', 'bus', 'touringcar', 'auto', 'politieauto', 'trein', 'doos', 'munt'], verbinding: [],
 };
 
 /** Zoekt het land onder een plek. Alleen landen waarvan het vak klopt worden echt nagerekend. */
@@ -110,7 +110,8 @@ const monsters = (t: GeoGetimed, atlas: Atlas, geo: Bestanden): Monster[] => {
   if (g.soort === 'status' || g.soort === 'vergelijk') uit.push({naam: titel, soort: 'vlak', punten: vulpunten(g.soort === 'status' ? k.vormen[0].ringen : k.vormen[0].ringen), ...duur});
   if (g.soort === 'stormbaan') uit.push({naam: titel, soort: 'punten', punten: g.punten.map((p) => p.plaats), ...duur});
   if (g.soort === 'weerfront') uit.push({naam: titel, soort: 'lijn', punten: lijn(k.lijnen[0]), ...duur});
-  if (g.soort === 'straal' || g.soort === 'vulkaan' || g.soort === 'beving') uit.push({naam: titel, soort: 'punten', punten: [g.plaats], ...duur});
+  if (g.soort === 'straal' && g.naar) uit.push({naam: titel, soort: 'lijn', punten: lijn(maakLijn([g.plaats, g.naar])), ...duur});
+  else if (g.soort === 'straal' || g.soort === 'vulkaan' || g.soort === 'beving') uit.push({naam: titel, soort: 'punten', punten: [g.plaats], ...duur});
   if (g.soort === 'reconstructie') g.stappen.forEach((s, i) => s.plaats && uit.push({naam: `${titel}, ${s.tijd}`, soort: 'punten', punten: [s.plaats], van: k.stap[i], tot: k.stap[i + 1] ?? t.tot}));
   // Een vergelijking schuift naar haar plek toe, dus daar telt het vlak op de eindplek.
   if (g.soort === 'vergelijk') uit[uit.length - 1] = {...uit[uit.length - 1], soort: 'punten', punten: [g.naar]};

@@ -1,8 +1,9 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {geobestanden, type Aflevering, type Tijdlijn} from '../src/aflevering.ts';
 import {controleerGeo, type Uitslag} from '../src/geo/controle.ts';
-import type {Bestanden} from '../src/geo/plan.ts';
+import {landVorm, type Bestanden} from '../src/geo/plan.ts';
 import {maakAtlas, type Atlas} from '../src/kaart/atlas.ts';
+import {keurVoorwerpen} from '../src/objectcontrole.ts';
 import type {Beelden} from '../src/visuals/kaartruimte.ts';
 import type {Vak} from '../src/visuals/stijl.ts';
 
@@ -15,4 +16,10 @@ export const leesGeo = (naam: string, a: Aflevering): Bestanden => Object.fromEn
   return [id, JSON.parse(readFileSync(pad, 'utf8'))];
 }));
 /** Controleert alles wat er op de kaart gebeurt met de echte vormen, camera en woordtijden. */
-export const keurKaart = (naam: string, a: Aflevering, t: Tijdlijn, vak: Vak, beelden: Beelden): Uitslag => controleerGeo(a, t, leesAtlas(), leesGeo(naam, a), vak, beelden);
+export const keurKaart = (naam: string, a: Aflevering, t: Tijdlijn, vak: Vak, beelden: Beelden): Uitslag => {
+  const uit = controleerGeo(a, t, leesAtlas(), leesGeo(naam, a), vak, beelden);
+  const atlas = leesAtlas();
+  const schepen = a.scenes.some((s) => s.objecten.some((o) => 'vorm' in o && (o.vorm === 'schip' || o.vorm === 'tanker')));
+  const los = keurVoorwerpen(a, t, vak, beelden, schepen ? Object.keys(atlas.fijn.vlak).flatMap((c) => landVorm(atlas, c)?.ringen ?? []) : []);
+  return {fouten: [...uit.fouten, ...los.fouten], vragen: [...uit.vragen, ...los.vragen]};
+};

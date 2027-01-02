@@ -35,6 +35,8 @@ Ze staan in `config/format.json` onder `beeld` en houden een render nooit tegen.
 
 De gebruiker heeft deze waarden op 31 december 2026 bijgesteld, na de eerste aflevering met VIDEO FIRST. Het blijven richtlijnen. Een sterk bericht kan met minder video beter zijn.
 
+**Het visuele plan van de kaart gaat vooraf aan het zoeken naar clips**, zie `docs/visual-direction.md`. Een passage waarin de kaart het sterkst vertelt, krijgt geen clip omdat die er toevallig is. Andersom gaat een sterke clip niet weg om ruimte te maken voor een animatie.
+
 **Het percentage keurt nooit een film af.** Minder mag als de kaart, een satellietvergelijking of een grafiek het verhaal beter vertelt, zoals in `2026-12-17-wereldweek-mvp5-1` met 54 procent. Meer mag als het nieuwsbeeld uitzonderlijk sterk is. Voeg geen clip toe om een getal te halen.
 
 Haal je een waarde niet, schrijf dan in de redactie waarom. Vul het percentage nooit met beeld dat misleidt, niet klopt of niets toevoegt. Zit je erboven, controleer dan of de kaart nog genoeg uitlegt.

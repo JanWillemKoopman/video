@@ -27,6 +27,7 @@ export const toonSchema = z.object({
   erbij: z.array(onderwerpSchema).max(8).default([]).describe('P2. Nodig om het te begrijpen, bijvoorbeeld het buurland of het andere eind van een lijn'),
   steun: z.array(onderwerpSchema).max(8).default([]).describe('P3. Mooi als het past. Valt als eerste af'),
   nabij: z.enum(NABIJ).optional().describe('alleen als de gewone afstand voor dit moment niet klopt'),
+  kantel: z.number().min(0).max(45).optional().describe('graden dat de camera schuin kijkt. Nodig zodra de kijker een voertuig of gebouw moet herkennen: van recht boven is een bus een streep. 30 tot 40 is gewoon. Boven een satellietbeeld werkt het alleen ruim binnen de randen'),
   vergelijk: z.boolean().default(false).describe('de camera staat deze hele shot muurvast. Bij twee satellietbeelden van dezelfde plek gaat dat vanzelf'),
   waarom: z.string().min(20).describe('wat de kijker hierdoor begrijpt'),
 }).strict();

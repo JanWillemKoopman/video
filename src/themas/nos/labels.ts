@@ -1,7 +1,7 @@
 import type {Aflevering} from '../../aflevering.ts';
 import {bol, maakLens, projecteer, type Lens} from '../../kaart/projectie.ts';
 import {tussenpunt} from '../../kaart/verhaal.ts';
-import {stempelHoogte, sterplekken} from './objecten.ts';
+import {stempelHoogte, sterplekken, WIE} from './objecten.ts';
 import {vlagVan} from './vlag.ts';
 import type {Getoond} from '../../visuals/plan.ts';
 import {FPS} from '../../maten.ts';
@@ -41,6 +41,12 @@ const hoogteVan = ({v}: Getoond) => (v.effecten.some((e) => e.soort === 'citaat'
  * waar op dat moment geen visual is, tot vlak boven de ondertitel.
  */
 const onderkant = (visuals: Getoond[]) => (visuals.some((h) => h.baan) ? raster.visual - 20 : raster.namen);
+/** Waar de vaste regel met Illustration of Schematic staat. Een strook van een geo-effect zegt hetzelfde en gaat dus voor. */
+export const BIJSCHRIFT: Doos = [VAKKEN.NOS.links, VAKKEN.NOS.strook, VAKKEN.NOS.links + 620, VAKKEN.NOS.strook + 56];
+export const bijschriftOp = (rij: object[], f: number): {tekst: string; dekking: number} | null => {
+  const nu = (rij as {bijschrift?: string; van: number; tot: number}[]).filter((o) => o.bijschrift && f >= o.van && f < o.tot).sort((a, b) => b.van - a.van)[0];
+  return nu ? {tekst: nu.bijschrift!, dekking: Math.min(1, (f - nu.van + 1) / 8, (nu.tot - f) / 8)} : null;
+};
 /** Onderkant van de openingskop. */
 export const OPENING = 420;
 const raakt = (a: Doos, b: Doos, lucht = 8) => a[0] - lucht < b[2] && b[0] - lucht < a[2] && a[1] - lucht < b[3] && b[1] - lucht < a[3];
@@ -84,7 +90,8 @@ const voorwerpen = (plan: Plan, f: number, lens: Lens): Doos[] => plan.scenes.fl
   if (!p) return [];
   if (o.soort === 'stempel') {
     const y = stempelHoogte(p[1] + o.dy);
-    return [[p[0] - o.tekst.length * 18, y - 42, p[0] + o.tekst.length * 18, y + 42]];
+    const b = Math.max(o.tekst.length * 18, (o.wie?.length ?? 0) * 9 + 20);
+    return [[p[0] - b, y - 42 - (o.wie ? WIE : 0), p[0] + b, y + 42]];
   }
   const r = 'maat' in o && typeof o.maat === 'number' && o.maat < 1 ? o.maat * 1080 * 0.62 : 60;
   return [[p[0] - r, p[1] - r, p[0] + r, p[1] + r * 0.6]];
@@ -131,6 +138,7 @@ export const planLabels = (aflevering: Aflevering, plan: Plan, atlas: Atlas, nad
     if (!samen) for (const l of alleLabels(effecten, f, lens, atlas, geo, VAKKEN.NOS.strook, vrijVan)) vast.push(l.doos);
     const strook = strookVan(effecten, f, vrijVan);
     if (strook) vast.push(strookDoos(strook, VAKKEN.NOS.strook, samen));
+    else if (bijschriftOp(plan.scenes.flatMap((s) => s.objecten), f)) vast.push(BIJSCHRIFT);
     for (const h of visuals) if (f >= h.van - 6 && f < h.tot) {
       // De lijn van een visual naar zijn plek op de kaart.
       const p = h.anker && projecteer(lens, bol(...h.anker));

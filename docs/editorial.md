@@ -158,13 +158,13 @@ Een satellietvergelijking mag alleen met twee opnamen van dezelfde bron en hetze
 
 ## Het script en het beeld samen
 
-Schrijf per bericht één storyboard voordat de tekst vaststaat, in `redactie/<naam>.md`.
+Maak eerst het visuele plan uit `docs/visual-direction.md` en daarna per bericht één storyboard, voordat de tekst vaststaat, in `redactie/<naam>.md`.
 
 1. Wat is er deze week veranderd, in één zin?
 2. Wat onthoudt de kijker?
 3. Welk echt bewegend beeld is er, en hoe groot moet het staan? Zie `docs/video-first.md` en `docs/visual-direction.md`
 4. Waar is het, en welke plekken moet je zien?
-5. Wat vertelt de kaart, wat de visual en wat alleen de stem?
+5. Wat vertelt de kaart, op welk niveau en met welk voorwerp, wat de visual en wat alleen de stem?
 6. Op welk woord valt de onthulling?
 7. Hoe gaat het over in het volgende bericht?
 

@@ -17,9 +17,15 @@ export const OPLOSSEN = Math.round(FPS * 0.45);
 /** Vult het beeld op deze stand het hele scherm? Rekent met de echte projectie, dus ook gekanteld of dicht bij een pool. */
 export const vultScherm = (s: Stand, [w, z, o, n]: VakGrens): boolean => {
   const [rx, ry] = [(o - w) * RAND, (n - z) * RAND];
-  const [w1, z1, o1, n1] = [w + rx, z + ry, o - rx, n - ry];
+  let [w1, z1, o1, n1] = [w + rx, z + ry, o - rx, n - ry];
   // Van ver is een vak van een stad een stip. Dan hoeft er niets nagerekend te worden.
   if (s.lon < w1 || s.lon > o1 || s.lat < z1 || s.lat > n1 || s.breedte > (n1 - z1) * 111.2 * 3) return false;
+  // Kijkt de camera schuin, dan ligt een verre rand achter de camera en projecteert hij op een onzinnige plek. Een rand die verder weg
+  // ligt dan het scherm ooit reikt, mag dichterbij worden gerekend.
+  if (s.kanteling) {
+    const [ns, ow] = [s.breedte / 111.2, s.breedte / (111.2 * Math.cos((s.lat * Math.PI) / 180))];
+    [w1, z1, o1, n1] = [Math.max(w1, s.lon - 3 * ow), Math.max(z1, s.lat - 1.5 * ns), Math.min(o1, s.lon + 3 * ow), Math.min(n1, s.lat + 5 * ns)];
+  }
   const lens = maakLens(s);
   const N = 16;
   const ring = [[w1, z1, o1, z1], [o1, z1, o1, n1], [o1, n1, w1, n1], [w1, n1, w1, z1]].flatMap(([a, b, c, d]) => Array.from({length: N}, (_, i) => projecteer(lens, bol(a + ((c - a) * i) / N, b + ((d - b) * i) / N))));

@@ -55,9 +55,9 @@ Loop deze vragen per bericht langs, vóór de tekst vaststaat.
 9. Welke compositie houdt de plek, lijn of het gebied vrij?
 10. Wat moet er samen in beeld? De automatische camera kiest de stand, met begin en eind van een route samen.
 11. Op welk woord begint het, en op welk woord is het klaar?
-12. Vertelt een gewone markering het ook? Dan is dat genoeg.
+12. Beweegt of verandert er iets in het nieuws, en staat dat als voorwerp of handeling op de kaart? Een markering alleen zegt waar, niet wat.
 
-Er is geen minimum en geen verplichte afwisseling. Kies liever een handeling dan een kring of puls. Zet nooit twee effecten met een eigen strook tegelijk aan, het tweede krijgt `"legenda": false`.
+Er is geen verplicht aantal. Kies liever een handeling dan een kring of puls. Herkenbare voorwerpen staan in `docs/kaartobjecten.md`. Zet nooit twee effecten met een eigen strook tegelijk aan, het tweede krijgt `"legenda": false`.
 
 ## In het afleveringsbestand
 
@@ -82,6 +82,18 @@ Elk effect heeft `herkomst` met bron, link, peildatum en `aard`. Maker, publicat
 | `schematisch` | Gestreept | Schematic route |
 | `abstract` | Gestippeld, zonder voertuig | Link, not a route |
 
+**Voorwerpen uit `objecten` zeggen ook hoe zeker ze zijn.** Vanaf versie 8 van het format heeft elke `eenheden`, `aanval` en `bouwsel` een `bijschrift` van hooguit 44 tekens. Het staat linksboven zolang het voorwerp er staat.
+
+| De beweging op de kaart is | Schrijf |
+| --- | --- |
+| Een bevestigde gebeurtenis zonder bekende route | `Schematic, not the real flight path` |
+| Uitleg van iets dat niet gebeurd is | `Illustration, no real drone flight` |
+| Een bewering | De naam van wie het zegt in `wie` van de stempel, met `tint` op `neutraal` |
+| Gepland | `Planned for 3 January`, en het voertuig stopt vóór de bestemming |
+| Een verhouding | `Schematic: 1 bus = about 100 people` |
+| Een gebouw als herkenning | `Azadi Tower, Tehran (illustration)` |
+| Een plek die maar ongeveer bekend is | `zone` met `vulling` op `ongeveer` en `Exact spot not known` als onderregel |
+
 De wereldkaart volgt Natural Earth in de Nederlandse uitvoering. Daarop hoort de Westelijke Sahara bij Marokko, Noord-Cyprus bij Cyprus, Somaliland bij Somalië en de Krim bij Oekraïne. Gaat het nieuws over zo'n gebied, gebruik dan altijd G19 of G20.
 
 ## Controle
@@ -97,6 +109,7 @@ De wereldkaart volgt Natural Earth in de Nederlandse uitvoering. Daarop hoort de
 | Zeeroute | Hooguit 30 kilometer over land, kanalen uitgezonderd |
 | Landroute | Hooguit 60 kilometer over zee |
 | Visual boven een geo-effect | Heeft een `compositie` |
+| Voorwerp, vanaf versie 8 | Minstens 6,5 procent van de schermbreedte, en 1,5 seconde vrij van venster, rand en ondertitel. Onder 8,5 procent of bij minder dan 20 graden schuin volgt een vraag |
 
 Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² meer dan 20 procent afwijkt van de vorm. Een bewuste uitzondering staat in `magBedekken` van de compositie, en `waarom` legt die uit.
 
@@ -207,7 +220,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Zonder track is het `schematisch`. Dan staat er Schematic route in beeld.
 - **Techniek.** Volgt de kortste weg over de bol, ook over de datumgrens.
 - **Voorbeeld.** `--soort G07`.
-- **Status.** In echte afleveringen, `2026-12-24-wereldweek`, de vlucht van Tel Aviv naar Florida, en `2027-01-01-wereldweek`, ministers uit vijf landen naar Teheran. Ook technisch gedemonstreerd, met een berekende route.
+- **Status.** In echte afleveringen, `2026-12-24-wereldweek`, de vlucht van Tel Aviv naar Florida, `2027-01-01-wereldweek`, ministers uit vijf landen naar Teheran, en `2027-01-01-wereldweek-mvp6-1`, dezelfde vluchten groter en als gepland. Ook technisch gedemonstreerd, met een berekende route.
 
 ### G08 Maritime route
 
@@ -222,7 +235,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Een berekende zeeroute is altijd `schematisch`. Het aantal scheepjes is geen telling.
 - **Techniek.** De controle weigert meer dan 30 kilometer over land. Kanalen zijn uitgezonderd.
 - **Voorbeeld.** `--soort G08` en het bericht over cacao.
-- **Status.** In echte afleveringen, `2026-12-10-wereldweek`, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-24-wereldweek`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2026-12-31-wereldweek`, `2026-12-31-wereldweek-mvp3` en `2026-12-31-wereldweek-mvp3-def`.
+- **Status.** In echte afleveringen, `2026-12-10-wereldweek`, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-24-wereldweek`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2026-12-31-wereldweek`, `2026-12-31-wereldweek-mvp3`, `2026-12-31-wereldweek-mvp3-def` en `2027-01-01-wereldweek-mvp6-1`, tankers door de Straat van Hormuz.
 
 ### G09 Ground route
 
@@ -237,7 +250,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `werkelijk` mag alleen met een vastgelegde weg.
 - **Techniek.** De controle weigert meer dan 60 kilometer over zee. Controleer de lengte van een spoorlijn, het net bevat soms omwegen.
 - **Voorbeeld.** `--soort G09`, spoor van Amsterdam naar Utrecht.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5` en `2027-01-01-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek` en `2027-01-01-wereldweek-mvp6-1`.
 
 ### G10 Route diversion
 
@@ -260,14 +273,14 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Gebruik.** Een grens, brug, kanaal of lijn gaat dicht.
 - **Mijd.** Bij vertraging. Dicht is dicht.
 - **Gegevens.** Een route en de plek van de blokkade.
-- **Instellingen.** `dicht` met `tekst`.
+- **Instellingen.** `dicht` met `tekst`. Met `"voorwerp": "versperring"` komt er een wegversperring en sluiten de auto's achter elkaar aan.
 - **Schaal.** Stad tot wereld.
 - **Composities.** `laag`, `links`, `rechts` en `kaart`.
 - **Samen met.** G08, G09, G22.
 - **Journalistiek.** Zet de blokkade op de gemelde plek.
 - **Techniek.** Voertuigen stoppen ervoor, het stuk erachter wordt grijs.
 - **Voorbeeld.** `--soort G11`.
-- **Status.** Alleen technisch gedemonstreerd, met een berekende route. De afsluiting in het voorbeeld is geen nieuws.
+- **Status.** In een echte aflevering, `2027-01-01-wereldweek-mvp6-1`, een wegversperring op de weg naar het vliegveld van Beiroet. Ook technisch gedemonstreerd met het rode teken.
 
 ### G12 Multiple connections
 
@@ -282,7 +295,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** `abstract` rijdt of vaart nooit en krijgt Link, not a route.
 - **Techniek.** Lijnen even dik en gestippeld.
 - **Voorbeeld.** `--soort G12`.
-- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5` en `2027-01-01-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek` en `2027-01-01-wereldweek-mvp6-1`.
 
 ## Ontwikkelingen in de tijd
 
@@ -344,7 +357,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** Elk beeld heeft een datum. Een willekeurig perceel is geen bewijs.
 - **Techniek.** Zelfde bron en zelfde helderheid, anders lijkt het weer op verandering. Volgt een tweede satellietbeeld, laat het dan een paar woorden eerder beginnen dan het eerste stopt. Anders flitst de gewone kaart ertussen. `overzicht.ts` meldt dat.
 - **Voorbeeld.** `--soort G16` en het bericht over Antelope Reef.
-- **Status.** In echte afleveringen, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5` en `2027-01-01-wereldweek`.
+- **Status.** In echte afleveringen, `2026-12-17-wereldweek-mvp5`, `2026-12-17-wereldweek-mvp5-1`, `2026-12-17-wereldweek-mvp5-2`, `2026-12-17-wereldweek-mvp5-3`, `2026-12-30-week-v3`, `2026-12-30-wereldweek`, `2026-12-30-wereldweek-v2`, `2026-12-30-wereldweek-v3`, `2026-12-30-wereldweek-v4`, `2026-12-30-wereldweek-v5`, `2027-01-01-wereldweek` en `2027-01-01-wereldweek-mvp6-1`.
 
 ### G17 Geographic reconstruction
 
@@ -359,7 +372,7 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Journalistiek.** De stippellijn is een volgorde en geen route. Wat niet bevestigd is, krijgt Unconfirmed.
 - **Techniek.** Twee tot zeven stappen.
 - **Voorbeeld.** `--soort G17`, de Ever Given.
-- **Status.** In de demonstratie met echte gegevens. Nog niet in een aflevering.
+- **Status.** In een echte aflevering, `2027-01-01-wereldweek-mvp6-1`, voor en tijdens het bestand in Oekraïne, met alleen de tijdbalk. Met plekken alleen in de demonstratie.
 
 ### G18 Infrastructure reveal
 
@@ -414,14 +427,14 @@ Een vraag houdt de film niet tegen. Die komt bijvoorbeeld als een getal in km² 
 - **Gebruik.** Een afstand die de kijker anders niet voelt.
 - **Mijd.** Om schade te suggereren die niemand meldde.
 - **Gegevens.** `plaats` en ringen in kilometers.
-- **Instellingen.** `betekenis`, één tot drie `ringen`.
+- **Instellingen.** `betekenis`, één tot drie `ringen`. Met `naar` wordt het een meetlijn met één getal, en dat is de gewone keuze voor een afstand. Een kring om een stad leest al snel als getroffen gebied.
 - **Schaal.** Stad tot continent.
 - **Composities.** `laag`, `links`, `rechts` en `kaart`.
 - **Samen met.** G17, G22.
 - **Journalistiek.** `afstand` krijgt Distance only. `getroffen` mag alleen met een bron die dat gebied noemt.
 - **Techniek.** Een echte cirkel op de bol.
 - **Voorbeeld.** `--soort G21`.
-- **Status.** In een echte aflevering, `2027-01-01-wereldweek`, een ring van 10 kilometer rond Beiroet op een satellietbeeld.
+- **Status.** In echte afleveringen, `2027-01-01-wereldweek`, een ring van 10 kilometer rond Beiroet, en `2027-01-01-wereldweek-mvp6-1`, dezelfde afstand als meetlijn.
 
 ### G22 Restricted zone
 

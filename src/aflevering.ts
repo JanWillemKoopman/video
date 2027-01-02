@@ -20,6 +20,8 @@ const standpunt = z.object({
   hoogte: z.number().min(0).max(1).optional().describe('waar de plaats staat, van boven (0) naar onder (1). Zonder waarde 0.44, en 0.36 in werkwijze 3 zodat de handeling boven het venster valt'),
   draaiing: z.number().min(-180).max(180).default(0).describe('kijkrichting in graden, 0 is naar het noorden'),
 });
+/** Vaste regel linksboven zolang het voorwerp er staat, als de beweging geen vastgelegde gebeurtenis is. */
+const bijschrift = z.string().min(8).max(44).optional().describe('bijvoorbeeld "Illustration, no real flight". Verplicht vanaf versie 8 van het format bij alles wat beweegt, zie Zekerheid in docs/map-effects.md');
 /** Een moment is "begin", "eind" of een woord of woordgroep uit de zinnen van de scène. */
 const moment = z.string();
 /** Waar een kaart of venster staat ten opzichte van de kaartmarkering. */
@@ -117,17 +119,17 @@ const object = z.discriminatedUnion('soort', [
     beweging: z.enum(['aankomst', 'stroom', 'cirkel', 'opstelling']).describe('aankomst: een formatie komt van vanaf naar plaats en beweegt door. stroom: doorlopend verkeer van vanaf naar plaats. cirkel: rondjes om plaats. opstelling: rijen die één voor één verschijnen'),
     duur: z.number().positive().default(1.6).describe('seconden van de aankomst, van één rit bij stroom of tot de opstelling compleet is'), spreiding: z.number().positive().default(1).describe('ruimte tussen de voorwerpen. Bij cirkel de straal, in voorwerpen'),
     maat: z.number().min(0.02).max(0.5).default(0.1), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), hoogte: z.number().min(0).default(0.7).describe('vlieghoogte, in voorwerpen'), richting: z.number().optional().describe('graden vanaf het oosten, tegen de klok in'),
-    stilBij: moment.optional().describe('vanaf hier staat alles stil, alleen als stilvallen het nieuws is')}).describe('groep bewegende voorwerpen: vliegtuigen, schepen, vrachtwagens'),
-  z.object({soort: z.literal('aanval'), vorm: z.enum(['raket', 'drone', 'jet']), ...wanneer, vanaf: plaats, plaats, raakBij: moment.describe('op dit woord slaat de eerste in'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), aantal: z.number().int().min(1).max(30).default(1),
-    onderschept: z.number().int().min(0).default(0).describe('hoeveel er onderweg worden neergehaald'), spreiding: z.number().min(0).default(2), maat: z.number().min(0.02).max(0.4).default(0.09), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()}).refine((o) => o.onderschept <= o.aantal, 'Er kunnen er niet meer onderschept zijn dan er vliegen.'),
+    stilBij: moment.optional().describe('vanaf hier staat alles stil, alleen als stilvallen het nieuws is'), bijschrift}).describe('groep bewegende voorwerpen: vliegtuigen, schepen, vrachtwagens'),
+  z.object({soort: z.literal('aanval'), vorm: z.enum(['raket', 'drone', 'jet']), ...wanneer, bijschrift, vanaf: plaats, plaats, raakBij: moment.describe('op dit woord slaat de eerste in'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), aantal: z.number().int().min(1).max(30).default(1),
+    onderschept: z.number().int().min(0).default(0).describe('hoeveel er onderweg worden neergehaald'), spreiding: z.number().min(0).default(2), spreidingDoel: z.number().min(0).optional().describe('spreiding van de inslagen. Zonder waarde gelijk aan `spreiding`. Zet hem klein als de toestellen ver uit elkaar vliegen en toch één stad raken'), maat: z.number().min(0.02).max(0.4).default(0.09), kleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()}).refine((o) => o.onderschept <= o.aantal, 'Er kunnen er niet meer onderschept zijn dan er vliegen.'),
   z.object({soort: z.literal('knal'), ...wanneer, plaats, maat: z.number().min(0.02).max(0.5).default(0.1), rook: z.boolean().default(true)}).describe('ontploffing met schokgolf en rook die doorloopt'),
-  z.object({soort: z.literal('boog'), ...wanneer, vanaf: plaats, plaats, duur: z.number().positive().default(1), tint: z.enum(['licht', 'rood', 'groen']).default('licht'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), breekBij: moment.optional().describe('de verbinding breekt met een kruis')}).describe('lichtboog tussen twee plekken: een telefoontje, besluit, handel of ruzie'),
-  z.object({soort: z.literal('zone'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, volgens de bron'), tint: z.enum(['rood', 'licht', 'blauw', 'oranje']).default('rood'), vulling: z.enum(['puls', 'radar', 'sneeuw', 'regen']).default('puls')}),
+  z.object({soort: z.literal('boog'), ...wanneer, vanaf: plaats, plaats, duur: z.number().positive().default(1), tint: z.enum(['licht', 'rood', 'groen']).default('licht'), recht: z.boolean().optional().describe('volgt de lijn over de grond in plaats van een boog, voor een gevlogen route'), breekBij: moment.optional().describe('de verbinding breekt met een kruis'), bijschrift}).describe('lichtboog tussen twee plekken: een telefoontje, besluit, handel of ruzie'),
+  z.object({soort: z.literal('zone'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, volgens de bron'), tint: z.enum(['rood', 'licht', 'blauw', 'oranje']).default('rood'), vulling: z.enum(['puls', 'radar', 'sneeuw', 'regen', 'ongeveer']).default('puls').describe('ongeveer: een rustige stippelrand om een plek die maar bij benadering bekend is, zonder puls of arcering')}),
   z.object({soort: z.literal('storm'), ...wanneer, plaats, naar: plaats.optional(), duur: z.number().positive().default(6), straal: z.number().positive().describe('kilometer')}),
-  z.object({soort: z.literal('bouwsel'), vorm: z.enum(GEBOUWEN), ...wanneer, plaats, maat: z.number().min(0.04).max(0.6).default(0.2), richting: z.number().default(-90), brandBij: moment.optional(), donkerBij: moment.optional().describe('de stroom valt uit')}).describe('herkenbaar gebouw, geen kopie van het echte'),
+  z.object({soort: z.literal('bouwsel'), vorm: z.enum(GEBOUWEN), ...wanneer, plaats, maat: z.number().min(0.04).max(0.6).default(0.2), richting: z.number().default(-90), brandBij: moment.optional(), donkerBij: moment.optional().describe('de stroom valt uit'), bijschrift}).describe('herkenbaar gebouw, geen kopie van het echte'),
   z.object({soort: z.literal('meteoren'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer'), aantal: z.number().int().min(1).max(60).default(16)}),
   z.object({soort: z.literal('sterren'), ...wanneer, plaats, straal: z.number().positive().describe('kilometer, waar de kring uitkomt'), vanStraal: z.number().positive().optional().describe('kilometer, waar de kring begint. Zonder waarde sluit hij van buiten naar binnen'), duur: z.number().positive().default(1.4)}).describe('kring van twaalf gouden EU-sterren die zich om een lidstaat sluit of juist wijder wordt'),
-  z.object({soort: z.literal('stempel'), ...wanneer, plaats, tekst: z.string().max(24), tint: z.enum(['rood', 'groen']).default('rood'), dy: z.number().default(0).describe('pixels omlaag vanaf de plek')}),
+  z.object({soort: z.literal('stempel'), ...wanneer, plaats, tekst: z.string().max(24), wie: z.string().max(34).optional().describe('kleine regel erboven: wie dit zegt of waar het bij hoort'), tint: z.enum(['rood', 'groen', 'neutraal']).default('rood').describe('neutraal voor een bewering of verklaring, zodat de kleur geen partij kiest'), dy: z.number().default(0).describe('pixels omlaag vanaf de plek')}),
 ]);
 /** Objecten die iets laten gebeuren op de plek van het nieuws. Een luchtfoto of een ingekleurd gebied is decor. */
 export const ACTIES = ['netwerk', 'route', 'rook', 'neerslag', 'gebouwen', 'controle', 'dozen', 'rit', 'val', 'munten', 'inslag', 'oordeel', 'dartbord', 'front', ...VERHAAL];
@@ -269,6 +271,8 @@ const basisSchema = z.object({
       bij: moment, kijker: z.string().min(12).describe('wat de kijker hier moet begrijpen'),
       blik: z.enum(['kaart', 'video', 'persoon', 'grafiek', 'citaat', 'satelliet']).describe('waar hij dan naar kijkt. Dat is er altijd één'),
       kaartrol: z.enum(KAARTROLLEN).describe('context: de kaart is rustige achtergrond. steun: kaart en beeld vertellen samen. hoofdrol: de kaart legt het zelf uit'),
+      niveau: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional().describe('wat de kaart hier doet: 1 laat zien waar, 2 legt een verband uit, 3 speelt na wat er gebeurt. Verplicht vanaf versie 8 van het format, zie docs/visual-direction.md'),
+      mist: z.string().min(20).optional().describe('bij niveau 2 en 3: wat de kijker minder goed begrijpt als je deze kaart weghaalt'),
       bron: z.string().optional().describe('waarop een animatie of plek rust, als dat niet uit het object zelf blijkt'),
     }).strict()).default([]).describe('vanaf versie 3 van het format: per passage de regie, zie docs/visual-direction.md'),
     visuals: z.array(visualSchema).default([]).describe('werkwijze 3: de beelden boven de kaart, gekozen volgens docs/visuals.md. Vervangt vensters en kaartjes'),
@@ -442,10 +446,17 @@ function controleerVerhaal(a: z.infer<typeof basisSchema>, fout: (m: string) => 
   }
 }
 /** De regie vanaf versie 3 van het format. De redenen staan in docs/visual-direction.md. */
-export const keurRegie = (a: Pick<z.infer<typeof basisSchema>, 'scenes'>): string[] => a.scenes.flatMap((s, i) => {
+export const keurRegie = (a: Pick<z.infer<typeof basisSchema>, 'scenes'> & {formaat?: number}): string[] => a.scenes.flatMap((s, i) => {
   const uit: string[] = [];
   if (s.regieplan.length < 2) uit.push(`Bericht "${s.id}" heeft geen regieplan. Leg per passage vast wat de kijker moet begrijpen, waar hij kijkt en welke rol de kaart heeft.`);
   for (const v of s.visuals) if (v.soort === 'video' && !v.samen && (!v.compositie || [v.compositie, ...v.compositie.dan].some((c) => c.vorm !== 'venster'))) uit.push(`Clip "${v.beeld}" in "${s.id}" staat niet in compositie venster. Kies een maat en een plek.`);
+  if ('kaart' in (formaatVan(a.formaat) ?? {})) {
+    for (const p of s.regieplan) {
+      if (!p.niveau) uit.push(`Het regieplan van "${s.id}" bij "${p.bij}" noemt geen "niveau". Kies 1 waar, 2 uitleg of 3 naspelen, zie docs/visual-direction.md.`);
+      else if (p.niveau > 1 && !p.mist) uit.push(`Het regieplan van "${s.id}" bij "${p.bij}" is niveau ${p.niveau}. Zet in "mist" wat de kijker minder goed begrijpt zonder deze kaart. Is dat niets, haal de animatie dan weg.`);
+    }
+    for (const o of s.objecten) if (['eenheden', 'aanval', 'bouwsel'].includes(o.soort) && !('bijschrift' in o && o.bijschrift)) uit.push(`"${o.soort}" in "${s.id}" bij "${'bij' in o ? o.bij : ''}" heeft geen "bijschrift". Zeg in beeld of dit een illustratie, een schema of een bevestigde plek is, zie Zekerheid in docs/map-effects.md.`);
+  }
   if (i && !s.wissel?.soort) uit.push(`Bericht "${s.id}" noemt in "wissel" geen "soort". Kies ${VLUCHTEN.join(', ')}.`);
   const soorten = a.scenes.slice(Math.max(1, i - 2), i + 1).map((x) => x.wissel?.soort);
   if (soorten.length === 3 && soorten[0] && new Set(soorten).size === 1) uit.push(`De wissel naar "${s.id}" is de derde van dezelfde soort op rij.`);

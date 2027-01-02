@@ -316,6 +316,26 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
     eind(w, i, k, enkel ?? groei);
     if (!g.voertuig) return;
     if (enkel !== null) return voertuig(l, g, w, w.lengte * enkel, Math.sin(enkel * Math.PI) * hoog(w), weg);
+    if (g.dicht?.voorwerp) {
+      // Alles rijdt door tot de versperring. Wie ervoor zit sluit achteraan, wie er al voorbij is rijdt weg.
+      const maat = g.maat * lens.stand.breedte;
+      const wie = Array.from({length: g.aantal}, (_, n) => {
+        const bijDicht = ((Math.max(0, dichtVan - stap[i]) / (g.rit * FPS) + n / g.aantal) % 1) * w.lengte;
+        const vrij = ((f - stap[i]) / (g.rit * FPS) + n / g.aantal) % 1;
+        return {bijDicht, km: f < dichtVan ? vrij * w.lengte : bijDicht + ((f - dichtVan) / (g.rit * FPS)) * w.lengte};
+      }).sort((p, q) => q.bijDicht - p.bijDicht);
+      // De voorste remt vóór de versperring en rijdt nooit terug, de rest houdt afstand tot zijn voorganger.
+      let voor = Infinity;
+      for (const q of wie) {
+        const staat = f >= dichtVan && q.bijDicht <= stop - maat * 0.5;
+        const doel = Math.max(q.bijDicht, Math.min(stop - maat * 1.1, voor - maat * 1.35));
+        if (staat) voor = doel;
+        const km = staat ? Math.min(q.km, doel) : q.km;
+        if (km < 0 || km > w.lengte * Math.min(1, groei)) continue;
+        voertuig(l, g, w, km, 0, weg * klem((km / w.lengte) * 14) * klem((1 - km / w.lengte) * 14));
+      }
+      return;
+    }
     for (let n = 0; n < g.aantal; n++) {
       const klok = Math.min(f, dichtVan) - stap[i];
       const p = (klok / (g.rit * FPS) + n / g.aantal) % 1;
@@ -337,7 +357,16 @@ const reis = (l: Geolaag, t: Getimed<'reis'>) => {
       if (q <= p) voertuig(l, g, omleiding, omleiding.lengte * q, 0, weg * klem(q * 14) * klem((1 - q) * 14));
     }
   }
-  if (g.dicht && f >= dichtVan) {
+  if (g.dicht?.voorwerp && f >= dichtVan - 4) {
+    const w = lijnen[0];
+    const nr = w.punten.reduce((b, p, n) => (Math.hypot(p[0] - g.dicht!.plaats[0], p[1] - g.dicht!.plaats[1]) < Math.hypot(w.punten[b][0] - g.dicht!.plaats[0], w.punten[b][1] - g.dicht!.plaats[1]) ? n : b), 0);
+    const maat = g.maat * 1.5 * lens.stand.breedte;
+    const op = veeg((f - dichtVan + 4) / 10);
+    const r = koersOp(w, w.som[nr], maat * 0.3);
+    x.globalAlpha = weg * klem((f - dichtVan + 4) / 5);
+    teken3d(x, vlakken('versperring', kader(lens, w.punten[nr], r, maat * (0.6 + 0.4 * op)), 0.5 * (1 - op), f), g.maat * 1.5 * BREED);
+    x.globalAlpha = 1;
+  } else if (g.dicht && f >= dichtVan) {
     const s = punt(lens, g.dicht.plaats);
     const r = 30 * veeg((f - dichtVan) / 9);
     if (s) {
@@ -534,6 +563,22 @@ const straal = (l: Geolaag, t: Getimed<'straal'>) => {
   const {g} = t;
   const pen = maakPen(lens);
   const k = kleurVan(stijl, g.kleur);
+  if (g.naar) {
+    // Een maatlijn met dwarsstreepjes aan de uiteinden, zoals op een bouwtekening. Hij groeit van de bekende plek naar de andere.
+    const p = veeg((f - t.van) / 24);
+    const [a, b] = [punt(lens, g.plaats), punt(lens, tussen(g.plaats, g.naar, Math.max(0.001, p)))];
+    if (!a || !b) return;
+    const ver = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [dx, dy] = [(-(b[1] - a[1]) / ver) * 20, ((b[0] - a[0]) / ver) * 20];
+    const q = new Path2D();
+    for (const [u, v] of [[a, b], [[a[0] - dx, a[1] - dy], [a[0] + dx, a[1] + dy]], [[b[0] - dx, b[1] - dy], [b[0] + dx, b[1] + dy]]] as [number, number][][]) { q.moveTo(...u); q.lineTo(...v); }
+    x.globalAlpha = klem((t.tot - f) / 10) * klem((f - t.van) / 6);
+    x.lineCap = 'round';
+    lijn(x, q, 'rgba(255,255,255,.97)', 15);
+    lijn(x, q, k, 7);
+    x.globalAlpha = 1;
+    return;
+  }
   [...g.ringen].reverse().forEach((r, i) => {
     const nr = g.ringen.length - 1 - i;
     const p = veeg((f - t.van - nr * 7) / 18);

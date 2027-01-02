@@ -181,6 +181,7 @@ const uitGeo = (t: GeoGetimed, atlas: Atlas, geo: Bestanden, precies: boolean): 
   }
   if (g.soort === 'status') return [{...uitRingen(titel, 'vlak', k.vormen[0].ringen), ...P1}];
   if (g.soort === 'vergelijk') return [{...punt(titel, g.naar, {om: [160, 160, 160, 160]}), ...P1}, {...uitRingen(`${titel} op zijn eigen plek`, 'vlak', k.vormen[0].ringen), ...P1, prio: 2}];
+  if (g.soort === 'straal' && g.naar) return [{...lijn(`${titel} ${g.ringen[0].km} km`, [g.plaats, g.naar]), ...P1}];
   if (g.soort === 'straal') return g.ringen.map((r, i) => ({...rondje(`${titel} ${r.km} km`, g.plaats, r.km), ...P1, prio: i ? 2 : 1}));
   if (g.soort === 'dichtheid') return [{...lijn(titel, [k.punten[0], k.punten[0]]), soort: 'vlak' as const, rand: inBol(dun(k.punten, 90)), vul: inBol(dun(k.punten, 48)), midden: k.punten[k.punten.length >> 1], ...P1}];
   if (g.soort === 'stormbaan') return [{...lijn(titel, g.punten.map((p) => p.plaats), {voorwerp: true}), ...P1}];
@@ -248,7 +249,7 @@ export const inhoud = (a: Aflevering, t: Tijdlijn, i: number, atlas: Atlas, geo:
       const q = Array.from({length: 25}, (_, k) => k / 24).map((k): V3 => { const w = tussen(o.vanaf, p, k); return bolHoog(...w, o.recht ? 0 : Math.sin(k * Math.PI) * Math.min(1100, ver * 0.17)); });
       zet({naam, soort: 'lijn', rand: q, vul: q, midden: tussen(o.vanaf, p, 0.5), voorwerp: true}, 1, van, o.tot);
     } else if (o.soort === 'zone' || o.soort === 'storm' || o.soort === 'meteoren' || o.soort === 'sterren') zet(rondje(naam, p, o.straal), o.straal > 400 ? 3 : 2, van, o.tot, {voorwerp: true});
-    else if (o.soort === 'stempel') zet(punt(o.tekst, p, {om: [o.tekst.length * 18, 46 - o.dy, o.tekst.length * 18, 46 + o.dy], voorwerp: true}), 1, van, o.tot);
+    else if (o.soort === 'stempel') zet(punt(o.tekst, p, {om: [o.tekst.length * 18, 46 - o.dy + (o.wie ? 44 : 0), o.tekst.length * 18, 46 + o.dy], voorwerp: true}), 1, van, o.tot);
     else {
       zet(punt(naam, p, {om, voorwerp: true}), 'vanaf' in o && o.vanaf ? 2 : 1, van, o.tot);
       // Waar iets vandaan komt, vertelt mee. Het laatste stuk van de weg is genoeg.

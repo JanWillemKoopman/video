@@ -10,15 +10,15 @@ import {gebouwVlakken, schaduwvlek, teken3d, VAART, vlakken, VLIEGT, type Bouwse
  * De animaties van het verhaaltemplate (werkwijze 3). Ze blijven allemaal doorlopen zolang ze in beeld zijn:
  * vliegtuigen draaien rondjes, schepen deinen, rook stijgt. Stil wordt het alleen als het nieuws dat zegt.
  */
-type Duur = {van: number; tot: number; dooft?: boolean};
+type Duur = {van: number; tot: number; dooft?: boolean; /** Vaste regel linksboven, zie Bijschrift in src/themas/nos/index.tsx. */ bijschrift?: string};
 export type Eenheden = Duur & {soort: 'eenheden'; vorm: Vorm; aantal: number; beweging: 'aankomst' | 'stroom' | 'cirkel' | 'opstelling'; plaats: Plat; vanaf?: Plat; duur: number; spreiding: number; maat: number; kleur?: string; hoogte: number; stopVan: number; richting?: number};
-export type Aanval = Duur & {soort: 'aanval'; vorm: 'raket' | 'drone' | 'jet'; vanaf: Plat; plaats: Plat; aantal: number; onderschept: number; recht?: boolean; raakVan: number; spreiding: number; maat: number; kleur?: string};
+export type Aanval = Duur & {soort: 'aanval'; vorm: 'raket' | 'drone' | 'jet'; vanaf: Plat; plaats: Plat; aantal: number; onderschept: number; recht?: boolean; raakVan: number; spreiding: number; spreidingDoel?: number; maat: number; kleur?: string};
 export type Knal = Duur & {soort: 'knal'; plaats: Plat; maat: number; rook: boolean};
 export type Boog = Duur & {soort: 'boog'; vanaf: Plat; plaats: Plat; duur: number; tint: 'licht' | 'rood' | 'groen'; recht?: boolean; breekVan: number};
-export type Zone = Duur & {soort: 'zone'; plaats: Plat; straal: number; tint: 'rood' | 'licht' | 'blauw' | 'oranje'; vulling: 'puls' | 'radar' | 'sneeuw' | 'regen'};
+export type Zone = Duur & {soort: 'zone'; plaats: Plat; straal: number; tint: 'rood' | 'licht' | 'blauw' | 'oranje'; vulling: 'puls' | 'radar' | 'sneeuw' | 'regen' | 'ongeveer'};
 export type Storm = Duur & {soort: 'storm'; plaats: Plat; naar?: Plat; duur: number; straal: number};
 export type Bouw = Duur & {soort: 'bouwsel'; vorm: Bouwsel; plaats: Plat; maat: number; richting: number; brandVan: number; donkerVan: number};
-export type Stempel = Duur & {soort: 'stempel'; plaats: Plat; tekst: string; tint: 'rood' | 'groen'; dy: number};
+export type Stempel = Duur & {soort: 'stempel'; plaats: Plat; tekst: string; wie?: string; tint: 'rood' | 'groen' | 'neutraal'; dy: number};
 export type Meteoren = Duur & {soort: 'meteoren'; plaats: Plat; straal: number; aantal: number};
 export type Sterren = Duur & {soort: 'sterren'; plaats: Plat; straal: number; vanStraal?: number; duur: number};
 export type Verhaal = Sterren | Meteoren | Eenheden | Aanval | Knal | Boog | Zone | Storm | Bouw | Stempel;
@@ -206,7 +206,8 @@ const aanval = ({x, lens, f}: Teken, o: Aanval) => {
   const straal = maat * 0.85;
   const vlucht = Math.max(10, o.raakVan - o.van);
   const banen = Array.from({length: o.aantal}, (_, i) => {
-    const [a, b] = [0, 1].map((n) => schuif(n ? o.plaats : o.vanaf, (toeval(i * 5 + n * 17) - 0.5) * maat * o.spreiding * (i ? 1 : 0), (toeval(i * 9 + n * 31) - 0.5) * maat * o.spreiding * (i ? 1 : 0)));
+    const los = (n: number) => maat * (n ? o.spreidingDoel ?? o.spreiding : o.spreiding) * (i ? 1 : 0);
+    const [a, b] = [0, 1].map((n) => schuif(n ? o.plaats : o.vanaf, (toeval(i * 5 + n * 17) - 0.5) * los(n), (toeval(i * 9 + n * 31) - 0.5) * los(n)));
     // De eerste raakt precies op het woord, de rest volgt kort daarna.
     const na = o.raakVan + (i * Math.min(26, 60 / o.aantal));
     const eind = i >= o.aantal - o.onderschept ? 0.72 + 0.12 * toeval(i) : 1;

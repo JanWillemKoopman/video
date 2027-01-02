@@ -78,7 +78,7 @@ const losOp = (shot: Shot, bezet: (n: number) => Bezet[], rustVan: number, hoogu
   const bezetting = momenten.filter((m) => { const k = JSON.stringify(m.map((d) => d.map(Math.round))); return !gezien.has(k) && gezien.add(k); });
   const driedee = rij.some((r) => r.o.voorwerp && r.prio < 3) && !rij.some((r) => r.o.soort === 'foto');
   let beste: Gekozen | undefined;
-  for (const k of kandidaten(rij, bezetting, {nabij: shot.toon?.nabij ? NABIJ_KM[shot.toon.nabij] : hooguit ? [GRENS.dichtst, Math.max(GRENS.dichtst, hooguit)] : undefined, driedee})) {
+  for (const k of kandidaten(rij, bezetting, {nabij: shot.toon?.nabij ? NABIJ_KM[shot.toon.nabij] : hooguit ? [GRENS.dichtst, Math.max(GRENS.dichtst, hooguit)] : undefined, driedee, kantel: shot.toon?.kantel})) {
     let [som, laagst] = [0, 1];
     for (const m of op) { const q = oordeel(m.rij, k.stand, m.voor); som += q; laagst = Math.min(laagst, q); }
     // Bij gelijke kwaliteit wint de grootste kern, en daarna de stand waarin het meeste meedoet.

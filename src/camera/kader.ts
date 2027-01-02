@@ -56,6 +56,13 @@ const bruikbaar = (vak: NonNullable<Onderwerp['vak']>) => {
   return [w + rx, z + ry, o - rx, n - ry];
 };
 /** Schuift en zoomt tot het hele scherm binnen het satellietbeeld valt. Van zo dichtbij is de aarde vlak. */
+/** Boven een satellietbeeld kan de camera alleen schuin kijken als het beeld ver genoeg doorloopt. Anders komt de rand in zicht en blijft hij recht. */
+export const schuinOpFoto = (s: Stand, vak: NonNullable<Onderwerp['vak']>, kantel?: number): Stand => {
+  if (!kantel) return s;
+  const graad = 111.2;
+  const [ns, ow] = [(s.breedte * 2.4) / graad, (s.breedte * 1.2) / (graad * Math.cos((s.lat * Math.PI) / 180))];
+  return s.lat + ns < vak[3] && s.lat - ns / 2 > vak[1] && s.lon - ow > vak[0] && s.lon + ow < vak[2] ? {...s, kanteling: kantel} : s;
+};
 export const binnenVak = (s: Stand, vak: NonNullable<Onderwerp['vak']>): Stand => {
   const [w, z, o, n] = bruikbaar(vak);
   const c = Math.cos(((z + n) / 2) * RAD) * KM;
@@ -222,7 +229,7 @@ export const zetHaalbaar = (alle: Onderwerp[]): Onderwerp[] => alle.map((o) => {
 export type Gekozen = {stand: Stand; kader: Doos; /** 0 alles past, 3 alleen de kern. */ trap: number; score: number};
 
 /** De plekken waar de camera uit kiest, van alles in beeld tot alleen de kern. */
-export const kandidaten = (rij: {o: Onderwerp; prio: Prioriteit}[], bezet: Doos[][], {nabij, driedee = false}: {nabij?: [number, number]; driedee?: boolean} = {}): Omit<Gekozen, 'score'>[] => {
+export const kandidaten = (rij: {o: Onderwerp; prio: Prioriteit}[], bezet: Doos[][], {nabij, driedee = false, kantel}: {nabij?: [number, number]; driedee?: boolean; /** Uit `toon`: schuin genoeg om een voorwerp te herkennen. */ kantel?: number} = {}): Omit<Gekozen, 'score'>[] => {
   const foto = rij.find((r) => r.o.soort === 'foto')?.o;
   const vorm = rij.filter((r) => r.o.soort !== 'foto');
   const P = (n: number) => vorm.filter((r) => r.prio <= n);
@@ -246,7 +253,7 @@ export const kandidaten = (rij: {o: Onderwerp; prio: Prioriteit}[], bezet: Doos[
       const min = los || (foto && klein) ? Math.sqrt(dicht * ver) : foto ? fijnst : nabij ? dicht : GRENS.dichtst;
       const max = nabij && !foto ? Math.max(min, ver) : GRENS.bol;
       const vlak = pas(delen, kader, {min, max, marge: los ? 10 : 30});
-      let stand = foto ? binnenVak(vlak, foto.vak!) : driedee && vlak.breedte < 5000 ? pas(delen, kader, {min, max, kanteling: 12, marge: 30}) : vlak;
+      let stand = foto ? schuinOpFoto(binnenVak(vlak, foto.vak!), foto.vak!, kantel) : kantel !== undefined ? pas(delen, kader, {min, max, kanteling: kantel, marge: 30}) : driedee && vlak.breedte < 5000 ? pas(delen, kader, {min, max, kanteling: 12, marge: 30}) : vlak;
       if (foto && stand.breedte < fijnst) stand = {...stand, breedte: fijnst};
       uit.push({stand, kader, trap});
     }

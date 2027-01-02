@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {VORMEN} from '../kaart/verhaalsoorten.ts';
+import {afstand} from './rekenen.ts';
 import {aardSchema, herkomstSchema, keurGegevens, SOORTGETAL, waardenIn, type Gegevens} from './gegevens.ts';
 
 /**
@@ -44,7 +45,7 @@ export const geoSchema = z.discriminatedUnion('soort', [
     voertuig: z.enum(VORMEN).optional(), voertuigkleur: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(), aantal: z.number().int().min(1).max(8).default(1).describe('voertuigen per traject, alleen als illustratie van verkeer'), maat: z.number().min(0.04).max(0.3).default(0.1),
     duur: z.number().positive().default(1.4).describe('seconden waarin de lijn wordt getrokken'), rit: z.number().positive().default(4).describe('seconden van één rit bij doorlopend verkeer'),
     aankomstBij: moment.optional().describe('één reis: het voertuig vertrekt bij `bij` en komt op dit woord aan'),
-    dicht: z.object({plaats, bij: moment, tekst: kort(22).default('Closed')}).strict().optional().describe('hier houdt de route op'),
+    dicht: z.object({plaats, bij: moment, tekst: kort(22).default('Closed'), voorwerp: z.literal('versperring').optional().describe('een wegversperring in plaats van het rode teken. De voertuigen rijden door tot ze achter elkaar stilstaan')}).strict().optional().describe('hier houdt de route op'),
     omleiding: z.object({...lijnbron, bij: moment, naam: z.string().max(26).optional()}).strict().optional().describe('de nieuwe weg. De oude blijft als dunne lijn staan')}),
   S('ontwikkeling', {...metBron, vorm: z.enum(['gebied', 'grens', 'bouw']).describe('gebied: een vlak dat groeit of krimpt. grens: een lijn die verschuift. bouw: een weg, spoorlijn of dam die ontstaat'), textuur: z.enum(['vlak', 'brand', 'water']).default('vlak'),
     stappen: z.array(z.object({data: geobestand, naam: z.string().optional(), tijd: kort(14), bij: moment, waarde: kort(20).optional().describe('getal bij deze stap, uit de bron of door ons uit de vorm berekend'), aard: aardSchema.optional()}).strict()).min(1).max(8),
@@ -53,7 +54,7 @@ export const geoSchema = z.discriminatedUnion('soort', [
   S('reconstructie', {...metBron, stappen: z.array(z.object({tijd: kort(14), tekst: kort(34), plaats: plaats.optional(), bij: moment, onzeker: z.boolean().default(false)}).strict()).min(2).max(7), lijn: z.boolean().default(false).describe('verbindt de plekken in volgorde met een dunne stippellijn. Dat is een volgorde en geen route')}),
   S('status', {...metBron, aard: z.enum(['betwist', 'controle', 'beperkt']), stand: z.enum(['vastgesteld', 'aanspraak', 'feitelijk', 'onzeker', 'historisch', 'verwacht']).describe('wat de lijn op de kaart is: een erkende grens, een claim, feitelijke controle, onzeker, vroeger of verwacht'),
     vlak, partijen: z.array(kort(26)).max(4).default([]).describe('wie het claimt of controleert'), kleur: kleur.default('hoofd')}),
-  S('straal', {...metBron, plaats, ringen: z.array(z.object({km: z.number().positive(), tekst: kort(26)}).strict()).min(1).max(3), betekenis: z.enum(['afstand', 'getroffen']).describe('afstand: alleen hoe ver iets is. getroffen: een bron zegt dat dit gebied echt geraakt is'), kleur: kleur.default('hoofd')}),
+  S('straal', {...metBron, plaats, ringen: z.array(z.object({km: z.number().positive(), tekst: kort(26)}).strict()).min(1).max(3), naar: plaats.optional().describe('meetlijn van `plaats` hierheen in plaats van een kring, met één ring voor het getal. De gewone keuze voor een afstand, want een kring leest al snel als een getroffen gebied'), betekenis: z.enum(['afstand', 'getroffen']).describe('afstand: alleen hoe ver iets is. getroffen: een bron zegt dat dit gebied echt geraakt is'), kleur: kleur.default('hoofd')}),
   S('vergelijk', {...metBron, van: vlak, naar: plaats, naam: kort(26), kleur: kleur.default('hoofd'), duur: z.number().positive().default(1.1)}),
   S('vulkaan', {...metBron, plaats, maat: z.number().min(0.08).max(0.5).default(0.24), fasen: z.array(z.object({bij: moment, stand: z.enum(['rust', 'rook', 'uitbarsting'])}).strict()).min(1).max(5)}),
   S('beving', {...metBron, plaats, magnitude: z.number().min(0).max(10), diepte: z.number().min(0).optional().describe('kilometer'), naschokken: z.array(z.object({plaats, magnitude: z.number()}).strict()).max(60).default([]), naschokkenBij: moment.optional()}),
@@ -176,6 +177,11 @@ export const keurGeo = (s: Bericht, nieuws: boolean): string[] => {
       eis(g.aard !== 'controle' || (g.partijen.length === 1 && g.stand !== 'aanspraak'), 'noem wie het gebied controleert. Een claim is geen controle');
     }
     if (g.soort === 'straal') {
+      if (g.naar) {
+        const km = afstand(g.plaats, g.naar);
+        eis(g.ringen.length === 1 && g.betekenis === 'afstand', 'een meetlijn heeft één getal en betekent alleen een afstand');
+        eis(Math.abs(km - g.ringen[0].km) <= Math.max(1, km * 0.08), `de meetlijn is hemelsbreed ${km.toFixed(1)} km, en er staat ${g.ringen[0].km} km`);
+      }
       eis(g.ringen.every((x, i) => !i || x.km > g.ringen[i - 1].km), 'zet de ringen van klein naar groot');
       eis(g.betekenis === 'afstand' || ['gemeten', 'schatting', 'prognose'].includes(g.herkomst.aard), 'een getroffen gebied komt uit een bron en niet uit onze eigen cirkel');
     }

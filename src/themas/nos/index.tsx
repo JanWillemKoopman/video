@@ -4,6 +4,7 @@ import {useMemo} from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import {Diagnose} from '../../camera/Diagnose.tsx';
 import {GeoKaart, GeoTekst, heeftGeo} from '../../geo/GeoLaag.tsx';
+import {strookVan} from '../../geo/labels.ts';
 import {Kaartobjecten} from '../../kaart/Kaartobjecten.tsx';
 import {RAND} from '../../kaart/satellietzicht.ts';
 import {Geluid} from '../../lagen/Geluid.tsx';
@@ -17,7 +18,7 @@ import type {Thema, VerhaalProps} from '../types.ts';
 import {laadAtlas, type Atlas} from '../../kaart/atlas.ts';
 import {Grondlaag, Kaart} from './Kaart.tsx';
 import {Labels} from './Labels.tsx';
-import {planLabels, samenGeplaatst} from './labels.ts';
+import {BIJSCHRIFT, bijschriftOp, planLabels, samenGeplaatst} from './labels.ts';
 import {Begin, Ondertitels, Outro, Serietitel, Slot, Teken, Weekpunten, Zones} from './Lagen.tsx';
 import {bezetTot, DIRECT} from '../../wissel.ts';
 import {openingVan, weekpunten} from '../../opening.ts';
@@ -25,6 +26,13 @@ import {maakNadruk} from './nadruk.ts';
 import {penseel} from './objecten.ts';
 import {kleuren, letter, visualstijl} from './tokens.ts';
 
+/** Zegt zolang het duurt dat een beweging op de kaart uitleg is en geen vastgelegde gebeurtenis. */
+const Bijschrift: React.FC<{plan: VerhaalProps['plan']; metStrook: (f: number) => boolean}> = ({plan, metStrook}) => {
+  const f = useCurrentFrame();
+  const b = bijschriftOp(plan.scenes.flatMap((s) => s.objecten), f);
+  if (!b || f < bezetTot(plan.koppen, plan.openingTot, f) || metStrook(f)) return null;
+  return <div data-meet={`strook|${b.tekst}`} style={{position: 'absolute', left: BIJSCHRIFT[0], top: BIJSCHRIFT[1], opacity: b.dekking, background: kleuren.wit, color: kleuren.tekst, borderLeft: `7px solid ${kleuren.blauw}`, padding: '8px 18px 10px 14px', fontFamily: letter.familie, fontWeight: letter.sterk, fontSize: 29, letterSpacing: letter.spatie, boxShadow: '0 4px 14px rgba(32,44,56,.18)'}}>{b.tekst}</div>;
+};
 const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo, lagen, grond, objecten, data, zones, diagnose, proef}) => {
   const f = useCurrentFrame();
   const kaal = proef && proef.grond !== 'kaart';
@@ -57,6 +65,7 @@ const Verhaal: React.FC<VerhaalProps> = ({aflevering, tijdlijn, plan, lens, geo,
       {opening?.naam === 'punten' && !kaal && <Weekpunten punten={weekpunten(aflevering)} lens={lens} tot={Math.round(opening.tot * FPS)} />}
       {!kaal && <Labels labels={labels} lens={lens} />}
       {!kaal && metGeo && <GeoTekst scenes={plan.scenes} lens={lens} atlas={atlas} geo={geo} stijl={visualstijl} geoplan={geoplan} vrijVan={(n) => bezetTot(plan.koppen, plan.openingTot, n)} />}
+      {!kaal && <Bijschrift plan={plan} metStrook={metGeo ? (n) => !!strookVan(plan.scenes.flatMap((s) => s.geo), n, bezetTot(plan.koppen, plan.openingTot, n)) : () => false} />}
       <Visuals rij={visuals} stijl={visualstijl} />
       {plan.tekens.map((t, i) => <Teken key={i} {...t} />)}
       {aflevering.opening && <Begin bovenregel={aflevering.opening.bovenregel} kop={aflevering.opening.kop} klok={aflevering.opening.klok} tot={plan.openingTot} />}

@@ -82,6 +82,7 @@ Meestal is niets nodig. Kies het lichtste middel dat werkt.
 | --- | --- |
 | `kern`, `erbij`, `steun` | P1, P2 en P3. Een naam uit het bericht, `{land}`, `{werelddeel}`, `{stad, land}`, `{data}` voor een geobestand of `{plaats, km, naam}` |
 | `nabij` | `bol`, `werelddeel`, `land`, `regio`, `stad` of `plek`, als de gewone afstand niet klopt |
+| `kantel` | Graden schuin, 0 tot 45. Nodig zodra de kijker een voertuig of gebouw moet herkennen, meestal 25 tot 40. Boven een satellietbeeld alleen als het ver genoeg doorloopt |
 | `vergelijk` | De camera staat de hele shot muurvast. Bij twee satellietbeelden gaat dat vanzelf |
 | `waarom` | Verplicht |
 

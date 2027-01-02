@@ -7,7 +7,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {afleveringSchema} from '../src/aflevering.ts';
 import {meetBeeld} from '../src/beeldverdeling.ts';
-import {meetRegie} from '../src/regiemeting.ts';
+import {meetRegie, VERDELING, type Verdeelsoort} from '../src/regiemeting.ts';
 import {klokVan} from './camera.ts';
 import {maatVan} from './camerasleutel.ts';
 
@@ -32,6 +32,9 @@ const rijen = namen.map((naam) => {
     'Rol context': deel(m.rollen.context), 'Rol steun': deel(m.rollen.steun), 'Rol hoofdrol': deel(m.rollen.hoofdrol),
     Kaartanimaties: String(m.kaartmomenten.length), 'Soorten kaartanimaties': `${m.kaartsoorten.length}, ${m.kaartsoorten.join(', ')}`, 'Soorten visuals': `${m.visuals.length}, ${m.visuals.join(', ')}`,
     Composities: `${m.composities.length}, ${m.composities.join(', ')}`, 'Verschillende plekken en maten': String(m.plekken.length), 'Origineel geluid': s(m.origineel), 'Originele uitspraken': String(m.uitspraken),
+    ...Object.fromEntries(Object.entries(VERDELING).map(([k, n]) => [n, String(m.verdeling[k as Verdeelsoort])])), 'Soorten bewegende objecten': m.voorwerpsoorten.length ? `${m.voorwerpsoorten.length}, ${m.voorwerpsoorten.join(', ')}` : '0',
+    'Niveau 1, 2 en 3': Object.keys(m.niveaus).length ? [1, 2, 3].map((n) => s(m.niveaus[n as 1 | 2 | 3] ?? 0)).join(', ') : 'niet vastgelegd',
+    'Kaart legt alleen uit': s(m.kaartAlleenUitleg), 'Kaart en video leggen samen uit': s(m.kaartMetVideo), 'Langst niets inhoudelijks op de kaart': `${s(m.leegsteKaart.duur)} vanaf ${s(m.leegsteKaart.van)}`,
     'Langst niets nieuws op de kaart': `${s(m.stilsteKaart.duur)} vanaf ${s(m.stilsteKaart.van)}`,
   } as Record<string, string>};
 });

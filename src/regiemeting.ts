@@ -3,6 +3,7 @@ import {zoekMoment, type Aflevering, type Tijdlijn} from './aflevering.ts';
 import {FPS} from './maten.ts';
 import type {Kaartrol} from './opening.ts';
 import {vensterregels, type Venstermaat} from './vensters.ts';
+import {voorwerpenOp} from './objectcontrole.ts';
 import {doosVan, standIn, standOp} from './visuals/composities.ts';
 import {opKlok, vensterloop, type Beelden, type Vensterstap} from './visuals/kaartruimte.ts';
 import {filmdelen} from './wissel.ts';
@@ -19,8 +20,15 @@ export type Regiemeting = {
   maten: Record<Venstermaat, number>; loop: (Vensterstap & {bericht: string})[]; alleenKaart: number; rollen: Partial<Record<Kaartrol, number>>;
   kaartmomenten: Kaartmoment[]; kaartsoorten: string[]; visuals: string[]; composities: string[]; plekken: string[];
   origineel: number; uitspraken: number; stilsteKaart: {duur: number; van: number};
+  /** Wat er op de kaart gebeurt, per soort apart geteld, zodat versiering niet meetelt als uitleg. */ verdeling: Record<Verdeelsoort, number>; voorwerpsoorten: string[]; /** Seconden per niveau, uit het regieplan. */ niveaus: Partial<Record<1 | 2 | 3, number>>;
+  /** Kaart legt alleen uit, dus niveau 2 of 3 zonder venster, en kaart en video samen op niveau 2 of 3. */ kaartAlleenUitleg: number; kaartMetVideo: number; /** Langste stuk zonder nieuw teken, label, lijn of beweging op de kaart. De camera telt niet mee. */ leegsteKaart: {duur: number; van: number};
 };
 
+export const VERDELING = {
+  camera: 'Camerabewegingen', plek: 'Locatiemarkeringen', label: 'Tekstlabels', lijn: 'Lijnen en verbindingen', gegevens: 'Geografische datavisualisaties',
+  animatie: 'Betekenisvolle kaartanimaties', voorwerp: 'Bewegende grafische objecten', reconstructie: 'Geografische reconstructies',
+} as const;
+export type Verdeelsoort = keyof typeof VERDELING;
 /** Films worden altijd met de maten van nu vergeleken. De grens tussen twee maten ligt er midden tussenin. Bij een liggende clip telt de breedte. Een staande of vierkante clip telt als de maat waarmee vensterIn in src/visuals/composities.ts hetzelfde oppervlak geeft. */
 export const maatVanVlak = (breedte: number, hoogte: number, formaat?: number): Venstermaat => {
   const b = (breedte / hoogte >= 1.3 ? breedte : Math.sqrt(breedte * hoogte * 1.6)) / 1080;
@@ -92,6 +100,42 @@ export const meetRegie = (a: Aflevering, t: Tijdlijn, beelden: Beelden): Regieme
       rollen[p.kaartrol] = (rollen[p.kaartrol] ?? 0) + Math.max(0, w - v);
     });
   });
+  const rij = voorwerpenOp(a, t);
+  const geo = a.scenes.flatMap((s) => s.geo);
+  const obj = a.scenes.flatMap((s) => s.objecten);
+  const bewegend = rij.filter((v) => v.beweegt);
+  const telt = (f: (o: (typeof obj)[number]) => boolean) => obj.filter(f).length;
+  const verdeling: Record<Verdeelsoort, number> = {
+    camera: a.scenes.reduce((n, s) => n + s.camera.length, 0),
+    plek: a.scenes.reduce((n, s) => n + s.markeringen.length + s.uitlichten.length, 0) + telt((o) => o.soort === 'zone'),
+    label: telt((o) => o.soort === 'stempel') + a.scenes.reduce((n, s) => n + s.markeringen.filter((m) => m.onderregel).length, 0),
+    lijn: telt((o) => o.soort === 'boog') + geo.filter((g) => g.soort === 'reis' || g.soort === 'straal').length,
+    gegevens: geo.filter((g) => !['reis', 'straal', 'reconstructie'].includes(g.soort)).length,
+    // Een animatie telt pas als er iets beweegt of verandert dat bij het nieuws hoort. Een stip, kleur, knal of vlucht van de camera is dat niet.
+    animatie: telt((o) => (o.soort === 'eenheden' && o.beweging !== 'opstelling') || o.soort === 'aanval' || o.soort === 'storm' || o.soort === 'bouwsel' || (o.soort === 'boog' && !!o.breekBij)) + geo.filter((g) => (g.soort === 'reis' && !!g.voertuig) || g.soort === 'ontwikkeling' || g.soort === 'stormbaan' || g.soort === 'reconstructie' || (g.soort === 'straal' && !!g.naar)).length,
+    voorwerp: bewegend.reduce((n, v) => n + v.aantal, 0),
+    reconstructie: telt((o) => o.soort === 'aanval' || (o.soort === 'boog' && !!o.breekBij)) + geo.filter((g) => g.soort === 'reconstructie' || (g.soort === 'reis' && !!g.dicht)).length,
+  };
+  const niveaus: Partial<Record<1 | 2 | 3, number>> = {};
+  let [kaartAlleenUitleg, kaartMetVideo] = [0, 0];
+  const inhoud: number[] = [begin / FPS, slot / FPS];
+  a.scenes.forEach((s, i) => {
+    const klok = (m: string) => zoekMoment(t.scenes[i], m);
+    const eind = Math.min(t.scenes[i].eind, slot / FPS);
+    s.regieplan.forEach((p, k) => {
+      const [v, w] = [k ? klok(p.bij) : Math.max(begin / FPS, t.scenes[i].begin), s.regieplan[k + 1] ? klok(s.regieplan[k + 1].bij) : eind];
+      if (p.niveau) niveaus[p.niveau] = (niveaus[p.niveau] ?? 0) + Math.max(0, w - v);
+      // Oude films hebben geen niveau. Daar telt de rol: hoofdrol en steun zijn uitleg.
+      if (p.niveau ? p.niveau < 2 : p.kaartrol === 'context') return;
+      for (let f = Math.round(v * FPS); f < w * FPS; f++) if (rijen.some((r) => f >= r.van && f < r.tot)) kaartMetVideo += 1 / FPS; else kaartAlleenUitleg += 1 / FPS;
+    });
+    for (const o of s.objecten) if ('bij' in o && o.bij) inhoud.push(klok(o.bij), ...('breekBij' in o && o.breekBij ? [klok(o.breekBij)] : []), ...('raakBij' in o && typeof o.raakBij === 'string' ? [klok(o.raakBij)] : []));
+    for (const g of s.geo) inhoud.push(klok(g.bij), ...('aankomstBij' in g && g.aankomstBij ? [klok(g.aankomstBij)] : []), ...('dicht' in g && g.dicht ? [klok(g.dicht.bij)] : []), ...('stappen' in g ? g.stappen.map((x) => klok(x.bij)) : []));
+    inhoud.push(...s.markeringen.flatMap((m) => [klok(m.bij), ...(m.onderregelBij ? [klok(m.onderregelBij)] : [])]), ...s.uitlichten.map((u) => klok(u.bij)));
+  });
+  const gaten = inhoud.filter((x) => x >= begin / FPS && x <= slot / FPS).sort((x, y) => x - y);
+  let leegsteKaart = {duur: 0, van: 0};
+  gaten.forEach((x, i) => { if (i && x - gaten[i - 1] > leegsteKaart.duur) leegsteKaart = {duur: x - gaten[i - 1], van: gaten[i - 1]}; });
   const op = nieuw.filter((x) => x >= begin / FPS && x <= slot / FPS).sort((x, y) => x - y);
   let stilsteKaart = {duur: 0, van: 0};
   op.forEach((x, i) => { if (i && x - op[i - 1] > stilsteKaart.duur) stilsteKaart = {duur: x - op[i - 1], van: op[i - 1]}; });
@@ -106,5 +150,6 @@ export const meetRegie = (a: Aflevering, t: Tijdlijn, beelden: Beelden): Regieme
     kaartmomenten: kaartmomenten.sort((x, y) => x.van - y.van), kaartsoorten: [...new Set(kaartmomenten.map((x) => x.soort))],
     visuals: [...new Set(vs.map((v) => v.soort))], composities: [...new Set(stappen.map((c) => c.vorm))], plekken: [...new Set(stappen.map((c) => [c.vorm, c.maat, c.plek].filter(Boolean).join(' ')))],
     origineel: bron.reduce((n, z) => n + z.eind - z.begin, 0), uitspraken: bron.length, stilsteKaart,
+    verdeling, voorwerpsoorten: [...new Set(bewegend.map((v) => v.vorm))], niveaus, kaartAlleenUitleg, kaartMetVideo, leegsteKaart,
   };
 };

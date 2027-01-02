@@ -108,6 +108,23 @@ const stip = (x: Doek, s: Scherm, r: number, tint: string) => {
 const zone = ({x, lens, f}: Laag, o: Zone) => {
   const t = f - o.van;
   const p = verloop(t, 0, 14) * weg(f, o.tot);
+  if (o.vulling === 'ongeveer') {
+    // Een plek die maar bij benadering bekend is: een stille stippelrand, zodat hij niet op een inslag of bereik lijkt.
+    const vol = x.globalAlpha;
+    x.globalAlpha = vol * p;
+    kring(x, lens, o.plaats, o.straal);
+    x.fillStyle = 'rgba(255,255,255,.3)';
+    x.fill();
+    x.setLineDash([16, 12]);
+    for (const [dik, k] of [[9, 'rgba(255,255,255,.95)'], [4.5, TINT[o.tint]]] as const) {
+      x.strokeStyle = k;
+      x.lineWidth = dik;
+      x.stroke();
+    }
+    x.setLineDash([]);
+    x.globalAlpha = vol;
+    return;
+  }
   const tint = o.tint === 'licht' && o.vulling === 'puls' ? kleuren.groen : TINT[o.tint];
   const vol = x.globalAlpha;
   x.globalAlpha = vol * p;
@@ -208,6 +225,8 @@ const bouwsel = ({x, lens, f}: Laag, o: Bouw) => {
 
 /** Boven de ondertitel, ook als de plek zelf lager ligt. */
 export const stempelHoogte = (y: number) => Math.min(raster.namen - 40, y);
+/** Hoogte van de regel met wie het zegt, boven een stempel. */
+export const WIE = 44;
 /** Een uitkomst als tekstblok op de kaart. */
 const stempel = ({x, lens, f}: Laag, o: Stempel) => {
   const s = projecteer(lens, bol(...o.plaats));
@@ -216,15 +235,28 @@ const stempel = ({x, lens, f}: Laag, o: Stempel) => {
   x.save();
   x.globalAlpha = p * weg(f, o.tot, 6);
   x.font = `${letter.kop} 50px ${letter.familie}`;
-  const w = x.measureText(o.tekst).width + 40;
+  const groot = x.measureText(o.tekst).width;
+  x.font = `${letter.sterk} 30px ${letter.familie}`;
+  const w = Math.max(groot, o.wie ? x.measureText(o.wie).width : 0) + 40;
+  const kop = o.wie ? WIE : 0;
   // Het blok blijft in beeld, ook als de plek aan de rand ligt.
   x.translate(Math.min(BREED - 60 - w / 2, Math.max(60 + w / 2, s[0])), stempelHoogte(s[1] + o.dy) + (1 - p) * 20);
-  x.fillStyle = o.tint === 'rood' ? kleuren.rood : kleuren.groen;
+  x.fillStyle = {rood: kleuren.rood, groen: kleuren.groen, neutraal: kleuren.donker}[o.tint];
   x.beginPath();
   // Het vlak schuift van links open.
-  x.rect(-w / 2, -38, w * p, 76);
+  x.rect(-w / 2, -38 - kop, w * p, 76 + kop);
   x.fill();
   x.clip();
+  if (o.wie) {
+    // Wie het zegt staat in een eigen witte strook, zodat een bewering nooit als een feit leest.
+    x.fillStyle = '#FFFFFF';
+    x.fillRect(-w / 2 + 4, -34 - kop, w - 8, kop);
+    x.fillStyle = kleuren.tekst;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(o.wie, 0, -32 - kop / 2);
+  }
+  x.font = `${letter.kop} 50px ${letter.familie}`;
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillStyle = '#FFFFFF';

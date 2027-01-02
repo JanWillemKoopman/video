@@ -1,0 +1,740 @@
+{
+  "puin": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "Soldaten in het puin van een verwoest militair gebouw in Havana",
+    "toont": "Soldaten in het puin van een verwoest militair gebouw in Havana",
+    "bronpagina": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "bestandsUrl": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "artikel": {
+      "url": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+      "titel": "Beschadigde militaire gebouwen in Havana",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "APTN / Reuters",
+    "credit": "APTN / Reuters via NOS",
+    "vroegsteBron": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "rechthebbende": "APTN en Reuters",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-28, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Havana, Cuba",
+    "verificatie": "Plek en makers staan bij de NOS. Past bij de BBC, die het complex op 1 januari bezocht",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet wat de aanval kapotmaakte, met soldaten die door het puin lopen",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00.3-0:06.7",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/puin-concept.mp4",
+      "sha256": "f381cee27ed77bb6b4f22c9983603ab76d0a296b2529c91c7386d2324cc49020"
+    }
+  },
+  "poort": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "Mensen bij het hek van het getroffen militaire complex in Havana",
+    "toont": "Mensen bij het hek van het getroffen militaire complex in Havana",
+    "bronpagina": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "bestandsUrl": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "artikel": {
+      "url": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+      "titel": "Beschadigde militaire gebouwen in Havana",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "APTN / Reuters",
+    "credit": "APTN / Reuters via NOS",
+    "vroegsteBron": "https://nos.nl/video/2645635-beschadigde-militaire-gebouwen-in-havana",
+    "rechthebbende": "APTN en Reuters",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-28, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Havana, Cuba",
+    "verificatie": "Plek en makers staan bij de NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet de ingang van de plek zelf, op de dag van de aanval",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:11.4-0:16.6",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/poort-concept.mp4",
+      "sha256": "433e8ea4c50563e952e8ecc13b41359aaa5b49064b9a42a415c874c76fcaf412"
+    }
+  },
+  "drone": {
+    "soort": "video",
+    "breedte": 1120,
+    "hoogte": 596,
+    "titel": "Een oranje drone op een tafel, die Cuba aan journalisten toont",
+    "toont": "Een oranje drone op een tafel, die Cuba aan journalisten toont",
+    "bronpagina": "https://t.me/isna94/421356",
+    "bestandsUrl": "https://t.me/isna94/421356",
+    "artikel": {
+      "url": "https://t.me/isna94/421356",
+      "titel": "Eerste beelden van de Cubaanse drones",
+      "uitgever": "ISNA, Telegram",
+      "gepubliceerd": "2027-01-01"
+    },
+    "onderschrift": "",
+    "maker": "Metrópoles",
+    "persbureau": "",
+    "credit": "Metrópoles via ISNA",
+    "vroegsteBron": "https://t.me/isna94/421356",
+    "rechthebbende": "Metrópoles, het merk staat in beeld",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Niet gebruikt",
+    "datumOpname": "2027-01-01, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Havana, Cuba",
+    "verificatie": "Op 1 januari leidde Cuba de pers rond, dat meldt ook de BBC. De opname zelf is niet door een tweede bron bevestigd",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet de drone waar het hele verhaal om draait",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00.2-0:06.5",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/drone-concept.mp4",
+      "sha256": "ea843f910312e78a8b2ab2cde3d74e543e3950ff3812fae7096dda68c1b3b78c"
+    }
+  },
+  "trump": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "President Trump op zijn persconferentie over de aanval op Cuba",
+    "toont": "President Trump op zijn persconferentie over de aanval op Cuba",
+    "bronpagina": "https://nos.nl/video/2645658-president-trump-over-de-aanval-op-cuba-een-groot-succes",
+    "bestandsUrl": "https://nos.nl/video/2645658-president-trump-over-de-aanval-op-cuba-een-groot-succes",
+    "artikel": {
+      "url": "https://nos.nl/video/2645658-president-trump-over-de-aanval-op-cuba-een-groot-succes",
+      "titel": "President Trump over de aanval op Cuba: 'Een groot succes'",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-28"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "NOS",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/video/2645658-president-trump-over-de-aanval-op-cuba-een-groot-succes",
+    "rechthebbende": "Pool van het Witte Huis, via de NOS",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Zijn eigen stem. Drie keer uitgelezen, een woord blijft onduidelijk",
+    "datumOpname": "2026-12-28, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Mar-a-Lago, Palm Beach, Verenigde Staten",
+    "verificatie": "Plek en datum staan bij de NOS. De uitspraak is op de opname te horen",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij zegt zelf dat er geen verklaring over een aanval is gevonden",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:06.8-0:14.8",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/trump-concept.mp4",
+      "sha256": "7b53d13ee1b40917cedff1a3c9295b903c72e6111ad9101b9b87f650677383d0"
+    }
+  },
+  "minab": {
+    "soort": "video",
+    "breedte": 1100,
+    "hoogte": 586,
+    "titel": "De Iraanse buitenlandminister Araghchi spreekt in het puin van de school in Minab",
+    "toont": "De Iraanse buitenlandminister Araghchi spreekt in het puin van de school in Minab",
+    "bronpagina": "https://t.me/presstv/221246",
+    "bestandsUrl": "https://t.me/presstv/221246",
+    "artikel": {
+      "url": "https://t.me/presstv/221246",
+      "titel": "Iran's Foreign Minister speaks outside the Minab school",
+      "uitgever": "Press TV, Telegram",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Press TV",
+    "persbureau": "",
+    "credit": "Press TV",
+    "vroegsteBron": "https://t.me/presstv/221246",
+    "rechthebbende": "Press TV, Iraanse staatszender",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Commentaarstem van Press TV, dus niet gebruikt",
+    "datumOpname": "2026-12-31, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Shajareh Tayyebeh-school, Minab, Iran",
+    "verificatie": "Plek en datum bevestigd door Al Jazeera en AFP",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet waar hij spreekt: tussen het puin en de rugzakken met foto's van omgekomen kinderen",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:15.3-0:23.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/minab-concept.mp4",
+      "sha256": "41cb69aa20e0d9fcdd73d5f875508c5c9c83f94d5a0a11707abbbb1ee23fd7bb"
+    }
+  },
+  "araghchi": {
+    "soort": "video",
+    "breedte": 976,
+    "hoogte": 520,
+    "titel": "Araghchi zegt dat het leger klaar is voor een nieuwe aanval",
+    "toont": "Araghchi zegt dat het leger klaar is voor een nieuwe aanval",
+    "bronpagina": "https://t.me/mehrnews/446201",
+    "bestandsUrl": "https://t.me/mehrnews/446201",
+    "artikel": {
+      "url": "https://t.me/mehrnews/446201",
+      "titel": "عراقچی: نیروهای مسلح ایران برای مقابله با هرگونه تجاوز کاملاً آماده‌اند",
+      "uitgever": "Mehr News, Telegram",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "Mehr News",
+    "credit": "Mehr News",
+    "vroegsteBron": "https://t.me/mehrnews/446201",
+    "rechthebbende": "Mehr News, Iraans persbureau",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Zijn eigen stem in het Farsi",
+    "datumOpname": "2026-12-31, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Shajareh Tayyebeh-school, Minab, Iran",
+    "verificatie": "Plek en datum bevestigd door Al Jazeera en AFP. De titel van Mehr en van IRNA geeft dezelfde uitspraak",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Hij zegt het dreigement zelf, op de plek die hij ervoor koos",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:18.3-0:24.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/araghchi-concept.mp4",
+      "sha256": "7dee4ea5b40c887d8dcba6e3b37f25ccc974f67222b3c4a79eeba27040ab6c88"
+    }
+  },
+  "tanker": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 852,
+    "titel": "Een brandend tankschip op zee",
+    "toont": "Een brandend tankschip op zee",
+    "bronpagina": "https://t.me/presstv/221229",
+    "bestandsUrl": "https://t.me/presstv/221229",
+    "artikel": {
+      "url": "https://t.me/presstv/221229",
+      "titel": "Iranian Navy says seven oil tankers caught fire after hitting mines",
+      "uitgever": "Press TV, Telegram",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Press TV",
+    "persbureau": "",
+    "credit": "Press TV",
+    "vroegsteBron": "https://t.me/presstv/221229",
+    "rechthebbende": "Press TV, Iraanse staatszender",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Commentaarstem, dus niet gebruikt",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Bij de Straat van Hormuz, volgens Iran",
+    "verificatie": "Alleen de Iraanse lezing. Reuters kon het aantal tankers niet bevestigen. Datum en schip zijn niet vast te stellen",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet het soort schade waar Iran mee dreigt",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:31.2-0:38.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/tanker-concept.mp4",
+      "sha256": "7c70d09d359afabcaca2297a5b2b71ec6145278c49c605cc3d4a22717312aa5d"
+    }
+  },
+  "gevel": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "De weggeslagen gevel van een flatgebouw bij Beiroet, met een brandweerwagen ervoor",
+    "toont": "De weggeslagen gevel van een flatgebouw bij Beiroet, met een brandweerwagen ervoor",
+    "bronpagina": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "bestandsUrl": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "artikel": {
+      "url": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+      "titel": "Gebouw in puin na Israëlische aanval op Hezbollah-kopstuk",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-27"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "rechthebbende": "Maker niet vermeld door de NOS",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-26, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Dohat al-Hoss, ten zuiden van Beiroet, Libanon",
+    "verificatie": "Plek en datum staan bij de NOS, Al Jazeera en Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet meteen dat dit een woongebouw was",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00-0:02.9",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/gevel-concept.mp4",
+      "sha256": "36c3da818e80ece77f0d65727ca26b85f96b537ed1d06b00b6decc358306de92"
+    }
+  },
+  "flat": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "Reddingswerkers met lampen in een opengeblazen woning",
+    "toont": "Reddingswerkers met lampen in een opengeblazen woning",
+    "bronpagina": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "bestandsUrl": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "artikel": {
+      "url": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+      "titel": "Gebouw in puin na Israëlische aanval op Hezbollah-kopstuk",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-27"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/video/2645470-gebouw-in-puin-na-israelische-aanval-op-hezbollah-kopstuk",
+    "rechthebbende": "Maker niet vermeld door de NOS",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-26, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Dohat al-Hoss, ten zuiden van Beiroet, Libanon",
+    "verificatie": "Plek en datum staan bij de NOS, Al Jazeera en Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet hoe diep de inslag in het gebouw ging",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:03-0:05.6",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/flat-concept.mp4",
+      "sha256": "c60ec6130e0b2196e4760309f2d2e2b6ece6ab12e6e61e079cc4d54bdd9a86b3"
+    }
+  },
+  "banden": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "Een wegblokkade van brandende containers in Beiroet, waar een scooter langs rijdt",
+    "toont": "Een wegblokkade van brandende containers in Beiroet, waar een scooter langs rijdt",
+    "bronpagina": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+      "titel": "Hezbollah supporters block Beirut roads with burning tyres",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid, geen commentaar gevonden",
+    "datumOpname": "2026-12-30, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Beiroet, Libanon",
+    "verificatie": "Plek en datum staan in het beeld van Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet de woede op straat en hoe de weg dicht is",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00.3-0:07.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/banden-concept.mp4",
+      "sha256": "b873274b2c45b6d38a54a13e5ec98357bf24e575420e6a40a323c66de5ba8142"
+    }
+  },
+  "soldaten": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "Libanese soldaten lopen door een straat in Beiroet",
+    "toont": "Libanese soldaten lopen door een straat in Beiroet",
+    "bronpagina": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+      "titel": "Hezbollah supporters block Beirut roads with burning tyres",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid, geen commentaar gevonden",
+    "datumOpname": "2026-12-30, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Beiroet, Libanon",
+    "verificatie": "Plek en datum staan in het beeld van Euronews. Het is een dag voor de avond waarop soldaten gewond raakten",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet wie er tussen de twee kanten staat",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:38.2-0:42.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/soldaten-concept.mp4",
+      "sha256": "78df17922e84e6ee6ac16003c59f68dd3f834fab410e3bf2cccc0fdf1eb0ae54"
+    }
+  },
+  "boom": {
+    "soort": "video",
+    "breedte": 1536,
+    "hoogte": 818,
+    "titel": "Mensen bij een grote verlichte kerstboom in Kyiv",
+    "toont": "Mensen bij een grote verlichte kerstboom in Kyiv",
+    "bronpagina": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+    "bestandsUrl": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+    "artikel": {
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+      "titel": "Brüchige Waffenruhe - Kiew meldet sechs Tote bei russischen Angriffen",
+      "uitgever": "Tagesschau",
+      "gepubliceerd": "2027-01-01"
+    },
+    "onderschrift": "",
+    "maker": "ARD",
+    "persbureau": "",
+    "credit": "ARD Tagesschau",
+    "vroegsteBron": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+    "rechthebbende": "ARD",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Commentaarstem, dus niet gebruikt",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Sofiaplein, Kyiv, Oekraïne",
+    "verificatie": "Het plein is te herkennen aan de Sofiakathedraal. Tagesschau laat het zien in een bericht over het bestand, zonder datum bij deze opname",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een rustige stad in de winter. Dat is wat een bestand betekent",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00.2-0:07.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/boom-concept.mp4",
+      "sha256": "7ddc8a1c115c75abb71fb5fdbf963a0d9e7174692ac098a16b0e1afa385f1120"
+    }
+  },
+  "kyiv": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "Uitgebrande auto's en een verwoeste winkel in Kyiv",
+    "toont": "Uitgebrande auto's en een verwoeste winkel in Kyiv",
+    "bronpagina": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "bestandsUrl": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "artikel": {
+      "url": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+      "titel": "Verwoesting na Russische luchtaanval op Kyiv",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "rechthebbende": "Maker niet vermeld door de NOS",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-30, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Kyiv, Oekraïne",
+    "verificatie": "Plek en datum staan bij de NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet wat er uren voor het bestand nog gebeurde",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:00.3-0:06.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/kyiv-concept.mp4",
+      "sha256": "8e57dbb75adc88b0d89048eb6bad222e617cf6ed725e76cdb3963fa7003979df"
+    }
+  },
+  "krater": {
+    "soort": "video",
+    "breedte": 1500,
+    "hoogte": 800,
+    "titel": "Een krater in de straat voor een flat met kapotte ramen in Kyiv",
+    "toont": "Een krater in de straat voor een flat met kapotte ramen in Kyiv",
+    "bronpagina": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "bestandsUrl": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "artikel": {
+      "url": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+      "titel": "Verwoesting na Russische luchtaanval op Kyiv",
+      "uitgever": "NOS",
+      "gepubliceerd": "2026-12-30"
+    },
+    "onderschrift": "",
+    "maker": "",
+    "persbureau": "",
+    "credit": "NOS",
+    "vroegsteBron": "https://nos.nl/video/2645838-verwoesting-na-russische-luchtaanval-op-kyiv",
+    "rechthebbende": "Maker niet vermeld door de NOS",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid. Niet door een mens beluisterd",
+    "datumOpname": "2026-12-30, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Kyiv, Oekraïne",
+    "verificatie": "Plek en datum staan bij de NOS",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Van de krater naar de flat zie je hoe dichtbij het was",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:17.3-0:23.3",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/krater-concept.mp4",
+      "sha256": "2f2d54b33470597ebf8f735a6402b47ad054f2ee63504307f394650b1dae736c"
+    }
+  },
+  "bus": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "Een vrijgelaten Oekraïense soldaat stapt uit de bus en wordt omhelsd",
+    "toont": "Een vrijgelaten Oekraïense soldaat stapt uit de bus en wordt omhelsd",
+    "bronpagina": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "bestandsUrl": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+      "titel": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2027-01-01"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Geroep en omgevingsgeluid, geen commentaar gevonden",
+    "datumOpname": "2026-12-31, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Bij de grens met Belarus, Oekraïne",
+    "verificatie": "Plek en datum staan in het beeld van Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Zijn lach vertelt het nieuws in een seconde",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:01.2-0:05.2",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/bus-concept.mp4",
+      "sha256": "99e1dc82d72ef7f39d154a92e775c85d1376358797504f8c1c506560fa3c25f7"
+    }
+  },
+  "thuis": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "Vrijgelaten soldaten met een vlag om omhelzen elkaar",
+    "toont": "Vrijgelaten soldaten met een vlag om omhelzen elkaar",
+    "bronpagina": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "bestandsUrl": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+      "titel": "Russia and Ukraine exchange 700 prisoners of war in New Year truce",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2027-01-01"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2027/01/01/russia-and-ukraine-exchange-700-prisoners-of-war-in-new-year-truce",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid, geen commentaar gevonden",
+    "datumOpname": "2026-12-31, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Oekraïne, plek niet bekendgemaakt",
+    "verificatie": "Datum staat in het beeld van Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Het laatste beeld van de film laat zien wat zo'n ruil voor iemand betekent",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:46.0-0:55.0",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/thuis-concept.mp4",
+      "sha256": "a792c59f128d36aa2aa0b4ecfa403c3bec56dd0f297fc781115192c3d819736a"
+    }
+  },
+  "nacht": {
+    "soort": "video",
+    "breedte": 1600,
+    "hoogte": 854,
+    "titel": "Een man steekt autobanden aan op een weg in Beiroet",
+    "toont": "Een man steekt autobanden aan op een weg in Beiroet",
+    "bronpagina": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "bestandsUrl": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "artikel": {
+      "url": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+      "titel": "Hezbollah supporters block Beirut roads with burning tyres",
+      "uitgever": "Euronews",
+      "gepubliceerd": "2026-12-31"
+    },
+    "onderschrift": "",
+    "maker": "Euronews",
+    "persbureau": "",
+    "credit": "Euronews, No Comment",
+    "vroegsteBron": "https://www.euronews.com/video/2026/12/31/hezbollah-supporters-block-beirut-roads-with-burning-tyres",
+    "rechthebbende": "Euronews",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Omgevingsgeluid, geen commentaar gevonden",
+    "datumOpname": "2026-12-30, volgens Datum bij de publicatie of in het beeld",
+    "archief": "",
+    "locatie": "Beiroet, Libanon",
+    "verificatie": "Plek en datum staan in het beeld van Euronews",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Je ziet hoe het vuur ineens oplaait, op de avond voor het geweld tegen de soldaten",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:43.7-0:48.4",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/nacht-concept.mp4",
+      "sha256": "d56df666e353f802d8023c98696be65a198c769a9bd3b924b26740af5998137d"
+    }
+  },
+  "teheran": {
+    "soort": "video",
+    "breedte": 1400,
+    "hoogte": 748,
+    "titel": "De skyline van Teheran met een grote Iraanse vlag en de bergen erachter",
+    "toont": "De skyline van Teheran met een grote Iraanse vlag en de bergen erachter",
+    "bronpagina": "https://t.me/IRIran_Military/11792",
+    "bestandsUrl": "https://t.me/IRIran_Military/11792",
+    "artikel": {
+      "url": "https://t.me/IRIran_Military/11792",
+      "titel": "Tehran on the last day of 2026",
+      "uitgever": "IRIran Military, Telegram",
+      "gepubliceerd": "2027-01-01"
+    },
+    "onderschrift": "",
+    "maker": "@TheGirlOfIran",
+    "persbureau": "",
+    "credit": "@TheGirlOfIran",
+    "vroegsteBron": "https://t.me/IRIran_Military/11792",
+    "rechthebbende": "@TheGirlOfIran, maker van de film",
+    "voorwaarden": "Niet onderzocht. De gebruiker regelt de toestemming",
+    "hoorbaar": "Geen geluid gebruikt",
+    "datumOpname": "",
+    "archief": "",
+    "locatie": "Teheran, Iran",
+    "verificatie": "Kanaal met Iraans-gezinde berichten. De tekst in beeld zegt Tehran, December 2026, de precieze dag is niet bevestigd",
+    "licentie": "",
+    "licentieUrl": "",
+    "bewerking": "In de video bijgesneden tot het venster",
+    "passage": "",
+    "reden": "Een gewone wintermiddag in de stad waar het om gaat, terwijl de dreiging alleen in woorden bestaat",
+    "vastgelegd": "2027-01-01",
+    "fragment": "0:01.1-0:06.5",
+    "toestemming": {
+      "status": "nog te vragen"
+    },
+    "concept": {
+      "bestand": "prive/teheran-concept.mp4",
+      "sha256": "0197ba0da91543f48fa0c4d6393503bd4cb0ad7647cba61d43c8a4d71052181a"
+    }
+  }
+}

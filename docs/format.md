@@ -22,6 +22,7 @@ De getallen staan in `config/format.json`. De stem, het schema, het overzicht, d
 | Stijl | NOS, de enige actieve stijl |
 | Taal | Engels in stem en beeld, met de dynamische ondertitel |
 | Stem | Kokoro Fenrir, een man. Alleen op verzoek Kokoro Heart, een vrouw. Zie De stem in `docs/regie.md` |
+| Kaart | 2 tot 3 betekenisvolle animaties per bericht, 8 tot 12 per film, liefst met per bericht één moment dat het nieuws naspeelt. Een richtlijn, zie `docs/visual-direction.md` |
 | Uitspraken | Bij voorkeur 1 tot 3 betrokkenen aan het woord, als er goed materiaal is |
 
 ## Duur
@@ -168,7 +169,8 @@ Laat `wissel.rust` en `wissel.vlucht` leeg. `scripts/formaat.py` kiest de rust v
    Noem daarbij het originele geluid en de uitspraken, met tijdcode en duur.
 8. De gesproken tekst uit `node scripts/gesproken.ts <naam>` en de uitkomst van de toetsen Alleen luisteren en Alleen kijken.
 9. De metingen van ORBIT en de mix, uit `controle.py`.
-10. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
+10. Welke voorwerpen en kaartanimaties erin zitten, op welk niveau, uit `node scripts/regie.ts <naam> --momenten`.
+11. Een eerlijk oordeel, met wat is bekeken en wat alleen gemeten.
 
 Zolang beeld niet is vrijgegeven, is het een conceptversie. Claude publiceert niets.
 

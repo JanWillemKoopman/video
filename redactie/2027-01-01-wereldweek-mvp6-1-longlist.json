@@ -1,0 +1,463 @@
+{
+  "van": "2026-12-26",
+  "tot": "2027-01-01",
+  "vastgelegd": "2027-01-01T19:34:59+00:00",
+  "prominentie": "Telling van ongeveer 1.900 koppen uit de dagarchieven van 26 december tot en met 1 januari bij Al Jazeera, Euronews, The New York Times en Tagesschau, met NOS, BBC en UN News ernaast gelezen. Cuba 191 koppen bij vier media, noodweer 49 bij drie, Oekraïne 47 bij vier, Iran 46 bij drie, Libanon 41 bij drie. Al Jazeera weegt zwaar in het Midden-Oosten, dus het aantal media telde zwaarder dan het aantal koppen.",
+  "gekozen": [
+    "cuba",
+    "iran",
+    "libanon",
+    "oekraine"
+  ],
+  "kandidaten": [
+    {
+      "id": "cuba",
+      "onderwerp": "Amerikaanse aanval op Havana en de dagen erna",
+      "datum": "2026-12-28",
+      "nieuw": "De VS bombardeerden op 28 december een marinewerf in de haven van Havana. Cuba verbrak de laatste diplomatieke banden. Daarna spraken Amerikaanse inlichtingendiensten de reden van Trump tegen, sprak Raúl Castro voor het eerst en zei Cuba open te staan voor een serieus gesprek.",
+      "relevantie": "Een directe aanval van een grootmacht op een buurland, door de VN-chef een schending van het internationaal recht genoemd. Ook bondgenoten steunen haar niet.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want"
+        },
+        {
+          "uitgever": "UN News",
+          "url": "https://news.un.org/en/story/2026/12/1169081"
+        },
+        {
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-drohnen-100.html"
+        },
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo"
+        }
+      ],
+      "terug": {
+        "vorige": "2026-12-31-wereldweek-mvp3-def",
+        "toen": "De inslagen in Havana, de bewering van Trump over drones en raketten en de ontkenning van Cuba.",
+        "nu": "De reden van de aanval staat nu onder druk door de eigen inlichtingendiensten, een fabrieksdirecteur bevestigt drones voor verdediging, en beide landen spreken over praten of een machtswissel.",
+        "alternatief": "China en de VS over chips en Taiwan kwam in de buurt, maar dat is een politiek besluit zonder directe slachtoffers en met veel minder aandacht."
+      },
+      "scores": {
+        "geopolitiek": 10,
+        "impact": 8,
+        "prominentie": 10,
+        "gevolgen": 9,
+        "nieuw": 10,
+        "publiek": 10
+      },
+      "reden": "Verreweg het grootste nieuws, met 191 koppen bij alle vier de media in de telling."
+    },
+    {
+      "id": "iran",
+      "onderwerp": "Trump overweegt nieuwe aanvallen, Iran zegt klaar te zijn voor oorlog",
+      "datum": "2026-12-31",
+      "nieuw": "Amerikaanse media meldden dat Trump nieuwe grote aanvallen op Iran overweegt. Minister Araghchi zei op 31 december dat zijn land klaar is voor oorlog. De olieprijs steeg ruim 4 procent. In de nieuwjaarsnacht werden explosies gemeld, die Iran en de VS allebei ontkennen als aanval.",
+      "relevantie": "Een nieuwe ronde raakt de hele Golf en de Straat van Hormuz, waar vóór de oorlog ongeveer een vijfde van de olie doorheen ging.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps"
+        },
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2027/01/01/mystery-explosions-rock-iran-on-new-years-night-as-trump-accuses-tehran-of-misbehaving"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran"
+        },
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o"
+        }
+      ],
+      "terug": {
+        "vorige": "2026-12-31-wereldweek-mvp3-def",
+        "toen": "Tankers die in brand raakten in de Straat van Hormuz en de Iraanse bewering over zeemijnen.",
+        "nu": "Het gaat nu om een mogelijke nieuwe oorlogsronde: Trump weegt aanvallen af, Iran zegt klaar te zijn en buurlanden reizen naar Teheran.",
+        "alternatief": "Soedan en Ethiopië kwam in de buurt, maar de stap naar een nieuwe oorlog met Iran raakt meer landen en de wereldeconomie."
+      },
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 8,
+        "prominentie": 8,
+        "gevolgen": 9,
+        "nieuw": 7,
+        "publiek": 9
+      },
+      "reden": "Grote internationale inzet en een nieuwe ontwikkeling op de laatste twee dagen van de week."
+    },
+    {
+      "id": "libanon",
+      "onderwerp": "Israël doodt de stafchef van Hezbollah, onrust in Libanon",
+      "datum": "2026-12-26",
+      "nieuw": "Israël doodde op 26 december bij Beiroet de stafchef van Hezbollah, de eerste aanval op een kopstuk sinds premier Eisenkot aantrad. Daarna volgden aanvallen in het oosten en in Tripoli. Bij protesten tegen de ontwapening van Hezbollah raakten 24 soldaten en agenten gewond.",
+      "relevantie": "Het bestand van juni staat op het spel en Libanon wordt van buiten en van binnen onder druk gezet.",
+      "bronnen": [
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/27/senior-hezbollah-commander-killed-in-israeli-strike-on-lebanon"
+        },
+        {
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html"
+        },
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters"
+        }
+      ],
+      "terug": null,
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 7,
+        "prominentie": 7,
+        "gevolgen": 8,
+        "nieuw": 8,
+        "publiek": 7
+      },
+      "reden": "De zwaarste stap in maanden in een bestand dat al wankelde, met 41 koppen bij drie media."
+    },
+    {
+      "id": "oekraine",
+      "onderwerp": "Nieuwjaarsbestand en de grootste reeks gevangenenruilen sinds 2022",
+      "datum": "2026-12-31",
+      "nieuw": "Rusland en Oekraïne ruilden op 30 en 31 december samen 1.400 gevangenen, het slot van een reeks van ruim 3.400 sinds half december. Het bestand van 48 uur hield grotendeels voor de steden, maar Oekraïne meldt zes gedode burgers.",
+      "relevantie": "Europa's grootste oorlog in tachtig jaar. Ruil en korte bestanden zijn de enige onderdelen waar beide landen elkaar vinden.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia"
+        },
+        {
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-gefangenenaustausch-136.html"
+        },
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/2026/12/31/ukraine-and-russia-swap-350-pows-each-in-latest-exchange-as-new-year-truce-appears-to-hold"
+        },
+        {
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645899"
+        }
+      ],
+      "terug": {
+        "vorige": "2026-12-31-wereldweek-mvp3-def",
+        "toen": "De afspraak over het bestand van 48 uur en de ruil van gevangenen die eraan voorafging.",
+        "nu": "Het bestand is voorbij en laat zich beoordelen: de steden bleven grotendeels gespaard, toch vielen er zes doden, en de tweede ruil maakte de reeks tot de grootste sinds 2022.",
+        "alternatief": "Jemen kwam in de buurt, maar daar is de nieuwe ontwikkeling kleiner en minder door twee kanten bevestigd."
+      },
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 9,
+        "prominentie": 8,
+        "gevolgen": 7,
+        "nieuw": 7,
+        "publiek": 9
+      },
+      "reden": "Grote menselijke gevolgen en een duidelijk nieuw feit, met koppen bij alle vier de media."
+    },
+    {
+      "id": "china-vs",
+      "onderwerp": "Trump laat chipwet passeren en noemt Taiwan deel van China",
+      "datum": "2026-12-30",
+      "nieuw": "Trump liet een strengere chipwet zonder zijn handtekening doorgaan en deed een opvallende uitspraak over Taiwan. Op 30 december tekende hij een wet tegen Chinese techniek in auto's.",
+      "relevantie": "De strijd om chips en Taiwan bepaalt handel en veiligheid in heel Azië.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o"
+        },
+        {
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2645991"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 9,
+        "impact": 6,
+        "prominentie": 6,
+        "gevolgen": 8,
+        "nieuw": 8,
+        "publiek": 8
+      },
+      "reden": "Groot belang, maar vooral een besluit op papier met nu nog weinig zichtbare gevolgen."
+    },
+    {
+      "id": "soedan",
+      "onderwerp": "Gevechten aan de grens van Soedan en Ethiopië",
+      "datum": "2026-12-30",
+      "nieuw": "Er werd gevochten aan de grens met Ethiopië en een drone raakte een hotel in Gadarif, waarbij een cameraman van Al Jazeera omkwam.",
+      "relevantie": "De grootste humanitaire crisis ter wereld dreigt een oorlog tussen twee landen te worden.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 9,
+        "prominentie": 6,
+        "gevolgen": 7,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Zwaar en onderbelicht. Viel net buiten de vier door de geringere aandacht en omdat de nieuwe stap nog onzeker is."
+    },
+    {
+      "id": "jemen",
+      "onderwerp": "Houthi's en Saudi-Arabië vallen elkaar opnieuw aan",
+      "datum": "2026-12-29",
+      "nieuw": "De Houthi's en de door Saudi-Arabië geleide coalitie wisselden aanvallen uit en de coalitie meldde zeemijnen in de Rode Zee.",
+      "relevantie": "De Rode Zee is een hoofdroute voor de wereldhandel.",
+      "bronnen": [
+        {
+          "uitgever": "The National",
+          "url": "https://www.thenationalnews.com/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 8,
+        "impact": 8,
+        "prominentie": 6,
+        "gevolgen": 7,
+        "nieuw": 7,
+        "publiek": 7
+      },
+      "reden": "Dichtbij de vier, maar de meldingen komen vooral van de strijdende partijen zelf."
+    },
+    {
+      "id": "noodweer",
+      "onderwerp": "Overstromingen en stormen tijdens El Niño",
+      "datum": "2026-12-29",
+      "nieuw": "Overstromingen troffen Paraguay en Ecuador en een reeks stormen trof Californië.",
+      "relevantie": "Extreem weer op meerdere plekken tegelijk, met El Niño als versterkende factor.",
+      "bronnen": [
+        {
+          "uitgever": "UN News",
+          "url": "https://news.un.org/en/story/2026/12/1169077"
+        },
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 3,
+        "impact": 8,
+        "prominentie": 8,
+        "gevolgen": 6,
+        "nieuw": 7,
+        "publiek": 7
+      },
+      "reden": "Stond vorige aflevering al in de film en er is geen nieuwe stap van dezelfde omvang."
+    },
+    {
+      "id": "ebola",
+      "onderwerp": "Uitbraak van ebola in Congo groeit door",
+      "datum": "2026-12-31",
+      "nieuw": "Het aantal gevallen in Congo liep op tot boven 14.000 en vanaf 31 december geldt een humanitaire gevechtspauze van een maand.",
+      "relevantie": "De grootste uitbraak in jaren, met kans op verspreiding naar buurlanden.",
+      "bronnen": [
+        {
+          "uitgever": "UN News",
+          "url": "https://news.un.org/en/story/2026/12/1169090"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 9,
+        "prominentie": 4,
+        "gevolgen": 7,
+        "nieuw": 6,
+        "publiek": 7
+      },
+      "reden": "Zeer grote gevolgen voor mensen, maar weinig internationale aandacht en een geleidelijke ontwikkeling."
+    },
+    {
+      "id": "gaza",
+      "onderwerp": "Dodelijke aanvallen in Gaza op nieuwjaarsdag",
+      "datum": "2027-01-01",
+      "nieuw": "Bij Israëlische aanvallen in Gaza kwamen op 1 januari volgens bronnen ter plaatse twintig mensen om.",
+      "relevantie": "Het geweld gaat door ondanks afspraken en raakt de hele regio.",
+      "bronnen": [
+        {
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2646079"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 8,
+        "prominentie": 6,
+        "gevolgen": 6,
+        "nieuw": 6,
+        "publiek": 7
+      },
+      "reden": "Ernstig, maar van één dag en met cijfers die nog onvoldoende bevestigd zijn."
+    },
+    {
+      "id": "kasjmir",
+      "onderwerp": "Lawines in Kasjmir",
+      "datum": "2026-12-31",
+      "nieuw": "Lawines in Kasjmir kostten zeker 72 mensen het leven en er worden nog tien mensen vermist.",
+      "relevantie": "Een van de dodelijkste lawinerampen in de regio in jaren.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o"
+        },
+        {
+          "uitgever": "NOS",
+          "url": "https://nos.nl/l/2646072"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 3,
+        "impact": 7,
+        "prominentie": 6,
+        "gevolgen": 4,
+        "nieuw": 8,
+        "publiek": 6
+      },
+      "reden": "Een grote ramp met een regionaal karakter."
+    },
+    {
+      "id": "canada",
+      "onderwerp": "VS verhogen heffing op Canadese auto's",
+      "datum": "2026-12-30",
+      "nieuw": "De Amerikaanse heffing op Canadese auto's gaat van 25 naar 35 procent.",
+      "relevantie": "De handelsruzie raakt een van de grootste handelsrelaties ter wereld.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 6,
+        "impact": 5,
+        "prominentie": 5,
+        "gevolgen": 7,
+        "nieuw": 7,
+        "publiek": 7
+      },
+      "reden": "Belangrijk voor de economie, maar een volgende stap in een lopend conflict."
+    },
+    {
+      "id": "servie",
+      "onderwerp": "Servië kiest een nieuwe president",
+      "datum": "2026-12-27",
+      "nieuw": "Servië koos op 27 december met grote meerderheid een nieuwe president na lange protesten.",
+      "relevantie": "Kan de koers van Servië tussen Europa en Rusland veranderen.",
+      "bronnen": [
+        {
+          "uitgever": "Tagesschau",
+          "url": "https://www.tagesschau.de/ausland/europa/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 6,
+        "impact": 5,
+        "prominentie": 5,
+        "gevolgen": 6,
+        "nieuw": 8,
+        "publiek": 5
+      },
+      "reden": "Politiek belangrijk, met vooral gevolgen in Europa."
+    },
+    {
+      "id": "hasina",
+      "onderwerp": "Oud-premier Hasina geweigerd",
+      "datum": "2026-12-28",
+      "nieuw": "Oud-premier Sheikh Hasina van Bangladesh werd op 28 december de toegang tot een land geweigerd.",
+      "relevantie": "Raakt de relatie tussen Bangladesh en India.",
+      "bronnen": [
+        {
+          "uitgever": "Al Jazeera",
+          "url": "https://www.aljazeera.com/where/bangladesh/"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 5,
+        "impact": 4,
+        "prominentie": 5,
+        "gevolgen": 5,
+        "nieuw": 6,
+        "publiek": 5
+      },
+      "reden": "Regionaal belang en nog veel onduidelijk."
+    },
+    {
+      "id": "finland",
+      "onderwerp": "Russische kruisraket boven Finland bevestigd",
+      "datum": "2026-12-28",
+      "nieuw": "Finland bevestigde op 28 december dat gevonden resten van een Russische Kh-101-kruisraket zijn.",
+      "relevantie": "Een wapen van Rusland op grondgebied van de NAVO.",
+      "bronnen": [
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/tag/finland"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 7,
+        "impact": 3,
+        "prominentie": 4,
+        "gevolgen": 5,
+        "nieuw": 6,
+        "publiek": 6
+      },
+      "reden": "Gevoelig, maar zonder slachtoffers en zonder verdere stappen."
+    },
+    {
+      "id": "kameroen",
+      "onderwerp": "Gedrang in Kameroen kost 21 levens",
+      "datum": "2026-12-31",
+      "nieuw": "Bij een gedrang in Kameroen kwamen 21 mensen om het leven.",
+      "relevantie": "Een groot ongeluk met vragen over veiligheid bij drukte.",
+      "bronnen": [
+        {
+          "uitgever": "Euronews",
+          "url": "https://www.euronews.com/tag/cameroon"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 2,
+        "impact": 6,
+        "prominentie": 3,
+        "gevolgen": 3,
+        "nieuw": 7,
+        "publiek": 5
+      },
+      "reden": "Ernstig, met vooral lokale gevolgen."
+    },
+    {
+      "id": "turkije",
+      "onderwerp": "Busongeluk in Turkije",
+      "datum": "2026-12-30",
+      "nieuw": "Bij een busongeluk in Turkije vielen 23 doden.",
+      "relevantie": "Een zwaar ongeluk zonder gevolgen buiten het land.",
+      "bronnen": [
+        {
+          "uitgever": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o"
+        }
+      ],
+      "scores": {
+        "geopolitiek": 1,
+        "impact": 6,
+        "prominentie": 3,
+        "gevolgen": 2,
+        "nieuw": 7,
+        "publiek": 4
+      },
+      "reden": "Ernstig, maar zonder bredere internationale betekenis."
+    }
+  ]
+}

@@ -105,7 +105,7 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
       const s = p(opLijn(k.omleiding, k.omleiding.lengte / 2));
       if (binnen(s)) uit.push(maak('omleiding', opLijn(k.omleiding, k.omleiding.lengte / 2), s, verloop(f, t.op[g.omleiding.bij] + 16, t.op[g.omleiding.bij] + 24) * weg, {tekst: g.omleiding.naam, nadruk: true}, -46));
     }
-    if (g.dicht) {
+    if (g.dicht && !g.dicht.voorwerp) {
       const s = p(g.dicht.plaats);
       if (binnen(s)) uit.push(maak('dicht', g.dicht.plaats, s, verloop(f, t.op[g.dicht.bij] + 3, t.op[g.dicht.bij] + 9) * weg, {tekst: g.dicht.tekst, nadruk: true}, 72));
     }
@@ -116,7 +116,11 @@ export const labelsVan = (t: GeoGetimed, f: number, lens: Lens, atlas: Atlas, ge
     const s = q.plaats && p(q.plaats);
     if (s && binnen(s)) uit.push(maak(`stap-${nr}`, q.plaats!, s, verloop(f, k.stap[nr] + 2, k.stap[nr] + 9) * weg, {tekst: q.tekst, klein: q.onzeker ? 'Unconfirmed' : undefined}, -74));
   }
-  if (g.soort === 'straal') g.ringen.forEach((r, i) => {
+  if (g.soort === 'straal' && g.naar) {
+    const plek = tussen(g.plaats, g.naar, 0.5);
+    const s = p(plek);
+    if (binnen(s)) uit.push(maak('afstand', plek, s, verloop(f, t.van + 10, t.van + 18) * weg, {tekst: `About ${g.ringen[0].km.toLocaleString('en-US')} km`, klein: g.ringen[0].tekst}));
+  } else if (g.soort === 'straal') g.ringen.forEach((r, i) => {
     const plek = cirkel(g.plaats, r.km, 4)[0];
     const s = p(plek);
     if (binnen(s)) uit.push(maak(`ring-${i}`, plek, s, verloop(f, t.van + i * 7 + 12, t.van + i * 7 + 20) * weg, {tekst: `${r.km.toLocaleString('en-US')} km`, klein: r.tekst}));

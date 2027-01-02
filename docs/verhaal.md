@@ -95,7 +95,7 @@ Afleveringen tot en met `2026-12-30-wereldweek` hebben `opening`, een snellere w
 
 Kijk eerst in `docs/map-effects.md`. Gaat het om cijfers, een route, een gebied dat verandert, een claim of een natuurverschijnsel, dan staat het effect daar, met bron en controle. De animaties hieronder zijn voor alles daarbuiten, zoals een aankomst, een gebouw of een aanval.
 
-Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, bouw dan iets nieuws en zet het hier in de tabel. Kijk ook welke animaties de laatste twee afleveringen gebruikten en wissel af.
+Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, bouw dan iets nieuws en zet het hier in de tabel, of bij een voorwerp in `docs/kaartobjecten.md`. Kijk ook welke animaties de laatste twee afleveringen gebruikten en wissel af.
 
 | Het nieuws | Kies | In het bestand |
 | --- | --- | --- |
@@ -113,15 +113,17 @@ Kies eerst wat het nieuws vraagt en kijk dan of het er al is. Past niets echt, b
 | Een land komt bij de EU of viert dat | Twaalf gouden sterren die zich om het land sluiten, of ruimte maken met `vanStraal` | `sterren` |
 | Een fabriek, stad, stadion, regering, haven of datacentrum | Gebouw dat omhoogkomt, kan branden of donker worden | `bouwsel` |
 | Een uitkomst in één of twee woorden | Stempel | `stempel` |
+| Wat één partij zegt | Stempel met de naam erboven, in een neutrale kleur | `stempel` met `wie` en `tint` op `neutraal` |
+| Een plek die maar ongeveer bekend is | Stille stippelrand, zonder puls | `zone` met `vulling` op `ongeveer` |
 | Vraag, termijn, rechtszaak, stemming, verbod | Rond pictogram linksboven | `tekens` |
 | Landen als partij | Vlag over het land. Alle landen kunnen | `vlag` |
 | Landen die voor of tegen zijn | Kruis of vinkje op het genoemde woord | `oordeel` |
 | Een plek die in de tijd is veranderd | Twee luchtfoto's van dezelfde plek, waarvan de nieuwe over de oude schuift. Zet datum en maker erbij met `voor`, `na` en `credit`, en `heel` aan zodat er nooit een halve datum staat | `luchtfoto` met `onthulBij` |
 | Lokval, darts, front, treinen, een echt gebouw | De eerdere animaties | `val`, `dartbord`, `front`, `route`, `gebouwen` |
 
-**Voorwerpen voor `eenheden`:** jet, vliegtuig, drone, helikopter, raket, schip, tanker, tank, vrachtwagen, bus, auto, politieauto, trein, doos, munt, chip en bal.
+**Voorwerpen en gebouwen** staan met hun gebruik en beperkingen in `docs/kaartobjecten.md`.
 
-- `maat` is een deel van de schermbreedte. Rond 0.13 is een hoofdrolspeler, 0.08 een groep.
+- `maat` is een deel van de schermbreedte. 0.12 tot 0.24 is een hoofdrolspeler, minstens 0.085 een groep.
 - **Geen getekende poppetjes en geen losse huisjes.** De gebruiker vindt ze niet mooi en heeft ze uit de bibliotheek laten halen. Teken ze ook niet opnieuw. Mensen laat je zien met een echte foto of clip, een leger met materieel.
 - Een nieuw voorwerp teken je in `src/kaart/vormen.ts`, een nieuwe handeling in `src/kaart/verhaal.ts`. Voeg de naam toe in `src/kaart/verhaalsoorten.ts` en de velden in `src/aflevering.ts`.
 - De automatische camera bewaakt de kleinste afstand zelf, zie `docs/camera.md`. Voor een stand met de hand geldt het volgende. Blijf buiten Nederland op minstens 120 kilometer breedte in Europa en 800 daarbuiten. Dichterbij wordt het satellietbeeld vaag. Moet het dichterbij, haal dan een actuele opname van die plek op met `scripts/geodata.py opname`. Tien meter is daar het kleinste detail, dus een eiland of stad werkt en een gebouw niet. Neem het vak ruimer dan het camerabeeld, anders zie je de rand.

@@ -28,8 +28,9 @@ Wat dit project uiteindelijk moet worden en waar het nu staat. Lees dit aan het 
 | MVP 5.1 | Visuele rust, grotere vensters en opening A, `docs/visual-direction.md` | Gemaakt op 1 januari 2027 op dezelfde tak. De gebruiker keurde de visuele richting definitief goed. Zie `docs/mvp5-1-praktijktest.md` |
 | MVP 5.2 | Ruime speelduur en een tekst die zonder beeld te volgen is, `docs/format.md` en `docs/editorial.md` | Getest op 1 januari 2027 met `2026-12-17-wereldweek-mvp5-2`. Zie `docs/mvp5-2-afronding.md` |
 | MVP 5.3 | De audio-identiteit ORBIT, de mix en eenvoudiger gesproken Engels, `docs/audio-branding.md` | Getest op 1 januari 2027 met `2026-12-17-wereldweek-mvp5-3`. Het oordeel van de gebruiker volgt. Zie `docs/mvp5-3-verslag.md` |
-| MVP 6 | Volledig zelfstandige productie vanuit één korte opdracht | Gepland. De gebruiker start hem in een nieuwe sessie |
-| MVP 7 | Productie-efficiëntie | Gepland, na MVP 6 |
+| MVP 6 | Volledig zelfstandige productie vanuit één korte opdracht | Geslaagd volgens de gebruiker op 1 januari 2027, met `2027-01-01-wereldweek` |
+| MVP 6.1 | Visueel vertellen met de wereldkaart, `docs/visual-direction.md` en `docs/kaartobjecten.md` | Getest op 1 januari 2027 met `2027-01-01-wereldweek-mvp6-1`. Het oordeel van de gebruiker volgt. Zie `docs/mvp6-1-verslag.md` |
+| MVP 7 | Productie-efficiëntie | Gepland, na MVP 6.1 |
 | MVP 4 | Onafhankelijke praktijktests, drie afleveringen in nieuwe sessies | Af en beoordeeld door de gebruiker op 1 januari 2027. `2026-12-24-wereldweek`, `2026-12-17-wereldweek` en `2026-12-10-wereldweek`, met een verslag per test in `docs/mvp4-praktijktest-1.md`, `-2.md` en `-3.md` |
 | 2C.2 | Foto's, clips en andere visuals die aan een plek vastzitten | Gepauzeerd tijdens de MVP. Het plan blijft staan |
 | 2C.3 | Een camera die een route, voorwerp of gebeurtenis volgt | Gepauzeerd |
@@ -63,7 +64,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 
 - **Doel.** De aandacht sturen in elk soort beeld, met effecten die losstaan van een onderwerp.
 - **Gerealiseerd.** Zeventien effecten, een demonstratie met echt materiaal en regels voor de keuze. Alles staat in `docs/effects.md`.
-- **Open.** E03, E04, E08, E11, E16 en E18 wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
+- **Open.** E03, E04, E08, E11, E16 en E18 wachten op een aflevering waarin ze inhoudelijk passen. Overweeg ze bij elk visueel plan.
 - **Beperkingen.** Een kring volgt de foto en niet een bewegend voorwerp in een clip. Zet de clip daarom stil. Een uitknipsel vraagt een foto met een duidelijke persoon.
 - **Keuzes.** Eén lijst `effecten` in plaats van losse velden per vorm. De opbouw van een grafiek is geen effect maar een woord per onderdeel. Oudere schrijfwijzen blijven werken.
 
@@ -90,7 +91,7 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
 | 2B.4 Grenzen | G19 tot en met G23 | 5 van 5 | 5 | G19 |
 | 2B.5 Natuur | G24 tot en met G29 | 6 van 6 | 5, G29 alleen technisch | G24, G26 |
 
-- **Open.** 17 effecten wachten op een aflevering waarin ze inhoudelijk passen. Forceer dat niet.
+- **Open.** De effecten zonder aflevering in hun status in `docs/map-effects.md` wachten op passend nieuws. Overweeg ze bij elk visueel plan.
 - **Beperkingen.** Satellietbeeld heeft 10 meter per pixel en hangt af van bewolking. Een zeeroute is altijd een aanname. Voor fronten, luchtruim en lopende branden ontbreekt meestal een vrije en actuele omtrek. In Default wijken gewone kaartnamen niet uit.
 - **Keuzes.** Tussen twee metingen wordt niets verzonnen, dus een gebied wisselt en vloeit niet, tenzij er Schematic bij staat. Een absoluut aantal mag niet in een kleurvlak. Eén tekenlaag voor beide thema's. De controle meet de getekende vorm en niet alleen het middelpunt.
 - **Voor 2C.** Elk effect heeft een plek per frame, dus een foto of staaf kan daar later aan vastzitten. De drie dingen die nu het meest ontbreken, zijn een foto die op haar plek landt, een camera die een route volgt en een kaartvorm die overgaat in een grafiek.
@@ -155,9 +156,13 @@ Bouw alleen aan de fase die de gebruiker heeft vrijgegeven. Werk dit bestand bij
   - **Gekozen door de gebruiker.** Een streefduur van 88 tot 90 seconden en 18 tot 23 seconden als ideaal per bericht. Het zijn richtlijnen en geen grens voor de render. Langer kan met een inhoudelijke reden.
   - **Wat er is gebouwd.** Een tijdsbudget per bericht, `scripts/tijdsbudget.ts`, een controle in `scripts/stem.ts` vóór de opname en een schatting die op de echte opnames is geijkt. Getest op de bestaande afleveringen, nog niet met een nieuwe week.
   - **Voor later.** Een apart explainerformat voor achtergrondverhalen. Nog niet vrijgegeven om te bouwen.
-- **MVP 6, volledig zelfstandige productie. Gepland.** Een nieuwe sessie vanaf `main` krijgt alleen de opdracht om een aflevering te maken, zonder uitleg uit eerdere gesprekken.
+- **MVP 6, volledig zelfstandige productie. Geslaagd op 1 januari 2027.** Een nieuwe sessie vanaf `main` kreeg alleen de opdracht om een aflevering te maken, zonder uitleg uit eerdere gesprekken. Dat werd `2027-01-01-wereldweek`.
   - Claude kiest de vier berichten, onderzoekt de bronnen, zoekt beeld, maakt script, stem en montage en levert de hele conceptaflevering op.
   - Daarna beoordelen we of de kwaliteit te herhalen is. Alle films van MVP 5 gingen over dezelfde week, dus dat is nog niet bewezen.
+- **MVP 6.1, visueel vertellen met de wereldkaart. Gemaakt op 1 januari 2027.** Dezelfde week als MVP 6, als `2027-01-01-wereldweek-mvp6-1`, met versie 8 van het format.
+  - **Gekozen door de gebruiker.** De kaart moet een onderscheidend deel van de serie worden en zelf nieuws vertellen, met herkenbare voorwerpen. Twee tot drie betekenisvolle animaties per bericht en acht tot twaalf per film als richtlijn. De rust, de vensters en het echte beeld van MVP 6 blijven.
+  - **Wat er is gebouwd.** Het visuele plan vóór het zoeken naar beeld, drie niveaus, `bijschrift`, `kantel`, de meetlijn, de versperring met een rij auto's, vijf vormen, een stempel met de naam van de spreker en de controle op voorwerpen.
+  - **Voor later.** De ontbrekende voorwerpen staan in `docs/kaartobjecten.md`. Bouw ze pas als een bericht ze nodig heeft.
 - **MVP 7, productie-efficiëntie. Gepland.** Minder productietijd en tokens, waar dat te meten is.
   - Minder herhaald bronnenonderzoek, geen dubbel werk en slimmer kiezen tussen een proefbeeld, een fragment en een volledige render.
   - Alleen bewezen knelpunten oplossen. De journalistieke en visuele kwaliteit blijft gelijk.
