@@ -6,9 +6,13 @@
  *   node scripts/bibliotheek.ts toon oil-tanker                                (alles over één onderdeel, met voorbeeld)
  *   node scripts/bibliotheek.ts lijst --type object                            (alles, per categorie)
  *   node scripts/bibliotheek.ts json                                           (de hele catalogus als JSON)
+ *   node scripts/bibliotheek.ts inventaris > docs/library/inventory-table.md    (de tabel met alles en hoe vaak het is gebruikt)
  */
+import {readdirSync, readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
+import {GEOEFFECTEN} from '../src/geo/soorten.ts';
 import {CATALOGUS, vind, zoek, type Item} from '../src/library/catalog/index.ts';
+import {EFFECTEN} from '../src/visuals/effecten.ts';
 
 const {positionals: [opdracht, ...rest], values: v} = parseArgs({allowPositionals: true, options: {format: {type: 'string'}, type: {type: 'string'}, aantal: {type: 'string', default: '8'}}});
 const merk = (i: Item) => (i.waar !== 'hier' ? `alleen op ${i.waar}` : i.approved ? 'goedgekeurd' : `${i.status}, nog niet voor productie`);
@@ -28,4 +32,22 @@ if (opdracht === 'zoek' && rest.length) {
   for (const c of [...new Set(rij.map((i) => i.categorie))]) { console.log(`\n${c}`); for (const i of rij.filter((x) => x.categorie === c)) console.log(`  ${i.id.padEnd(20)} ${i.nl.padEnd(26)} ${i.type.padEnd(12)} ${merk(i)}`); }
   console.log(`\n${rij.length} onderdelen`);
 } else if (opdracht === 'json') console.log(JSON.stringify(CATALOGUS, null, 1));
-else { console.log('Gebruik: node scripts/bibliotheek.ts zoek "<onderwerp>" | toon <id> | lijst [--type object] | json'); process.exit(opdracht ? 1 : 0); }
+else if (opdracht === 'inventaris') {
+  const films = readdirSync('afleveringen').filter((f) => f.endsWith('.json')).map((f) => readFileSync(`afleveringen/${f}`, 'utf8'));
+  // Telt in hoeveel afleveringsbestanden een naam voorkomt. Proeven en eerdere versies van dezelfde week tellen ook mee.
+  const scenes = films.map((f) => (JSON.parse(f).scenes ?? []) as {geo?: {soort: string}[]; visuals?: {soort: string}[]}[]);
+  // `past` zegt welk effect een blok `geo` is. Velden die een aflevering mag weglaten, krijgen hier hun lege waarde.
+  const isGeo = (nr: string) => scenes.filter((f) => f.some((s) => (s.geo ?? []).some((g) => { const r = GEOEFFECTEN.find((x) => x.nr === nr)!; return r.soort === g.soort && r.past({focus: [], stappen: [], trajecten: [], ...g} as never); }))).length;
+  const isVisual = (soort: string) => scenes.filter((f) => f.some((s) => (s.visuals ?? []).some((v) => v.soort === soort))).length;
+  const inFilms = (zoek: string) => films.filter((f) => new RegExp(zoek).test(f)).length;
+  const gebruikt = (i: Item) => i.type === 'geo' ? isGeo(i.id) : i.type === 'visual' ? isVisual(i.id.slice(7)) : inFilms(i.type === 'effect' ? `"soort": "${Object.entries(EFFECTEN).find(([, e]) => e.nr === i.id)![0]}"` : `"(vorm|voertuig|voorwerp)": "${i.id}"`);
+  console.log(`# Inventaris, de tabel\n\nGemaakt met \`node scripts/bibliotheek.ts inventaris\`. Verander deze tabel niet met de hand. De uitleg staat in \`docs/library/inventory.md\`.\n\nGebruikt telt in hoeveel van de ${films.length} afleveringsbestanden een onderdeel voorkomt. Proeven en eerdere versies van dezelfde week tellen mee.`);
+  const K: [string, string][] = [['object', 'Voorwerpen'], ['geo', 'Geografische effecten'], ['visual', 'Visuals'], ['effect', 'Effecten'], ['composition', 'Composities'], ['scene', 'Hele scènes']];
+  for (const [type, kop] of K) {
+    const rij = CATALOGUS.filter((i) => i.type === type);
+    console.log(`\n## ${kop}, ${rij.length}\n\n| Id | Naam | Categorie | Functie | Animatie | Instelbaar | Op de kaart | 3D | News | Explainer | Gebruikt | Beschikbaar | Grens en verbetering | Bestand |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |`);
+    const ja = (b: boolean) => (b ? 'ja' : 'nee'), cel = (s: string) => s.replaceAll('|', '/');
+    for (const i of rij) console.log(`| \`${i.id}\` | ${i.nl} | ${i.categorie} | ${cel(i.uitleg)} | ${cel(i.animaties.join(', ')) || 'nee'} | ${cel(i.eigenschappen.join(', ')) || 'zie bestand'} | ${ja(i.geo)} | ${ja(i.niveaus.includes('detailed') || i.type === 'scene')} | ${ja(i.formats.includes('news'))} | ${ja(i.formats.includes('explainer'))} | ${i.waar !== 'hier' || !i.approved || type === 'composition' ? 'niet geteld' : gebruikt(i)} | ${merk(i)} | ${cel(i.beperkingen.join('. ')) || 'geen bekend'} | \`${i.bestand}\` |`);
+  }
+}
+else { console.log('Gebruik: node scripts/bibliotheek.ts zoek "<onderwerp>" | toon <id> | lijst [--type object] | json | inventaris'); process.exit(opdracht ? 1 : 0); }

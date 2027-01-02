@@ -14,7 +14,8 @@ const VLIEGT = ['jet', 'vliegtuig', 'drone', 'vleugeldrone', 'helikopter', 'rake
 const w = (s: string) => s.split(', ').filter(Boolean);
 /** id: [Engels, Nederlands, categorie, zoekwoorden NL, zoekwoorden EN, onderwerpen, opvolger] */
 type Rij = [string, string, Categorie, string, string, string, string?];
-const VOORWERP: Record<(typeof VORMEN)[number] | (typeof GEBOUWEN)[number], Rij> = {
+/** Een voorwerp zonder rij hier staat ook in de catalogus, op zijn eigen naam. Voeg dan zoekwoorden toe. */
+const VOORWERP: Partial<Record<(typeof VORMEN)[number] | (typeof GEBOUWEN)[number], Rij>> = {
   jet: ['Fighter jet', 'Straaljager', 'military', 'straaljager, gevechtsvliegtuig, luchtmacht, luchtaanval', 'fighter jet, warplane, air force, airstrike', 'luchtaanval, no-fly zone'],
   vliegtuig: ['Airplane', 'Vliegtuig', 'aviation', 'vliegtuig, vlucht, luchtvaart, reizen', 'airplane, flight, aviation, travel', 'evacuatie, diplomatie', 'passenger-aircraft'],
   drone: ['Delta-wing drone', 'Drone', 'military', 'drone, drones, droneaanval', 'drone, drones, drone attack', 'droneaanval, luchtruim'],
@@ -46,7 +47,7 @@ const VOORWERP: Record<(typeof VORMEN)[number] | (typeof GEBOUWEN)[number], Rij>
   azadi: ['Azadi Tower', 'Azaditoren', 'buildings', 'azaditoren, teheran, iran', 'azadi tower, tehran, iran', 'Iran'],
 };
 const objecten = [...VORMEN, ...GEBOUWEN].map((id): Item => {
-  const [naam, nl, categorie, a, b, c, opvolger] = VOORWERP[id], gebouw = (GEBOUWEN as readonly string[]).includes(id);
+  const [naam, nl, categorie, a, b, c, opvolger] = VOORWERP[id] ?? ([id, id, 'geography', id, id, ''] as Rij), gebouw = (GEBOUWEN as readonly string[]).includes(id);
   return {...rest, id, naam, nl, categorie, type: 'object', uitleg: gebouw ? 'Gebouw op de kaart, in vlakken met een lichte en een donkere kant.' : 'Klein voorwerp op de kaart, in vlakken met een lichte en een donkere kant.', nlWoorden: w(a), enWoorden: w(b), onderwerpen: w(c),
     formats: ['news'], niveaus: ['map'], animaties: gebouw ? ['omhoogkomen'] : VLIEGT.includes(id) ? ['route volgen', 'groep', 'aanval met baan'] : ['route volgen', 'groep'], eigenschappen: gebouw ? ['plaats', 'maat', 'draai', 'kleur'] : ['plaats', 'aantal', 'maat', 'spreiding', 'richting', 'kleur'], geo: true,
     bestand: 'src/kaart/vormen.ts', voorbeeld: gebouw ? `{"soort": "bouwsel", "vorm": "${id}", ...} in markeringen` : `{"soort": "eenheden", "vorm": "${id}", ...} in markeringen`, techniek: 'Canvas 2D, met de hand getekende vlakken. Geen 3D-uitvoering.', beperkingen: ['Alleen voor de kaart, niet voor een close-up', ...(opvolger ? [`De bibliotheek heeft een verfijndere opvolger: ${opvolger}`] : [])], ...(opvolger && {opvolger})};
